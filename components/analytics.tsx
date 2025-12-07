@@ -25,6 +25,8 @@ export function Analytics() {
     }
   }, [pathname, searchParams]);
 
+  console.log('GA_MEASUREMENT_ID:', process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID);
+
   return (
     <>
       {/* Google Analytics Script */}

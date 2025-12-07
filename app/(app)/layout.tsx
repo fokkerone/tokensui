@@ -21,8 +21,8 @@ export default function AppLayout({ children }: AppLayoutProps) {
         {pathname && !pathname.startsWith('/docs') && !pathname.startsWith('/blocks') && <SiteSubscribe />}
         <CookieConsent
           variant="default"
-          onAcceptCallback={() => console.log('Accepted')}
-          onDeclineCallback={() => console.log('Declined')}
+          //onAcceptCallback={() => setConsent('granted')}
+          // onDeclineCallback={() => setConsent('denied')}
         />
         <SiteFooter />
       </div>

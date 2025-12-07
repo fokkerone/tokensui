@@ -6,7 +6,8 @@ import { Toaster } from '@/registry/default/ui/sonner';
 import { NuqsAdapter } from 'nuqs/adapters/next/app';
 import { META_THEME_COLORS, siteConfig } from '@/config/site';
 import { QueryProvider } from '@/providers/query-provider';
-import { Analytics } from '@/components/analytics';
+// import { Analytics } from '@/components/analytics';
+import GoogleTag from '@/components/google-tag';
 import { ThemeProvider } from '@/components/providers';
 import '@/styles/globals.css';
 
@@ -156,7 +157,8 @@ export default function RootLayout({ children }: RootLayoutProps) {
           <QueryProvider>
             <Suspense>
               <NuqsAdapter>{children}</NuqsAdapter>
-              <Analytics />
+              {/* <Analytics /> */}
+              <GoogleTag GA_ID={process.env.NEXT_PUBLIC_GA_ID} initialConsent="denied" />
               <Toaster />
             </Suspense>
           </QueryProvider>

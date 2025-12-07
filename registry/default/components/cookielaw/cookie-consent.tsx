@@ -3,7 +3,14 @@
 import { useEffect, useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
 import { CookieIcon } from 'lucide-react';
+import { useLocalStorage } from 'usehooks-ts';
 import { cn } from '@/lib/utils';
+
+declare global {
+  interface Window {
+    gtag?: (...args: any[]) => void;
+  }
+}
 
 export function CookieConsent({
   variant = 'default',
@@ -14,9 +21,28 @@ export function CookieConsent({
   const [isOpen, setIsOpen] = useState(false);
   const [hide, setHide] = useState(false);
 
+  const [value, setValue, removeValue] = useLocalStorage('cookie_consent', '');
+
   const accept = () => {
     setIsOpen(false);
-    document.cookie = 'cookieConsent=true; expires=Fri, 31 Dec 9999 23:59:59 GMT';
+    const choice = 'granted';
+
+    document.cookie = `cookie_consent=${encodeURIComponent(
+      JSON.stringify({
+        essential: true,
+        analytics: choice === 'granted',
+      }),
+    )}; path=/; max-age=${60 * 60 * 24 * 365}`;
+
+    //document.cookie = `cookie_banner=true; path=/; max-age=${60 * 60 * 24 * 365}`;
+    setValue('granted');
+    window?.gtag?.('consent', 'update', {
+      ad_storage: choice,
+      ad_user_data: choice,
+      ad_personalization: choice,
+      analytics_storage: choice,
+    });
+
     setTimeout(() => {
       setHide(true);
     }, 700);
@@ -28,13 +54,16 @@ export function CookieConsent({
     setTimeout(() => {
       setHide(true);
     }, 700);
+
+    setValue('denied');
+
     onDeclineCallback();
   };
 
   useEffect(() => {
     try {
       setIsOpen(true);
-      if (document.cookie.includes('cookieConsent=true')) {
+      if (value === 'granted' || value === 'denied') {
         if (!mode) {
           setIsOpen(false);
           setTimeout(() => {

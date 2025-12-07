@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
 import { Moon, Sun } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -25,6 +25,12 @@ export const ThemeToggleButton = ({
   className,
   onClick,
 }: ThemeToggleButtonProps) => {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const handleClick = useCallback(() => {
     // Inject animation styles for this specific transition
     const styleId = `theme-transition-${Date.now()}`;
@@ -46,7 +52,7 @@ export const ThemeToggleButton = ({
       const cy = start === 'center' ? '50' : start.includes('top') ? '0' : '100';
       css = `
         @supports (view-transition-name: root) {
-          ::view-transition-old(root) { 
+          ::view-transition-old(root) {
             animation: none;
           }
           ::view-transition-new(root) {
@@ -68,7 +74,7 @@ export const ThemeToggleButton = ({
       const cy = start === 'center' ? '50' : start.includes('top') ? '0' : '100';
       css = `
         @supports (view-transition-name: root) {
-          ::view-transition-old(root) { 
+          ::view-transition-old(root) {
             animation: none;
           }
           ::view-transition-new(root) {
@@ -167,6 +173,22 @@ export const ThemeToggleButton = ({
     // Call the onClick handler if provided
     onClick?.();
   }, [onClick, variant, start, url, theme]);
+
+  // Prevent hydration mismatch - render placeholder initially, show icon after mount
+  if (!mounted) {
+    return (
+      <Button
+        variant="outline"
+        size={showLabel ? 'md' : 'icon'}
+        disabled
+        className={cn('relative overflow-hidden transition-all', showLabel && 'gap-2', className)}
+        suppressHydrationWarning
+      >
+        <div className="h-[1.2rem] w-[1.2rem]" />
+      </Button>
+    );
+  }
+
   return (
     <Button
       variant="outline"

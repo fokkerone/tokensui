@@ -242,8 +242,10 @@ function ThemeToggleButton() {
   const { resolvedTheme } = useTheme();
   const { theme, setTheme, block } = usePreviewPanel();
   const [activeTheme, setActiveTheme] = useState<string | undefined>(undefined);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     setActiveTheme(theme === '' ? resolvedTheme : theme);
   }, [theme, resolvedTheme]);
 
@@ -261,6 +263,15 @@ function ThemeToggleButton() {
       },
     });
   };
+
+  // Prevent hydration mismatch - render placeholder initially, show icon after mount
+  if (!mounted) {
+    return (
+      <Button mode="icon" size="sm" variant="outline" disabled suppressHydrationWarning>
+        <div className="h-[1.2rem] w-[1.2rem]" />
+      </Button>
+    );
+  }
 
   return (
     <Button mode="icon" size="sm" variant="outline" onClick={toggleTheme}>
