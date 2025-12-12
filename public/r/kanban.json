@@ -5,10 +5,10 @@
   "dependencies": [
     "@dnd-kit/core",
     "@dnd-kit/sortable",
-    "clsx",
-    "tailwind-merge",
     "@dnd-kit/utilities",
-    "@radix-ui/react-slot"
+    "@radix-ui/react-slot",
+    "clsx",
+    "tailwind-merge"
   ],
   "files": [
     {

@@ -11,7 +11,7 @@
     "react-day-picker"
   ],
   "registryDependencies": [
-    "https://reui.io/r/calendar.json"
+    "http://localhost:3333/r/calendar.json"
   ],
   "files": [
     {

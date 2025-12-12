@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import Logo from '@/assets/svg/logo';
+import TextPressure from '@/registry/default/ui/dynamic-font';
 // export function SiteFooter() {
 //   const pathname = usePathname();
 
@@ -153,12 +155,23 @@ const SiteFooter = ({
           <div className="grid grid-cols-2 gap-8 lg:grid-cols-6">
             <div className="col-span-2 mb-8 lg:mb-0">
               <div className="flex items-center gap-2 lg:justify-start">
-                {/* <Logo url="https://shadcnblocks.com">
-                  <LogoImage src={logo.src} alt={logo.alt} title={logo.title} className="h-10 dark:invert" />
-                  <LogoText className="text-xl">{logo.title}</LogoText>
-                </Logo> */}
+                <Logo className="h-10 dark:invert" />
+                <span>
+                  <TextPressure
+                    text="Token UI"
+                    flex={true}
+                    alpha={false}
+                    stroke={false}
+                    width={false}
+                    weight={true}
+                    italic={true}
+                    textColor="#000000"
+                    strokeColor="#ff0000"
+                    minFontSize={18}
+                  />
+                </span>
               </div>
-              <p className="mt-4 font-bold">{tagline}</p>
+              <p className="mt-4 font-medium font-serif">{tagline}</p>
             </div>
             {menuItems.map((section, sectionIdx) => (
               <div key={sectionIdx}>

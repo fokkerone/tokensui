@@ -7,7 +7,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "https://reui.io/r/base-context-menu.json"
+    "http://localhost:3333/r/base-context-menu.json"
   ],
   "files": [
     {

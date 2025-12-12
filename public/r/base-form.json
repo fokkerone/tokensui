@@ -10,7 +10,7 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "https://reui.io/r/base-label.json"
+    "http://localhost:3333/r/base-label.json"
   ],
   "files": [
     {

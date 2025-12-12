@@ -13,8 +13,8 @@
     "recharts"
   ],
   "registryDependencies": [
-    "https://reui.io/r/button.json",
-    "https://reui.io/r/drawer.json"
+    "http://localhost:3333/r/button.json",
+    "http://localhost:3333/r/drawer.json"
   ],
   "files": [
     {

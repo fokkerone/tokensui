@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
+import { useTheme } from 'next-themes';
 import * as THREE from 'three';
 
 // Helper function to create aperture/hexagon logo particle positions from SVG
@@ -36,7 +37,7 @@ function createApertureLogoParticles(particleCount: number) {
   const circleRadius = 500; // Large circle
 
   ctx.beginPath();
-  ctx.arc(centerX, centerY, circleRadius, 0.0008, Math.PI * 2);
+  ctx.arc(centerX, centerY, circleRadius, 0, Math.PI * 2);
   ctx.fill();
 
   // Get pixel data
@@ -45,8 +46,8 @@ function createApertureLogoParticles(particleCount: number) {
 
   //Collect positions where logo exists
   const logoPositions: [number, number][] = [];
-  for (let y = 0; y < canvas.height; y += 3) {
-    for (let x = 0; x < canvas.width; x += 3) {
+  for (let y = 0; y < canvas.height; y += 2) {
+    for (let x = 0; x < canvas.width; x += 2) {
       const index = (y * canvas.width + x) * 4;
       const alpha = pixels[index + 3];
       if (alpha > 128) {
@@ -86,7 +87,7 @@ function createApertureLogoParticles(particleCount: number) {
 }
 
 // Magnetic Particle System Component with longer elements
-function MagneticParticles({ mousePosition }: { mousePosition: { x: number; y: number } }) {
+function MagneticParticles({ mousePosition, isDark }: { mousePosition: { x: number; y: number }; isDark: boolean }) {
   const meshRef = useRef<THREE.InstancedMesh>(null);
   const velocitiesRef = useRef<Float32Array | null>(null);
   const driftRef = useRef<Float32Array | null>(null);
@@ -117,8 +118,12 @@ function MagneticParticles({ mousePosition }: { mousePosition: { x: number; y: n
 
       // Full spectrum: Red → Orange → Yellow → Green → Cyan → Blue → Violet → Red
       const hue = normalizedAngle * 360;
-      const saturation = 0.9 + zVariation * 0.1; // High saturation for vibrant prism colors
-      const lightness = 0.5 + Math.sin(distFromCenter * 0.95) * 0.2; // Vary lightness by distance
+      // Dark mode: Higher saturation and lightness for glow effect
+      // Light mode: Very high saturation for rich, saturated colors
+      const saturation = isDark ? 0.95 + zVariation * 0.05 : 1.0;
+      const lightness = isDark
+        ? 0.6 + Math.sin(distFromCenter * 0.95) * 0.2  // Brighter for dark mode (glow)
+        : 0.5 + Math.sin(distFromCenter * 0.95) * 0.15; // Standard for light mode
 
       // Convert HSL to RGB
       const c = (1 - Math.abs(2 * lightness - 1)) * saturation;
@@ -159,15 +164,18 @@ function MagneticParticles({ mousePosition }: { mousePosition: { x: number; y: n
       b += m;
 
       // Boost brightness for more vibrant prism effect
-      r = Math.min(1, r * 1.3);
-      g = Math.min(1, g * 1.3);
-      b = Math.min(1, b * 1.3);
+      // Dark mode: Extra boost for glowing effect
+      // Light mode: Moderate boost for saturated colors
+      const boost = isDark ? 1.5 : 1.2;
+      r = Math.min(1, r * boost);
+      g = Math.min(1, g * boost);
+      b = Math.min(1, b * boost);
 
       colorsArray.push(new THREE.Color(r, g, b));
     });
 
     return { count: particles.length, originalPositions: originalPos, colors: colorsArray };
-  }, []);
+  }, [isDark]);
 
   // Initialize velocities, drift, and start positions
   useEffect(() => {
@@ -356,13 +364,13 @@ function CameraRig({ mousePosition }: { mousePosition: { x: number; y: number } 
 }
 
 // Main Scene Component
-function Scene({ mousePosition }: { mousePosition: { x: number; y: number } }) {
+function Scene({ mousePosition, isDark }: { mousePosition: { x: number; y: number }; isDark: boolean }) {
   return (
     <>
       <ambientLight intensity={0.8} />
       <pointLight position={[10, 10, 10]} intensity={0.5} />
       <pointLight position={[-10, -10, -10]} intensity={0.93} color="#8b5cf6" />
-      <MagneticParticles mousePosition={mousePosition} />
+      <MagneticParticles mousePosition={mousePosition} isDark={isDark} />
       <CameraRig mousePosition={mousePosition} />
     </>
   );
@@ -371,6 +379,13 @@ function Scene({ mousePosition }: { mousePosition: { x: number; y: number } }) {
 // Main Export Component
 export default function AntigravityScene() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const { theme, resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  // Avoid hydration mismatch
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const handleMouseMove = (event: MouseEvent) => {
@@ -384,14 +399,17 @@ export default function AntigravityScene() {
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
+  // Determine if dark mode is active
+  const isDark = mounted ? (resolvedTheme || theme) === 'dark' : false;
+
   return (
-    <div className="absolute -z.20 inset-0 w-full h-full pointer-events-none">
+    <div className="absolute -z-20 inset-0 w-full h-full pointer-events-none">
       <Canvas
         camera={{ position: [0, 0, 80], fov: 70 }}
         gl={{ antialias: true, alpha: true }}
         className="bg-transparent"
       >
-        <Scene mousePosition={mousePosition} />
+        <Scene mousePosition={mousePosition} isDark={isDark} />
       </Canvas>
     </div>
   );

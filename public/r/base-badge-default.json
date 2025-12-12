@@ -9,7 +9,7 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "https://reui.io/r/base-badge.json"
+    "http://localhost:3333/r/base-badge.json"
   ],
   "files": [
     {

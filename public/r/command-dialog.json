@@ -12,7 +12,7 @@
     "cmdk"
   ],
   "registryDependencies": [
-    "https://reui.io/r/command.json"
+    "http://localhost:3333/r/command.json"
   ],
   "files": [
     {

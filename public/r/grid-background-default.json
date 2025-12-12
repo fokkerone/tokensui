@@ -6,7 +6,7 @@
     "motion"
   ],
   "registryDependencies": [
-    "https://reui.io/r/grid-background.json"
+    "http://localhost:3333/r/grid-background.json"
   ],
   "files": [
     {

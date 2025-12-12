@@ -8,7 +8,7 @@
     "motion"
   ],
   "registryDependencies": [
-    "https://reui.io/r/github-button.json"
+    "http://localhost:3333/r/github-button.json"
   ],
   "files": [
     {

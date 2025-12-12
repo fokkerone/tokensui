@@ -10,12 +10,12 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "https://reui.io/r/badge.json",
-    "https://reui.io/r/button.json",
-    "https://reui.io/r/card.json",
-    "https://reui.io/r/dropdown-menu.json",
-    "https://reui.io/r/progress.json",
-    "https://reui.io/r/separator.json"
+    "http://localhost:3333/r/badge.json",
+    "http://localhost:3333/r/button.json",
+    "http://localhost:3333/r/card.json",
+    "http://localhost:3333/r/dropdown-menu.json",
+    "http://localhost:3333/r/progress.json",
+    "http://localhost:3333/r/separator.json"
   ],
   "files": [
     {

@@ -8,7 +8,7 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "https://reui.io/r/progress.json"
+    "http://localhost:3333/r/progress.json"
   ],
   "files": [
     {

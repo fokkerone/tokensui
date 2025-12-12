@@ -10,8 +10,8 @@
     "recharts"
   ],
   "registryDependencies": [
-    "https://reui.io/r/card.json",
-    "https://reui.io/r/chart.json"
+    "http://localhost:3333/r/card.json",
+    "http://localhost:3333/r/chart.json"
   ],
   "files": [
     {

@@ -10,8 +10,8 @@
     "motion"
   ],
   "registryDependencies": [
-    "https://reui.io/r/avatar.json",
-    "https://reui.io/r/avatar-group.json"
+    "http://localhost:3333/r/avatar.json",
+    "http://localhost:3333/r/avatar-group.json"
   ],
   "files": [
     {

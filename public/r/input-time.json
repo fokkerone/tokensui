@@ -10,8 +10,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "https://reui.io/r/datefield.json",
-    "https://reui.io/r/input.json"
+    "http://localhost:3333/r/datefield.json",
+    "http://localhost:3333/r/input.json"
   ],
   "files": [
     {

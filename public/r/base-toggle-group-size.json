@@ -9,7 +9,7 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "https://reui.io/r/base-toggle-group.json"
+    "http://localhost:3333/r/base-toggle-group.json"
   ],
   "files": [
     {

@@ -10,10 +10,10 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "https://reui.io/r/alert.json",
-    "https://reui.io/r/badge.json",
-    "https://reui.io/r/button.json",
-    "https://reui.io/r/table.json"
+    "http://localhost:3333/r/alert.json",
+    "http://localhost:3333/r/badge.json",
+    "http://localhost:3333/r/button.json",
+    "http://localhost:3333/r/table.json"
   ],
   "files": [
     {

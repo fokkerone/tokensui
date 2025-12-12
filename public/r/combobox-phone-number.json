@@ -12,11 +12,11 @@
     "cmdk"
   ],
   "registryDependencies": [
-    "https://reui.io/r/button.json",
-    "https://reui.io/r/command.json",
-    "https://reui.io/r/input.json",
-    "https://reui.io/r/popover.json",
-    "https://reui.io/r/scroll-area.json"
+    "http://localhost:3333/r/button.json",
+    "http://localhost:3333/r/command.json",
+    "http://localhost:3333/r/input.json",
+    "http://localhost:3333/r/popover.json",
+    "http://localhost:3333/r/scroll-area.json"
   ],
   "files": [
     {

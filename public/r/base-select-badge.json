@@ -11,8 +11,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "https://reui.io/r/badge.json",
-    "https://reui.io/r/base-select.json"
+    "http://localhost:3333/r/badge.json",
+    "http://localhost:3333/r/base-select.json"
   ],
   "files": [
     {

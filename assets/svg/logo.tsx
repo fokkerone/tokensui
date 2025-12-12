@@ -1,59 +1,33 @@
-import type { SVGAttributes } from 'react'
+import type { SVGAttributes } from 'react';
+import { cn } from '@/lib/utils';
 
-const Logo = (props: SVGAttributes<SVGElement>) => {
-  return (
-    <svg width='1em' height='1em' viewBox='0 0 328 329' fill='none' xmlns='http://www.w3.org/2000/svg' {...props}>
-      <rect y='0.5' width='328' height='328' rx='164' fill='black' className='dark:fill-white' />
-      <path
-        d='M165.018 72.3008V132.771C165.018 152.653 148.9 168.771 129.018 168.771H70.2288'
-        stroke='white'
-        strokeWidth='20'
-        className='dark:stroke-black'
-      />
-      <path
-        d='M166.627 265.241L166.627 204.771C166.627 184.889 182.744 168.771 202.627 168.771L261.416 168.771'
-        stroke='white'
-        strokeWidth='20'
-        className='dark:stroke-black'
-      />
-      <line
-        x1='238.136'
-        y1='98.8184'
-        x2='196.76'
-        y2='139.707'
-        stroke='white'
-        strokeWidth='20'
-        className='dark:stroke-black'
-      />
-      <line
-        x1='135.688'
-        y1='200.957'
-        x2='94.3128'
-        y2='241.845'
-        stroke='white'
-        strokeWidth='20'
-        className='dark:stroke-black'
-      />
-      <line
-        x1='133.689'
-        y1='137.524'
-        x2='92.5566'
-        y2='96.3914'
-        stroke='white'
-        strokeWidth='20'
-        className='dark:stroke-black'
-      />
-      <line
-        x1='237.679'
-        y1='241.803'
-        x2='196.547'
-        y2='200.671'
-        stroke='white'
-        strokeWidth='20'
-        className='dark:stroke-black'
-      />
-    </svg>
-  )
+interface LogoProps extends SVGAttributes<SVGElement> {
+  className?: string;
 }
 
-export default Logo
+const Logo = ({ className, ...props }: LogoProps) => {
+  return (
+    <svg
+      width="100%"
+      height="100%"
+      viewBox="0 0 345 377"
+      version="1.1"
+      xmlns="http://www.w3.org/2000/svg"
+      className={cn(`h-6 w-6 fill-neutral-900 dark:fill-neutral-100`, className)}
+    >
+      <g transform="matrix(1,0,0,1,-1730.332246,-2131)">
+        <g transform="matrix(0.5,0.866025,-0.866025,0.5,1880.036601,880.727271)">
+          <path d="M1092.372,748.267L1092.75,607.848L1218.45,535.262L1384.966,631.4L1385.048,731.573L1346.127,754.135L1346.301,653.723L1218.45,579.908L1131.721,630.348L1131.343,770.767L1092.372,748.267Z" />
+        </g>
+        <g transform="matrix(-0.5,0.866025,-0.866025,-0.5,3143.888497,1641.43258)">
+          <path d="M1350.594,612.224L1350.594,793.962L1266.962,842.247L1229.951,820.533L1311.93,773.202L1311.737,634.19L1212.873,576.953L1094.799,645.112L1094.799,602.034L1213.852,533.298L1350.594,612.224Z" />
+        </g>
+        <g transform="matrix(0.5,0.866025,0.866025,-0.5,658.014666,1650.116334)">
+          <path d="M1334.369,596.748L1224.287,532.633L1087.196,610.513L1087.346,805.571L1163.013,849.258L1201.678,826.935L1125.861,783.161L1125.861,633.365L1223.646,576.908L1334.369,641.562L1334.369,596.748Z" />
+        </g>
+      </g>
+    </svg>
+  );
+};
+
+export default Logo;

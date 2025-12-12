@@ -4,6 +4,7 @@ import * as React from 'react';
 import Image from 'next/image';
 import Link, { LinkProps } from 'next/link';
 import { useRouter } from 'next/navigation';
+import Logo from '@/assets/svg/logo';
 import { cn } from '@/registry/default/lib/utils';
 import { Button } from '@/registry/default/ui/button';
 import { Drawer, DrawerContent, DrawerTrigger } from '@/registry/default/ui/drawer';
@@ -77,15 +78,7 @@ export function MobileNav() {
       </Drawer>
 
       <Link href="/" className="flex items-center gap-2">
-        {/* <Image src="/brand/logo-icon-light.svg" alt={siteConfig.name} width={30} height={30} className="dark:hidden" />
-        <Image
-          src="/brand/logo-icon-dark.svg"
-          alt={siteConfig.name}
-          width={30}
-          height={30}
-          className="hidden dark:inline-block"
-        /> */}
-        TO/UI
+        <Logo className="size-5" />
       </Link>
     </div>
   );

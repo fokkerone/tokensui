@@ -6,7 +6,7 @@
     "motion"
   ],
   "registryDependencies": [
-    "https://reui.io/r/text-reveal.json"
+    "http://localhost:3333/r/text-reveal.json"
   ],
   "files": [
     {

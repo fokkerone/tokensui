@@ -6,7 +6,7 @@
     "motion"
   ],
   "registryDependencies": [
-    "https://reui.io/r/word-rotate.json"
+    "http://localhost:3333/r/word-rotate.json"
   ],
   "files": [
     {

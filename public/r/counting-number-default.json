@@ -6,7 +6,7 @@
     "motion"
   ],
   "registryDependencies": [
-    "https://reui.io/r/counting-number.json"
+    "http://localhost:3333/r/counting-number.json"
   ],
   "files": [
     {

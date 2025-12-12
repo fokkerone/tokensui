@@ -3,10 +3,12 @@ import path from 'path';
 
 const REGISTRY = {
   $schema: 'https://ui.shadcn.com/schema/registry.json',
-  name: 'reui',
-  homepage: 'https://reui.io',
+  name: 'toui',
+  homepage: 'https://toui.dev',
   items: [],
 };
+
+const REGISTRY_URL = process.env.NEXT_PUBLIC_SHADCN_REGISTRY_URL || '@toui';
 
 // List of dependencies to skip from being added to the dependencies array
 const SKIP_DEPENDENCIES = ['react', 'react-dom', 'next', 'lucide-react', 'class-variance-authority'];
@@ -31,13 +33,13 @@ const DEPENDENCIES_VERSION_MAP = {
 const REGISTRY_DEPENDENCIES = {
   ui: {
     'data-grid': [
-      'https://reui.io/r/data-grid-column-filter.json',
-      'https://reui.io/r/data-grid-column-header.json',
-      'https://reui.io/r/data-grid-column-visibility.json',
-      'https://reui.io/r/data-grid-pagination.json',
-      'https://reui.io/r/data-grid-table-dnd.json',
-      'https://reui.io/r/data-grid-table-dnd-rows.json',
-      'https://reui.io/r/data-grid-table.json',
+      `${REGISTRY_URL}/data-grid-column-filter.json`,
+      `${REGISTRY_URL}/data-grid-column-header.json`,
+      `${REGISTRY_URL}/data-grid-column-visibility.json`,
+      `${REGISTRY_URL}/data-grid-pagination.json`,
+      `${REGISTRY_URL}/data-grid-table-dnd.json`,
+      `${REGISTRY_URL}/data-grid-table-dnd-rows.json`,
+      `${REGISTRY_URL}/data-grid-table.json`,
     ],
     // Add other components as needed
   },
@@ -50,6 +52,8 @@ async function getFilesRecursive(dir, base = '') {
   for (const dirent of dirents) {
     const res = path.join(dir, dirent.name);
     const rel = path.join(base, dirent.name);
+    console.log('{Using} registry URL:', REGISTRY_URL);
+
     if (dirent.isDirectory()) {
       files = files.concat(await getFilesRecursive(res, rel));
     } else if (dirent.isFile() && (dirent.name.endsWith('.ts') || dirent.name.endsWith('.tsx'))) {
@@ -65,6 +69,9 @@ async function buildRegistry() {
   const pkgJsonPath = path.resolve(process.cwd(), 'package.json');
   const pkgJson = JSON.parse(await fs.readFile(pkgJsonPath, 'utf8'));
   const thirdPartyDeps = pkgJson.dependencies ? Object.keys(pkgJson.dependencies) : [];
+
+  // Map um UI-Komponenten und ihre CSS-Dateien zu speichern
+  const uiComponentCssMap = new Map();
 
   // Helper to extract 3rd-party deps from file content
   function extractThirdPartyDepsFromContent(content) {
@@ -98,7 +105,17 @@ async function buildRegistry() {
       const files = await getFilesRecursive(absFolder);
       for (const file of files) {
         const parts = file.split(path.sep).map((p) => p.replace(/\.[^/.]+$/, ''));
-        const name = type === 'registry:block' ? parts[parts.length - 1] : parts.join('-');
+
+        // Änderung 1: Wenn letzter Teil "index" ist, entferne ihn aus dem Namen
+        let name;
+        if (type === 'registry:block') {
+          name = parts[parts.length - 1];
+        } else {
+          // Entferne "index" am Ende, wenn vorhanden
+          const filteredParts = parts[parts.length - 1] === 'index' ? parts.slice(0, -1) : parts;
+          name = filteredParts.join('-');
+        }
+
         const relPath = `registry/default/${folder}/${file.replace(/\\/g, '/')}`;
         // Read file content and extract 3rd-party deps
 
@@ -113,19 +130,20 @@ async function buildRegistry() {
         // Filter out skipped dependencies
         deps = deps.filter((dep) => !SKIP_DEPENDENCIES.includes(dep));
         console.log(`[DEBUG] File: ${absFilePath}`);
-        console.log(`[DEBUG] Detected dependencies:`, deps);
+        // console.log(`[DEBUG] Detected dependencies:`, deps);
+        // console.log(`[ENVNECNVENV]- ENV`, REGISTRY_URL);
         // Scan for registry UI and component imports
         const uiImportRegex = /['"]@\/registry\/default\/ui\/([\w-]+)['"]/g;
         const compImportRegex = /['"]@\/registry\/default\/components\/([\w\/-]+)(?:\.tsx)?['"]/g;
         const uiMatches = Array.from(fileContent.matchAll(uiImportRegex));
         const compMatches = Array.from(fileContent.matchAll(compImportRegex));
-        const uiDeps = [...new Set(uiMatches.map((m) => `https://reui.io/r/${m[1].replace(/\//g, '-')}.json`))];
+        const uiDeps = [...new Set(uiMatches.map((m) => `${REGISTRY_URL}/${m[1].replace(/\//g, '-')}.json`))];
         const compDeps = [
           ...new Set(
             compMatches.map((m) => {
               // Remove subfolders, map e.g. data-grid/table-dnd to data-grid-table-dnd
               const depName = m[1].replace(/\//g, '-');
-              return `https://reui.io/r/${depName}.json`;
+              return `${REGISTRY_URL}/${depName}.json`;
             }),
           ),
         ];
@@ -142,6 +160,49 @@ async function buildRegistry() {
             },
           ],
         };
+
+        // Änderung 2 & 3: Suche nach module.css Dateien im gleichen Ordner
+        // Prüfe auf .module.css Import im Code
+        const cssImportRegex = /import\s+\w+\s+from\s+['"]\.\/([^'"]+\.module\.css)['"]/g;
+        const cssMatches = Array.from(fileContent.matchAll(cssImportRegex));
+
+        // Global für ALLE Ordner (ui, components, etc.)
+        if (cssMatches.length > 0) {
+          // Wenn die Datei in einem Unterordner ist (z.B. base-button/index.tsx)
+          const fileDir = path.dirname(file);
+
+          for (const match of cssMatches) {
+            const cssFileName = match[1];
+            const cssAbsPath = path.join(absFolder, fileDir, cssFileName);
+            const cssRelPath = `registry/default/${folder}/${fileDir}/${cssFileName}`.replace(/\\/g, '/');
+
+            // Überprüfe, ob die CSS-Datei existiert
+            try {
+              await fs.access(cssAbsPath);
+              // Füge CSS-Datei hinzu - IMMER mit type: 'registry:ui'
+              // Verwende components/{folder}/... als target (ohne @/)
+              const componentPath = `components/${folder}/${fileDir}/${cssFileName}`;
+              item.files.push({
+                path: cssRelPath,
+                type: 'registry:ui',
+                target: componentPath,
+              });
+              console.log(`[DEBUG] CSS file added: ${cssRelPath} -> type: registry:ui, target: ${componentPath}`);
+            } catch (err) {
+              console.log(`[DEBUG] CSS file not found: ${cssAbsPath}`);
+            }
+          }
+        }
+
+        // Speichere CSS-Dateien für UI-Komponenten in der Map
+        if (folder === 'ui' && cssMatches.length > 0) {
+          const cssFiles = item.files.filter((f) => f.path.endsWith('.css'));
+          if (cssFiles.length > 0) {
+            uiComponentCssMap.set(name, cssFiles);
+            console.log(`[DEBUG] Stored CSS for UI component "${name}":`, cssFiles.map((f) => f.path));
+          }
+        }
+
         // Assign registryDependencies dynamically from REGISTRY_DEPENDENCIES
         const registryDeps = REGISTRY_DEPENDENCIES[folder]?.[name];
         if (registryDeps) {
@@ -156,6 +217,44 @@ async function buildRegistry() {
     } catch (e) {
       console.error(e);
       // skip if folder doesn't exist
+    }
+  }
+
+  // Zweiter Durchlauf: Füge CSS-Dateien von importierten UI-Komponenten hinzu
+  console.log('[DEBUG] Second pass: Adding CSS files from imported UI components...');
+  for (const item of items) {
+    // Prüfe auf UI-Imports in dieser Komponente
+    const uiImportRegex = /['"]@\/registry\/default\/ui\/([\w-]+)['"]/g;
+
+    // Lese die Datei nochmal um UI-Imports zu finden
+    const mainFile = item.files[0];
+    if (mainFile && mainFile.path) {
+      try {
+        const absPath = path.join(process.cwd(), mainFile.path);
+        const content = await fs.readFile(absPath, 'utf8');
+        const uiMatches = Array.from(content.matchAll(uiImportRegex));
+
+        if (uiMatches.length > 0) {
+          const importedUiComponents = [...new Set(uiMatches.map((m) => m[1]))];
+          console.log(`[DEBUG] Component "${item.name}" imports UI components:`, importedUiComponents);
+
+          for (const uiCompName of importedUiComponents) {
+            const cssFiles = uiComponentCssMap.get(uiCompName);
+            if (cssFiles && cssFiles.length > 0) {
+              // Füge CSS-Dateien hinzu, wenn sie noch nicht vorhanden sind
+              for (const cssFile of cssFiles) {
+                const alreadyExists = item.files.some((f) => f.path === cssFile.path);
+                if (!alreadyExists) {
+                  item.files.push(cssFile);
+                  console.log(`[DEBUG] Added CSS from "${uiCompName}" to "${item.name}":`, cssFile.path);
+                }
+              }
+            }
+          }
+        }
+      } catch (err) {
+        // Fehler beim Lesen ignorieren
+      }
     }
   }
 

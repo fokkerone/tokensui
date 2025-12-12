@@ -7,7 +7,7 @@
     "tailwind-merge"
   ],
   "registryDependencies": [
-    "https://reui.io/r/skeleton.json"
+    "http://localhost:3333/r/skeleton.json"
   ],
   "files": [
     {

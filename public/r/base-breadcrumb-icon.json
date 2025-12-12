@@ -9,7 +9,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "https://reui.io/r/base-breadcrumb.json"
+    "http://localhost:3333/r/base-breadcrumb.json"
   ],
   "files": [
     {

@@ -9,7 +9,7 @@
     "react-resizable-panels"
   ],
   "registryDependencies": [
-    "https://reui.io/r/resizable.json"
+    "http://localhost:3333/r/resizable.json"
   ],
   "files": [
     {

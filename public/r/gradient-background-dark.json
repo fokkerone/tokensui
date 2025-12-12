@@ -6,7 +6,7 @@
     "motion"
   ],
   "registryDependencies": [
-    "https://reui.io/r/gradient-background.json"
+    "http://localhost:3333/r/gradient-background.json"
   ],
   "files": [
     {

@@ -10,8 +10,8 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "https://reui.io/r/checkbox.json",
-    "https://reui.io/r/label.json"
+    "http://localhost:3333/r/checkbox.json",
+    "http://localhost:3333/r/label.json"
   ],
   "files": [
     {

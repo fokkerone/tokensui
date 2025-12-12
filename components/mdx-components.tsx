@@ -22,9 +22,12 @@ export { isType } from 'contentlayer2/client';
 
 const components = (componentExamples: ComponentExamples | undefined, componentCode: ComponentCode | undefined) => ({
   ExamplePreview: ({ path, ...props }: ExamplePreviewProps) => {
+    console.log('PATH', path);
+    console.log('componentExamples', componentExamples);
     if (!componentExamples) return <></>;
 
     const example = componentExamples[path];
+
     if (!example) {
       console.warn(`No preview item found for path: ${path}`);
       return null;

@@ -10,8 +10,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "https://reui.io/r/base-autocomplete.json",
-    "https://reui.io/r/base-label.json"
+    "http://localhost:3333/r/base-autocomplete.json",
+    "http://localhost:3333/r/base-label.json"
   ],
   "files": [
     {

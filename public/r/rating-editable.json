@@ -10,8 +10,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "https://reui.io/r/alert.json",
-    "https://reui.io/r/rating.json"
+    "http://localhost:3333/r/alert.json",
+    "http://localhost:3333/r/rating.json"
   ],
   "files": [
     {

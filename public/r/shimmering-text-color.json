@@ -6,7 +6,7 @@
     "motion"
   ],
   "registryDependencies": [
-    "https://reui.io/r/shimmering-text.json"
+    "http://localhost:3333/r/shimmering-text.json"
   ],
   "files": [
     {

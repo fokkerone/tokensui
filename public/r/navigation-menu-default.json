@@ -10,7 +10,7 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "https://reui.io/r/navigation-menu.json"
+    "http://localhost:3333/r/navigation-menu.json"
   ],
   "files": [
     {

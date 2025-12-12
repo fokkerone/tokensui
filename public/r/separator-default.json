@@ -8,7 +8,7 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "https://reui.io/r/separator.json"
+    "http://localhost:3333/r/separator.json"
   ],
   "files": [
     {

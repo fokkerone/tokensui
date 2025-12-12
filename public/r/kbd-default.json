@@ -4,7 +4,7 @@
   "type": "registry:component",
   "dependencies": [],
   "registryDependencies": [
-    "https://reui.io/r/kbd.json"
+    "http://localhost:3333/r/kbd.json"
   ],
   "files": [
     {

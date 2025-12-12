@@ -9,7 +9,7 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "https://reui.io/r/badge.json"
+    "http://localhost:3333/r/badge.json"
   ],
   "files": [
     {

@@ -11,7 +11,7 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "https://reui.io/r/tree.json"
+    "http://localhost:3333/r/tree.json"
   ],
   "files": [
     {

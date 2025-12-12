@@ -3,19 +3,19 @@
   "name": "sheet-side",
   "type": "registry:component",
   "dependencies": [
+    "@radix-ui/react-direction",
     "class-variance-authority",
     "lucide-react",
     "radix-ui",
     "clsx",
-    "tailwind-merge",
-    "@radix-ui/react-direction"
+    "tailwind-merge"
   ],
   "registryDependencies": [
-    "https://reui.io/r/button.json",
-    "https://reui.io/r/input.json",
-    "https://reui.io/r/label.json",
-    "https://reui.io/r/sheet.json",
-    "https://reui.io/r/textarea.json"
+    "http://localhost:3333/r/button.json",
+    "http://localhost:3333/r/input.json",
+    "http://localhost:3333/r/label.json",
+    "http://localhost:3333/r/sheet.json",
+    "http://localhost:3333/r/textarea.json"
   ],
   "files": [
     {

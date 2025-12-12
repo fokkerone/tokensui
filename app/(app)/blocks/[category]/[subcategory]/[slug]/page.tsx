@@ -8,11 +8,11 @@ import {
   BreadcrumbList,
   BreadcrumbSeparator,
 } from '@/registry/default/ui/breadcrumb';
-import { getBlockBySlug, getPrimaryCategory, getAdjacentBlocks, getAllNavigationItems } from '@/lib/blocks';
+import { getAdjacentBlocks, getAllNavigationItems, getBlockBySlug, getPrimaryCategory } from '@/lib/blocks';
+import { BlockNavigation } from '@/components/block-navigation';
 import { BlockPreview } from '@/components/block-preview';
 import { BlocksNavMobileToggle } from '@/components/blocks-nav-mobile-toggle';
 import { BlocksNavToggle } from '@/components/blocks-nav-toggle';
-import { BlockNavigation } from '@/components/block-navigation';
 
 interface PageProps {
   params: Promise<{ category: string; subcategory: string; slug: string }>;
@@ -106,8 +106,8 @@ export default async function SingleBlockPage({ params }: PageProps) {
     <div className="container-fixed space-y-6 px-0 lg:px-6 transition-all duration-300">
       <div className="flex items-center gap-1.5 min-h-8 mb-2.5">
         <BlocksNavMobileToggle />
+        lalal
         <BlocksNavToggle />
-
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>

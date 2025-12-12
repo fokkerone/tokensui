@@ -10,7 +10,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "https://reui.io/r/alert.json"
+    "http://localhost:3333/r/alert.json"
   ],
   "files": [
     {

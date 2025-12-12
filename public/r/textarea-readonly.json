@@ -8,7 +8,7 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "https://reui.io/r/textarea.json"
+    "http://localhost:3333/r/textarea.json"
   ],
   "files": [
     {

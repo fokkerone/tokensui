@@ -10,7 +10,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "https://reui.io/r/base-toggle.json"
+    "http://localhost:3333/r/base-toggle.json"
   ],
   "files": [
     {

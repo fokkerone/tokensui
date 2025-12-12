@@ -6,18 +6,18 @@
     "@dnd-kit/core",
     "@dnd-kit/modifiers",
     "@dnd-kit/sortable",
+    "@dnd-kit/utilities",
     "@tanstack/react-table",
     "class-variance-authority",
     "lucide-react",
     "radix-ui",
     "clsx",
-    "tailwind-merge",
-    "@dnd-kit/utilities"
+    "tailwind-merge"
   ],
   "registryDependencies": [
-    "https://reui.io/r/button.json",
-    "https://reui.io/r/data-grid.json",
-    "https://reui.io/r/data-grid-table.json"
+    "http://localhost:3333/r/button.json",
+    "http://localhost:3333/r/data-grid.json",
+    "http://localhost:3333/r/data-grid-table.json"
   ],
   "files": [
     {

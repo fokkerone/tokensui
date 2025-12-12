@@ -11,9 +11,9 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "https://reui.io/r/base-breadcrumb.json",
-    "https://reui.io/r/button.json",
-    "https://reui.io/r/dropdown-menu.json"
+    "http://localhost:3333/r/base-breadcrumb.json",
+    "http://localhost:3333/r/button.json",
+    "http://localhost:3333/r/dropdown-menu.json"
   ],
   "files": [
     {

@@ -3,16 +3,16 @@
   "name": "alert-dialog-default",
   "type": "registry:component",
   "dependencies": [
+    "@radix-ui/react-direction",
     "clsx",
     "tailwind-merge",
     "class-variance-authority",
     "lucide-react",
-    "radix-ui",
-    "@radix-ui/react-direction"
+    "radix-ui"
   ],
   "registryDependencies": [
-    "https://reui.io/r/alert-dialog.json",
-    "https://reui.io/r/button.json"
+    "http://localhost:3333/r/alert-dialog.json",
+    "http://localhost:3333/r/button.json"
   ],
   "files": [
     {

@@ -9,7 +9,7 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "https://reui.io/r/base-tooltip.json"
+    "http://localhost:3333/r/base-tooltip.json"
   ],
   "files": [
     {

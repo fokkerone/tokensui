@@ -11,10 +11,10 @@
     "@tanstack/react-table"
   ],
   "registryDependencies": [
-    "https://reui.io/r/button.json",
-    "https://reui.io/r/data-grid.json",
-    "https://reui.io/r/select.json",
-    "https://reui.io/r/skeleton.json"
+    "http://localhost:3333/r/button.json",
+    "http://localhost:3333/r/data-grid.json",
+    "http://localhost:3333/r/select.json",
+    "http://localhost:3333/r/skeleton.json"
   ],
   "files": [
     {

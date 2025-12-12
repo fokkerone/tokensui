@@ -11,10 +11,10 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "https://reui.io/r/data-grid.json",
-    "https://reui.io/r/data-grid-pagination.json",
-    "https://reui.io/r/data-grid-table.json",
-    "https://reui.io/r/scroll-area.json"
+    "http://localhost:3333/r/data-grid.json",
+    "http://localhost:3333/r/data-grid-pagination.json",
+    "http://localhost:3333/r/data-grid-table.json",
+    "http://localhost:3333/r/scroll-area.json"
   ],
   "files": [
     {

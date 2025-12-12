@@ -3,16 +3,16 @@
   "name": "dropdown-menu-checkbox",
   "type": "registry:component",
   "dependencies": [
+    "@radix-ui/react-dropdown-menu",
     "class-variance-authority",
     "lucide-react",
     "radix-ui",
     "clsx",
-    "tailwind-merge",
-    "@radix-ui/react-dropdown-menu"
+    "tailwind-merge"
   ],
   "registryDependencies": [
-    "https://reui.io/r/button.json",
-    "https://reui.io/r/dropdown-menu.json"
+    "http://localhost:3333/r/button.json",
+    "http://localhost:3333/r/dropdown-menu.json"
   ],
   "files": [
     {

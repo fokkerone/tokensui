@@ -10,7 +10,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "https://reui.io/r/tabs.json"
+    "http://localhost:3333/r/tabs.json"
   ],
   "files": [
     {

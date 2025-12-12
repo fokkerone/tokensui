@@ -1,8 +1,9 @@
 import { useCallback } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import Logo from '@/assets/svg/logo';
 import { useTheme } from 'next-themes';
-//import { trackEvent } from '@/lib/analytics';
+// import { trackEvent } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 import { CommandMenu } from '@/components/command-menu';
 import { MainNav } from '@/components/main-nav';
@@ -24,8 +25,9 @@ export function SiteHeader() {
     });
   }, [theme, setTheme, startTransition]);
 
+  /*bg-background/95 backdrop-blur-sm supports-backdrop-filter:bg-background/60 dark:border-border*/
   return (
-    <header className="sticky top-0 z-50 w-full  bg-background/95 backdrop-blur-sm supports-backdrop-filter:bg-background/60 dark:border-border">
+    <header className="sticky top-0 z-50 w-full ">
       <div
         className={cn(
           'flex h-16 items-center justify-between gap-4',
@@ -36,7 +38,7 @@ export function SiteHeader() {
 
         <div className="hidden lg:flex items-center gap-3.5">
           <Link href="/" className="mr-10 font-extrabold flex items-center gap-2 text-sm">
-            TO/UI
+            <Logo />
           </Link>
           <MainNav />
         </div>

@@ -10,8 +10,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "https://reui.io/r/avatar.json",
-    "https://reui.io/r/select.json"
+    "http://localhost:3333/r/avatar.json",
+    "http://localhost:3333/r/select.json"
   ],
   "files": [
     {

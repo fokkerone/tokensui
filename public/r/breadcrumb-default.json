@@ -9,7 +9,7 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "https://reui.io/r/breadcrumb.json"
+    "http://localhost:3333/r/breadcrumb.json"
   ],
   "files": [
     {

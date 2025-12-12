@@ -3,17 +3,17 @@
   "name": "sheet-scrollable",
   "type": "registry:component",
   "dependencies": [
+    "@radix-ui/react-direction",
     "class-variance-authority",
     "lucide-react",
     "radix-ui",
     "clsx",
-    "tailwind-merge",
-    "@radix-ui/react-direction"
+    "tailwind-merge"
   ],
   "registryDependencies": [
-    "https://reui.io/r/button.json",
-    "https://reui.io/r/scroll-area.json",
-    "https://reui.io/r/sheet.json"
+    "http://localhost:3333/r/button.json",
+    "http://localhost:3333/r/scroll-area.json",
+    "http://localhost:3333/r/sheet.json"
   ],
   "files": [
     {

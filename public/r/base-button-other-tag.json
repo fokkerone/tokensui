@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-button-other-tag",
+  "type": "registry:component",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3333/r/base-button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/components/base-button/other-tag.tsx",
+      "content": "import { Button } from '@/registry/default/ui/base-button';\n\nexport default function Component() {\n  return (\n    <Button render={<div />} nativeButton={false}>\n      Button that can contain complex children\n    </Button>\n  );\n}\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "registry/default/ui/base-button/base.button.module.css",
+      "content": ".root{\n    --btn-bg: var(--color-bg-default);\n    --btn-text: var(--color-text-default);\n    --btn-border: var(--color-border-default);    \n    \n    \n    --color-bg-default: pink;\n    --primary: pink;\n}",
+      "type": "registry:ui",
+      "target": "components/ui/base-button/base.button.module.css"
+    },
+    {
+      "path": "registry/default/ui/base-button",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

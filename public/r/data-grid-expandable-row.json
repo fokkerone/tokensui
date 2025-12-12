@@ -11,13 +11,13 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "https://reui.io/r/avatar.json",
-    "https://reui.io/r/badge.json",
-    "https://reui.io/r/button.json",
-    "https://reui.io/r/data-grid.json",
-    "https://reui.io/r/data-grid-pagination.json",
-    "https://reui.io/r/data-grid-table.json",
-    "https://reui.io/r/scroll-area.json"
+    "http://localhost:3333/r/avatar.json",
+    "http://localhost:3333/r/badge.json",
+    "http://localhost:3333/r/button.json",
+    "http://localhost:3333/r/data-grid.json",
+    "http://localhost:3333/r/data-grid-pagination.json",
+    "http://localhost:3333/r/data-grid-table.json",
+    "http://localhost:3333/r/scroll-area.json"
   ],
   "files": [
     {

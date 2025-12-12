@@ -11,8 +11,8 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "https://reui.io/r/base-avatar.json",
-    "https://reui.io/r/button.json"
+    "http://localhost:3333/r/base-avatar.json",
+    "http://localhost:3333/r/button.json"
   ],
   "files": [
     {

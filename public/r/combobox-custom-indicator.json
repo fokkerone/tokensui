@@ -13,9 +13,9 @@
     "cmdk"
   ],
   "registryDependencies": [
-    "https://reui.io/r/button.json",
-    "https://reui.io/r/command.json",
-    "https://reui.io/r/popover.json"
+    "http://localhost:3333/r/button.json",
+    "http://localhost:3333/r/command.json",
+    "http://localhost:3333/r/popover.json"
   ],
   "files": [
     {

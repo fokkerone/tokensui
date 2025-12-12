@@ -226,6 +226,8 @@ function ComponentPreviewDemo() {
         setComponent(null);
 
         // Force module reload by adding timestamp to bypass cache
+
+        console.log('Loading component at path:', path);
         const ComponentModule = await import(`@/registry/default/components/${path}`);
         setComponent(() => ComponentModule.default);
       } catch (error) {

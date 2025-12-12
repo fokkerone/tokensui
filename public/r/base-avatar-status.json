@@ -9,7 +9,7 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "https://reui.io/r/base-avatar.json"
+    "http://localhost:3333/r/base-avatar.json"
   ],
   "files": [
     {

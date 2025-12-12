@@ -9,7 +9,7 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "https://reui.io/r/switch.json"
+    "http://localhost:3333/r/switch.json"
   ],
   "files": [
     {

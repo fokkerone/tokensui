@@ -8,13 +8,13 @@
     "tailwind-merge"
   ],
   "registryDependencies": [
-    "https://reui.io/r/data-grid-column-filter.json",
-    "https://reui.io/r/data-grid-column-header.json",
-    "https://reui.io/r/data-grid-column-visibility.json",
-    "https://reui.io/r/data-grid-pagination.json",
-    "https://reui.io/r/data-grid-table-dnd.json",
-    "https://reui.io/r/data-grid-table-dnd-rows.json",
-    "https://reui.io/r/data-grid-table.json"
+    "http://localhost:3333/r/data-grid-column-filter.json",
+    "http://localhost:3333/r/data-grid-column-header.json",
+    "http://localhost:3333/r/data-grid-column-visibility.json",
+    "http://localhost:3333/r/data-grid-pagination.json",
+    "http://localhost:3333/r/data-grid-table-dnd.json",
+    "http://localhost:3333/r/data-grid-table-dnd-rows.json",
+    "http://localhost:3333/r/data-grid-table.json"
   ],
   "files": [
     {

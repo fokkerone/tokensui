@@ -10,7 +10,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "https://reui.io/r/base-number-field.json"
+    "http://localhost:3333/r/base-number-field.json"
   ],
   "files": [
     {

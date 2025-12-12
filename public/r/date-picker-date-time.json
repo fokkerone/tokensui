@@ -3,20 +3,20 @@
   "name": "date-picker-date-time",
   "type": "registry:component",
   "dependencies": [
+    "@radix-ui/react-popover",
     "date-fns",
     "class-variance-authority",
     "lucide-react",
     "radix-ui",
     "clsx",
     "tailwind-merge",
-    "react-day-picker",
-    "@radix-ui/react-popover"
+    "react-day-picker"
   ],
   "registryDependencies": [
-    "https://reui.io/r/button.json",
-    "https://reui.io/r/calendar.json",
-    "https://reui.io/r/popover.json",
-    "https://reui.io/r/scroll-area.json"
+    "http://localhost:3333/r/button.json",
+    "http://localhost:3333/r/calendar.json",
+    "http://localhost:3333/r/popover.json",
+    "http://localhost:3333/r/scroll-area.json"
   ],
   "files": [
     {

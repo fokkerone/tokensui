@@ -9,11 +9,13 @@ export function CliCodeCopyButton({ name }: { name: string } & React.ComponentPr
   const { copy, copied } = useCopyToClipboard();
   const [config] = useConfig();
   const packageManager = config.packageManager || 'pnpm';
+
+  const REGISTRY = process.env.NEXT_PUBLIC_SHADCN_REGISTRY_URL || '@toui';
   const commands = {
-    pnpm: `pnpm dlx shadcn@latest add @toui/${name}`,
-    npm: `npx shadcn@latest add @toui/${name}`,
-    yarn: `npx shadcn@latest add @toui/${name}`,
-    bun: `bunx --bun shadcn@latest add @toui/${name}`,
+    pnpm: `pnpm dlx shadcn@latest add ${REGISTRY}/${name}.json`,
+    npm: `npx shadcn@latest add ${REGISTRY}/${name}.json`,
+    yarn: `npx shadcn@latest add ${REGISTRY}/${name}.json`,
+    bun: `bunx --bun shadcn@latest add ${REGISTRY}/${name}.json`,
   };
 
   return (

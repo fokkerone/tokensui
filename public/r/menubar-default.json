@@ -9,7 +9,7 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "https://reui.io/r/menubar.json"
+    "http://localhost:3333/r/menubar.json"
   ],
   "files": [
     {

@@ -81,7 +81,7 @@ export default async function DocPage({ params }: DocPageProps) {
   const doc = await getDocFromParams({ params });
 
   if (!doc) {
-    console.log('doc not found', params);
+    console.log('Document not found for params:', await params);
     notFound();
   }
 

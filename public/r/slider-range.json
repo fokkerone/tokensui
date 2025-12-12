@@ -8,7 +8,7 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "https://reui.io/r/slider.json"
+    "http://localhost:3333/r/slider.json"
   ],
   "files": [
     {

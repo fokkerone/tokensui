@@ -14,10 +14,10 @@
     "@radix-ui/react-slot"
   ],
   "registryDependencies": [
-    "https://reui.io/r/avatar.json",
-    "https://reui.io/r/badge.json",
-    "https://reui.io/r/button.json",
-    "https://reui.io/r/kanban.json"
+    "http://localhost:3333/r/avatar.json",
+    "http://localhost:3333/r/badge.json",
+    "http://localhost:3333/r/button.json",
+    "http://localhost:3333/r/kanban.json"
   ],
   "files": [
     {

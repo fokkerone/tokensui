@@ -6,7 +6,7 @@
     "motion"
   ],
   "registryDependencies": [
-    "https://reui.io/r/typing-text.json"
+    "http://localhost:3333/r/typing-text.json"
   ],
   "files": [
     {

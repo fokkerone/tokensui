@@ -9,7 +9,7 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "https://reui.io/r/toggle-group.json"
+    "http://localhost:3333/r/toggle-group.json"
   ],
   "files": [
     {

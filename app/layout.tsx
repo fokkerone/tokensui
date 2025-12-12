@@ -10,6 +10,7 @@ import { QueryProvider } from '@/providers/query-provider';
 import GoogleTag from '@/components/google-tag';
 import { ThemeProvider } from '@/components/providers';
 import '@/styles/globals.css';
+import { TwicInstall } from '@twicpics/components/react';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 const dmSerif = DM_Serif_Display({ subsets: ['latin'], weight: ['400'], variable: '--font-serif' });
@@ -153,6 +154,10 @@ export default function RootLayout({ children }: RootLayoutProps) {
           dmSerif.variable,
         )}
       >
+        <TwicInstall
+          // domain is mandatory
+          domain="https://toui-dev.twic.pics"
+        />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange enableColorScheme>
           <QueryProvider>
             <Suspense>

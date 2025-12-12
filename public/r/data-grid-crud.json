@@ -3,6 +3,7 @@
   "name": "data-grid-crud",
   "type": "registry:component",
   "dependencies": [
+    "@radix-ui/react-dropdown-menu",
     "@remixicon/react",
     "@tanstack/react-table",
     "sonner",
@@ -10,25 +11,24 @@
     "tailwind-merge",
     "class-variance-authority",
     "lucide-react",
-    "radix-ui",
-    "@radix-ui/react-dropdown-menu"
+    "radix-ui"
   ],
   "registryDependencies": [
-    "https://reui.io/r/alert.json",
-    "https://reui.io/r/avatar.json",
-    "https://reui.io/r/badge.json",
-    "https://reui.io/r/button.json",
-    "https://reui.io/r/card.json",
-    "https://reui.io/r/checkbox.json",
-    "https://reui.io/r/data-grid.json",
-    "https://reui.io/r/data-grid-column-header.json",
-    "https://reui.io/r/data-grid-pagination.json",
-    "https://reui.io/r/data-grid-table.json",
-    "https://reui.io/r/dropdown-menu.json",
-    "https://reui.io/r/input.json",
-    "https://reui.io/r/label.json",
-    "https://reui.io/r/popover.json",
-    "https://reui.io/r/scroll-area.json"
+    "http://localhost:3333/r/alert.json",
+    "http://localhost:3333/r/avatar.json",
+    "http://localhost:3333/r/badge.json",
+    "http://localhost:3333/r/button.json",
+    "http://localhost:3333/r/card.json",
+    "http://localhost:3333/r/checkbox.json",
+    "http://localhost:3333/r/data-grid.json",
+    "http://localhost:3333/r/data-grid-column-header.json",
+    "http://localhost:3333/r/data-grid-pagination.json",
+    "http://localhost:3333/r/data-grid-table.json",
+    "http://localhost:3333/r/dropdown-menu.json",
+    "http://localhost:3333/r/input.json",
+    "http://localhost:3333/r/label.json",
+    "http://localhost:3333/r/popover.json",
+    "http://localhost:3333/r/scroll-area.json"
   ],
   "files": [
     {

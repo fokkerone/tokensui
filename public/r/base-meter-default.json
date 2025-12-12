@@ -8,7 +8,7 @@
     "@base-ui-components/react"
   ],
   "registryDependencies": [
-    "https://reui.io/r/base-meter.json"
+    "http://localhost:3333/r/base-meter.json"
   ],
   "files": [
     {

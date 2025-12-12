@@ -10,9 +10,9 @@
     "tailwind-merge"
   ],
   "registryDependencies": [
-    "https://reui.io/r/button.json",
-    "https://reui.io/r/scroll-area.json",
-    "https://reui.io/r/scrollspy.json"
+    "http://localhost:3333/r/button.json",
+    "http://localhost:3333/r/scroll-area.json",
+    "http://localhost:3333/r/scrollspy.json"
   ],
   "files": [
     {

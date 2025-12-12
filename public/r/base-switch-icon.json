@@ -8,7 +8,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "https://reui.io/r/base-switch.json"
+    "http://localhost:3333/r/base-switch.json"
   ],
   "files": [
     {
