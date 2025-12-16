@@ -3,7 +3,7 @@
 import React from 'react';
 import { cn } from '@/registry/default/lib/utils';
 import { Label } from '@/registry/default/ui/base-label';
-import { useRender } from '@base-ui-components/react/use-render';
+import { useRender } from '@base-ui/react';
 import {
   Controller,
   FormProvider,

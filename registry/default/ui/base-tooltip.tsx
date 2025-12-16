@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Tooltip as TooltipPrimitive } from '@base-ui-components/react/tooltip';
+import { Tooltip as TooltipPrimitive } from '@base-ui/react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
@@ -32,8 +32,7 @@ const tooltipVariants = cva(
 );
 
 export interface TooltipContentProps
-  extends React.ComponentProps<typeof TooltipPrimitive.Popup>,
-    VariantProps<typeof tooltipVariants> {
+  extends React.ComponentProps<typeof TooltipPrimitive.Popup>, VariantProps<typeof tooltipVariants> {
   sideOffset?: TooltipPrimitive.Positioner.Props['sideOffset'];
   side?: TooltipPrimitive.Positioner.Props['side'];
   align?: TooltipPrimitive.Positioner.Props['align'];
@@ -100,8 +99,7 @@ const tooltipArrowStrokeVariants = cva('', {
 });
 
 export interface TooltipArrowProps
-  extends React.ComponentProps<typeof TooltipPrimitive.Arrow>,
-    VariantProps<typeof tooltipArrowBackgroundVariants> {}
+  extends React.ComponentProps<typeof TooltipPrimitive.Arrow>, VariantProps<typeof tooltipArrowBackgroundVariants> {}
 
 function TooltipArrow({ className, variant, ...props }: TooltipArrowProps) {
   return (

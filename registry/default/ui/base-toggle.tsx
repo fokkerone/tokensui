@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { cn } from '@/registry/default/lib/utils';
-import { Toggle as TogglePrimitive } from '@base-ui-components/react/toggle';
+import { Toggle as TogglePrimitive } from '@base-ui/react';
 import { cva, type VariantProps } from 'class-variance-authority';
 
 const toggleVariants = cva(

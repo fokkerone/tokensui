@@ -2,17 +2,29 @@
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/registry/default/ui/tabs';
 import { useConfig } from '@/hooks/use-config';
+import { useUiLibrary } from '@/providers/ui-library-provider';
 import { CliCopyButton } from '@/components/cli-copy-button';
 
 export default function CliCommands({ name }: { name: string }) {
   const [config, setConfig] = useConfig();
+  const { uiLibrary } = useUiLibrary();
   const packageManager = config.packageManager || 'pnpm';
 
+  // Adjust component name based on UI library selection
+  // For Base UI: use "base-{name}" if not already prefixed
+  // For Radix UI: use "{name}" without prefix
+  const componentName =
+    uiLibrary === 'base' && !name.startsWith('base-')
+      ? `base-${name}`
+      : uiLibrary === 'radix' && name.startsWith('base-')
+        ? name.replace('base-', '')
+        : name;
+
   const commands = {
-    pnpm: `pnpm dlx shadcn@latest add @reui/${name}`,
-    npm: `npx shadcn@latest add @reui/${name}`,
-    yarn: `npx shadcn@latest add @reui/${name}`,
-    bun: `bunx --bun shadcn@latest add @reui/${name}`,
+    pnpm: `pnpm dlx shadcn@latest add @reui/${componentName}`,
+    npm: `npx shadcn@latest add @reui/${componentName}`,
+    yarn: `npx shadcn@latest add @reui/${componentName}`,
+    bun: `bunx --bun shadcn@latest add @reui/${componentName}`,
   };
 
   return (

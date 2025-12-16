@@ -1,7 +1,6 @@
 import * as React from 'react';
 import { cn } from '@/registry/default/lib/utils';
-import { mergeProps } from '@base-ui-components/react/merge-props';
-import { useRender } from '@base-ui-components/react/use-render';
+import { mergeProps, useRender } from '@base-ui/react';
 import { ChevronRight, MoreHorizontal } from 'lucide-react';
 
 export interface BreadcrumbLinkProps extends useRender.ComponentProps<'a'> {

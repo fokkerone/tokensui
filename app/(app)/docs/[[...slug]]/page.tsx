@@ -11,9 +11,10 @@ import { resolveCode, resolveComponent } from '@/lib/docs';
 import { absoluteUrl } from '@/lib/helpers';
 import { getTableOfContents } from '@/lib/toc';
 import { DocsCopyPage } from '@/components/docs-copy-page';
-import { Mdx } from '@/components/mdx-components';
+import { DynamicMdxWrapper } from '@/components/dynamic-mdx-wrapper';
 import { DocsPager } from '@/components/pager';
 import { DashboardTableOfContents } from '@/components/toc';
+import { UiLibraryToggle } from '@/components/ui-library-toggle';
 
 interface DocPageProps {
   params: Promise<{
@@ -85,8 +86,35 @@ export default async function DocPage({ params }: DocPageProps) {
     notFound();
   }
 
-  const examples = await resolveComponent(doc.slugAsParams);
-  const code = await resolveCode(doc.slugAsParams);
+  // Extract component name from slug (e.g., "base-button" -> "button")
+  const componentName = doc.slugAsParams.split('/').pop() || '';
+  const isBaseComponent = componentName.startsWith('base-');
+  const baseComponentName = isBaseComponent ? componentName : `base-${componentName}`;
+  const radixComponentName = isBaseComponent ? componentName.replace('base-', '') : componentName;
+
+  // Load both Base UI and Radix UI versions if this is a component doc
+  let baseExamples, radixExamples, baseCode, radixCode;
+
+  if (doc.component) {
+    try {
+      baseExamples = await resolveComponent(baseComponentName);
+      baseCode = await resolveCode(baseComponentName);
+    } catch (error) {
+      console.log(`Base UI version not found for ${baseComponentName}`);
+    }
+
+    try {
+      radixExamples = await resolveComponent(radixComponentName);
+      radixCode = await resolveCode(radixComponentName);
+    } catch (error) {
+      console.log(`Radix UI version not found for ${radixComponentName}`);
+    }
+  } else {
+    // For non-component docs, just load the default version
+    baseExamples = await resolveComponent(doc.slugAsParams);
+    baseCode = await resolveCode(doc.slugAsParams);
+  }
+
   const toc = await getTableOfContents(doc.body.raw);
 
   return (
@@ -101,10 +129,13 @@ export default async function DocPage({ params }: DocPageProps) {
               <h1 className={cn('text-3xl font-semibold tracking-tight text-foreground')}>{doc.title}</h1>
             </div>
 
-            <DocsCopyPage
-              page={doc.body.raw}
-              url={doc.slug === '/docs' || doc.slug === '/docs/' ? '/docs/index' : doc.slug}
-            />
+            <div className="flex items-center gap-2.5">
+              {doc.component && <UiLibraryToggle />}
+              <DocsCopyPage
+                page={doc.body.raw}
+                url={doc.slug === '/docs' || doc.slug === '/docs/' ? '/docs/index' : doc.slug}
+              />
+            </div>
           </div>
           <div className="space-y-2">
             {doc.description && (
@@ -137,7 +168,14 @@ export default async function DocPage({ params }: DocPageProps) {
           </div>
         ) : null}
         <div className="pb-12 pt-8">
-          <Mdx code={doc.body.code} componentExamples={examples} componentCode={code} />
+          <DynamicMdxWrapper
+            code={doc.body.code}
+            baseExamples={baseExamples}
+            radixExamples={radixExamples}
+            baseCode={baseCode}
+            radixCode={radixCode}
+            componentName={componentName}
+          />
         </div>
 
         <DocsPager doc={doc} />

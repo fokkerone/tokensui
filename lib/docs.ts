@@ -8,7 +8,8 @@ export async function resolveComponent(name: string): Promise<ComponentExamples>
       assert: { type: 'json' },
     });
 
-    return cacheData as ComponentExamples;
+    // Extract data from module object and create a plain object
+    return JSON.parse(JSON.stringify(cacheData.default || cacheData)) as ComponentExamples;
   } catch (error: unknown) {
     const err = error as NodeJS.ErrnoException;
     if (err.code === 'MODULE_NOT_FOUND') {
@@ -46,7 +47,9 @@ export async function resolveCode(name: string): Promise<ComponentCode> {
 
     // Merge the main component data into the result
     // Use .default since dynamic import returns a module object
-    Object.assign(result, cacheData as ComponentCode);
+    // Extract plain object from module
+    const plainData = JSON.parse(JSON.stringify(cacheData.default || cacheData));
+    Object.assign(result, plainData);
 
     // Check if the component has related components in the map
     const relatedComponents = relatedComponentsMap[name.toLowerCase()];
@@ -56,8 +59,9 @@ export async function resolveCode(name: string): Promise<ComponentCode> {
           const relatedCacheData = await import(`@/registry/.cache/default/ui/${component}.json`, {
             assert: { type: 'json' },
           });
-          // Merge related component data
-          Object.assign(result, relatedCacheData as ComponentCode);
+          // Extract plain object from module
+          const plainRelatedData = JSON.parse(JSON.stringify(relatedCacheData.default || relatedCacheData));
+          Object.assign(result, plainRelatedData);
         } catch (error: unknown) {
           const err = error as NodeJS.ErrnoException;
           if (err.code === 'MODULE_NOT_FOUND') {

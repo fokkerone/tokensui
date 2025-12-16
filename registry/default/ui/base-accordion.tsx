@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { cn } from '@/registry/default/lib/utils';
-import { Accordion } from '@base-ui-components/react/accordion';
+import { Accordion } from '@base-ui/react/accordion';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { ChevronDown, Plus } from 'lucide-react';
 
@@ -97,8 +97,7 @@ const AccordionContext = React.createContext<AccordionContextType>({
 
 // Base UI Accordion Root
 interface AccordionRootProps
-  extends React.ComponentProps<typeof Accordion.Root>,
-    VariantProps<typeof accordionRootVariants> {
+  extends React.ComponentProps<typeof Accordion.Root>, VariantProps<typeof accordionRootVariants> {
   indicator?: 'arrow' | 'plus' | 'none';
 }
 

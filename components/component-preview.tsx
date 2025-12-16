@@ -9,6 +9,7 @@ import { DirectionProvider } from '@radix-ui/react-direction';
 import { Check, Copy, LoaderCircleIcon, Moon, RotateCw, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { trackCodeCopy, trackDirectionChange, trackViewChange } from '@/lib/analytics';
+import { useUiLibrary } from '@/providers/ui-library-provider';
 import { CliCodeCopyButton } from './cli-code-copy-button';
 import { OpenInV0Button } from './open-in-v0-button';
 
@@ -219,20 +220,25 @@ function ComponentPreviewDemo() {
   const [Component, setComponent] = useState<React.ComponentType | null>(null);
 
   // Load the component dynamically
+  const { uiLibrary } = useUiLibrary();
+
   useEffect(() => {
     const loadComponent = async () => {
       try {
         // Clear the component first to show loading state
         setComponent(null);
 
-        // Force module reload by adding timestamp to bypass cache
+        // Adjust path based on UI library
+        // For Base UI: button/default → base-button/default
+        // For Radix UI: button/default → button/default (unchanged)
+        const componentPath =
+          uiLibrary === 'base' && !path.startsWith('base-') ? path.replace(/^([^/]+)/, 'base-$1') : path;
 
-        console.log('Loading component at path:', path);
-        const ComponentModule = await import(`@/registry/default/components/${path}`);
+        const ComponentModule = await import(`@/registry/default/components/${componentPath}`);
         setComponent(() => ComponentModule.default);
       } catch (error) {
         console.error(`Failed to load component at path: ${path}`, error);
-        // Fallback: try loading without timestamp
+        // Fallback: try loading the original path
         try {
           const ComponentModule = await import(`@/registry/default/components/${path}`);
           setComponent(() => ComponentModule.default);
@@ -243,7 +249,7 @@ function ComponentPreviewDemo() {
     };
 
     loadComponent();
-  }, [path, reloadKey]); // reloadKey dependency will trigger reload
+  }, [path, reloadKey, uiLibrary]); // reloadKey and uiLibrary dependencies will trigger reload
 
   if (view !== 'preview') return null; // Return null if not in preview mode
 

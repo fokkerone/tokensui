@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { cn } from '@/registry/default/lib/utils';
-import { Collapsible as BaseCollapsible } from '@base-ui-components/react/collapsible';
+import { Collapsible as BaseCollapsible } from '@base-ui/react';
 
 function Collapsible({ ...props }: React.ComponentProps<typeof BaseCollapsible.Root>) {
   return <BaseCollapsible.Root data-slot="collapsible" {...props} />;

@@ -6,6 +6,7 @@ import { Toaster } from '@/registry/default/ui/sonner';
 import { NuqsAdapter } from 'nuqs/adapters/next/app';
 import { META_THEME_COLORS, siteConfig } from '@/config/site';
 import { QueryProvider } from '@/providers/query-provider';
+import { UiLibraryProvider } from '@/providers/ui-library-provider';
 // import { Analytics } from '@/components/analytics';
 import GoogleTag from '@/components/google-tag';
 import { ThemeProvider } from '@/components/providers';
@@ -159,14 +160,16 @@ export default function RootLayout({ children }: RootLayoutProps) {
           domain="https://toui-dev.twic.pics"
         />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange enableColorScheme>
-          <QueryProvider>
-            <Suspense>
-              <NuqsAdapter>{children}</NuqsAdapter>
-              {/* <Analytics /> */}
-              <GoogleTag GA_ID={process.env.NEXT_PUBLIC_GA_ID} initialConsent="denied" />
-              <Toaster />
-            </Suspense>
-          </QueryProvider>
+          <UiLibraryProvider>
+            <QueryProvider>
+              <Suspense>
+                <NuqsAdapter>{children}</NuqsAdapter>
+                {/* <Analytics /> */}
+                <GoogleTag GA_ID={process.env.NEXT_PUBLIC_GA_ID} initialConsent="denied" />
+                <Toaster />
+              </Suspense>
+            </QueryProvider>
+          </UiLibraryProvider>
         </ThemeProvider>
       </body>
     </html>

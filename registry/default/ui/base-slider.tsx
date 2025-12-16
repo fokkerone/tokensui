@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { cn } from '@/registry/default/lib/utils';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/registry/default/ui/base-tooltip';
-import { Slider as SliderPrimitive } from '@base-ui-components/react/slider';
+import { Slider as SliderPrimitive } from '@base-ui/react';
 
 function Slider({
   className,

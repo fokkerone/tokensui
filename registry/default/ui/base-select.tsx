@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { isValidElement, ReactNode } from 'react';
-import { Select as SelectPrimitive } from '@base-ui-components/react/select';
+import { Select as SelectPrimitive } from '@base-ui/react';
 import { cva, VariantProps } from 'class-variance-authority';
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -146,8 +146,7 @@ const selectTriggerVariants = cva(
 );
 
 export interface SelectTriggerProps
-  extends React.ComponentProps<typeof SelectPrimitive.Trigger>,
-    VariantProps<typeof selectTriggerVariants> {}
+  extends React.ComponentProps<typeof SelectPrimitive.Trigger>, VariantProps<typeof selectTriggerVariants> {}
 
 function SelectTrigger({ className, children, size, ...props }: SelectTriggerProps) {
   const { icon } = React.useContext(SelectContext);

@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { cn } from '@/registry/default/lib/utils';
-import { Meter as BaseMeter } from '@base-ui-components/react/meter';
+import { Meter as BaseMeter } from '@base-ui/react';
 
 function Meter({ className, children, ...props }: React.ComponentProps<typeof BaseMeter.Root>) {
   return (

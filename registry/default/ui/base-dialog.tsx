@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { cn } from '@/registry/default/lib/utils';
 import { buttonVariants } from '@/registry/default/ui/base-button';
-import { Dialog as DialogPrimitive } from '@base-ui-components/react/dialog';
+import { Dialog as DialogPrimitive } from '@base-ui/react';
 import { X } from 'lucide-react';
 
 function Dialog({ ...props }: React.ComponentProps<typeof DialogPrimitive.Root>) {

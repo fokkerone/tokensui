@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { ButtonProps, buttonVariants } from '@/registry/default/ui/base-button';
-import { Toolbar as BaseToolbar } from '@base-ui-components/react/toolbar';
+import { Toolbar as BaseToolbar } from '@base-ui/react';
 import { cn } from '@/lib/utils';
 
 function Toolbar({ className, ...props }: React.ComponentProps<typeof BaseToolbar.Root>) {

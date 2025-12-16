@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { ScrollArea as ScrollAreaPrimitive } from '@base-ui-components/react/scroll-area';
+import { ScrollArea as ScrollAreaPrimitive } from '@base-ui/react';
 import { cn } from '@/lib/utils';
 
 function ScrollArea({ className, children, ...props }: React.ComponentProps<typeof ScrollAreaPrimitive.Root>) {

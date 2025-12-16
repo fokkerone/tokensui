@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { cn } from '@/registry/default/lib/utils';
-import { Autocomplete as AutocompletePrimitive } from '@base-ui-components/react/autocomplete';
+import { Autocomplete as AutocompletePrimitive } from '@base-ui/react/autocomplete';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { X } from 'lucide-react';
 

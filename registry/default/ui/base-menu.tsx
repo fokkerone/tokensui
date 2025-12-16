@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { cn } from '@/registry/default/lib/utils';
-import { Menu as MenuPrimitive } from '@base-ui-components/react/menu';
+import { Menu as MenuPrimitive } from '@base-ui/react';
 import { Check, ChevronRight, Circle } from 'lucide-react';
 
 // Root - Groups all parts of the menu

@@ -4,18 +4,25 @@ import { Check } from 'lucide-react';
 import { trackBlockCliCopy } from '@/lib/analytics';
 import { useConfig } from '@/hooks/use-config';
 import { useCopyToClipboard } from '@/hooks/use-copy-to-clipboard';
+import { useUiLibrary } from '@/providers/ui-library-provider';
 
 export function CliCodeCopyButton({ name }: { name: string } & React.ComponentProps<typeof Button>) {
   const { copy, copied } = useCopyToClipboard();
   const [config] = useConfig();
+  const { uiLibrary } = useUiLibrary();
   const packageManager = config.packageManager || 'pnpm';
+
+  // Adjust component name based on UI library
+  // For Base UI: button-default → base-button-default
+  // For Radix UI: button-default → button-default (unchanged)
+  const componentName = uiLibrary === 'base' && !name.startsWith('base-') ? `base-${name}` : name;
 
   const REGISTRY = process.env.NEXT_PUBLIC_SHADCN_REGISTRY_URL || '@toui';
   const commands = {
-    pnpm: `pnpm dlx shadcn@latest add ${REGISTRY}/${name}.json`,
-    npm: `npx shadcn@latest add ${REGISTRY}/${name}.json`,
-    yarn: `npx shadcn@latest add ${REGISTRY}/${name}.json`,
-    bun: `bunx --bun shadcn@latest add ${REGISTRY}/${name}.json`,
+    pnpm: `pnpm dlx shadcn@latest add ${REGISTRY}/${componentName}.json`,
+    npm: `npx shadcn@latest add ${REGISTRY}/${componentName}.json`,
+    yarn: `npx shadcn@latest add ${REGISTRY}/${componentName}.json`,
+    bun: `bunx --bun shadcn@latest add ${REGISTRY}/${componentName}.json`,
   };
 
   return (

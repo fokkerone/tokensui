@@ -2,8 +2,7 @@
 
 import * as React from 'react';
 import { cn } from '@/registry/default/lib/utils';
-import { Radio as RadioPrimitive } from '@base-ui-components/react/radio';
-import { RadioGroup as RadioGroupPrimitive } from '@base-ui-components/react/radio-group';
+import { RadioGroup as RadioGroupPrimitive, Radio as RadioPrimitive } from '@base-ui/react';
 import { cva, VariantProps } from 'class-variance-authority';
 import { CircleIcon } from 'lucide-react';
 

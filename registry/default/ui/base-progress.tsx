@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { cn } from '@/registry/default/lib/utils';
-import { Progress as BaseProgress } from '@base-ui-components/react/progress';
+import { Progress as BaseProgress } from '@base-ui/react';
 
 function Progress({ className, children, ...props }: React.ComponentProps<typeof BaseProgress.Root>) {
   return (

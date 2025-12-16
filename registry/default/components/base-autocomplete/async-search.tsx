@@ -13,7 +13,7 @@ import {
 } from '@/registry/default/ui/base-autocomplete';
 import { Avatar, AvatarFallback, AvatarImage } from '@/registry/default/ui/base-avatar';
 import { Label } from '@/registry/default/ui/base-label';
-import { Autocomplete as BaseAutocomplete } from '@base-ui-components/react/autocomplete';
+import { Autocomplete as BaseAutocomplete } from '@base-ui/react';
 import { LoaderCircle } from 'lucide-react';
 
 export default function AsyncSearchExample() {

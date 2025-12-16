@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { cn } from '@/registry/default/lib/utils';
-import { Avatar } from '@base-ui-components/react/avatar';
+import { Avatar } from '@base-ui/react';
 import { cva, VariantProps } from 'class-variance-authority';
 
 const avatarStatusVariants = cva('flex items-center rounded-full size-2 border-2 border-background', {

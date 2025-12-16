@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { cn } from '@/registry/default/lib/utils';
-import { NumberField as NumberFieldPrimitive } from '@base-ui-components/react/number-field';
+import { NumberField as NumberFieldPrimitive } from '@base-ui/react';
 import { cva, VariantProps } from 'class-variance-authority';
 import { MinusIcon, MoveHorizontalIcon, PlusIcon } from 'lucide-react';
 
