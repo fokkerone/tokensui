@@ -1,6 +1,6 @@
 'use client';
 
-import { ProgressCircle } from '@/registry/default/ui/progress';
+import { ProgressCircle } from '@/registry/default/ui/progress/radix';
 
 export default function ProgressSpinnerDemo() {
   return (

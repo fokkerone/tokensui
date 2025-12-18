@@ -13,7 +13,7 @@ import {
   CardTitle,
   CardToolbar,
 } from '@/registry/default/ui/card';
-import { ScrollArea } from '@/registry/default/ui/scroll-area';
+import { ScrollArea } from '@/registry/default/ui/scroll-area/radix';
 import { Settings } from 'lucide-react';
 
 // User data

@@ -1,4 +1,4 @@
-import { Button } from '@/registry/default/ui/base-button';
+import { Button } from '@/registry/default/ui/button/base';
 import { Input, InputWrapper } from '@/registry/default/ui/base-input';
 import { Euro, TicketPercent, User, X } from 'lucide-react';
 

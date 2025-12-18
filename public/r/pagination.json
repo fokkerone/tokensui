@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "pagination",
-  "type": "registry:ui",
   "dependencies": [
     "clsx",
     "tailwind-merge",
@@ -19,5 +18,6 @@
       "type": "registry:lib",
       "target": ""
     }
-  ]
+  ],
+  "type": "registry:ui"
 }

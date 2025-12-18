@@ -1,4 +1,4 @@
-import { Button } from '@/registry/default/ui/button';
+import { Button } from '@/registry/default/ui/button/radix';
 import { Mail, Settings, User, X } from 'lucide-react';
 
 export default function ButtonDemo() {

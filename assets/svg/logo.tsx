@@ -13,7 +13,7 @@ const Logo = ({ className, ...props }: LogoProps) => {
       viewBox="0 0 345 377"
       version="1.1"
       xmlns="http://www.w3.org/2000/svg"
-      className={cn(`h-6 w-6 fill-neutral-900 dark:fill-neutral-100`, className)}
+      className={cn(`h-7 w-7 fill-neutral-900 dark:fill-neutral-100`, className)}
     >
       <g transform="matrix(1,0,0,1,-1730.332246,-2131)">
         <g transform="matrix(0.5,0.866025,-0.866025,0.5,1880.036601,880.727271)">

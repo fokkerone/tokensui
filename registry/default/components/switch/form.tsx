@@ -11,7 +11,7 @@ import {
   FormLabel,
   FormMessage,
 } from '@/registry/default/ui/form';
-import { Switch } from '@/registry/default/ui/switch';
+import { Switch } from '@/registry/default/ui/switch/radix';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { RiCheckboxCircleFill } from '@remixicon/react';
 import { useForm } from 'react-hook-form';

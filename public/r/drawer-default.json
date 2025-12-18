@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "drawer-default",
-  "type": "registry:component",
   "dependencies": [
     "recharts@2.15.1",
     "class-variance-authority",
@@ -40,5 +39,6 @@
       "type": "registry:lib",
       "target": ""
     }
-  ]
+  ],
+  "type": "registry:component"
 }

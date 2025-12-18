@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "kbd-default",
-  "type": "registry:component",
   "dependencies": [],
   "registryDependencies": [
     "http://localhost:3333/r/kbd.json"
@@ -18,5 +17,6 @@
       "type": "registry:ui",
       "target": ""
     }
-  ]
+  ],
+  "type": "registry:component"
 }

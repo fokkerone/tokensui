@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { Progress } from '@/registry/default/ui/progress';
+import { Progress } from '@/registry/default/ui/progress/radix';
 
 export default function Component() {
   const [progress, setProgress] = React.useState(13);

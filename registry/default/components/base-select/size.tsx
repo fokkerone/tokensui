@@ -1,12 +1,5 @@
 import { useState } from 'react';
-import {
-  Select,
-  SelectClear,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/registry/default/ui/base-select';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/registry/default/ui/base-select';
 
 const items = [
   {
@@ -47,7 +40,7 @@ export default function BaseSelectSizeDemo() {
       <Select value={smValue} onValueChange={(value) => setSmValue(value as string | null)}>
         <SelectTrigger size="sm" className="w-60">
           <SelectValue>{renderSmValue}</SelectValue>
-          {smValue && <SelectClear onClick={() => setSmValue(null)} />}
+          {/* {smValue && <SelectClear onClick={() => setSmValue(null)} />} */}
         </SelectTrigger>
         <SelectContent>
           {items.map((item) => (

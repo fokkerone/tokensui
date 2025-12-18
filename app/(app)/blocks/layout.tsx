@@ -13,9 +13,8 @@ export default function BlocksLayout({ children }: { children: React.ReactNode }
             <BlocksNav />
           </div>
         </div>
-        <main className="flex-1 border-l border-border">
+        <main className="flex-1">
           <div className="container-fluid py-5">{children}</div>
-
           <BlocksSuggestion />
         </main>
       </div>

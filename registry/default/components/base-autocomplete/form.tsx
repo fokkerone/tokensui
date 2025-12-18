@@ -9,7 +9,7 @@ import {
   AutocompleteItem,
   AutocompleteList,
 } from '@/registry/default/ui/base-autocomplete';
-import { Button } from '@/registry/default/ui/base-button';
+import { Button } from '@/registry/default/ui/button/base';
 import {
   Form,
   FormControl,

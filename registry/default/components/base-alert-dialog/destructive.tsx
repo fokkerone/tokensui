@@ -9,7 +9,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/registry/default/ui/base-alert-dialog';
-import { Button } from '@/registry/default/ui/base-button';
+import { Button } from '@/registry/default/ui/button/base';
 
 export default function BaseAlertDialogDestructive() {
   return (

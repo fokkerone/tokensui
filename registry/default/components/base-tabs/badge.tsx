@@ -1,4 +1,4 @@
-import { Badge } from '@/registry/default/ui/base-badge';
+import { Badge } from '@/registry/default/ui/badge/base';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/registry/default/ui/base-tabs';
 import { Bell, UserRound } from 'lucide-react';
 

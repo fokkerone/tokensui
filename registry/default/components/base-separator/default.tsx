@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Separator } from '@/registry/default/ui/base-separator';
+import { Separator } from '@/registry/default/ui/separator/base';
 
 export default function SeparatorDemo() {
   return (

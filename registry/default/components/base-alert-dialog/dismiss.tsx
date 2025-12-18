@@ -6,7 +6,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/registry/default/ui/base-alert-dialog';
-import { Button } from '@/registry/default/ui/base-button';
+import { Button } from '@/registry/default/ui/button/base';
 import { Bell } from 'lucide-react';
 
 export default function BaseAlertDialogDismiss() {

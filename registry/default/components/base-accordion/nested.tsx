@@ -4,7 +4,7 @@ import {
   AccordionItem,
   AccordionPanel,
   AccordionTrigger,
-} from '@/registry/default/ui/base-accordion';
+} from '@/registry/default/ui/accordion/base';
 
 export default function Component() {
   return (

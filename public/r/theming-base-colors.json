@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "theming-base-colors",
-  "type": "registry:component",
   "dependencies": [
     "clsx",
     "tailwind-merge"
@@ -19,5 +18,6 @@
       "type": "registry:lib",
       "target": ""
     }
-  ]
+  ],
+  "type": "registry:component"
 }

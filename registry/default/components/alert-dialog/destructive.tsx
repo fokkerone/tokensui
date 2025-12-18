@@ -8,7 +8,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from '@/registry/default/ui/alert-dialog';
+} from '@/registry/default/ui/alert-dialog/radix';
 import { Button } from '@/registry/default/ui/button';
 import { useDirection } from '@radix-ui/react-direction';
 

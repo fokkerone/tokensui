@@ -4,7 +4,7 @@ import { useId } from 'react';
 import { useSliderInput } from '@/registry/default/hooks/use-slider-input';
 import { Input } from '@/registry/default/ui/input';
 import { Label } from '@/registry/default/ui/label';
-import { Slider, SliderThumb } from '@/registry/default/ui/slider';
+import { Slider, SliderThumb } from '@/registry/default/ui/slider/radix';
 
 const items = [
   { id: 1, price: 80 },

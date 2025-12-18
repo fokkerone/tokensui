@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "data-grid-column-visibility",
-  "type": "registry:ui",
   "dependencies": [
     "@tanstack/react-table",
     "clsx",
@@ -30,5 +29,6 @@
       "type": "registry:lib",
       "target": ""
     }
-  ]
+  ],
+  "type": "registry:ui"
 }

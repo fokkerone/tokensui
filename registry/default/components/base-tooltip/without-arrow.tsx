@@ -1,4 +1,4 @@
-import { Button } from '@/registry/default/ui/base-button';
+import { Button } from '@/registry/default/ui/button/base';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/registry/default/ui/base-tooltip';
 
 export default function BaseTooltipWithoutArrowDemo() {

@@ -5,7 +5,7 @@ import { cn } from '@/registry/default/lib/utils';
 import { Badge } from '@/registry/default/ui/badge';
 import { Button } from '@/registry/default/ui/button';
 import { Card, CardContent, CardHeader, CardHeading, CardToolbar } from '@/registry/default/ui/card';
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/registry/default/ui/collapsible';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/registry/default/ui/collapsible/radix';
 import { ArrowDown, ArrowUp, ChevronDown, ChevronUp } from 'lucide-react';
 
 export default function CollapsibleDemo() {

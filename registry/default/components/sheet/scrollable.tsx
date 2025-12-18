@@ -10,7 +10,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from '@/registry/default/ui/sheet';
+} from '@/registry/default/ui/sheet/radix';
 import { useDirection } from '@radix-ui/react-direction';
 
 export default function DemoSheet() {

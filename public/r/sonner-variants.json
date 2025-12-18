@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "sonner-variants",
-  "type": "registry:component",
   "dependencies": [
     "@remixicon/react",
     "sonner",
@@ -39,5 +38,6 @@
       "type": "registry:lib",
       "target": ""
     }
-  ]
+  ],
+  "type": "registry:component"
 }

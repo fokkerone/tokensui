@@ -74,9 +74,9 @@ export function CommandMenu({ ...props }: DialogProps) {
     <>
       <Button
         variant="outline"
-        mode="input"
-        size="sm"
-        className={cn('h-8 relative py-0 pl-2 sm:pr-12 sm:w-40 xl:w-48')}
+        size="md"
+        mode="icon"
+        className={cn('h-8 relative py-0 pl-2 ')}
         onClick={() => {
           setOpen(true);
           trackEvent({
@@ -91,11 +91,6 @@ export function CommandMenu({ ...props }: DialogProps) {
         {...props}
       >
         <Search />
-        <span className="hidden lg:inline-flex text-muted-foreground">Search...</span>
-        <span className="inline-flex lg:hidden text-muted-foreground">Search...</span>
-        <kbd className="pointer-events-none absolute right-[5px] top-1/2 -translate-y-1/2 hidden h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium opacity-100 sm:flex">
-          /
-        </kbd>
       </Button>
       <CommandDialog
         open={open}

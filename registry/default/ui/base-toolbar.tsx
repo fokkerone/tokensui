@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { ButtonProps, buttonVariants } from '@/registry/default/ui/base-button';
+import { ButtonProps, buttonVariants } from '@/registry/default/ui/button/base';
 import { Toolbar as BaseToolbar } from '@base-ui/react';
 import { cn } from '@/lib/utils';
 

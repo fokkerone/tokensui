@@ -1,11 +1,10 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "base-progress copy",
-  "type": "registry:ui",
   "dependencies": [
-    "@base-ui-components/react",
     "clsx",
-    "tailwind-merge"
+    "tailwind-merge",
+    "@base-ui-components/react"
   ],
   "files": [
     {
@@ -19,5 +18,6 @@
       "type": "registry:lib",
       "target": ""
     }
-  ]
+  ],
+  "type": "registry:ui"
 }

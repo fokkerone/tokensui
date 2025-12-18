@@ -1,7 +1,7 @@
 'use client';
 
 import { useId } from 'react';
-import { Checkbox } from '@/registry/default/ui/checkbox';
+import { Checkbox } from '@/registry/default/ui/checkbox/radix';
 import { Label } from '@/registry/default/ui/label';
 
 export default function CheckboxDemo() {

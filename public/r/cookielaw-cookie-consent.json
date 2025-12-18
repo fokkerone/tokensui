@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "cookielaw-cookie-consent",
-  "type": "registry:component",
   "dependencies": [
     "usehooks-ts",
     "class-variance-authority",
@@ -23,5 +22,6 @@
       "type": "registry:ui",
       "target": ""
     }
-  ]
+  ],
+  "type": "registry:component"
 }

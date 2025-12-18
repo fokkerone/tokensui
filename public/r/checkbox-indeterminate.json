@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "checkbox-indeterminate",
-  "type": "registry:component",
   "dependencies": [
     "clsx",
     "tailwind-merge",
@@ -10,17 +9,17 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "http://localhost:3333/r/checkbox.json",
+    "http://localhost:3333/r/checkbox-radix.json",
     "http://localhost:3333/r/label.json"
   ],
   "files": [
     {
       "path": "registry/default/components/checkbox/indeterminate.tsx",
-      "content": "'use client';\n\nimport { useId, useState } from 'react';\nimport { Checkbox } from '@/registry/default/ui/checkbox';\nimport { Label } from '@/registry/default/ui/label';\n\nexport default function CheckboxDemo() {\n  const id = useId();\n  const [checked, setChecked] = useState<'indeterminate' | boolean>('indeterminate');\n\n  return (\n    <div className=\"flex items-center space-x-2\">\n      <Checkbox id={id} checked={checked} onCheckedChange={setChecked} />\n      <Label htmlFor={id}>Indeterminate state</Label>\n    </div>\n  );\n}\n",
+      "content": "'use client';\n\nimport { useId, useState } from 'react';\nimport { Checkbox } from '@/registry/default/ui/checkbox/radix';\nimport { Label } from '@/registry/default/ui/label';\n\nexport default function CheckboxDemo() {\n  const id = useId();\n  const [checked, setChecked] = useState<'indeterminate' | boolean>('indeterminate');\n\n  return (\n    <div className=\"flex items-center space-x-2\">\n      <Checkbox id={id} checked={checked} onCheckedChange={setChecked} />\n      <Label htmlFor={id}>Indeterminate state</Label>\n    </div>\n  );\n}\n",
       "type": "registry:component"
     },
     {
-      "path": "registry/default/ui/checkbox.tsx",
+      "path": "registry/default/ui/checkbox/radix.tsx",
       "content": "'use client';\n\nimport * as React from 'react';\nimport { cn } from '@/registry/default/lib/utils';\nimport { cva, VariantProps } from 'class-variance-authority';\nimport { Check, Minus } from 'lucide-react';\nimport { Checkbox as CheckboxPrimitive } from 'radix-ui';\n\n// Define the variants for the Checkbox using cva.\nconst checkboxVariants = cva(\n  `\n    group peer bg-background shrink-0 rounded-md border border-input ring-offset-background focus-visible:outline-none \n    focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 \n    aria-invalid:border-destructive/60 aria-invalid:ring-destructive/10 dark:aria-invalid:border-destructive dark:aria-invalid:ring-destructive/20\n    [[data-invalid=true]_&]:border-destructive/60 [[data-invalid=true]_&]:ring-destructive/10  dark:[[data-invalid=true]_&]:border-destructive dark:[[data-invalid=true]_&]:ring-destructive/20,\n    data-[state=checked]:bg-primary data-[state=checked]:border-primary data-[state=checked]:text-primary-foreground data-[state=indeterminate]:bg-primary data-[state=indeterminate]:border-primary data-[state=indeterminate]:text-primary-foreground\n    `,\n  {\n    variants: {\n      size: {\n        sm: 'size-4.5 [&_svg]:size-3',\n        md: 'size-5 [&_svg]:size-3.5',\n        lg: 'size-5.5 [&_svg]:size-4',\n      },\n    },\n    defaultVariants: {\n      size: 'md',\n    },\n  },\n);\n\nfunction Checkbox({\n  className,\n  size,\n  ...props\n}: React.ComponentProps<typeof CheckboxPrimitive.Root> & VariantProps<typeof checkboxVariants>) {\n  return (\n    <CheckboxPrimitive.Root data-slot=\"checkbox\" className={cn(checkboxVariants({ size }), className)} {...props}>\n      <CheckboxPrimitive.Indicator className={cn('flex items-center justify-center text-current')}>\n        <Check className=\"group-data-[state=indeterminate]:hidden\" />\n        <Minus className=\"hidden group-data-[state=indeterminate]:block\" />\n      </CheckboxPrimitive.Indicator>\n    </CheckboxPrimitive.Root>\n  );\n}\n\nexport { Checkbox };\n",
       "type": "registry:ui",
       "target": ""
@@ -37,5 +36,6 @@
       "type": "registry:lib",
       "target": ""
     }
-  ]
+  ],
+  "type": "registry:component"
 }

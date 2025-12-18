@@ -1,4 +1,4 @@
-import { Button } from '@/registry/default/ui/base-button';
+import { Button } from '@/registry/default/ui/button/base';
 import { CalendarCheck } from 'lucide-react';
 
 export default function Component() {

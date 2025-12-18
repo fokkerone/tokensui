@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "data-grid",
-  "type": "registry:ui",
   "dependencies": [
     "@tanstack/react-table",
     "clsx",
@@ -28,5 +27,6 @@
       "type": "registry:lib",
       "target": ""
     }
-  ]
+  ],
+  "type": "registry:ui"
 }

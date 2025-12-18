@@ -1,4 +1,4 @@
-import { Button } from '@/registry/default/ui/base-button';
+import { Button } from '@/registry/default/ui/button/base';
 
 export default function Component() {
   return (

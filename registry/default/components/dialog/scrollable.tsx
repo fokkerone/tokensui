@@ -8,7 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '@/registry/default/ui/dialog';
+} from '@/registry/default/ui/dialog/radix';
 import { ScrollArea } from '@/registry/default/ui/scroll-area';
 import { useDirection } from '@radix-ui/react-direction';
 

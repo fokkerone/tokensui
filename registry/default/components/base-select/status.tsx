@@ -1,12 +1,5 @@
 import { useState } from 'react';
-import {
-  Select,
-  SelectClear,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/registry/default/ui/base-select';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/registry/default/ui/base-select';
 import { cn } from '@/lib/utils';
 
 const items = [
@@ -43,10 +36,10 @@ export default function BaseSelectStatusDemo() {
   const renderValue = (value: string | null) => items.find((item) => item.value === value)?.label ?? 'Select framework';
 
   return (
-    <Select items={items} indicatorPosition="right">
+    <Select items={items} p="right">
       <SelectTrigger className="w-60">
         <SelectValue>{renderValue}</SelectValue>
-        {value && <SelectClear onClick={() => setValue(null)} />}
+        {/* {value && <SelectClear onClick={() => setValue(null)} />} */}
       </SelectTrigger>
       <SelectContent>
         {items.map((item) => (

@@ -1,4 +1,4 @@
-import { Badge } from '@/registry/default/ui/base-badge';
+import { Badge } from '@/registry/default/ui/badge/base';
 import { Activity, Mail, Tag } from 'lucide-react';
 
 export default function BadgeDemo() {

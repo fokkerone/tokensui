@@ -1,5 +1,5 @@
-import { Badge } from '@/registry/default/ui/base-badge';
-import { Button } from '@/registry/default/ui/base-button/index';
+import { Badge } from '@/registry/default/ui/badge/base';
+import { Button } from '@/registry/default/ui/button/base';
 import { Bell, CircleCheckBig, MailCheck } from 'lucide-react';
 
 export default function Component() {

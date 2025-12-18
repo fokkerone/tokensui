@@ -12,7 +12,7 @@ import {
   MenubarSubContent,
   MenubarSubTrigger,
   MenubarTrigger,
-} from '@/registry/default/ui/menubar';
+} from '@/registry/default/ui/menubar/radix';
 
 export default function MenubarDemo() {
   return (

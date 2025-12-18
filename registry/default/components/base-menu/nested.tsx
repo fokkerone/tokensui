@@ -1,5 +1,5 @@
-import { Badge } from '@/registry/default/ui/base-badge';
-import { Button } from '@/registry/default/ui/base-button';
+import { Badge } from '@/registry/default/ui/badge/base';
+import { Button } from '@/registry/default/ui/button/base';
 import {
   Menu,
   MenuArrow,

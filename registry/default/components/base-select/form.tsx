@@ -1,6 +1,5 @@
 'use client';
 
-import { Button } from '@/registry/default/ui/base-button';
 import {
   Form,
   FormControl,
@@ -10,14 +9,8 @@ import {
   FormLabel,
   FormMessage,
 } from '@/registry/default/ui/base-form';
-import {
-  Select,
-  SelectClear,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/registry/default/ui/base-select';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/registry/default/ui/base-select';
+import { Button } from '@/registry/default/ui/button/base';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -63,7 +56,7 @@ export default function Component() {
                 <FormControl>
                   <SelectTrigger className="w-full">
                     <SelectValue>{renderCountryValue}</SelectValue>
-                    {field.value && <SelectClear onClick={() => field.onChange('')} />}
+                    {/* {field.value && <SelectClear onClick={() => field.onChange('')} />} */}
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>

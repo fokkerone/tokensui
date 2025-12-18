@@ -1,6 +1,6 @@
 import { Badge } from '@/registry/default/ui/badge';
 import { Button } from '@/registry/default/ui/button';
-import { Popover, PopoverContent, PopoverTrigger } from '@/registry/default/ui/popover';
+import { Popover, PopoverContent, PopoverTrigger } from '@/registry/default/ui/popover/radix';
 
 export default function PopoverDemo() {
   return (

@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "alert-outline",
-  "type": "registry:component",
   "dependencies": [
     "@remixicon/react",
     "clsx",
@@ -30,5 +29,6 @@
       "type": "registry:lib",
       "target": ""
     }
-  ]
+  ],
+  "type": "registry:component"
 }

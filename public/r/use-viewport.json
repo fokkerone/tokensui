@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "use-viewport",
-  "type": "registry:hook",
   "dependencies": [],
   "files": [
     {
@@ -9,5 +8,6 @@
       "content": "import { useEffect, useState } from 'react';\n\ntype TUseViewport = [number, number];\n\nconst useViewport = (): TUseViewport => {\n  const [dimensions, setDimensions] = useState<TUseViewport>([window.innerHeight, window.innerWidth]);\n\n  useEffect(() => {\n    const handleResize = (): void => {\n      setDimensions([window.innerHeight, window.innerWidth]);\n    };\n\n    window.addEventListener('resize', handleResize);\n\n    return () => {\n      window.removeEventListener('resize', handleResize);\n    };\n  }, []);\n\n  return dimensions;\n};\n\nexport { useViewport };\n",
       "type": "registry:hook"
     }
-  ]
+  ],
+  "type": "registry:hook"
 }

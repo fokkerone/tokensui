@@ -2,7 +2,7 @@
 
 import { useToast } from '@/registry/default/hooks/use-toast';
 import { Alert, AlertIcon, AlertTitle, AlertToolbar } from '@/registry/default/ui/alert';
-import { Button } from '@/registry/default/ui/base-button';
+import { Button } from '@/registry/default/ui/button/base';
 import { CircleAlert } from 'lucide-react';
 
 export default function ToastDemo() {

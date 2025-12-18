@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "github-button-sizes",
-  "type": "registry:component",
   "dependencies": [
     "class-variance-authority",
     "lucide-react",
@@ -22,5 +21,6 @@
       "type": "registry:ui",
       "target": ""
     }
-  ]
+  ],
+  "type": "registry:component"
 }

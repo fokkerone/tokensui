@@ -5,7 +5,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/registry/default/ui/select';
+} from '@/registry/default/ui/select/radix';
 import { RiCheckboxCircleFill } from '@remixicon/react';
 
 export default function SelectDemo() {

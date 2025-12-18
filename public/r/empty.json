@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/empty.tsx",
+      "content": "import { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\n\nfunction Empty({ className, ...props }: React.ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"empty\"\n      className={cn(\n        'ds-:gap-4 ds-:rounded-lg ds-:border-dashed ds-:p-12 ds-:flex ds-:w-full ds-:min-w-0 ds-:flex-1 ds-:flex-col ds-:items-center ds-:justify-center ds-:text-center ds-:text-balance',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction EmptyHeader({ className, ...props }: React.ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"empty-header\"\n      className={cn('ds-:gap-2 ds-:flex ds-:max-w-sm ds-:flex-col ds-:items-center', className)}\n      {...props}\n    />\n  );\n}\n\nconst emptyMediaVariants = cva(\n  'ds-:mb-2 ds-:flex ds-:shrink-0 ds-:items-center ds-:justify-center ds-:[&_svg]:pointer-events-none ds-:[&_svg]:shrink-0',\n  {\n    variants: {\n      variant: {\n        default: 'ds-:bg-transparent',\n        icon: 'ds-:bg-muted ds-:text-foreground ds-:flex ds-:size-10 ds-:shrink-0 ds-:items-center ds-:justify-center ds-:rounded-lg ds-:[&_svg:not([class*=size-])]:size-6',\n      },\n    },\n    defaultVariants: {\n      variant: 'default',\n    },\n  },\n);\n\nfunction EmptyMedia({\n  className,\n  variant = 'default',\n  ...props\n}: React.ComponentProps<'div'> & VariantProps<typeof emptyMediaVariants>) {\n  return (\n    <div\n      data-slot=\"empty-icon\"\n      data-variant={variant}\n      className={cn(emptyMediaVariants({ variant, className }))}\n      {...props}\n    />\n  );\n}\n\nfunction EmptyTitle({ className, ...props }: React.ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"empty-title\"\n      className={cn('ds-:text-lg ds-:font-medium ds-:tracking-tight', className)}\n      {...props}\n    />\n  );\n}\n\nfunction EmptyDescription({ className, ...props }: React.ComponentProps<'p'>) {\n  return (\n    <div\n      data-slot=\"empty-description\"\n      className={cn(\n        'ds-:text-sm/relaxed ds-:text-muted-foreground ds-:[&>a:hover]:text-primary ds-:[&>a]:underline ds-:[&>a]:underline-offset-4',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction EmptyContent({ className, ...props }: React.ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"empty-content\"\n      className={cn(\n        'ds-:gap-4 ds-:text-sm ds-:flex ds-:w-full ds-:max-w-sm ds-:min-w-0 ds-:flex-col ds-:items-center ds-:text-balance',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyContent, EmptyMedia };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

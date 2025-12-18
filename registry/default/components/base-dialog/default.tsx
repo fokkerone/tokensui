@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Alert, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';
-import { Button } from '@/registry/default/ui/base-button';
+import { Button } from '@/registry/default/ui/button/base';
 import {
   Dialog,
   DialogClose,

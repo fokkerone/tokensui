@@ -2,7 +2,7 @@
 
 import { Alert, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';
 import { Button } from '@/registry/default/ui/button';
-import { Checkbox } from '@/registry/default/ui/checkbox';
+import { Checkbox } from '@/registry/default/ui/checkbox/radix';
 import {
   Form,
   FormControl,

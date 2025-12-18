@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { cn } from '@/registry/default/lib/utils';
-import { buttonVariants } from '@/registry/default/ui/base-button';
+import { buttonVariants } from '@/registry/default/ui/button/base';
 import { Dialog as SheetPrimitive } from '@base-ui/react';
 import { XIcon } from 'lucide-react';
 

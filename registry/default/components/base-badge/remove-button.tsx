@@ -1,4 +1,4 @@
-import { Badge, BadgeButton } from '@/registry/default/ui/base-badge';
+import { Badge, BadgeButton } from '@/registry/default/ui/badge/base';
 import { X } from 'lucide-react';
 
 export default function BadgeDemo() {

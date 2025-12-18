@@ -124,14 +124,6 @@ const SiteFooter = ({
         { text: 'Advertise', url: '#' },
       ],
     },
-    {
-      title: 'Resources',
-      links: [
-        { text: 'Twitter', url: '#' },
-        { text: 'Instagram', url: '#' },
-        { text: 'LinkedIn', url: '#' },
-      ],
-    },
 
     {
       title: 'Docs',
@@ -156,8 +148,9 @@ const SiteFooter = ({
             <div className="col-span-2 mb-8 lg:mb-0">
               <div className="flex items-center gap-2 lg:justify-start">
                 <Logo className="h-10 dark:invert" />
-                <span>
-                  <TextPressure
+                <span className="text-xl font-bold leading-tight">
+                  Token UI
+                  {/* <TextPressure
                     text="Token UI"
                     flex={true}
                     alpha={false}
@@ -168,10 +161,10 @@ const SiteFooter = ({
                     textColor="#000000"
                     strokeColor="#ff0000"
                     minFontSize={18}
-                  />
+                  /> */}
                 </span>
               </div>
-              <p className="mt-4 font-medium font-serif">{tagline}</p>
+              {/* <p className="mt-2 font-medium font-serif italic">{tagline}</p> */}
             </div>
             {menuItems.map((section, sectionIdx) => (
               <div key={sectionIdx}>

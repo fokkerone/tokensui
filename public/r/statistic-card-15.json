@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "statistic-card-15",
-  "type": "registry:block",
   "dependencies": [
     "clsx",
     "tailwind-merge",
@@ -29,5 +28,6 @@
       "type": "registry:lib",
       "target": ""
     }
-  ]
+  ],
+  "type": "registry:block"
 }

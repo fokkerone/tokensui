@@ -119,9 +119,9 @@ export default async function DocPage({ params }: DocPageProps) {
 
   return (
     <main className="relative py-6 lg:gap-10 lg:py-8 xl:grid xl:grid-cols-[1fr_250px]">
-      <div className="mx-auto w-full min-w-0 max-w-3xl">
+      <div className="w-full min-w-0">
         <div className="space-y-2.5">
-          <div className="flex items-center justify-between gap-2.5">
+          <div className="flex items-center justify-between gap-2.5 ">
             <div className="mb-2.5 flex flex-col items-start space-y-1">
               <div className="text-sm  text-primary font-medium">
                 {doc.component ? 'Components' : 'Getting Started'}

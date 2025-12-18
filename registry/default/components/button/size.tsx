@@ -1,4 +1,4 @@
-import { Button } from '@/registry/default/ui/button';
+import { Button } from '@/registry/default/ui/button/radix';
 import { UserPen } from 'lucide-react';
 
 export default function ButtonDemo() {

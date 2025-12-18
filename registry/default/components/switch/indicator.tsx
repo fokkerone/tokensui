@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { Label } from '@/registry/default/ui/label';
-import { Switch, SwitchIndicator, SwitchWrapper } from '@/registry/default/ui/switch';
+import { Switch, SwitchIndicator, SwitchWrapper } from '@/registry/default/ui/switch/radix';
 
 export default function SwitchDemo() {
   const id = useId();

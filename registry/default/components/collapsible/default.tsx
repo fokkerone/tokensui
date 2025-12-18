@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { Button } from '@/registry/default/ui/button';
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/registry/default/ui/collapsible';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/registry/default/ui/collapsible/radix';
 
 export default function CollapsibleDemo() {
   const [isOpen, setIsOpen] = React.useState(false);

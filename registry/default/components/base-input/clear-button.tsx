@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Button } from '@/registry/default/ui/base-button';
+import { Button } from '@/registry/default/ui/button/base';
 import { Input, InputWrapper } from '@/registry/default/ui/base-input';
 import { X } from 'lucide-react';
 

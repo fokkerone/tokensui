@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "alert-solid",
-  "type": "registry:component",
   "dependencies": [
     "@remixicon/react",
     "clsx",
@@ -38,5 +37,6 @@
       "type": "registry:lib",
       "target": ""
     }
-  ]
+  ],
+  "type": "registry:component"
 }

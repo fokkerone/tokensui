@@ -5,7 +5,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from '@/registry/default/ui/breadcrumb';
+} from '@/registry/default/ui/breadcrumb/radix';
 import { Card, CardContent } from '@/registry/default/ui/card';
 import { Home } from 'lucide-react';
 

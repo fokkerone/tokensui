@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { ProgressCircle } from '@/registry/default/ui/progress';
+import { ProgressCircle } from '@/registry/default/ui/progress/radix';
 
 export default function Completion() {
   const [cpuUsage, setCpuUsage] = useState(0);

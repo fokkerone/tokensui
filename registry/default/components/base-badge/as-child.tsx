@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Badge, BadgeDot } from '@/registry/default/ui/base-badge';
+import { Badge, BadgeDot } from '@/registry/default/ui/badge/base';
 
 export default function BadgeDemo() {
   return (

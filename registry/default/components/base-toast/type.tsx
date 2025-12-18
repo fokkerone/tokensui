@@ -1,7 +1,7 @@
 'use client';
 
 import { useToast } from '@/registry/default/hooks/use-toast';
-import { Button } from '@/registry/default/ui/base-button';
+import { Button } from '@/registry/default/ui/button/base';
 
 export default function ToastTypeDemo() {
   const toast = useToast();

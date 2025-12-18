@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback, AvatarImage } from '@/registry/default/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/registry/default/ui/avatar/radix';
 import { Button } from '@/registry/default/ui/button';
 
 export default function AvatarDemo() {

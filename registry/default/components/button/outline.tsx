@@ -1,4 +1,4 @@
-import { Button } from '@/registry/default/ui/button';
+import { Button } from '@/registry/default/ui/button/radix';
 
 export default function ButtonDemo() {
   return <Button variant="outline">Button</Button>;

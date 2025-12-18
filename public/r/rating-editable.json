@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "rating-editable",
-  "type": "registry:component",
   "dependencies": [
     "sonner",
     "clsx",
@@ -37,5 +36,6 @@
       "type": "registry:lib",
       "target": ""
     }
-  ]
+  ],
+  "type": "registry:component"
 }

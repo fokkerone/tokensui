@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { useCopyToClipboard } from '@/registry/default/hooks/use-copy-to-clipboard';
 import { Button } from '@/registry/default/ui/button';
-import { Input, InputWrapper } from '@/registry/default/ui/input';
+import { Input, InputWrapper } from '@/registry/default/ui/input/radix';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/registry/default/ui/tooltip';
 import { CheckIcon, CopyIcon } from 'lucide-react';
 

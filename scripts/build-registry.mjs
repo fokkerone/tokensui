@@ -133,7 +133,7 @@ async function buildRegistry() {
         // console.log(`[DEBUG] Detected dependencies:`, deps);
         // console.log(`[ENVNECNVENV]- ENV`, REGISTRY_URL);
         // Scan for registry UI and component imports
-        const uiImportRegex = /['"]@\/registry\/default\/ui\/([\w-]+)['"]/g;
+        const uiImportRegex = /['"]@\/registry\/default\/ui\/([\w\/-]+)(?:\/(?:index|base|radix))?['"]/g;
         const compImportRegex = /['"]@\/registry\/default\/components\/([\w\/-]+)(?:\.tsx)?['"]/g;
         const uiMatches = Array.from(fileContent.matchAll(uiImportRegex));
         const compMatches = Array.from(fileContent.matchAll(compImportRegex));
@@ -199,7 +199,10 @@ async function buildRegistry() {
           const cssFiles = item.files.filter((f) => f.path.endsWith('.css'));
           if (cssFiles.length > 0) {
             uiComponentCssMap.set(name, cssFiles);
-            console.log(`[DEBUG] Stored CSS for UI component "${name}":`, cssFiles.map((f) => f.path));
+            console.log(
+              `[DEBUG] Stored CSS for UI component "${name}":`,
+              cssFiles.map((f) => f.path),
+            );
           }
         }
 

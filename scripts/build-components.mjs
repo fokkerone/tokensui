@@ -25,6 +25,8 @@ async function processComponentDocs(componentFolder, componentName) {
       const fileExtension = path.extname(entry).slice(1);
       const rawCode = await fs.readFile(entryPath, 'utf-8');
       const code = rawCode
+        .replaceAll(/@\/registry\/default\/ui\/([\w-]+)\/radix/g, '@/components/ui/$1')
+        .replaceAll(/@\/registry\/default\/ui\/([\w-]+)\/base/g, '@/components/ui/$1')
         .replaceAll('@/registry/default/ui/', '@/components/ui/')
         .replaceAll('@/registry/default/hooks/', '@/hooks/')
         .replaceAll('@/registry/default/lib/', '@/lib/');

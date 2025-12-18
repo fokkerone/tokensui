@@ -7,7 +7,7 @@ import { Button } from '@/registry/default/ui/button';
 import { Form, FormField, FormItem, FormLabel, FormMessage } from '@/registry/default/ui/form';
 import { Input } from '@/registry/default/ui/input';
 import { Label } from '@/registry/default/ui/label';
-import { Slider, SliderThumb } from '@/registry/default/ui/slider';
+import { Slider, SliderThumb } from '@/registry/default/ui/slider/radix';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { RiCheckboxCircleFill } from '@remixicon/react';
 import { useForm } from 'react-hook-form';

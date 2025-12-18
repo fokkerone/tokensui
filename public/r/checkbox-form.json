@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "checkbox-form",
-  "type": "registry:component",
   "dependencies": [
     "@hookform/resolvers",
     "@remixicon/react",
@@ -19,13 +18,13 @@
   "registryDependencies": [
     "http://localhost:3333/r/alert.json",
     "http://localhost:3333/r/button.json",
-    "http://localhost:3333/r/checkbox.json",
+    "http://localhost:3333/r/checkbox-radix.json",
     "http://localhost:3333/r/form.json"
   ],
   "files": [
     {
       "path": "registry/default/components/checkbox/form.tsx",
-      "content": "'use client';\n\nimport { Alert, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';\nimport { Button } from '@/registry/default/ui/button';\nimport { Checkbox } from '@/registry/default/ui/checkbox';\nimport {\n  Form,\n  FormControl,\n  FormDescription,\n  FormField,\n  FormItem,\n  FormLabel,\n  FormMessage,\n} from '@/registry/default/ui/form';\nimport { zodResolver } from '@hookform/resolvers/zod';\nimport { RiCheckboxCircleFill } from '@remixicon/react';\nimport { useForm } from 'react-hook-form';\nimport { toast } from 'sonner';\nimport { z } from 'zod';\n\nexport default function CheckboxForm() {\n  const FormSchema = z.object({\n    acceptTerms: z.boolean().refine((val) => val === true, {\n      message: 'You must accept the terms and conditions.',\n    }),\n  });\n\n  const form = useForm<z.infer<typeof FormSchema>>({\n    resolver: zodResolver(FormSchema),\n    defaultValues: { acceptTerms: false },\n  });\n\n  function onSubmit() {\n    toast.custom((t) => (\n      <Alert variant=\"mono\" icon=\"primary\" onClose={() => toast.dismiss(t)}>\n        <AlertIcon>\n          <RiCheckboxCircleFill />\n        </AlertIcon>\n        <AlertTitle>Your form has successfully submitted</AlertTitle>\n      </Alert>\n    ));\n  }\n\n  return (\n    <Form {...form}>\n      <form onSubmit={form.handleSubmit(onSubmit)} className=\"w-[300px] space-y-6\">\n        <FormField\n          control={form.control}\n          name=\"acceptTerms\"\n          render={({ field }) => (\n            <FormItem>\n              <div className=\"flex items-center space-x-2\">\n                <FormControl>\n                  <Checkbox checked={field.value} onCheckedChange={field.onChange} />\n                </FormControl>\n                <FormLabel>I accept the terms and conditions</FormLabel>\n              </div>\n              <FormDescription>You need to agree to proceed.</FormDescription>\n              <FormMessage />\n            </FormItem>\n          )}\n        />\n        <div className=\"flex items-center justify-end gap-2.5\">\n          <Button type=\"reset\" variant=\"outline\">\n            Reset\n          </Button>\n          <Button type=\"submit\">Submit</Button>\n        </div>\n      </form>\n    </Form>\n  );\n}\n",
+      "content": "'use client';\n\nimport { Alert, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';\nimport { Button } from '@/registry/default/ui/button';\nimport { Checkbox } from '@/registry/default/ui/checkbox/radix';\nimport {\n  Form,\n  FormControl,\n  FormDescription,\n  FormField,\n  FormItem,\n  FormLabel,\n  FormMessage,\n} from '@/registry/default/ui/form';\nimport { zodResolver } from '@hookform/resolvers/zod';\nimport { RiCheckboxCircleFill } from '@remixicon/react';\nimport { useForm } from 'react-hook-form';\nimport { toast } from 'sonner';\nimport { z } from 'zod';\n\nexport default function CheckboxForm() {\n  const FormSchema = z.object({\n    acceptTerms: z.boolean().refine((val) => val === true, {\n      message: 'You must accept the terms and conditions.',\n    }),\n  });\n\n  const form = useForm<z.infer<typeof FormSchema>>({\n    resolver: zodResolver(FormSchema),\n    defaultValues: { acceptTerms: false },\n  });\n\n  function onSubmit() {\n    toast.custom((t) => (\n      <Alert variant=\"mono\" icon=\"primary\" onClose={() => toast.dismiss(t)}>\n        <AlertIcon>\n          <RiCheckboxCircleFill />\n        </AlertIcon>\n        <AlertTitle>Your form has successfully submitted</AlertTitle>\n      </Alert>\n    ));\n  }\n\n  return (\n    <Form {...form}>\n      <form onSubmit={form.handleSubmit(onSubmit)} className=\"w-[300px] space-y-6\">\n        <FormField\n          control={form.control}\n          name=\"acceptTerms\"\n          render={({ field }) => (\n            <FormItem>\n              <div className=\"flex items-center space-x-2\">\n                <FormControl>\n                  <Checkbox checked={field.value} onCheckedChange={field.onChange} />\n                </FormControl>\n                <FormLabel>I accept the terms and conditions</FormLabel>\n              </div>\n              <FormDescription>You need to agree to proceed.</FormDescription>\n              <FormMessage />\n            </FormItem>\n          )}\n        />\n        <div className=\"flex items-center justify-end gap-2.5\">\n          <Button type=\"reset\" variant=\"outline\">\n            Reset\n          </Button>\n          <Button type=\"submit\">Submit</Button>\n        </div>\n      </form>\n    </Form>\n  );\n}\n",
       "type": "registry:component"
     },
     {
@@ -41,7 +40,7 @@
       "target": ""
     },
     {
-      "path": "registry/default/ui/checkbox.tsx",
+      "path": "registry/default/ui/checkbox/radix.tsx",
       "content": "'use client';\n\nimport * as React from 'react';\nimport { cn } from '@/registry/default/lib/utils';\nimport { cva, VariantProps } from 'class-variance-authority';\nimport { Check, Minus } from 'lucide-react';\nimport { Checkbox as CheckboxPrimitive } from 'radix-ui';\n\n// Define the variants for the Checkbox using cva.\nconst checkboxVariants = cva(\n  `\n    group peer bg-background shrink-0 rounded-md border border-input ring-offset-background focus-visible:outline-none \n    focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 \n    aria-invalid:border-destructive/60 aria-invalid:ring-destructive/10 dark:aria-invalid:border-destructive dark:aria-invalid:ring-destructive/20\n    [[data-invalid=true]_&]:border-destructive/60 [[data-invalid=true]_&]:ring-destructive/10  dark:[[data-invalid=true]_&]:border-destructive dark:[[data-invalid=true]_&]:ring-destructive/20,\n    data-[state=checked]:bg-primary data-[state=checked]:border-primary data-[state=checked]:text-primary-foreground data-[state=indeterminate]:bg-primary data-[state=indeterminate]:border-primary data-[state=indeterminate]:text-primary-foreground\n    `,\n  {\n    variants: {\n      size: {\n        sm: 'size-4.5 [&_svg]:size-3',\n        md: 'size-5 [&_svg]:size-3.5',\n        lg: 'size-5.5 [&_svg]:size-4',\n      },\n    },\n    defaultVariants: {\n      size: 'md',\n    },\n  },\n);\n\nfunction Checkbox({\n  className,\n  size,\n  ...props\n}: React.ComponentProps<typeof CheckboxPrimitive.Root> & VariantProps<typeof checkboxVariants>) {\n  return (\n    <CheckboxPrimitive.Root data-slot=\"checkbox\" className={cn(checkboxVariants({ size }), className)} {...props}>\n      <CheckboxPrimitive.Indicator className={cn('flex items-center justify-center text-current')}>\n        <Check className=\"group-data-[state=indeterminate]:hidden\" />\n        <Minus className=\"hidden group-data-[state=indeterminate]:block\" />\n      </CheckboxPrimitive.Indicator>\n    </CheckboxPrimitive.Root>\n  );\n}\n\nexport { Checkbox };\n",
       "type": "registry:ui",
       "target": ""
@@ -64,5 +63,6 @@
       "type": "registry:ui",
       "target": ""
     }
-  ]
+  ],
+  "type": "registry:component"
 }

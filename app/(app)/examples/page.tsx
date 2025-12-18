@@ -16,12 +16,13 @@ export default function Page() {
       <SiteHeroTemplates />
 
       <div>
-        {templates.map((template) => (
+        <h1>Comming soon</h1>
+        {/* {templates.map((template) => (
           <div
             key={template.title}
             className="flex flex-col lg:flex-row lg:items-center gap-6 xl:gap-12 2xl:gap-20 border-t border-border/60 py-15"
           >
-            {/* Left: Info */}
+            
             <div className="order-2 lg:order-1 w-full md:w-[500px] shrink-0 space-y-6">
               <div className="flex items-center gap-3.5">
                 <h2 className="text-2xl font-bold m-0">{template.title}</h2>
@@ -73,7 +74,7 @@ export default function Page() {
               </div>
             </div>
 
-            {/* Right: Images */}
+
             <div className="order-1 lg:order-2 flex grow items-center justify-center w-full overflow-hidden border shadow-md rounded-xl">
               <Link href={template.previewUrl} target="_blank">
                 <img
@@ -84,7 +85,7 @@ export default function Page() {
               </Link>
             </div>
           </div>
-        ))}
+        ))} */}
       </div>
     </div>
   );

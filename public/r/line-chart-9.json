@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "line-chart-9",
-  "type": "registry:block",
   "dependencies": [
     "recharts@2.15.1",
     "clsx",
@@ -38,5 +37,6 @@
       "type": "registry:lib",
       "target": ""
     }
-  ]
+  ],
+  "type": "registry:block"
 }

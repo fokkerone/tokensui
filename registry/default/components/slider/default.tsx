@@ -1,4 +1,4 @@
-import { Slider, SliderThumb } from '@/registry/default/ui/slider';
+import { Slider, SliderThumb } from '@/registry/default/ui/slider/radix';
 
 export default function SliderDemo() {
   return (

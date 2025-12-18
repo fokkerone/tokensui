@@ -7,7 +7,7 @@ import {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
-} from '@/registry/default/ui/select';
+} from '@/registry/default/ui/select/radix';
 
 export default function SelectDemo() {
   return (

@@ -429,6 +429,12 @@ export const sitemapConfig: SitemapConfig = {
           href: '/docs/accordion',
           description: 'Displays collapsible content sections with smooth animations and keyboard navigation support.',
         },
+
+        {
+          title: 'Field',
+          href: '/docs/field',
+          description: 'FIELDLDLLD',
+        },
         {
           title: 'Accordion Menu',
           href: '/docs/accordion-menu',

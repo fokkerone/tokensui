@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "dropdown-menu-checkbox",
-  "type": "registry:component",
   "dependencies": [
     "@radix-ui/react-dropdown-menu",
     "class-variance-authority",
@@ -38,5 +37,6 @@
       "type": "registry:lib",
       "target": ""
     }
-  ]
+  ],
+  "type": "registry:component"
 }

@@ -1,13 +1,6 @@
 import { useState } from 'react';
 import { Badge } from '@/registry/default/ui/badge';
-import {
-  Select,
-  SelectClear,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/registry/default/ui/base-select';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/registry/default/ui/base-select';
 import { VariantProps } from 'class-variance-authority';
 import { badgeVariants } from '../../ui/base-badge';
 
@@ -62,7 +55,7 @@ export default function BaseSelectDemo() {
     <Select value={value} onValueChange={(value) => setValue(value as string | null)} indicatorPosition="right">
       <SelectTrigger className="w-60">
         <SelectValue>{renderValue(selectedItem)}</SelectValue>
-        {value && <SelectClear onClick={() => setValue(null)} />}
+        {/* {value && <SelectClear onClick={() => setValue(null)} />} */}
       </SelectTrigger>
       <SelectContent>
         {items.map((item) => (

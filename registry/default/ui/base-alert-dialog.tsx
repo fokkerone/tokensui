@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { cn } from '@/registry/default/lib/utils';
-import { buttonVariants } from '@/registry/default/ui/base-button';
+import { buttonVariants } from '@/registry/default/ui/button/base';
 import { AlertDialog as AlertDialogPrimitive } from '@base-ui/react/alert-dialog';
 import { X } from 'lucide-react';
 

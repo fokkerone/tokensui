@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/registry/default/ui/tooltip';
 import { Check } from 'lucide-react';
@@ -11,11 +12,17 @@ export function CliCodeCopyButton({ name }: { name: string } & React.ComponentPr
   const [config] = useConfig();
   const { uiLibrary } = useUiLibrary();
   const packageManager = config.packageManager || 'pnpm';
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Adjust component name based on UI library
   // For Base UI: button-default → base-button-default
   // For Radix UI: button-default → button-default (unchanged)
-  const componentName = uiLibrary === 'base' && !name.startsWith('base-') ? `base-${name}` : name;
+  // Use 'radix' as default for SSR to avoid hydration mismatch
+  const componentName = mounted && uiLibrary === 'base' && !name.startsWith('base-') ? `base-${name}` : name;
 
   const REGISTRY = process.env.NEXT_PUBLIC_SHADCN_REGISTRY_URL || '@toui';
   const commands = {

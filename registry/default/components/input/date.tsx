@@ -1,7 +1,7 @@
 'use client';
 
 import { DateField, DateInput } from '@/registry/default/ui/datefield';
-import { InputAddon, InputGroup, InputWrapper } from '@/registry/default/ui/input';
+import { InputAddon, InputGroup, InputWrapper } from '@/registry/default/ui/input/radix';
 import { CalendarDays } from 'lucide-react';
 
 export default function InputDemo() {

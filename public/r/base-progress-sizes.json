@@ -1,11 +1,10 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "base-progress-sizes",
-  "type": "registry:component",
   "dependencies": [
     "clsx",
     "tailwind-merge",
-    "@base-ui-components/react"
+    "@base-ui/react"
   ],
   "registryDependencies": [
     "http://localhost:3333/r/base-progress.json"
@@ -18,7 +17,7 @@
     },
     {
       "path": "registry/default/ui/base-progress.tsx",
-      "content": "import * as React from 'react';\nimport { cn } from '@/registry/default/lib/utils';\nimport { Progress as BaseProgress } from '@base-ui-components/react/progress';\n\nfunction Progress({ className, children, ...props }: React.ComponentProps<typeof BaseProgress.Root>) {\n  return (\n    <BaseProgress.Root data-slot=\"progress\" className=\"relative\" {...props}>\n      <BaseProgress.Track\n        data-slot=\"progress-track\"\n        className={cn('bg-secondary block h-1.5 w-full overflow-hidden rounded-full', className)}\n      >\n        <BaseProgress.Indicator\n          data-slot=\"progress-indicator\"\n          className=\"bg-primary block h-full w-full transition-all\"\n        />\n      </BaseProgress.Track>\n      {children}\n    </BaseProgress.Root>\n  );\n}\n\nfunction ProgressValue({ className, ...props }: React.ComponentProps<typeof BaseProgress.Value>) {\n  return (\n    <BaseProgress.Value\n      data-slot=\"progress-value\"\n      className={cn('text-foreground mt-1.5 flex justify-end text-sm font-medium', className)}\n      {...props}\n    />\n  );\n}\n\nexport { Progress, ProgressValue };\n",
+      "content": "import * as React from 'react';\nimport { cn } from '@/registry/default/lib/utils';\nimport { Progress as BaseProgress } from '@base-ui/react';\n\nfunction Progress({ className, children, ...props }: React.ComponentProps<typeof BaseProgress.Root>) {\n  return (\n    <BaseProgress.Root data-slot=\"progress\" className=\"relative\" {...props}>\n      <BaseProgress.Track\n        data-slot=\"progress-track\"\n        className={cn('bg-secondary block h-1.5 w-full overflow-hidden rounded-full', className)}\n      >\n        <BaseProgress.Indicator\n          data-slot=\"progress-indicator\"\n          className=\"bg-primary block h-full w-full transition-all\"\n        />\n      </BaseProgress.Track>\n      {children}\n    </BaseProgress.Root>\n  );\n}\n\nfunction ProgressValue({ className, ...props }: React.ComponentProps<typeof BaseProgress.Value>) {\n  return (\n    <BaseProgress.Value\n      data-slot=\"progress-value\"\n      className={cn('text-foreground mt-1.5 flex justify-end text-sm font-medium', className)}\n      {...props}\n    />\n  );\n}\n\nexport { Progress, ProgressValue };\n",
       "type": "registry:ui",
       "target": ""
     },
@@ -28,5 +27,6 @@
       "type": "registry:lib",
       "target": ""
     }
-  ]
+  ],
+  "type": "registry:component"
 }

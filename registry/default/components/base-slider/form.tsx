@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { Button } from '@/registry/default/ui/base-button';
+import { Button } from '@/registry/default/ui/button/base';
 import { Input } from '@/registry/default/ui/base-input';
 import { Label } from '@/registry/default/ui/base-label';
 import { Slider, SliderThumb } from '@/registry/default/ui/base-slider';

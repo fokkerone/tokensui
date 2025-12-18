@@ -15,7 +15,7 @@ import {
 import { Button } from '@/registry/default/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/registry/default/ui/card';
 import { Checkbox } from '@/registry/default/ui/checkbox';
-import { Field, FieldContent, FieldError, FieldLabel } from '@/registry/default/ui/field';
+import { Field, FieldContent, FieldError, FieldLabel } from '@/registry/default/ui/field/radix';
 import { InputGroup, InputGroupInput } from '@/registry/default/ui/input-group';
 import { Label } from '@/registry/default/ui/label';
 import { AlertTriangle, Loader2, Trash2 } from 'lucide-react';

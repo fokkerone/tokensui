@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
-import { Input, InputWrapper } from '@/registry/default/ui/input';
+import { Input, InputWrapper } from '@/registry/default/ui/input/radix';
 import { X } from 'lucide-react';
 
 export default function InputDemo() {

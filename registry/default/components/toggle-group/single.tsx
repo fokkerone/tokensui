@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ToggleGroup, ToggleGroupItem } from '@/registry/default/ui/toggle-group';
+import { ToggleGroup, ToggleGroupItem } from '@/registry/default/ui/toggle-group/radix';
 
 export default function TabsDemo() {
   const [value, setValue] = useState('1W');

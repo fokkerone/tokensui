@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "statistic-card-13",
-  "type": "registry:block",
   "dependencies": [
     "class-variance-authority",
     "lucide-react",
@@ -44,5 +43,6 @@
       "type": "registry:lib",
       "target": ""
     }
-  ]
+  ],
+  "type": "registry:block"
 }

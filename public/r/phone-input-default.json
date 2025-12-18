@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "phone-input-default",
-  "type": "registry:component",
   "dependencies": [],
   "registryDependencies": [],
   "files": [
@@ -10,5 +9,6 @@
       "content": "",
       "type": "registry:component"
     }
-  ]
+  ],
+  "type": "registry:component"
 }

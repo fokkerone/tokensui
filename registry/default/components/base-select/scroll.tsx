@@ -1,12 +1,5 @@
 import { useState } from 'react';
-import {
-  Select,
-  SelectClear,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/registry/default/ui/base-select';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/registry/default/ui/base-select';
 
 export default function SelectScroll() {
   const [value, setValue] = useState<string | null>(null);
@@ -48,7 +41,6 @@ export default function SelectScroll() {
     <Select value={value} onValueChange={(value) => setValue(value as string | null)}>
       <SelectTrigger className="w-60">
         <SelectValue>{value ? items.find((item) => item.value === value)?.label : 'Select a city'}</SelectValue>
-        {value && <SelectClear onClick={() => setValue(null)} />}
       </SelectTrigger>
       <SelectContent className="max-h-56">
         {items.map((item) => (

@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "tree-default",
-  "type": "registry:component",
   "dependencies": [
     "@headless-tree/core",
     "@headless-tree/react",
@@ -31,5 +30,6 @@
       "type": "registry:lib",
       "target": ""
     }
-  ]
+  ],
+  "type": "registry:component"
 }

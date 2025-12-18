@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "text-reveal-default",
-  "type": "registry:component",
   "dependencies": [
     "motion"
   ],
@@ -20,5 +19,6 @@
       "type": "registry:ui",
       "target": ""
     }
-  ]
+  ],
+  "type": "registry:component"
 }

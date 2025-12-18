@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { useEffect, useState } from 'react';
-import { Progress } from '@/registry/default/ui/progress';
+import { Progress } from '@/registry/default/ui/progress/radix';
 
 export default function Compponent() {
   const [downloadProgress, setDownloadProgress] = useState(0);

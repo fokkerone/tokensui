@@ -1,13 +1,12 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "base-form-tanstack",
-  "type": "registry:ui",
   "dependencies": [
-    "@base-ui-components/react",
     "@tanstack/react-form",
     "clsx",
     "tailwind-merge",
-    "class-variance-authority"
+    "class-variance-authority",
+    "@base-ui-components/react"
   ],
   "registryDependencies": [
     "http://localhost:3333/r/base-label.json"
@@ -30,5 +29,6 @@
       "type": "registry:lib",
       "target": ""
     }
-  ]
+  ],
+  "type": "registry:ui"
 }

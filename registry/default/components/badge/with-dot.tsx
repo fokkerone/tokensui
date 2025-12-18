@@ -1,4 +1,4 @@
-import { Badge, BadgeDot } from '@/registry/default/ui/badge';
+import { Badge, BadgeDot } from '@/registry/default/ui/badge/radix';
 
 export default function BadgeDemo() {
   return (

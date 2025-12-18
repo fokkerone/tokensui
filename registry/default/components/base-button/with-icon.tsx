@@ -1,4 +1,4 @@
-import { Button } from '@/registry/default/ui/base-button';
+import { Button } from '@/registry/default/ui/button/base';
 import { Bell, CalendarCheck, Trash2 } from 'lucide-react';
 
 export default function Component() {

@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback } from '@/registry/default/ui/avatar';
+import { Avatar, AvatarFallback } from '@/registry/default/ui/avatar/radix';
 import { User } from 'lucide-react';
 
 export default function AvatarDemo() {

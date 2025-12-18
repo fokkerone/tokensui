@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "dropdown-menu-radio-group",
-  "type": "registry:component",
   "dependencies": [
     "class-variance-authority",
     "lucide-react",
@@ -37,5 +36,6 @@
       "type": "registry:lib",
       "target": ""
     }
-  ]
+  ],
+  "type": "registry:component"
 }

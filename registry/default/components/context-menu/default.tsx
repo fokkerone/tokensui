@@ -12,7 +12,7 @@ import {
   ContextMenuSubContent,
   ContextMenuSubTrigger,
   ContextMenuTrigger,
-} from '@/registry/default/ui/context-menu';
+} from '@/registry/default/ui/context-menu/radix';
 
 export default function Component() {
   return (

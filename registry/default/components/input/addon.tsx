@@ -1,4 +1,4 @@
-import { Input, InputAddon, InputGroup } from '@/registry/default/ui/input';
+import { Input, InputAddon, InputGroup } from '@/registry/default/ui/input/radix';
 import { Euro, TicketPercent } from 'lucide-react';
 
 export default function InputDemo() {

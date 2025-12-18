@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Slider, SliderThumb } from '@/registry/default/ui/slider';
+import { Slider, SliderThumb } from '@/registry/default/ui/slider/radix';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/registry/default/ui/tooltip';
 
 export default function SliderDemo() {

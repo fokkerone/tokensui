@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { ProgressRadial } from '@/registry/default/ui/progress';
+import { ProgressRadial } from '@/registry/default/ui/progress/radix';
 
 export default function ProgressRadialDemo() {
   const [taskProgress, setTaskProgress] = useState(0);

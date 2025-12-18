@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { Button } from '@/registry/default/ui/base-button';
+import { Button } from '@/registry/default/ui/button/base';
 import { Calendar } from '@/registry/default/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/registry/default/ui/popover';
 import { format } from 'date-fns';

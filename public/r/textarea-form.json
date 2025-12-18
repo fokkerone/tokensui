@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "textarea-form",
-  "type": "registry:component",
   "dependencies": [
     "@hookform/resolvers",
     "@remixicon/react",
@@ -64,5 +63,6 @@
       "type": "registry:ui",
       "target": ""
     }
-  ]
+  ],
+  "type": "registry:component"
 }

@@ -11,7 +11,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from '@/registry/default/ui/sheet';
+} from '@/registry/default/ui/sheet/radix';
 import { Textarea } from '@/registry/default/ui/textarea';
 import { useDirection } from '@radix-ui/react-direction';
 

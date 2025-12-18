@@ -11,7 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '@/registry/default/ui/dialog';
+} from '@/registry/default/ui/dialog/radix';
 import { Form, FormControl, FormDescription, FormField, FormItem, FormMessage } from '@/registry/default/ui/form';
 import { Textarea } from '@/registry/default/ui/textarea';
 import { zodResolver } from '@hookform/resolvers/zod';

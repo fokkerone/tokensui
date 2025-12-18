@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "carousel-spacing",
-  "type": "registry:component",
   "dependencies": [
     "clsx",
     "tailwind-merge",
@@ -44,5 +43,6 @@
       "type": "registry:ui",
       "target": ""
     }
-  ]
+  ],
+  "type": "registry:component"
 }

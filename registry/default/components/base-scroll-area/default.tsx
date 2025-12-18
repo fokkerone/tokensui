@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from '@/registry/default/ui/base-avatar';
-import { Badge } from '@/registry/default/ui/base-badge';
-import { Button } from '@/registry/default/ui/base-button';
+import { Badge } from '@/registry/default/ui/badge/base';
+import { Button } from '@/registry/default/ui/button/base';
 import { ScrollArea } from '@/registry/default/ui/base-scroll-area';
 import {
   Card,

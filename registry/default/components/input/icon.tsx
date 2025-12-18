@@ -1,5 +1,5 @@
 import { Button } from '@/registry/default/ui/button';
-import { Input, InputWrapper } from '@/registry/default/ui/input';
+import { Input, InputWrapper } from '@/registry/default/ui/input/radix';
 import { Euro, TicketPercent, User, X } from 'lucide-react';
 
 export default function InputDemo() {
