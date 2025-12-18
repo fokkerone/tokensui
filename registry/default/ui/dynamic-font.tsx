@@ -36,18 +36,23 @@ const TextPressure = ({
 
   const chars = text.split('');
 
-  const dist = (a, b) => {
+  interface Point {
+    x: number;
+    y: number;
+  }
+
+  const dist = (a: Point, b: Point): number => {
     const dx = b.x - a.x;
     const dy = b.y - a.y;
     return Math.sqrt(dx * dx + dy * dy);
   };
 
   useEffect(() => {
-    const handleMouseMove = (e) => {
+    const handleMouseMove = (e: MouseEvent) => {
       cursorRef.current.x = e.clientX;
       cursorRef.current.y = e.clientY;
     };
-    const handleTouchMove = (e) => {
+    const handleTouchMove = (e: TouchEvent) => {
       const t = e.touches[0];
       cursorRef.current.x = t.clientX;
       cursorRef.current.y = t.clientY;
@@ -102,7 +107,7 @@ const TextPressure = ({
   }, [scale, text]);
 
   useEffect(() => {
-    let rafId;
+    let rafId: number;
     const animate = () => {
       mouseRef.current.x += (cursorRef.current.x - mouseRef.current.x) / 15;
       mouseRef.current.y += (cursorRef.current.y - mouseRef.current.y) / 15;
@@ -132,7 +137,7 @@ const TextPressure = ({
           const italVal = italic ? getAttr(d, 0, 1).toFixed(2) : 0;
           const alphaVal = alpha ? getAttr(d, 0, 1).toFixed(2) : 1;
 
-          span.style.opacity = alphaVal;
+          span.style.opacity = String(alphaVal);
           span.style.fontVariationSettings = `'wght' ${wght}, 'wdth' ${wdth}, 'ital' ${italVal}`;
         });
       }
@@ -163,7 +168,14 @@ const TextPressure = ({
         }}
       >
         {chars.map((char, i) => (
-          <span key={i} ref={(el) => (spansRef.current[i] = el)} data-char={char} className="inline-block">
+          <span
+            key={i}
+            ref={(el) => {
+              spansRef.current[i] = el;
+            }}
+            data-char={char}
+            className="inline-block"
+          >
             {char}
           </span>
         ))}

@@ -618,7 +618,7 @@ export const componentsConfig: DocsConfig = {
     {
       title: 'Github',
       icon: 'github',
-      href: 'https://github.com/keenthemes/reui',
+      href: '#',
     },
     {
       title: 'X',

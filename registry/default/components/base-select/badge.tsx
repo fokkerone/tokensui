@@ -52,7 +52,7 @@ export default function BaseSelectDemo() {
     );
   };
   return (
-    <Select value={value} onValueChange={(value) => setValue(value as string | null)} indicatorPosition="right">
+    <Select value={value} onValueChange={(value) => setValue(value as string | null)}>
       <SelectTrigger className="w-60">
         <SelectValue>{renderValue(selectedItem)}</SelectValue>
         {/* {value && <SelectClear onClick={() => setValue(null)} />} */}

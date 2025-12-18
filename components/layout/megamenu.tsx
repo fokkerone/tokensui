@@ -53,10 +53,10 @@ export function FullscreenMegaMenu({ onClose }: FullscreenMegaMenuProps) {
                 >
                   <Link
                     href={component.href || '#'}
-                    className="group flex items-baseline gap-2 py-[1vh] text-white/80 hover:text-white transition-colors"
+                    className="group flex  items-baseline gap-2 py-[0.5vh] text-white/80 hover:text-white transition-colors"
                     onClick={onClose}
                   >
-                    <span className="font-body text-sm group-hover:underline decoration-1 underline-offset-4">
+                    <span className="font-body text-md group-hover:underline decoration-1 underline-offset-4">
                       {component.title}
                     </span>
                     {component.new && (

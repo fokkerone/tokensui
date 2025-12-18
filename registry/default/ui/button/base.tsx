@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 import styles from './button.module.css';
 import { buttonVariants } from './variants';
 
-type ButtonProps = ButtonPrimitive.Props &
+export type ButtonProps = ButtonPrimitive.Props &
   VariantProps<typeof buttonVariants> & {
     ref?: React.RefObject<HTMLButtonElement | null>;
   };

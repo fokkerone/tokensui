@@ -36,7 +36,7 @@ export default function BaseSelectStatusDemo() {
   const renderValue = (value: string | null) => items.find((item) => item.value === value)?.label ?? 'Select framework';
 
   return (
-    <Select items={items} p="right">
+    <Select items={items}>
       <SelectTrigger className="w-60">
         <SelectValue>{renderValue}</SelectValue>
         {/* {value && <SelectClear onClick={() => setValue(null)} />} */}

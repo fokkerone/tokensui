@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { Label } from '@/registry/default/ui/base-label';
-import { useRender } from '@base-ui-components/react/use-render';
+import { useRender } from '@base-ui/react';
 import { createFormHookContexts, createFormHook as createTanstackFormHook } from '@tanstack/react-form';
 import { cn } from '@/lib/utils';
 

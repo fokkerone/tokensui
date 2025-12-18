@@ -12,13 +12,13 @@ export const sitemapConfig: SitemapConfig = {
       title: 'Components',
       href: '/ui',
       description:
-        'Browse and explore the complete collection of ReUI components with live examples and code snippets.',
+        'Browse and explore the complete collection of Token UI components with live examples and code snippets.',
     },
 
     {
       title: 'Blocks',
       href: '/blocks',
-      description: 'Pre-built UI blocks and page templates that showcase ReUI components in real-world layouts.',
+      description: 'Pre-built UI blocks and page templates that showcase Token UI components in real-world layouts.',
     },
     {
       title: 'Docs',
@@ -29,7 +29,7 @@ export const sitemapConfig: SitemapConfig = {
     // {
     //   title: 'Examples',
     //   href: '/examples',
-    //   description: 'Discover applications and websites built using ReUI components for inspiration.',
+    //   description: 'Discover applications and websites built using Token UI components for inspiration.',
     // },
   ],
   docsNav: [
@@ -40,58 +40,58 @@ export const sitemapConfig: SitemapConfig = {
           title: 'Token UI Docs Introduction',
           href: '/docs',
           description:
-            'Get started with ReUI - a comprehensive React component library designed for modern web applications.',
+            'Get started with Token UI - a comprehensive React component library designed for modern web applications.',
         },
         {
           title: 'Token UI Installation',
           href: '/docs/installation',
-          description: 'Step-by-step guide to install ReUI in your React project with npm, yarn, or pnpm.',
+          description: 'Step-by-step guide to install Token UI in your React project with npm, yarn, or pnpm.',
         },
         {
           title: 'Registry',
           href: '/docs/registry',
-          description: 'Learn how to use the ReUI Registry with shadcn/ui.',
+          description: 'Learn how to use the Token UI Registry with shadcn/ui.',
         },
         {
           title: 'MCP',
           href: '/docs/mcp',
-          description: 'Learn how to use the shadcn MCP(Model Context Protocol) with ReUI',
+          description: 'Learn how to use the shadcn MCP(Model Context Protocol) with Token UI',
         },
         {
           title: 'Theming',
           href: '/docs/theming',
           description:
-            'Customize ReUI components with CSS variables, Tailwind CSS, or your preferred styling solution.',
+            'Customize Token UI components with CSS variables, Tailwind CSS, or your preferred styling solution.',
         },
         {
           title: 'Dark mode',
           href: '/docs/dark-mode',
           description:
-            'Implement automatic dark mode switching with ReUI components using next-themes or custom solutions.',
+            'Implement automatic dark mode switching with Token UI components using next-themes or custom solutions.',
         },
         {
           title: 'RTL',
           href: '/docs/rtl',
           description:
-            'Enable right-to-left language support for ReUI components in Arabic, Hebrew, and other RTL languages.',
+            'Enable right-to-left language support for Token UI components in Arabic, Hebrew, and other RTL languages.',
         },
         {
           title: 'References',
           href: '/docs/references',
-          description: '3rd-party component libraries and tool used to build ReUI.',
+          description: '3rd-party component libraries and tool used to build Token UI.',
         },
         {
           title: 'Changelog',
           changelog: true,
           href: '/docs/changelog',
           description:
-            'Detailed changelog tracking new features, bug fixes, and breaking changes across ReUI versions.',
+            'Detailed changelog tracking new features, bug fixes, and breaking changes across Token UI versions.',
         },
         {
           title: 'llms.txt',
           href: '/llms.txt',
           external: true,
-          description: 'Structured data file for AI assistants and language models to understand ReUI components.',
+          description: 'Structured data file for AI assistants and language models to understand Token UI components.',
         },
       ],
     },

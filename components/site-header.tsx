@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 import { CommandMenu } from '@/components/command-menu';
 import { MainNav } from '@/components/main-nav';
 import { MobileNav } from '@/components/mobile-nav';
-import { ThemeToggleButton, useThemeTransition } from './ui/theme-toggle';
+import { ThemeToggleButton, useThemeTransition } from './layout/theme-toggle';
 
 // Custom hook to fetch GitHub stars
 

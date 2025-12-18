@@ -59,7 +59,7 @@ export default function BaseSelectDemo() {
   const selectedItem = items.find((item) => item.value === value) || null;
 
   return (
-    <Select value={value} onValueChange={(value) => setValue(value as string | null)} indicatorPosition="right">
+    <Select value={value} onValueChange={(value) => setValue(value as string | null)}>
       <SelectTrigger className="w-60">
         <SelectValue>{renderValue(selectedItem)}</SelectValue>
         {/* {value && <SelectClear onClick={() => setValue(null)} />} */}
@@ -71,7 +71,7 @@ export default function BaseSelectDemo() {
             <SelectItem key={item.value} value={item.value}>
               <span className="flex items-center gap-2">
                 <Avatar className="size-6">
-                  <AvatarImage src={item.avatar} alt="@reui" />
+                  <AvatarImage src={item.avatar} alt="Maxim" />
                   <AvatarFallback>{item.label.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <span>{item.label}</span>

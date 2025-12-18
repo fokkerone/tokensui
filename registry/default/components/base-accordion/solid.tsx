@@ -8,24 +8,24 @@ import {
 
 export default function Component() {
   return (
-    <Accordion variant="solid" openMultiple={false} className="w-full lg:w-[75%]">
-      <AccordionItem value="reui-1">
+    <Accordion multiple={false} className="w-full lg:w-[75%]">
+      <AccordionItem value="Token-UI-1">
         <AccordionHeader>
-          <AccordionTrigger>What is ReUI?</AccordionTrigger>
+          <AccordionTrigger>What is Token-UI?</AccordionTrigger>
         </AccordionHeader>
-        <AccordionPanel>ReUI provides ready-to-use CRUD examples for developers.</AccordionPanel>
+        <AccordionPanel>Token-UI provides ready-to-use CRUD examples for developers.</AccordionPanel>
       </AccordionItem>
-      <AccordionItem value="reui-2">
+      <AccordionItem value="Token-UI-2">
         <AccordionHeader>
-          <AccordionTrigger>Who benefits from ReUI?</AccordionTrigger>
+          <AccordionTrigger>Who benefits from Token-UI?</AccordionTrigger>
         </AccordionHeader>
         <AccordionPanel>Developers looking to save time with pre-built CRUD solutions.</AccordionPanel>
       </AccordionItem>
-      <AccordionItem value="reui-3">
+      <AccordionItem value="Token-UI-3">
         <AccordionHeader>
-          <AccordionTrigger>Why choose ReUI?</AccordionTrigger>
+          <AccordionTrigger>Why choose Token-UI?</AccordionTrigger>
         </AccordionHeader>
-        <AccordionPanel>ReUI simplifies development with plug-and-play CRUDs.</AccordionPanel>
+        <AccordionPanel>Token-UI simplifies development with plug-and-play CRUDs.</AccordionPanel>
       </AccordionItem>
     </Accordion>
   );

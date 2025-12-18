@@ -8,23 +8,23 @@ import {
 
 export default function Component() {
   return (
-    <Accordion variant="outline" openMultiple={false} className="w-full lg:w-[75%]">
-      <AccordionItem value="reui-1">
+    <Accordion multiple={false} className="w-full lg:w-[75%]">
+      <AccordionItem value="Token-UI-1">
         <AccordionHeader>
-          <AccordionTrigger>What is ReUI?</AccordionTrigger>
+          <AccordionTrigger>What is Token-UI?</AccordionTrigger>
         </AccordionHeader>
-        <AccordionPanel>ReUI provides ready-to-use CRUD examples for developers.</AccordionPanel>
+        <AccordionPanel>Token-UI provides ready-to-use CRUD examples for developers.</AccordionPanel>
       </AccordionItem>
-      <AccordionItem value="reui-2">
+      <AccordionItem value="Token-UI-2">
         <AccordionHeader>
-          <AccordionTrigger>Who benefits from ReUI?</AccordionTrigger>
+          <AccordionTrigger>Who benefits from Token-UI?</AccordionTrigger>
         </AccordionHeader>
         <AccordionPanel>
           Developers looking to save time with pre-built CRUD solutions.
-          <Accordion variant="outline" openMultiple={false} className="mt-4">
+          <Accordion multiple={false} className="mt-4">
             <AccordionItem value="nested-1">
               <AccordionHeader>
-                <AccordionTrigger>How does ReUI save time?</AccordionTrigger>
+                <AccordionTrigger>How does Token-UI save time?</AccordionTrigger>
               </AccordionHeader>
               <AccordionPanel>
                 By providing ready-to-use examples that developers can plug into their projects.
@@ -32,22 +32,22 @@ export default function Component() {
             </AccordionItem>
             <AccordionItem value="nested-2">
               <AccordionHeader>
-                <AccordionTrigger>What makes ReUI unique?</AccordionTrigger>
+                <AccordionTrigger>What makes Token-UI unique?</AccordionTrigger>
               </AccordionHeader>
               <AccordionPanel>
-                ReUI offers optimized solutions that adapt to your backend with minimal setup.
+                Token-UI offers optimized solutions that adapt to your backend with minimal setup.
               </AccordionPanel>
             </AccordionItem>
           </Accordion>
         </AccordionPanel>
       </AccordionItem>
-      <AccordionItem value="reui-3">
+      <AccordionItem value="Token-UI-3">
         <AccordionHeader>
-          <AccordionTrigger>Why choose ReUI?</AccordionTrigger>
+          <AccordionTrigger>Why choose Token-UI?</AccordionTrigger>
         </AccordionHeader>
         <AccordionPanel>
-          ReUI simplifies development with plug-and-play CRUDs.
-          <Accordion variant="outline" openMultiple={false} className="mt-4">
+          Token-UI simplifies development with plug-and-play CRUDs.
+          <Accordion multiple={false} className="mt-4">
             <AccordionItem value="nested-3">
               <AccordionHeader>
                 <AccordionTrigger>What types of CRUDs are included?</AccordionTrigger>
@@ -56,9 +56,11 @@ export default function Component() {
             </AccordionItem>
             <AccordionItem value="nested-4">
               <AccordionHeader>
-                <AccordionTrigger>Can I customize ReUI CRUDs?</AccordionTrigger>
+                <AccordionTrigger>Can I customize Token-UI CRUDs?</AccordionTrigger>
               </AccordionHeader>
-              <AccordionPanel>Yes! ReUI CRUDs are fully customizable to suit your project&apos;s needs.</AccordionPanel>
+              <AccordionPanel>
+                Yes! Token-UI CRUDs are fully customizable to suit your project&apos;s needs.
+              </AccordionPanel>
             </AccordionItem>
           </Accordion>
         </AccordionPanel>

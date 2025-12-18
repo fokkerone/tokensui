@@ -22,7 +22,7 @@ const items = [
 
 export default function BaseSelectDemo() {
   return (
-    <Select items={items} defaultValue="3" indicatorPosition="right">
+    <Select items={items} defaultValue="3">
       <SelectTrigger className="w-60">
         <SelectValue />
       </SelectTrigger>

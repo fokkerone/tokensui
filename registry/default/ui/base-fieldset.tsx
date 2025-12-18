@@ -1,5 +1,5 @@
 import { cn } from '@/registry/default/lib/utils';
-import { Fieldset as BaseFieldset } from '@base-ui-components/react/fieldset';
+import { Fieldset as BaseFieldset } from '@base-ui/react';
 
 function Fieldset({ className, ...props }: React.ComponentProps<typeof BaseFieldset.Root>) {
   return <BaseFieldset.Root data-slot="fieldset" className={cn('flex w-full flex-col gap-4', className)} {...props} />;

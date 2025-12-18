@@ -14,7 +14,7 @@ export default function Page() {
   return (
     <>
       {/* Hero + AntigravityScene Block - 100vh scrollable */}
-      <div className="relative h-[99vh] -mt-22 w-full overflow-hidden">
+      <div className="relative h-[99vh] -mt-24 w-full overflow-hidden">
         <AntigravityScene />
         <div className="relative -z-10 h-[95vh] flex items-center">
           <SiteHero />
@@ -39,9 +39,9 @@ export default function Page() {
         </div>
       </section>
 
-      <Container>
+      {/* <Container>
         <Feature166 />
-      </Container>
+      </Container> */}
 
       <Container>
         <div className="flex w-1/2 xl:w-5/12 h-60">

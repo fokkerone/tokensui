@@ -1,5 +1,5 @@
 import { cn } from '@/registry/default/lib/utils';
-import { CheckboxGroup as BaseCheckboxGroup } from '@base-ui-components/react/checkbox-group';
+import { CheckboxGroup as BaseCheckboxGroup } from '@base-ui/react';
 
 function CheckboxGroup({ className, ...props }: React.ComponentProps<typeof BaseCheckboxGroup>) {
   return (
