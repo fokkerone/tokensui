@@ -1,7 +1,7 @@
 import { Badge } from '@/registry/default/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle, CardToolbar } from '@/registry/default/ui/card';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/registry/default/ui/select';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/registry/default/ui/tooltip';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/registry/default/ui/select/radix';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/registry/default/ui/tooltip/radix';
 import { Info } from 'lucide-react';
 import { cn } from '@/lib/utils';
 

@@ -2,8 +2,6 @@
     --btn-bg: var(--color-bg-default);
     --btn-text: var(--color-text-default);
     --btn-border: var(--color-border-default);    
-    
-    
     --color-bg-default: pink;
     --primary: pink;
 }

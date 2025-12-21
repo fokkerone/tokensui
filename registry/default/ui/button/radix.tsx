@@ -1,61 +1,25 @@
 import * as React from 'react';
-import { type VariantProps } from 'class-variance-authority';
-import { ChevronDown, LucideIcon } from 'lucide-react';
-import { Slot as SlotPrimitive } from 'radix-ui';
+import { cva, type VariantProps } from 'class-variance-authority';
+import { Slot } from 'radix-ui';
 import { cn } from '@/lib/utils';
-import styles from './button.module.css';
 import { buttonVariants } from './variants';
 
-function Button({
-  className,
-  selected,
-  variant,
-  radius,
-  appearance,
-  mode,
-  size,
-  autoHeight,
-  underlined,
-  underline,
-  asChild = false,
-  placeholder = false,
-  ...props
-}: React.ComponentProps<'button'> &
-  VariantProps<typeof buttonVariants> & {
-    selected?: boolean;
-    asChild?: boolean;
-  }) {
-  const Comp = asChild ? SlotPrimitive.Slot : 'button';
+interface ButtonProps extends React.ComponentProps<'button'>, VariantProps<typeof buttonVariants> {
+  asChild?: boolean;
+}
+
+const Button = ({ className, variant = 'default', size = 'default', asChild = false, ...props }: ButtonProps) => {
+  const Comp = asChild ? Slot.Root : 'button';
+
   return (
     <Comp
       data-slot="button"
-      className={cn(
-        buttonVariants({
-          variant,
-          size,
-          radius,
-          appearance,
-          mode,
-          autoHeight,
-          placeholder,
-          underlined,
-          underline,
-          className,
-        }),
-        asChild && props.disabled && 'pointer-events-none opacity-50',
-      )}
-      {...(selected && { 'data-state': 'open' })}
+      data-variant={variant}
+      data-size={size}
+      className={cn(buttonVariants({ variant, size, className }))}
       {...props}
     />
   );
-}
+};
 
-interface ButtonArrowProps extends React.SVGProps<SVGSVGElement> {
-  icon?: LucideIcon;
-}
-
-function ButtonArrow({ icon: Icon = ChevronDown, className, ...props }: ButtonArrowProps) {
-  return <Icon data-slot="button-arrow" className={cn('ms-auto -me-1', className)} {...props} />;
-}
-
-export { Button, ButtonArrow, buttonVariants };
+export { Button, buttonVariants, type ButtonProps };

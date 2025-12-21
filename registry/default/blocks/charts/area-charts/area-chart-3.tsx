@@ -3,8 +3,8 @@
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardHeading, CardTitle, CardToolbar } from '@/registry/default/ui/card';
 import { ChartConfig, ChartContainer, ChartTooltip } from '@/registry/default/ui/chart';
-import { ToggleGroup, ToggleGroupItem } from '@/registry/default/ui/toggle-group';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/registry/default/ui/tooltip';
+import { ToggleGroup, ToggleGroupItem } from '@/registry/default/ui/toggle-group/radix';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/registry/default/ui/tooltip/radix';
 import { ChartNoAxesCombined, Info, TrendingUp } from 'lucide-react';
 import { Area, AreaChart, XAxis } from 'recharts';
 

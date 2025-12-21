@@ -51,17 +51,17 @@ export function Header() {
   };
 
   return (
-    <Container>
+    <div className="">
       <motion.header
-        className="fixed top-0 left-0 right-0 z-50"
+        className="fixed top-0 left-0 right-0 z-200"
         initial={{ y: 0 }}
         animate={{ y: megaMenuOpen || isVisible ? 0 : -100 }}
         transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
       >
-        <div className="px-5">
+        <Container className="">
           <div className="flex items-center justify-between h-24">
             {/* Logo */}
-            <motion.a href="/" className="relative z-10" whileHover={{ scale: 1.02 }} transition={{ duration: 0.2 }}>
+            <motion.a href="/" className="relative z-10" whileHover={{ scale: 1.25 }} transition={{ duration: 0.5 }}>
               {/* <span className="font-display text-2xl font-semibold tracking-tight text-foreground">Token UI</span> */}
               <Logo />
             </motion.a>
@@ -69,7 +69,7 @@ export function Header() {
             {/* Desktop Navigation with Icons */}
             <nav
               ref={navRef}
-              className={`hidden lg:flex items-center rounded-full px-4 py-1 transition-colors duration-300 ${
+              className={`hidden lg:flex items-center rounded-full pl-1 pr-6 py-1 transition-colors duration-300 ${
                 megaMenuOpen ? 'bg-transparent' : 'bg-foreground'
               }`}
               onMouseLeave={handleNavLeave}
@@ -94,7 +94,9 @@ export function Header() {
                     <motion.span
                       layoutId="nav-highlight"
                       className={`absolute inset-0 rounded-full bg-background/20 ${
-                        megaMenuOpen ? 'bg-pink-600' : 'text-background/80 hover:text-background'
+                        megaMenuOpen
+                          ? 'bg-indigo-500 hover:bg-indigo-900/80 hover:text-indigo-400 text-pink-600'
+                          : 'text-background/80 hover:text-background'
                       }`}
                       transition={{
                         type: 'spring',
@@ -105,7 +107,13 @@ export function Header() {
                     />
                   )}
 
-                  <span className="relative z-10">{item.label}</span>
+                  <span
+                    className={`relative z-10 
+                        ${megaMenuOpen ? 'text-indigo-400' : 'text-background/80 hover:text-background'} 
+                        ${megaMenuOpen && hoveredIndex === index ? 'text-inherit hover:text-inherit' : 'text-background/80 hover:text-background'}`}
+                  >
+                    {item.label}
+                  </span>
                 </motion.a>
               ))}
 
@@ -181,7 +189,7 @@ export function Header() {
               </motion.button>
             </div>
           </div>
-        </div>
+        </Container>
       </motion.header>
 
       {/* Fullscreen Mega Menu */}
@@ -228,6 +236,6 @@ export function Header() {
 
       {/* Spacer for content */}
       <div className="h-24" />
-    </Container>
+    </div>
   );
 }

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Button } from '@/registry/default/ui/button';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/registry/default/ui/tooltip';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/registry/default/ui/tooltip/radix';
 import { Zap } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
 import { Icons } from '@/components/icons';
@@ -19,7 +19,7 @@ export default function SiteHero() {
       tooltip: '',
     },
     {
-      title: 'Next.js 15.3',
+      title: 'Next.js 16.1',
       logo: Icons.nextjs,
       tooltip: '',
     },
@@ -45,6 +45,13 @@ export default function SiteHero() {
       logo: Icons.motion,
       tooltip: '',
       className: 'size-10 -mt-2',
+    },
+
+    {
+      title: 'Three.js',
+      logo: Icons.threejs,
+      tooltip: 'Three.js',
+      className: 'size-6 ml-3',
     },
   ];
 
@@ -81,7 +88,7 @@ export default function SiteHero() {
   };
 
   return (
-    <div className="container">
+    <div className="w-full">
       <div className="flex items-center justify-center py-10 lg:py-2 lg:h-[500px] mb-5">
         <div className="flex items-center flex-col justify-between gap-6">
           <MovingLabel

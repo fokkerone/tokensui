@@ -19,7 +19,7 @@ export default function Component() {
     <Popover>
       <PopoverTrigger>
         <div className="relative w-[250px]">
-          <Button type="button" variant="outline" mode="input" placeholder={!date} className="w-full">
+          <Button type="submit" variant="outline" className="w-full">
             <CalendarIcon />
             {date ? format(date, 'PPP') : <span>Pick a date</span>}
           </Button>

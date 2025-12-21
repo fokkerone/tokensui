@@ -4,7 +4,7 @@ import React, { ReactNode, useEffect, useState } from 'react';
 import { useCopyToClipboard } from '@/registry/default/hooks/use-copy-to-clipboard';
 import { cn } from '@/registry/default/lib/utils';
 import { Button } from '@/registry/default/ui/button';
-import { Tabs, TabsList, TabsTrigger } from '@/registry/default/ui/tabs';
+import { Tabs, TabsList, TabsTrigger } from '@/registry/default/ui/tabs/radix';
 import { DirectionProvider } from '@radix-ui/react-direction';
 import { Check, Copy, LoaderCircleIcon, Moon, RotateCw, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';

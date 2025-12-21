@@ -199,8 +199,8 @@
       "registryDependencies": [
         "http://localhost:3333/r/badge.json",
         "http://localhost:3333/r/card.json",
-        "http://localhost:3333/r/select.json",
-        "http://localhost:3333/r/tooltip.json"
+        "http://localhost:3333/r/select-radix.json",
+        "http://localhost:3333/r/tooltip-radix.json"
       ]
     },
     {
@@ -332,8 +332,8 @@
       "registryDependencies": [
         "http://localhost:3333/r/card.json",
         "http://localhost:3333/r/chart.json",
-        "http://localhost:3333/r/toggle-group.json",
-        "http://localhost:3333/r/tooltip.json"
+        "http://localhost:3333/r/toggle-group-radix.json",
+        "http://localhost:3333/r/tooltip-radix.json"
       ]
     },
     {
@@ -1234,20 +1234,6 @@
       ]
     },
     {
-      "name": "base-accordion-indicator",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/base-accordion/indicator.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "http://localhost:3333/r/accordion-base.json"
-      ]
-    },
-    {
       "name": "base-accordion-nested",
       "type": "registry:component",
       "dependencies": [],
@@ -1983,20 +1969,6 @@
       ]
     },
     {
-      "name": "base-button-mono",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/base-button/mono.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "http://localhost:3333/r/button-base.json"
-      ]
-    },
-    {
       "name": "base-button-other-tag",
       "type": "registry:component",
       "dependencies": [],
@@ -2430,25 +2402,6 @@
         "http://localhost:3333/r/base-dialog.json",
         "http://localhost:3333/r/base-scroll-area.json",
         "http://localhost:3333/r/button.json"
-      ]
-    },
-    {
-      "name": "base-field-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/base-field/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "http://localhost:3333/r/base-input.json",
-        "http://localhost:3333/r/base-select.json",
-        "http://localhost:3333/r/button.json",
-        "http://localhost:3333/r/checkbox.json",
-        "http://localhost:3333/r/field-base.json",
-        "http://localhost:3333/r/textarea.json"
       ]
     },
     {
@@ -3114,6 +3067,20 @@
       ]
     },
     {
+      "name": "base-select-clear",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/base-select/clear.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "http://localhost:3333/r/base-select.json"
+      ]
+    },
+    {
       "name": "base-select-default",
       "type": "registry:component",
       "dependencies": [],
@@ -3198,62 +3165,6 @@
       "files": [
         {
           "path": "registry/default/components/base-select/icon.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "http://localhost:3333/r/base-select.json"
-      ]
-    },
-    {
-      "name": "base-select-indicator-position",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/base-select/indicator-position.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "http://localhost:3333/r/base-select.json"
-      ]
-    },
-    {
-      "name": "base-select-multiple",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/base-select/multiple.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "http://localhost:3333/r/base-select.json"
-      ]
-    },
-    {
-      "name": "base-select-scroll",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/base-select/scroll.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "http://localhost:3333/r/base-select.json"
-      ]
-    },
-    {
-      "name": "base-select-size",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/base-select/size.tsx",
           "type": "registry:component"
         }
       ],
@@ -4227,20 +4138,6 @@
       "files": [
         {
           "path": "registry/default/components/button/loading.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "http://localhost:3333/r/button-radix.json"
-      ]
-    },
-    {
-      "name": "button-mono",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/button/mono.tsx",
           "type": "registry:component"
         }
       ],
@@ -5807,25 +5704,6 @@
       "registryDependencies": [
         "http://localhost:3333/r/button.json",
         "http://localhost:3333/r/dropdown-menu.json"
-      ]
-    },
-    {
-      "name": "field-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/field/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "http://localhost:3333/r/button.json",
-        "http://localhost:3333/r/checkbox.json",
-        "http://localhost:3333/r/field-radix.json",
-        "http://localhost:3333/r/input.json",
-        "http://localhost:3333/r/select.json",
-        "http://localhost:3333/r/textarea.json"
       ]
     },
     {
@@ -9244,7 +9122,9 @@
     {
       "name": "base-checkbox-group",
       "type": "registry:ui",
-      "dependencies": [],
+      "dependencies": [
+        "@base-ui/react"
+      ],
       "files": [
         {
           "path": "registry/default/ui/base-checkbox-group.tsx",
@@ -9323,7 +9203,9 @@
     {
       "name": "base-fieldset",
       "type": "registry:ui",
-      "dependencies": [],
+      "dependencies": [
+        "@base-ui/react"
+      ],
       "files": [
         {
           "path": "registry/default/ui/base-fieldset.tsx",
@@ -9335,6 +9217,7 @@
       "name": "base-form-tanstack",
       "type": "registry:ui",
       "dependencies": [
+        "@base-ui/react",
         "@tanstack/react-form"
       ],
       "files": [
@@ -9494,17 +9377,6 @@
       "files": [
         {
           "path": "registry/default/ui/base-preview-card.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "base-progress copy",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/base-progress copy.tsx",
           "type": "registry:ui"
         }
       ]
@@ -9727,11 +9599,6 @@
         {
           "path": "registry/default/ui/button/base.tsx",
           "type": "registry:ui"
-        },
-        {
-          "path": "registry/default/ui/button/button.module.css",
-          "type": "registry:ui",
-          "target": "components/ui/button/button.module.css"
         }
       ]
     },
@@ -9756,11 +9623,6 @@
         {
           "path": "registry/default/ui/button/radix.tsx",
           "type": "registry:ui"
-        },
-        {
-          "path": "registry/default/ui/button/button.module.css",
-          "type": "registry:ui",
-          "target": "components/ui/button/button.module.css"
         }
       ]
     },
@@ -9772,6 +9634,11 @@
         {
           "path": "registry/default/ui/button/variants.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "registry/default/ui/button/button.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.module.css"
         }
       ]
     },
@@ -10217,6 +10084,17 @@
       "registryDependencies": [
         "http://localhost:3333/r/label.json",
         "http://localhost:3333/r/separator.json"
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/ui/field/index.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -10956,7 +10834,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/toggle.json"
+        "http://localhost:3333/r/toggle-radix.json"
       ]
     },
     {

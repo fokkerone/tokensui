@@ -1,11 +1,11 @@
 import React, { ReactNode } from 'react';
 import Link from 'next/link';
 import { cn } from '@/registry/default/lib/utils';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/registry/default/ui/accordion';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/registry/default/ui/accordion/radix';
 import { Alert, AlertContent, AlertDescription, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';
 import { AspectRatio } from '@/registry/default/ui/aspect-ratio';
-import { Popover, PopoverContent, PopoverTrigger } from '@/registry/default/ui/popover';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/registry/default/ui/tabs';
+import { Popover, PopoverContent, PopoverTrigger } from '@/registry/default/ui/popover/radix';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/registry/default/ui/tabs/radix';
 import { PopoverContentProps } from '@radix-ui/react-popover';
 import { BookOpenCheck, CircleAlert, ExternalLink, Minus } from 'lucide-react';
 import { useMDXComponent } from 'next-contentlayer2/hooks';

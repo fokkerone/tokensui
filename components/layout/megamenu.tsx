@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Container } from '@/registry/default/components/container/container';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { sitemapConfig } from '@/config/sitemap';
@@ -21,13 +22,13 @@ const quickLinks = [
 export function FullscreenMegaMenu({ onClose }: FullscreenMegaMenuProps) {
   return (
     <motion.div
-      className="fixed inset-0 z-40 bg-stone-800 overflow-auto"
+      className="fixed inset-0 z-40 bg-indigo-800 overflow-auto"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3, ease: 'easeInOut' }}
     >
-      <div className="mx-auto px-6 lg:px-12 pt-24 pb-20">
+      <Container className="pt-24">
         {/* Header */}
         <motion.div
           className="mb-12"
@@ -121,7 +122,7 @@ export function FullscreenMegaMenu({ onClose }: FullscreenMegaMenuProps) {
             </motion.div>
           </motion.div>
         </div>
-      </div>
+      </Container>
     </motion.div>
   );
 }

@@ -19,20 +19,29 @@ export default function Component() {
         </Button>
         <Button variant="outline" size="lg">
           <UserPen />
-          Xsmall
+          Large
+        </Button>
+
+        <Button variant="outline" size="xl">
+          <UserPen />
+          Extra Large
         </Button>
       </div>
       <div className="flex items-center gap-4">
-        <Button variant="outline" size="xs" mode="icon">
+        <Button variant="outline" size="icon-xs">
           <UserPen />
         </Button>
-        <Button variant="outline" size="sm" mode="icon">
+        <Button variant="outline" size="icon-sm">
           <UserPen />
         </Button>
-        <Button variant="outline" mode="icon">
+        <Button variant="outline">
           <UserPen />
         </Button>
-        <Button variant="outline" size="lg" mode="icon">
+        <Button variant="outline" size="icon-lg">
+          <UserPen />
+        </Button>
+
+        <Button variant="outline" size="icon-xl">
           <UserPen />
         </Button>
       </div>

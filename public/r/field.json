@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/field/index.tsx",
+      "content": "export * from './radix';\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

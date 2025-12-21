@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/registry/default/ui/tooltip';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/registry/default/ui/tooltip/radix';
 import { Check } from 'lucide-react';
 import { trackBlockCliCopy } from '@/lib/analytics';
 import { useConfig } from '@/hooks/use-config';

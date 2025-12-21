@@ -6,7 +6,7 @@ const containerVariants = cva('mx-auto', {
   variants: {
     variant: {
       fullMobileConstrainedPadded: 'max-w-7xl sm:px-6 lg:px-8',
-      constrainedPadded: 'max-w-8xl px-4 sm:px-6 lg:px-8',
+      constrainedPadded: 'max-w-8xl px- sm:px-6 lg:px-12 xl:px-16',
       fullMobileConstrainedBreakpointPadded: 'max-w-xl sm:px-6 lg:px-8',
       constrainedBreakpointPadded: 'max-w-xl px-4 sm:px-6 lg:px-8',
       narrowConstrainedPadded: 'max-w-3xl px-4 sm:px-6 lg:px-8',

@@ -13,7 +13,7 @@
   "files": [
     {
       "path": "registry/default/components/base-toggle-group/default.tsx",
-      "content": "import { ToggleGroup, ToggleGroupItem } from '@/registry/default/ui/base-toggle-group';\n\nexport default function TabsDemo() {\n  return (\n    <ToggleGroup toggleMultiple={true} defaultValue={['1W', '1M']}>\n      <ToggleGroupItem value=\"1D\">1D</ToggleGroupItem>\n      <ToggleGroupItem value=\"1W\">1W</ToggleGroupItem>\n      <ToggleGroupItem value=\"1M\">1M</ToggleGroupItem>\n      <ToggleGroupItem value=\"6M\">6M</ToggleGroupItem>\n      <ToggleGroupItem value=\"1Y\">1Y</ToggleGroupItem>\n    </ToggleGroup>\n  );\n}\n",
+      "content": "import { ToggleGroup, ToggleGroupItem } from '@/registry/default/ui/base-toggle-group';\n\nexport default function TabsDemo() {\n  return (\n    <ToggleGroup multiple={true} defaultValue={['1W', '1M']}>\n      <ToggleGroupItem value=\"1D\">1D</ToggleGroupItem>\n      <ToggleGroupItem value=\"1W\">1W</ToggleGroupItem>\n      <ToggleGroupItem value=\"1M\">1M</ToggleGroupItem>\n      <ToggleGroupItem value=\"6M\">6M</ToggleGroupItem>\n      <ToggleGroupItem value=\"1Y\">1Y</ToggleGroupItem>\n    </ToggleGroup>\n  );\n}\n",
       "type": "registry:component"
     },
     {
