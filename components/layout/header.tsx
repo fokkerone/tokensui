@@ -6,6 +6,7 @@ import { Menu, Search, ShoppingBag, User, X } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { useScrollDirection } from '@/hooks/use-scroll-direction';
 import { CommandMenu } from '@/components/command-menu';
+import styles from './header.module.css';
 import { FullscreenMegaMenu } from './megamenu';
 import { ThemeToggleButton, useThemeTransition } from './theme-toggle';
 
@@ -51,7 +52,7 @@ export function Header() {
   };
 
   return (
-    <div className="">
+    <div className={`${styles.root}`}>
       <motion.header
         className="fixed top-0 left-0 right-0 z-200"
         initial={{ y: 0 }}
@@ -62,10 +63,8 @@ export function Header() {
           <div className="flex items-center justify-between h-24">
             {/* Logo */}
             <motion.a href="/" className="relative z-10" whileHover={{ scale: 1.25 }} transition={{ duration: 0.5 }}>
-              {/* <span className="font-display text-2xl font-semibold tracking-tight text-foreground">Token UI</span> */}
-              <Logo />
+              <Logo className={` ${megaMenuOpen ? 'fill-primary' : 'text-background/80 hover:text-background'}`} />
             </motion.a>
-
             {/* Desktop Navigation with Icons */}
             <nav
               ref={navRef}
@@ -78,9 +77,8 @@ export function Header() {
                 <motion.a
                   key={item.label}
                   href={item.href}
-                  className={`relative px-7 py-3 font-body text-sm font-medium tracking-wide transition-colors ${
-                    megaMenuOpen ? 'text-white hover:text-background' : 'text-background/80 hover:text-background'
-                  }`}
+                  className={`relative px-7 py-3 font-body text-sm font-medium tracking-wide transition-colors 
+                    `}
                   onMouseEnter={() => handleNavHover(index, item.hasMegaMenu)}
                   onClick={(e) => {
                     if (item.hasMegaMenu) {
@@ -94,9 +92,7 @@ export function Header() {
                     <motion.span
                       layoutId="nav-highlight"
                       className={`absolute inset-0 rounded-full bg-background/20 ${
-                        megaMenuOpen
-                          ? 'bg-indigo-500 hover:bg-indigo-900/80 hover:text-indigo-400 text-pink-600'
-                          : 'text-background/80 hover:text-background'
+                        megaMenuOpen ? 'bg-primary' : 'text-shadow-pink-400/80 hover:text-background'
                       }`}
                       transition={{
                         type: 'spring',
@@ -109,8 +105,8 @@ export function Header() {
 
                   <span
                     className={`relative z-10 
-                        ${megaMenuOpen ? 'text-indigo-400' : 'text-background/80 hover:text-background'} 
-                        ${megaMenuOpen && hoveredIndex === index ? 'text-inherit hover:text-inherit' : 'text-background/80 hover:text-background'}`}
+                        ${megaMenuOpen ? 'dark:text-primary' : 'text-background/80 hover:text-background'} 
+                        ${megaMenuOpen && hoveredIndex === index ? 'dark:text-pink-700' : 'text-background/80 hover:text-background'}`}
                   >
                     {item.label}
                   </span>
@@ -121,23 +117,34 @@ export function Header() {
               <div className="w-px h-6 mx-8 bg-background/20" />
 
               {/* Icons inside nav bar */}
-              <motion.button
-                className="p-2.5 transition-colors text-background/70 hover:text-background"
+              {/* <motion.button
+                className={`p-2.5 transition-colors text-background/70 hover:text-background 
+                        ${megaMenuOpen ? 'text-indigo-400' : 'text-background/80 hover:text-background'} 
+                `}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 aria-label="Suche"
-              >
+              > 
                 <Search className="w-5 h-5" />
               </motion.button>
+
+              */}
               <motion.button
-                className="p-2.5 transition-colors text-background/70 hover:text-background"
+                className={`p-2.5 transition-colors text-background/70 hover:text-background 
+                        ${megaMenuOpen ? 'text-indigo-400' : 'text-background/80 hover:text-background'} 
+                `}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 aria-label="Konto"
               >
                 <User className="w-5 h-5" />
               </motion.button>
-              <CommandMenu />
+
+              <CommandMenu
+                className={`p-2.5 transition-colors text-background/70 hover:text-background 
+                        ${megaMenuOpen ? 'text-indigo-400' : 'text-background/80 hover:text-background'} 
+                `}
+              />
               <ThemeToggleButton
                 theme={theme as 'light' | 'dark'}
                 onClick={handleThemeToggle}
@@ -156,7 +163,6 @@ export function Header() {
                 </span>
               </motion.button>
             </nav>
-
             {/* Mobile Icons & Menu Toggle */}
             <div className="flex lg:hidden items-center gap-2 bg-foreground rounded-full px-2 py-1">
               <motion.button

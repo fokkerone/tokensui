@@ -1,0 +1,8 @@
+.root {
+    --mainnav-bg: hsl(150, 3%, 12%);
+    --mainnav-accent: var(--color-emerald-600);
+    --mainnav-fg:  var(--color-emerald-500); 
+    --mainnav: var(--color-emerald-400);;
+    --mainnav-bg2: var(--color-emerald-600);
+    --mainnav-light: var(--color-emerald-500);
+}

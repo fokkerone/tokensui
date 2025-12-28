@@ -13,10 +13,10 @@
     --card-foreground: oklch(0.145 0 0);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.60 0.13 163);
+    --primary: oklch(0.9167 0.1329 160.61);
     --primary-foreground: oklch(0.98 0.02 166);
-    --secondary: var(--color-fuchsia-400);
-    --secondary-foreground: oklch(95.744% 0.01077 286.052);
+    --secondary: var(--color-fuchsia-500);
+    --secondary-foreground: oklch(0.21 0.006 285.885);
     --muted: oklch(0.97 0 0);
     --muted-foreground: oklch(0.556 0 0);
     --accent: oklch(0.97 0 0);
@@ -53,7 +53,7 @@
     --card-foreground: oklch(0.985 0 0);
     --popover: oklch(0.205 0 0);
     --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.70 0.15 162);
+    --primary: oklch(0.9167 0.1329 160.61);
     --primary-foreground: oklch(0.26 0.05 173);
     --secondary: --alpha(var(--color-fuchsia-700) / 60%);;
     --secondary-foreground: oklch(0.985 0 0);
@@ -124,7 +124,7 @@
     /*  Design Tokens */
     --spacing-xs: calc(var(--spacing)* 6);  
     --spacing-sm: calc(var(--spacing)* 7.5);  
-    --spacing-md: calc(var(--spacing)* 9);
+    --spacing-md: calc(var(--spacing)* 90);
     --spacing-lg: calc(var(--spacing)* 12);
     --spacing-xl: calc(var(--spacing)* 16);
 }

@@ -1,0 +1,25 @@
+{
+  "category": {
+    "primary": "ecommerce",
+    "secondary": "pages",
+    "title": "Pages",
+    "cacheKey": "ecommerce.pages"
+  },
+  "blocks": [
+    {
+      "slug": "product-page-001",
+      "name": "product-page-001",
+      "filename": "product-page-001.tsx",
+      "code": null,
+      "paid": true,
+      "highlightedCode": null,
+      "path": "ecommerce/pages/product-page-001",
+      "published": true,
+      "new": false,
+      "previewHeight": 900,
+      "relativePath": "ecommerce/pages/product-page-001.tsx"
+    }
+  ],
+  "total": 1,
+  "generatedAt": "2025-12-27T17:23:22.944Z"
+}

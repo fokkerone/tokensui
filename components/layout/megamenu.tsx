@@ -22,7 +22,7 @@ const quickLinks = [
 export function FullscreenMegaMenu({ onClose }: FullscreenMegaMenuProps) {
   return (
     <motion.div
-      className="fixed inset-0 z-40 bg-indigo-800 overflow-auto"
+      className={`fixed inset-0 z-40 bg-(--mainnav-bg) overflow-auto`}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}

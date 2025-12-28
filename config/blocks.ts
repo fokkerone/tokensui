@@ -532,4 +532,54 @@ export const blocksConfig: BlocksConfig = [
       },
     ],
   },
+
+  {
+    title: 'Ecommerce',
+    slug: 'ecommerce',
+    published: true,
+    sub: [
+      {
+        title: 'Pages',
+        slug: 'pages',
+        published: true,
+        new: true,
+        description: `
+          A complete pruducr detail page template for ecommerce applications.
+        `,
+        blocks: [
+          {
+            slug: 'product-page-001',
+            previewHeight: 900,
+            published: true,
+            new: false,
+            paid: true,
+          },
+        ],
+      },
+      {
+        title: 'Pricing Tables',
+        slug: 'pricing-tables',
+        published: false,
+        blocks: [],
+      },
+      {
+        title: 'Features',
+        slug: 'features',
+        published: false,
+        blocks: [],
+      },
+      {
+        title: 'Call to Action',
+        slug: 'call-to-action',
+        published: false,
+        blocks: [],
+      },
+      {
+        title: 'Testimonials',
+        slug: 'testimonials',
+        published: false,
+        blocks: [],
+      },
+    ],
+  },
 ];
