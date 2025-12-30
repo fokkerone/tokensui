@@ -18,7 +18,7 @@
       "path": "registry/default/ui/skeleton.tsx",
       "content": "import * as React from 'react';\nimport { cn } from '@/registry/default/lib/utils';\n\nfunction Skeleton({ className, ...props }: React.ComponentProps<'div'>) {\n  return <div data-slot=\"skeleton\" className={cn('animate-pulse rounded-md bg-accent', className)} {...props} />;\n}\n\nexport { Skeleton };\n",
       "type": "registry:ui",
-      "target": ""
+      "target": "components/ui/skeleton.tsx"
     },
     {
       "path": "registry/default/lib/utils.ts",

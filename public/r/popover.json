@@ -6,7 +6,8 @@
     {
       "path": "registry/default/ui/popover/index.tsx",
       "content": "export * from './radix'\n",
-      "type": "registry:ui"
+      "type": "registry:ui",
+      "target": "components/ui/popover/index.tsx"
     }
   ],
   "type": "registry:ui"

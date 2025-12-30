@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { Badge, BadgeProps } from '@/registry/default/ui/badge';
-import { Button, ButtonArrow } from '@/registry/default/ui/button';
+import { Button } from '@/registry/default/ui/button';
 import {
   Command,
   CommandCheck,
@@ -64,7 +64,7 @@ export default function ComboboxDemo() {
           ) : (
             <span>Select category...</span>
           )}
-          <ButtonArrow />
+          {/* <ButtonArrow /> */}
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-(--radix-popper-anchor-width) p-0">

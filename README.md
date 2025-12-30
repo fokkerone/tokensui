@@ -22,15 +22,15 @@ to learn how to submit improvements and new features.
 
 npx playwright test tests/components-screenshots.spec.ts --project=chromium
 
-# Einzelne Komponente
+### Einzelne Komponente
 
 npx playwright test --grep "accordion Component Screenshots"
 
-# Mit UI (interaktiv)
+#### Mit UI (interaktiv)
 
 npx playwright test --ui
 
-# Report anzeigen
+### Report anzeigen
 
 npx playwright show-report
 

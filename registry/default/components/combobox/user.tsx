@@ -10,7 +10,7 @@ import {
   AvatarStatus,
   avatarStatusVariants,
 } from '@/registry/default/ui/avatar';
-import { Button, ButtonArrow } from '@/registry/default/ui/button';
+import { Button } from '@/registry/default/ui/button';
 import {
   Command,
   CommandCheck,

@@ -86,7 +86,7 @@ export function CookieConsent({
         hide && 'hidden',
       )}
     >
-      <div className="dark:bg-card bg-background rounded-lg sm:rounded-md border border-border shadow-lg">
+      <div className="dark:bg-card bg-neutral-100 rounded-xl sm:rounded-[1rem] border border-border shadow-lg">
         <div className="grid gap-2">
           <div className="border-b border-border h-12 sm:h-14 flex items-center justify-between p-3 sm:p-4">
             <h1 className="text-base sm:text-lg font-medium">We use cookies</h1>
@@ -108,11 +108,11 @@ export function CookieConsent({
               </a>
             </p>
           </div>
-          <div className="grid grid-cols-2 items-center gap-2 p-3 sm:p-4 sm:py-5 border-t border-border dark:bg-background/20">
-            <Button onClick={accept} variant="primary" className="w-full">
+          <div className="grid grid-cols-2 items-center gap-2 p-3 sm:p-4 sm:py-5">
+            <Button onClick={accept} variant="default" className="w-full" rounded="md">
               Accept
             </Button>
-            <Button onClick={decline} variant="outline" className="w-full">
+            <Button onClick={decline} variant="outline" className="w-full" rounded="md">
               Decline
             </Button>
           </div>
@@ -174,7 +174,7 @@ export function CookieConsent({
             </p>
             <div className="grid grid-cols-2 items-center gap-2 mt-3">
               <Button onClick={accept} variant="primary" className="w-full">
-                Accept
+                Acceptsdsd
               </Button>
               <Button onClick={decline} variant="ghost" className="w-full">
                 Decline

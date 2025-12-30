@@ -68,7 +68,7 @@ export function Header() {
             {/* Desktop Navigation with Icons */}
             <nav
               ref={navRef}
-              className={`hidden lg:flex items-center rounded-full pl-1 pr-6 py-1 transition-colors duration-300 ${
+              className={`group/mainnav hidden lg:flex items-center rounded-full pl-1 pr-6 py-1 transition-colors duration-300 ${
                 megaMenuOpen ? 'bg-transparent' : 'bg-foreground'
               }`}
               onMouseLeave={handleNavLeave}
@@ -106,7 +106,7 @@ export function Header() {
                   <span
                     className={`relative z-10 
                         ${megaMenuOpen ? 'dark:text-primary' : 'text-background/80 hover:text-background'} 
-                        ${megaMenuOpen && hoveredIndex === index ? 'dark:text-pink-700' : 'text-background/80 hover:text-background'}`}
+                        ${megaMenuOpen && hoveredIndex === index ? 'dark:text-(--mainnav-bg)!' : 'text-background/80 hover:text-background'}`}
                   >
                     {item.label}
                   </span>
@@ -131,7 +131,7 @@ export function Header() {
               */}
               <motion.button
                 className={`p-2.5 transition-colors text-background/70 hover:text-background 
-                        ${megaMenuOpen ? 'text-indigo-400' : 'text-background/80 hover:text-background'} 
+                        ${megaMenuOpen ? 'text-primary hover:text-primary/70' : 'text-background/80 hover:text-background'} 
                 `}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}

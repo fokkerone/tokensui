@@ -8,7 +8,7 @@ interface ButtonProps extends React.ComponentProps<'button'>, VariantProps<typeo
   asChild?: boolean;
 }
 
-const Button = ({ className, variant = 'default', size = 'default', asChild = false, ...props }: ButtonProps) => {
+const Button = ({ className, variant = 'default', size = 'md', rounded, asChild = false, ...props }: ButtonProps) => {
   const Comp = asChild ? Slot.Root : 'button';
 
   return (
@@ -16,7 +16,7 @@ const Button = ({ className, variant = 'default', size = 'default', asChild = fa
       data-slot="button"
       data-variant={variant}
       data-size={size}
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={cn(buttonVariants({ variant, size, rounded, className }))}
       {...props}
     />
   );

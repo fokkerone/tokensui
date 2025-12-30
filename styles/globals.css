@@ -43,7 +43,8 @@
 
     --size-xl : 48rem;
     --size-lg : 32rem;
-    --size-md : 24rem;      
+    --size-md : 24rem;   
+      
 }
 
 .dark {
@@ -122,11 +123,11 @@
     --radius-4xl: calc(var(--radius) + 16px);
 
     /*  Design Tokens */
-    --spacing-xs: calc(var(--spacing)* 6);  
-    --spacing-sm: calc(var(--spacing)* 7.5);  
-    --spacing-md: calc(var(--spacing)* 90);
-    --spacing-lg: calc(var(--spacing)* 12);
-    --spacing-xl: calc(var(--spacing)* 16);
+    --spacing-s-xs: calc(var(--spacing)* 6);  
+    --spacing-s-sm: calc(var(--spacing)* 7.5);  
+    --spacing-s-md: calc(var(--spacing)* 9);
+    --spacing-s-lg: calc(var(--spacing)* 12);
+    --spacing-s-xl: calc(var(--spacing)* 16);
 }
 
 @layer base {

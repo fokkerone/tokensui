@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { Badge } from '@/registry/default/ui/badge';
-import { Button, ButtonArrow } from '@/registry/default/ui/button';
+import { Button } from '@/registry/default/ui/button';
 import {
   Command,
   CommandCheck,

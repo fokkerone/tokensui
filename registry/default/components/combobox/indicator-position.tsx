@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { cn } from '@/registry/default/lib/utils';
-import { Button, ButtonArrow } from '@/registry/default/ui/button';
+import { Button } from '@/registry/default/ui/button';
 import {
   Command,
   CommandCheck,

@@ -73,10 +73,10 @@ export function CommandMenu({ ...props }: DialogProps) {
   return (
     <>
       <Button
-        variant="outline"
-        size="md"
+        variant="mono"
+        size="icon"
         mode="icon"
-        className={cn('h-8 relative py-0 pl-2 ')}
+        className={cn('h-8 relative py-0 pl-2 text-primary')}
         onClick={() => {
           setOpen(true);
           trackEvent({

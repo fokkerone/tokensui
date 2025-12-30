@@ -19,7 +19,7 @@
       "path": "registry/default/ui/separator/radix.tsx",
       "content": "'use client';\n\nimport * as React from 'react';\nimport { cn } from '@/registry/default/lib/utils';\nimport { Separator as SeparatorPrimitive } from 'radix-ui';\n\nfunction Separator({\n  className,\n  orientation = 'horizontal',\n  decorative = true,\n  ...props\n}: React.ComponentProps<typeof SeparatorPrimitive.Root>) {\n  return (\n    <SeparatorPrimitive.Root\n      data-slot=\"separator\"\n      decorative={decorative}\n      orientation={orientation}\n      className={cn('shrink-0 bg-border', orientation === 'horizontal' ? 'h-px w-full' : 'h-full w-px', className)}\n      {...props}\n    />\n  );\n}\n\nexport { Separator };\n",
       "type": "registry:ui",
-      "target": ""
+      "target": "components/ui/separator/radix.tsx"
     },
     {
       "path": "registry/default/lib/utils.ts",

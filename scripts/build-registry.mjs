@@ -149,6 +149,24 @@ async function buildRegistry() {
         ];
         // Merge all registry deps (UI + component)
         const allRegistryDeps = [...new Set([...uiDeps, ...compDeps])];
+
+        // Berechne das target für die Hauptdatei basierend auf dem Ordnertyp
+        let mainFileTarget = '';
+        const fileDir = path.dirname(file);
+        const fileName = path.basename(file);
+
+        if (folder === 'ui') {
+          // Für UI-Komponenten: components/ui/{component-name}/{file}
+          // Extrahiere den Komponentennamen (erster Ordner im Pfad)
+          const componentName = parts[0];
+          // Erstelle den vollständigen Pfad relativ zum components/ui Ordner
+          mainFileTarget = `components/ui/${file.replace(/\\/g, '/')}`;
+        } else if (folder === 'blocks') {
+          // Für Blöcke: components/blocks/{block-name}/{file}
+          mainFileTarget = `components/blocks/${file.replace(/\\/g, '/')}`;
+        }
+        // Für andere Ordner (components, hooks, lib) kein target (leerer String)
+
         const item = {
           name,
           type,
@@ -157,6 +175,7 @@ async function buildRegistry() {
             {
               path: relPath,
               type,
+              ...(mainFileTarget && { target: mainFileTarget }),
             },
           ],
         };
@@ -166,9 +185,9 @@ async function buildRegistry() {
         const cssImportRegex = /import\s+\w+\s+from\s+['"]\.\/([^'"]+\.module\.css)['"]/g;
         const cssMatches = Array.from(fileContent.matchAll(cssImportRegex));
 
-        // Global für ALLE Ordner (ui, components, etc.)
+        // Global für ALLE Ordner (ui, components, blocks, etc.)
         if (cssMatches.length > 0) {
-          // Wenn die Datei in einem Unterordner ist (z.B. base-button/index.tsx)
+          // Wenn die Datei in einem Unterordner ist (z.B. button/radix.tsx)
           const fileDir = path.dirname(file);
 
           for (const match of cssMatches) {
@@ -179,15 +198,26 @@ async function buildRegistry() {
             // Überprüfe, ob die CSS-Datei existiert
             try {
               await fs.access(cssAbsPath);
-              // Füge CSS-Datei hinzu - IMMER mit type: 'registry:ui'
-              // Verwende components/{folder}/... als target (ohne @/)
-              const componentPath = `components/${folder}/${fileDir}/${cssFileName}`;
+
+              // Berechne das target basierend auf dem Ordnertyp
+              let cssTarget = '';
+              if (folder === 'ui') {
+                // Für UI-Komponenten: components/ui/{component-name}/{file}
+                cssTarget = `components/ui/${fileDir}/${cssFileName}`;
+              } else if (folder === 'blocks') {
+                // Für Blöcke: components/blocks/{block-name}/{file}
+                cssTarget = `components/blocks/${fileDir}/${cssFileName}`;
+              } else {
+                // Für andere Ordner (components): components/{folder}/{fileDir}/{file}
+                cssTarget = `components/${folder}/${fileDir}/${cssFileName}`;
+              }
+
               item.files.push({
                 path: cssRelPath,
                 type: 'registry:ui',
-                target: componentPath,
+                target: cssTarget,
               });
-              console.log(`[DEBUG] CSS file added: ${cssRelPath} -> type: registry:ui, target: ${componentPath}`);
+              console.log(`[DEBUG] CSS file added: ${cssRelPath} -> type: registry:ui, target: ${cssTarget}`);
             } catch (err) {
               console.log(`[DEBUG] CSS file not found: ${cssAbsPath}`);
             }

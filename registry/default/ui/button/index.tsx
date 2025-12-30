@@ -1,1 +1,1 @@
-export { Button, ButtonArrow, buttonVariants } from './radix';
+export { Button, buttonVariants } from './radix';

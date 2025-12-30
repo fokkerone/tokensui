@@ -6,7 +6,8 @@
     {
       "path": "registry/default/ui/avatar/index.tsx",
       "content": "export * from './radix'\n",
-      "type": "registry:ui"
+      "type": "registry:ui",
+      "target": "components/ui/avatar/index.tsx"
     }
   ],
   "type": "registry:ui"

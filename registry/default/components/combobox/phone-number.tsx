@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { Button, ButtonArrow } from '@/registry/default/ui/button';
+import { Button } from '@/registry/default/ui/button';
 import {
   Command,
   CommandCheck,

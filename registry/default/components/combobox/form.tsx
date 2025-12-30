@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { cn } from '@/registry/default/lib/utils';
 import { Alert, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';
-import { Button, ButtonArrow } from '@/registry/default/ui/button';
+import { Button } from '@/registry/default/ui/button';
 import {
   Command,
   CommandCheck,
@@ -75,7 +75,7 @@ export default function ComboboxForm() {
                     <span className={cn('truncate')}>
                       {field.value ? topCities.find((city) => city.value === field.value)?.label : 'Select a city...'}
                     </span>
-                    <ButtonArrow />
+                    {/* <ButtonArrow /> */}
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent className="w-(--radix-popper-anchor-width) p-0">
