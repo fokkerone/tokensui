@@ -1,0 +1,25 @@
+{
+  "category": {
+    "primary": "ecommerce",
+    "secondary": "carts",
+    "title": "Carts",
+    "cacheKey": "ecommerce.carts"
+  },
+  "blocks": [
+    {
+      "slug": "carts-1",
+      "name": "carts-1",
+      "filename": "carts-1.tsx",
+      "code": null,
+      "paid": true,
+      "highlightedCode": null,
+      "path": "ecommerce/carts/carts-1",
+      "published": true,
+      "new": true,
+      "previewHeight": 400,
+      "relativePath": "ecommerce/carts/carts-1.tsx"
+    }
+  ],
+  "total": 1,
+  "generatedAt": "2025-12-30T17:42:49.650Z"
+}

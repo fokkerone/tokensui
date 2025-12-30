@@ -539,6 +539,25 @@ export const blocksConfig: BlocksConfig = [
     published: true,
     sub: [
       {
+        title: 'Hero',
+        slug: 'hero',
+        published: true,
+        new: true,
+        description: `
+          A collection of free modern hero sections designed to captivate visitors and drive conversions. Each hero block features unique layouts, compelling visuals, and clear calls-to-action. 
+          Perfect for landing pages, homepages, and promotional campaigns.
+        `,
+        blocks: [
+          {
+            slug: 'hero-1',
+            previewHeight: 500,
+            published: true,
+            new: false,
+            paid: true,
+          },
+        ],
+      },
+      {
         title: 'Pages',
         slug: 'pages',
         published: true,
@@ -552,6 +571,39 @@ export const blocksConfig: BlocksConfig = [
             previewHeight: 900,
             published: true,
             new: false,
+            paid: true,
+          },
+        ],
+      },
+      {
+        title: 'Carts',
+        slug: 'carts',
+        published: true,
+        new: true,
+        description: `
+          Shopping Carts blocks for ecommerce applications.
+        `,
+        blocks: [
+          {
+            slug: 'carts-1',
+            previewHeight: 400,
+            published: true,
+            new: true,
+            paid: true,
+          },
+
+          {
+            slug: 'demo',
+            previewHeight: 400,
+            published: true,
+            new: true,
+            paid: true,
+          },
+          {
+            slug: 'cart-001',
+            previewHeight: 900,
+            published: true,
+            new: true,
             paid: true,
           },
         ],

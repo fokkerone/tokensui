@@ -570,6 +570,52 @@
       ]
     },
     {
+      "name": "cart-item",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/blocks/ecommerce/carts/cart-001/components/cart-item.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/ecommerce/carts/cart-001/components/cart-item.tsx"
+        }
+      ],
+      "registryDependencies": [
+        "http://localhost:3333/r/badge.json",
+        "http://localhost:3333/r/button.json"
+      ]
+    },
+    {
+      "name": "order-summary",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/blocks/ecommerce/carts/cart-001/components/order-summary.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/ecommerce/carts/cart-001/components/order-summary.tsx"
+        }
+      ],
+      "registryDependencies": [
+        "http://localhost:3333/r/badge.json",
+        "http://localhost:3333/r/button.json",
+        "http://localhost:3333/r/input.json",
+        "http://localhost:3333/r/separator.json"
+      ]
+    },
+    {
+      "name": "index",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/blocks/ecommerce/carts/cart-001/index.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/ecommerce/carts/cart-001/index.tsx"
+        }
+      ]
+    },
+    {
       "name": "calltoaction",
       "type": "registry:block",
       "dependencies": [],
