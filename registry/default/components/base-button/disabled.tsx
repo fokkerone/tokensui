@@ -7,7 +7,7 @@ export default function Component() {
       <Button variant="outline" disabled>
         Outline
       </Button>
-      <Button mode="link" disabled>
+      <Button variant="link" disabled>
         Link
       </Button>
     </div>

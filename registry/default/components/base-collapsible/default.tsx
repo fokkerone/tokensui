@@ -1,8 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import { Button } from '@/registry/default/ui/button/base';
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@/registry/default/ui/base-collapsible';
+import { Button } from '@/registry/default/ui/button/base';
 
 export default function Component() {
   const [isOpen, setIsOpen] = React.useState(false);
@@ -18,7 +18,7 @@ export default function Component() {
 
         <div className="text-end">
           <CollapsibleTrigger asChild>
-            <Button underlined="dashed" mode="link" size="sm">
+            <Button variant="link" size="sm">
               {isOpen ? 'Show less' : 'Show more'}
             </Button>
           </CollapsibleTrigger>

@@ -11,7 +11,8 @@
     {
       "path": "registry/default/components/gradient-background/default.tsx",
       "content": "import { GradientBackground } from '@/registry/default/ui/gradient-background';\n\nexport default function Component() {\n  return (\n    <div className=\"w-full h-64 rounded-lg overflow-hidden\">\n      <GradientBackground />\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/gradient-background.tsx",

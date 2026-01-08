@@ -2,14 +2,7 @@
 
 import * as React from 'react';
 import { cn } from '@/registry/default/lib/utils';
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-  AvatarIndicator,
-  AvatarStatus,
-  avatarStatusVariants,
-} from '@/registry/default/ui/avatar';
+import { Avatar, AvatarBadge, AvatarFallback, AvatarImage, AvatarStatus } from '@/registry/default/ui/avatar';
 import { Button } from '@/registry/default/ui/button';
 import {
   Command,
@@ -86,8 +79,8 @@ export default function ComboboxDemo() {
         <Button
           variant="outline"
           role="combobox"
-          mode="input"
-          placeholder={!value}
+          // mode="input"
+          // placeholder={!value}
           aria-expanded={open}
           className="w-[300px]"
         >
@@ -96,19 +89,16 @@ export default function ComboboxDemo() {
               <Avatar className="size-6">
                 <AvatarImage src={selectedUser.avatar} alt={selectedUser.name} />
                 <AvatarFallback>{selectedUser.name[0]}</AvatarFallback>
-                <AvatarIndicator className="-end-2 -bottom-2">
-                  <AvatarStatus
-                    variant={selectedUser.status as keyof typeof avatarStatusVariants}
-                    className="size-2.5"
-                  />
-                </AvatarIndicator>
+                <AvatarBadge className="-end-2 -bottom-2">
+                  <AvatarStatus variant={selectedUser.status as keyof typeof AvatarStatus} className="size-2.5" />
+                </AvatarBadge>
               </Avatar>
               <span className="font-medium">{selectedUser.name}</span>
             </span>
           ) : (
             <span>Select a user...</span>
           )}
-          <ButtonArrow />
+          {/* <ButtonArrow /> */}
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-[300px] p-0">
@@ -131,12 +121,9 @@ export default function ComboboxDemo() {
                       <Avatar className="size-7">
                         <AvatarImage src={user.avatar} alt={user.name} />
                         <AvatarFallback>{user.name[0]}</AvatarFallback>
-                        <AvatarIndicator className="-end-2 -bottom-2">
-                          <AvatarStatus
-                            variant={user.status as keyof typeof avatarStatusVariants}
-                            className="size-2.5"
-                          />
-                        </AvatarIndicator>
+                        <AvatarBadge className="-end-2 -bottom-2">
+                          <AvatarStatus variant={user.status as keyof typeof AvatarStatus} className="size-2.5" />
+                        </AvatarBadge>
                       </Avatar>
                       <span className="flex flex-col">
                         <span className="font-medium">{user.name}</span>

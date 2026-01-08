@@ -11,7 +11,8 @@
     {
       "path": "registry/default/components/typing-text/no-cursor.tsx",
       "content": "import { TypingText } from '@/registry/default/ui/typing-text';\n\nexport default function Component() {\n  return (\n    <div className=\"flex items-center justify-center\">\n      <TypingText\n        text=\"Clean typing without cursor\"\n        className=\"text-2xl font-medium text-muted-foreground\"\n        speed={60}\n        showCursor={false}\n      />\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/typing-text.tsx",

@@ -81,7 +81,7 @@ export default function StatisticCard6() {
           <CardToolbar>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="dim" size="sm" mode="icon" className="-me-1.5">
+                <Button variant="ghost" size="icon-sm" className="-me-1.5">
                   <MoreHorizontal />
                 </Button>
               </DropdownMenuTrigger>
@@ -168,7 +168,7 @@ export default function StatisticCard6() {
           <Button variant="outline" className="flex-1">
             Schedule
           </Button>
-          <Button variant="primary" className="flex-1">
+          <Button variant="default" className="flex-1">
             Full Report
           </Button>
         </CardFooter>

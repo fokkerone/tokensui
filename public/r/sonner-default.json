@@ -11,7 +11,8 @@
     {
       "path": "registry/default/components/sonner/default.tsx",
       "content": "'use client';\n\nimport { Button } from '@/registry/default/ui/button';\nimport { toast } from 'sonner';\n\nexport default function SonnerDemo() {\n  return (\n    <Button\n      variant=\"outline\"\n      size=\"sm\"\n      onClick={() =>\n        toast('Meeting Reminder', {\n          description: 'Your team meeting today at 3:00 PM.',\n          duration: 5000,\n          action: {\n            label: 'Join',\n            onClick: () => console.log('Reschedule clicked'),\n          },\n        })\n      }\n    >\n      Show Toast\n    </Button>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/button",

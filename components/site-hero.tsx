@@ -106,7 +106,7 @@ export default function SiteHero() {
           <h2 className="text-center text-3xl max-w-3xl">with nextgen DesignToken React UI library</h2>
 
           <div className="flex items-center gap-3.5 mb-4">
-            <Button asChild variant="mono" size="lg" className="text-nowrap px-4 rounded-full gap-1.5">
+            <Button asChild variant="ghost" size="lg" className="text-nowrap px-4 rounded-full gap-1.5">
               <Link href="/docs/installation" onClick={handleGetStartedClick}>
                 Get Started <span className="opacity-70">- It&apos;s free</span>
               </Link>

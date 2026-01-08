@@ -11,7 +11,8 @@
     {
       "path": "registry/default/components/text-reveal/neon-glow.tsx",
       "content": "import { TextReveal } from '@/registry/default/ui/text-reveal';\n\nexport default function NeonGlowExample() {\n  return (\n    <TextReveal variant=\"blur\" className=\"text-xl font-bold text-foreground\" staggerDelay={0.08}>\n      Neon Blur\n    </TextReveal>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/text-reveal.tsx",

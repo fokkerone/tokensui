@@ -12,7 +12,8 @@
     {
       "path": "registry/default/components/stepper/default.tsx",
       "content": "import {\n  Stepper,\n  StepperContent,\n  StepperIndicator,\n  StepperItem,\n  StepperNav,\n  StepperPanel,\n  StepperSeparator,\n  StepperTrigger,\n} from '@/registry/default/ui/stepper';\n\nconst steps = [1, 2, 3, 4];\n\nexport default function Component() {\n  return (\n    <Stepper defaultValue={2} className=\"space-y-8\">\n      <StepperNav>\n        {steps.map((step) => (\n          <StepperItem key={step} step={step}>\n            <StepperTrigger>\n              <StepperIndicator>{step}</StepperIndicator>\n            </StepperTrigger>\n            {steps.length > step && <StepperSeparator className=\"group-data-[state=completed]/step:bg-primary\" />}\n          </StepperItem>\n        ))}\n      </StepperNav>\n\n      <StepperPanel className=\"text-sm\">\n        {steps.map((step) => (\n          <StepperContent key={step} value={step} className=\"flex items-center justify-center\">\n            Step {step} content\n          </StepperContent>\n        ))}\n      </StepperPanel>\n    </Stepper>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/stepper.tsx",

@@ -12,7 +12,8 @@
     {
       "path": "registry/default/components/avatar-group/default.tsx",
       "content": "import { Avatar, AvatarFallback, AvatarImage } from '@/registry/default/ui/avatar';\nimport { AvatarGroup, AvatarGroupItem, AvatarGroupTooltip } from '@/registry/default/ui/avatar-group';\n\nexport default function Component() {\n  const AVATARS = [\n    {\n      src: 'https://randomuser.me/api/portraits/men/77.jpg',\n      fallback: 'A',\n      name: 'Nick Stone',\n      role: 'CEO, Loop Inc.',\n    },\n    {\n      src: 'https://randomuser.me/api/portraits/women/53.jpg',\n      fallback: 'JS',\n      name: 'Jessica Smith',\n      role: 'CTO, Kite Inc.',\n    },\n    {\n      src: 'https://randomuser.me/api/portraits/men/0.jpg',\n      fallback: 'MJ',\n      name: 'Michael Johnson',\n      role: 'Developer, Sito Inc.',\n    },\n    {\n      src: 'https://randomuser.me/api/portraits/women/24.jpg',\n      fallback: 'SW',\n      name: 'Samantha Williams',\n      role: 'Manager, TPO Inc.',\n    },\n  ];\n\n  return (\n    <AvatarGroup tooltipClassName=\"\">\n      {AVATARS.map((avatar, index) => (\n        <AvatarGroupItem key={index}>\n          <Avatar className=\"size-12 rounded-full overflow-hidden border-4 border-background\">\n            <AvatarImage src={avatar.src} />\n            <AvatarFallback>{avatar.fallback}</AvatarFallback>\n          </Avatar>\n          <AvatarGroupTooltip className=\"flex flex-col gap-0.5 text-center\">\n            <span className=\"text-sm font-semibold\">{avatar.name}</span>\n            <span className=\"text-xs font-normal\">{avatar.role}</span>\n          </AvatarGroupTooltip>\n        </AvatarGroupItem>\n      ))}\n    </AvatarGroup>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/avatar",

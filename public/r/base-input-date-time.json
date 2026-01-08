@@ -17,7 +17,8 @@
     {
       "path": "registry/default/components/base-input/date-time.tsx",
       "content": "'use client';\n\nimport { InputWrapper } from '@/registry/default/ui/base-input';\nimport { DateField, DateInput } from '@/registry/default/ui/datefield';\nimport { CalendarDays } from 'lucide-react';\n\nexport default function InputDemo() {\n  return (\n    <div className=\"w-80\">\n      <InputWrapper>\n        <CalendarDays />\n        <DateField granularity=\"minute\" hourCycle={24}>\n          <DateInput />\n        </DateField>\n      </InputWrapper>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/base-input.tsx",

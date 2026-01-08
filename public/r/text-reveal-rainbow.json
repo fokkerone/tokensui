@@ -11,7 +11,8 @@
     {
       "path": "registry/default/components/text-reveal/rainbow.tsx",
       "content": "import { TextReveal } from '@/registry/default/ui/text-reveal';\n\nexport default function RainbowExample() {\n  return (\n    <div>\n      <TextReveal\n        variant=\"scale\"\n        className=\"text-xl font-bold bg-gradient-to-r from-red-500 to-purple-600 bg-clip-text\"\n        staggerDelay={0.05}\n      >\n        Rainbow Gradient\n      </TextReveal>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/text-reveal.tsx",

@@ -11,7 +11,8 @@
     {
       "path": "registry/default/components/text-reveal/fire.tsx",
       "content": "import { TextReveal } from '@/registry/default/ui/text-reveal';\n\nexport default function Component() {\n  return (\n    <TextReveal\n      variant=\"typewriter\"\n      className=\"text-xl font-bold bg-gradient-to-r from-red-600 via-orange-500 to-yellow-400 bg-clip-text text-transparent\"\n      staggerDelay={0.1}\n    >\n      Fire Magic\n    </TextReveal>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/text-reveal.tsx",

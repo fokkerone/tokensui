@@ -11,7 +11,8 @@
     {
       "path": "registry/default/components/typing-text/slow.tsx",
       "content": "import { TypingText } from '@/registry/default/ui/typing-text';\n\nexport default function Component() {\n  return (\n    <div className=\"flex items-center justify-center\">\n      <TypingText\n        text=\"Slow and steady typing...\"\n        className=\"text-3xl font-bold text-gradient bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent\"\n        speed={300}\n        delay={400}\n        showCursor={true}\n        cursor=\"●\"\n        cursorClassName=\"text-purple-500\"\n      />\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/typing-text.tsx",

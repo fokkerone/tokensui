@@ -25,7 +25,7 @@ export default function StatisticCard13() {
           <CardToolbar>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="dim" size="sm" mode="icon" className="-me-1.5">
+                <Button variant="outline" size="icon-sm" className="-me-1.5">
                   <MoreVertical />
                 </Button>
               </DropdownMenuTrigger>

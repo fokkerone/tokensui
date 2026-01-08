@@ -51,8 +51,8 @@ export default function ComboboxDemo() {
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          mode="input"
-          placeholder={!value}
+          // mode="input"
+          // placeholder={!value}
           className="w-[200px]"
         >
           <span className={cn('truncate')}>

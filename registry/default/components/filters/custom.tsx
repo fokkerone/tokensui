@@ -313,7 +313,7 @@ function CustomDateTimeInput({ values, onChange }: CustomRendererProps) {
                     {timeSlots.map(({ time: timeSlot, available }) => (
                       <Button
                         key={timeSlot}
-                        variant={time === timeSlot ? 'primary' : 'outline'}
+                        variant={time === timeSlot ? 'default' : 'outline'}
                         size="sm"
                         className="w-full"
                         onClick={() => setTime(timeSlot)}

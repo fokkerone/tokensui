@@ -11,7 +11,8 @@
     {
       "path": "registry/default/components/text-reveal/default.tsx",
       "content": "import { TextReveal } from '@/registry/default/ui/text-reveal';\n\nexport default function Component() {\n  return (\n    <div className=\"flex items-center justify-center min-h-[200px]\">\n      <TextReveal variant=\"fade\" className=\"text-xl font-bold text-foreground\">\n        Beautiful Text Reveal Animation\n      </TextReveal>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/text-reveal.tsx",

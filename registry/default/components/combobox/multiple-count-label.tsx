@@ -49,8 +49,8 @@ export default function ComboboxDemo() {
           <Button
             variant="outline"
             role="combobox"
-            mode="input"
-            placeholder={selectedValues.length === 0}
+            //mode="input"
+            //placeholder={selectedValues.length === 0}
             className="w-full"
           >
             {selectedValues.length > 3 ? (
@@ -63,7 +63,7 @@ export default function ComboboxDemo() {
             ) : (
               <span>Select cities</span>
             )}
-            <ButtonArrow />
+            {/* <ButtonArrow /> */}
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-(--radix-popper-anchor-width) p-0">

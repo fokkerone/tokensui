@@ -11,7 +11,8 @@
     {
       "path": "registry/default/components/hover-background/dark.tsx",
       "content": "import { HoverBackground } from '@/registry/default/ui/hover-background';\n\nexport default function HoverBackgroundDark() {\n  return (\n    <div className=\"w-full h-96 rounded-lg overflow-hidden\">\n      <HoverBackground\n        colors={{\n          background: 'bg-gradient-to-br from-black via-gray-900 to-zinc-900',\n          objects: [\n            'bg-emerald-500/30',\n            'bg-teal-500/30',\n            'bg-green-500/30',\n            'bg-lime-500/30',\n            'bg-cyan-500/30',\n            'bg-blue-500/30',\n          ],\n          glow: 'shadow-emerald-400/70',\n        }}\n        objectCount={8}\n      >\n        <div className=\"flex items-center justify-center h-full\">\n          <div className=\"text-center space-y-4\">\n            <h2 className=\"text-4xl font-bold text-white/90\">Dark Theme</h2>\n            <p className=\"text-lg text-emerald-100/80 max-w-md\">\n              A sophisticated dark background with emerald and teal accents.\n            </p>\n          </div>\n        </div>\n      </HoverBackground>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/hover-background.tsx",

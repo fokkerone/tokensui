@@ -14,7 +14,8 @@
     {
       "path": "registry/default/components/base-input/size.tsx",
       "content": "import { Input } from '@/registry/default/ui/base-input';\n\nexport default function InputDemo() {\n  return (\n    <div className=\"w-80 space-y-6\">\n      <Input type=\"text\" variant=\"sm\" placeholder=\"Small\" />\n\n      <Input type=\"text\" placeholder=\"Medium\" />\n\n      <Input type=\"text\" variant=\"lg\" placeholder=\"Large\" />\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/base-input.tsx",

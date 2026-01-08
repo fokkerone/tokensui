@@ -11,7 +11,8 @@
     {
       "path": "registry/default/components/counting-number/decimal.tsx",
       "content": "import { CountingNumber } from '@/registry/default/ui/counting-number';\n\nexport default function Component() {\n  return (\n    <div className=\"flex items-center justify-center\">\n      <CountingNumber\n        from={0}\n        to={99.99}\n        duration={3}\n        className=\"text-4xl font-bold\"\n        format={(value) => value.toFixed(2)}\n      />\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/counting-number.tsx",

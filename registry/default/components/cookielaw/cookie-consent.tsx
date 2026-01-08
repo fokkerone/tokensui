@@ -173,7 +173,7 @@ export function CookieConsent({
               We use cookies to enhance your browsing experience.
             </p>
             <div className="grid grid-cols-2 items-center gap-2 mt-3">
-              <Button onClick={accept} variant="primary" className="w-full">
+              <Button onClick={accept} variant="default" className="w-full">
                 Acceptsdsd
               </Button>
               <Button onClick={decline} variant="ghost" className="w-full">

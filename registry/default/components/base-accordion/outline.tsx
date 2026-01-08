@@ -8,10 +8,10 @@ import {
 
 export default function Component() {
   return (
-    <Accordion multiple={false} className="w-full lg:w-[75%]">
+    <Accordion multiple={false} className="w-full lg:w-[75%]" variant="outline">
       <AccordionItem value="Token-UI-1">
         <AccordionHeader>
-          <AccordionTrigger>What is Token-UI?</AccordionTrigger>
+          <AccordionTrigger>What is Token-UI with BaseUI?</AccordionTrigger>
         </AccordionHeader>
         <AccordionPanel>Token-UI provides ready-to-use CRUD examples for developers.</AccordionPanel>
       </AccordionItem>

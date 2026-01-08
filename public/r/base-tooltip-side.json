@@ -14,13 +14,14 @@
     {
       "path": "registry/default/components/base-tooltip/side.tsx",
       "content": "import { Button } from '@/registry/default/ui/button/base';\nimport { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/registry/default/ui/base-tooltip';\nimport { MoveDown, MoveLeft, MoveRight, MoveUp } from 'lucide-react';\n\nexport default function BaseTooltipDemo() {\n  return (\n    <div className=\"flex items-center justify-center gap-6\">\n      <TooltipProvider>\n        <Tooltip>\n          <TooltipTrigger render={<Button variant=\"outline\" />}>\n            <MoveLeft />\n            Left\n          </TooltipTrigger>\n          <TooltipContent side=\"left\">\n            <p>Get detailed information about this feature.</p>\n          </TooltipContent>\n        </Tooltip>\n      </TooltipProvider>\n\n      <TooltipProvider>\n        <Tooltip>\n          <TooltipTrigger render={<Button variant=\"outline\" />}>\n            <MoveUp />\n            Top\n          </TooltipTrigger>\n          <TooltipContent side=\"top\">\n            <p>Get detailed information about this feature.</p>\n          </TooltipContent>\n        </Tooltip>\n      </TooltipProvider>\n\n      <TooltipProvider>\n        <Tooltip>\n          <TooltipTrigger render={<Button variant=\"outline\" />}>\n            <MoveRight />\n            Right\n          </TooltipTrigger>\n          <TooltipContent side=\"right\">\n            <p>Get detailed information about this feature.</p>\n          </TooltipContent>\n        </Tooltip>\n      </TooltipProvider>\n\n      <TooltipProvider>\n        <Tooltip>\n          <TooltipTrigger render={<Button variant=\"outline\" />}>\n            <MoveDown />\n            Bottom\n          </TooltipTrigger>\n          <TooltipContent side=\"bottom\">\n            <p>Get detailed information about this feature.</p>\n          </TooltipContent>\n        </Tooltip>\n      </TooltipProvider>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/button/base.tsx",
       "content": "import { Button as ButtonPrimitive } from '@base-ui/react/button';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\nimport { buttonVariants } from './variants';\n\ntype ButtonProps = ButtonPrimitive.Props &\n  VariantProps<typeof buttonVariants> & {\n    ref?: React.RefObject<HTMLButtonElement | null>;\n  };\n\nconst Button = ({\n  className,\n  variant = 'default',\n  size = 'md',\n  ...props\n}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) => {\n  return <ButtonPrimitive data-slot=\"button\" className={cn(buttonVariants({ variant, size, className }))} {...props} />;\n};\n\nexport { Button, buttonVariants, type ButtonProps };\n",
       "type": "registry:ui",
-      "target": "components/ui/button/base.tsx"
+      "target": "components/ui/button/index.tsx"
     },
     {
       "path": "registry/default/ui/base-tooltip.tsx",

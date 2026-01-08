@@ -14,7 +14,8 @@
     {
       "path": "registry/default/components/base-slider/tooltip.tsx",
       "content": "import { Slider } from '@/registry/default/ui/base-slider';\n\nexport default function Component() {\n  return (\n    <div className=\"*:not-first:mt-4 w-full max-w-xs\">\n      <div>\n        <span\n          className=\"text-muted-foreground mb-3 flex w-full items-center justify-between gap-2 text-xs font-medium\"\n          aria-hidden=\"true\"\n        >\n          <span>Low</span>\n          <span>High</span>\n        </span>\n        <Slider defaultValue={[50]} step={10} showTooltip={true} aria-label=\"Slider with labels and tooltip\" />\n      </div>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/base-slider.tsx",

@@ -66,12 +66,7 @@ export default function Page() {
                       />
                     </Link>
                     <CollapsibleTrigger asChild>
-                      <Button
-                        variant="outline"
-                        mode="icon"
-                        size="sm"
-                        className="cursor-pointer absolute bottom-3 end-3 h-7 w-7"
-                      >
+                      <Button variant="outline" size="icon" className="cursor-pointer absolute bottom-3 end-3 h-7 w-7">
                         {isOpen ? <Minus /> : <Plus />}
                       </Button>
                     </CollapsibleTrigger>
@@ -83,7 +78,7 @@ export default function Page() {
                           {component.highlight!.examples.map((example) => (
                             <HoverCard key={example} openDelay={300} closeDelay={0}>
                               <HoverCardTrigger asChild>
-                                <Button variant="outline" radius="full" size="sm" className="cursor-pointer" asChild>
+                                <Button variant="outline" size="sm" className="cursor-pointer" asChild>
                                   <Link
                                     href={`/docs/${getSlug(component.title)}#${getSlug(example)}`}
                                     target="_blank"

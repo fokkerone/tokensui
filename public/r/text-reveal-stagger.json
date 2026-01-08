@@ -11,7 +11,8 @@
     {
       "path": "registry/default/components/text-reveal/stagger.tsx",
       "content": "import { TextReveal } from '@/registry/default/ui/text-reveal';\n\nexport default function StaggerExample() {\n  return (\n    <div>\n      <TextReveal variant=\"stagger\" className=\"text-xl font-bold text-foreground py-12\" staggerDelay={0.05}>\n        Stagger Animation\n      </TextReveal>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/text-reveal.tsx",

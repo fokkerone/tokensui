@@ -53,7 +53,7 @@ export default function DatePickerDemo() {
     <Popover>
       <PopoverTrigger asChild>
         <div className="relative w-[250px]">
-          <Button type="button" variant="outline" mode="input" placeholder={!date} className="w-full">
+          <Button type="button" variant="outline" /* mode="input" placeholder={!date} */ className="w-full">
             <CalendarIcon />
             {date ? format(date, 'PPP') + (time ? ` - ${time}` : '') : <span>Pick a date and time</span>}
           </Button>
@@ -84,7 +84,7 @@ export default function DatePickerDemo() {
                     {timeSlots.map(({ time: timeSlot, available }) => (
                       <Button
                         key={timeSlot}
-                        variant={time === timeSlot ? 'primary' : 'outline'}
+                        variant={time === timeSlot ? 'default' : 'outline'}
                         size="sm"
                         className="w-full"
                         onClick={() => setTime(timeSlot)}

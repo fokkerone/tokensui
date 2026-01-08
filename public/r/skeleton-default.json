@@ -12,7 +12,8 @@
     {
       "path": "registry/default/components/skeleton/default.tsx",
       "content": "import { Skeleton } from '@/registry/default/ui/skeleton';\n\nexport default function SkeletonDemo() {\n  return (\n    <div className=\"flex items-center space-x-4\">\n      <Skeleton className=\"size-16 rounded-full\" />\n      <div className=\"space-y-2\">\n        <Skeleton className=\"h-5 w-[225px]\" />\n        <Skeleton className=\"h-4 w-[175px]\" />\n      </div>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/skeleton.tsx",

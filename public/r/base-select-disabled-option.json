@@ -12,7 +12,8 @@
     {
       "path": "registry/default/components/base-select/disabled-option.tsx",
       "content": "import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/registry/default/ui/base-select';\n\nconst items = [\n  {\n    label: 'Select a role',\n    value: null,\n  },\n  {\n    label: 'Developer',\n    value: 'developer',\n  },\n  {\n    label: 'Designer',\n    value: 'designer',\n  },\n  {\n    label: 'Manager',\n    value: 'manager',\n  },\n  {\n    label: 'QA Engineer',\n    value: 'qa',\n  },\n  {\n    label: 'Data Analyst',\n    value: 'data-analyst',\n  },\n];\n\nexport default function BaseSelectDemo() {\n  return (\n    <Select items={items}>\n      <SelectTrigger className=\"w-60\">\n        <SelectValue />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"developer\">Developer</SelectItem>\n        <SelectItem value=\"designer\" disabled>\n          Designer\n        </SelectItem>\n        <SelectItem value=\"manager\">Manager</SelectItem>\n        <SelectItem value=\"qa\" disabled>\n          QA Engineer\n        </SelectItem>\n        <SelectItem value=\"data-analyst\">Data Analyst</SelectItem>\n      </SelectContent>\n    </Select>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/base-select.tsx",

@@ -140,7 +140,7 @@ export default function StatisticCard2() {
               <CardToolbar>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="dim" size="sm" mode="icon" className="-me-1.5 text-white/80 hover:text-white">
+                    <Button variant="outline" size="icon-sm" className="-me-1.5 text-white/80 hover:text-white">
                       <MoreHorizontal />
                     </Button>
                   </DropdownMenuTrigger>

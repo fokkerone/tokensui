@@ -17,117 +17,90 @@ async function ensureCacheDir() {
   }
 }
 
-// Process a single component file and cache its content
-async function processComponent(filePath, componentName, sourcePath) {
+// Process a component directory and cache all its files
+async function processComponentDirectory(componentPath, componentName) {
   const componentCacheFile = path.join(cachePath, `${componentName}.json`);
-  let cacheData = { [componentName]: [] };
+  const cacheData = {};
 
   try {
-    const fileExtension = path.extname(filePath).slice(1);
-    if (!fileExtension) {
-      console.warn(`Skipping file with no extension: ${filePath}`);
-      return;
-    }
+    const entries = await fs.readdir(componentPath, { withFileTypes: true });
 
-    const rawCode = await fs.readFile(filePath, 'utf-8');
-    const code = rawCode
-      .replaceAll('@/registry/default/ui/', '@/components/ui/')
-      .replaceAll('@/registry/default/hooks/', '@/hooks/')
-      .replaceAll('@/registry/default/lib/', '@/lib/');
+    for (const entry of entries) {
+      if (
+        !entry.isFile() ||
+        (!entry.name.endsWith('.tsx') && !entry.name.endsWith('.ts') && !entry.name.endsWith('.css'))
+      ) {
+        continue;
+      }
 
-    console.log(`Processing file: ${filePath} (${fileExtension})`);
+      const filePath = path.join(componentPath, entry.name);
+      const fileExtension = path.extname(entry.name).slice(1);
+      const fileName = path.basename(entry.name, `.${fileExtension}`);
 
-    let highlightedCode;
-    try {
-      highlightedCode = await codeToHtml(code, {
-        lang: fileExtension,
-        theme: 'github-dark-default',
-        transformers: [
-          {
-            code(node) {
-              node.properties['data-line-numbers'] = '';
+      console.log(`  Processing: ${componentName}/${entry.name}`);
+
+      try {
+        const rawCode = await fs.readFile(filePath, 'utf-8');
+        const code = rawCode
+          .replaceAll('@/registry/default/ui/', '@/components/ui/')
+          .replaceAll('@/registry/default/hooks/', '@/hooks/')
+          .replaceAll('@/registry/default/lib/', '@/lib/');
+
+        const highlightedCode = await codeToHtml(code, {
+          lang: fileExtension === 'css' ? 'css' : fileExtension,
+          theme: 'github-dark-default',
+          transformers: [
+            {
+              code(node) {
+                node.properties['data-line-numbers'] = '';
+              },
             },
-          },
-        ],
-      });
-    } catch (error) {
-      console.error(`Failed to highlight ${filePath}:`, error);
-      return;
+          ],
+        });
+
+        // Store with the actual filename as key (without extension)
+        cacheData[fileName] = {
+          code,
+          highlightedCode,
+          fileName: entry.name,
+          filePath: path.relative(process.cwd(), filePath),
+          timestamp: new Date().toISOString(),
+        };
+      } catch (error) {
+        console.error(`  Failed to process ${entry.name}:`, error.message);
+      }
     }
 
-    // Attempt to read existing cache file, but don’t fail if it doesn’t exist
-    let existingData = {};
-    try {
-      const existingContent = await fs.readFile(componentCacheFile, 'utf-8');
-      existingData = JSON.parse(existingContent);
-      if (!Array.isArray(existingData[componentName])) {
-        existingData[componentName] = [existingData[componentName]];
-      }
-      cacheData = existingData;
-    } catch (error) {
-      if (error.code !== 'ENOENT') {
-        console.error(`Error reading cache file ${componentCacheFile}:`, error);
-      }
-      // If ENOENT, proceed with new data; otherwise, log unexpected errors
-    }
-
-    const componentData = {
-      code,
-      highlightedCode,
-      sourcePath: path.relative(process.cwd(), sourcePath),
-      filePath: path.relative(process.cwd(), filePath),
-      timestamp: new Date().toISOString(),
-    };
-
-    cacheData[componentName] = componentData;
-
-    // Write the cache file (this is where we want to fail if it errors)
-    try {
+    // Write the cache file
+    if (Object.keys(cacheData).length > 0) {
       await fs.writeFile(componentCacheFile, JSON.stringify(cacheData, null, 2), 'utf-8');
-      console.log(`Cached: ${componentName} -> ${componentCacheFile}`);
-    } catch (error) {
-      console.error(`Failed to write cache file ${componentCacheFile}:`, error);
-      throw error; // Critical error: stop processing this component
+      console.log(`✓ Cached: ${componentName} (${Object.keys(cacheData).length} files)`);
     }
   } catch (error) {
-    console.error(`Error processing ${componentName} from ${filePath}:`, error);
-    return; // Don’t throw here—let other components continue
+    console.error(`Error processing component ${componentName}:`, error);
   }
 }
 
-// Main function to generate caches for all component files from a single sourcePath
+// Main function to generate caches for all component directories
 async function generateComponentCaches() {
   try {
-    console.log('Starting component cache generation...');
+    console.log('Starting UI component cache generation...');
     await ensureCacheDir();
 
     const entries = await fs.readdir(sourcePath, { withFileTypes: true });
-    console.log(`Processing source path: ${sourcePath}`);
-    console.log(`Found ${entries.length} entries in ${sourcePath}`);
+    console.log(`Found ${entries.length} entries in ${sourcePath}\n`);
 
-    if (entries.length === 0) {
-      console.warn('No files found in source directory:', sourcePath);
-      return;
-    }
-
-    let fileCount = 0;
+    let componentCount = 0;
     for (const entry of entries) {
-      if (!entry.isFile()) {
-        console.log(`Skipping non-file: ${entry.name}`);
-        continue;
+      if (entry.isDirectory()) {
+        const componentPath = path.join(sourcePath, entry.name);
+        await processComponentDirectory(componentPath, entry.name);
+        componentCount++;
       }
-      fileCount++;
-      const filePath = path.join(sourcePath, entry.name);
-      const componentName = path.basename(entry.name, path.extname(entry.name));
-      await processComponent(filePath, componentName, sourcePath);
     }
 
-    if (fileCount === 0) {
-      console.warn('No valid component files found in source path.');
-      return;
-    }
-
-    console.log(`\nAll ${fileCount} component files cached successfully from ${sourcePath} into ${cachePath}.`);
+    console.log(`\n✅ All ${componentCount} components cached successfully.`);
+    console.log(`📁 Cache location: ${cachePath}`);
   } catch (error) {
     console.error('Failed to generate component caches:', error);
     process.exit(1);

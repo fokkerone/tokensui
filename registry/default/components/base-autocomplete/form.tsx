@@ -9,7 +9,6 @@ import {
   AutocompleteItem,
   AutocompleteList,
 } from '@/registry/default/ui/base-autocomplete';
-import { Button } from '@/registry/default/ui/button/base';
 import {
   Form,
   FormControl,
@@ -19,6 +18,7 @@ import {
   FormLabel,
   FormMessage,
 } from '@/registry/default/ui/base-form';
+import { Button } from '@/registry/default/ui/button/base';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { RiCheckboxCircleFill } from '@remixicon/react';
 import { useForm } from 'react-hook-form';
@@ -38,7 +38,7 @@ export default function AutocompleteForm() {
 
   function onSubmit(data: z.infer<typeof FormSchema>) {
     toast.custom((t) => (
-      <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+      <Alert variant="info" icon="primary" onClose={() => toast.dismiss(t)}>
         <AlertIcon>
           <RiCheckboxCircleFill />
         </AlertIcon>

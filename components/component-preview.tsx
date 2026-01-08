@@ -121,7 +121,7 @@ function ThemeToggleButton() {
   };
 
   return (
-    <Button mode="icon" size="sm" variant="outline" className="size-7.5" onClick={toggleTheme}>
+    <Button size="icon-sm" variant="outline" className="size-7.5" onClick={toggleTheme}>
       {activeTheme === 'dark' ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
     </Button>
   );
@@ -132,8 +132,7 @@ function RtlToggleButton() {
 
   return (
     <Button
-      mode="icon"
-      size="sm"
+      size="icon-sm"
       variant="outline"
       className={cn('size-7.5 leading-[0] text-muted-foreground text-[0.6rem]')}
       onClick={() => {
@@ -151,7 +150,7 @@ function ReloadButton() {
   const { reload } = useComponentPreview();
 
   return (
-    <Button mode="icon" size="sm" variant="outline" className="size-7.5" onClick={reload}>
+    <Button size="icon-sm" variant="outline" className="size-7.5" onClick={reload}>
       <RotateCw className="size-3.5" />
     </Button>
   );
@@ -201,8 +200,7 @@ function PreviewCopyCodeButton() {
 
   return (
     <Button
-      mode="icon"
-      size="sm"
+      size="icon-sm"
       variant="outline"
       onClick={() => {
         copy(code);

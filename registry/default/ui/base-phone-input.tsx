@@ -1,6 +1,5 @@
 import * as React from 'react';
 import { cn } from '@/registry/default/lib/utils';
-import { Button } from '@/registry/default/ui/button/base';
 import {
   Combobox,
   ComboboxContent,
@@ -16,6 +15,7 @@ import {
 } from '@/registry/default/ui/base-combobox';
 import { Input } from '@/registry/default/ui/base-input';
 import { ScrollArea } from '@/registry/default/ui/base-scroll-area';
+import { Button } from '@/registry/default/ui/button/base';
 import * as BasePhoneInput from 'react-phone-number-input';
 import flags from 'react-phone-number-input/flags';
 
@@ -111,7 +111,6 @@ function CountrySelect({ disabled, value: selectedCountry, options: countryList,
           render={
             <Button
               variant="outline"
-              mode="input"
               size={variant}
               className={cn(
                 ['flex gap-1 rounded-s-md rounded-e-none border-e-0 px-3 focus:z-10 w-16', 'shadow-xs shadow-black/5'],

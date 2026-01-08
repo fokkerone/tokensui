@@ -8,31 +8,31 @@ export default function PaginationDemo() {
     <Pagination>
       <PaginationContent>
         <PaginationItem>
-          <Button variant="ghost" mode="icon" asChild disabled>
+          <Button variant="ghost" size="icon" asChild disabled>
             <Link href="#">
               <ChevronFirst className="rtl:rotate-180" />
             </Link>
           </Button>
         </PaginationItem>
         <PaginationItem>
-          <Button variant="ghost" mode="icon" asChild disabled>
+          <Button variant="ghost" size="icon" asChild disabled>
             <Link href="#">
               <ChevronLeft className="rtl:rotate-180" />
             </Link>
           </Button>
         </PaginationItem>
         <PaginationItem>
-          <Button variant="ghost" mode="icon" asChild>
+          <Button variant="ghost" size="icon" asChild>
             <Link href="#">1</Link>
           </Button>
         </PaginationItem>
         <PaginationItem>
-          <Button variant="outline" mode="icon" asChild>
+          <Button variant="outline" size="icon" asChild>
             <Link href="#">2</Link>
           </Button>
         </PaginationItem>
         <PaginationItem>
-          <Button variant="ghost" mode="icon" asChild>
+          <Button variant="ghost" size="icon" asChild>
             <Link href="#">3</Link>
           </Button>
         </PaginationItem>
@@ -40,14 +40,14 @@ export default function PaginationDemo() {
           <PaginationEllipsis />
         </PaginationItem>
         <PaginationItem>
-          <Button variant="ghost" mode="icon" asChild>
+          <Button variant="ghost" size="icon" asChild>
             <Link href="#">
               <ChevronRight className="rtl:rotate-180" />
             </Link>
           </Button>
         </PaginationItem>
         <PaginationItem>
-          <Button variant="ghost" mode="icon" asChild>
+          <Button variant="ghost" size="icon" asChild>
             <Link href="#">
               <ChevronLast className="rtl:rotate-180" />
             </Link>

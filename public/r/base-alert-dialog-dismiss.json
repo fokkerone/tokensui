@@ -16,7 +16,8 @@
     {
       "path": "registry/default/components/base-alert-dialog/dismiss.tsx",
       "content": "import {\n  AlertDialog,\n  AlertDialogContent,\n  AlertDialogDescription,\n  AlertDialogHeader,\n  AlertDialogTitle,\n  AlertDialogTrigger,\n} from '@/registry/default/ui/base-alert-dialog';\nimport { Button } from '@/registry/default/ui/button/base';\nimport { Bell } from 'lucide-react';\n\nexport default function BaseAlertDialogDismiss() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger render={<Button variant=\"outline\">Show dialog</Button>} />\n      <AlertDialogContent showDismissButton={true}>\n        <AlertDialogHeader>\n          <AlertDialogTitle>\n            <Bell className=\"size-5 text-muted-foreground\" />\n            Important Notice\n          </AlertDialogTitle>\n          <AlertDialogDescription>\n            This is a general notice dialog that can be used to display important information, updates, or announcements\n            to users.\n          </AlertDialogDescription>\n        </AlertDialogHeader>\n      </AlertDialogContent>\n    </AlertDialog>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/base-alert-dialog.tsx",
@@ -34,7 +35,7 @@
       "path": "registry/default/ui/button/base.tsx",
       "content": "import { Button as ButtonPrimitive } from '@base-ui/react/button';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\nimport { buttonVariants } from './variants';\n\ntype ButtonProps = ButtonPrimitive.Props &\n  VariantProps<typeof buttonVariants> & {\n    ref?: React.RefObject<HTMLButtonElement | null>;\n  };\n\nconst Button = ({\n  className,\n  variant = 'default',\n  size = 'md',\n  ...props\n}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) => {\n  return <ButtonPrimitive data-slot=\"button\" className={cn(buttonVariants({ variant, size, className }))} {...props} />;\n};\n\nexport { Button, buttonVariants, type ButtonProps };\n",
       "type": "registry:ui",
-      "target": "components/ui/button/base.tsx"
+      "target": "components/ui/button/index.tsx"
     },
     {
       "path": "registry/default/ui/button/variants.ts",

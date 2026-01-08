@@ -6,7 +6,9 @@
   ],
   "registryDependencies": [
     "http://localhost:3333/r/badge.json",
-    "http://localhost:3333/r/button.json"
+    "http://localhost:3333/r/button.json",
+    "http://localhost:3333/r/input.json",
+    "http://localhost:3333/r/separator.json"
   ],
   "files": [
     {

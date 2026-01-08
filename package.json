@@ -9,7 +9,7 @@
     "start": "next start",
     "start:8090": "next start -p 8090",
     "dev:contentlayer": "contentlayer2 dev",
-    "lint": "eslint .",
+    "lint": "eslint . --fix",
     "launch": "next build && next start -p 3333",
     "typecheck": "contentlayer2 build && tsc --noEmit",
     "format": "prettier --write .",
@@ -89,7 +89,7 @@
     "markdown-wasm": "^1.2.0",
     "mdx-bundler": "^10.1.1",
     "motion": "^12.23.25",
-    "next": "16.0.10",
+    "next": "^16.1.1",
     "next-contentlayer2": "^0.5.8",
     "next-themes": "^0.4.6",
     "nuqs": "^2.8.2",
@@ -117,6 +117,7 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.3",
+    "@eslint/js": "^9.39.2",
     "@playwright/test": "^1.57.0",
     "@shikijs/compat": "^2.5.0",
     "@tailwindcss/postcss": "^4.1.17",
@@ -127,6 +128,8 @@
     "@types/react-color": "^3.0.13",
     "@types/react-dom": "^19.2.3",
     "@types/three": "^0.181.0",
+    "@typescript-eslint/eslint-plugin": "^8.52.0",
+    "@typescript-eslint/parser": "^8.52.0",
     "esbuild": "^0.25.12",
     "eslint": "^9.39.1",
     "eslint-config-next": "16.0.7",
@@ -150,6 +153,7 @@
     "tailwindcss": "^4.1.17",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3",
+    "typescript-eslint": "^8.52.0",
     "unist-builder": "4.0.0",
     "unist-util-visit": "^5.0.0"
   }

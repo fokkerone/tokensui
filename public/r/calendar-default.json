@@ -14,7 +14,8 @@
     {
       "path": "registry/default/components/calendar/default.tsx",
       "content": "'use client';\n\nimport * as React from 'react';\nimport { Calendar } from '@/registry/default/ui/calendar';\n\nexport default function CalendarDemo() {\n  const [date, setDate] = React.useState<Date | undefined>(new Date());\n\n  return (\n    <Calendar mode=\"single\" selected={date} onSelect={setDate} className=\"rounded-md border border-border shadow-xs\" />\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/calendar.tsx",

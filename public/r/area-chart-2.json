@@ -12,7 +12,10 @@
   "registryDependencies": [
     "http://localhost:3333/r/card.json",
     "http://localhost:3333/r/chart.json",
-    "http://localhost:3333/r/select.json"
+    "http://localhost:3333/r/select.json",
+    "http://localhost:3333/r/toggle-group-radix.json",
+    "http://localhost:3333/r/tooltip-radix.json",
+    "http://localhost:3333/r/toggle-group.json"
   ],
   "files": [
     {

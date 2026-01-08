@@ -15,7 +15,8 @@
     {
       "path": "registry/default/components/base-toggle/text.tsx",
       "content": "import { Toggle } from '@/registry/default/ui/base-toggle';\nimport { Italic } from 'lucide-react';\n\nexport default function Component() {\n  return (\n    <Toggle aria-label=\"Toggle italic\">\n      <Italic />\n      Italic\n    </Toggle>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/base-toggle.tsx",

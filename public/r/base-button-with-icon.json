@@ -13,13 +13,14 @@
     {
       "path": "registry/default/components/base-button/with-icon.tsx",
       "content": "import { Button } from '@/registry/default/ui/button/base';\nimport { Bell, CalendarCheck, Trash2 } from 'lucide-react';\n\nexport default function Component() {\n  return (\n    <div className=\"flex items-center gap-4\">\n      <Button variant=\"primary\">\n        <Trash2 /> Primary\n      </Button>\n      <Button variant=\"outline\">\n        <Bell /> Outline\n      </Button>\n      <Button variant=\"ghost\">\n        <CalendarCheck /> Ghost\n      </Button>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/button/base.tsx",
       "content": "import { Button as ButtonPrimitive } from '@base-ui/react/button';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\nimport { buttonVariants } from './variants';\n\ntype ButtonProps = ButtonPrimitive.Props &\n  VariantProps<typeof buttonVariants> & {\n    ref?: React.RefObject<HTMLButtonElement | null>;\n  };\n\nconst Button = ({\n  className,\n  variant = 'default',\n  size = 'md',\n  ...props\n}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) => {\n  return <ButtonPrimitive data-slot=\"button\" className={cn(buttonVariants({ variant, size, className }))} {...props} />;\n};\n\nexport { Button, buttonVariants, type ButtonProps };\n",
       "type": "registry:ui",
-      "target": "components/ui/button/base.tsx"
+      "target": "components/ui/button/index.tsx"
     },
     {
       "path": "registry/default/ui/button/variants.ts",

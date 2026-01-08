@@ -16,13 +16,14 @@
     {
       "path": "registry/default/components/base-input/icon.tsx",
       "content": "import { Button } from '@/registry/default/ui/button/base';\nimport { Input, InputWrapper } from '@/registry/default/ui/base-input';\nimport { Euro, TicketPercent, User, X } from 'lucide-react';\n\nexport default function InputDemo() {\n  return (\n    <div className=\"space-y-5 w-80\">\n      <InputWrapper>\n        <Euro />\n        <Input type=\"email\" placeholder=\"Start icon\" />\n      </InputWrapper>\n      <InputWrapper>\n        <Input type=\"email\" placeholder=\"End icon\" />\n        <TicketPercent />\n      </InputWrapper>\n      <InputWrapper>\n        <Button size=\"sm\" variant=\"dim\" mode=\"icon\" className=\"size-5 -ms-0.5\">\n          <User />\n        </Button>\n        <Input type=\"email\" placeholder=\"Start clickble icon\" />\n      </InputWrapper>\n      <InputWrapper>\n        <Input type=\"email\" placeholder=\"End clickble icon\" />\n        <Button size=\"sm\" variant=\"dim\" mode=\"icon\" className=\"size-5 -me-0.5\">\n          <X />\n        </Button>\n      </InputWrapper>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/button/base.tsx",
       "content": "import { Button as ButtonPrimitive } from '@base-ui/react/button';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\nimport { buttonVariants } from './variants';\n\ntype ButtonProps = ButtonPrimitive.Props &\n  VariantProps<typeof buttonVariants> & {\n    ref?: React.RefObject<HTMLButtonElement | null>;\n  };\n\nconst Button = ({\n  className,\n  variant = 'default',\n  size = 'md',\n  ...props\n}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) => {\n  return <ButtonPrimitive data-slot=\"button\" className={cn(buttonVariants({ variant, size, className }))} {...props} />;\n};\n\nexport { Button, buttonVariants, type ButtonProps };\n",
       "type": "registry:ui",
-      "target": "components/ui/button/base.tsx"
+      "target": "components/ui/button/index.tsx"
     },
     {
       "path": "registry/default/ui/base-input.tsx",

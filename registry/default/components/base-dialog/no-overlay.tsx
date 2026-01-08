@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Alert, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';
-import { Button } from '@/registry/default/ui/button/base';
 import {
   Dialog,
   DialogClose,
@@ -20,6 +19,7 @@ import {
   FormLabel,
   FormMessage,
 } from '@/registry/default/ui/base-form';
+import { Button } from '@/registry/default/ui/button/base';
 import { Textarea } from '@/registry/default/ui/textarea';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { RiCheckboxCircleFill } from '@remixicon/react';
@@ -42,7 +42,7 @@ export default function BaseDialogNoOverlay() {
 
   function onSubmit() {
     toast.custom((t) => (
-      <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+      <Alert variant="info" icon="primary" onClose={() => toast.dismiss(t)}>
         <AlertIcon>
           <RiCheckboxCircleFill />
         </AlertIcon>

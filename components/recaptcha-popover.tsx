@@ -41,7 +41,7 @@ export function RecaptchaPopover({
       if (!token) {
         toast.custom(
           () => (
-            <Alert variant="mono" icon="destructive">
+            <Alert variant="warning" icon="destructive">
               <AlertIcon>
                 <RiErrorWarningFill />
               </AlertIcon>
@@ -59,7 +59,7 @@ export function RecaptchaPopover({
       console.error('Error getting reCAPTCHA token:', error);
       toast.custom(
         () => (
-          <Alert variant="mono" icon="destructive">
+          <Alert variant="info" icon="destructive">
             <AlertIcon>
               <RiErrorWarningFill />
             </AlertIcon>
@@ -92,7 +92,7 @@ export function RecaptchaPopover({
         >
           <div className="flex flex-col gap-4">
             <div ref={containerRef} className="min-h-[78px]" />
-            <Button type="button" variant="mono" onClick={handleVerify} className="w-full">
+            <Button type="button" variant="outline" onClick={handleVerify} className="w-full">
               {verifyButtonText}
             </Button>
           </div>

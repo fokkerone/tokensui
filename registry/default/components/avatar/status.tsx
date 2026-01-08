@@ -1,35 +1,43 @@
-import { Avatar, AvatarFallback, AvatarImage, AvatarIndicator, AvatarStatus } from '@/registry/default/ui/avatar/radix';
+import { Avatar, AvatarBadge, AvatarFallback, AvatarImage, AvatarStatus } from '@/registry/default/ui/avatar/radix';
 
 export default function AvatarDemo() {
   return (
-    <div className="flex flex-wrap gap-6">
+    <div className="flex flex-wrap gap-6 ">
       <Avatar>
-        <AvatarImage src="/media/avatars/14.png" alt="@reui" />
+        <AvatarImage src="/media/avatars/4.jpg" alt="@token-ui radix base-ui shadcn tailwind" />
         <AvatarFallback>CH</AvatarFallback>
-        <AvatarIndicator className="-end-1.5 -top-1.5">
-          <AvatarStatus variant="online" className="size-2.5" />
-        </AvatarIndicator>
+        <AvatarBadge>
+          <AvatarStatus variant="offline" size="md" />
+        </AvatarBadge>
+      </Avatar>
+
+      <Avatar>
+        <AvatarImage src="/media/avatars/7.jpg" alt="@token-ui" shape="rounded" />
+        <AvatarFallback>CH</AvatarFallback>
+        <AvatarBadge className="">
+          <AvatarStatus variant="busy" size="md" />
+        </AvatarBadge>
       </Avatar>
       <Avatar>
-        <AvatarImage src="/media/avatars/14.png" alt="@reui" />
+        <AvatarImage src="/media/avatars/5.jpg" alt="@touiu.dev" />
         <AvatarFallback>CH</AvatarFallback>
-        <AvatarIndicator className="-end-1.5 -top-1.5">
-          <AvatarStatus variant="offline" className="size-2.5" />
-        </AvatarIndicator>
+        <AvatarBadge position="bottomLeft">
+          <AvatarStatus variant="offline" className="size-2" />
+        </AvatarBadge>
       </Avatar>
       <Avatar>
-        <AvatarImage src="/media/avatars/14.png" alt="@reui" />
-        <AvatarFallback>CH</AvatarFallback>
-        <AvatarIndicator className="-end-1.5 -bottom-1.5">
-          <AvatarStatus variant="busy" className="size-2.5" />
-        </AvatarIndicator>
+        <AvatarImage src="/media/avatars/2.jpg" alt="@shadcn.radix.base.tailwind" />
+        <AvatarFallback shape="rounded">CH</AvatarFallback>
+        <AvatarBadge position="topRight">
+          <AvatarStatus variant="away" size="md" />
+        </AvatarBadge>
       </Avatar>
       <Avatar>
-        <AvatarImage src="/media/avatars/14.png" alt="@reui" />
+        <AvatarImage src="/media/avatars/14.png" alt="@designtokens ui" />
         <AvatarFallback>CH</AvatarFallback>
-        <AvatarIndicator className="-end-1.5 -bottom-1.5">
-          <AvatarStatus variant="away" className="size-2.5" />
-        </AvatarIndicator>
+        <AvatarBadge position="topLeft">
+          <AvatarStatus variant="busy" size="lg" />
+        </AvatarBadge>
       </Avatar>
     </div>
   );

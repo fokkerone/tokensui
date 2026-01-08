@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "demo",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/blocks/ecommerce/carts/demo/index.tsx",
+      "content": "const Demo = () => {\n  return <div>Ecommerce Cart Demo</div>;\n};\n\nexport default Demo;\n",
+      "type": "registry:block",
+      "target": "components/blocks/ecommerce/carts/demo/index.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

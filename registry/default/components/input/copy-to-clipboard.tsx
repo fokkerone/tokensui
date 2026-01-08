@@ -27,7 +27,7 @@ export default function InputDemo() {
         <TooltipProvider delayDuration={0}>
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button onClick={handleCopy} variant="dim" disabled={copied} className="-me-3.5">
+              <Button onClick={handleCopy} variant="secondary" disabled={copied} className="-me-3.5">
                 {copied ? <CheckIcon className="stroke-green-600" size={16} /> : <CopyIcon size={16} />}
               </Button>
             </TooltipTrigger>

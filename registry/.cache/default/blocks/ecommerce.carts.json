@@ -18,8 +18,34 @@
       "new": true,
       "previewHeight": 400,
       "relativePath": "ecommerce/carts/carts-1.tsx"
+    },
+    {
+      "slug": "demo",
+      "name": "demo",
+      "filename": "index.tsx",
+      "code": null,
+      "paid": true,
+      "highlightedCode": null,
+      "path": "ecommerce/carts/demo",
+      "published": true,
+      "new": true,
+      "previewHeight": 400,
+      "relativePath": "ecommerce/carts/demo/index.tsx"
+    },
+    {
+      "slug": "cart-001",
+      "name": "cart-001",
+      "filename": "index.tsx",
+      "code": null,
+      "paid": true,
+      "highlightedCode": null,
+      "path": "ecommerce/carts/cart-001",
+      "published": true,
+      "new": true,
+      "previewHeight": 900,
+      "relativePath": "ecommerce/carts/cart-001/index.tsx"
     }
   ],
-  "total": 1,
-  "generatedAt": "2025-12-30T17:42:49.650Z"
+  "total": 3,
+  "generatedAt": "2025-12-31T16:34:38.597Z"
 }

@@ -13,7 +13,8 @@
     {
       "path": "registry/default/components/base-progress/animated.tsx",
       "content": "'use client';\n\nimport * as React from 'react';\nimport { Progress } from '@/registry/default/ui/base-progress';\n\nexport default function BaseProgressAnimated() {\n  const [progress, setProgress] = React.useState(0);\n\n  React.useEffect(() => {\n    const timer = setInterval(() => {\n      setProgress((prev) => {\n        if (prev >= 100) {\n          return 0; // Reset for continuous loop\n        }\n        return prev + Math.random() * 2 + 0.5; // Random increment 0.5-2.5\n      });\n    }, 200);\n\n    return () => {\n      clearInterval(timer);\n    };\n  }, []);\n\n  return (\n    <div className=\"w-full max-w-xs space-y-2\">\n      <h3 className=\"text-sm font-medium\">Pulsing Animation</h3>\n      <Progress\n        value={progress}\n        className=\"[&_[data-slot=progress-indicator]]:bg-purple-600 [&_[data-slot=progress-indicator]]:animate-pulse\"\n      ></Progress>\n      <div className=\"inline-flex items-center gap-2 text-xs text-muted-foreground\">\n        Processing data...\n        <span>{Math.round(progress)}%</span>\n      </div>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/base-progress.tsx",

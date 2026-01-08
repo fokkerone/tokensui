@@ -32,7 +32,7 @@ export default function CheckboxForm() {
 
   function onSubmit() {
     toast.custom((t) => (
-      <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+      <Alert variant="info" icon="primary" onClose={() => toast.dismiss(t)}>
         <AlertIcon>
           <RiCheckboxCircleFill />
         </AlertIcon>

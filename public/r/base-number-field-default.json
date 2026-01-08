@@ -15,7 +15,8 @@
     {
       "path": "registry/default/components/base-number-field/default.tsx",
       "content": "'use client';\n\nimport { NumberField, NumberFieldScrubArea } from '@/registry/default/ui/base-number-field';\n\nexport default function NumberFieldDefault() {\n  return (\n    <div className=\"space-y-2\">\n      <NumberField className=\"mx-auto\" defaultValue={5} min={0} max={100}>\n        <NumberFieldScrubArea>Amount</NumberFieldScrubArea>\n      </NumberField>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/base-number-field.tsx",

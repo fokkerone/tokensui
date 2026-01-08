@@ -13,7 +13,8 @@
     {
       "path": "registry/default/components/base-select/icon.tsx",
       "content": "import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/registry/default/ui/base-select';\nimport { RiGatsbyLine, RiNextjsLine, RiReactjsLine } from '@remixicon/react';\n\nconst items = [\n  {\n    label: 'Select framework',\n    value: null,\n  },\n  {\n    label: 'React',\n    value: '1',\n  },\n  {\n    label: 'Next.js',\n    value: '2',\n  },\n  {\n    label: 'Gatsby',\n    value: '3',\n  },\n];\n\nexport default function BaseSelectDemo() {\n  return (\n    <Select items={items} defaultValue=\"3\">\n      <SelectTrigger className=\"w-60\">\n        <SelectValue />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"1\">\n          <span className=\"flex items-center gap-2\">\n            <RiReactjsLine className=\"size-4 opacity-60\" />\n            <span>React</span>\n          </span>\n        </SelectItem>\n        <SelectItem value=\"2\">\n          <span className=\"flex items-center gap-2\">\n            <RiNextjsLine className=\"size-4 opacity-60\" />\n            <span>Next.js</span>\n          </span>\n        </SelectItem>\n        <SelectItem value=\"3\">\n          <span className=\"flex items-center gap-2\">\n            <RiGatsbyLine className=\"size-4 opacity-60\" />\n            <span>Gatsby</span>\n          </span>\n        </SelectItem>\n      </SelectContent>\n    </Select>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/base-select.tsx",

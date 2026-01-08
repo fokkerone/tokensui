@@ -34,7 +34,7 @@ export default function Component() {
       {AVATARS.map((avatar, index) => (
         <AvatarGroupItem key={index}>
           <Avatar className="size-12 rounded-full overflow-hidden border-4 border-background">
-            <AvatarImage src={avatar.src} />
+            <AvatarImage src={avatar.src} alt={avatar.name} />
             <AvatarFallback>{avatar.fallback}</AvatarFallback>
           </Avatar>
           <AvatarGroupTooltip className="flex flex-col gap-0.5 text-center">

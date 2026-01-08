@@ -15,7 +15,8 @@
     {
       "path": "registry/default/components/dropdown-menu/radio-group.tsx",
       "content": "'use client';\n\nimport * as React from 'react';\nimport { Button } from '@/registry/default/ui/button';\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuLabel,\n  DropdownMenuRadioGroup,\n  DropdownMenuRadioItem,\n  DropdownMenuSeparator,\n  DropdownMenuTrigger,\n} from '@/registry/default/ui/dropdown-menu';\n\nexport default function DropdownMenuDemo() {\n  const [notificationMethod, setNotificationMethod] = React.useState('email'); // Default method\n\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger asChild>\n        <Button variant=\"outline\">Show Menu</Button>\n      </DropdownMenuTrigger>\n      <DropdownMenuContent className=\"w-48\">\n        <DropdownMenuLabel>Notification Method</DropdownMenuLabel>\n        <DropdownMenuSeparator />\n        <DropdownMenuRadioGroup value={notificationMethod} onValueChange={setNotificationMethod}>\n          <DropdownMenuRadioItem value=\"email\" onSelect={(event) => event.preventDefault()}>\n            Email Notifications\n          </DropdownMenuRadioItem>\n          <DropdownMenuRadioItem value=\"sms\" onSelect={(event) => event.preventDefault()}>\n            SMS Notifications\n          </DropdownMenuRadioItem>\n          <DropdownMenuRadioItem value=\"push\" onSelect={(event) => event.preventDefault()}>\n            Push Notifications\n          </DropdownMenuRadioItem>\n        </DropdownMenuRadioGroup>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/button",

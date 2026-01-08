@@ -1,7 +1,6 @@
 'use client';
 
 import { Alert, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';
-import { Button } from '@/registry/default/ui/button/base';
 import {
   Combobox,
   ComboboxClear,
@@ -24,6 +23,7 @@ import {
   FormLabel,
   FormMessage,
 } from '@/registry/default/ui/base-form';
+import { Button } from '@/registry/default/ui/button/base';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { RiCheckboxCircleFill } from '@remixicon/react';
 import { useForm } from 'react-hook-form';
@@ -43,7 +43,7 @@ export default function ComboboxForm() {
 
   function onSubmit(data: z.infer<typeof FormSchema>) {
     toast.custom((t) => (
-      <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+      <Alert variant="info" icon="primary" onClose={() => toast.dismiss(t)}>
         <AlertIcon>
           <RiCheckboxCircleFill />
         </AlertIcon>

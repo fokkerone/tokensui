@@ -16,13 +16,14 @@
     {
       "path": "registry/default/components/base-menu/radio-group.tsx",
       "content": "import { Button } from '@/registry/default/ui/button/base';\nimport {\n  Menu,\n  MenuContent,\n  MenuGroup,\n  MenuGroupLabel,\n  MenuRadioGroup,\n  MenuRadioItem,\n  MenuSeparator,\n  MenuTrigger,\n} from '@/registry/default/ui/base-menu';\n\nexport default function MenuDemo() {\n  return (\n    <Menu>\n      <MenuTrigger render={<Button variant=\"outline\">Show Menu</Button>} />\n      <MenuContent sideOffset={4} className=\"w-40\">\n        {/* Device Selection */}\n        <MenuGroup>\n          <MenuGroupLabel>Device</MenuGroupLabel>\n          <MenuSeparator />\n          <MenuRadioGroup defaultValue=\"desktop\">\n            <MenuRadioItem value=\"desktop\">Desktop</MenuRadioItem>\n            <MenuRadioItem value=\"mobile\">Mobile</MenuRadioItem>\n            <MenuRadioItem value=\"tablet\">Tablet</MenuRadioItem>\n          </MenuRadioGroup>\n        </MenuGroup>\n      </MenuContent>\n    </Menu>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/button/base.tsx",
       "content": "import { Button as ButtonPrimitive } from '@base-ui/react/button';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\nimport { buttonVariants } from './variants';\n\ntype ButtonProps = ButtonPrimitive.Props &\n  VariantProps<typeof buttonVariants> & {\n    ref?: React.RefObject<HTMLButtonElement | null>;\n  };\n\nconst Button = ({\n  className,\n  variant = 'default',\n  size = 'md',\n  ...props\n}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) => {\n  return <ButtonPrimitive data-slot=\"button\" className={cn(buttonVariants({ variant, size, className }))} {...props} />;\n};\n\nexport { Button, buttonVariants, type ButtonProps };\n",
       "type": "registry:ui",
-      "target": "components/ui/button/base.tsx"
+      "target": "components/ui/button/index.tsx"
     },
     {
       "path": "registry/default/ui/base-menu.tsx",

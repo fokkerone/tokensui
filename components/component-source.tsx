@@ -87,8 +87,7 @@ function PreviewCopyCodeButton() {
 
   return (
     <Button
-      mode="icon"
-      size="sm"
+      size="icon"
       variant="ghost"
       className={btnClass}
       onClick={() => {

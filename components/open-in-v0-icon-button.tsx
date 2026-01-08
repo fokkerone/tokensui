@@ -5,8 +5,7 @@ export function OpenInV0IconButton({ name, className }: { name: string } & React
   return (
     <Button
       aria-label="Open in v0"
-      size="sm"
-      mode="icon"
+      size="icon"
       variant="outline"
       className={cn('size-7.5 text-muted-foreground/80', className)}
       title="Open in v0"

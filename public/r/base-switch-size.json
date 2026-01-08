@@ -15,7 +15,8 @@
     {
       "path": "registry/default/components/base-switch/size.tsx",
       "content": "import { Label } from '@/registry/default/ui/base-label';\nimport { Switch } from '@/registry/default/ui/base-switch';\n\nexport default function SwitchSizeDemo() {\n  return (\n    <div className=\"flex flex-col items-center justify-center gap-10\">\n      <div className=\"flex gap-6\">\n        <div className=\"flex items-center space-x-2\">\n          <Switch id=\"size-sm\" size=\"sm\" />\n          <Label htmlFor=\"size-sm\">Small</Label>\n        </div>\n        <div className=\"flex items-center space-x-2\">\n          <Switch id=\"size-md\" />\n          <Label htmlFor=\"size-md\">Medium</Label>\n        </div>\n        <div className=\"flex items-center space-x-2\">\n          <Switch id=\"size-lg\" size=\"lg\" />\n          <Label htmlFor=\"size-lg\">Large</Label>\n        </div>\n      </div>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/base-label.tsx",

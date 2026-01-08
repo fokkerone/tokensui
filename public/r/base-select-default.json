@@ -12,7 +12,8 @@
     {
       "path": "registry/default/components/base-select/default.tsx",
       "content": "import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/registry/default/ui/base-select';\n\nconst items = [\n  {\n    label: 'Apple',\n    value: 'apple',\n  },\n  {\n    label: 'Banana',\n    value: 'banana',\n  },\n  {\n    label: 'Cherry',\n    value: 'cherry',\n  },\n  {\n    label: 'Orange',\n    value: 'orange',\n  },\n  {\n    label: 'Grape',\n    value: 'grape',\n  },\n];\n\nexport default function DefaultDemo() {\n  return (\n    <Select items={items}>\n      <SelectTrigger className=\"w-60\">\n        <SelectValue placeholder=\"Select a fruit\" />\n      </SelectTrigger>\n      <SelectContent>\n        {items.map((item) => (\n          <SelectItem key={item.value} value={item.value}>\n            {item.label}\n          </SelectItem>\n        ))}\n      </SelectContent>\n    </Select>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/base-select.tsx",

@@ -15,7 +15,8 @@
     {
       "path": "registry/default/components/base-slider/rating.tsx",
       "content": "'use client';\n\nimport { useState } from 'react';\nimport { Label } from '@/registry/default/ui/base-label';\nimport { Slider, SliderThumb } from '@/registry/default/ui/base-slider';\n\nexport default function Component() {\n  const [value, setValue] = useState([3]);\n\n  const labels = ['Awful', 'Poor', 'Okay', 'Good', 'Amazing'];\n\n  return (\n    <div className=\"space-y-3 w-full max-w-xs\">\n      <div className=\"flex items-center justify-between gap-2\">\n        <Label className=\"leading-6\">Rate your experience</Label>\n        <span className=\"text-sm font-medium\">{labels[value[0] - 1]}</span>\n      </div>\n      <div className=\"flex items-center gap-2\">\n        <span className=\"text-2xl\">😡</span>\n        <Slider\n          value={value}\n          onValueChange={(newValue) => setValue(newValue as number[])}\n          min={1}\n          max={5}\n          aria-label=\"Rate your experience\"\n        >\n          <SliderThumb />\n        </Slider>\n        <span className=\"text-2xl\">😍</span>\n      </div>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/base-label.tsx",

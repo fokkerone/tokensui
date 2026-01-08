@@ -16,7 +16,7 @@ const QueryProvider = ({ children }: { children: React.ReactNode }) => {
 
             toast.custom(
               () => (
-                <Alert variant="mono" icon="destructive" close={false}>
+                <Alert variant="warning" icon="destructive" close={false}>
                   <AlertIcon>
                     <RiErrorWarningFill />
                   </AlertIcon>

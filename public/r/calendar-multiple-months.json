@@ -14,7 +14,8 @@
     {
       "path": "registry/default/components/calendar/multiple-months.tsx",
       "content": "'use client';\n\nimport * as React from 'react';\nimport { Calendar } from '@/registry/default/ui/calendar';\n\nexport default function CalendarDemo() {\n  const [date, setDate] = React.useState<Date | undefined>(new Date());\n\n  return (\n    <Calendar\n      mode=\"single\"\n      selected={date}\n      onSelect={setDate}\n      numberOfMonths={2}\n      className=\"rounded-md border border-border shadow-xs\"\n    />\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/calendar.tsx",

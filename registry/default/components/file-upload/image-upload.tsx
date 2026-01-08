@@ -268,7 +268,7 @@ export default function ImageUpload({
           <span className="text-xs text-secondary-foreground font-normal block mb-3">
             JPEG, PNG, up to {formatBytes(maxSize)}.
           </span>
-          <Button size="sm" variant="mono" onClick={openFileDialog}>
+          <Button size="sm" variant="outline" onClick={openFileDialog}>
             Browse File
           </Button>
         </CardContent>

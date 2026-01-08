@@ -3,7 +3,8 @@ import { Badge } from '@/registry/default/ui/badge/base';
 export default function BadgeDemo() {
   return (
     <div className="flex items-center gap-4">
-      <Badge>Primary</Badge>
+      <h1>Base Badges</h1>
+      <Badge>Badge Primary</Badge>
       <Badge variant="secondary">Secondary</Badge>
       <Badge variant="outline">Outline</Badge>
       <Badge variant="destructive">Destructive</Badge>

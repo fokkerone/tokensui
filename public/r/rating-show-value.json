@@ -14,7 +14,8 @@
     {
       "path": "registry/default/components/rating/show-value.tsx",
       "content": "import { Rating } from '@/registry/default/ui/rating';\n\nexport default function RatingDemo() {\n  return <Rating rating={4.5} showValue={true} />;\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/rating.tsx",

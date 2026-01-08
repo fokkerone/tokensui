@@ -99,7 +99,7 @@ function DialogContent({
         {showDismissButton && (
           <DialogPrimitive.Close
             data-slot="alert-dialog-dismiss"
-            className={cn(buttonVariants({ variant: 'dim', size: 'sm' }), 'absolute top-2.5 end-2.5', className)}
+            className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'absolute top-2.5 end-2.5', className)}
           >
             <X />
             <span className="sr-only">Close</span>

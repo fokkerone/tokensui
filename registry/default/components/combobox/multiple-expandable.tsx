@@ -57,15 +57,7 @@ export default function ComboboxDemo() {
     <div className="w-[300px]">
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
-          <Button
-            variant="outline"
-            role="combobox"
-            aria-expanded={open}
-            autoHeight={true}
-            mode="input"
-            placeholder={selectedValues.length === 0}
-            className="w-full px-1.5 py-1 relative"
-          >
+          <Button variant="outline" role="combobox" aria-expanded={open} className="w-full px-1.5 py-1 relative">
             <div className="flex flex-wrap items-center gap-1 pe-2.5">
               {selectedValues.length > 0 ? (
                 <>
@@ -103,7 +95,7 @@ export default function ComboboxDemo() {
                 <span className="px-2.5">Select cities</span>
               )}
             </div>
-            <ButtonArrow className="absolute top-2 end-3" />
+            {/* <ButtonArrow className="absolute top-2 end-3" /> */}
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-(--radix-popper-anchor-width) p-0">

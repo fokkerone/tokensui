@@ -16,10 +16,10 @@ export default function AlertDemo() {
               Insert the alert description here. This is an example of a two-line message for better visual clarity.
             </p>
             <div className="space-x-3.5">
-              <Button variant="inverse" mode="link" underlined="solid" size="md">
+              <Button variant="outline" size="md">
                 Upgrade
               </Button>
-              <Button variant="inverse" mode="link" underline="solid" size="md">
+              <Button variant="outline" size="md">
                 Dismiss
               </Button>
             </div>
@@ -37,10 +37,10 @@ export default function AlertDemo() {
               Insert the alert description here. This is an example of a two-line message for better visual clarity.
             </p>
             <div className="space-x-3.5">
-              <Button variant="foreground" mode="link" underlined="solid" size="md">
+              <Button variant="default" size="md">
                 Upgrade
               </Button>
-              <Button variant="foreground" mode="link" underline="solid" size="md">
+              <Button variant="link" size="md">
                 Dismiss
               </Button>
             </div>

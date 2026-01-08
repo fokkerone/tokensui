@@ -12,7 +12,8 @@
     {
       "path": "registry/default/components/base-toast/positions.tsx",
       "content": "'use client';\n\nimport { useToast } from '@/registry/default/hooks/use-toast';\nimport { Button } from '@/registry/default/ui/button/base';\n\nexport default function ToastPositionsDemo() {\n  const toast = useToast();\n\n  return (\n    <div className=\"items-center gap-2 grid grid-cols-3\">\n      <Button\n        variant=\"outline\"\n        onClick={() =>\n          toast.add({\n            title: 'Toast at Top Left',\n            data: { position: 'top-left' },\n          })\n        }\n      >\n        Top Left\n      </Button>\n      <Button\n        variant=\"outline\"\n        onClick={() =>\n          toast.add({\n            title: 'Toast at Top Center',\n            data: { position: 'top-center' },\n          })\n        }\n      >\n        Top Center\n      </Button>\n      <Button\n        variant=\"outline\"\n        onClick={() =>\n          toast.add({\n            title: 'Toast at Top Right',\n            data: { position: 'top-right' },\n          })\n        }\n      >\n        Top Right\n      </Button>\n      <Button\n        variant=\"outline\"\n        onClick={() =>\n          toast.add({\n            title: 'Toast at Bottom Left',\n            data: { position: 'bottom-left' },\n          })\n        }\n      >\n        Bottom Left\n      </Button>\n      <Button\n        variant=\"outline\"\n        onClick={() =>\n          toast.add({\n            title: 'Toast at Bottom Center',\n            data: { position: 'bottom-center' },\n          })\n        }\n      >\n        Bottom Center\n      </Button>\n      <Button\n        variant=\"outline\"\n        onClick={() =>\n          toast.add({\n            title: 'Toast at Bottom Right',\n            data: { position: 'bottom-right' },\n          })\n        }\n      >\n        Bottom Right\n      </Button>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/hooks/use-toast.ts",
@@ -24,7 +25,7 @@
       "path": "registry/default/ui/button/base.tsx",
       "content": "import { Button as ButtonPrimitive } from '@base-ui/react/button';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\nimport { buttonVariants } from './variants';\n\ntype ButtonProps = ButtonPrimitive.Props &\n  VariantProps<typeof buttonVariants> & {\n    ref?: React.RefObject<HTMLButtonElement | null>;\n  };\n\nconst Button = ({\n  className,\n  variant = 'default',\n  size = 'md',\n  ...props\n}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) => {\n  return <ButtonPrimitive data-slot=\"button\" className={cn(buttonVariants({ variant, size, className }))} {...props} />;\n};\n\nexport { Button, buttonVariants, type ButtonProps };\n",
       "type": "registry:ui",
-      "target": "components/ui/button/base.tsx"
+      "target": "components/ui/button/index.tsx"
     },
     {
       "path": "registry/default/ui/button/variants.ts",

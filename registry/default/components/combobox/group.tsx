@@ -85,14 +85,7 @@ export default function ComboboxDemo() {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button
-          variant="outline"
-          role="combobox"
-          mode="input"
-          placeholder={!value}
-          aria-expanded={open}
-          className="w-[250px]"
-        >
+        <Button variant="outline" aria-expanded={open} className="w-[250px]">
           <span className={cn('truncate')}>
             {value
               ? groupedCountries.flatMap((group) => group.countries).find((country) => country.value === value)?.label

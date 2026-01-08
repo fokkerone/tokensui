@@ -15,7 +15,8 @@
     {
       "path": "registry/default/components/alert/outline.tsx",
       "content": "import { Alert, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';\nimport {\n  RiAlertFill,\n  RiCheckboxCircleFill,\n  RiErrorWarningFill,\n  RiNotificationFill,\n  RiSpam3Fill,\n  RiSpamFill,\n} from '@remixicon/react';\n\nexport default function AlertDemo() {\n  return (\n    <div className=\"flex flex-col items-center w-full lg:max-w-[75%] gap-6\">\n      <Alert appearance=\"outline\" close={true}>\n        <AlertIcon>\n          <RiAlertFill />\n        </AlertIcon>\n        <AlertTitle>This is a default alert</AlertTitle>\n      </Alert>\n\n      <Alert variant=\"primary\" appearance=\"outline\" close={true}>\n        <AlertIcon>\n          <RiNotificationFill />\n        </AlertIcon>\n        <AlertTitle>This is a primary alert</AlertTitle>\n      </Alert>\n\n      <Alert variant=\"success\" appearance=\"outline\" close={true}>\n        <AlertIcon>\n          <RiCheckboxCircleFill />\n        </AlertIcon>\n        <AlertTitle>This is a success alert</AlertTitle>\n      </Alert>\n\n      <Alert variant=\"destructive\" appearance=\"outline\" close={true}>\n        <AlertIcon>\n          <RiErrorWarningFill />\n        </AlertIcon>\n        <AlertTitle>This is a destructive alert</AlertTitle>\n      </Alert>\n\n      <Alert variant=\"info\" appearance=\"outline\" close={true}>\n        <AlertIcon>\n          <RiSpamFill />\n        </AlertIcon>\n        <AlertTitle>This is an info alert</AlertTitle>\n      </Alert>\n\n      <Alert variant=\"warning\" appearance=\"outline\" close={true}>\n        <AlertIcon>\n          <RiSpam3Fill />\n        </AlertIcon>\n        <AlertTitle>This is a warning alert</AlertTitle>\n      </Alert>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/alert.tsx",

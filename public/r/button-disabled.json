@@ -12,13 +12,14 @@
     {
       "path": "registry/default/components/button/disabled.tsx",
       "content": "import { Button } from '@/registry/default/ui/button/radix';\n\nexport default function ButtonDemo() {\n  return (\n    <div className=\"flex items-center gap-4\">\n      <Button disabled>Primary</Button>\n      <Button variant=\"outline\" disabled>\n        Outline\n      </Button>\n      <Button mode=\"link\" disabled>\n        Link\n      </Button>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/button/radix.tsx",
       "content": "import * as React from 'react';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { Slot } from 'radix-ui';\nimport { cn } from '@/lib/utils';\nimport { buttonVariants } from './variants';\n\ninterface ButtonProps extends React.ComponentProps<'button'>, VariantProps<typeof buttonVariants> {\n  asChild?: boolean;\n}\n\nconst Button = ({ className, variant = 'default', size = 'md', rounded, asChild = false, ...props }: ButtonProps) => {\n  const Comp = asChild ? Slot.Root : 'button';\n\n  return (\n    <Comp\n      data-slot=\"button\"\n      data-variant={variant}\n      data-size={size}\n      className={cn(buttonVariants({ variant, size, rounded, className }))}\n      {...props}\n    />\n  );\n};\n\nexport { Button, buttonVariants, type ButtonProps };\n",
       "type": "registry:ui",
-      "target": "components/ui/button/radix.tsx"
+      "target": "components/ui/button/index.tsx"
     },
     {
       "path": "registry/default/ui/button/variants.ts",

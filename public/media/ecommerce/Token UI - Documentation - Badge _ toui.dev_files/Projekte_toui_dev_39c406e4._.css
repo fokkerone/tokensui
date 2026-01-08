@@ -1,0 +1,18 @@
+/* [project]/Projekte/toui.dev/registry/default/ui/button/button.module.css [app-client] (css) */
+.button-module___c6jUq__root {
+  --btn-bg: var(--color-bg-default);
+  --btn-text: var(--color-text-default);
+  --btn-border: var(--color-border-default);
+}
+
+/* [project]/Projekte/toui.dev/components/layout/header.module.css [app-client] (css) */
+.header-module__QUsKPW__root {
+  --mainnav-bg: #1e201f;
+  --mainnav-accent: var(--color-emerald-600);
+  --mainnav-fg: var(--color-emerald-500);
+  --mainnav: var(--color-emerald-400);
+  --mainnav-bg2: var(--color-emerald-600);
+  --mainnav-light: var(--color-emerald-500);
+}
+
+/*# sourceMappingURL=Projekte_toui_dev_39c406e4._.css.map*/

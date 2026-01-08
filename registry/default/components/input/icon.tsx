@@ -14,14 +14,14 @@ export default function InputDemo() {
         <TicketPercent />
       </InputWrapper>
       <InputWrapper>
-        <Button size="sm" variant="dim" mode="icon" className="size-5 -ms-0.5">
+        <Button size="sm" className="size-5 -ms-0.5">
           <User />
         </Button>
         <Input type="email" placeholder="Start clickble icon" />
       </InputWrapper>
       <InputWrapper>
         <Input type="email" placeholder="End clickble icon" />
-        <Button size="sm" variant="dim" mode="icon" className="size-5 -me-0.5">
+        <Button size="icon-sm" className="size-5 -me-0.5">
           <X />
         </Button>
       </InputWrapper>

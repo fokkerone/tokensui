@@ -19,14 +19,14 @@ export default function DatePickerDemo() {
     <Popover>
       <PopoverTrigger asChild>
         <div className="relative w-[250px]">
-          <Button type="button" variant="outline" mode="input" placeholder={!date} className="w-full">
+          <Button type="button" variant="outline" className="w-full">
             <CalendarIcon />
             {date ? format(date, 'PPP') : <span>Pick a date</span>}
           </Button>
           {date && (
             <Button
               type="button"
-              variant="dim"
+              variant="outline"
               size="sm"
               className="absolute top-1/2 -end-0 -translate-y-1/2"
               onClick={handleReset}

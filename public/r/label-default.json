@@ -15,7 +15,8 @@
     {
       "path": "registry/default/components/label/default.tsx",
       "content": "import { Checkbox } from '@/registry/default/ui/checkbox';\nimport { Label } from '@/registry/default/ui/label';\n\nexport default function Component() {\n  return (\n    <div>\n      <div className=\"flex items-center space-x-2\">\n        <Checkbox id=\"terms\" />\n        <Label htmlFor=\"terms\">Accept terms and conditions</Label>\n      </div>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/checkbox",

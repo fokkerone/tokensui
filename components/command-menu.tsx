@@ -17,7 +17,10 @@ import { File, Search, Undo2 } from 'lucide-react';
 import { sitemapConfig } from '@/config/sitemap';
 import { trackEvent } from '@/lib/analytics';
 
-export function CommandMenu({ ...props }: DialogProps) {
+interface CommandMenuProps extends DialogProps {
+  className?: string;
+}
+export function CommandMenu({ className, ...props }: CommandMenuProps) {
   const router = useRouter();
   const [open, setOpen] = React.useState(false);
 
@@ -73,10 +76,9 @@ export function CommandMenu({ ...props }: DialogProps) {
   return (
     <>
       <Button
-        variant="mono"
+        variant="ghost"
         size="icon"
-        mode="icon"
-        className={cn('h-8 relative py-0 pl-2 text-primary')}
+        className={cn('h-8 relative py-0 pl-2 text-primary', className)}
         onClick={() => {
           setOpen(true);
           trackEvent({

@@ -16,13 +16,14 @@
     {
       "path": "registry/default/components/base-menu/checkbox.tsx",
       "content": "import { Button } from '@/registry/default/ui/button/base';\nimport {\n  Menu,\n  MenuCheckboxItem,\n  MenuContent,\n  MenuGroup,\n  MenuGroupLabel,\n  MenuSeparator,\n  MenuTrigger,\n} from '@/registry/default/ui/base-menu';\n\nexport default function MenuDemo() {\n  return (\n    <Menu>\n      <MenuTrigger render={<Button variant=\"outline\">Show Menu</Button>} />\n      <MenuContent sideOffset={4} className=\"w-50\">\n        {/* Notifications */}\n        <MenuGroup>\n          <MenuGroupLabel>Notifications</MenuGroupLabel>\n          <MenuSeparator />\n          <MenuCheckboxItem defaultChecked>Push Notifications</MenuCheckboxItem>\n          <MenuCheckboxItem defaultChecked>Email Notifications</MenuCheckboxItem>\n          <MenuCheckboxItem>Security Alerts</MenuCheckboxItem>\n        </MenuGroup>\n      </MenuContent>\n    </Menu>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/button/base.tsx",
       "content": "import { Button as ButtonPrimitive } from '@base-ui/react/button';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\nimport { buttonVariants } from './variants';\n\ntype ButtonProps = ButtonPrimitive.Props &\n  VariantProps<typeof buttonVariants> & {\n    ref?: React.RefObject<HTMLButtonElement | null>;\n  };\n\nconst Button = ({\n  className,\n  variant = 'default',\n  size = 'md',\n  ...props\n}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) => {\n  return <ButtonPrimitive data-slot=\"button\" className={cn(buttonVariants({ variant, size, className }))} {...props} />;\n};\n\nexport { Button, buttonVariants, type ButtonProps };\n",
       "type": "registry:ui",
-      "target": "components/ui/button/base.tsx"
+      "target": "components/ui/button/index.tsx"
     },
     {
       "path": "registry/default/ui/base-menu.tsx",

@@ -168,8 +168,7 @@ function PreviewPanelResponsive() {
   return (
     <div className="h-7.5 px-1 hidden lg:flex border border-border rounded-md items-center gap-1.5">
       <Button
-        mode="icon"
-        size="sm"
+        size="icon"
         variant="ghost"
         className={cn('size-6 rounded-md p-0', responsiveMode === 'desktop' && 'bg-accent')}
         title="Desktop view"
@@ -178,8 +177,7 @@ function PreviewPanelResponsive() {
         <Monitor />
       </Button>
       <Button
-        mode="icon"
-        size="sm"
+        size="icon"
         variant="ghost"
         className={cn('size-6 rounded-md p-0', responsiveMode === 'tablet' && 'bg-accent')}
         title="Tablet view"
@@ -188,8 +186,7 @@ function PreviewPanelResponsive() {
         <Tablet />
       </Button>
       <Button
-        mode="icon"
-        size="sm"
+        size="icon"
         variant="ghost"
         className={cn('size-6 rounded-md p-0', responsiveMode === 'mobile' && 'bg-accent')}
         title="Mobile view"
@@ -267,14 +264,14 @@ function ThemeToggleButton() {
   // Prevent hydration mismatch - render placeholder initially, show icon after mount
   if (!mounted) {
     return (
-      <Button mode="icon" size="sm" variant="outline" disabled suppressHydrationWarning>
+      <Button size="icon" variant="outline" disabled suppressHydrationWarning>
         <div className="h-[1.2rem] w-[1.2rem]" />
       </Button>
     );
   }
 
   return (
-    <Button mode="icon" size="sm" variant="outline" onClick={toggleTheme}>
+    <Button size="icon" variant="outline" onClick={toggleTheme}>
       {activeTheme === 'dark' ? <Sun /> : <Moon />}
     </Button>
   );
@@ -299,7 +296,7 @@ function RtlToggleButton() {
   };
 
   return (
-    <Button mode="icon" size="sm" variant="outline" className="text-muted-foreground text-[0.6rem]" onClick={toggleRtl}>
+    <Button size="icon" variant="outline" className="text-muted-foreground text-[0.6rem]" onClick={toggleRtl}>
       {rtl ? 'LTR' : 'RTL'}
     </Button>
   );
@@ -338,11 +335,11 @@ function PreviewPanelToolbarButtons() {
 
       <RtlToggleButton />
 
-      <Button mode="icon" size="sm" variant="outline" title="Reload Preview" onClick={handleReloadClick}>
+      <Button size="icon" variant="outline" title="Reload Preview" onClick={handleReloadClick}>
         <RefreshCcw />
       </Button>
 
-      <Button mode="icon" size="sm" variant="outline" asChild title="Open in New Tab">
+      <Button size="icon" variant="outline" asChild title="Open in New Tab">
         <Link href={`/preview/${block.path}`} target="_blank" onClick={handleOpenClick}>
           <ArrowUpRight />
         </Link>
@@ -467,8 +464,7 @@ function PreviewPanelCode() {
                   {block.relativePath}
                 </div>
                 <Button
-                  mode="icon"
-                  size="sm"
+                  size="icon"
                   variant="ghost"
                   className="size-8 -me-2.5"
                   onClick={() => {

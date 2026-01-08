@@ -1,10 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { Avatar, AvatarFallback, AvatarImage } from '@/registry/default/ui/base-avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/registry/default/ui/avatar/base';
 import { Badge } from '@/registry/default/ui/badge/base';
-import { Button } from '@/registry/default/ui/button/base';
 import { ScrollArea } from '@/registry/default/ui/base-scroll-area';
+import { Button } from '@/registry/default/ui/button/base';
 import {
   Card,
   CardContent,
@@ -108,7 +108,7 @@ export default function CardDemo() {
           <CardTitle>Recent Users</CardTitle>
         </CardHeading>
         <CardToolbar>
-          <Button mode="icon" variant="outline" size="sm">
+          <Button size="icon-sm" variant="outline">
             <Settings />
           </Button>
         </CardToolbar>
@@ -144,7 +144,7 @@ export default function CardDemo() {
         </ScrollArea>
       </CardContent>
       <CardFooter className="justify-center">
-        <Button mode="link" underlined="dashed">
+        <Button variant="link">
           <Link href="#">Learn more</Link>
         </Button>
       </CardFooter>

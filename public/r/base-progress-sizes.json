@@ -13,7 +13,8 @@
     {
       "path": "registry/default/components/base-progress/sizes.tsx",
       "content": "'use client';\n\nimport * as React from 'react';\nimport { Progress, ProgressValue } from '@/registry/default/ui/base-progress';\n\nexport default function BaseProgressSizes() {\n  const [progress, setProgress] = React.useState(45);\n\n  React.useEffect(() => {\n    const timer = setTimeout(() => setProgress(75), 500);\n    return () => clearTimeout(timer);\n  }, []);\n\n  return (\n    <div className=\"w-full max-w-xs space-y-6\">\n      <div className=\"space-y-2\">\n        <h3 className=\"text-sm font-medium\">Small</h3>\n        <Progress value={progress} className=\"h-1\">\n          <ProgressValue />\n        </Progress>\n      </div>\n\n      <div className=\"space-y-2\">\n        <h3 className=\"text-sm font-medium\">Medium (Default)</h3>\n        <Progress value={progress}>\n          <ProgressValue />\n        </Progress>\n      </div>\n\n      <div className=\"space-y-2\">\n        <h3 className=\"text-sm font-medium\">Large</h3>\n        <Progress value={progress} className=\"h-3\">\n          <ProgressValue />\n        </Progress>\n      </div>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/base-progress.tsx",

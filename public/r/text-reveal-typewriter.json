@@ -11,7 +11,8 @@
     {
       "path": "registry/default/components/text-reveal/typewriter.tsx",
       "content": "import { TextReveal } from '@/registry/default/ui/text-reveal';\n\nexport default function TypewriterExample() {\n  return (\n    <div>\n      <TextReveal variant=\"typewriter\" className=\"text-xl font-bold text-foreground\" staggerDelay={0.08}>\n        Typewriter Effect\n      </TextReveal>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/text-reveal.tsx",

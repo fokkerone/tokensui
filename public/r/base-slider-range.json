@@ -14,7 +14,8 @@
     {
       "path": "registry/default/components/base-slider/range.tsx",
       "content": "import { Slider, SliderThumb } from '@/registry/default/ui/base-slider';\n\nexport default function SliderDemo() {\n  return (\n    <div className=\"w-full max-w-xs\">\n      <Slider defaultValue={[100, 450]} min={0} max={600} step={1}>\n        <SliderThumb />\n        <SliderThumb />\n      </Slider>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/base-slider.tsx",

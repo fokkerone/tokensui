@@ -4,8 +4,9 @@ import { usePathname } from 'next/navigation';
 import { CookieConsent } from '@/registry/default/components/cookielaw/cookie-consent';
 import { Header } from '@/components/layout/header';
 import { SiteFooter } from '@/components/site-footer';
-import { SiteHeader } from '@/components/site-header';
-import { SiteSubscribe } from '@/components/site-subscribe';
+
+// import { SiteHeader } from '@/components/site-header';
+// import { SiteSubscribe } from '@/components/site-subscribe';
 
 interface AppLayoutProps {
   children: React.ReactNode;

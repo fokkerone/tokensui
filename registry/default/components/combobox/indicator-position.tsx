@@ -51,15 +51,15 @@ export default function ComboboxDemo() {
         <Button
           variant="outline"
           role="combobox"
-          mode="input"
-          placeholder={!value}
+          // mode="input"
+          // placeholder={!value}
           aria-expanded={open}
           className="w-[200px]"
         >
           <span className={cn('truncate')}>
             {value ? topCities.find((city) => city.value === value)?.label : 'Select city...'}
           </span>
-          <ButtonArrow />
+          {/* <ButtonArrow /> */}
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-[200px] p-0">

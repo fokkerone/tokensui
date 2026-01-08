@@ -13,7 +13,8 @@
     {
       "path": "registry/default/components/textarea/size.tsx",
       "content": "import { Textarea } from '@/registry/default/ui/textarea';\n\nexport default function TextareaDemo() {\n  return (\n    <div className=\"w-full md:w-80 space-y-6\">\n      <Textarea placeholder=\"Small\" variant=\"sm\" />\n\n      <Textarea placeholder=\"Medium\" />\n\n      <Textarea placeholder=\"Large\" variant=\"lg\" />\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/textarea.tsx",

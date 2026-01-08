@@ -15,7 +15,8 @@
     {
       "path": "registry/default/components/base-avatar/fallback.tsx",
       "content": "import { Avatar, AvatarFallback } from '@/registry/default/ui/base-avatar';\nimport { User } from 'lucide-react';\n\nexport default function Component() {\n  return (\n    <div className=\"flex gap-6\">\n      <Avatar>\n        <AvatarFallback>CH</AvatarFallback>\n      </Avatar>\n      <Avatar>\n        <AvatarFallback className=\"text-destructive bg-destructive/10\">AJ</AvatarFallback>\n      </Avatar>\n      <Avatar>\n        <AvatarFallback className=\"text-primary bg-primary/10\">\n          <User className=\"size-4\" />\n        </AvatarFallback>\n      </Avatar>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/base-avatar.tsx",

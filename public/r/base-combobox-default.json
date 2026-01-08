@@ -16,7 +16,8 @@
     {
       "path": "registry/default/components/base-combobox/default.tsx",
       "content": "'use client';\n\nimport * as React from 'react';\nimport {\n  Combobox,\n  ComboboxClear,\n  ComboboxContent,\n  ComboboxControl,\n  ComboboxEmpty,\n  ComboboxIcon,\n  ComboboxInput,\n  ComboboxItem,\n  ComboboxItemIndicator,\n  ComboboxList,\n  ComboboxValue,\n} from '@/registry/default/ui/base-combobox';\nimport { Label } from '@/registry/default/ui/base-label';\n\nexport default function ComboboxDemo() {\n  const id = React.useId();\n\n  return (\n    <div className=\"max-w-xs w-full\">\n      <Combobox items={fruits}>\n        <div className=\"flex flex-col gap-2\">\n          <Label htmlFor={id}>Choose a fruit</Label>\n          <ComboboxControl>\n            <ComboboxValue>\n              <ComboboxInput placeholder=\"e.g. Apple\" id={id} />\n            </ComboboxValue>\n            <ComboboxClear />\n            <ComboboxIcon />\n          </ComboboxControl>\n        </div>\n\n        <ComboboxContent>\n          <ComboboxEmpty>No fruits found.</ComboboxEmpty>\n          <ComboboxList>\n            {(item: string) => (\n              <ComboboxItem key={item} value={item}>\n                <ComboboxItemIndicator />\n                {item}\n              </ComboboxItem>\n            )}\n          </ComboboxList>\n        </ComboboxContent>\n      </Combobox>\n    </div>\n  );\n}\n\nconst fruits = [\n  'Apple',\n  'Banana',\n  'Orange',\n  'Pineapple',\n  'Grape',\n  'Mango',\n  'Strawberry',\n  'Blueberry',\n  'Raspberry',\n  'Blackberry',\n  'Cherry',\n  'Peach',\n  'Pear',\n  'Plum',\n  'Kiwi',\n  'Watermelon',\n  'Cantaloupe',\n  'Honeydew',\n  'Papaya',\n  'Guava',\n  'Lychee',\n  'Pomegranate',\n  'Apricot',\n  'Grapefruit',\n  'Passionfruit',\n];\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/base-combobox.tsx",

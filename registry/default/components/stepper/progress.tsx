@@ -37,7 +37,7 @@ export default function StepperProgress() {
 
         <div className="flex items-center justify-between gap-2.5 py-2">
           <Button
-            mode="link"
+            variant="link"
             onClick={() => setCurrentStep((prev) => prev - 1)}
             className={cn(currentStep === 1 && 'pointer-events-none opacity-0')}
           >

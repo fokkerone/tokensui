@@ -15,17 +15,17 @@ export default function PaginationDemo() {
           </Button>
         </PaginationItem>
         <PaginationItem>
-          <Button variant="ghost" mode="icon" asChild>
+          <Button variant="ghost" size="icon" asChild>
             <Link href="#">1</Link>
           </Button>
         </PaginationItem>
         <PaginationItem>
-          <Button variant="outline" mode="icon" asChild>
+          <Button variant="outline" size="icon" asChild>
             <Link href="#">2</Link>
           </Button>
         </PaginationItem>
         <PaginationItem>
-          <Button variant="ghost" mode="icon" asChild>
+          <Button variant="ghost" size="icon" asChild>
             <Link href="#">3</Link>
           </Button>
         </PaginationItem>

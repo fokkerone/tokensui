@@ -1,35 +1,36 @@
-import { Avatar, AvatarFallback, AvatarImage, AvatarIndicator, AvatarStatus } from '@/registry/default/ui/base-avatar';
+import { Avatar, AvatarBadge, AvatarFallback, AvatarImage, AvatarStatus } from '@/registry/default/ui/avatar/base';
 
 export default function AvatarDemo() {
   return (
     <div className="flex flex-wrap gap-6">
       <Avatar>
-        <AvatarImage src="/media/avatars/14.png" alt="@reui" />
+        <AvatarImage src="/media/avatars/a3.png" alt="@maximus" />
         <AvatarFallback>CH</AvatarFallback>
-        <AvatarIndicator className="-end-1.5 -top-1.5">
-          <AvatarStatus variant="online" className="size-2.5" />
-        </AvatarIndicator>
+        <AvatarBadge className="-end-2.5 -top-1.5 absolute">
+          sdsd
+          {/* <AvatarStatus variant="online" className="size-2.5" /> */}
+        </AvatarBadge>
       </Avatar>
       <Avatar>
-        <AvatarImage src="/media/avatars/14.png" alt="@reui" />
+        <AvatarImage src="/media/avatars/14.png" alt="@maximus" />
         <AvatarFallback>CH</AvatarFallback>
-        <AvatarIndicator className="-end-1.5 -top-1.5">
+        <AvatarBadge className="-end-1.5 -top-1.5">
           <AvatarStatus variant="offline" className="size-2.5" />
-        </AvatarIndicator>
+        </AvatarBadge>
       </Avatar>
       <Avatar>
-        <AvatarImage src="/media/avatars/14.png" alt="@reui" />
+        <AvatarImage src="/media/avatars/14.png" alt="@maximus" />
         <AvatarFallback>CH</AvatarFallback>
-        <AvatarIndicator className="-end-1.5 -bottom-1.5">
+        <AvatarBadge className="-end-1.5 -bottom-1.5">
           <AvatarStatus variant="busy" className="size-2.5" />
-        </AvatarIndicator>
+        </AvatarBadge>
       </Avatar>
       <Avatar>
-        <AvatarImage src="/media/avatars/14.png" alt="@reui" />
+        <AvatarImage src="/media/avatars/14.png" alt="@maximus" />
         <AvatarFallback>CH</AvatarFallback>
-        <AvatarIndicator className="-end-1.5 -bottom-1.5">
-          <AvatarStatus variant="away" className="size-2.5" />
-        </AvatarIndicator>
+        <AvatarBadge className="-end-1.5 -bottom-1.5">
+          <AvatarStatus variant="offline" className="size-2.5" />
+        </AvatarBadge>
       </Avatar>
     </div>
   );

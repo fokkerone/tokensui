@@ -56,7 +56,7 @@ function TaskCard({ task, asHandle, ...props }: TaskCardProps) {
           {task.assignee && (
             <div className="flex items-center gap-1">
               <Avatar className="size-4">
-                <AvatarImage src={task.assigneeAvatar} />
+                <AvatarImage src={task.assigneeAvatar || ''} alt="sd" />
                 <AvatarFallback>{task.assignee.charAt(0)}</AvatarFallback>
               </Avatar>
               <span className="line-clamp-1">{task.assignee}</span>
@@ -89,7 +89,7 @@ function TaskColumn({ value, tasks, isOverlay, ...props }: TaskColumnProps) {
           <Badge variant="secondary">{tasks.length}</Badge>
         </div>
         <KanbanColumnHandle asChild>
-          <Button variant="dim" size="sm" mode="icon">
+          <Button variant="outline" size="icon-sm">
             <GripVertical />
           </Button>
         </KanbanColumnHandle>

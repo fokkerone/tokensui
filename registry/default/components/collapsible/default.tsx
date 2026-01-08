@@ -18,7 +18,7 @@ export default function CollapsibleDemo() {
 
         <div className="text-end">
           <CollapsibleTrigger asChild>
-            <Button underlined="dashed" mode="link" size="sm">
+            <Button variant="link" size="sm">
               {isOpen ? 'Show less' : 'Show more'}
             </Button>
           </CollapsibleTrigger>

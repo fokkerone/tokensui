@@ -98,7 +98,7 @@ export default function LineChart7() {
         <CardHeader className="border-0 min-h-auto pt-6 pb-6">
           <CardTitle className="text-lg font-semibold">Sales Analytics</CardTitle>
           <CardToolbar>
-            <Button variant="dim" size="sm" mode="icon">
+            <Button variant="outline" size="icon-sm">
               <Settings className="size-4 text-slate-200" />
             </Button>
           </CardToolbar>

@@ -44,7 +44,7 @@ export default function ComboboxForm() {
 
   function onSubmit() {
     toast.custom((t) => (
-      <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+      <Alert variant="info" icon="primary" onClose={() => toast.dismiss(t)}>
         <AlertIcon>
           <RiCheckboxCircleFill />
         </AlertIcon>
@@ -64,14 +64,7 @@ export default function ComboboxForm() {
               <FormLabel>City</FormLabel>
               <Popover open={open} onOpenChange={setOpen}>
                 <PopoverTrigger asChild>
-                  <Button
-                    variant="outline"
-                    role="combobox"
-                    mode="input"
-                    placeholder={!field.value}
-                    aria-expanded={open}
-                    className="w-full"
-                  >
+                  <Button variant="outline" role="combobox" aria-expanded={open} className="w-full">
                     <span className={cn('truncate')}>
                       {field.value ? topCities.find((city) => city.value === field.value)?.label : 'Select a city...'}
                     </span>

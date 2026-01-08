@@ -56,7 +56,13 @@
         "http://localhost:3333/r/badge.json",
         "http://localhost:3333/r/button.json",
         "http://localhost:3333/r/card.json",
-        "http://localhost:3333/r/dropdown-menu.json"
+        "http://localhost:3333/r/dropdown-menu.json",
+        "http://localhost:3333/r/progress.json",
+        "http://localhost:3333/r/select.json",
+        "http://localhost:3333/r/separator.json",
+        "http://localhost:3333/r/tooltip.json",
+        "http://localhost:3333/r/select-radix.json",
+        "http://localhost:3333/r/tooltip-radix.json"
       ]
     },
     {
@@ -74,7 +80,13 @@
         "http://localhost:3333/r/badge.json",
         "http://localhost:3333/r/button.json",
         "http://localhost:3333/r/card.json",
-        "http://localhost:3333/r/dropdown-menu.json"
+        "http://localhost:3333/r/dropdown-menu.json",
+        "http://localhost:3333/r/progress.json",
+        "http://localhost:3333/r/select.json",
+        "http://localhost:3333/r/separator.json",
+        "http://localhost:3333/r/tooltip.json",
+        "http://localhost:3333/r/select-radix.json",
+        "http://localhost:3333/r/tooltip-radix.json"
       ]
     },
     {
@@ -91,7 +103,14 @@
       "registryDependencies": [
         "http://localhost:3333/r/button.json",
         "http://localhost:3333/r/card.json",
-        "http://localhost:3333/r/progress.json"
+        "http://localhost:3333/r/progress.json",
+        "http://localhost:3333/r/badge.json",
+        "http://localhost:3333/r/dropdown-menu.json",
+        "http://localhost:3333/r/select.json",
+        "http://localhost:3333/r/separator.json",
+        "http://localhost:3333/r/tooltip.json",
+        "http://localhost:3333/r/select-radix.json",
+        "http://localhost:3333/r/tooltip-radix.json"
       ]
     },
     {
@@ -107,7 +126,15 @@
       ],
       "registryDependencies": [
         "http://localhost:3333/r/badge.json",
-        "http://localhost:3333/r/card.json"
+        "http://localhost:3333/r/card.json",
+        "http://localhost:3333/r/button.json",
+        "http://localhost:3333/r/dropdown-menu.json",
+        "http://localhost:3333/r/progress.json",
+        "http://localhost:3333/r/select.json",
+        "http://localhost:3333/r/separator.json",
+        "http://localhost:3333/r/tooltip.json",
+        "http://localhost:3333/r/select-radix.json",
+        "http://localhost:3333/r/tooltip-radix.json"
       ]
     },
     {
@@ -124,7 +151,14 @@
       "registryDependencies": [
         "http://localhost:3333/r/button.json",
         "http://localhost:3333/r/card.json",
-        "http://localhost:3333/r/dropdown-menu.json"
+        "http://localhost:3333/r/dropdown-menu.json",
+        "http://localhost:3333/r/badge.json",
+        "http://localhost:3333/r/progress.json",
+        "http://localhost:3333/r/select.json",
+        "http://localhost:3333/r/separator.json",
+        "http://localhost:3333/r/tooltip.json",
+        "http://localhost:3333/r/select-radix.json",
+        "http://localhost:3333/r/tooltip-radix.json"
       ]
     },
     {
@@ -142,7 +176,13 @@
         "http://localhost:3333/r/badge.json",
         "http://localhost:3333/r/button.json",
         "http://localhost:3333/r/card.json",
-        "http://localhost:3333/r/dropdown-menu.json"
+        "http://localhost:3333/r/dropdown-menu.json",
+        "http://localhost:3333/r/progress.json",
+        "http://localhost:3333/r/select.json",
+        "http://localhost:3333/r/separator.json",
+        "http://localhost:3333/r/tooltip.json",
+        "http://localhost:3333/r/select-radix.json",
+        "http://localhost:3333/r/tooltip-radix.json"
       ]
     },
     {
@@ -157,7 +197,16 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/card.json"
+        "http://localhost:3333/r/card.json",
+        "http://localhost:3333/r/badge.json",
+        "http://localhost:3333/r/button.json",
+        "http://localhost:3333/r/dropdown-menu.json",
+        "http://localhost:3333/r/progress.json",
+        "http://localhost:3333/r/select.json",
+        "http://localhost:3333/r/separator.json",
+        "http://localhost:3333/r/tooltip.json",
+        "http://localhost:3333/r/select-radix.json",
+        "http://localhost:3333/r/tooltip-radix.json"
       ]
     },
     {
@@ -175,7 +224,13 @@
         "http://localhost:3333/r/badge.json",
         "http://localhost:3333/r/button.json",
         "http://localhost:3333/r/card.json",
-        "http://localhost:3333/r/dropdown-menu.json"
+        "http://localhost:3333/r/dropdown-menu.json",
+        "http://localhost:3333/r/progress.json",
+        "http://localhost:3333/r/select.json",
+        "http://localhost:3333/r/separator.json",
+        "http://localhost:3333/r/tooltip.json",
+        "http://localhost:3333/r/select-radix.json",
+        "http://localhost:3333/r/tooltip-radix.json"
       ]
     },
     {
@@ -194,7 +249,12 @@
         "http://localhost:3333/r/card.json",
         "http://localhost:3333/r/select.json",
         "http://localhost:3333/r/separator.json",
-        "http://localhost:3333/r/tooltip.json"
+        "http://localhost:3333/r/tooltip.json",
+        "http://localhost:3333/r/button.json",
+        "http://localhost:3333/r/dropdown-menu.json",
+        "http://localhost:3333/r/progress.json",
+        "http://localhost:3333/r/select-radix.json",
+        "http://localhost:3333/r/tooltip-radix.json"
       ]
     },
     {
@@ -212,7 +272,13 @@
         "http://localhost:3333/r/badge.json",
         "http://localhost:3333/r/card.json",
         "http://localhost:3333/r/select-radix.json",
-        "http://localhost:3333/r/tooltip-radix.json"
+        "http://localhost:3333/r/tooltip-radix.json",
+        "http://localhost:3333/r/button.json",
+        "http://localhost:3333/r/dropdown-menu.json",
+        "http://localhost:3333/r/progress.json",
+        "http://localhost:3333/r/select.json",
+        "http://localhost:3333/r/separator.json",
+        "http://localhost:3333/r/tooltip.json"
       ]
     },
     {
@@ -228,7 +294,15 @@
       ],
       "registryDependencies": [
         "http://localhost:3333/r/button.json",
-        "http://localhost:3333/r/card.json"
+        "http://localhost:3333/r/card.json",
+        "http://localhost:3333/r/badge.json",
+        "http://localhost:3333/r/dropdown-menu.json",
+        "http://localhost:3333/r/progress.json",
+        "http://localhost:3333/r/select.json",
+        "http://localhost:3333/r/separator.json",
+        "http://localhost:3333/r/tooltip.json",
+        "http://localhost:3333/r/select-radix.json",
+        "http://localhost:3333/r/tooltip-radix.json"
       ]
     },
     {
@@ -248,7 +322,11 @@
         "http://localhost:3333/r/card.json",
         "http://localhost:3333/r/dropdown-menu.json",
         "http://localhost:3333/r/progress.json",
-        "http://localhost:3333/r/separator.json"
+        "http://localhost:3333/r/separator.json",
+        "http://localhost:3333/r/select.json",
+        "http://localhost:3333/r/tooltip.json",
+        "http://localhost:3333/r/select-radix.json",
+        "http://localhost:3333/r/tooltip-radix.json"
       ]
     },
     {
@@ -264,7 +342,15 @@
       ],
       "registryDependencies": [
         "http://localhost:3333/r/badge.json",
-        "http://localhost:3333/r/card.json"
+        "http://localhost:3333/r/card.json",
+        "http://localhost:3333/r/button.json",
+        "http://localhost:3333/r/dropdown-menu.json",
+        "http://localhost:3333/r/progress.json",
+        "http://localhost:3333/r/select.json",
+        "http://localhost:3333/r/separator.json",
+        "http://localhost:3333/r/tooltip.json",
+        "http://localhost:3333/r/select-radix.json",
+        "http://localhost:3333/r/tooltip-radix.json"
       ]
     },
     {
@@ -280,7 +366,15 @@
       ],
       "registryDependencies": [
         "http://localhost:3333/r/badge.json",
-        "http://localhost:3333/r/card.json"
+        "http://localhost:3333/r/card.json",
+        "http://localhost:3333/r/button.json",
+        "http://localhost:3333/r/dropdown-menu.json",
+        "http://localhost:3333/r/progress.json",
+        "http://localhost:3333/r/select.json",
+        "http://localhost:3333/r/separator.json",
+        "http://localhost:3333/r/tooltip.json",
+        "http://localhost:3333/r/select-radix.json",
+        "http://localhost:3333/r/tooltip-radix.json"
       ]
     },
     {
@@ -297,7 +391,14 @@
       "registryDependencies": [
         "http://localhost:3333/r/card.json",
         "http://localhost:3333/r/progress.json",
-        "http://localhost:3333/r/select.json"
+        "http://localhost:3333/r/select.json",
+        "http://localhost:3333/r/badge.json",
+        "http://localhost:3333/r/button.json",
+        "http://localhost:3333/r/dropdown-menu.json",
+        "http://localhost:3333/r/separator.json",
+        "http://localhost:3333/r/tooltip.json",
+        "http://localhost:3333/r/select-radix.json",
+        "http://localhost:3333/r/tooltip-radix.json"
       ]
     },
     {
@@ -314,7 +415,12 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/card.json"
+        "http://localhost:3333/r/card.json",
+        "http://localhost:3333/r/chart.json",
+        "http://localhost:3333/r/select.json",
+        "http://localhost:3333/r/toggle-group-radix.json",
+        "http://localhost:3333/r/tooltip-radix.json",
+        "http://localhost:3333/r/toggle-group.json"
       ]
     },
     {
@@ -333,7 +439,10 @@
       "registryDependencies": [
         "http://localhost:3333/r/card.json",
         "http://localhost:3333/r/chart.json",
-        "http://localhost:3333/r/select.json"
+        "http://localhost:3333/r/select.json",
+        "http://localhost:3333/r/toggle-group-radix.json",
+        "http://localhost:3333/r/tooltip-radix.json",
+        "http://localhost:3333/r/toggle-group.json"
       ]
     },
     {
@@ -353,7 +462,9 @@
         "http://localhost:3333/r/card.json",
         "http://localhost:3333/r/chart.json",
         "http://localhost:3333/r/toggle-group-radix.json",
-        "http://localhost:3333/r/tooltip-radix.json"
+        "http://localhost:3333/r/tooltip-radix.json",
+        "http://localhost:3333/r/select.json",
+        "http://localhost:3333/r/toggle-group.json"
       ]
     },
     {
@@ -372,7 +483,10 @@
       "registryDependencies": [
         "http://localhost:3333/r/card.json",
         "http://localhost:3333/r/chart.json",
-        "http://localhost:3333/r/toggle-group.json"
+        "http://localhost:3333/r/toggle-group.json",
+        "http://localhost:3333/r/select.json",
+        "http://localhost:3333/r/toggle-group-radix.json",
+        "http://localhost:3333/r/tooltip-radix.json"
       ]
     },
     {
@@ -391,7 +505,10 @@
       "registryDependencies": [
         "http://localhost:3333/r/card.json",
         "http://localhost:3333/r/chart.json",
-        "http://localhost:3333/r/toggle-group.json"
+        "http://localhost:3333/r/toggle-group.json",
+        "http://localhost:3333/r/select.json",
+        "http://localhost:3333/r/toggle-group-radix.json",
+        "http://localhost:3333/r/tooltip-radix.json"
       ]
     },
     {
@@ -412,7 +529,9 @@
         "http://localhost:3333/r/button.json",
         "http://localhost:3333/r/card.json",
         "http://localhost:3333/r/chart.json",
-        "http://localhost:3333/r/dropdown-menu.json"
+        "http://localhost:3333/r/dropdown-menu.json",
+        "http://localhost:3333/r/select.json",
+        "http://localhost:3333/r/toggle-group.json"
       ]
     },
     {
@@ -432,7 +551,10 @@
         "http://localhost:3333/r/badge.json",
         "http://localhost:3333/r/card.json",
         "http://localhost:3333/r/chart.json",
-        "http://localhost:3333/r/select.json"
+        "http://localhost:3333/r/select.json",
+        "http://localhost:3333/r/button.json",
+        "http://localhost:3333/r/dropdown-menu.json",
+        "http://localhost:3333/r/toggle-group.json"
       ]
     },
     {
@@ -452,7 +574,10 @@
         "http://localhost:3333/r/button.json",
         "http://localhost:3333/r/card.json",
         "http://localhost:3333/r/chart.json",
-        "http://localhost:3333/r/toggle-group.json"
+        "http://localhost:3333/r/toggle-group.json",
+        "http://localhost:3333/r/badge.json",
+        "http://localhost:3333/r/dropdown-menu.json",
+        "http://localhost:3333/r/select.json"
       ]
     },
     {
@@ -472,7 +597,10 @@
         "http://localhost:3333/r/button.json",
         "http://localhost:3333/r/card.json",
         "http://localhost:3333/r/chart.json",
-        "http://localhost:3333/r/dropdown-menu.json"
+        "http://localhost:3333/r/dropdown-menu.json",
+        "http://localhost:3333/r/badge.json",
+        "http://localhost:3333/r/select.json",
+        "http://localhost:3333/r/toggle-group.json"
       ]
     },
     {
@@ -492,7 +620,10 @@
         "http://localhost:3333/r/badge.json",
         "http://localhost:3333/r/card.json",
         "http://localhost:3333/r/chart.json",
-        "http://localhost:3333/r/select.json"
+        "http://localhost:3333/r/select.json",
+        "http://localhost:3333/r/button.json",
+        "http://localhost:3333/r/dropdown-menu.json",
+        "http://localhost:3333/r/toggle-group.json"
       ]
     },
     {
@@ -511,7 +642,11 @@
       "registryDependencies": [
         "http://localhost:3333/r/badge.json",
         "http://localhost:3333/r/card.json",
-        "http://localhost:3333/r/chart.json"
+        "http://localhost:3333/r/chart.json",
+        "http://localhost:3333/r/button.json",
+        "http://localhost:3333/r/dropdown-menu.json",
+        "http://localhost:3333/r/select.json",
+        "http://localhost:3333/r/toggle-group.json"
       ]
     },
     {
@@ -531,7 +666,10 @@
         "http://localhost:3333/r/button.json",
         "http://localhost:3333/r/card.json",
         "http://localhost:3333/r/chart.json",
-        "http://localhost:3333/r/toggle-group.json"
+        "http://localhost:3333/r/toggle-group.json",
+        "http://localhost:3333/r/badge.json",
+        "http://localhost:3333/r/dropdown-menu.json",
+        "http://localhost:3333/r/select.json"
       ]
     },
     {
@@ -548,7 +686,13 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/card.json"
+        "http://localhost:3333/r/card.json",
+        "http://localhost:3333/r/badge.json",
+        "http://localhost:3333/r/button.json",
+        "http://localhost:3333/r/chart.json",
+        "http://localhost:3333/r/dropdown-menu.json",
+        "http://localhost:3333/r/select.json",
+        "http://localhost:3333/r/toggle-group.json"
       ]
     },
     {
@@ -566,7 +710,12 @@
       ],
       "registryDependencies": [
         "http://localhost:3333/r/card.json",
-        "http://localhost:3333/r/chart.json"
+        "http://localhost:3333/r/chart.json",
+        "http://localhost:3333/r/badge.json",
+        "http://localhost:3333/r/button.json",
+        "http://localhost:3333/r/dropdown-menu.json",
+        "http://localhost:3333/r/select.json",
+        "http://localhost:3333/r/toggle-group.json"
       ]
     },
     {
@@ -582,7 +731,9 @@
       ],
       "registryDependencies": [
         "http://localhost:3333/r/badge.json",
-        "http://localhost:3333/r/button.json"
+        "http://localhost:3333/r/button.json",
+        "http://localhost:3333/r/input.json",
+        "http://localhost:3333/r/separator.json"
       ]
     },
     {
@@ -604,7 +755,7 @@
       ]
     },
     {
-      "name": "index",
+      "name": "cart-001",
       "type": "registry:block",
       "dependencies": [],
       "files": [
@@ -612,6 +763,54 @@
           "path": "registry/default/blocks/ecommerce/carts/cart-001/index.tsx",
           "type": "registry:block",
           "target": "components/blocks/ecommerce/carts/cart-001/index.tsx"
+        }
+      ],
+      "registryDependencies": [
+        "http://localhost:3333/r/badge.json",
+        "http://localhost:3333/r/button.json",
+        "http://localhost:3333/r/input.json",
+        "http://localhost:3333/r/separator.json"
+      ]
+    },
+    {
+      "name": "carts-1",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/blocks/ecommerce/carts/carts-1.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/ecommerce/carts/carts-1.tsx"
+        }
+      ],
+      "registryDependencies": [
+        "http://localhost:3333/r/badge.json",
+        "http://localhost:3333/r/button.json",
+        "http://localhost:3333/r/input.json",
+        "http://localhost:3333/r/separator.json"
+      ]
+    },
+    {
+      "name": "demo",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/blocks/ecommerce/carts/demo/index.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/ecommerce/carts/demo/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-1",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/blocks/ecommerce/hero/hero-1.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/ecommerce/hero/hero-1.tsx"
         }
       ]
     },
@@ -627,7 +826,11 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/button.json"
+        "http://localhost:3333/r/button.json",
+        "http://localhost:3333/r/accordion.json",
+        "http://localhost:3333/r/radio-group.json",
+        "http://localhost:3333/r/select.json",
+        "http://localhost:3333/r/carousel.json"
       ]
     },
     {
@@ -645,7 +848,8 @@
         "http://localhost:3333/r/accordion.json",
         "http://localhost:3333/r/button.json",
         "http://localhost:3333/r/radio-group.json",
-        "http://localhost:3333/r/select.json"
+        "http://localhost:3333/r/select.json",
+        "http://localhost:3333/r/carousel.json"
       ]
     },
     {
@@ -660,7 +864,11 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/carousel.json"
+        "http://localhost:3333/r/carousel.json",
+        "http://localhost:3333/r/button.json",
+        "http://localhost:3333/r/accordion.json",
+        "http://localhost:3333/r/radio-group.json",
+        "http://localhost:3333/r/select.json"
       ]
     },
     {
@@ -675,11 +883,15 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/carousel.json"
+        "http://localhost:3333/r/carousel.json",
+        "http://localhost:3333/r/button.json",
+        "http://localhost:3333/r/accordion.json",
+        "http://localhost:3333/r/radio-group.json",
+        "http://localhost:3333/r/select.json"
       ]
     },
     {
-      "name": "index",
+      "name": "product-page-001",
       "type": "registry:block",
       "dependencies": [],
       "files": [
@@ -9178,11 +9390,6 @@
           "path": "registry/default/ui/badge/base.tsx",
           "type": "registry:ui",
           "target": "components/ui/badge/base.tsx"
-        },
-        {
-          "path": "registry/default/ui/badge/badge.module.css",
-          "type": "registry:ui",
-          "target": "components/ui/badge/badge.module.css"
         }
       ]
     },
@@ -9209,6 +9416,23 @@
           "path": "registry/default/ui/badge/radix.tsx",
           "type": "registry:ui",
           "target": "components/ui/badge/radix.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge-variants",
+      "type": "registry:ui",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/ui/badge/variants.ts",
+          "type": "registry:ui",
+          "target": "components/ui/badge/variants.ts"
+        },
+        {
+          "path": "registry/default/ui/badge/badge.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/badge/badge.module.css"
         }
       ]
     },

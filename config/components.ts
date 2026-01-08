@@ -123,7 +123,7 @@ export const componentsConfig: DocsConfig = {
           title: 'Avatar',
           href: '/docs/avatar',
           highlight: {
-            examples: ['Default', 'Fallback', 'Indicator', 'Status', 'Badge', 'Size', 'Group', 'Users'],
+            examples: ['Default', 'Fallback', 'Indicator', 'Status', 'Badge', 'Size', 'Shape', 'Group', 'Users'],
           },
         },
         {

@@ -4,20 +4,20 @@ export default function AvatarDemo() {
   return (
     <div className="flex items-center rounded-full p-0.5 gap-1.5 border border-border shadow-sm shadow-black/5">
       <div className="flex -space-x-1">
-        <Avatar className="size-7">
-          <AvatarImage src="/media/avatars/2.png" alt="@reui" className="border-2 border-background hover:z-10" />
+        <Avatar size="xs" className="border border-background hover:z-10">
+          <AvatarImage src="/media/avatars/2.png" alt="@maximus" className="" />
           <AvatarFallback>CH</AvatarFallback>
         </Avatar>
-        <Avatar className="size-7">
-          <AvatarImage src="/media/avatars/4.png" alt="@reui" className="border-2 border-background hover:z-10" />
+        <Avatar size="xs" className="border border-background hover:z-10">
+          <AvatarImage src="/media/avatars/4.png" alt="@maximus" className="" />
           <AvatarFallback>CH</AvatarFallback>
         </Avatar>
-        <Avatar className="size-7">
-          <AvatarImage src="/media/avatars/6.png" alt="@reui" className="border-2 border-background hover:z-10" />
+        <Avatar size="xs" className=" border-background hover:z-10">
+          <AvatarImage src="/media/avatars/6.png" alt="@maximus" className="" />
           <AvatarFallback>CH</AvatarFallback>
         </Avatar>
-        <Avatar className="size-7">
-          <AvatarImage src="/media/avatars/8.png" alt="@reui" className="border-2 border-background hover:z-10" />
+        <Avatar size="xs" className=" border-background hover:z-10">
+          <AvatarImage src="/media/avatars/8.png" alt="@maximus" />
           <AvatarFallback>CH</AvatarFallback>
         </Avatar>
       </div>

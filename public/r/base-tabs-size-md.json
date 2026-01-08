@@ -15,7 +15,8 @@
     {
       "path": "registry/default/components/base-tabs/size-md.tsx",
       "content": "import { Tabs, TabsList, TabsTrigger } from '@/registry/default/ui/base-tabs';\nimport { Bell, ShieldCheck, UserRound } from 'lucide-react';\n\nexport default function TabsDemo() {\n  return (\n    <div className=\"flex flex-col items-center gap-8\">\n      <Tabs defaultValue=\"profile\" className=\"text-sm text-muted-foreground\">\n        <TabsList>\n          <TabsTrigger value=\"profile\">\n            <UserRound /> Profile\n          </TabsTrigger>\n          <TabsTrigger value=\"security\">\n            <ShieldCheck /> Security\n          </TabsTrigger>\n          <TabsTrigger value=\"notifications\">\n            <Bell /> Notifications\n          </TabsTrigger>\n        </TabsList>\n      </Tabs>\n\n      <Tabs defaultValue=\"profile\" className=\"text-sm text-muted-foreground\">\n        <TabsList variant=\"button\">\n          <TabsTrigger value=\"profile\">\n            <UserRound /> Profile\n          </TabsTrigger>\n          <TabsTrigger value=\"security\">\n            <ShieldCheck /> Security\n          </TabsTrigger>\n          <TabsTrigger value=\"notifications\">\n            <Bell /> Notifications\n          </TabsTrigger>\n        </TabsList>\n      </Tabs>\n\n      <Tabs defaultValue=\"profile\" className=\"text-sm text-muted-foreground\">\n        <TabsList variant=\"line\">\n          <TabsTrigger value=\"profile\">\n            <UserRound /> Profile\n          </TabsTrigger>\n          <TabsTrigger value=\"security\">\n            <ShieldCheck /> Security\n          </TabsTrigger>\n          <TabsTrigger value=\"notifications\">\n            <Bell /> Notifications\n          </TabsTrigger>\n        </TabsList>\n      </Tabs>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/base-tabs.tsx",

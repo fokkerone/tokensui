@@ -13,7 +13,8 @@
     {
       "path": "registry/default/components/textarea/disabled.tsx",
       "content": "import { Textarea } from '@/registry/default/ui/textarea';\n\nexport default function TextareaDemo() {\n  return (\n    <div className=\"w-96\">\n      <Textarea placeholder=\"Type your message here.\" disabled />\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/textarea.tsx",

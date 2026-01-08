@@ -19,7 +19,7 @@ export default function Component() {
 
   return (
     <div className="flex items-center gap-4">
-      <Button variant="primary" disabled={isDisabled}>
+      <Button variant="default" disabled={isDisabled}>
         {isDisabled ? <LoaderCircleIcon className="animate-spin size-4" /> : null}
         {isDisabled ? 'Submitting...' : 'Submit'}
       </Button>

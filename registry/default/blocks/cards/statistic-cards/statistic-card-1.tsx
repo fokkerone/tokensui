@@ -68,7 +68,7 @@ export default function StatisticCard1() {
               <CardToolbar>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="dim" size="sm" mode="icon" className="-me-1.5">
+                    <Button variant="ghost" size="icon-sm" className="-me-1.5">
                       <MoreHorizontal />
                     </Button>
                   </DropdownMenuTrigger>

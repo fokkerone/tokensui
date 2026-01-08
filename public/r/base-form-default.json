@@ -7,7 +7,8 @@
     {
       "path": "registry/default/components/base-form/default.tsx",
       "content": "",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     }
   ],
   "type": "registry:component"

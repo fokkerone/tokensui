@@ -13,7 +13,7 @@ export default function RatingEditableDemo() {
 
     toast.custom(
       (t) => (
-        <Alert variant="mono" icon="success" close={true} onClose={() => toast.dismiss(t)}>
+        <Alert variant="success" icon="success" close={true} onClose={() => toast.dismiss(t)}>
           <AlertIcon>
             <CircleAlert />
           </AlertIcon>

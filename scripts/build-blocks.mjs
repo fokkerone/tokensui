@@ -61,20 +61,42 @@ function getAllSecondaryCategories(config) {
   return categories;
 }
 
+async function getBlockFilesRecursively(dir, basePath, relativeTo) {
+  const files = [];
+
+  try {
+    const entries = await fs.readdir(dir, { withFileTypes: true });
+
+    for (const entry of entries) {
+      const fullPath = path.join(dir, entry.name);
+      const relativeFromBase = path.relative(basePath, fullPath);
+
+      if (entry.isDirectory()) {
+        // Recursively search subdirectories
+        const subFiles = await getBlockFilesRecursively(fullPath, basePath, relativeTo);
+        files.push(...subFiles);
+      } else if (entry.isFile() && (entry.name.endsWith('.tsx') || entry.name.endsWith('.ts'))) {
+        files.push({
+          filename: entry.name,
+          relativePath: path.join(relativeTo, relativeFromBase),
+          fullPath: fullPath,
+        });
+      }
+    }
+  } catch (error) {
+    // Directory doesn't exist or can't be read
+  }
+
+  return files;
+}
+
 async function getBlockFilesInCategory(primary, secondary) {
   try {
     const categoryPath = path.join(sourceBasePath, primary, secondary);
     console.log(`     Checking directory: ${categoryPath}`);
 
-    const entries = await fs.readdir(categoryPath, { withFileTypes: true });
-
-    const blockFiles = entries
-      .filter((entry) => entry.isFile() && (entry.name.endsWith('.tsx') || entry.name.endsWith('.ts')))
-      .map((entry) => ({
-        filename: entry.name,
-        relativePath: path.join(primary, secondary, entry.name),
-        fullPath: path.join(categoryPath, entry.name),
-      }));
+    // Recursively find all .tsx and .ts files in the category directory
+    const blockFiles = await getBlockFilesRecursively(categoryPath, categoryPath, path.join(primary, secondary));
 
     // console.log(`     Found ${blockFiles.length} block files: ${blockFiles.map((f) => f.filename).join(', ')}`);
     return blockFiles;
@@ -88,14 +110,7 @@ async function getBlockFilesInCategory(primary, secondary) {
     for (const altPath of alternativePaths) {
       try {
         console.log(`     Trying alternative directory: ${altPath}`);
-        const entries = await fs.readdir(altPath, { withFileTypes: true });
-        const blockFiles = entries
-          .filter((entry) => entry.isFile() && (entry.name.endsWith('.tsx') || entry.name.endsWith('.ts')))
-          .map((entry) => ({
-            filename: entry.name,
-            relativePath: path.join(primary, secondary, entry.name), // Use original secondary slug, not the directory name
-            fullPath: path.join(altPath, entry.name),
-          }));
+        const blockFiles = await getBlockFilesRecursively(altPath, altPath, path.join(primary, secondary));
 
         if (blockFiles.length > 0) {
           console.log(
@@ -131,7 +146,19 @@ async function processBlockFile(blockFile, blockItem) {
     });
 
     // Extract block name from filename (remove extension)
-    const blockName = path.basename(blockFile.filename, path.extname(blockFile.filename));
+    let blockName = path.basename(blockFile.filename, path.extname(blockFile.filename));
+
+    // If the filename is "index", use the parent directory name instead
+    if (blockName === 'index') {
+      const dirName = path.dirname(blockFile.relativePath).split(path.sep).pop();
+      blockName = dirName;
+    }
+
+    // Calculate the path - remove /index from the end if it's an index file
+    let blockPath = blockFile.relativePath.replace(/\.(tsx|ts)$/, '');
+    if (blockPath.endsWith('/index')) {
+      blockPath = blockPath.replace(/\/index$/, '');
+    }
 
     return {
       slug: blockItem.slug,
@@ -140,7 +167,7 @@ async function processBlockFile(blockFile, blockItem) {
       code: blockItem.paid ? null : code,
       paid: blockItem.paid ?? false,
       highlightedCode: blockItem.paid ? null : highlightedCode,
-      path: blockItem.path || blockFile.relativePath.replace(/\.(tsx|ts)$/, ''), // Use relativePath without extension if no path in config
+      path: blockItem.path || blockPath,
       published: blockItem.published ?? true,
       new: blockItem.new ?? false,
       previewHeight: blockItem.previewHeight,
@@ -167,16 +194,43 @@ async function processCategory(category) {
 
       for (const blockItem of category.blockItems) {
         // Find the corresponding block file
-        // Look for files that match the block slug
+        // Look for files that match the block slug or path
         const matchingFile = blockFiles.find((file) => {
           const baseName = path.basename(file.filename, path.extname(file.filename));
+          const filePathWithoutExt = file.relativePath.replace(/\.(tsx|ts)$/, '');
+          const dirName = path.dirname(file.relativePath).split(path.sep).pop();
+
+          // Check if the blockItem has a specific path defined
+          if (blockItem.path) {
+            // Match by full path
+            const matches =
+              filePathWithoutExt === blockItem.path ||
+              filePathWithoutExt.endsWith(`/${blockItem.path}`) ||
+              file.relativePath === blockItem.path ||
+              file.relativePath.endsWith(`/${blockItem.path}`);
+
+            if (matches) {
+              console.log(`     ✓ Found matching file by path: ${file.relativePath} for block: ${blockItem.slug}`);
+            }
+            return matches;
+          }
+
+          // Otherwise, match by slug or filename
+          // Support nested structure: demo/index.tsx should match slug "demo"
+          // Support nested structure: cart-001/index.tsx should match slug "cart-001"
+          const isIndexFile = baseName === 'index';
           const matches =
             baseName === blockItem.slug ||
             baseName === `block-${blockItem.slug}` ||
-            file.filename === blockItem.filename;
+            file.filename === blockItem.filename ||
+            filePathWithoutExt.endsWith(`/${blockItem.slug}`) ||
+            filePathWithoutExt === `${category.primary}/${category.secondary}/${blockItem.slug}` ||
+            // If it's an index.tsx file, match by directory name
+            (isIndexFile && dirName === blockItem.slug) ||
+            (isIndexFile && filePathWithoutExt.endsWith(`/${blockItem.slug}/index`));
 
           if (matches) {
-            console.log(`     ✓ Found matching file: ${file.filename} for block: ${blockItem.slug}`);
+            console.log(`     ✓ Found matching file: ${file.relativePath} for block: ${blockItem.slug}`);
           }
           return matches;
         });

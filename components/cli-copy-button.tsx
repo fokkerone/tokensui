@@ -12,7 +12,7 @@ const CliCopyButton = ({ componentSource, className }: { componentSource: string
     <div className={cn('dark absolute top-2 right-2', className)}>
       <Button
         variant="ghost"
-        mode="icon"
+        size="icon"
         className="size-7.5 text-muted-foreground hover:text-foreground transition-none hover:bg-transparent disabled:opacity-100"
         onClick={() => copy(componentSource || '')}
         aria-label={copied ? 'Copied' : 'Copy component source'}

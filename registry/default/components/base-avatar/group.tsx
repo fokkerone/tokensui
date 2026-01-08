@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback, AvatarImage } from '@/registry/default/ui/base-avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/registry/default/ui/avatar/base';
 import { Button } from '@/registry/default/ui/button';
 
 export default function AvatarDemo() {
@@ -20,12 +20,7 @@ export default function AvatarDemo() {
         <AvatarImage src="/media/avatars/8.png" alt="@reui" className="border-2 border-background hover:z-10" />
         <AvatarFallback>CH</AvatarFallback>
       </Avatar>
-      <Button
-        variant="secondary"
-        mode="icon"
-        radius="full"
-        className="relative size-10 border-2 border-background hover:z-10"
-      >
+      <Button variant="secondary" size="icon" className="relative size-10 border-2 border-background hover:z-10">
         +7
       </Button>
     </div>

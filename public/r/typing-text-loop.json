@@ -11,7 +11,8 @@
     {
       "path": "registry/default/components/typing-text/loop.tsx",
       "content": "import { TypingText } from '@/registry/default/ui/typing-text';\n\nexport default function Component() {\n  return (\n    <div className=\"flex items-center justify-center\">\n      <TypingText\n        texts={[\n          'Welcome to our platform',\n          'Build amazing projects',\n          'Create beautiful designs',\n          'Ship faster than ever',\n        ]}\n        className=\"text-2xl font-semibold\"\n        speed={100}\n        loop={true}\n        pauseDuration={1500}\n        showCursor={true}\n        cursor=\"_\"\n        cursorClassName=\"font-bold\"\n      />\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/typing-text.tsx",

@@ -11,61 +11,61 @@ import {
 export default function AlertDemo() {
   return (
     <div className="flex flex-col items-center w-full lg:max-w-[75%] gap-6">
-      <Alert variant="mono" icon="primary" close={true}>
+      <Alert variant="primary" icon="primary" close={true}>
         <AlertIcon>
           <RiNotificationFill />
         </AlertIcon>
         <AlertTitle>This is a primary alert</AlertTitle>
         <AlertToolbar>
-          <Button variant="inverse" mode="link" underlined="solid" size="sm" className="flex mt-0.5">
+          <Button variant="link" size="sm" className="flex mt-0.5">
             Upgrade
           </Button>
         </AlertToolbar>
       </Alert>
 
-      <Alert variant="mono" icon="success" close={true}>
+      <Alert variant="success" icon="success" close={true}>
         <AlertIcon>
           <RiCheckboxCircleFill />
         </AlertIcon>
         <AlertTitle>This is a success alert</AlertTitle>
         <AlertToolbar>
-          <Button variant="inverse" mode="link" underlined="solid" size="sm" className="flex mt-0.5">
+          <Button variant="default" size="sm" className="flex mt-0.5">
             Upgrade
           </Button>
         </AlertToolbar>
       </Alert>
 
-      <Alert variant="mono" icon="destructive" close={true}>
+      <Alert variant="warning" icon="destructive" close={true}>
         <AlertIcon>
           <RiErrorWarningFill />
         </AlertIcon>
         <AlertTitle>This is a destructive alert</AlertTitle>
         <AlertToolbar>
-          <Button variant="inverse" mode="link" underlined="solid" size="sm" className="flex mt-0.5">
+          <Button variant="outline" size="sm" className="flex mt-0.5">
             Upgrade
           </Button>
         </AlertToolbar>
       </Alert>
 
-      <Alert variant="mono" icon="info" close={true}>
+      <Alert variant="info" icon="info" close={true}>
         <AlertIcon>
           <RiSpamFill />
         </AlertIcon>
         <AlertTitle>This is an info alert</AlertTitle>
         <AlertToolbar>
-          <Button variant="inverse" mode="link" underlined="solid" size="sm" className="flex mt-0.5">
+          <Button variant="outline" size="sm" className="flex mt-0.5">
             Upgrade
           </Button>
         </AlertToolbar>
       </Alert>
 
-      <Alert variant="mono" icon="warning" close={true}>
+      <Alert variant="warning" icon="warning" close={true}>
         <AlertIcon>
           <RiSpam3Fill />
         </AlertIcon>
         <AlertTitle>This is a warning alert</AlertTitle>
         <AlertToolbar>
-          <Button variant="inverse" mode="link" underlined="solid" size="sm" className="flex mt-0.5">
+          <Button variant="outline" size="sm" className="flex mt-0.5">
             Upgrade
           </Button>
         </AlertToolbar>

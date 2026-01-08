@@ -19,13 +19,14 @@
     {
       "path": "registry/default/components/base-sheet/default.tsx",
       "content": "import { Button } from '@/registry/default/ui/button/base';\nimport { Input } from '@/registry/default/ui/base-input';\nimport { Label } from '@/registry/default/ui/base-label';\nimport {\n  Sheet,\n  SheetBody,\n  SheetClose,\n  SheetContent,\n  SheetDescription,\n  SheetFooter,\n  SheetHeader,\n  SheetTitle,\n  SheetTrigger,\n} from '@/registry/default/ui/base-sheet';\nimport { Textarea } from '@/registry/default/ui/textarea';\n\nexport default function DemoSheet() {\n  return (\n    <Sheet>\n      <SheetTrigger render={<Button variant=\"outline\" />}>Open Sheet</SheetTrigger>\n      <SheetContent>\n        <SheetHeader>\n          <SheetTitle>Quick Feedback</SheetTitle>\n          <SheetDescription>Share your feedback to help us improve.</SheetDescription>\n        </SheetHeader>\n        <SheetBody>\n          <div className=\"grid gap-5\">\n            {/* Name */}\n            <div className=\"flex flex-col gap-2\">\n              <Label htmlFor=\"name\">Name</Label>\n              <Input id=\"name\" placeholder=\"Your Name\" />\n            </div>\n            {/* Email */}\n            <div className=\"flex flex-col gap-2\">\n              <Label htmlFor=\"email\">Email</Label>\n              <Input id=\"email\" type=\"email\" placeholder=\"Your Email\" />\n            </div>\n            {/* Feedback */}\n            <div className=\"flex flex-col gap-2\">\n              <Label htmlFor=\"feedback\">Feedback</Label>\n              <Textarea id=\"feedback\" placeholder=\"Describe your suggestion.\" rows={4} />\n              <p className=\"text-sm text-muted-foreground\">Please don&apos;t include any sensitive information</p>\n            </div>\n          </div>\n        </SheetBody>\n        <SheetFooter>\n          <SheetClose>Cancel</SheetClose>\n          <Button type=\"submit\">Submit</Button>\n        </SheetFooter>\n      </SheetContent>\n    </Sheet>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/button/base.tsx",
       "content": "import { Button as ButtonPrimitive } from '@base-ui/react/button';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\nimport { buttonVariants } from './variants';\n\ntype ButtonProps = ButtonPrimitive.Props &\n  VariantProps<typeof buttonVariants> & {\n    ref?: React.RefObject<HTMLButtonElement | null>;\n  };\n\nconst Button = ({\n  className,\n  variant = 'default',\n  size = 'md',\n  ...props\n}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) => {\n  return <ButtonPrimitive data-slot=\"button\" className={cn(buttonVariants({ variant, size, className }))} {...props} />;\n};\n\nexport { Button, buttonVariants, type ButtonProps };\n",
       "type": "registry:ui",
-      "target": "components/ui/button/base.tsx"
+      "target": "components/ui/button/index.tsx"
     },
     {
       "path": "registry/default/ui/base-input.tsx",

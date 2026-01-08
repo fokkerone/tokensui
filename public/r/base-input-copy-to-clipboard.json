@@ -17,7 +17,8 @@
     {
       "path": "registry/default/components/base-input/copy-to-clipboard.tsx",
       "content": "import { useRef } from 'react';\nimport { useCopyToClipboard } from '@/registry/default/hooks/use-copy-to-clipboard';\nimport { Button } from '@/registry/default/ui/button/base';\nimport { Input, InputWrapper } from '@/registry/default/ui/base-input';\nimport { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/registry/default/ui/tooltip';\nimport { CheckIcon, CopyIcon } from 'lucide-react';\n\nexport default function InputDemo() {\n  const { copy, copied } = useCopyToClipboard();\n  const inputRef = useRef<HTMLInputElement>(null);\n\n  const handleCopy = () => {\n    if (inputRef.current) {\n      copy(inputRef.current.value);\n    }\n  };\n\n  return (\n    <div className=\"w-80\">\n      <InputWrapper>\n        <Input\n          type=\"email\"\n          placeholder=\"Copy to clipboard\"\n          defaultValue=\"pnpm install @keenthemes/reui\"\n          ref={inputRef}\n        />\n        <TooltipProvider delayDuration={0}>\n          <Tooltip>\n            <TooltipTrigger asChild>\n              <Button onClick={handleCopy} variant=\"dim\" disabled={copied} className=\"-me-3.5\">\n                {copied ? <CheckIcon className=\"stroke-green-600\" size={16} /> : <CopyIcon size={16} />}\n              </Button>\n            </TooltipTrigger>\n            <TooltipContent className=\"px-2 py-1 text-xs\">Copy to clipboard</TooltipContent>\n          </Tooltip>\n        </TooltipProvider>\n      </InputWrapper>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/hooks/use-copy-to-clipboard.ts",
@@ -29,7 +30,7 @@
       "path": "registry/default/ui/button/base.tsx",
       "content": "import { Button as ButtonPrimitive } from '@base-ui/react/button';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\nimport { buttonVariants } from './variants';\n\ntype ButtonProps = ButtonPrimitive.Props &\n  VariantProps<typeof buttonVariants> & {\n    ref?: React.RefObject<HTMLButtonElement | null>;\n  };\n\nconst Button = ({\n  className,\n  variant = 'default',\n  size = 'md',\n  ...props\n}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) => {\n  return <ButtonPrimitive data-slot=\"button\" className={cn(buttonVariants({ variant, size, className }))} {...props} />;\n};\n\nexport { Button, buttonVariants, type ButtonProps };\n",
       "type": "registry:ui",
-      "target": "components/ui/button/base.tsx"
+      "target": "components/ui/button/index.tsx"
     },
     {
       "path": "registry/default/ui/base-input.tsx",

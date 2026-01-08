@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { Avatar, AvatarFallback, AvatarImage } from '@/registry/default/ui/avatar/base';
 import {
   Autocomplete,
   AutocompleteClear,
@@ -11,7 +12,6 @@ import {
   AutocompleteList,
   AutocompleteStatus,
 } from '@/registry/default/ui/base-autocomplete';
-import { Avatar, AvatarFallback, AvatarImage } from '@/registry/default/ui/base-avatar';
 import { Label } from '@/registry/default/ui/base-label';
 import { Autocomplete as BaseAutocomplete } from '@base-ui/react';
 import { LoaderCircle } from 'lucide-react';

@@ -108,7 +108,7 @@ export default function CardDemo() {
           <CardTitle>Recent Users</CardTitle>
         </CardHeading>
         <CardToolbar>
-          <Button mode="icon" variant="outline" size="sm">
+          <Button size="icon-sm" variant="outline">
             <Settings />
           </Button>
         </CardToolbar>
@@ -144,7 +144,7 @@ export default function CardDemo() {
         </ScrollArea>
       </CardContent>
       <CardFooter className="justify-center">
-        <Button mode="link" underlined="dashed">
+        <Button variant="link">
           <Link href="#">Learn more</Link>
         </Button>
       </CardFooter>

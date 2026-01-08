@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback, AvatarImage, AvatarIndicator, AvatarStatus } from '@/registry/default/ui/base-avatar';
+import { Avatar, AvatarBadge, AvatarFallback, AvatarImage, AvatarStatus } from '@/registry/default/ui/avatar/base';
 
 export default function AvatarDemo() {
   return (
@@ -6,37 +6,37 @@ export default function AvatarDemo() {
       <Avatar className="size-6">
         <AvatarImage src="/media/avatars/2.png" alt="@reui" />
         <AvatarFallback>CH</AvatarFallback>
-        <AvatarIndicator className="-end-2 -top-2">
+        <AvatarBadge className="-end-2 -top-2">
           <AvatarStatus variant="online" className="size-2" />
-        </AvatarIndicator>
+        </AvatarBadge>
       </Avatar>
       <Avatar className="size-8">
         <AvatarImage src="/media/avatars/2.png" alt="@reui" />
         <AvatarFallback>CH</AvatarFallback>
-        <AvatarIndicator className="-end-2 -top-2">
+        <AvatarBadge className="-end-2 -top-2">
           <AvatarStatus variant="online" className="size-2.5" />
-        </AvatarIndicator>
+        </AvatarBadge>
       </Avatar>
       <Avatar className="size-10">
         <AvatarImage src="/media/avatars/2.png" alt="@reui" />
         <AvatarFallback>CH</AvatarFallback>
-        <AvatarIndicator className="-end-2 -top-2">
+        <AvatarBadge className="-end-2 -top-2">
           <AvatarStatus variant="online" className="size-2.5" />
-        </AvatarIndicator>
+        </AvatarBadge>
       </Avatar>
       <Avatar className="size-14">
         <AvatarImage src="/media/avatars/2.png" alt="@reui" />
         <AvatarFallback>CH</AvatarFallback>
-        <AvatarIndicator className="-end-1 -top-1">
+        <AvatarBadge className="-end-1 -top-1">
           <AvatarStatus variant="online" className="size-3" />
-        </AvatarIndicator>
+        </AvatarBadge>
       </Avatar>
       <Avatar className="size-20">
         <AvatarImage src="/media/avatars/2.png" alt="@reui" />
         <AvatarFallback>CH</AvatarFallback>
-        <AvatarIndicator className="-end-px -top-px">
+        <AvatarBadge className="-end-px -top-px">
           <AvatarStatus variant="online" className="size-3" />
-        </AvatarIndicator>
+        </AvatarBadge>
       </Avatar>
     </div>
   );

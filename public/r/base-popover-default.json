@@ -13,7 +13,8 @@
     {
       "path": "registry/default/components/base-popover/default.tsx",
       "content": "import { Badge } from '@/registry/default/ui/badge';\nimport { Popover, PopoverContent, PopoverTrigger } from '@/registry/default/ui/base-popover';\nimport { Button } from '@/registry/default/ui/button';\n\nexport default function BasePopoverDemo() {\n  return (\n    <Popover>\n      <PopoverTrigger render={<Button variant=\"outline\" />}>Show Popover</PopoverTrigger>\n      <PopoverContent className=\"max-w-[300px] text-sm space-y-2\" side=\"top\">\n        {/* Title */}\n        <p className=\"font-medium\">Premium Plan</p>\n\n        {/* Description */}\n        <p className=\"text-muted-foreground\">\n          Advanced analytics provides deeper insights into your data, including trends, predictions, and detailed user\n          behavior.\n        </p>\n\n        {/* Additional Note */}\n        <p className=\"flex items-center space-x-1\">\n          <Badge variant=\"destructive\" size=\"sm\">\n            Note!\n          </Badge>\n          <span className=\"text-xs text-muted-foreground\">Plan upgrade is required.</span>\n        </p>\n      </PopoverContent>\n    </Popover>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/badge",

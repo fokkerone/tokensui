@@ -11,7 +11,8 @@
     {
       "path": "registry/default/components/text-reveal/rotate.tsx",
       "content": "import { TextReveal } from '@/registry/default/ui/text-reveal';\n\nexport default function Component() {\n  return (\n    <TextReveal variant=\"rotate\" className=\"text-xl font-bold text-foreground\">\n      Rotate Animation\n    </TextReveal>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/text-reveal.tsx",

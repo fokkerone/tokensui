@@ -11,7 +11,8 @@
     {
       "path": "registry/default/components/text-reveal/scale.tsx",
       "content": "import { TextReveal } from '@/registry/default/ui/text-reveal';\n\nexport default function ScaleExample() {\n  return (\n    <TextReveal variant=\"scale\" className=\"text-xl font-bold text-foreground\">\n      Scale Animation\n    </TextReveal>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/text-reveal.tsx",

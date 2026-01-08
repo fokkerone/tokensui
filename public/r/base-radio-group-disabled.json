@@ -16,7 +16,8 @@
     {
       "path": "registry/default/components/base-radio-group/disabled.tsx",
       "content": "'use client';\n\nimport { Label } from '@/registry/default/ui/base-label';\nimport { RadioGroup, RadioGroupItem } from '@/registry/default/ui/base-radio-group';\n\nexport default function Component() {\n  return (\n    <RadioGroup defaultValue=\"disabled-option2\">\n      <div className=\"flex items-center space-x-2\">\n        <RadioGroupItem value=\"disabled-option1\" id=\"disabled-option1\" />\n        <Label htmlFor=\"option1\">Option 1</Label>\n      </div>\n      <div className=\"flex items-center space-x-2\">\n        <RadioGroupItem value=\"disabled-option2\" id=\"disabled-option2\" disabled />\n        <Label htmlFor=\"option2\">Option 2</Label>\n      </div>\n      <div className=\"flex items-center space-x-2\">\n        <RadioGroupItem value=\"disabled-option3\" id=\"disabled-option3\" disabled />\n        <Label htmlFor=\"option3\">Option 3</Label>\n      </div>\n    </RadioGroup>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/base-label.tsx",

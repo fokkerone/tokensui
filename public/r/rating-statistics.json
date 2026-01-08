@@ -15,7 +15,8 @@
     {
       "path": "registry/default/components/rating/statistics.tsx",
       "content": "import {\n  Card,\n  CardContent,\n  CardDescription,\n  CardFooter,\n  CardHeader,\n  CardHeading,\n  CardTitle,\n} from '@/registry/default/ui/card';\nimport { Rating } from '@/registry/default/ui/rating';\n\nexport default function RatingStatisticsDemo() {\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader className=\"min-h-auto border-b-0 pt-6\">\n        <CardHeading>\n          <CardTitle>Customer Reviews Summary</CardTitle>\n          <CardDescription>Based on 1,247 reviews</CardDescription>\n        </CardHeading>\n      </CardHeader>\n\n      <CardContent className=\"space-y-3\">\n        {[\n          { stars: 5, count: 745, percentage: 59.7 },\n          { stars: 4, count: 312, percentage: 25.0 },\n          { stars: 3, count: 124, percentage: 9.9 },\n          { stars: 2, count: 41, percentage: 3.3 },\n          { stars: 1, count: 25, percentage: 2.0 },\n        ].map((item) => (\n          <div key={item.stars} className=\"flex items-center justify-between gap-3\">\n            <div className=\"flex items-center gap-2.5\">\n              <span className=\"text-sm font-medium w-2\">{item.stars}</span>\n              <Rating rating={item.stars} />\n            </div>\n            <div className=\"flex items-center gap-0.5 text-sm text-muted-foreground\">\n              <span>{item.count}</span>\n              <span>({item.percentage}%)</span>\n            </div>\n          </div>\n        ))}\n      </CardContent>\n    </Card>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/card.tsx",

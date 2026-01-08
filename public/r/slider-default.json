@@ -13,13 +13,14 @@
     {
       "path": "registry/default/components/slider/default.tsx",
       "content": "import { Slider, SliderThumb } from '@/registry/default/ui/slider/radix';\n\nexport default function SliderDemo() {\n  return (\n    <div className=\"w-full md:w-[400px]\">\n      <Slider defaultValue={[50]} max={100} step={1}>\n        <SliderThumb />\n      </Slider>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/slider/radix.tsx",
       "content": "'use client';\n\nimport * as React from 'react';\nimport { cn } from '@/registry/default/lib/utils';\nimport { Slider as SliderPrimitive } from 'radix-ui';\n\nfunction Slider({ className, children, ...props }: React.ComponentProps<typeof SliderPrimitive.Root>) {\n  return (\n    <SliderPrimitive.Root\n      data-slot=\"slider\"\n      className={cn('relative flex h-4 w-full touch-none select-none items-center', className)}\n      {...props}\n    >\n      <SliderPrimitive.Track className=\"relative h-1.5 w-full overflow-hidden rounded-full bg-accent\">\n        <SliderPrimitive.Range className=\"absolute h-full bg-primary\" />\n      </SliderPrimitive.Track>\n      {children}\n    </SliderPrimitive.Root>\n  );\n}\n\nfunction SliderThumb({ className, ...props }: React.ComponentProps<typeof SliderPrimitive.Thumb>) {\n  return (\n    <SliderPrimitive.Thumb\n      data-slot=\"slider-thumb\"\n      className={cn(\n        'box-content block size-4 shrink-0 cursor-pointer rounded-full border-[2px] border-primary bg-primary-foreground shadow-xs shadow-black/5 outline-hidden focus:outline-hidden',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Slider, SliderThumb };\n",
       "type": "registry:ui",
-      "target": "components/ui/slider/radix.tsx"
+      "target": "components/ui/slider/index.tsx"
     },
     {
       "path": "registry/default/lib/utils.ts",

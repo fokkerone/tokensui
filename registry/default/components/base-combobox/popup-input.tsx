@@ -1,6 +1,5 @@
 'use client';
 
-import { Button } from '@/registry/default/ui/button/base';
 import {
   Combobox,
   ComboboxClear,
@@ -14,12 +13,13 @@ import {
   ComboboxTrigger,
   ComboboxValue,
 } from '@/registry/default/ui/base-combobox';
+import { Button } from '@/registry/default/ui/button/base';
 
 export default function PopupInputCombobox() {
   return (
     <Combobox items={countries}>
       <div className="relative max-w-xs w-full">
-        <ComboboxTrigger className="w-full" render={<Button variant="outline" mode="input" />}>
+        <ComboboxTrigger className="w-full" render={<Button variant="outline" />}>
           <ComboboxValue>{(value: Country) => <>{value ? value.label : 'Select country'}</>}</ComboboxValue>
           <ComboboxIcon />
         </ComboboxTrigger>

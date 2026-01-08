@@ -16,7 +16,7 @@ export function SiteSubscribe() {
     if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
       toast.custom(
         () => (
-          <Alert variant="mono" icon="destructive">
+          <Alert variant="warning" icon="destructive">
             <AlertIcon>
               <RiErrorWarningFill />
             </AlertIcon>
@@ -47,7 +47,7 @@ export function SiteSubscribe() {
     if (!token) {
       toast.custom(
         () => (
-          <Alert variant="mono" icon="destructive">
+          <Alert variant="info" icon="destructive">
             <AlertIcon>
               <RiErrorWarningFill />
             </AlertIcon>
@@ -88,7 +88,7 @@ export function SiteSubscribe() {
       if (res.ok) {
         toast.custom(
           () => (
-            <Alert variant="mono" icon="success">
+            <Alert variant="success" icon="success">
               <AlertIcon>
                 <RiCheckboxCircleFill />
               </AlertIcon>
@@ -111,7 +111,7 @@ export function SiteSubscribe() {
       } else {
         toast.custom(
           () => (
-            <Alert variant="mono" icon="destructive">
+            <Alert variant="destructive" icon="destructive">
               <AlertIcon>
                 <RiErrorWarningFill />
               </AlertIcon>
@@ -127,7 +127,7 @@ export function SiteSubscribe() {
       console.error('Newsletter subscription error:', err);
       toast.custom(
         () => (
-          <Alert variant="mono" icon="destructive">
+          <Alert variant="destructive" icon="destructive">
             <AlertIcon>
               <RiErrorWarningFill />
             </AlertIcon>

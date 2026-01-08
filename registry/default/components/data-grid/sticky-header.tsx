@@ -1,12 +1,5 @@
 import { useMemo, useState } from 'react';
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-  AvatarIndicator,
-  AvatarStatus,
-  avatarStatusVariants,
-} from '@/registry/default/ui/avatar';
+import { Avatar, AvatarBadge, AvatarFallback, AvatarImage, AvatarStatus } from '@/registry/default/ui/avatar';
 import { Badge } from '@/registry/default/ui/badge';
 import { DataGrid, DataGridContainer } from '@/registry/default/ui/data-grid';
 import { DataGridPagination } from '@/registry/default/ui/data-grid-pagination';
@@ -223,16 +216,16 @@ export default function DataGridDemo() {
         id: 'name',
         header: 'Name',
         cell: ({ row }) => {
-          const availability = row.original.availability as keyof typeof avatarStatusVariants;
+          const availability = row.original.availability as keyof typeof AvatarStatus;
 
           return (
             <div className="flex items-center gap-3">
               <Avatar className="size-8">
                 <AvatarImage src={`/media/avatars/${row.original.avatar}`} alt={row.original.name} />
                 <AvatarFallback>N</AvatarFallback>
-                <AvatarIndicator className="-end-2 -bottom-2">
+                <AvatarBadge className="-end-2 -bottom-2">
                   <AvatarStatus variant={availability} className="size-2.5" />
-                </AvatarIndicator>
+                </AvatarBadge>
               </Avatar>
               <div className="space-y-px">
                 <div className="font-medium text-foreground">{row.original.name}</div>

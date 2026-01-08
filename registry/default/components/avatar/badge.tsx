@@ -1,27 +1,31 @@
-import { Avatar, AvatarFallback, AvatarImage, AvatarIndicator } from '@/registry/default/ui/avatar/radix';
-import { Badge } from '@/registry/default/ui/badge';
+import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from '@/registry/default/ui/avatar/radix';
+import { Badge } from '@/registry/default/ui/badge/';
 
 export default function AvatarDemo() {
   return (
     <div className="flex flex-wrap gap-6">
       <Avatar>
-        <AvatarImage className="rounded-lg" src="/media/avatars/14.png" alt="@reui" />
+        <AvatarImage className="rounded-lg" src="/media/avatars/14.png" alt="Toui.dv Token UI. Shadcn on Tokens" />
         <AvatarFallback>CH</AvatarFallback>
-        <AvatarIndicator className="-end-2 -top-2">
+        <AvatarBadge>
           <Badge variant="primary" size="xs" shape="circle" className="border border-background">
             6
           </Badge>
-        </AvatarIndicator>
+        </AvatarBadge>
       </Avatar>
 
       <Avatar>
-        <AvatarImage className="rounded-lg" src="/media/avatars/14.png" alt="@reui" />
+        <AvatarImage
+          className="rounded-lg"
+          src="/media/avatars/14.png"
+          alt="Toui.dv Token UI. Design Tokens with Base-UI and Radix-UI"
+        />
         <AvatarFallback>CH</AvatarFallback>
-        <AvatarIndicator className="-end-2 -bottom-2">
-          <Badge variant="destructive" size="xs" shape="circle" className="border border-background">
+        <AvatarBadge>
+          <Badge variant="info" size="xs" shape="circle" className="border border-background">
             3
           </Badge>
-        </AvatarIndicator>
+        </AvatarBadge>
       </Avatar>
     </div>
   );

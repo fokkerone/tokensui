@@ -11,7 +11,8 @@
     {
       "path": "registry/default/components/typing-text/default.tsx",
       "content": "import { TypingText } from '@/registry/default/ui/typing-text';\n\nexport default function Component() {\n  return (\n    <div className=\"flex items-center justify-center\">\n      <TypingText\n        text=\"Hello, I'm a typing text animation!\"\n        className=\"text-2xl font-semibold\"\n        speed={80}\n        showCursor={true}\n        cursorClassName=\"\"\n      />\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/typing-text.tsx",

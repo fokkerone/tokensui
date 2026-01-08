@@ -16,13 +16,14 @@
     {
       "path": "registry/default/components/base-menu/default.tsx",
       "content": "import { Button } from '@/registry/default/ui/button/base';\nimport {\n  Menu,\n  MenuContent,\n  MenuGroup,\n  MenuGroupLabel,\n  MenuItem,\n  MenuSeparator,\n  MenuShortcut,\n  MenuTrigger,\n} from '@/registry/default/ui/base-menu';\nimport { LogOut, Mail, Settings, User } from 'lucide-react';\n\nexport default function MenuDemo() {\n  return (\n    <Menu>\n      <MenuTrigger render={<Button variant=\"outline\">Show Menu</Button>} />\n      <MenuContent sideOffset={4} className=\"w-64\">\n        {/* Account Section */}\n        <MenuGroup>\n          <MenuGroupLabel>My Account</MenuGroupLabel>\n          <MenuSeparator />\n          <MenuItem>\n            <User />\n            <span>Profile</span>\n            <MenuShortcut>⇧⌘P</MenuShortcut>\n          </MenuItem>\n          <MenuItem>\n            <Mail />\n            <span>Inbox</span>\n            <MenuShortcut>⌘I</MenuShortcut>\n          </MenuItem>\n          <MenuItem>\n            <Settings />\n            <span>Settings</span>\n            <MenuShortcut>⌘S</MenuShortcut>\n          </MenuItem>\n        </MenuGroup>\n\n        {/* Logout */}\n        <MenuSeparator />\n        <MenuGroup>\n          <MenuItem>\n            <LogOut />\n            <span>Log Out</span>\n            <MenuShortcut>⇧⌘Q</MenuShortcut>\n          </MenuItem>\n        </MenuGroup>\n      </MenuContent>\n    </Menu>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/button/base.tsx",
       "content": "import { Button as ButtonPrimitive } from '@base-ui/react/button';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\nimport { buttonVariants } from './variants';\n\ntype ButtonProps = ButtonPrimitive.Props &\n  VariantProps<typeof buttonVariants> & {\n    ref?: React.RefObject<HTMLButtonElement | null>;\n  };\n\nconst Button = ({\n  className,\n  variant = 'default',\n  size = 'md',\n  ...props\n}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) => {\n  return <ButtonPrimitive data-slot=\"button\" className={cn(buttonVariants({ variant, size, className }))} {...props} />;\n};\n\nexport { Button, buttonVariants, type ButtonProps };\n",
       "type": "registry:ui",
-      "target": "components/ui/button/base.tsx"
+      "target": "components/ui/button/index.tsx"
     },
     {
       "path": "registry/default/ui/base-menu.tsx",

@@ -233,7 +233,7 @@ function ActionsCell({ row }: { row: Row<IData> }) {
     const message = `Employee ID successfully copied: ${row.original.id}`;
     toast.custom(
       (t) => (
-        <Alert variant="mono" icon="primary" close={false} onClose={() => toast.dismiss(t)}>
+        <Alert variant="info" icon="primary" close={false} onClose={() => toast.dismiss(t)}>
           <AlertIcon>
             <RiCheckboxCircleFill />
           </AlertIcon>
@@ -249,7 +249,7 @@ function ActionsCell({ row }: { row: Row<IData> }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button className="size-7" mode="icon" variant="ghost">
+        <Button className="size-7" size="icon" variant="ghost">
           <Ellipsis />
         </Button>
       </DropdownMenuTrigger>
@@ -467,7 +467,7 @@ export default function DataGridDemo() {
                 />
                 {searchQuery.length > 0 && (
                   <Button
-                    mode="icon"
+                    size="icon"
                     variant="ghost"
                     className="absolute end-1.5 top-1/2 -translate-y-1/2 h-6 w-6"
                     onClick={() => setSearchQuery('')}

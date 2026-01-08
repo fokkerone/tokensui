@@ -12,7 +12,8 @@
     {
       "path": "registry/default/components/stepper/title-bar.tsx",
       "content": "import {\n  Stepper,\n  StepperContent,\n  StepperIndicator,\n  StepperItem,\n  StepperNav,\n  StepperPanel,\n  StepperTitle,\n  StepperTrigger,\n} from '@/registry/default/ui/stepper';\n\nconst steps = [{ title: 'User Details' }, { title: 'Payment Info' }, { title: 'Auth OTP' }, { title: 'Preview Form' }];\n\nexport default function Component() {\n  return (\n    <Stepper defaultValue={2} className=\"space-y-8\">\n      <StepperNav className=\"gap-3.5 mb-15\">\n        {steps.map((step, index) => {\n          return (\n            <StepperItem key={index} step={index + 1} className=\"relative flex-1 items-start\">\n              <StepperTrigger className=\"flex flex-col items-start justify-center gap-3.5 grow\">\n                <StepperIndicator className=\"bg-border rounded-full h-1 w-full data-[state=active]:bg-primary\"></StepperIndicator>\n                <div className=\"flex flex-col items-start gap-1\">\n                  <StepperTitle className=\"text-start font-semibold group-data-[state=inactive]/step:text-muted-foreground\">\n                    {step.title}\n                  </StepperTitle>\n                </div>\n              </StepperTrigger>\n            </StepperItem>\n          );\n        })}\n      </StepperNav>\n\n      <StepperPanel className=\"text-sm\">\n        {steps.map((step, index) => (\n          <StepperContent key={index} value={index + 1} className=\"flex items-center justify-center\">\n            Step {step.title} content\n          </StepperContent>\n        ))}\n      </StepperPanel>\n    </Stepper>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/stepper.tsx",

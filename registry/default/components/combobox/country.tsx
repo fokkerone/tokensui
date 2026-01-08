@@ -252,8 +252,8 @@ export default function ComboboxDemo() {
         <Button
           variant="outline"
           role="combobox"
-          mode="input"
-          placeholder={!selectedCountry}
+          // mode="input"
+          // placeholder={!selectedCountry}
           aria-expanded={open}
           className="w-[250px]"
         >

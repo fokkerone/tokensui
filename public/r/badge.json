@@ -5,7 +5,7 @@
   "files": [
     {
       "path": "registry/default/ui/badge/index.tsx",
-      "content": "export * from './radix'\n",
+      "content": "export * from './base';\n",
       "type": "registry:ui",
       "target": "components/ui/badge/index.tsx"
     }

@@ -8,7 +8,8 @@
     "http://localhost:3333/r/accordion.json",
     "http://localhost:3333/r/button.json",
     "http://localhost:3333/r/radio-group.json",
-    "http://localhost:3333/r/select.json"
+    "http://localhost:3333/r/select.json",
+    "http://localhost:3333/r/carousel.json"
   ],
   "files": [
     {

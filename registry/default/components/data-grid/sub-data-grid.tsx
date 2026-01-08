@@ -565,7 +565,7 @@ export default function DataGridDemo() {
         header: () => null,
         cell: ({ row }) => {
           return row.getCanExpand() ? (
-            <Button onClick={row.getToggleExpandedHandler()} mode="icon" size="sm" variant="ghost">
+            <Button onClick={row.getToggleExpandedHandler()} size="icon-sm" variant="ghost">
               {row.getIsExpanded() ? <SquareMinus /> : <SquarePlus />}
             </Button>
           ) : null;

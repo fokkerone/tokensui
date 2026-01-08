@@ -14,7 +14,7 @@ export function PageScrollTop() {
         <Button
           variant="outline"
           className="group/scrolltop"
-          mode="icon"
+          size="icon"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         >
           <ArrowUp className="group-hover/scrolltop:-translate-y-0.5 transition-transform duration-300" />

@@ -191,7 +191,7 @@ export const ThemeToggleButton = ({
 
   return (
     <Button
-      mode="icon"
+      size="icon"
       onClick={handleClick}
       className={cn(
         'relative overflow-hidden transition-all bg-transparent border-none',

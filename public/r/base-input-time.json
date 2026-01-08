@@ -17,7 +17,8 @@
     {
       "path": "registry/default/components/base-input/time.tsx",
       "content": "'use client';\n\nimport { InputAddon, InputGroup, InputWrapper } from '@/registry/default/ui/base-input';\nimport { DateInput, TimeField } from '@/registry/default/ui/datefield';\nimport { Clock3 } from 'lucide-react';\n\nexport default function InputDemo() {\n  return (\n    <div className=\"flex flex-col gap-5\">\n      <div className=\"w-80\">\n        <TimeField>\n          <DateInput />\n        </TimeField>\n      </div>\n      <div className=\"w-80\">\n        <InputGroup>\n          <InputAddon mode=\"icon\">\n            <Clock3 />\n          </InputAddon>\n          <TimeField>\n            <DateInput />\n          </TimeField>\n        </InputGroup>\n      </div>\n      <div className=\"w-80\">\n        <InputGroup>\n          <TimeField>\n            <DateInput />\n          </TimeField>\n          <InputAddon mode=\"icon\">\n            <Clock3 />\n          </InputAddon>\n        </InputGroup>\n      </div>\n      <div className=\"w-80\">\n        <InputWrapper>\n          <TimeField>\n            <DateInput />\n          </TimeField>\n          <Clock3 />\n        </InputWrapper>\n      </div>\n      <div className=\"w-80\">\n        <InputWrapper>\n          <Clock3 />\n          <TimeField>\n            <DateInput />\n          </TimeField>\n        </InputWrapper>\n      </div>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/base-input.tsx",

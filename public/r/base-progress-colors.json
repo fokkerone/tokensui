@@ -13,7 +13,8 @@
     {
       "path": "registry/default/components/base-progress/colors.tsx",
       "content": "'use client';\n\nimport * as React from 'react';\nimport { Progress, ProgressValue } from '@/registry/default/ui/base-progress';\n\nexport default function BaseProgressVariants() {\n  const [progress, setProgress] = React.useState(60);\n\n  React.useEffect(() => {\n    const timer = setTimeout(() => setProgress(85), 500);\n    return () => clearTimeout(timer);\n  }, []);\n\n  return (\n    <div className=\"w-full max-w-xs space-y-6\">\n      <div className=\"space-y-2\">\n        <h3 className=\"text-sm font-medium\">Default</h3>\n        <Progress value={progress}>\n          <ProgressValue />\n        </Progress>\n      </div>\n\n      <div className=\"space-y-2\">\n        <h3 className=\"text-sm font-medium\">Green</h3>\n        <Progress value={progress} className=\"[&_[data-slot=progress-indicator]]:bg-green-500\">\n          <ProgressValue />\n        </Progress>\n      </div>\n\n      <div className=\"space-y-2\">\n        <h3 className=\"text-sm font-medium\">Yellow</h3>\n        <Progress value={progress} className=\"[&_[data-slot=progress-indicator]]:bg-yellow-500\">\n          <ProgressValue />\n        </Progress>\n      </div>\n\n      <div className=\"space-y-2\">\n        <h3 className=\"text-sm font-medium\">Destructive</h3>\n        <Progress value={progress} className=\"[&_[data-slot=progress-indicator]]:bg-destructive\">\n          <ProgressValue />\n        </Progress>\n      </div>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/base-progress.tsx",

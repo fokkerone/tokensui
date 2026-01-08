@@ -55,7 +55,7 @@ export default function PriceRangeForm() {
   // Handle form submission
   function onSubmit(data: z.infer<typeof FormSchema>) {
     toast.custom((t) => (
-      <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+      <Alert variant="info" icon="primary" onClose={() => toast.dismiss(t)}>
         <AlertIcon>
           <RiCheckboxCircleFill />
         </AlertIcon>

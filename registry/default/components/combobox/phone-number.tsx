@@ -114,7 +114,7 @@ export default function PhoneNumberInputDemo() {
               <span className="text-sm leading-none">{selectedCountry.flag}</span>
               <span className="text-xs leading-none">{selectedCountry.dialCode}</span>
             </span>
-            <ButtonArrow />
+            {/* <ButtonArrow /> */}
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-[300px] p-0" align="start">

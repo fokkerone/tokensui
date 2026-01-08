@@ -11,7 +11,8 @@
     {
       "path": "registry/default/components/text-reveal/slide-variants.tsx",
       "content": "import { TextReveal } from '@/registry/default/ui/text-reveal';\n\nexport default function SlideVariantsExample() {\n  return (\n    <div className=\"py-12 space-y-8\">\n      <div>\n        <TextReveal\n          variant=\"slideUp\"\n          className=\"text-xl font-bold text-foreground\"\n          staggerDelay={0.06}\n          delay={0}\n          startOnView={false}\n        >\n          Slide Up Animation\n        </TextReveal>\n      </div>\n\n      <div>\n        <TextReveal\n          variant=\"slideDown\"\n          className=\"text-xl font-bold text-foreground\"\n          staggerDelay={0.04}\n          delay={1.5}\n          startOnView={false}\n        >\n          Slide Down Animation\n        </TextReveal>\n      </div>\n\n      <div>\n        <TextReveal\n          variant=\"slideLeft\"\n          className=\"text-xl font-bold text-foreground\"\n          staggerDelay={0.05}\n          delay={3}\n          startOnView={false}\n        >\n          Slide Left Animation\n        </TextReveal>\n      </div>\n\n      <div>\n        <TextReveal\n          variant=\"slideRight\"\n          className=\"text-xl font-bold text-foreground\"\n          staggerDelay={0.05}\n          delay={4.5}\n          startOnView={false}\n        >\n          Slide Right Animation\n        </TextReveal>\n      </div>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/text-reveal.tsx",

@@ -48,15 +48,15 @@ export default function TimezoneSelector() {
         <Button
           variant="outline"
           role="combobox"
-          mode="input"
-          placeholder={!value}
+          // mode="input"
+          // placeholder={!value}
           aria-expanded={open}
           className="w-[250px] justify-between"
         >
           <span className={cn('truncate')}>
             {value ? formattedTimezones.find((timezone) => timezone.value === value)?.label : 'Select a timezone'}
           </span>
-          <ButtonArrow />
+          {/* <ButtonArrow /> */}
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-(--radix-popper-anchor-width) p-0">

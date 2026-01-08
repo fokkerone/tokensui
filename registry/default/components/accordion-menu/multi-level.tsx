@@ -50,7 +50,7 @@ export default function AccordionMenuDemo() {
             value="dashboard"
             onClick={() =>
               toast.custom((t) => (
-                <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+                <Alert variant="info" icon="primary" onClose={() => toast.dismiss(t)}>
                   <AlertIcon>
                     <RiCheckboxCircleFill />
                   </AlertIcon>
@@ -94,7 +94,7 @@ export default function AccordionMenuDemo() {
                               value="androidPhones"
                               onClick={() =>
                                 toast.custom((t) => (
-                                  <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+                                  <Alert variant="destructive" icon="primary" onClose={() => toast.dismiss(t)}>
                                     <AlertIcon>
                                       <RiCheckboxCircleFill />
                                     </AlertIcon>
@@ -114,7 +114,7 @@ export default function AccordionMenuDemo() {
                               value="androidAccessories"
                               onClick={() =>
                                 toast.custom((t) => (
-                                  <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+                                  <Alert variant="destructive" icon="primary" onClose={() => toast.dismiss(t)}>
                                     <AlertIcon>
                                       <RiCheckboxCircleFill />
                                     </AlertIcon>
@@ -142,7 +142,7 @@ export default function AccordionMenuDemo() {
                               value="gamingLaptops"
                               onClick={() =>
                                 toast.custom((t) => (
-                                  <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+                                  <Alert variant="destructive" icon="primary" onClose={() => toast.dismiss(t)}>
                                     <AlertIcon>
                                       <RiCheckboxCircleFill />
                                     </AlertIcon>
@@ -158,7 +158,7 @@ export default function AccordionMenuDemo() {
                               value="ultrabooks"
                               onClick={() =>
                                 toast.custom((t) => (
-                                  <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+                                  <Alert variant="primary" icon="primary" onClose={() => toast.dismiss(t)}>
                                     <AlertIcon>
                                       <RiCheckboxCircleFill />
                                     </AlertIcon>
@@ -203,7 +203,7 @@ export default function AccordionMenuDemo() {
                               value="mensTShirts"
                               onClick={() =>
                                 toast.custom((t) => (
-                                  <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+                                  <Alert variant="primary" icon="primary" onClose={() => toast.dismiss(t)}>
                                     <AlertIcon>
                                       <RiCheckboxCircleFill />
                                     </AlertIcon>
@@ -219,7 +219,7 @@ export default function AccordionMenuDemo() {
                               value="mensJeans"
                               onClick={() =>
                                 toast.custom((t) => (
-                                  <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+                                  <Alert variant="primary" icon="primary" onClose={() => toast.dismiss(t)}>
                                     <AlertIcon>
                                       <RiCheckboxCircleFill />
                                     </AlertIcon>
@@ -252,7 +252,7 @@ export default function AccordionMenuDemo() {
                               value="dresses"
                               onClick={() =>
                                 toast.custom((t) => (
-                                  <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+                                  <Alert variant="primary" icon="primary" onClose={() => toast.dismiss(t)}>
                                     <AlertIcon>
                                       <RiCheckboxCircleFill />
                                     </AlertIcon>
@@ -268,7 +268,7 @@ export default function AccordionMenuDemo() {
                               value="shoes"
                               onClick={() =>
                                 toast.custom((t) => (
-                                  <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+                                  <Alert variant="primary" icon="primary" onClose={() => toast.dismiss(t)}>
                                     <AlertIcon>
                                       <RiCheckboxCircleFill />
                                     </AlertIcon>
@@ -325,7 +325,7 @@ export default function AccordionMenuDemo() {
                               value="strategy"
                               onClick={() =>
                                 toast.custom((t) => (
-                                  <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+                                  <Alert variant="primary" icon="primary" onClose={() => toast.dismiss(t)}>
                                     <AlertIcon>
                                       <RiCheckboxCircleFill />
                                     </AlertIcon>
@@ -340,7 +340,7 @@ export default function AccordionMenuDemo() {
                               value="operations"
                               onClick={() =>
                                 toast.custom((t) => (
-                                  <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+                                  <Alert variant="primary" icon="primary" onClose={() => toast.dismiss(t)}>
                                     <AlertIcon>
                                       <RiCheckboxCircleFill />
                                     </AlertIcon>
@@ -373,7 +373,7 @@ export default function AccordionMenuDemo() {
                               value="cloudServices"
                               onClick={() =>
                                 toast.custom((t) => (
-                                  <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+                                  <Alert variant="primary" icon="primary" onClose={() => toast.dismiss(t)}>
                                     <AlertIcon>
                                       <RiCheckboxCircleFill />
                                     </AlertIcon>
@@ -388,7 +388,7 @@ export default function AccordionMenuDemo() {
                               value="cybersecurity"
                               onClick={() =>
                                 toast.custom((t) => (
-                                  <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+                                  <Alert variant="primary" icon="primary" onClose={() => toast.dismiss(t)}>
                                     <AlertIcon>
                                       <RiCheckboxCircleFill />
                                     </AlertIcon>
@@ -428,7 +428,7 @@ export default function AccordionMenuDemo() {
                               value="helpdesk"
                               onClick={() =>
                                 toast.custom((t) => (
-                                  <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+                                  <Alert variant="primary" icon="primary" onClose={() => toast.dismiss(t)}>
                                     <AlertIcon>
                                       <RiCheckboxCircleFill />
                                     </AlertIcon>
@@ -443,7 +443,7 @@ export default function AccordionMenuDemo() {
                               value="remoteAssistance"
                               onClick={() =>
                                 toast.custom((t) => (
-                                  <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+                                  <Alert variant="primary" icon="primary" onClose={() => toast.dismiss(t)}>
                                     <AlertIcon>
                                       <RiCheckboxCircleFill />
                                     </AlertIcon>
@@ -476,7 +476,7 @@ export default function AccordionMenuDemo() {
                               value="faq"
                               onClick={() =>
                                 toast.custom((t) => (
-                                  <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+                                  <Alert variant="primary" icon="primary" onClose={() => toast.dismiss(t)}>
                                     <AlertIcon>
                                       <RiCheckboxCircleFill />
                                     </AlertIcon>
@@ -491,7 +491,7 @@ export default function AccordionMenuDemo() {
                               value="contactSupport"
                               onClick={() =>
                                 toast.custom((t) => (
-                                  <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+                                  <Alert variant="primary" icon="primary" onClose={() => toast.dismiss(t)}>
                                     <AlertIcon>
                                       <RiCheckboxCircleFill />
                                     </AlertIcon>
@@ -548,7 +548,7 @@ export default function AccordionMenuDemo() {
                               value="editProfile"
                               onClick={() =>
                                 toast.custom((t) => (
-                                  <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+                                  <Alert variant="primary" icon="primary" onClose={() => toast.dismiss(t)}>
                                     <AlertIcon>
                                       <RiCheckboxCircleFill />
                                     </AlertIcon>
@@ -563,7 +563,7 @@ export default function AccordionMenuDemo() {
                               value="changePassword"
                               onClick={() =>
                                 toast.custom((t) => (
-                                  <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+                                  <Alert variant="primary" icon="primary" onClose={() => toast.dismiss(t)}>
                                     <AlertIcon>
                                       <RiCheckboxCircleFill />
                                     </AlertIcon>
@@ -591,7 +591,7 @@ export default function AccordionMenuDemo() {
                               value="paymentMethods"
                               onClick={() =>
                                 toast.custom((t) => (
-                                  <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+                                  <Alert variant="primary" icon="primary" onClose={() => toast.dismiss(t)}>
                                     <AlertIcon>
                                       <RiCheckboxCircleFill />
                                     </AlertIcon>
@@ -607,7 +607,7 @@ export default function AccordionMenuDemo() {
                               value="invoices"
                               onClick={() =>
                                 toast.custom((t) => (
-                                  <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+                                  <Alert variant="primary" icon="primary" onClose={() => toast.dismiss(t)}>
                                     <AlertIcon>
                                       <RiCheckboxCircleFill />
                                     </AlertIcon>
@@ -635,7 +635,7 @@ export default function AccordionMenuDemo() {
                   value="miscSettings"
                   onClick={() =>
                     toast.custom((t) => (
-                      <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+                      <Alert variant="primary" icon="primary" onClose={() => toast.dismiss(t)}>
                         <AlertIcon>
                           <RiCheckboxCircleFill />
                         </AlertIcon>
@@ -682,7 +682,7 @@ export default function AccordionMenuDemo() {
                               value="howToUse"
                               onClick={() =>
                                 toast.custom((t) => (
-                                  <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+                                  <Alert variant="primary" icon="primary" onClose={() => toast.dismiss(t)}>
                                     <AlertIcon>
                                       <RiCheckboxCircleFill />
                                     </AlertIcon>
@@ -697,7 +697,7 @@ export default function AccordionMenuDemo() {
                               value="contactFAQ"
                               onClick={() =>
                                 toast.custom((t) => (
-                                  <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+                                  <Alert variant="primary" icon="primary" onClose={() => toast.dismiss(t)}>
                                     <AlertIcon>
                                       <RiCheckboxCircleFill />
                                     </AlertIcon>
@@ -730,7 +730,7 @@ export default function AccordionMenuDemo() {
                               value="systemRequirements"
                               onClick={() =>
                                 toast.custom((t) => (
-                                  <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+                                  <Alert variant="primary" icon="primary" onClose={() => toast.dismiss(t)}>
                                     <AlertIcon>
                                       <RiCheckboxCircleFill />
                                     </AlertIcon>
@@ -745,7 +745,7 @@ export default function AccordionMenuDemo() {
                               value="troubleshooting"
                               onClick={() =>
                                 toast.custom((t) => (
-                                  <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+                                  <Alert variant="primary" icon="primary" onClose={() => toast.dismiss(t)}>
                                     <AlertIcon>
                                       <RiCheckboxCircleFill />
                                     </AlertIcon>
@@ -768,7 +768,7 @@ export default function AccordionMenuDemo() {
                   value="directContact"
                   onClick={() =>
                     toast.custom((t) => (
-                      <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+                      <Alert variant="primary" icon="primary" onClose={() => toast.dismiss(t)}>
                         <AlertIcon>
                           <RiCheckboxCircleFill />
                         </AlertIcon>

@@ -15,7 +15,7 @@ export default function SonnerDemo() {
         onClick={() =>
           toast.custom(
             (t) => (
-              <Alert variant="mono" icon="success" onClose={() => toast.dismiss(t)}>
+              <Alert variant="success" icon="success" onClose={() => toast.dismiss(t)}>
                 <AlertIcon>
                   <RiCheckboxCircleFill />
                 </AlertIcon>
@@ -37,7 +37,7 @@ export default function SonnerDemo() {
         onClick={() =>
           toast.custom(
             (t) => (
-              <Alert variant="mono" icon="info" onClose={() => toast.dismiss(t)}>
+              <Alert variant="info" icon="info" onClose={() => toast.dismiss(t)}>
                 <AlertIcon>
                   <RiCheckboxCircleFill />
                 </AlertIcon>
@@ -59,7 +59,7 @@ export default function SonnerDemo() {
         onClick={() =>
           toast.custom(
             (t) => (
-              <Alert variant="mono" icon="warning" onClose={() => toast.dismiss(t)}>
+              <Alert variant="warning" icon="warning" onClose={() => toast.dismiss(t)}>
                 <AlertIcon>
                   <RiSpam3Fill />
                 </AlertIcon>
@@ -81,7 +81,7 @@ export default function SonnerDemo() {
         onClick={() =>
           toast.custom(
             (t) => (
-              <Alert variant="mono" icon="destructive" onClose={() => toast.dismiss(t)}>
+              <Alert variant="destructive" icon="destructive" onClose={() => toast.dismiss(t)}>
                 <AlertIcon>
                   <RiErrorWarningFill />
                 </AlertIcon>

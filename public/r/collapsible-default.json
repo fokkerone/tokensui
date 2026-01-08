@@ -14,7 +14,8 @@
     {
       "path": "registry/default/components/collapsible/default.tsx",
       "content": "'use client';\n\nimport * as React from 'react';\nimport { Button } from '@/registry/default/ui/button';\nimport { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/registry/default/ui/collapsible/radix';\n\nexport default function CollapsibleDemo() {\n  const [isOpen, setIsOpen] = React.useState(false);\n\n  return (\n    <div className=\"w-[500px] text-foreground text-sm rounded-lg border border-border p-4\">\n      ReUI is a open-source collection of UI components and animated effects built with React, Typescript, Tailwind CSS,\n      and Motion\n      <Collapsible open={isOpen} onOpenChange={setIsOpen}>\n        <CollapsibleContent>\n          Pairs beautifully with shadcn/ui. Save time and build your next project faster.\n        </CollapsibleContent>\n\n        <div className=\"text-end\">\n          <CollapsibleTrigger asChild>\n            <Button underlined=\"dashed\" mode=\"link\" size=\"sm\">\n              {isOpen ? 'Show less' : 'Show more'}\n            </Button>\n          </CollapsibleTrigger>\n        </div>\n      </Collapsible>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/button",
@@ -25,7 +26,7 @@
       "path": "registry/default/ui/collapsible/radix.tsx",
       "content": "'use client';\n\nimport React from 'react';\nimport { cn } from '@/registry/default/lib/utils';\nimport { Collapsible as CollapsiblePrimitive } from 'radix-ui';\n\nfunction Collapsible({ ...props }: React.ComponentProps<typeof CollapsiblePrimitive.Root>) {\n  return <CollapsiblePrimitive.Root data-slot=\"collapsible\" {...props} />;\n}\n\nfunction CollapsibleTrigger({ ...props }: React.ComponentProps<typeof CollapsiblePrimitive.CollapsibleTrigger>) {\n  return <CollapsiblePrimitive.CollapsibleTrigger data-slot=\"collapsible-trigger\" {...props} />;\n}\n\nfunction CollapsibleContent({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<typeof CollapsiblePrimitive.CollapsibleContent>) {\n  return (\n    <CollapsiblePrimitive.CollapsibleContent\n      data-slot=\"collapsible-content\"\n      className={cn(\n        'overflow-hidden transition-all data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down',\n        className,\n      )}\n      {...props}\n    >\n      {children}\n    </CollapsiblePrimitive.CollapsibleContent>\n  );\n}\n\nexport { Collapsible, CollapsibleContent, CollapsibleTrigger };\n",
       "type": "registry:ui",
-      "target": "components/ui/collapsible/radix.tsx"
+      "target": "components/ui/collapsible/index.tsx"
     },
     {
       "path": "registry/default/lib/utils.ts",

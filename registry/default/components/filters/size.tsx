@@ -155,7 +155,7 @@ export default function FiltersDemo() {
           variant="outline"
           onChange={handleSmallFiltersChange}
           addButton={
-            <Button size="sm" mode="icon" variant="outline">
+            <Button size="icon-sm" variant="outline">
               <FunnelPlus />
             </Button>
           }
@@ -171,7 +171,7 @@ export default function FiltersDemo() {
           variant="outline"
           onChange={handleMediumFiltersChange}
           addButton={
-            <Button mode="icon" variant="outline">
+            <Button size="icon" variant="outline">
               <FunnelPlus />
             </Button>
           }
@@ -187,7 +187,7 @@ export default function FiltersDemo() {
           variant="outline"
           onChange={handleLargeFiltersChange}
           addButton={
-            <Button size="lg" mode="icon" variant="outline">
+            <Button size="icon-lg" variant="outline">
               <FunnelPlus />
             </Button>
           }

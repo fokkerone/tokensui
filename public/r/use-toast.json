@@ -8,7 +8,8 @@
     {
       "path": "registry/default/hooks/use-toast.ts",
       "content": "'use client';\n\nimport { Toast } from '@base-ui/react';\n\nexport const toastManager = Toast.createToastManager();\n\nexport const useToast = Toast.useToastManager;\n",
-      "type": "registry:hook"
+      "type": "registry:hook",
+      "target": ""
     }
   ],
   "type": "registry:hook"

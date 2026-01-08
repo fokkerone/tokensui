@@ -26,7 +26,7 @@ export default function Component() {
         <BreadcrumbItem>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="dim" mode="icon" className="size-6">
+              <Button variant="outline" size="icon-sm" className="">
                 <BreadcrumbEllipsis />
               </Button>
             </DropdownMenuTrigger>

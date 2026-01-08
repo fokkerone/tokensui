@@ -4,7 +4,7 @@ import { Bell, CalendarCheck, Trash2 } from 'lucide-react';
 export default function ButtonDemo() {
   return (
     <div className="flex items-center gap-4">
-      <Button variant="primary">
+      <Button variant="default">
         <Trash2 /> Primary
       </Button>
       <Button variant="outline">

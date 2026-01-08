@@ -13,7 +13,8 @@
     {
       "path": "registry/default/components/stepper/vertical.tsx",
       "content": "import {\n  Stepper,\n  StepperContent,\n  StepperIndicator,\n  StepperItem,\n  StepperNav,\n  StepperPanel,\n  StepperSeparator,\n  StepperTrigger,\n} from '@/registry/default/ui/stepper';\nimport { Check, LoaderCircleIcon } from 'lucide-react';\n\nconst steps = [1, 2, 3];\n\nexport default function Component() {\n  return (\n    <div className=\"flex items-center justify-center\">\n      <Stepper\n        className=\"flex flex-col items-center justify-center gap-10\"\n        defaultValue={2}\n        orientation=\"vertical\"\n        indicators={{\n          completed: <Check className=\"size-4\" />,\n          loading: <LoaderCircleIcon className=\"size-4 animate-spin\" />,\n        }}\n      >\n        <StepperNav>\n          {steps.map((step) => (\n            <StepperItem key={step} step={step} loading={step === 2}>\n              <StepperTrigger>\n                <StepperIndicator className=\"data-[state=completed]:bg-green-500 data-[state=completed]:text-white data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=inactive]:text-gray-500\">\n                  {step}\n                </StepperIndicator>\n              </StepperTrigger>\n              {steps.length > step && <StepperSeparator className=\"group-data-[state=completed]/step:bg-green-500\" />}\n            </StepperItem>\n          ))}\n        </StepperNav>\n\n        <StepperPanel className=\"text-sm w-56 text-center\">\n          {steps.map((step) => (\n            <StepperContent key={step} value={step}>\n              Step {step} content\n            </StepperContent>\n          ))}\n        </StepperPanel>\n      </Stepper>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/stepper.tsx",

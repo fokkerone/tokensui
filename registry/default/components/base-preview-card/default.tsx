@@ -10,11 +10,11 @@ export default function BasePreviewCardDefault() {
       <PreviewCardContent className="w-80">
         <div className="flex justify-between gap-4">
           <Avatar>
-            <AvatarImage src="https://reui.io/brand/logo-default.png" />
-            <AvatarFallback>RE</AvatarFallback>
+            <AvatarImage src="/" alt="no" />
+            <AvatarFallback>TK</AvatarFallback>
           </Avatar>
           <div className="space-y-1">
-            <h4 className="text-sm font-semibold">@reui_io</h4>
+            <h4 className="text-sm font-semibold">@tokenui</h4>
             <p className="text-sm">
               Open-source collection of UI components and animated effects built with React, Typescript, Tailwind CSS,
               and Motion.

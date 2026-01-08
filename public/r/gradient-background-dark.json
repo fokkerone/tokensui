@@ -11,7 +11,8 @@
     {
       "path": "registry/default/components/gradient-background/dark.tsx",
       "content": "import { GradientBackground } from '@/registry/default/ui/gradient-background';\n\nexport default function GradientBackgroundDark() {\n  return (\n    <div className=\"w-full h-64 rounded-lg overflow-hidden\">\n      <GradientBackground\n        className=\"from-slate-900 via-purple-900 to-slate-950\"\n        transition={{ duration: 15, ease: 'easeInOut', repeat: Infinity }}\n      />\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/gradient-background.tsx",

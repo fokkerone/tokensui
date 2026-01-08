@@ -15,7 +15,8 @@
     {
       "path": "registry/default/components/base-toggle/size.tsx",
       "content": "import { Toggle } from '@/registry/default/ui/base-toggle';\nimport { Italic } from 'lucide-react';\n\nexport default function Component() {\n  return (\n    <div className=\"flex justify-center items-center gap-5\">\n      <Toggle size=\"sm\" aria-label=\"Toggle italic\">\n        <Italic />\n      </Toggle>\n      <Toggle aria-label=\"Toggle italic\">\n        <Italic />\n      </Toggle>\n      <Toggle size=\"lg\" aria-label=\"Toggle italic\">\n        <Italic />\n      </Toggle>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/base-toggle.tsx",

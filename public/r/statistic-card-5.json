@@ -9,7 +9,15 @@
   ],
   "registryDependencies": [
     "http://localhost:3333/r/button.json",
-    "http://localhost:3333/r/card.json"
+    "http://localhost:3333/r/card.json",
+    "http://localhost:3333/r/badge.json",
+    "http://localhost:3333/r/dropdown-menu.json",
+    "http://localhost:3333/r/progress.json",
+    "http://localhost:3333/r/select.json",
+    "http://localhost:3333/r/separator.json",
+    "http://localhost:3333/r/tooltip.json",
+    "http://localhost:3333/r/select-radix.json",
+    "http://localhost:3333/r/tooltip-radix.json"
   ],
   "files": [
     {

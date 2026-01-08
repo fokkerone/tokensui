@@ -13,7 +13,8 @@
     {
       "path": "registry/default/components/base-meter/default.tsx",
       "content": "import { Meter, MeterLabel, MeterValue } from '@/registry/default/ui/base-meter';\n\nexport default function MeterDemo() {\n  return (\n    <Meter className=\"mx-auto w-48\" value={4} max={5}>\n      <div className=\"flex items-center justify-between\">\n        <MeterLabel>Tasks Completed</MeterLabel>\n        <MeterValue>{(formattedValue, value) => `${value} / 5`}</MeterValue>\n      </div>\n    </Meter>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/base-meter.tsx",

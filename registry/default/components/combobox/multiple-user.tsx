@@ -2,14 +2,7 @@
 
 import * as React from 'react';
 import { cn } from '@/registry/default/lib/utils';
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-  AvatarIndicator,
-  AvatarStatus,
-  avatarStatusVariants,
-} from '@/registry/default/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/registry/default/ui/avatar';
 import { Badge, BadgeButton } from '@/registry/default/ui/badge';
 import { Button } from '@/registry/default/ui/button';
 import {
@@ -100,15 +93,7 @@ export default function ComboboxDemo() {
     <div className="w-[350px]">
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
-          <Button
-            variant="outline"
-            role="combobox"
-            aria-expanded={open}
-            autoHeight={true}
-            mode="input"
-            placeholder={selectedValues.length === 0}
-            className="w-full p-1 relative"
-          >
+          <Button variant="outline" role="combobox" aria-expanded={open} className="w-full p-1 relative">
             <div className="flex flex-wrap items-center gap-1 pe-2.5">
               {selectedValues.length > 0 ? (
                 selectedValues.map((val) => {
@@ -135,7 +120,7 @@ export default function ComboboxDemo() {
                 <span className="px-2.5">Select users...</span>
               )}
             </div>
-            <ButtonArrow className="absolute top-2 end-3" />
+            {/* <ButtonArrow className="absolute top-2 end-3" /> */}
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-(--radix-popper-anchor-width) p-0">

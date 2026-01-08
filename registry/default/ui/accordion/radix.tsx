@@ -2,74 +2,15 @@
 
 import * as React from 'react';
 import { cn } from '@/registry/default/lib/utils';
-import { cva, type VariantProps } from 'class-variance-authority';
-import { ChevronDown, Plus } from 'lucide-react';
+import { type VariantProps } from 'class-variance-authority';
+import { ChevronDown } from 'lucide-react';
 import { Accordion as AccordionPrimitive } from 'radix-ui';
-
-// Variants
-const accordionRootVariants = cva('', {
-  variants: {
-    variant: {
-      default: '',
-      outline: 'space-y-2',
-      solid: 'space-y-2',
-    },
-  },
-  defaultVariants: {
-    variant: 'default',
-  },
-});
-
-const accordionItemVariants = cva('', {
-  variants: {
-    variant: {
-      default: 'border-b border-border',
-      outline: 'border border-border rounded-lg px-4',
-      solid: 'rounded-lg bg-accent/70 px-4',
-    },
-  },
-  defaultVariants: {
-    variant: 'default',
-  },
-});
-
-const accordionTriggerVariants = cva(
-  'flex flex-1 items-center justify-between py-4 gap-2.5 text-foreground font-medium transition-all [&[data-state=open]>svg]:rotate-180 cursor-pointer',
-  {
-    variants: {
-      variant: {
-        default: '',
-        outline: '',
-        solid: '',
-      },
-      indicator: {
-        arrow: '',
-        plus: '[&>svg>path:last-child]:origin-center [&>svg>path:last-child]:transition-all [&>svg>path:last-child]:duration-200 [&[data-state=open]>svg>path:last-child]:rotate-90 [&[data-state=open]>svg>path:last-child]:opacity-0 [&[data-state=open]>svg]:rotate-180',
-        none: '',
-      },
-    },
-    defaultVariants: {
-      variant: 'default',
-      indicator: 'arrow',
-    },
-  },
-);
-
-const accordionContentVariants = cva(
-  'overflow-hidden text-sm text-accent-foreground transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down',
-  {
-    variants: {
-      variant: {
-        default: '',
-        outline: '',
-        solid: '',
-      },
-    },
-    defaultVariants: {
-      variant: 'default',
-    },
-  },
-);
+import {
+  accordionContentVariants,
+  accordionItemVariants,
+  accordionRootVariants,
+  accordionTriggerVariants,
+} from './variants';
 
 // Context
 type AccordionContextType = {
@@ -131,10 +72,7 @@ function AccordionTrigger(props: React.ComponentProps<typeof AccordionPrimitive.
         {...rest}
       >
         {children}
-        {indicator === 'plus' && <Plus className="size-4 shrink-0 transition-transform duration-200" strokeWidth={1} />}
-        {indicator === 'arrow' && (
-          <ChevronDown className="size-4 shrink-0 transition-transform duration-200" strokeWidth={1} />
-        )}
+        <ChevronDown className="size-4 shrink-0 transition-transform duration-200" />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   );

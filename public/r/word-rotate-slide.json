@@ -11,7 +11,8 @@
     {
       "path": "registry/default/components/word-rotate/slide.tsx",
       "content": "import { WordRotate } from '@/registry/default/ui/word-rotate';\n\nexport default function Component() {\n  return (\n    <div className=\"\">\n      <WordRotate\n        words={['Beautiful', 'Performant', 'Animated', 'Customizable', 'Accessible']}\n        animationStyle=\"slide-up\"\n        className=\"text-3xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent\"\n        duration={1200}\n        pauseDuration={500}\n        loop={true}\n      />\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/word-rotate.tsx",

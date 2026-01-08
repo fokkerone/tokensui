@@ -11,7 +11,8 @@
     {
       "path": "registry/default/components/sliding-number/default.tsx",
       "content": "import { SlidingNumber } from '@/registry/default/ui/sliding-number';\n\nexport default function Component() {\n  return (\n    <div className=\"flex items-center justify-center\">\n      <SlidingNumber from={0} to={500} duration={1} className=\"text-4xl font-bold\" digitHeight={40} />\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/sliding-number.tsx",

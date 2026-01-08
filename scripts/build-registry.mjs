@@ -106,10 +106,16 @@ async function buildRegistry() {
       for (const file of files) {
         const parts = file.split(path.sep).map((p) => p.replace(/\.[^/.]+$/, ''));
 
-        // Änderung 1: Wenn letzter Teil "index" ist, entferne ihn aus dem Namen
+        // Änderung 1: Wenn letzter Teil "index" ist, verwende den Ordnernamen
         let name;
         if (type === 'registry:block') {
-          name = parts[parts.length - 1];
+          // Für Blöcke: Wenn die Datei index heißt, verwende den Ordnernamen
+          if (parts[parts.length - 1] === 'index') {
+            // Verwende den vorherigen Teil als Name (Ordnername)
+            name = parts.length > 1 ? parts[parts.length - 2] : 'index';
+          } else {
+            name = parts[parts.length - 1];
+          }
         } else {
           // Entferne "index" am Ende, wenn vorhanden
           const filteredParts = parts[parts.length - 1] === 'index' ? parts.slice(0, -1) : parts;
@@ -245,6 +251,46 @@ async function buildRegistry() {
         } else if (type === 'registry:component') {
           item.registryDependencies = [];
         }
+
+        // Für Blöcke: Durchsuche auch Unterordner nach zusätzlichen Dateien und UI-Imports
+        if (folder === 'blocks') {
+          const blockDir = path.join(absFolder, path.dirname(file));
+          try {
+            // Finde alle .tsx/.ts Dateien im Block-Ordner und Unterordnern
+            const blockFiles = await getFilesRecursive(blockDir, path.dirname(file));
+
+            // Sammle alle UI-Dependencies aus allen Dateien
+            const allBlockUiDeps = new Set();
+
+            for (const blockFile of blockFiles) {
+              try {
+                const blockFilePath = path.join(absFolder, blockFile);
+                const blockFileContent = await fs.readFile(blockFilePath, 'utf8');
+                const uiMatches = Array.from(blockFileContent.matchAll(uiImportRegex));
+
+                uiMatches.forEach((m) => {
+                  const depName = m[1].replace(/\//g, '-');
+                  allBlockUiDeps.add(`${REGISTRY_URL}/${depName}.json`);
+                });
+              } catch (err) {
+                // Ignoriere Dateifehler
+              }
+            }
+
+            // Füge die gefundenen UI-Dependencies hinzu
+            if (allBlockUiDeps.size > 0) {
+              const existingDeps = item.registryDependencies || [];
+              item.registryDependencies = [...new Set([...existingDeps, ...Array.from(allBlockUiDeps)])];
+              console.log(
+                `[DEBUG] Block "${name}" has ${allBlockUiDeps.size} UI dependencies:`,
+                Array.from(allBlockUiDeps),
+              );
+            }
+          } catch (err) {
+            // Kein Problem, wenn der Ordner nicht existiert
+          }
+        }
+
         items.push(item);
       }
     } catch (e) {

@@ -95,8 +95,8 @@ export default function DatePickerDemo() {
         <Button
           type="button"
           variant="outline"
-          mode="input"
-          placeholder={!date?.from && !date?.to}
+          // mode="input"
+          // placeholder={!date?.from && !date?.to}
           className="w-[250px]"
         >
           <CalendarIcon />

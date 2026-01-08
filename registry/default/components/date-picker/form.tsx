@@ -70,7 +70,7 @@ export default function CombinedDatePickerForm() {
     const finalMessage = message.length > 0 ? message.join(' | ') : 'No dates selected';
 
     toast.custom((t) => (
-      <Alert variant="mono" icon="primary" onClose={() => toast.dismiss(t)}>
+      <Alert variant="info" icon="primary" onClose={() => toast.dismiss(t)}>
         <AlertIcon>
           <RiCheckboxCircleFill />
         </AlertIcon>
@@ -99,8 +99,8 @@ export default function CombinedDatePickerForm() {
                       <Button
                         type="button"
                         variant="outline"
-                        mode="input"
-                        placeholder={!field.value}
+                        // mode="input"
+                        // placeholder={!field.value}
                         className="w-full"
                       >
                         <CalendarIcon />
@@ -109,7 +109,7 @@ export default function CombinedDatePickerForm() {
                       {field.value && (
                         <Button
                           type="button"
-                          variant="dim"
+                          variant="outline"
                           size="sm"
                           className="absolute top-1/2 -end-0 -translate-y-1/2"
                           onClick={(e) => {
@@ -156,8 +156,8 @@ export default function CombinedDatePickerForm() {
                     <div className="relative">
                       <Button
                         variant="outline"
-                        mode="input"
-                        placeholder={!field.value?.from && !field.value?.to}
+                        // mode="input"
+                        // placeholder={!field.value?.from && !field.value?.to}
                         className="w-full"
                       >
                         <CalendarIcon />
@@ -173,7 +173,7 @@ export default function CombinedDatePickerForm() {
                       </Button>
                       {field.value?.from && (
                         <Button
-                          variant="dim"
+                          variant="outline"
                           size="sm"
                           className="absolute top-1/2 -end-0 -translate-y-1/2"
                           onClick={(e) => {

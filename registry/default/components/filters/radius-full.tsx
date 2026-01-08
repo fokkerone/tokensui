@@ -141,18 +141,11 @@ export default function FiltersDemo() {
   return (
     <div className="flex items-start gap-2.5 grow space-y-6 self-start content-start">
       <div className="flex-1">
-        <Filters
-          filters={filters}
-          fields={fields}
-          radius="full"
-          size="sm"
-          variant="outline"
-          onChange={handleFiltersChange}
-        />
+        <Filters filters={filters} fields={fields} size="sm" variant="outline" onChange={handleFiltersChange} />
       </div>
 
       {filters.length > 0 && (
-        <Button variant="outline" size="sm" radius="full" onClick={() => setFilters([])}>
+        <Button variant="outline" size="sm" onClick={() => setFilters([])}>
           <FunnelX /> Clear
         </Button>
       )}

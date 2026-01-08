@@ -33,7 +33,7 @@ export function CopyButton({ value, className, variant = 'ghost', event, ...prop
 
   return (
     <Button
-      mode="icon"
+      size="icon"
       variant={variant}
       className={cn(
         'relative z-10 h-6 w-6 text-zinc-50 hover:bg-zinc-700 hover:text-zinc-50 [&_svg]:h-3.5 [&_svg]:w-3.5',

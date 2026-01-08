@@ -15,7 +15,8 @@
     {
       "path": "registry/default/components/base-input/addon.tsx",
       "content": "import { Input, InputAddon, InputGroup } from '@/registry/default/ui/base-input';\nimport { Euro, TicketPercent } from 'lucide-react';\n\nexport default function InputDemo() {\n  return (\n    <div className=\"space-y-5 w-80\">\n      <InputGroup>\n        <InputAddon>Addon</InputAddon>\n        <Input type=\"email\" placeholder=\"Start addon\" />\n      </InputGroup>\n      <InputGroup>\n        <Input type=\"email\" placeholder=\"End addon\" />\n        <InputAddon>Addon</InputAddon>\n      </InputGroup>\n      <InputGroup>\n        <InputAddon mode=\"icon\">\n          <Euro />\n        </InputAddon>\n        <Input type=\"email\" placeholder=\"Start icon addon\" />\n      </InputGroup>\n      <InputGroup>\n        <Input type=\"email\" placeholder=\"End icon addon\" />\n        <InputAddon mode=\"icon\">\n          <TicketPercent />\n        </InputAddon>\n      </InputGroup>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/base-input.tsx",

@@ -54,8 +54,8 @@ export default function ComboboxDemo() {
         <Button
           variant="outline"
           role="combobox"
-          mode="input"
-          placeholder={!value}
+          // mode="input"
+          // placeholder={!value}
           aria-expanded={open}
           className="w-[200px]"
         >
@@ -67,7 +67,7 @@ export default function ComboboxDemo() {
           ) : (
             <span>Select status...</span>
           )}
-          <ButtonArrow />
+          {/* <ButtonArrow /> */}
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-(--radix-popper-anchor-width) p-0">

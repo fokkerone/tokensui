@@ -14,7 +14,8 @@
     {
       "path": "registry/default/components/base-tabs/default.tsx",
       "content": "import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/registry/default/ui/base-tabs';\n\nexport default function TabsDemo() {\n  return (\n    <Tabs defaultValue=\"profile\" className=\"w-[375px] text-sm text-muted-foreground\">\n      <TabsList className=\"grid w-full grid-cols-2\">\n        <TabsTrigger value=\"profile\">Profile</TabsTrigger>\n        <TabsTrigger value=\"notifications\">Notifications</TabsTrigger>\n      </TabsList>\n      <TabsContent value=\"profile\">Content for Profile</TabsContent>\n      <TabsContent value=\"notifications\">Content for Security</TabsContent>\n    </Tabs>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/base-tabs.tsx",

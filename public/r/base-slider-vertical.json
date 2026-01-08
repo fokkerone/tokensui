@@ -14,7 +14,8 @@
     {
       "path": "registry/default/components/base-slider/vertical.tsx",
       "content": "import { Slider } from '@/registry/default/ui/base-slider';\n\nexport default function Component() {\n  return (\n    <div className=\"*:not-first:mt-4 w-full max-w-xs\">\n      <div className=\"flex h-40 justify-center\">\n        <Slider\n          defaultValue={[2, 7]}\n          max={10}\n          orientation=\"vertical\"\n          aria-label=\"Vertical slider\"\n          showTooltip={true}\n          tooltipContent={(value) => `Value: ${value}`}\n          tooltipVariant=\"light\"\n        />\n      </div>\n    </div>\n  );\n}\n",
-      "type": "registry:component"
+      "type": "registry:component",
+      "target": ""
     },
     {
       "path": "registry/default/ui/base-slider.tsx",

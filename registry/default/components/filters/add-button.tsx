@@ -154,7 +154,7 @@ export default function FiltersDemo() {
           filters={filters}
           fields={fields}
           addButton={
-            <Button size="sm" mode="icon" variant="outline">
+            <Button size="icon-sm" variant="outline">
               <FunnelPlus />
             </Button>
           }

@@ -11,7 +11,7 @@ export default function Component() {
         </AlertIcon>
         <AlertTitle>This is a primary alert</AlertTitle>
         <AlertToolbar>
-          <Button variant="inverse" mode="link" underlined="solid" size="sm" className="flex mt-0.5">
+          <Button variant="outline" size="sm" className="flex mt-0.5">
             Upgrade
           </Button>
         </AlertToolbar>

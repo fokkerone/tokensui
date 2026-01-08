@@ -12,7 +12,11 @@
   "registryDependencies": [
     "http://localhost:3333/r/badge.json",
     "http://localhost:3333/r/card.json",
-    "http://localhost:3333/r/chart.json"
+    "http://localhost:3333/r/chart.json",
+    "http://localhost:3333/r/button.json",
+    "http://localhost:3333/r/dropdown-menu.json",
+    "http://localhost:3333/r/select.json",
+    "http://localhost:3333/r/toggle-group.json"
   ],
   "files": [
     {

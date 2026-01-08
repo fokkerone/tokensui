@@ -20,7 +20,7 @@ export function BlocksNavMobileToggle() {
     <div className="lg:hidden -ms-2.5">
       <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
         <SheetTrigger asChild>
-          <Button variant="ghost" mode="icon">
+          <Button variant="ghost" size="icon">
             <Menu />
           </Button>
         </SheetTrigger>

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
-import { Button } from '@/registry/default/ui/button/base';
 import { Input, InputWrapper } from '@/registry/default/ui/base-input';
+import { Button } from '@/registry/default/ui/button/base';
 import { X } from 'lucide-react';
 
 export default function InputDemo() {
@@ -22,7 +22,7 @@ export default function InputDemo() {
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
         />
-        <Button onClick={handleClearInput} variant="dim" className="-me-4" disabled={inputValue === ''}>
+        <Button onClick={handleClearInput} variant="outline" className="-me-4" disabled={inputValue === ''}>
           {inputValue !== '' && <X size={16} />}
         </Button>
       </InputWrapper>

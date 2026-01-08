@@ -21,11 +21,6 @@ async function fixRegistryTargets() {
     let modified = false;
 
     for (const fileEntry of data.files) {
-      // Skip if target is already set and not empty
-      if (fileEntry.target && fileEntry.target !== '') {
-        continue;
-      }
-
       const filePath = fileEntry.path;
 
       // Extract folder type from path: registry/default/{folder}/...
@@ -40,14 +35,37 @@ async function fixRegistryTargets() {
       // Set target based on folder type
       if (folder === 'ui') {
         // UI components: components/ui/{relativePath}
-        fileEntry.target = `components/ui/${relativePath}`;
-        modified = true;
+        // SPECIAL CASE: radix.tsx and base.tsx should always map to index.tsx
+        let targetPath = relativePath;
+
+        // Check if the file is radix.tsx or base.tsx
+        if (targetPath.endsWith('/radix.tsx') || targetPath.endsWith('/base.tsx')) {
+          // Replace radix.tsx or base.tsx with index.tsx
+          targetPath = targetPath.replace(/\/(radix|base)\.tsx$/, '/index.tsx');
+          console.log(`  Mapping ${relativePath} → ${targetPath}`);
+        }
+
+        const newTarget = `components/ui/${targetPath}`;
+
+        // Only mark as modified if target actually changed
+        if (fileEntry.target !== newTarget) {
+          fileEntry.target = newTarget;
+          modified = true;
+        }
       } else if (folder === 'blocks') {
         // Blocks: components/blocks/{relativePath}
-        fileEntry.target = `components/blocks/${relativePath}`;
+        const newTarget = `components/blocks/${relativePath}`;
+
+        // Only mark as modified if target actually changed
+        if (fileEntry.target !== newTarget) {
+          fileEntry.target = newTarget;
+          modified = true;
+        }
+      } else if (!fileEntry.target) {
+        // For components, hooks, lib - set empty target if missing
+        fileEntry.target = '';
         modified = true;
       }
-      // For components, hooks, lib - no target needed (empty string is fine)
     }
 
     if (modified) {
