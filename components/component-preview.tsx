@@ -256,7 +256,7 @@ function ComponentPreviewDemo() {
     <DirectionProvider dir={rtl ? 'rtl' : 'ltr'}>
       <div
         className={cn(
-          `flex lg:min-h-[350px] grow justify-center items-center bg-card border 
+          `flex lg:min-h-[350px] grow justify-center items-center bg-border/20 border 
           border-border/90 rounded-lg p-6 lg:p-10`,
           theme === 'dark' && 'dark',
           theme === 'light' && 'light',
@@ -304,7 +304,7 @@ export function ComponentPreview({ path, code, highlightedCode, codeHeight = 800
   }
 
   return (
-    <div className="pt-3.5 mb-14">
+    <div className="p-3.5 mb-14">
       <ComponentPreviewProvider path={path} code={code} highlightedCode={highlightedCode} codeHeight={codeHeight}>
         <ComponentPreviewToolbar />
         <ComponentPreviewDemo />

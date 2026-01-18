@@ -2,20 +2,18 @@ import { cva } from 'class-variance-authority';
 import styles from './badge.module.css';
 
 export const badgeVariants = cva(
-  `inline-flex items-center whitespace-nowrap 
+  `${styles.root} inline-flex items-center whitespace-nowrap 
   justify-center border border-transparent font-medium 
   focus:outline-hidden focus:ring-2 focus:ring-ring 
-  focus:ring-offset-2 [&_svg]:-ms-px [&_svg]:shrink-0 ${styles.root}`,
+  focus:ring-offset-2 [&_svg]:-ms-px [&_svg]:shrink-0`,
   {
     variants: {
       variant: {
         primary: 'bg-primary text-primary-foreground',
         secondary: 'bg-secondary text-secondary-foreground',
-        success:
-          'bg-[var(--color-success-accent,var(--color-green-500))] text-[var(--color-success-foreground,var(--color-white))]',
-        warning:
-          'bg-[var(--color-warning-accent,var(--color-yellow-500))] text-[var(--color-warning-foreground,var(--color-white))]',
-        info: 'bg-[var(--color-info-accent,var(--color-violet-500))] text-[var(--color-info-foreground,var(--color-white))]',
+        success: 'bg-success text-success-foreground',
+        warning: 'bg-warning text-warning-foreground',
+        info: 'bg-info text-info-foreground',
         outline: 'bg-transparent border border-border text-secondary-foreground',
         destructive: 'bg-destructive text-destructive-foreground',
       },
@@ -29,13 +27,14 @@ export const badgeVariants = cva(
         true: 'opacity-50 pointer-events-none',
       },
       size: {
-        lg: 'rounded-md px-[0.5rem] h-7 min-w-7 gap-1.5 text-xs [&_svg]:size-3.5',
-        md: 'rounded-md px-[0.45rem] h-6 min-w-6 gap-1.5 text-xs [&_svg]:size-3.5 ',
-        sm: 'rounded-sm px-[0.325rem] h-5 min-w-5 gap-1 text-[0.6875rem] leading-[0.75rem] [&_svg]:size-3',
-        xs: 'rounded-sm px-[0.25rem] h-4 min-w-4 gap-1 text-[0.625rem] leading-[0.5rem] [&_svg]:size-3',
+        sm: 'h-sem-sm px-1.5 min-w-5 gap-1 text-[0.6875rem] leading-3 [&_svg]:size-3',
+        md: 'sem-h-md px-3 min-w-6 gap-1.5 text-xs [&_svg]:size-3.5 ',
+        lg: 'sem-h-lg px-3 min-w-7 gap-1.5 text-xs [&_svg]:size-3.5',
+        xl: 'sem-h-xl px-5 min-w-8 gap-2 text-sm [&_svg]:size-4',
       },
       shape: {
-        default: '',
+        square: 'rounded-none',
+        rounded: 'rounded-sm',
         circle: 'rounded-full',
       },
     },
@@ -44,8 +43,7 @@ export const badgeVariants = cva(
       {
         variant: 'primary',
         appearance: 'light',
-        className:
-          'text-[var(--color-primary-accent,var(--color-blue-700))] bg-[var(--color-primary-soft,var(--color-blue-50))] dark:bg-[var(--color-primary-soft,var(--color-blue-950))] dark:text-[var(--color-primary-soft,var(--color-blue-600))]',
+        className: 'bg-primary/50 text-primary-foreground',
       },
       {
         variant: 'secondary',
@@ -80,14 +78,12 @@ export const badgeVariants = cva(
       {
         variant: 'primary',
         appearance: 'outline',
-        className:
-          'text-[var(--color-primary-accent,var(--color-blue-700))] border-[var(--color-primary-soft,var(--color-blue-100))] bg-[var(--color-primary-soft,var(--color-blue-50))] dark:bg-[var(--color-primary-soft,var(--color-blue-950))] dark:border-[var(--color-primary-soft,var(--color-blue-900))] dark:text-[var(--color-primary-soft,var(--color-blue-600))]',
+        className: ' border-primary/50 bg-primary/30 text-primary',
       },
       {
         variant: 'success',
         appearance: 'outline',
-        className:
-          'text-[var(--color-success-accent,var(--color-green-700))] border-[var(--color-success-soft,var(--color-green-200))] bg-[var(--color-success-soft,var(--color-green-50))] dark:bg-[var(--color-success-soft,var(--color-green-950))] dark:border-[var(--color-success-soft,var(--color-green-900))] dark:text-[var(--color-success-soft,var(--color-green-600))]',
+        className: 'border-success-foreground/70 bg-success/30 text-success-foreground',
       },
       {
         variant: 'warning',
@@ -138,15 +134,38 @@ export const badgeVariants = cva(
         appearance: 'ghost',
         className: 'text-destructive',
       },
-
-      { size: 'lg', appearance: 'ghost', className: 'px-0' },
-      { size: 'md', appearance: 'ghost', className: 'px-0' },
       { size: 'sm', appearance: 'ghost', className: 'px-0' },
-      { size: 'xs', appearance: 'ghost', className: 'px-0' },
+      { size: 'md', appearance: 'ghost', className: 'px-0' },
+      { size: 'lg', appearance: 'ghost', className: 'px-0' },
+      { size: 'xl', appearance: 'ghost', className: 'px-0' },
     ],
     defaultVariants: {
       variant: 'primary',
       appearance: 'default',
+      size: 'md',
+      shape: 'rounded',
+    },
+  },
+);
+
+export const badgeButtonVariants = cva(
+  `cursor-pointer transition-all inline-flex items-center justify-center leading-none [&>svg]:opacity-100! [&>svg]:size-3.5 p-0 
+  rounded-md -me-0.5 opacity-60 hover:opacity-100`,
+  {
+    variants: {
+      variant: {
+        default: '',
+        destructive: 'bg-destructive text-destructive-foreground',
+      },
+      size: {
+        sm: 'size-5 [&>svg]:size-3',
+        md: 'size-4 [&>svg]:size-3.5',
+        lg: 'size-5 [&>svg]:size-4',
+        xl: 'size-6 [&>svg]:size-5',
+      },
+    },
+    defaultVariants: {
+      variant: 'default',
       size: 'md',
     },
   },

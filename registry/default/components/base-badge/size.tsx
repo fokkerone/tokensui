@@ -20,13 +20,13 @@ export default function BadgeDemo() {
           5
         </Badge>
         <Badge variant="primary" shape="circle" size="sm">
-          5
+          sm
         </Badge>
         <Badge variant="primary" shape="circle">
-          5
+          md
         </Badge>
         <Badge variant="primary" shape="circle" size="lg">
-          5
+          lg
         </Badge>
       </div>
     </div>

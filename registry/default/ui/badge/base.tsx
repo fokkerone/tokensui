@@ -2,8 +2,8 @@ import * as React from 'react';
 import { cn } from '@/registry/default/lib/utils';
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
-import { cva, type VariantProps } from 'class-variance-authority';
-import { badgeVariants } from './variants';
+import type { VariantProps } from 'class-variance-authority';
+import { badgeButtonVariants, badgeVariants } from './variants';
 
 export interface BadgeProps extends useRender.ComponentProps<'span'>, VariantProps<typeof badgeVariants> {
   asChild?: boolean;
@@ -16,20 +16,6 @@ export interface BadgeButtonProps extends useRender.ComponentProps<'button'>, Va
 }
 
 export type BadgeDotProps = React.HTMLAttributes<HTMLSpanElement>;
-
-const badgeButtonVariants = cva(
-  'cursor-pointer transition-all inline-flex items-center justify-center leading-none size-3.5 [&>svg]:opacity-100! [&>svg]:size-3.5 p-0 rounded-md -me-0.5 opacity-60 hover:opacity-100',
-  {
-    variants: {
-      variant: {
-        default: '',
-      },
-    },
-    defaultVariants: {
-      variant: 'default',
-    },
-  },
-);
 
 function Badge({
   render,
@@ -68,9 +54,9 @@ function Badge({
   return element;
 }
 
-function BadgeButton({ render, asChild = false, children, className, variant, ...props }: BadgeButtonProps) {
+function BadgeButton({ render, asChild = false, children, className, variant, size, ...props }: BadgeButtonProps) {
   const defaultProps = {
-    className: cn(badgeButtonVariants({ variant, className })),
+    className: cn(badgeButtonVariants({ variant, size, className })),
     role: 'button' as const,
     'data-slot': 'badge-button',
   };

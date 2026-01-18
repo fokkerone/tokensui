@@ -2,7 +2,7 @@ import * as React from 'react';
 import { cn } from '@/registry/default/lib/utils';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Slot as SlotPrimitive } from 'radix-ui';
-import { badgeVariants } from './variants';
+import { badgeButtonVariants, badgeVariants } from './variants';
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof badgeVariants> {
   asChild?: boolean;
@@ -16,20 +16,6 @@ export interface BadgeButtonProps
 }
 
 export type BadgeDotProps = React.HTMLAttributes<HTMLSpanElement>;
-
-const badgeButtonVariants = cva(
-  'cursor-pointer transition-all inline-flex items-center justify-center leading-none size-3.5 [&>svg]:opacity-100! [&>svg]:size-3.5! p-0 rounded-md -me-0.5 opacity-60 hover:opacity-100',
-  {
-    variants: {
-      variant: {
-        default: '',
-      },
-    },
-    defaultVariants: {
-      variant: 'default',
-    },
-  },
-);
 
 function Badge({
   className,
@@ -55,14 +41,16 @@ function Badge({
 function BadgeButton({
   className,
   variant,
+  size,
   asChild = false,
   ...props
-}: React.ComponentProps<'button'> & VariantProps<typeof badgeButtonVariants> & { asChild?: boolean }) {
+}: React.ComponentProps<'button'> &
+  VariantProps<typeof badgeButtonVariants> & { asChild?: boolean; size?: 'sm' | 'md' | 'lg' | 'xl' }) {
   const Comp = asChild ? SlotPrimitive.Slot : 'span';
   return (
     <Comp
       data-slot="badge-button"
-      className={cn(badgeButtonVariants({ variant, className }))}
+      className={cn(badgeButtonVariants({ variant, size, className }))}
       role="button"
       {...props}
     />
