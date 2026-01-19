@@ -1,5 +1,5 @@
-import { Label } from '@/registry/default/ui/base-label';
-import { Switch } from '@/registry/default/ui/base-switch';
+import { Label } from "@/registry/default/ui/base-label";
+import { Switch } from "@/registry/default/ui/switch/base";
 
 export default function SwitchSizeDemo() {
   return (

@@ -1,5 +1,5 @@
-import { Badge } from '@/registry/default/ui/badge/base';
-import { Button } from '@/registry/default/ui/button/base';
+import { Badge } from "@/registry/default/ui/badge/base";
+import { Button } from "@/registry/default/ui/button/base";
 import {
   Menu,
   MenuArrow,
@@ -15,7 +15,7 @@ import {
   MenuSubmenuRoot,
   MenuSubmenuTrigger,
   MenuTrigger,
-} from '@/registry/default/ui/base-menu';
+} from "@/registry/default/ui/base-menu";
 import {
   Bug,
   FileText,
@@ -32,7 +32,7 @@ import {
   User,
   UserPlus,
   Users,
-} from 'lucide-react';
+} from "lucide-react";
 
 export default function MenuDemo() {
   return (
@@ -69,7 +69,11 @@ export default function MenuDemo() {
               <Users />
               <span>Team Settings</span>
             </MenuSubmenuTrigger>
-            <MenuContent sideOffset={-4} alignOffset={-4} className="min-w-[8rem]">
+            <MenuContent
+              sideOffset={-4}
+              alignOffset={-4}
+              className="min-w-[8rem]"
+            >
               <MenuItem disabled>
                 <Shield />
                 <span>Permissions</span>
@@ -109,7 +113,11 @@ export default function MenuDemo() {
               <Shield />
               <span>Roles</span>
             </MenuSubmenuTrigger>
-            <MenuContent sideOffset={-4} alignOffset={-4} className="min-w-[8rem]">
+            <MenuContent
+              sideOffset={-4}
+              alignOffset={-4}
+              className="min-w-[8rem]"
+            >
               <MenuItem>
                 <Plus />
                 <span>Add Role</span>
@@ -129,7 +137,12 @@ export default function MenuDemo() {
           <MenuItem>
             <Package />
             <span>Integrations</span>
-            <Badge variant="destructive" shape="circle" size="xs" className="ms-auto">
+            <Badge
+              variant="destructive"
+              shape="circle"
+              size="sm"
+              className="ms-auto"
+            >
               5
             </Badge>
           </MenuItem>

@@ -1,15 +1,23 @@
-import * as React from 'react';
-import { cva, type VariantProps } from 'class-variance-authority';
-import { Slot } from 'radix-ui';
-import { cn } from '@/lib/utils';
-import { buttonVariants } from './variants';
+import * as React from "react";
+import { type VariantProps } from "class-variance-authority";
+import { Slot } from "radix-ui";
+import { cn } from "@/lib/utils";
+import { buttonVariants } from "./variants";
 
-interface ButtonProps extends React.ComponentProps<'button'>, VariantProps<typeof buttonVariants> {
+interface ButtonProps
+  extends React.ComponentProps<"button">, VariantProps<typeof buttonVariants> {
   asChild?: boolean;
 }
 
-const Button = ({ className, variant = 'default', size = 'md', rounded, asChild = false, ...props }: ButtonProps) => {
-  const Comp = asChild ? Slot.Root : 'button';
+const Button = ({
+  className,
+  variant = "default",
+  size = "md",
+  rounded,
+  asChild = false,
+  ...props
+}: ButtonProps) => {
+  const Comp = asChild ? Slot.Root : "button";
 
   return (
     <Comp

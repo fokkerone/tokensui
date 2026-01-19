@@ -12,7 +12,7 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from '@/registry/default/ui/command';
+} from '@/registry/default/ui/command/radix';
 import { Form, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/registry/default/ui/form';
 import { Popover, PopoverContent, PopoverTrigger } from '@/registry/default/ui/popover';
 import { zodResolver } from '@hookform/resolvers/zod';

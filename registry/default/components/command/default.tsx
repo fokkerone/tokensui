@@ -7,8 +7,15 @@ import {
   CommandList,
   CommandSeparator,
   CommandShortcut,
-} from '@/registry/default/ui/command';
-import { Calculator, Calendar, CreditCard, Settings, Smile, User } from 'lucide-react';
+} from "@/registry/default/ui/command/radix";
+import {
+  Calculator,
+  Calendar,
+  CreditCard,
+  Settings,
+  Smile,
+  User,
+} from "lucide-react";
 
 export default function Component() {
   return (

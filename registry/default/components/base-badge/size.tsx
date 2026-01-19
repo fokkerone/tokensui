@@ -1,12 +1,9 @@
-import { Badge } from '@/registry/default/ui/badge/base';
+import { Badge } from "@/registry/default/ui/badge/base";
 
 export default function BadgeDemo() {
   return (
     <div className="flex flex-col items-center justify-center gap-6">
       <div className="flex items-center gap-4">
-        <Badge variant="primary" size="xs">
-          Xsmall
-        </Badge>
         <Badge variant="primary" size="sm">
           Small
         </Badge>
@@ -16,9 +13,6 @@ export default function BadgeDemo() {
         </Badge>
       </div>
       <div className="flex items-center gap-4">
-        <Badge variant="primary" shape="circle" size="xs">
-          5
-        </Badge>
         <Badge variant="primary" shape="circle" size="sm">
           sm
         </Badge>

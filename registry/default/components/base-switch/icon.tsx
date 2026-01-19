@@ -1,5 +1,5 @@
-import { Switch, SwitchThumb } from '@/registry/default/ui/base-switch';
-import { MoonIcon, SunIcon } from 'lucide-react';
+import { Switch, SwitchThumb } from "@/registry/default/ui/switch/base";
+import { MoonIcon, SunIcon } from "lucide-react";
 
 export default function SwitchDemo() {
   return (

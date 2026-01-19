@@ -10,7 +10,7 @@ import {
   CommandItem,
   CommandList,
   CommandSeparator,
-} from '@/registry/default/ui/command';
+} from '@/registry/default/ui/command/radix';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -622,8 +622,7 @@ function FilterInput<T = unknown>({
 }
 
 interface FilterRemoveButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof filterRemoveButtonVariants> {
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof filterRemoveButtonVariants> {
   icon?: React.ReactNode;
 }
 

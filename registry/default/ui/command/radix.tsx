@@ -1,0 +1,199 @@
+"use client";
+
+import React from "react";
+import { cn } from "@/registry/default/lib/utils";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+} from "@/registry/default/ui/dialog";
+import { type DialogProps } from "@radix-ui/react-dialog";
+import { Command as CommandPrimitive } from "cmdk";
+import { Check, LucideIcon, Search } from "lucide-react";
+import {
+  commandItemVariants,
+  commandGroupVariants,
+  commandSeparatorVariants,
+  commandShortcutVariants,
+} from "./variants";
+import { type VariantProps } from "class-variance-authority";
+
+function Command({
+  className,
+  ...props
+}: React.ComponentProps<typeof CommandPrimitive>) {
+  return (
+    <CommandPrimitive
+      className={cn(
+        "flex h-full w-full flex-col overflow-hidden rounded-md bg-popover text-popover-foreground",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+type CommandDialogProps = DialogProps & { className?: string };
+
+const CommandDialog = ({
+  children,
+  className,
+  ...props
+}: CommandDialogProps) => {
+  return (
+    <Dialog {...props}>
+      <DialogContent className={cn("overflow-hidden p-0 shadow-lg", className)}>
+        <DialogTitle className="hidden" />
+        <Command className="**:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground **:[[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 **:[[cmdk-group]]:px-2 **:[[cmdk-input-wrapper]_svg]:h-5 **:[[cmdk-input-wrapper]_svg]:w-5 **:[[cmdk-input]]:h-12 **:[[cmdk-item]]:px-2 **:[[cmdk-item]]:py-3 **:[[cmdk-item]_svg]:h-5 **:[[cmdk-item]_svg]:w-5">
+          {children}
+        </Command>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+function CommandInput({
+  className,
+  ...props
+}: React.ComponentProps<typeof CommandPrimitive.Input>) {
+  return (
+    <div
+      className="flex items-center border-border border-b px-3"
+      cmdk-input-wrapper=""
+      data-slot="command-input"
+    >
+      <Search className="me-2 h-4 w-4 shrink-0 opacity-50" />
+      <CommandPrimitive.Input
+        className={cn(
+          "flex h-11 w-full rounded-md bg-transparent py-3 text-sm outline-hidden text-foreground placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
+          className,
+        )}
+        {...props}
+      />
+    </div>
+  );
+}
+
+function CommandList({
+  className,
+  ...props
+}: React.ComponentProps<typeof CommandPrimitive.List>) {
+  return (
+    <CommandPrimitive.List
+      data-slot="command-list"
+      className={cn(
+        "max-h-[300px] overflow-y-auto overflow-x-hidden",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function CommandEmpty({
+  ...props
+}: React.ComponentProps<typeof CommandPrimitive.Empty>) {
+  return (
+    <CommandPrimitive.Empty
+      data-slot="command-empty"
+      className="py-6 text-center text-sm"
+      {...props}
+    />
+  );
+}
+
+interface CommandGroupProps
+  extends
+    React.ComponentProps<typeof CommandPrimitive.Group>,
+    VariantProps<typeof commandGroupVariants> {
+  className?: string;
+}
+function CommandGroup({ className, ...props }: CommandGroupProps) {
+  return (
+    <CommandPrimitive.Group
+      data-slot="command-group"
+      className={commandGroupVariants({ className })}
+      {...props}
+    />
+  );
+}
+
+interface CommandSeparatorProps
+  extends
+    React.ComponentProps<typeof CommandPrimitive.Separator>,
+    VariantProps<typeof commandSeparatorVariants> {
+  className?: string;
+}
+function CommandSeparator({ className, ...props }: CommandSeparatorProps) {
+  return (
+    <CommandPrimitive.Separator
+      data-slot="command-separator"
+      className={cn("-mx-1.5 h-px bg-border", className)}
+      {...props}
+    />
+  );
+}
+
+interface CommandItemProps
+  extends
+    React.ComponentProps<typeof CommandPrimitive.Item>,
+    VariantProps<typeof commandItemVariants> {
+  className?: string;
+}
+function CommandItem({ className, ...props }: CommandItemProps) {
+  return (
+    <CommandPrimitive.Item
+      data-slot="command-item"
+      className={commandItemVariants({ className })}
+      {...props}
+    />
+  );
+}
+
+interface CommandShortcutProps
+  extends
+    React.HTMLAttributes<HTMLSpanElement>,
+    VariantProps<typeof commandShortcutVariants> {
+  className?: string;
+}
+const CommandShortcut = ({ className, ...props }: CommandShortcutProps) => {
+  return (
+    <span
+      data-slot="command-shortcut"
+      className={commandShortcutVariants({ className })}
+      {...props}
+    />
+  );
+};
+
+interface ButtonArrowProps extends React.SVGProps<SVGSVGElement> {
+  icon?: LucideIcon; // Allows passing any Lucide icon
+}
+
+function CommandCheck({
+  icon: Icon = Check,
+  className,
+  ...props
+}: ButtonArrowProps) {
+  return (
+    <Icon
+      data-slot="command-check"
+      data-check="true"
+      className={cn("size-4 ms-auto text-primary", className)}
+      {...props}
+    />
+  );
+}
+
+export {
+  Command,
+  CommandCheck,
+  CommandDialog,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandSeparator,
+  CommandShortcut,
+};

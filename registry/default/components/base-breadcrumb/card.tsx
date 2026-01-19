@@ -5,9 +5,9 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from '@/registry/default/ui/base-breadcrumb';
-import { Card, CardContent } from '@/registry/default/ui/card';
-import { Home } from 'lucide-react';
+} from "@/registry/default/ui/breadcrumb/base";
+import { Card, CardContent } from "@/registry/default/ui/card";
+import { Home } from "lucide-react";
 
 export default function Component() {
   return (

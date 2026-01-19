@@ -10,7 +10,7 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from '@/registry/default/ui/command';
+} from '@/registry/default/ui/command/radix';
 import { Popover, PopoverContent, PopoverTrigger } from '@/registry/default/ui/popover';
 import { RiCheckboxCircleFill } from '@remixicon/react';
 
