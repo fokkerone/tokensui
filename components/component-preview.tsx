@@ -1,19 +1,30 @@
-'use client';
+"use client";
 
-import React, { ReactNode, useEffect, useState } from 'react';
-import { useCopyToClipboard } from '@/registry/default/hooks/use-copy-to-clipboard';
-import { cn } from '@/registry/default/lib/utils';
-import { Button } from '@/registry/default/ui/button';
-import { Tabs, TabsList, TabsTrigger } from '@/registry/default/ui/tabs/radix';
-import { DirectionProvider } from '@radix-ui/react-direction';
-import { Check, Copy, LoaderCircleIcon, Moon, RotateCw, Sun } from 'lucide-react';
-import { useTheme } from 'next-themes';
-import { trackCodeCopy, trackDirectionChange, trackViewChange } from '@/lib/analytics';
-import { useUiLibrary } from '@/providers/ui-library-provider';
-import { CliCodeCopyButton } from './cli-code-copy-button';
-import { OpenInV0Button } from './open-in-v0-button';
+import React, { ReactNode, useEffect, useState } from "react";
+import { useCopyToClipboard } from "@/registry/default/hooks/use-copy-to-clipboard";
+import { cn } from "@/registry/default/lib/utils";
+import { Button } from "@/registry/default/ui/button";
+import { Tabs, TabsList, TabsTrigger } from "@/registry/default/ui/tabs/radix";
+import { DirectionProvider } from "@radix-ui/react-direction";
+import {
+  Check,
+  Copy,
+  LoaderCircleIcon,
+  Moon,
+  RotateCw,
+  Sun,
+} from "lucide-react";
+import { useTheme } from "next-themes";
+import {
+  trackCodeCopy,
+  trackDirectionChange,
+  trackViewChange,
+} from "@/lib/analytics";
+import { useUiLibrary } from "@/providers/ui-library-provider";
+import { CliCodeCopyButton } from "./cli-code-copy-button";
+import { OpenInV0Button } from "./open-in-v0-button";
 
-type themeType = 'dark' | 'light' | '';
+type themeType = "dark" | "light" | "";
 
 type ComponentPreviewContext = {
   path: string;
@@ -21,8 +32,8 @@ type ComponentPreviewContext = {
   code: string;
   codeHeight?: number;
   codeCollapsed?: boolean;
-  view: 'code' | 'preview';
-  setView: (view: 'code' | 'preview') => void;
+  view: "code" | "preview";
+  setView: (view: "code" | "preview") => void;
   theme: themeType;
   setTheme: React.Dispatch<React.SetStateAction<themeType>>;
   rtl: boolean;
@@ -40,12 +51,15 @@ export interface ComponentPreviewProps {
   codeCollapsed?: boolean;
 }
 
-const ComponentPreviewContext = React.createContext<ComponentPreviewContext | null>(null);
+const ComponentPreviewContext =
+  React.createContext<ComponentPreviewContext | null>(null);
 
 export function useComponentPreview() {
   const context = React.useContext(ComponentPreviewContext);
   if (!context) {
-    throw new Error('useComponentPreview must be used within a ComponentPreviewProvider.');
+    throw new Error(
+      "useComponentPreview must be used within a ComponentPreviewProvider.",
+    );
   }
   return context;
 }
@@ -63,8 +77,8 @@ function ComponentPreviewProvider({
   codeHeight?: number;
   children: ReactNode;
 }) {
-  const [view, setView] = useState<ComponentPreviewContext['view']>('preview');
-  const [theme, setTheme] = useState<themeType>('');
+  const [view, setView] = useState<ComponentPreviewContext["view"]>("preview");
+  const [theme, setTheme] = useState<themeType>("");
   const [rtl, setRtl] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
 
@@ -95,7 +109,7 @@ function ComponentPreviewProvider({
         className="group/block-view-wrapper flex min-w-0 flex-col items-stretch gap-4"
         style={
           {
-            '--height': `${codeHeight || ''}px`,
+            "--height": `${codeHeight || ""}px`,
           } as React.CSSProperties
         }
       >
@@ -112,17 +126,26 @@ function ThemeToggleButton() {
   const [activeTheme, setActiveTheme] = useState<string | undefined>(undefined);
 
   useEffect(() => {
-    setActiveTheme(theme === '' ? resolvedTheme : theme);
+    setActiveTheme(theme === "" ? resolvedTheme : theme);
   }, [theme, resolvedTheme]);
 
   const toggleTheme = () => {
-    const newTheme = activeTheme === 'light' ? 'dark' : 'light';
+    const newTheme = activeTheme === "light" ? "dark" : "light";
     setTheme(newTheme);
   };
 
   return (
-    <Button size="icon-sm" variant="outline" className="size-7.5" onClick={toggleTheme}>
-      {activeTheme === 'dark' ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+    <Button
+      size="icon-sm"
+      variant="outline"
+      className="size-7.5"
+      onClick={toggleTheme}
+    >
+      {activeTheme === "dark" ? (
+        <Sun className="h-3.5 w-3.5" />
+      ) : (
+        <Moon className="h-3.5 w-3.5" />
+      )}
     </Button>
   );
 }
@@ -134,14 +157,14 @@ function RtlToggleButton() {
     <Button
       size="icon-sm"
       variant="outline"
-      className={cn('size-7.5 leading-[0] text-muted-foreground text-[0.6rem]')}
+      className={cn("size-7.5 leading-[0] text-muted-foreground text-[0.6rem]")}
       onClick={() => {
-        const newDirection = rtl ? 'ltr' : 'rtl';
+        const newDirection = rtl ? "ltr" : "rtl";
         setRtl(!rtl);
         trackDirectionChange(path, newDirection);
       }}
     >
-      {rtl ? 'LTR' : 'RTL'}
+      {rtl ? "LTR" : "RTL"}
     </Button>
   );
 }
@@ -150,7 +173,12 @@ function ReloadButton() {
   const { reload } = useComponentPreview();
 
   return (
-    <Button size="icon-sm" variant="outline" className="size-7.5" onClick={reload}>
+    <Button
+      size="icon-sm"
+      variant="outline"
+      className="size-7.5"
+      onClick={reload}
+    >
       <RotateCw className="size-3.5" />
     </Button>
   );
@@ -162,12 +190,12 @@ function ComponentPreviewToolbar() {
 
   return (
     <div className="flex items-center gap-2.5 justify-between">
-      <div className={cn('w-full flex items-center justify-between gap-2')}>
+      <div className={cn("w-full flex items-center justify-between gap-2")}>
         <Tabs
           defaultValue="preview"
           onValueChange={(value) => {
-            setView(value as 'preview' | 'code');
-            trackViewChange(path, value as 'preview' | 'code');
+            setView(value as "preview" | "code");
+            trackViewChange(path, value as "preview" | "code");
           }}
           className="flex"
         >
@@ -182,12 +210,12 @@ function ComponentPreviewToolbar() {
         </Tabs>
 
         <div className="flex items-center gap-2">
-          <CliCodeCopyButton name={path.replaceAll('/', '-')} />
+          <CliCodeCopyButton name={path.replaceAll("/", "-")} />
           <RtlToggleButton />
           <ReloadButton />
           <PreviewCopyCodeButton />
 
-          {path && <OpenInV0Button name={path.replaceAll('/', '-')} />}
+          {path && <OpenInV0Button name={path.replaceAll("/", "-")} />}
         </div>
       </div>
     </div>
@@ -230,15 +258,21 @@ function ComponentPreviewDemo() {
         // For Base UI: button/default → base-button/default
         // For Radix UI: button/default → button/default (unchanged)
         const componentPath =
-          uiLibrary === 'base' && !path.startsWith('base-') ? path.replace(/^([^/]+)/, 'base-$1') : path;
+          uiLibrary === "base" && !path.startsWith("base-")
+            ? path.replace(/^([^/]+)/, "base-$1")
+            : path;
 
-        const ComponentModule = await import(`@/registry/default/components/${componentPath}`);
+        const ComponentModule = await import(
+          `@/registry/default/components/${componentPath}`
+        );
         setComponent(() => ComponentModule.default);
       } catch (error) {
         console.error(`Failed to load component at path: ${path}`, error);
         // Fallback: try loading the original path
         try {
-          const ComponentModule = await import(`@/registry/default/components/${path}`);
+          const ComponentModule = await import(
+            `@/registry/default/components/${path}`
+          );
           setComponent(() => ComponentModule.default);
         } catch (fallbackError) {
           console.error(`Fallback load also failed:`, fallbackError);
@@ -249,20 +283,20 @@ function ComponentPreviewDemo() {
     loadComponent();
   }, [path, reloadKey, uiLibrary]); // reloadKey and uiLibrary dependencies will trigger reload
 
-  if (view !== 'preview') return null; // Return null if not in preview mode
+  if (view !== "preview") return null; // Return null if not in preview mode
 
   // Always render component skeleton
   return (
-    <DirectionProvider dir={rtl ? 'rtl' : 'ltr'}>
+    <DirectionProvider dir={rtl ? "rtl" : "ltr"}>
       <div
         className={cn(
           `flex lg:min-h-[350px] grow justify-center items-center bg-border/20 border 
           border-border/90 rounded-lg p-6 lg:p-10`,
-          theme === 'dark' && 'dark',
-          theme === 'light' && 'light',
+          theme === "dark" && "dark",
+          theme === "light" && "light",
         )}
-        dir={rtl ? 'rtl' : 'ltr'}
-        style={{ direction: rtl ? 'rtl' : 'ltr' }}
+        dir={rtl ? "rtl" : "ltr"}
+        style={{ direction: rtl ? "rtl" : "ltr" }}
         data-regression="shot"
       >
         {Component ? (
@@ -281,14 +315,18 @@ function ComponentPreviewDemo() {
 function ComponentPreviewCode() {
   const { view, highlightedCode } = useComponentPreview();
 
-  if (view !== 'code') return;
+  if (view !== "code") return;
 
   return (
     <div>
-      <div className={cn('relative overflow-hidden rounded-xl bg-neutral-950 dark:bg-neutral-900 text-white')}>
+      <div
+        className={cn(
+          "relative overflow-hidden rounded-xl bg-neutral-950 dark:bg-neutral-900 text-white",
+        )}
+      >
         <div
           data-rehype-pretty-code-fragment
-          dangerouslySetInnerHTML={{ __html: highlightedCode || '' }}
+          dangerouslySetInnerHTML={{ __html: highlightedCode || "" }}
           className="
               relative [tab-size:2] flex-1 overflow-hidden after:absolute after:inset-y-0 after:left-0 after:w-10 after:bg-neutral-950 dark:after:bg-neutral-900 [&_.line:before]:sticky [&_.line:before]:left-2 [&_.line:before]:z-10 [&_.line:before]:translate-y-[-1px] [&_.line:before]:pr-1 [&_pre]:max-h-(--height) [&_pre]:overflow-auto [&_pre]:!bg-transparent [&_pre]:pt-4 [&_pre]:font-mono [&_pre]:text-sm [&_pre]:leading-relaxed
             "
@@ -298,14 +336,24 @@ function ComponentPreviewCode() {
   );
 }
 
-export function ComponentPreview({ path, code, highlightedCode, codeHeight = 800 }: ComponentPreviewProps) {
+export function ComponentPreview({
+  path,
+  code,
+  highlightedCode,
+  codeHeight = 800,
+}: ComponentPreviewProps) {
   if (!code) {
     return null;
   }
 
   return (
-    <div className="p-3.5 mb-14">
-      <ComponentPreviewProvider path={path} code={code} highlightedCode={highlightedCode} codeHeight={codeHeight}>
+    <div className="mb-14">
+      <ComponentPreviewProvider
+        path={path}
+        code={code}
+        highlightedCode={highlightedCode}
+        codeHeight={codeHeight}
+      >
         <ComponentPreviewToolbar />
         <ComponentPreviewDemo />
         <ComponentPreviewCode />
