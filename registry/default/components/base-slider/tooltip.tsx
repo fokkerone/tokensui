@@ -1,4 +1,4 @@
-import { Slider } from '@/registry/default/ui/base-slider';
+import { Slider } from "@/registry/default/ui/slider/base";
 
 export default function Component() {
   return (
@@ -11,7 +11,12 @@ export default function Component() {
           <span>Low</span>
           <span>High</span>
         </span>
-        <Slider defaultValue={[50]} step={10} showTooltip={true} aria-label="Slider with labels and tooltip" />
+        <Slider
+          defaultValue={[50]}
+          step={10}
+          showTooltip={true}
+          aria-label="Slider with labels and tooltip"
+        />
       </div>
     </div>
   );

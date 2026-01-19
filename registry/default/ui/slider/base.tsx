@@ -1,9 +1,14 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { cn } from '@/registry/default/lib/utils';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/registry/default/ui/base-tooltip';
-import { Slider as SliderPrimitive } from '@base-ui/react';
+import * as React from "react";
+import { cn } from "@/registry/default/lib/utils";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/registry/default/ui/base-tooltip";
+import { Slider as SliderPrimitive } from "@base-ui/react";
 
 function Slider({
   className,
@@ -19,10 +24,14 @@ function Slider({
 }: React.ComponentProps<typeof SliderPrimitive.Root> & {
   showTooltip?: boolean;
   tooltipContent?: (value: number) => React.ReactNode;
-  tooltipVariant?: 'dark' | 'light';
+  tooltipVariant?: "dark" | "light";
 }) {
   const [internalValues, setInternalValues] = React.useState<number[]>(
-    Array.isArray(value) ? value : Array.isArray(defaultValue) ? defaultValue : [min, max],
+    Array.isArray(value)
+      ? value
+      : Array.isArray(defaultValue)
+        ? defaultValue
+        : [min, max],
   );
 
   React.useEffect(() => {
@@ -33,7 +42,11 @@ function Slider({
 
   const handleValueChange = (
     newValue: number | readonly number[],
-    eventDetails: Parameters<NonNullable<React.ComponentProps<typeof SliderPrimitive.Root>['onValueChange']>>[1],
+    eventDetails: Parameters<
+      NonNullable<
+        React.ComponentProps<typeof SliderPrimitive.Root>["onValueChange"]
+      >
+    >[1],
   ) => {
     const values = Array.isArray(newValue) ? [...newValue] : [newValue];
     setInternalValues(values);
@@ -58,9 +71,9 @@ function Slider({
 
   React.useEffect(() => {
     if (showTooltip) {
-      document.addEventListener('pointerup', handlePointerUp);
+      document.addEventListener("pointerup", handlePointerUp);
       return () => {
-        document.removeEventListener('pointerup', handlePointerUp);
+        document.removeEventListener("pointerup", handlePointerUp);
       };
     }
   }, [showTooltip, handlePointerUp]);
@@ -71,7 +84,7 @@ function Slider({
         key={index}
         data-slot="slider-thumb"
         className={cn(
-          'border-primary bg-background ring-ring/20 block size-4 shrink-0 rounded-full border shadow-sm transition-[color,box-shadow] outline-none hover:ring-4 data-[focused]:ring-4 data-[touched]:ring-4 data-[dragging]:ring-4 disabled:pointer-events-none disabled:opacity-50',
+          "border-primary bg-background ring-ring/20 block size-4 shrink-0 rounded-full border shadow-sm transition-[color,box-shadow] outline-none hover:ring-4 data-[focused]:ring-4 data-[touched]:ring-4 data-[dragging]:ring-4 disabled:pointer-events-none disabled:opacity-50",
         )}
         onPointerDown={handlePointerDown}
       />
@@ -86,7 +99,7 @@ function Slider({
           <TooltipContent
             className="px-2 py-1 text-xs"
             sideOffset={8}
-            side={props.orientation === 'vertical' ? 'right' : 'top'}
+            side={props.orientation === "vertical" ? "right" : "top"}
           >
             <p>{tooltipContent ? tooltipContent(thumbValue) : thumbValue}</p>
           </TooltipContent>
@@ -103,7 +116,7 @@ function Slider({
       min={min}
       max={max}
       className={cn(
-        'relative flex w-full touch-none select-none items-center data-[disabled]:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44 data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col',
+        "relative flex w-full touch-none select-none items-center data-[disabled]:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44 data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col",
         className,
       )}
       onValueChange={handleValueChange}
@@ -113,18 +126,25 @@ function Slider({
         <SliderPrimitive.Track className="relative h-1.5 w-full overflow-hidden rounded-full bg-accent data-[orientation=horizontal]:h-1.5 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5">
           <SliderPrimitive.Indicator className="absolute h-full bg-primary data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full" />
         </SliderPrimitive.Track>
-        {showTooltip ? internalValues.map((thumbValue, index) => renderThumb(thumbValue, index)) : children}
+        {showTooltip
+          ? internalValues.map((thumbValue, index) =>
+              renderThumb(thumbValue, index),
+            )
+          : children}
       </SliderPrimitive.Control>
     </SliderPrimitive.Root>
   );
 }
 
-function SliderThumb({ className, ...props }: React.ComponentProps<typeof SliderPrimitive.Thumb>) {
+function SliderThumb({
+  className,
+  ...props
+}: React.ComponentProps<typeof SliderPrimitive.Thumb>) {
   return (
     <SliderPrimitive.Thumb
       data-slot="slider-thumb"
       className={cn(
-        'border-primary bg-background ring-ring/20 block size-4 shrink-0 rounded-full border shadow-sm transition-[color,box-shadow] outline-none hover:ring-4 data-[focused]:ring-4 data-[touched]:ring-4 data-[dragging]:ring-4 disabled:pointer-events-none disabled:opacity-50',
+        "border-primary bg-background ring-ring/20 block size-4 shrink-0 rounded-full border shadow-sm transition-[color,box-shadow] outline-none hover:ring-4 data-[focused]:ring-4 data-[touched]:ring-4 data-[dragging]:ring-4 disabled:pointer-events-none disabled:opacity-50",
         className,
       )}
       {...props}

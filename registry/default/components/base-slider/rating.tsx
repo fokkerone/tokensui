@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { Label } from '@/registry/default/ui/base-label';
-import { Slider, SliderThumb } from '@/registry/default/ui/base-slider';
+import { useState } from "react";
+import { Label } from "@/registry/default/ui/base-label";
+import { Slider, SliderThumb } from "@/registry/default/ui/slider/base";
 
 export default function Component() {
   const [value, setValue] = useState([3]);
 
-  const labels = ['Awful', 'Poor', 'Okay', 'Good', 'Amazing'];
+  const labels = ["Awful", "Poor", "Okay", "Good", "Amazing"];
 
   return (
     <div className="space-y-3 w-full max-w-xs">
