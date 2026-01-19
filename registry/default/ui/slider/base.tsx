@@ -9,6 +9,11 @@ import {
   TooltipTrigger,
 } from "@/registry/default/ui/base-tooltip";
 import { Slider as SliderPrimitive } from "@base-ui/react";
+import {
+  sliderRootClasses,
+  sliderTrackClasses,
+  sliderThumbClasses,
+} from "./variants";
 
 function Slider({
   className,
@@ -115,15 +120,12 @@ function Slider({
       value={value}
       min={min}
       max={max}
-      className={cn(
-        "relative flex w-full touch-none select-none items-center data-[disabled]:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44 data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col",
-        className,
-      )}
+      className={cn(sliderRootClasses, className)}
       onValueChange={handleValueChange}
       {...props}
     >
       <SliderPrimitive.Control className="relative flex h-4 w-full touch-none select-none items-center data-[orientation=vertical]:h-full data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col">
-        <SliderPrimitive.Track className="relative h-1.5 w-full overflow-hidden rounded-full bg-accent data-[orientation=horizontal]:h-1.5 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5">
+        <SliderPrimitive.Track className={cn(sliderTrackClasses)}>
           <SliderPrimitive.Indicator className="absolute h-full bg-primary data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full" />
         </SliderPrimitive.Track>
         {showTooltip
@@ -143,10 +145,7 @@ function SliderThumb({
   return (
     <SliderPrimitive.Thumb
       data-slot="slider-thumb"
-      className={cn(
-        "border-primary bg-background ring-ring/20 block size-4 shrink-0 rounded-full border shadow-sm transition-[color,box-shadow] outline-none hover:ring-4 data-[focused]:ring-4 data-[touched]:ring-4 data-[dragging]:ring-4 disabled:pointer-events-none disabled:opacity-50",
-        className,
-      )}
+      className={cn(sliderThumbClasses, className)}
       {...props}
     />
   );
