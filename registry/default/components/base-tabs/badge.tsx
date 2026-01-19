@@ -1,10 +1,18 @@
-import { Badge } from '@/registry/default/ui/badge/base';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/registry/default/ui/base-tabs';
-import { Bell, UserRound } from 'lucide-react';
+import { Badge } from "@/registry/default/ui/badge/base";
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/registry/default/ui/base-tabs";
+import { Bell, UserRound } from "lucide-react";
 
 export default function TabsDemo() {
   return (
-    <Tabs defaultValue="profile" className="w-[375px] text-sm text-muted-foreground">
+    <Tabs
+      defaultValue="profile"
+      className="w-[375px] text-sm text-muted-foreground"
+    >
       <TabsList className="grid w-full grid-cols-2">
         <TabsTrigger value="profile">
           <UserRound /> Profile
@@ -12,7 +20,7 @@ export default function TabsDemo() {
         <TabsTrigger value="notifications">
           <Bell />
           Notifications
-          <Badge variant="destructive" shape="circle" size="xs">
+          <Badge variant="destructive" shape="circle" size="sm">
             5
           </Badge>
         </TabsTrigger>

@@ -17,9 +17,9 @@ export default function BadgeDemo() {
             <X />
           </BadgeButton>
         </Badge>
-        <Badge variant="secondary" appearance="light">
-          Light
-          <BadgeButton>
+        <Badge variant="secondary" appearance="light" size="lg">
+          Lightsss
+          <BadgeButton size="lg">
             <X />
           </BadgeButton>
         </Badge>

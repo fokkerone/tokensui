@@ -5,7 +5,7 @@
   "files": [
     {
       "path": "registry/default/ui/switch/index.tsx",
-      "content": "export * from './radix'\n",
+      "content": "export * from \"./radix\";\n",
       "type": "registry:ui",
       "target": "components/ui/switch/index.tsx"
     }

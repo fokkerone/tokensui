@@ -12,7 +12,7 @@ import {
   CommandItem,
   CommandList,
   CommandSeparator,
-} from '@/registry/default/ui/command';
+} from '@/registry/default/ui/command/radix';
 import { Popover, PopoverContent, PopoverTrigger } from '@/registry/default/ui/popover';
 import { ScrollArea } from '@/registry/default/ui/scroll-area';
 import { Plus } from 'lucide-react';

@@ -12,7 +12,7 @@
   "files": [
     {
       "path": "registry/default/components/base-button/icon.tsx",
-      "content": "import { Button } from '@/registry/default/ui/button/base';\nimport { Mail, Settings, User, X } from 'lucide-react';\n\nexport default function Component() {\n  return (\n    <div className=\"flex items-center gap-4\">\n      <Button variant=\"primary\" mode=\"icon\">\n        <User />\n      </Button>\n      <Button variant=\"outline\" mode=\"icon\">\n        <Mail />\n      </Button>\n      <Button variant=\"ghost\" mode=\"icon\">\n        <Settings />\n      </Button>\n      <Button variant=\"dim\" mode=\"icon\">\n        <X />\n      </Button>\n    </div>\n  );\n}\n",
+      "content": "import { Button } from '@/registry/default/ui/button/base';\nimport { Mail, Settings, User, X } from 'lucide-react';\n\nexport default function Component() {\n  return (\n    <div className=\"flex items-center gap-4\">\n      <Button variant=\"default\" size=\"icon\">\n        <User />\n      </Button>\n      <Button variant=\"outline\" size=\"icon\">\n        <Mail />\n      </Button>\n      <Button variant=\"ghost\" size=\"icon\">\n        <Settings />\n      </Button>\n      <Button variant=\"outline\" size=\"icon\">\n        <X />\n      </Button>\n    </div>\n  );\n}\n",
       "type": "registry:component",
       "target": ""
     },

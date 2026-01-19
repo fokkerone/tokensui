@@ -11,7 +11,7 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from '@/registry/default/ui/command';
+} from '@/registry/default/ui/command/radix';
 import { type DialogProps } from '@radix-ui/react-dialog';
 import { File, Search, Undo2 } from 'lucide-react';
 import { sitemapConfig } from '@/config/sitemap';

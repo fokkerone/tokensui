@@ -22,8 +22,6 @@ export { isType } from 'contentlayer2/client';
 
 const components = (componentExamples: ComponentExamples | undefined, componentCode: ComponentCode | undefined) => ({
   ExamplePreview: ({ path, ...props }: ExamplePreviewProps) => {
-    console.log('PATH', path);
-    console.log('componentExamples', componentExamples);
     if (!componentExamples) return <></>;
 
     const example = componentExamples[path];

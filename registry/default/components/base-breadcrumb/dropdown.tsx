@@ -6,14 +6,14 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from '@/registry/default/ui/base-breadcrumb';
-import { Button } from '@/registry/default/ui/button';
+} from "@/registry/default/ui/breadcrumb/base";
+import { Button } from "@/registry/default/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@/registry/default/ui/dropdown-menu';
+} from "@/registry/default/ui/dropdown-menu";
 
 export default function Component() {
   return (

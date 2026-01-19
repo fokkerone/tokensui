@@ -11,6 +11,7 @@ export default function BadgeDemo() {
         <Badge variant="primary">
           <Mail /> Solid
         </Badge>
+
         <Badge variant="primary" appearance="light">
           <Activity /> light
         </Badge>
@@ -18,59 +19,32 @@ export default function BadgeDemo() {
           <Tag /> outline
         </Badge>
       </div>
-      <div className="flex items-center gap-4">
-        <Badge variant="success" appearance="ghost">
+      <div className="flex items-center gap-2">
+        <Badge variant="primary" appearance="ghost" shape="circle" size="lg">
           <Tag /> Ghost
         </Badge>
-        <Badge variant="success">
+        <Badge variant="primary" shape="circle" size="lg">
           <Mail /> Solid
         </Badge>
-        <Badge variant="success" appearance="light">
+        <Badge variant="primary" appearance="light" shape="circle" size="lg">
           <Activity /> light
         </Badge>
-        <Badge variant="success" appearance="outline">
+        <Badge variant="primary" appearance="outline" shape="circle" size="lg">
           <Tag /> outline
         </Badge>
       </div>
-      <div className="flex items-center gap-4">
-        <Badge variant="info" appearance="ghost">
+
+      <div className="flex items-center gap-px">
+        <Badge variant="secondary" appearance="ghost" shape="rounded" size="lg">
           <Tag /> Ghost
         </Badge>
-        <Badge variant="info">
+        <Badge variant="secondary" shape="rounded" size="lg">
           <Mail /> Solid
         </Badge>
-        <Badge variant="info" appearance="light">
+        <Badge variant="secondary" appearance="light" shape="rounded" size="lg">
           <Activity /> light
         </Badge>
-        <Badge variant="info" appearance="outline">
-          <Tag /> outline
-        </Badge>
-      </div>
-      <div className="flex items-center gap-4">
-        <Badge variant="warning" appearance="ghost">
-          <Tag /> Ghost
-        </Badge>
-        <Badge variant="warning">
-          <Mail /> Solid
-        </Badge>
-        <Badge variant="warning" appearance="light">
-          <Activity /> light
-        </Badge>
-        <Badge variant="warning" appearance="outline">
-          <Tag /> outline
-        </Badge>
-      </div>
-      <div className="flex items-center gap-4">
-        <Badge variant="destructive" appearance="ghost">
-          <Tag /> Ghost
-        </Badge>
-        <Badge variant="destructive">
-          <Mail /> Solid
-        </Badge>
-        <Badge variant="destructive" appearance="light">
-          <Activity /> light
-        </Badge>
-        <Badge variant="destructive" appearance="outline">
+        <Badge variant="secondary" appearance="outline" shape="rounded" size="lg">
           <Tag /> outline
         </Badge>
       </div>
