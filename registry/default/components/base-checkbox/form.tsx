@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { Button } from '@/registry/default/ui/button/base';
-import { Checkbox } from '@/registry/default/ui/base-checkbox';
+import { Button } from "@/registry/default/ui/button/base";
+import { Checkbox } from "@/registry/default/ui/checkbox/base";
 import {
   Form,
   FormControl,
@@ -10,31 +10,34 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/registry/default/ui/base-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
+} from "@/registry/default/ui/base-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
 
 export default function Component() {
   const schema = z.object({
     acceptTerms: z.boolean().refine((val) => val === true, {
-      message: 'You must accept the terms and conditions.',
+      message: "You must accept the terms and conditions.",
     }),
   });
 
   const form = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
     defaultValues: { acceptTerms: false },
-    mode: 'onSubmit',
+    mode: "onSubmit",
   });
 
   function onSubmit(data: z.infer<typeof schema>) {
-    console.log('Form submitted:', data);
+    console.log("Form submitted:", data);
   }
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="w-[300px] space-y-6">
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        className="w-[300px] space-y-6"
+      >
         <FormField
           control={form.control}
           name="acceptTerms"
@@ -42,7 +45,10 @@ export default function Component() {
             <FormItem>
               <div className="flex items-center space-x-2">
                 <FormControl>
-                  <Checkbox checked={field.value} onCheckedChange={field.onChange} />
+                  <Checkbox
+                    checked={field.value}
+                    onCheckedChange={field.onChange}
+                  />
                 </FormControl>
                 <FormLabel>I accept the terms and conditions</FormLabel>
               </div>

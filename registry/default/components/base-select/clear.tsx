@@ -1,29 +1,35 @@
-import { useState } from 'react';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/registry/default/ui/base-select';
+import { useState } from "react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/registry/default/ui/select/base";
 
 export default function SelectClearDemo() {
   const [selectedValue, setSelectedValue] = useState<string | null>(null);
 
   const items = [
     {
-      label: 'Apple',
-      value: 'apple',
+      label: "Apple",
+      value: "apple",
     },
     {
-      label: 'Banana',
-      value: 'banana',
+      label: "Banana",
+      value: "banana",
     },
     {
-      label: 'Cherry',
-      value: 'cherry',
+      label: "Cherry",
+      value: "cherry",
     },
     {
-      label: 'Orange',
-      value: 'orange',
+      label: "Orange",
+      value: "orange",
     },
     {
-      label: 'Grape',
-      value: 'grape',
+      label: "Grape",
+      value: "grape",
     },
   ];
 
@@ -36,7 +42,7 @@ export default function SelectClearDemo() {
   };
 
   const renderValue = (value: string | null) =>
-    items.find((item) => item.value === value)?.label ?? 'Select a fruit...';
+    items.find((item) => item.value === value)?.label ?? "Select a fruit...";
 
   return (
     <Select value={selectedValue} onValueChange={handleValueChange}>

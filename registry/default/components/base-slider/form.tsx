@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import { Button } from "@/registry/default/ui/button/base";
-import { Input } from "@/registry/default/ui/base-input";
+import { Input } from "@/registry/default/ui/input/base";
 import { Label } from "@/registry/default/ui/base-label";
 import { Slider, SliderThumb } from "@/registry/default/ui/slider/base";
 import { Droplets, RotateCcwIcon, Thermometer, Wind } from "lucide-react";

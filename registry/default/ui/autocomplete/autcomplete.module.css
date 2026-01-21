@@ -1,0 +1,8 @@
+.root{
+--semantic-size-xs: calc(var(--spacing)* 6);
+ --semantic-size-sm: calc(var(--spacing)* 8);
+ --semantic-size-md: calc(var(--spacing)* 10); 
+ --semantic-size-lg: calc(var(--spacing)* 12);
+ --semantic-size-xl: calc(var(--spacing)* 18);
+
+}

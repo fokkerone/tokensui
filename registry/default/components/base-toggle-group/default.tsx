@@ -1,13 +1,16 @@
-import { ToggleGroup, ToggleGroupItem } from '@/registry/default/ui/base-toggle-group';
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@/registry/default/ui/toggle-group/base";
 
-export default function TabsDemo() {
+export default function ToggleGroupDefault() {
   return (
-    <ToggleGroup multiple={true} defaultValue={['1W', '1M']}>
-      <ToggleGroupItem value="1D">1D</ToggleGroupItem>
-      <ToggleGroupItem value="1W">1W</ToggleGroupItem>
-      <ToggleGroupItem value="1M">1M</ToggleGroupItem>
-      <ToggleGroupItem value="6M">6M</ToggleGroupItem>
-      <ToggleGroupItem value="1Y">1Y</ToggleGroupItem>
+    <ToggleGroup multiple={true} defaultValue={["1W", "1M"]}>
+      <ToggleGroupItem value="1D">Day</ToggleGroupItem>
+      <ToggleGroupItem value="1W">Week</ToggleGroupItem>
+      <ToggleGroupItem value="1M">Month</ToggleGroupItem>
+      <ToggleGroupItem value="6M">6 Months</ToggleGroupItem>
+      <ToggleGroupItem value="1Y">Year</ToggleGroupItem>
     </ToggleGroup>
   );
 }

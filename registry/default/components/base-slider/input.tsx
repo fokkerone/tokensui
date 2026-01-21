@@ -2,7 +2,7 @@
 
 import { useId } from "react";
 import { useSliderInput } from "@/registry/default/hooks/use-slider-input";
-import { Input } from "@/registry/default/ui/base-input";
+import { Input } from "@/registry/default/ui/input/base";
 import { Label } from "@/registry/default/ui/base-label";
 import { Slider, SliderThumb } from "@/registry/default/ui/slider/base";
 

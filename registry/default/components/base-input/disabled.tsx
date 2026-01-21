@@ -1,4 +1,4 @@
-import { Input } from '@/registry/default/ui/base-input';
+import { Input } from "@/registry/default/ui/input/base";
 
 export default function InputDemo() {
   return (

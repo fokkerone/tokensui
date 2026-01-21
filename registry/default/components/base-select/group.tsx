@@ -7,48 +7,48 @@ import {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
-} from '@/registry/default/ui/base-select';
+} from "@/registry/default/ui/select/base";
 
 const items = [
   {
-    label: 'React',
-    value: 'react',
+    label: "React",
+    value: "react",
   },
   {
-    label: 'Next.js',
-    value: 'nextjs',
+    label: "Next.js",
+    value: "nextjs",
   },
   {
-    label: 'Angular',
-    value: 'angular',
+    label: "Angular",
+    value: "angular",
   },
   {
-    label: 'Vue.js',
-    value: 'vue',
+    label: "Vue.js",
+    value: "vue",
   },
   {
-    label: 'Svelte',
-    value: 'svelte',
+    label: "Svelte",
+    value: "svelte",
   },
   {
-    label: 'Express',
-    value: 'express',
+    label: "Express",
+    value: "express",
   },
   {
-    label: 'NestJS',
-    value: 'nestjs',
+    label: "NestJS",
+    value: "nestjs",
   },
   {
-    label: 'Django',
-    value: 'django',
+    label: "Django",
+    value: "django",
   },
   {
-    label: 'Flask',
-    value: 'flask',
+    label: "Flask",
+    value: "flask",
   },
   {
-    label: 'Laravel',
-    value: 'laravel',
+    label: "Laravel",
+    value: "laravel",
   },
 ];
 
@@ -58,10 +58,10 @@ export default function GroupDemo() {
       <SelectTrigger className="w-60 relative">
         <SelectValue>
           {(value) => {
-            if (!value) return 'Select framework...';
+            if (!value) return "Select framework...";
             const item = items.find((item) => item.value === value);
 
-            return item ? item.label : 'Select framework...';
+            return item ? item.label : "Select framework...";
           }}
         </SelectValue>
       </SelectTrigger>

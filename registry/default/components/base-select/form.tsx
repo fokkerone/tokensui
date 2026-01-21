@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import {
   Form,
@@ -8,44 +8,54 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/registry/default/ui/base-form';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/registry/default/ui/base-select';
-import { Button } from '@/registry/default/ui/button/base';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
+} from "@/registry/default/ui/base-form";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/registry/default/ui/select/base";
+import { Button } from "@/registry/default/ui/button/base";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
 
 export default function Component() {
   const schema = z.object({
-    country: z.string().min(1, 'Please select a country.'),
+    country: z.string().min(1, "Please select a country."),
   });
 
   const form = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
-    defaultValues: { country: '' },
-    mode: 'onSubmit',
+    defaultValues: { country: "" },
+    mode: "onSubmit",
   });
 
   const countryOptions = [
-    { label: 'United States', value: 'us' },
-    { label: 'United Kingdom', value: 'uk' },
-    { label: 'Canada', value: 'ca' },
-    { label: 'Australia', value: 'au' },
-    { label: 'Germany', value: 'de' },
-    { label: 'France', value: 'fr' },
-    { label: 'Japan', value: 'jp' },
+    { label: "United States", value: "us" },
+    { label: "United Kingdom", value: "uk" },
+    { label: "Canada", value: "ca" },
+    { label: "Australia", value: "au" },
+    { label: "Germany", value: "de" },
+    { label: "France", value: "fr" },
+    { label: "Japan", value: "jp" },
   ];
 
   const renderCountryValue = (value: string) =>
-    countryOptions.find((option) => option.value === value)?.label ?? 'Select your country...';
+    countryOptions.find((option) => option.value === value)?.label ??
+    "Select your country...";
 
   function onSubmit(data: z.infer<typeof schema>) {
-    console.log('Form submitted:', data);
+    console.log("Form submitted:", data);
   }
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="w-[300px] space-y-6">
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        className="w-[300px] space-y-6"
+      >
         <FormField
           control={form.control}
           name="country"
@@ -67,7 +77,9 @@ export default function Component() {
                   ))}
                 </SelectContent>
               </Select>
-              <FormDescription>Choose your country of residence</FormDescription>
+              <FormDescription>
+                Choose your country of residence
+              </FormDescription>
               <FormMessage />
             </FormItem>
           )}

@@ -1,9 +1,14 @@
-import { useRef } from 'react';
-import { useCopyToClipboard } from '@/registry/default/hooks/use-copy-to-clipboard';
-import { Input, InputWrapper } from '@/registry/default/ui/base-input';
-import { Button } from '@/registry/default/ui/button/base';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/registry/default/ui/tooltip';
-import { CheckIcon, CopyIcon } from 'lucide-react';
+import { useRef } from "react";
+import { useCopyToClipboard } from "@/registry/default/hooks/use-copy-to-clipboard";
+import { Input, InputWrapper } from "@/registry/default/ui/input/base";
+import { Button } from "@/registry/default/ui/button/base";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/registry/default/ui/tooltip";
+import { CheckIcon, CopyIcon } from "lucide-react";
 
 export default function InputDemo() {
   const { copy, copied } = useCopyToClipboard();
@@ -27,11 +32,22 @@ export default function InputDemo() {
         <TooltipProvider delayDuration={0}>
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button onClick={handleCopy} variant="outline" disabled={copied} className="-me-3.5">
-                {copied ? <CheckIcon className="stroke-green-600" size={16} /> : <CopyIcon size={16} />}
+              <Button
+                onClick={handleCopy}
+                variant="icon"
+                disabled={copied}
+                className="-me-3.5"
+              >
+                {copied ? (
+                  <CheckIcon className="stroke-green-600" size={16} />
+                ) : (
+                  <CopyIcon size={16} />
+                )}
               </Button>
             </TooltipTrigger>
-            <TooltipContent className="px-2 py-1 text-xs">Copy to clipboard</TooltipContent>
+            <TooltipContent className="px-2 py-1 text-xs">
+              Copy to clipboard
+            </TooltipContent>
           </Tooltip>
         </TooltipProvider>
       </InputWrapper>

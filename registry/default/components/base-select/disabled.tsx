@@ -1,29 +1,35 @@
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/registry/default/ui/base-select';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/registry/default/ui/select/base";
 
 const items = [
   {
-    label: 'Select a role',
+    label: "Select a role",
     value: null,
   },
   {
-    label: 'Developer',
-    value: 'developer',
+    label: "Developer",
+    value: "developer",
   },
   {
-    label: 'Designer',
-    value: 'designer',
+    label: "Designer",
+    value: "designer",
   },
   {
-    label: 'Manager',
-    value: 'manager',
+    label: "Manager",
+    value: "manager",
   },
   {
-    label: 'QA Engineer',
-    value: 'qa',
+    label: "QA Engineer",
+    value: "qa",
   },
   {
-    label: 'Data Analyst',
-    value: 'data-analyst',
+    label: "Data Analyst",
+    value: "data-analyst",
   },
 ];
 
