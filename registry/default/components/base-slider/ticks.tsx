@@ -1,6 +1,6 @@
-import { cn } from '@/registry/default/lib/utils';
-import { Label } from '@/registry/default/ui/base-label';
-import { Slider, SliderThumb } from '@/registry/default/ui/base-slider';
+import { cn } from "@/registry/default/lib/utils";
+import { Label } from "@/registry/default/ui/base-label";
+import { Slider, SliderThumb } from "@/registry/default/ui/slider/base";
 
 export default function Component() {
   const max = 12;
@@ -19,9 +19,19 @@ export default function Component() {
           aria-hidden="true"
         >
           {ticks.map((_, i) => (
-            <span key={i} className="flex w-0 flex-col items-center justify-center gap-2">
-              <span className={cn('bg-muted-foreground/70 h-1 w-px', i % skipInterval !== 0 && 'h-0.5')} />
-              <span className={cn(i % skipInterval !== 0 && 'opacity-0')}>{i}</span>
+            <span
+              key={i}
+              className="flex w-0 flex-col items-center justify-center gap-2"
+            >
+              <span
+                className={cn(
+                  "bg-muted-foreground/70 h-1 w-px",
+                  i % skipInterval !== 0 && "h-0.5",
+                )}
+              />
+              <span className={cn(i % skipInterval !== 0 && "opacity-0")}>
+                {i}
+              </span>
             </span>
           ))}
         </span>

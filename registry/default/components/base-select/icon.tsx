@@ -1,22 +1,28 @@
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/registry/default/ui/base-select';
-import { RiGatsbyLine, RiNextjsLine, RiReactjsLine } from '@remixicon/react';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/registry/default/ui/select/base";
+import { RiGatsbyLine, RiNextjsLine, RiReactjsLine } from "@remixicon/react";
 
 const items = [
   {
-    label: 'Select framework',
+    label: "Select framework",
     value: null,
   },
   {
-    label: 'React',
-    value: '1',
+    label: "React",
+    value: "1",
   },
   {
-    label: 'Next.js',
-    value: '2',
+    label: "Next.js",
+    value: "2",
   },
   {
-    label: 'Gatsby',
-    value: '3',
+    label: "Gatsby",
+    value: "3",
   },
 ];
 

@@ -3,7 +3,6 @@
 @import "@fontsource-variable/inter";
 @import "./mdx.css";
 
-
 @custom-variant dark (&:is(.dark *));
 
 :root {
@@ -33,9 +32,9 @@
 
     --muted: oklch(0.97 0 0);
     --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-   
+    --accent: var(--color-neutral-400);
+    --accent-foreground: var(--background);
+
     --border: oklch(0.922 0 0);
     --input: oklch(0.922 0 0);
     --ring: oklch(0.708 0 0);
@@ -54,12 +53,10 @@
     --sidebar-border: oklch(0.922 0 0);
     --sidebar-ring: oklch(0.708 0 0);
 
-
     --size-xl : 48rem;
     --size-lg : 32rem;
     --size-md : 24rem;   
-         
-      
+
 }
 
 .dark {
@@ -81,10 +78,8 @@
     --info : --alpha(var(--color-blue-700) / 40%);
     --info-foreground : var(--color-blue-400);
 
-
     --destructive: --alpha(var(--color-rose-700) / 40%);
     --destructive-foreground: var(--color-rose-500);
-
 
     --success: --alpha(var(--color-emerald-700) / 40%);
     --success-foreground: var(--color-emerald-400);
@@ -147,7 +142,6 @@
     --color-destructive: var(--destructive);
     --color-destructive-foreground: var(--destructive-foreground);
 
- 
     --color-accent-foreground: var(--accent-foreground);
     --color-accent: var(--accent);
     --color-muted-foreground: var(--muted-foreground);
@@ -190,7 +184,6 @@
     }
 }
 
-
 /* Height Utilities */
 @theme {
  --semantic-size-xs: calc(var(--spacing)* 6.5);
@@ -199,7 +192,6 @@
  --semantic-size-lg: calc(var(--spacing)* 11);
  --semantic-size-xl: calc(var(--spacing)* 14);
  --semantic-size-xxl: calc(var(--spacing)* 18);
-
 
  --semantic-padding-xs: calc(var(--spacing)* 2);
  --semantic-padding-sm: calc(var(--spacing)*4);
@@ -241,8 +233,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-
-
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -253,4 +243,18 @@
   html {
     @apply font-sans;
     }
+}
+
+/*  ---break--- */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;   
+
+    }
+  body {
+    @apply bg-background text-foreground;   
+
+    }   
+
 }

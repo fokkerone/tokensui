@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { Label } from '@/registry/default/ui/base-label';
-import { Slider, SliderThumb } from '@/registry/default/ui/base-slider';
+import { useState } from "react";
+import { Label } from "@/registry/default/ui/base-label";
+import { Slider, SliderThumb } from "@/registry/default/ui/slider/base";
 
 export default function Component() {
   const min_price = 5;
@@ -10,7 +10,9 @@ export default function Component() {
   const [value, setValue] = useState([min_price, max_price]);
 
   const formatPrice = (price: number) => {
-    return price === max_price ? `$${price.toLocaleString()}+` : `$${price.toLocaleString()}`;
+    return price === max_price
+      ? `$${price.toLocaleString()}+`
+      : `$${price.toLocaleString()}`;
   };
 
   return (

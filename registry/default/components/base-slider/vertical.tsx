@@ -1,4 +1,4 @@
-import { Slider } from '@/registry/default/ui/base-slider';
+import { Slider } from "@/registry/default/ui/slider/base";
 
 export default function Component() {
   return (

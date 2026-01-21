@@ -1,25 +1,31 @@
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/registry/default/ui/base-select';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/registry/default/ui/select/base";
 
 const items = [
   {
-    label: 'Apple',
-    value: 'apple',
+    label: "Base UI",
+    value: "baseui",
   },
   {
-    label: 'Banana',
-    value: 'banana',
+    label: "Banana",
+    value: "banana",
   },
   {
-    label: 'Cherry',
-    value: 'cherry',
+    label: "Cherry",
+    value: "cherry",
   },
   {
-    label: 'Orange',
-    value: 'orange',
+    label: "Orange",
+    value: "orange",
   },
   {
-    label: 'Grape',
-    value: 'grape',
+    label: "Grape",
+    value: "grape",
   },
 ];
 
@@ -27,7 +33,7 @@ export default function DefaultDemo() {
   return (
     <Select items={items}>
       <SelectTrigger className="w-60">
-        <SelectValue placeholder="Select a fruit" />
+        <SelectValue placeholder="BaseUI" />
       </SelectTrigger>
       <SelectContent>
         {items.map((item) => (

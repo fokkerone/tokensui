@@ -1,8 +1,12 @@
-'use client';
+"use client";
 
-import { InputAddon, InputGroup, InputWrapper } from '@/registry/default/ui/base-input';
-import { DateInput, TimeField } from '@/registry/default/ui/datefield';
-import { Clock3 } from 'lucide-react';
+import {
+  InputAddon,
+  InputGroup,
+  InputWrapper,
+} from "@/registry/default/ui/input/base";
+import { DateInput, TimeField } from "@/registry/default/ui/datefield";
+import { Clock3 } from "lucide-react";
 
 export default function InputDemo() {
   return (

@@ -1,8 +1,11 @@
-import { useState } from 'react';
-import { ToggleGroup, ToggleGroupItem } from '@/registry/default/ui/base-toggle-group';
+import { useState } from "react";
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@/registry/default/ui/toggle-group/base";
 
 export default function TabsDemo() {
-  const [value, setValue] = useState('1W');
+  const [value, setValue] = useState("1W");
 
   return (
     <ToggleGroup

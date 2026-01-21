@@ -1,10 +1,27 @@
-'use client';
+"use client";
 
-import { Popover, PopoverContent, PopoverTrigger } from '@/registry/default/ui/base-popover';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/registry/default/ui/base-select';
-import { Toggle } from '@/registry/default/ui/base-toggle';
-import { ToggleGroup, ToggleGroupItem } from '@/registry/default/ui/base-toggle-group';
-import { Toolbar, ToolbarButton, ToolbarSeparator } from '@/registry/default/ui/base-toolbar';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/registry/default/ui/base-popover";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/registry/default/ui/select/base";
+import { Toggle } from "@/registry/default/ui/toggle/base";
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@/registry/default/ui/toggle-group/base";
+import {
+  Toolbar,
+  ToolbarButton,
+  ToolbarSeparator,
+} from "@/registry/default/ui/base-toolbar";
 import {
   AlignCenter,
   AlignLeft,
@@ -17,13 +34,13 @@ import {
   Share,
   Underline,
   Undo,
-} from 'lucide-react';
+} from "lucide-react";
 
 const fontSizes = [
-  { label: 'Small', value: '12px' },
-  { label: 'Medium', value: '14px' },
-  { label: 'Large', value: '16px' },
-  { label: 'Extra Large', value: '18px' },
+  { label: "Small", value: "12px" },
+  { label: "Medium", value: "14px" },
+  { label: "Large", value: "16px" },
+  { label: "Extra Large", value: "18px" },
 ];
 
 export default function ToolbarDemo() {
@@ -127,7 +144,12 @@ export default function ToolbarDemo() {
 
         {/* Settings */}
         <Popover>
-          <ToolbarButton size="icon" variant="outline" render={<PopoverTrigger />} aria-label="Settings">
+          <ToolbarButton
+            size="icon"
+            variant="outline"
+            render={<PopoverTrigger />}
+            aria-label="Settings"
+          >
             <Settings className="h-4 w-4" />
           </ToolbarButton>
           <PopoverContent className="w-64">

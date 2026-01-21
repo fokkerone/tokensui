@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import React, { useRef, useState } from 'react';
-import { Button } from '@/registry/default/ui/button/base';
-import { Input } from '@/registry/default/ui/base-input';
-import { Label } from '@/registry/default/ui/base-label';
-import { Slider, SliderThumb } from '@/registry/default/ui/base-slider';
-import { Droplets, RotateCcwIcon, Thermometer, Wind } from 'lucide-react';
+import React, { useRef, useState } from "react";
+import { Button } from "@/registry/default/ui/button/base";
+import { Input } from "@/registry/default/ui/input/base";
+import { Label } from "@/registry/default/ui/base-label";
+import { Slider, SliderThumb } from "@/registry/default/ui/slider/base";
+import { Droplets, RotateCcwIcon, Thermometer, Wind } from "lucide-react";
 
 function ClimateSlider({
   minValue,
@@ -91,7 +91,7 @@ function ClimateSlider({
           onChange={handleInputChange}
           onBlur={validateAndUpdateValue}
           onKeyDown={(e) => {
-            if (e.key === 'Enter') {
+            if (e.key === "Enter") {
               validateAndUpdateValue();
             }
           }}
@@ -152,7 +152,11 @@ export default function Component() {
       </div>
 
       <Button className="w-full" variant="outline" onClick={resetAll}>
-        <RotateCcwIcon className="-ms-1 opacity-60" size={16} aria-hidden="true" />
+        <RotateCcwIcon
+          className="-ms-1 opacity-60"
+          size={16}
+          aria-hidden="true"
+        />
         Reset to Defaults
       </Button>
     </div>

@@ -1280,6 +1280,125 @@
       "registryDependencies": []
     },
     {
+      "name": "autocomplete-async-search",
+      "type": "registry:component",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/autocomplete/async-search.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "http://localhost:3333/r/avatar-base.json",
+        "http://localhost:3333/r/base-autocomplete.json",
+        "http://localhost:3333/r/base-label.json"
+      ]
+    },
+    {
+      "name": "autocomplete-auto-highlight",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/autocomplete/auto-highlight.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "http://localhost:3333/r/base-autocomplete.json",
+        "http://localhost:3333/r/base-label.json"
+      ]
+    },
+    {
+      "name": "autocomplete-clear-button",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/autocomplete/clear-button.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "http://localhost:3333/r/base-autocomplete.json",
+        "http://localhost:3333/r/base-label.json"
+      ]
+    },
+    {
+      "name": "autocomplete-default",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/autocomplete/default.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "http://localhost:3333/r/autocomplete-base.json",
+        "http://localhost:3333/r/base-label.json"
+      ]
+    },
+    {
+      "name": "autocomplete-form",
+      "type": "registry:component",
+      "dependencies": [
+        "@hookform/resolvers",
+        "@remixicon/react",
+        "react-hook-form",
+        "sonner",
+        "zod"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/autocomplete/form.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "http://localhost:3333/r/alert.json",
+        "http://localhost:3333/r/base-autocomplete.json",
+        "http://localhost:3333/r/base-form.json",
+        "http://localhost:3333/r/button-base.json"
+      ]
+    },
+    {
+      "name": "autocomplete-grouped",
+      "type": "registry:component",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/autocomplete/grouped.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "http://localhost:3333/r/avatar-base.json",
+        "http://localhost:3333/r/base-autocomplete.json",
+        "http://localhost:3333/r/base-label.json"
+      ]
+    },
+    {
+      "name": "autocomplete-size",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/autocomplete/size.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "http://localhost:3333/r/base-autocomplete.json",
+        "http://localhost:3333/r/base-label.json"
+      ]
+    },
+    {
       "name": "avatar-badge",
       "type": "registry:component",
       "dependencies": [],
@@ -2477,7 +2596,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-checkbox.json",
+        "http://localhost:3333/r/checkbox-base.json",
         "http://localhost:3333/r/base-label.json"
       ]
     },
@@ -2492,7 +2611,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-checkbox.json",
+        "http://localhost:3333/r/checkbox-base.json",
         "http://localhost:3333/r/base-label.json"
       ]
     },
@@ -2507,7 +2626,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-checkbox.json",
+        "http://localhost:3333/r/checkbox-base.json",
         "http://localhost:3333/r/base-label.json"
       ]
     },
@@ -2527,7 +2646,7 @@
       ],
       "registryDependencies": [
         "http://localhost:3333/r/button-base.json",
-        "http://localhost:3333/r/base-checkbox.json",
+        "http://localhost:3333/r/checkbox-base.json",
         "http://localhost:3333/r/base-form.json"
       ]
     },
@@ -2542,7 +2661,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-checkbox.json",
+        "http://localhost:3333/r/checkbox-base.json",
         "http://localhost:3333/r/base-label.json"
       ]
     },
@@ -2557,7 +2676,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-checkbox.json",
+        "http://localhost:3333/r/checkbox-base.json",
         "http://localhost:3333/r/base-label.json"
       ]
     },
@@ -2607,7 +2726,7 @@
         "http://localhost:3333/r/button-base.json",
         "http://localhost:3333/r/base-combobox.json",
         "http://localhost:3333/r/base-dialog.json",
-        "http://localhost:3333/r/base-input.json",
+        "http://localhost:3333/r/input-base.json",
         "http://localhost:3333/r/base-label.json"
       ]
     },
@@ -2841,7 +2960,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-input.json"
+        "http://localhost:3333/r/input-base.json"
       ]
     },
     {
@@ -2855,7 +2974,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-input.json",
+        "http://localhost:3333/r/input-base.json",
         "http://localhost:3333/r/button-base.json"
       ]
     },
@@ -2870,7 +2989,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-input.json",
+        "http://localhost:3333/r/input-base.json",
         "http://localhost:3333/r/button-base.json",
         "http://localhost:3333/r/tooltip.json"
       ]
@@ -2886,7 +3005,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-input.json",
+        "http://localhost:3333/r/input-base.json",
         "http://localhost:3333/r/datefield.json"
       ]
     },
@@ -2901,7 +3020,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-input.json",
+        "http://localhost:3333/r/input-base.json",
         "http://localhost:3333/r/datefield.json"
       ]
     },
@@ -2916,7 +3035,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-input.json"
+        "http://localhost:3333/r/input-base.json"
       ]
     },
     {
@@ -2930,7 +3049,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-input.json"
+        "http://localhost:3333/r/input-base.json"
       ]
     },
     {
@@ -2944,7 +3063,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-input.json"
+        "http://localhost:3333/r/input-base.json"
       ]
     },
     {
@@ -2964,7 +3083,7 @@
       "registryDependencies": [
         "http://localhost:3333/r/button-base.json",
         "http://localhost:3333/r/base-form.json",
-        "http://localhost:3333/r/base-input.json"
+        "http://localhost:3333/r/input-base.json"
       ]
     },
     {
@@ -2978,7 +3097,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-input.json",
+        "http://localhost:3333/r/input-base.json",
         "http://localhost:3333/r/button-base.json"
       ]
     },
@@ -2993,7 +3112,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-input.json"
+        "http://localhost:3333/r/input-base.json"
       ]
     },
     {
@@ -3007,7 +3126,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-input.json"
+        "http://localhost:3333/r/input-base.json"
       ]
     },
     {
@@ -3021,7 +3140,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-input.json",
+        "http://localhost:3333/r/input-base.json",
         "http://localhost:3333/r/datefield.json"
       ]
     },
@@ -3462,7 +3581,7 @@
       ],
       "registryDependencies": [
         "http://localhost:3333/r/avatar.json",
-        "http://localhost:3333/r/base-select.json"
+        "http://localhost:3333/r/select-base.json"
       ]
     },
     {
@@ -3477,7 +3596,7 @@
       ],
       "registryDependencies": [
         "http://localhost:3333/r/badge.json",
-        "http://localhost:3333/r/base-select.json"
+        "http://localhost:3333/r/select-base.json"
       ]
     },
     {
@@ -3491,7 +3610,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-select.json"
+        "http://localhost:3333/r/select-base.json"
       ]
     },
     {
@@ -3505,7 +3624,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-select.json"
+        "http://localhost:3333/r/select-base.json"
       ]
     },
     {
@@ -3519,7 +3638,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-select.json"
+        "http://localhost:3333/r/select-base.json"
       ]
     },
     {
@@ -3533,7 +3652,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-select.json"
+        "http://localhost:3333/r/select-base.json"
       ]
     },
     {
@@ -3552,7 +3671,7 @@
       ],
       "registryDependencies": [
         "http://localhost:3333/r/base-form.json",
-        "http://localhost:3333/r/base-select.json",
+        "http://localhost:3333/r/select-base.json",
         "http://localhost:3333/r/button-base.json"
       ]
     },
@@ -3567,7 +3686,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-select.json"
+        "http://localhost:3333/r/select-base.json"
       ]
     },
     {
@@ -3583,7 +3702,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-select.json"
+        "http://localhost:3333/r/select-base.json"
       ]
     },
     {
@@ -3597,7 +3716,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-select.json"
+        "http://localhost:3333/r/select-base.json"
       ]
     },
     {
@@ -3626,7 +3745,7 @@
       ],
       "registryDependencies": [
         "http://localhost:3333/r/button-base.json",
-        "http://localhost:3333/r/base-input.json",
+        "http://localhost:3333/r/input-base.json",
         "http://localhost:3333/r/base-label.json",
         "http://localhost:3333/r/base-sheet.json",
         "http://localhost:3333/r/textarea.json"
@@ -3677,7 +3796,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-slider.json"
+        "http://localhost:3333/r/slider-base.json"
       ]
     },
     {
@@ -3692,9 +3811,9 @@
       ],
       "registryDependencies": [
         "http://localhost:3333/r/button-base.json",
-        "http://localhost:3333/r/base-input.json",
+        "http://localhost:3333/r/input-base.json",
         "http://localhost:3333/r/base-label.json",
-        "http://localhost:3333/r/base-slider.json"
+        "http://localhost:3333/r/slider-base.json"
       ]
     },
     {
@@ -3708,9 +3827,9 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-input.json",
+        "http://localhost:3333/r/input-base.json",
         "http://localhost:3333/r/base-label.json",
-        "http://localhost:3333/r/base-slider.json"
+        "http://localhost:3333/r/slider-base.json"
       ]
     },
     {
@@ -3725,7 +3844,7 @@
       ],
       "registryDependencies": [
         "http://localhost:3333/r/base-label.json",
-        "http://localhost:3333/r/base-slider.json"
+        "http://localhost:3333/r/slider-base.json"
       ]
     },
     {
@@ -3739,7 +3858,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-slider.json"
+        "http://localhost:3333/r/slider-base.json"
       ]
     },
     {
@@ -3754,7 +3873,7 @@
       ],
       "registryDependencies": [
         "http://localhost:3333/r/base-label.json",
-        "http://localhost:3333/r/base-slider.json"
+        "http://localhost:3333/r/slider-base.json"
       ]
     },
     {
@@ -3769,7 +3888,7 @@
       ],
       "registryDependencies": [
         "http://localhost:3333/r/base-label.json",
-        "http://localhost:3333/r/base-slider.json"
+        "http://localhost:3333/r/slider-base.json"
       ]
     },
     {
@@ -3783,7 +3902,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-slider.json"
+        "http://localhost:3333/r/slider-base.json"
       ]
     },
     {
@@ -3797,7 +3916,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-slider.json"
+        "http://localhost:3333/r/slider-base.json"
       ]
     },
     {
@@ -4148,7 +4267,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-toggle.json"
+        "http://localhost:3333/r/toggle-base.json"
       ]
     },
     {
@@ -4162,7 +4281,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-toggle.json"
+        "http://localhost:3333/r/toggle-base.json"
       ]
     },
     {
@@ -4176,7 +4295,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-toggle.json"
+        "http://localhost:3333/r/toggle-base.json"
       ]
     },
     {
@@ -4190,7 +4309,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-toggle.json"
+        "http://localhost:3333/r/toggle-base.json"
       ]
     },
     {
@@ -4204,7 +4323,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-toggle-group.json"
+        "http://localhost:3333/r/toggle-group-base.json"
       ]
     },
     {
@@ -4218,7 +4337,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-toggle-group.json"
+        "http://localhost:3333/r/toggle-group-base.json"
       ]
     },
     {
@@ -4232,7 +4351,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-toggle-group.json"
+        "http://localhost:3333/r/toggle-group-base.json"
       ]
     },
     {
@@ -4246,7 +4365,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-toggle-group.json"
+        "http://localhost:3333/r/toggle-group-base.json"
       ]
     },
     {
@@ -4261,9 +4380,9 @@
       ],
       "registryDependencies": [
         "http://localhost:3333/r/base-popover.json",
-        "http://localhost:3333/r/base-select.json",
-        "http://localhost:3333/r/base-toggle.json",
-        "http://localhost:3333/r/base-toggle-group.json",
+        "http://localhost:3333/r/select-base.json",
+        "http://localhost:3333/r/toggle-base.json",
+        "http://localhost:3333/r/toggle-group-base.json",
         "http://localhost:3333/r/base-toolbar.json"
       ]
     },
@@ -4865,6 +4984,30 @@
         "http://localhost:3333/r/checkbox-radix.json",
         "http://localhost:3333/r/label.json"
       ]
+    },
+    {
+      "name": "clock-widget-default",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/clock-widget/default.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": []
+    },
+    {
+      "name": "clock-widget",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/clock-widget/index.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": []
     },
     {
       "name": "code-copy-button",
@@ -7845,7 +7988,9 @@
     {
       "name": "slider-tooltip",
       "type": "registry:component",
-      "dependencies": [],
+      "dependencies": [
+        "date-fns"
+      ],
       "files": [
         {
           "path": "registry/default/components/slider/tooltip.tsx",
@@ -9394,6 +9539,58 @@
       ]
     },
     {
+      "name": "autocomplete-base",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/autocomplete/base.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/autocomplete/base.tsx"
+        }
+      ]
+    },
+    {
+      "name": "autocomplete",
+      "type": "registry:ui",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/ui/autocomplete/index.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/autocomplete/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "autocomplete-radix",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/autocomplete/radix.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/autocomplete/radix.tsx"
+        }
+      ]
+    },
+    {
+      "name": "autocomplete-variants",
+      "type": "registry:ui",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/ui/autocomplete/variants.ts",
+          "type": "registry:ui",
+          "target": "components/ui/autocomplete/variants.ts"
+        }
+      ]
+    },
+    {
       "name": "avatar-base",
       "type": "registry:ui",
       "dependencies": [
@@ -9595,20 +9792,6 @@
       ]
     },
     {
-      "name": "base-checkbox",
-      "type": "registry:ui",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/base-checkbox.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/base-checkbox.tsx"
-        }
-      ]
-    },
-    {
       "name": "base-collapsible",
       "type": "registry:ui",
       "dependencies": [
@@ -9718,20 +9901,6 @@
       ]
     },
     {
-      "name": "base-input",
-      "type": "registry:ui",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/base-input.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/base-input.tsx"
-        }
-      ]
-    },
-    {
       "name": "base-label",
       "type": "registry:ui",
       "dependencies": [],
@@ -9828,7 +9997,7 @@
       ],
       "registryDependencies": [
         "http://localhost:3333/r/base-combobox.json",
-        "http://localhost:3333/r/base-input.json",
+        "http://localhost:3333/r/input-base.json",
         "http://localhost:3333/r/base-scroll-area.json",
         "http://localhost:3333/r/button-base.json"
       ]
@@ -9904,20 +10073,6 @@
       ]
     },
     {
-      "name": "base-select",
-      "type": "registry:ui",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/base-select.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/base-select.tsx"
-        }
-      ]
-    },
-    {
       "name": "base-sheet",
       "type": "registry:ui",
       "dependencies": [
@@ -9932,23 +10087,6 @@
       ],
       "registryDependencies": [
         "http://localhost:3333/r/button-base.json"
-      ]
-    },
-    {
-      "name": "base-slider",
-      "type": "registry:ui",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/base-slider.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/base-slider.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "http://localhost:3333/r/base-tooltip.json"
       ]
     },
     {
@@ -9980,37 +10118,6 @@
       ],
       "registryDependencies": [
         "http://localhost:3333/r/button.json"
-      ]
-    },
-    {
-      "name": "base-toggle-group",
-      "type": "registry:ui",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/base-toggle-group.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/base-toggle-group.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "http://localhost:3333/r/base-toggle.json"
-      ]
-    },
-    {
-      "name": "base-toggle",
-      "type": "registry:ui",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/base-toggle.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/base-toggle.tsx"
-        }
       ]
     },
     {
@@ -10214,6 +10321,20 @@
       ]
     },
     {
+      "name": "checkbox-base",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/checkbox/base.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/checkbox/base.tsx"
+        }
+      ]
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "dependencies": [],
@@ -10236,6 +10357,18 @@
           "path": "registry/default/ui/checkbox/radix.tsx",
           "type": "registry:ui",
           "target": "components/ui/checkbox/radix.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-variants",
+      "type": "registry:ui",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/ui/checkbox/variants.ts",
+          "type": "registry:ui",
+          "target": "components/ui/checkbox/variants.ts"
         }
       ]
     },
@@ -10774,6 +10907,20 @@
       ]
     },
     {
+      "name": "input-base",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/input/base.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/input/base.tsx"
+        }
+      ]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "dependencies": [],
@@ -10794,6 +10941,18 @@
           "path": "registry/default/ui/input/radix.tsx",
           "type": "registry:ui",
           "target": "components/ui/input/radix.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-variants",
+      "type": "registry:ui",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/ui/input/variants.ts",
+          "type": "registry:ui",
+          "target": "components/ui/input/variants.ts"
         }
       ]
     },
@@ -11090,6 +11249,20 @@
       ]
     },
     {
+      "name": "select-base",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/select/base.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/select/base.tsx"
+        }
+      ]
+    },
+    {
       "name": "select",
       "type": "registry:ui",
       "dependencies": [],
@@ -11112,6 +11285,18 @@
           "path": "registry/default/ui/select/radix.tsx",
           "type": "registry:ui",
           "target": "components/ui/select/radix.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select-variants",
+      "type": "registry:ui",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/ui/select/variants.ts",
+          "type": "registry:ui",
+          "target": "components/ui/select/variants.ts"
         }
       ]
     },
@@ -11152,6 +11337,18 @@
           "path": "registry/default/ui/separator/radix.tsx",
           "type": "registry:ui",
           "target": "components/ui/separator/radix.tsx"
+        }
+      ]
+    },
+    {
+      "name": "separator-variants",
+      "type": "registry:ui",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/ui/separator/variants.ts",
+          "type": "registry:ui",
+          "target": "components/ui/separator/variants.ts"
         }
       ]
     },
@@ -11208,6 +11405,23 @@
       ]
     },
     {
+      "name": "slider-base",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/slider/base.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/slider/base.tsx"
+        }
+      ],
+      "registryDependencies": [
+        "http://localhost:3333/r/base-tooltip.json"
+      ]
+    },
+    {
       "name": "slider",
       "type": "registry:ui",
       "dependencies": [],
@@ -11230,6 +11444,18 @@
           "path": "registry/default/ui/slider/radix.tsx",
           "type": "registry:ui",
           "target": "components/ui/slider/radix.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slider-variants",
+      "type": "registry:ui",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/ui/slider/variants.ts",
+          "type": "registry:ui",
+          "target": "components/ui/slider/variants.ts"
         }
       ]
     },
@@ -11420,6 +11646,20 @@
       ]
     },
     {
+      "name": "toggle-base",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/toggle/base.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/toggle/base.tsx"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "dependencies": [],
@@ -11443,6 +11683,35 @@
           "type": "registry:ui",
           "target": "components/ui/toggle/radix.tsx"
         }
+      ]
+    },
+    {
+      "name": "toggle-variants",
+      "type": "registry:ui",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/ui/toggle/variants.ts",
+          "type": "registry:ui",
+          "target": "components/ui/toggle/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group-base",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/toggle-group/base.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/toggle-group/base.tsx"
+        }
+      ],
+      "registryDependencies": [
+        "http://localhost:3333/r/toggle-variants.json"
       ]
     },
     {

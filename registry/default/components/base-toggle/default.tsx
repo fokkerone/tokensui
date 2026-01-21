@@ -1,5 +1,5 @@
-import { Toggle } from '@/registry/default/ui/base-toggle';
-import { Bold } from 'lucide-react';
+import { Toggle } from "@/registry/default/ui/toggle/base";
+import { Bold } from "lucide-react";
 
 export default function Component() {
   return (

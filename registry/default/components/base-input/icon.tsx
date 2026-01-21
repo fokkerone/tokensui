@@ -1,6 +1,6 @@
-import { Input, InputWrapper } from '@/registry/default/ui/base-input';
-import { Button } from '@/registry/default/ui/button/base';
-import { Euro, TicketPercent, User, X } from 'lucide-react';
+import { Input, InputWrapper } from "@/registry/default/ui/input/base";
+import { Button } from "@/registry/default/ui/button/base";
+import { Euro, TicketPercent, User, X } from "lucide-react";
 
 export default function InputDemo() {
   return (
