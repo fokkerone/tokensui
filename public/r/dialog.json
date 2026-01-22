@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/dialog/index.tsx",
+      "content": "export * from './radix'\n",
+      "type": "registry:ui",
+      "target": "components/ui/dialog/index.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

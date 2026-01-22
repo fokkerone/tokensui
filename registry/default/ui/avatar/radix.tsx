@@ -1,39 +1,50 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { cn } from '@/registry/default/lib/utils';
-import { cva, type VariantProps } from 'class-variance-authority';
-import { Avatar as AvatarPrimitive } from 'radix-ui';
+import * as React from "react";
+import { cn } from "@/registry/default/lib/utils";
+import { type VariantProps } from "class-variance-authority";
+import { Avatar as AvatarPrimitive } from "radix-ui";
 import {
   AvatarBadgeVariants,
   AvatarFallbackVariants,
   AvatarImageVariants,
   AvatarRootVariants,
   AvatarStatusVariants,
-} from './variants';
+} from "./variants";
 
-export interface AvatarRootProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof AvatarRootVariants> {
+export interface AvatarRootProps
+  extends
+    React.HTMLAttributes<HTMLDivElement>,
+    VariantProps<typeof AvatarRootVariants> {
   asChild?: boolean;
   dotClassName?: string;
   disabled?: boolean;
 }
 
 export interface AvatarBadgeProps
-  extends React.HTMLAttributes<HTMLSpanElement>, VariantProps<typeof AvatarBadgeVariants> {}
+  extends
+    React.HTMLAttributes<HTMLSpanElement>,
+    VariantProps<typeof AvatarBadgeVariants> {}
 
 export interface AvatarStatusProps
-  extends React.HTMLAttributes<HTMLSpanElement>, VariantProps<typeof AvatarStatusVariants> {}
+  extends
+    React.HTMLAttributes<HTMLSpanElement>,
+    VariantProps<typeof AvatarStatusVariants> {}
 
 export interface AvatarImageProps
-  extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof AvatarImageVariants> {
+  extends
+    React.HTMLAttributes<HTMLDivElement>,
+    VariantProps<typeof AvatarImageVariants> {
   src: string;
   alt: string;
 }
 
 export interface AvatarFallbackProps
-  extends React.ComponentProps<typeof AvatarPrimitive.Fallback>, VariantProps<typeof AvatarFallbackVariants> {}
+  extends
+    React.ComponentProps<typeof AvatarPrimitive.Fallback>,
+    VariantProps<typeof AvatarFallbackVariants> {}
 
-function Avatar({ className, size = 'lg', ...props }: AvatarRootProps) {
+function Avatar({ className, size = "lg", ...props }: AvatarRootProps) {
   return (
     <AvatarPrimitive.Root
       data-slot="avatar"
@@ -46,22 +57,10 @@ function Avatar({ className, size = 'lg', ...props }: AvatarRootProps) {
 
 function AvatarImage({ className, shape, ...props }: AvatarImageProps) {
   return (
-    <div className={cn(AvatarImageVariants({ shape }), className)}>
-      <AvatarPrimitive.Image
-        data-slot="avatar-image"
-        className={cn('aspect-square h-full w-full object-cover', className)}
-        {...props}
-      />
-    </div>
-  );
-}
-
-function AvatarFallback({ className, ...props }: AvatarFallbackProps) {
-  return (
-    <AvatarPrimitive.Fallback
-      data-slot="avatar-fallback"
+    <AvatarPrimitive.Image
+      data-slot="avatar-image"
       className={cn(
-        'flex h-full w-full items-center justify-center rounded-full border border-border bg-accent text-accent-foreground text-xs',
+        "aspect-square h-full w-full object-cover rounded-full",
         className,
       )}
       {...props}
@@ -69,7 +68,23 @@ function AvatarFallback({ className, ...props }: AvatarFallbackProps) {
   );
 }
 
-function AvatarBadge({ className, position, size, shape, ...props }: AvatarBadgeProps) {
+function AvatarFallback({ className, size, ...props }: AvatarFallbackProps) {
+  return (
+    <AvatarPrimitive.Fallback
+      data-slot="avatar-fallback"
+      className={cn(AvatarFallbackVariants({ size }), className)}
+      {...props}
+    />
+  );
+}
+
+function AvatarBadge({
+  className,
+  position,
+  size,
+  shape,
+  ...props
+}: AvatarBadgeProps) {
   return (
     <span
       data-slot="avatar-badge"
@@ -79,12 +94,12 @@ function AvatarBadge({ className, position, size, shape, ...props }: AvatarBadge
   );
 }
 
-function AvatarGroup({ className, ...props }: React.ComponentProps<'div'>) {
+function AvatarGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="avatar-group"
       className={cn(
-        'cn-avatar-group *:data-[slot=avatar]:ring-background group/avatar-group flex -space-x-2 *:data-[slot=avatar]:ring-2',
+        "cn-avatar-group *:data-[slot=avatar]:ring-background group/avatar-group flex -space-x-2 *:data-[slot=avatar]:ring-2",
         className,
       )}
       {...props}
@@ -92,13 +107,16 @@ function AvatarGroup({ className, ...props }: React.ComponentProps<'div'>) {
   );
 }
 
-function AvatarGroupCount({ className, ...props }: React.ComponentProps<'div'>) {
+function AvatarGroupCount({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="avatar-group-count"
       className={cn(
-        'cn-avatar-group-count ring-background relative flex shrink-0 items-center justify-center ring-2',
-        '',
+        "cn-avatar-group-count ring-background relative flex shrink-0 items-center justify-center ring-2",
+        "",
         className,
       )}
       {...props}
@@ -107,7 +125,17 @@ function AvatarGroupCount({ className, ...props }: React.ComponentProps<'div'>) 
 }
 
 const AvatarStatus = ({ size, variant, className }: AvatarStatusProps) => {
-  return <span className={cn(AvatarStatusVariants({ size, variant }), className)} />;
+  return (
+    <span className={cn(AvatarStatusVariants({ size, variant }), className)} />
+  );
 };
 
-export { Avatar, AvatarImage, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarBadge, AvatarStatus };
+export {
+  Avatar,
+  AvatarImage,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupCount,
+  AvatarBadge,
+  AvatarStatus,
+};

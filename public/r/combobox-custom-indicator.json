@@ -1,0 +1,60 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "combobox-custom-indicator",
+  "dependencies": [
+    "@remixicon/react",
+    "clsx",
+    "tailwind-merge",
+    "@radix-ui/react-dialog",
+    "cmdk",
+    "lucide-react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "http://localhost:3333/r/button.json",
+    "http://localhost:3333/r/command-radix.json",
+    "http://localhost:3333/r/popover.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/components/combobox/custom-indicator.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { cn } from '@/registry/default/lib/utils';\nimport { Button } from '@/registry/default/ui/button';\nimport {\n  Command,\n  CommandEmpty,\n  CommandGroup,\n  CommandInput,\n  CommandItem,\n  CommandList,\n} from '@/registry/default/ui/command/radix';\nimport { Popover, PopoverContent, PopoverTrigger } from '@/registry/default/ui/popover';\nimport { RiCheckboxCircleFill } from '@remixicon/react';\n\nconst topCities = [\n  {\n    value: 'amsterdam',\n    label: 'Amsterdam, Netherlands',\n  },\n  {\n    value: 'london',\n    label: 'London, UK',\n  },\n  {\n    value: 'paris',\n    label: 'Paris, France',\n  },\n  {\n    value: 'tokyo',\n    label: 'Tokyo, Japan',\n  },\n  {\n    value: 'new_york',\n    label: 'New York, USA',\n  },\n  {\n    value: 'dubai',\n    label: 'Dubai, UAE',\n  },\n];\n\nexport default function ComboboxDemo() {\n  const [open, setOpen] = React.useState(false);\n  const [value, setValue] = React.useState('london');\n\n  return (\n    <Popover open={open} onOpenChange={setOpen}>\n      <PopoverTrigger asChild>\n        <Button\n          variant=\"outline\"\n          role=\"combobox\"\n          // mode=\"input\"\n          // placeholder={!value}\n          aria-expanded={open}\n          className=\"w-[200px]\"\n        >\n          <span className={cn('truncate')}>\n            {value ? topCities.find((city) => city.value === value)?.label : 'Select city...'}\n          </span>\n          {/* <ButtonArrow /> */}\n        </Button>\n      </PopoverTrigger>\n      <PopoverContent className=\"w-(--radix-popper-anchor-width) p-0\">\n        <Command>\n          <CommandInput placeholder=\"Search city...\" />\n          <CommandList>\n            <CommandEmpty>No city found.</CommandEmpty>\n            <CommandGroup>\n              {topCities.map((city) => (\n                <CommandItem\n                  key={city.value}\n                  value={city.value}\n                  onSelect={(currentValue) => {\n                    setValue(currentValue === value ? '' : currentValue);\n                    setOpen(false);\n                  }}\n                >\n                  <span className=\"truncate\">{city.label}</span>\n                  {value === city.value && <RiCheckboxCircleFill className={cn('size-4 ms-auto text-primary')} />}\n                </CommandItem>\n              ))}\n            </CommandGroup>\n          </CommandList>\n        </Command>\n      </PopoverContent>\n    </Popover>\n  );\n}\n",
+      "type": "registry:component",
+      "target": ""
+    },
+    {
+      "path": "registry/default/lib/utils.ts",
+      "content": "import { clsx, type ClassValue } from 'clsx';\nimport { twMerge } from 'tailwind-merge';\n\n/**\n * Merges Tailwind class names, resolving any conflicts.\n *\n * @param inputs - An array of class names to merge.\n * @returns A string of merged and optimized class names.\n */\nexport function cn(...inputs: ClassValue[]): string {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:lib",
+      "target": ""
+    },
+    {
+      "path": "registry/default/ui/button",
+      "type": "registry:ui",
+      "target": "components/ui/button"
+    },
+    {
+      "path": "registry/default/ui/command/radix.tsx",
+      "content": "\"use client\";\n\nimport React from \"react\";\nimport { cn } from \"@/registry/default/lib/utils\";\nimport {\n  Dialog,\n  DialogContent,\n  DialogTitle,\n} from \"@/registry/default/ui/dialog\";\nimport { type DialogProps } from \"@radix-ui/react-dialog\";\nimport { Command as CommandPrimitive } from \"cmdk\";\nimport { Check, LucideIcon, Search } from \"lucide-react\";\nimport {\n  commandItemVariants,\n  commandGroupVariants,\n  commandSeparatorVariants,\n  commandShortcutVariants,\n} from \"./variants\";\nimport { type VariantProps } from \"class-variance-authority\";\n\nfunction Command({\n  className,\n  ...props\n}: React.ComponentProps<typeof CommandPrimitive>) {\n  return (\n    <CommandPrimitive\n      className={cn(\n        \"flex h-full w-full flex-col overflow-hidden rounded-md bg-popover text-popover-foreground\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\ntype CommandDialogProps = DialogProps & { className?: string };\n\nconst CommandDialog = ({\n  children,\n  className,\n  ...props\n}: CommandDialogProps) => {\n  return (\n    <Dialog {...props}>\n      <DialogContent className={cn(\"overflow-hidden p-0 shadow-lg\", className)}>\n        <DialogTitle className=\"hidden\" />\n        <Command className=\"**:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground **:[[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 **:[[cmdk-group]]:px-2 **:[[cmdk-input-wrapper]_svg]:h-5 **:[[cmdk-input-wrapper]_svg]:w-5 **:[[cmdk-input]]:h-12 **:[[cmdk-item]]:px-2 **:[[cmdk-item]]:py-3 **:[[cmdk-item]_svg]:h-5 **:[[cmdk-item]_svg]:w-5\">\n          {children}\n        </Command>\n      </DialogContent>\n    </Dialog>\n  );\n};\n\nfunction CommandInput({\n  className,\n  ...props\n}: React.ComponentProps<typeof CommandPrimitive.Input>) {\n  return (\n    <div\n      className=\"flex items-center border-border border-b px-3\"\n      cmdk-input-wrapper=\"\"\n      data-slot=\"command-input\"\n    >\n      <Search className=\"me-2 h-4 w-4 shrink-0 opacity-50\" />\n      <CommandPrimitive.Input\n        className={cn(\n          \"flex h-11 w-full rounded-md bg-transparent py-3 text-sm outline-hidden text-foreground placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50\",\n          className,\n        )}\n        {...props}\n      />\n    </div>\n  );\n}\n\nfunction CommandList({\n  className,\n  ...props\n}: React.ComponentProps<typeof CommandPrimitive.List>) {\n  return (\n    <CommandPrimitive.List\n      data-slot=\"command-list\"\n      className={cn(\n        \"max-h-[300px] overflow-y-auto overflow-x-hidden\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction CommandEmpty({\n  ...props\n}: React.ComponentProps<typeof CommandPrimitive.Empty>) {\n  return (\n    <CommandPrimitive.Empty\n      data-slot=\"command-empty\"\n      className=\"py-6 text-center text-sm\"\n      {...props}\n    />\n  );\n}\n\ninterface CommandGroupProps\n  extends\n    React.ComponentProps<typeof CommandPrimitive.Group>,\n    VariantProps<typeof commandGroupVariants> {\n  className?: string;\n}\nfunction CommandGroup({ className, ...props }: CommandGroupProps) {\n  return (\n    <CommandPrimitive.Group\n      data-slot=\"command-group\"\n      className={commandGroupVariants({ className })}\n      {...props}\n    />\n  );\n}\n\ninterface CommandSeparatorProps\n  extends\n    React.ComponentProps<typeof CommandPrimitive.Separator>,\n    VariantProps<typeof commandSeparatorVariants> {\n  className?: string;\n}\nfunction CommandSeparator({ className, ...props }: CommandSeparatorProps) {\n  return (\n    <CommandPrimitive.Separator\n      data-slot=\"command-separator\"\n      className={cn(\"-mx-1.5 h-px bg-border\", className)}\n      {...props}\n    />\n  );\n}\n\ninterface CommandItemProps\n  extends\n    React.ComponentProps<typeof CommandPrimitive.Item>,\n    VariantProps<typeof commandItemVariants> {\n  className?: string;\n}\nfunction CommandItem({ className, ...props }: CommandItemProps) {\n  return (\n    <CommandPrimitive.Item\n      data-slot=\"command-item\"\n      className={commandItemVariants({ className })}\n      {...props}\n    />\n  );\n}\n\ninterface CommandShortcutProps\n  extends\n    React.HTMLAttributes<HTMLSpanElement>,\n    VariantProps<typeof commandShortcutVariants> {\n  className?: string;\n}\nconst CommandShortcut = ({ className, ...props }: CommandShortcutProps) => {\n  return (\n    <span\n      data-slot=\"command-shortcut\"\n      className={commandShortcutVariants({ className })}\n      {...props}\n    />\n  );\n};\n\ninterface ButtonArrowProps extends React.SVGProps<SVGSVGElement> {\n  icon?: LucideIcon; // Allows passing any Lucide icon\n}\n\nfunction CommandCheck({\n  icon: Icon = Check,\n  className,\n  ...props\n}: ButtonArrowProps) {\n  return (\n    <Icon\n      data-slot=\"command-check\"\n      data-check=\"true\"\n      className={cn(\"size-4 ms-auto text-primary\", className)}\n      {...props}\n    />\n  );\n}\n\nexport {\n  Command,\n  CommandCheck,\n  CommandDialog,\n  CommandEmpty,\n  CommandGroup,\n  CommandInput,\n  CommandItem,\n  CommandList,\n  CommandSeparator,\n  CommandShortcut,\n};\n",
+      "type": "registry:ui",
+      "target": "components/ui/command/index.tsx"
+    },
+    {
+      "path": "registry/default/ui/dialog",
+      "type": "registry:ui",
+      "target": "components/ui/dialog"
+    },
+    {
+      "path": "registry/default/ui/popover",
+      "type": "registry:ui",
+      "target": "components/ui/popover"
+    },
+    {
+      "path": "registry/default/ui/command/variants.ts",
+      "content": "import { cva } from \"class-variance-authority\";\n\nexport const commandVariants = cva(\n  `bg-popover text-popover-foreground \n  border border-border shadow-md rounded-md \n  focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 \n  dark:focus:ring-ring/40 dark:bg-popover-dark dark:text-popover-foreground-dark`,\n  {\n    variants: {\n      size: {\n        sm: \"w-64\",\n        md: \"w-80\",\n        lg: \"w-96\",\n      },\n    },\n    defaultVariants: {\n      size: \"md\",\n    },\n  },\n);\n\nconst commandItemVariants = cva(\n  `relative flex text-foreground cursor-default gap-2 \n  select-none items-center rounded-sm px-2 py-1.5 text-sm outline-hidden \n  data-[disabled=true]:pointer-events-none data-[selected=true]:bg-accent \n  data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0\n[&_svg:not([role=img]):not([class*=text-])]:opacity-60'`,\n);\n\nconst commandGroupVariants = cva(\n  `overflow-hidden p-1.5 text-foreground\n  **:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:py-1.5 \n  **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:font-medium \n  **:[[cmdk-group-heading]]:text-muted-foreground`,\n);\n\nconst commandSeparatorVariants = cva(`-mx-1.5 h-px bg-border`);\nconst commandShortcutVariants = cva(\n  `ms-auto text-xs tracking-widest text-muted-foreground`,\n);\nexport {\n  commandItemVariants,\n  commandGroupVariants,\n  commandSeparatorVariants,\n  commandShortcutVariants,\n};\n",
+      "type": "registry:component",
+      "target": "components/ui/command/variants.ts"
+    }
+  ],
+  "type": "registry:component"
+}

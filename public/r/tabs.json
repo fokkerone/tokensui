@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/tabs/index.tsx",
+      "content": "export * from './radix'\n",
+      "type": "registry:ui",
+      "target": "components/ui/tabs/index.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

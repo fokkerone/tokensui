@@ -1,15 +1,20 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/registry/default/ui/tabs/radix';
-import { useConfig } from '@/hooks/use-config';
-import { useUiLibrary } from '@/providers/ui-library-provider';
-import { CliCopyButton } from '@/components/cli-copy-button';
+import * as React from "react";
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/registry/default/ui/tabs/radix";
+import { useConfig } from "@/hooks/use-config";
+import { useUiLibrary } from "@/providers/ui-library-provider";
+import { CliCopyButton } from "@/components/cli-copy-button";
 
 export default function CliCommands({ name }: { name: string }) {
   const [config, setConfig] = useConfig();
   const { uiLibrary } = useUiLibrary();
-  const packageManager = config.packageManager || 'pnpm';
+  const packageManager = config.packageManager || "pnpm";
   const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
@@ -21,19 +26,19 @@ export default function CliCommands({ name }: { name: string }) {
   // For Radix UI: use "{name}" without prefix
   // Use name as-is for SSR to avoid hydration mismatch
   const componentName = mounted
-    ? uiLibrary === 'base' && !name.startsWith('base-')
+    ? uiLibrary === "base" && !name.startsWith("base-")
       ? `base-${name}`
-      : uiLibrary === 'radix' && name.startsWith('base-')
-        ? name.replace('base-', '')
+      : uiLibrary === "radix" && name.startsWith("base-")
+        ? name.replace("base-", "")
         : name
     : name;
 
-  const REGISTRY = process.env.NEXT_PUBLIC_SHADCN_REGISTRY_URL || '@toui';
+  const REGISTRY = process.env.NEXT_PUBLIC_SHADCN_REGISTRY_URL || "@toui";
   const commands = {
     pnpm: `pnpm dlx shadcn@latest add ${REGISTRY}/${componentName}`,
-    npm: `npx shadcn@latest add @reui/${componentName}`,
-    yarn: `npx shadcn@latest add @reui/${componentName}`,
-    bun: `bunx --bun shadcn@latest add @reui/${componentName}`,
+    npm: `npx shadcn@latest add ${REGISTRY}/${componentName}`,
+    yarn: `npx shadcn@latest add ${REGISTRY}/${componentName}`,
+    bun: `bunx --bun shadcn@latest add ${REGISTRY}/${componentName}`,
   };
 
   return (
@@ -43,7 +48,7 @@ export default function CliCommands({ name }: { name: string }) {
         onValueChange={(value) => {
           setConfig({
             ...config,
-            packageManager: value as 'pnpm' | 'npm' | 'yarn' | 'bun',
+            packageManager: value as "pnpm" | "npm" | "yarn" | "bun",
           });
         }}
         className="rounded-lg bg-zinc-950 dark:bg-zinc-900"
@@ -76,11 +81,16 @@ export default function CliCommands({ name }: { name: string }) {
         </TabsList>
         {Object.entries(commands).map(([pkg, command]) => (
           <TabsContent className="m-0" key={pkg} value={pkg}>
-            <pre className="overflow-auto p-4 font-mono text-[13px] text-zinc-100">{command}</pre>
+            <pre className="overflow-auto p-4 font-mono text-[13px] text-zinc-100">
+              {command}
+            </pre>
           </TabsContent>
         ))}
       </Tabs>
-      <CliCopyButton componentSource={commands[packageManager as keyof typeof commands]} className="top-1" />
+      <CliCopyButton
+        componentSource={commands[packageManager as keyof typeof commands]}
+        className="top-1"
+      />
     </div>
   );
 }

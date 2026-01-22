@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator-variants",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/separator/variants.ts",
+      "content": "import { cva } from \"class-variance-authority\";\n\nconst separatorVariants = cva(`shrink-0`, {\n  variants: {\n    orientation: {\n      horizontal: \"h-px w-full\",\n      vertical: \"h-full w-px\",\n    },\n\n    size: {\n      md: \"\",\n      lg: \"\",\n      xl: \"\",\n    },\n\n    color: {\n      default: \"bg-border\",\n      muted: \"bg-muted\",\n      primary: \"bg-primary\",\n      secondary: \"bg-secondary\",\n      success: \"bg-success\",\n      warning: \"bg-warning\",\n      info: \"bg-info\",\n      destructive: \"bg-destructive\",\n    },\n  },\n\n  compoundVariants: [\n    {\n      orientation: \"horizontal\",\n      size: \"lg\",\n      className: \"h-1\",\n    },\n\n    {\n      orientation: \"horizontal\",\n      size: \"xl\",\n      className: `h-2\n          bg-[repeating-linear-gradient(40deg,var(--background)_0px,var(--background)_2px,transparent_2px,transparent_4px)]\n          fffdark:bg-[linear-gradient(to_bottom_right,var(--background)_1px,transparent_1px),linear-gradient(to_bottom,var(--background)_1px,transparent_1px)]`,\n    },\n  ],\n  defaultVariants: {\n    orientation: \"horizontal\",\n    size: \"xl\",\n    color: \"default\",\n  },\n});\n\nexport { separatorVariants };\n",
+      "type": "registry:ui",
+      "target": "components/ui/separator/variants.ts"
+    }
+  ],
+  "type": "registry:ui"
+}
