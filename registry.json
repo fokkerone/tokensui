@@ -1452,8 +1452,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/avatar-radix.json",
-        "http://localhost:3333/r/button.json"
+        "http://localhost:3333/r/avatar-radix.json"
       ]
     },
     {
@@ -2854,7 +2853,7 @@
         }
       ],
       "registryDependencies": [
-        "http://localhost:3333/r/base-context-menu.json"
+        "http://localhost:3333/r/context-menu-base.json"
       ]
     },
     {
@@ -9587,6 +9586,11 @@
           "path": "registry/default/ui/autocomplete/variants.ts",
           "type": "registry:ui",
           "target": "components/ui/autocomplete/variants.ts"
+        },
+        {
+          "path": "registry/default/ui/autocomplete/autocomplete.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/autocomplete/autocomplete.module.css"
         }
       ]
     },
@@ -9816,20 +9820,6 @@
           "path": "registry/default/ui/base-combobox.tsx",
           "type": "registry:ui",
           "target": "components/ui/base-combobox.tsx"
-        }
-      ]
-    },
-    {
-      "name": "base-context-menu",
-      "type": "registry:ui",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/base-context-menu.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/base-context-menu.tsx"
         }
       ]
     },
@@ -10458,6 +10448,20 @@
       ]
     },
     {
+      "name": "context-menu-base",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/context-menu/base.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/context-menu/base.tsx"
+        }
+      ]
+    },
+    {
       "name": "context-menu",
       "type": "registry:ui",
       "dependencies": [],
@@ -10480,6 +10484,18 @@
           "path": "registry/default/ui/context-menu/radix.tsx",
           "type": "registry:ui",
           "target": "components/ui/context-menu/radix.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context-menu-variants",
+      "type": "registry:ui",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/ui/context-menu/variants.ts",
+          "type": "registry:ui",
+          "target": "components/ui/context-menu/variants.ts"
         }
       ]
     },

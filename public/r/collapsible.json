@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "collapsible",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/collapsible/index.tsx",
+      "content": "export * from './radix'\n",
+      "type": "registry:ui",
+      "target": "components/ui/collapsible/index.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

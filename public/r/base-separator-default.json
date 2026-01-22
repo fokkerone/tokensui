@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-separator-default",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge",
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3333/r/separator-base.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/components/base-separator/default.tsx",
+      "content": "import Link from \"next/link\";\nimport { Separator } from \"@/registry/default/ui/separator/base\";\n\nexport default function SeparatorDemo() {\n  return (\n    <div className=\"text-foreground\">\n      <div className=\"\">\n        <h4 className=\"text-xl font-medium leading-6\">Select BaseUI Day</h4>\n        <p className=\"text-sm text-muted-foreground\">\n          We are lazy on these days a week\n        </p>\n      </div>\n      <Separator className=\"my-4\" />\n      <div className=\"flex h-5 items-center space-x-4 text-sm\">\n        <Link\n          href=\"#\"\n          className=\"hover:text-primary hover:underline hover:underline-offset-2\"\n        >\n          Monday\n        </Link>\n        <Separator orientation=\"vertical\" />\n        <Link\n          href=\"#\"\n          className=\"hover:text-primary hover:underline hover:underline-offset-2\"\n        >\n          Tuesday\n        </Link>\n        <Separator orientation=\"vertical\" />\n        <Link\n          href=\"#\"\n          className=\"hover:text-primary hover:underline hover:underline-offset-2\"\n        >\n          Wednesday\n        </Link>\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": ""
+    },
+    {
+      "path": "registry/default/ui/separator/base.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { cn } from '@/registry/default/lib/utils';\nimport { Separator as SeparatorPrimitive } from '@base-ui/react';\n\nfunction Separator({\n  className,\n  orientation = 'horizontal',\n  ...props\n}: React.ComponentProps<typeof SeparatorPrimitive>) {\n  return (\n    <SeparatorPrimitive\n      data-slot=\"separator\"\n      orientation={orientation}\n      className={cn('shrink-0 bg-border', orientation === 'horizontal' ? 'h-px w-full' : 'h-full w-px', className)}\n      {...props}\n    />\n  );\n}\n\nexport { Separator };\n",
+      "type": "registry:ui",
+      "target": "components/ui/separator/index.tsx"
+    },
+    {
+      "path": "registry/default/lib/utils.ts",
+      "content": "import { clsx, type ClassValue } from 'clsx';\nimport { twMerge } from 'tailwind-merge';\n\n/**\n * Merges Tailwind class names, resolving any conflicts.\n *\n * @param inputs - An array of class names to merge.\n * @returns A string of merged and optimized class names.\n */\nexport function cn(...inputs: ClassValue[]): string {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:lib",
+      "target": ""
+    }
+  ],
+  "type": "registry:component"
+}

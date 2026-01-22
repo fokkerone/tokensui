@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-variants",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/command/variants.ts",
+      "content": "import { cva } from \"class-variance-authority\";\n\nexport const commandVariants = cva(\n  `bg-popover text-popover-foreground \n  border border-border shadow-md rounded-md \n  focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 \n  dark:focus:ring-ring/40 dark:bg-popover-dark dark:text-popover-foreground-dark`,\n  {\n    variants: {\n      size: {\n        sm: \"w-64\",\n        md: \"w-80\",\n        lg: \"w-96\",\n      },\n    },\n    defaultVariants: {\n      size: \"md\",\n    },\n  },\n);\n\nconst commandItemVariants = cva(\n  `relative flex text-foreground cursor-default gap-2 \n  select-none items-center rounded-sm px-2 py-1.5 text-sm outline-hidden \n  data-[disabled=true]:pointer-events-none data-[selected=true]:bg-accent \n  data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0\n[&_svg:not([role=img]):not([class*=text-])]:opacity-60'`,\n);\n\nconst commandGroupVariants = cva(\n  `overflow-hidden p-1.5 text-foreground\n  **:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:py-1.5 \n  **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:font-medium \n  **:[[cmdk-group-heading]]:text-muted-foreground`,\n);\n\nconst commandSeparatorVariants = cva(`-mx-1.5 h-px bg-border`);\nconst commandShortcutVariants = cva(\n  `ms-auto text-xs tracking-widest text-muted-foreground`,\n);\nexport {\n  commandItemVariants,\n  commandGroupVariants,\n  commandSeparatorVariants,\n  commandShortcutVariants,\n};\n",
+      "type": "registry:ui",
+      "target": "components/ui/command/variants.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/badge/index.tsx",
+      "content": "export * from './base';\n",
+      "type": "registry:ui",
+      "target": "components/ui/badge/index.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

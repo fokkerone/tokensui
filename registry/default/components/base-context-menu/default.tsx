@@ -13,7 +13,7 @@ import {
   ContextMenuSubContent,
   ContextMenuSubTrigger,
   ContextMenuTrigger,
-} from '@/registry/default/ui/base-context-menu';
+} from "@/registry/default/ui/context-menu/base";
 
 export default function ContextMenuDemo() {
   return (
@@ -47,13 +47,17 @@ export default function ContextMenuDemo() {
           </ContextMenuSubContent>
         </ContextMenuSub>
         <ContextMenuSeparator />
-        <ContextMenuCheckboxItem defaultChecked>Show Line Numbers</ContextMenuCheckboxItem>
+        <ContextMenuCheckboxItem defaultChecked>
+          Show Line Numbers
+        </ContextMenuCheckboxItem>
         <ContextMenuCheckboxItem>Word Wrap</ContextMenuCheckboxItem>
         <ContextMenuSeparator />
         <ContextMenuGroup>
           <ContextMenuRadioGroup defaultValue="dark">
             <ContextMenuGroupLabel inset>Themes</ContextMenuGroupLabel>
-            <ContextMenuRadioItem value="light">Light Theme</ContextMenuRadioItem>
+            <ContextMenuRadioItem value="light">
+              Light Theme
+            </ContextMenuRadioItem>
             <ContextMenuRadioItem value="dark">Dark Theme</ContextMenuRadioItem>
             <ContextMenuRadioItem value="auto">Auto Theme</ContextMenuRadioItem>
           </ContextMenuRadioGroup>

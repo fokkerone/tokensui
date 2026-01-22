@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-dialog",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/alert-dialog/index.tsx",
+      "content": "export * from './radix'\n",
+      "type": "registry:ui",
+      "target": "components/ui/alert-dialog/index.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

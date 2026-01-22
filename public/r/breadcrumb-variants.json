@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb-variants",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/breadcrumb/variants.ts",
+      "content": "const breadcrumbItemClasses = \"inline-flex items-center gap-1.5\";\nconst breadcrumbListClasses =\n  \"flex flex-wrap items-center gap-1.5 wrap-break-word text-sm text-muted-foreground\";\n\nconst breadcrumbLinkClasses = \"transition-colors hover:text-foreground\";\nconst breadcrumbSeparatorClasses = \"[&>svg]:w-3.5 [&>svg]:h-3.5\";\n\nexport {\n  breadcrumbItemClasses,\n  breadcrumbListClasses,\n  breadcrumbLinkClasses,\n  breadcrumbSeparatorClasses,\n};\n",
+      "type": "registry:ui",
+      "target": "components/ui/breadcrumb/variants.ts"
+    }
+  ],
+  "type": "registry:ui"
+}
