@@ -210,7 +210,7 @@ function ComponentPreviewToolbar() {
         </Tabs>
 
         <div className="flex items-center gap-2">
-          <CliCodeCopyButton name={path.replaceAll("/", "-")} />
+          <CliCodeCopyButton name={path} />
           <RtlToggleButton />
           <ReloadButton />
           <PreviewCopyCodeButton />
@@ -255,11 +255,11 @@ function ComponentPreviewDemo() {
         setComponent(null);
 
         // Adjust path based on UI library
-        // For Base UI: button/default → base-button/default
+        // For Base UI: button/default → button-base/default
         // For Radix UI: button/default → button/default (unchanged)
         const componentPath =
-          uiLibrary === "base" && !path.startsWith("base-")
-            ? path.replace(/^([^/]+)/, "base-$1")
+          uiLibrary === "base" && !path.split('/')[0].endsWith("-base")
+            ? path.replace(/^([^/]+)/, "$1-base")
             : path;
 
         const ComponentModule = await import(

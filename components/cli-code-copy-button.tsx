@@ -19,10 +19,13 @@ export function CliCodeCopyButton({ name }: { name: string } & React.ComponentPr
   }, []);
 
   // Adjust component name based on UI library
-  // For Base UI: button-default → base-button-default
-  // For Radix UI: button-default → button-default (unchanged)
+  // For Base UI: breadcrumb/default → breadcrumb-base-default
+  // For Radix UI: breadcrumb/default → breadcrumb-default (unchanged)
   // Use 'radix' as default for SSR to avoid hydration mismatch
-  const componentName = mounted && uiLibrary === 'base' && !name.startsWith('base-') ? `base-${name}` : name;
+  const flatName = name.replaceAll('/', '-');
+  const componentName = mounted && uiLibrary === 'base'
+    ? name.replace('/', '-base/').replaceAll('/', '-')
+    : flatName;
 
   const REGISTRY = process.env.NEXT_PUBLIC_SHADCN_REGISTRY_URL || '@toui';
   const commands = {
