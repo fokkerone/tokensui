@@ -284,12 +284,6 @@ export const sitemapConfig: SitemapConfig = {
           description:
             "A filterable select input that allows users to choose from predefined options. Built on top of Base UI Combobox component with shadcn styling.",
         },
-        {
-          title: "Context Menu",
-          href: "/docs/base-context-menu",
-          description:
-            "A menu that appears upon user interaction, such as a right-click, providing contextual actions and options.",
-        },
 
         {
           title: "Dialog",
@@ -699,6 +693,12 @@ export const sitemapConfig: SitemapConfig = {
           href: "/docs/marquee",
           description:
             "Scrolling text and content display with customizable speed, direction, and seamless loop animations.",
+        },
+        {
+          title: "infinitesidecarousel",
+          href: "/docs/infinitesidecarousel",
+          description:
+            "infinite side-scrolling carousel with smooth animations, responsive design, and customizable item spacing.",
         },
         {
           title: "GitHub Button",

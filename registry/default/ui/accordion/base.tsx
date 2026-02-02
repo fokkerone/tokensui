@@ -60,16 +60,14 @@ export interface AccordionTriggerProps
 
 function AccordionTrigger({ className, variant, indicator, children, ...props }: AccordionTriggerProps) {
   return (
-    <AccordionPrimitive.Header className="flex">
-      <AccordionPrimitive.Trigger
-        data-slot="accordion-trigger"
-        className={cn(accordionTriggerVariants({ variant, indicator }), className)}
-        {...props}
-      >
-        {children}
-        <ChevronDown className="size-4 shrink-0 transition-transform duration-200" />
-      </AccordionPrimitive.Trigger>
-    </AccordionPrimitive.Header>
+    <AccordionPrimitive.Trigger
+      data-slot="accordion-trigger"
+      className={cn(accordionTriggerVariants({ variant, indicator }), className)}
+      {...props}
+    >
+      {children}
+      <ChevronDown className="size-4 shrink-0 transition-transform duration-200" />
+    </AccordionPrimitive.Trigger>
   );
 }
 

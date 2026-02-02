@@ -1,0 +1,6 @@
+{
+  "infinitesidecarousel/default": {
+    "code": "export default function InputDemo() {\n  return <div className=\"w-80\">lalalalaalal</div>;\n}\n",
+    "highlightedCode": "<pre class=\"shiki github-dark-default\" style=\"background-color:#0d1117;color:#e6edf3\" tabindex=\"0\"><code data-line-numbers=\"\"><span class=\"line\"><span style=\"color:#FF7B72\">export</span><span style=\"color:#FF7B72\"> default</span><span style=\"color:#FF7B72\"> function</span><span style=\"color:#D2A8FF\"> InputDemo</span><span style=\"color:#FFA657\">() </span><span style=\"color:#E6EDF3\">{</span></span>\n<span class=\"line\"><span style=\"color:#FF7B72\">  return</span><span style=\"color:#E6EDF3\"> &#x3C;</span><span style=\"color:#7EE787\">div</span><span style=\"color:#79C0FF\"> className</span><span style=\"color:#FF7B72\">=</span><span style=\"color:#A5D6FF\">\"w-80\"</span><span style=\"color:#E6EDF3\">>lalalalaalal&#x3C;/</span><span style=\"color:#7EE787\">div</span><span style=\"color:#E6EDF3\">>;</span></span>\n<span class=\"line\"><span style=\"color:#E6EDF3\">}</span></span>\n<span class=\"line\"></span></code></pre>"
+  }
+}
