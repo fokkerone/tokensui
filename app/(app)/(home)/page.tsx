@@ -34,9 +34,7 @@ export default function Page() {
       </section>
 
       <section className="relativepy-16">
-        <div className="">
-          <InfiniteBoxCarousel />
-        </div>
+        <div className="">{/* <InfiniteBoxCarousel /> */}</div>
       </section>
 
       {/* <Container>
