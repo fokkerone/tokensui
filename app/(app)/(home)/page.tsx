@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { InfiniteBoxCarousel } from '@/registry/default/components/animated/sidescroller';
-import { Container } from '@/registry/default/components/container/container';
-import { TypingText } from '@/registry/default/ui/typing-text';
-import { TwicImg } from '@twicpics/components/react';
-import AntigravityScene from '@/components/antigravity-scene';
-import SiteHero from '@/components/site-hero';
-import { Features2 } from '../../../components/home/features2';
-import { Feature166 } from '../../../components/home/section_facts';
+import React from "react";
+import { InfiniteBoxCarousel } from "@/registry/default/ui/sidescroller";
+import { Container } from "@/registry/default/components/container/container";
+import { TypingText } from "@/registry/default/ui/typing-text";
+import { TwicImg } from "@twicpics/components/react";
+import AntigravityScene from "@/components/antigravity-scene";
+import SiteHero from "@/components/site-hero";
+import { Features2 } from "../../../components/home/features2";
+import { Feature166 } from "../../../components/home/section_facts";
 
 export default function Page() {
   return (
@@ -34,9 +34,7 @@ export default function Page() {
       </section>
 
       <section className="relativepy-16">
-        <div className="">
-          <InfiniteBoxCarousel />
-        </div>
+        <div className="">{/* <InfiniteBoxCarousel /> */}</div>
       </section>
 
       {/* <Container>

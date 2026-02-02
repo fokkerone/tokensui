@@ -1,32 +1,41 @@
-import Link from 'next/link';
-import { Container } from '@/registry/default/components/container/container';
-import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
-import { sitemapConfig } from '@/config/sitemap';
+"use client";
+
+import Link from "next/link";
+import { Container } from "@/registry/default/components/container/container";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { sitemapConfig } from "@/config/sitemap";
+import { useNavigation } from "./nav/navigation-context";
 
 interface FullscreenMegaMenuProps {
-  onClose: () => void;
+  onClose?: () => void;
 }
 
 // Get Radix UI Components from sitemap
-const radixComponents = sitemapConfig.docsNav.find((section) => section.title === 'Radix UI Components')?.items || [];
+const radixComponents =
+  sitemapConfig.docsNav.find(
+    (section) => section.title === "Radix UI Components",
+  )?.items || [];
 
 const quickLinks = [
-  { label: 'All Components', href: '/ui' },
-  { label: 'Blocks', href: '/blocks' },
-  { label: 'Documentation', href: '/docs' },
-  { label: 'MCP Agentic AI', href: '/docs' },
-  { label: 'Changelog', href: '/docs/changelog' },
+  { label: "All Components", href: "/ui" },
+  { label: "Blocks", href: "/blocks" },
+  { label: "Documentation", href: "/docs" },
+  { label: "MCP Agentic AI", href: "/docs" },
+  { label: "Changelog", href: "/docs/changelog" },
 ];
 
 export function FullscreenMegaMenu({ onClose }: FullscreenMegaMenuProps) {
+  const { closeMegaMenu } = useNavigation();
+  const handleClose = onClose ?? closeMegaMenu;
+
   return (
     <motion.div
       className={`fixed inset-0 z-40 bg-(--mainnav-bg) overflow-auto`}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.3, ease: 'easeInOut' }}
+      transition={{ duration: 0.3, ease: "easeInOut" }}
     >
       <Container className="pt-24">
         {/* Header */}
@@ -39,7 +48,9 @@ export function FullscreenMegaMenu({ onClose }: FullscreenMegaMenuProps) {
           <span className="font-body text-xs font-medium uppercase tracking-[0.2em] text-white/60">
             unified Radix & Base UI
           </span>
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-medium text-white mt-4">All Components</h2>
+          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-medium text-white mt-4">
+            All Components
+          </h2>
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
@@ -53,9 +64,9 @@ export function FullscreenMegaMenu({ onClose }: FullscreenMegaMenuProps) {
                   transition={{ delay: 0.05 + index * 0.02, duration: 0.3 }}
                 >
                   <Link
-                    href={component.href || '#'}
+                    href={component.href || "#"}
                     className="group flex  items-baseline gap-2 py-[0.5vh] text-white/80 hover:text-white transition-colors"
-                    onClick={onClose}
+                    onClick={handleClose}
                   >
                     <span className="font-body text-md group-hover:underline decoration-1 underline-offset-4">
                       {component.title}
@@ -83,7 +94,9 @@ export function FullscreenMegaMenu({ onClose }: FullscreenMegaMenuProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.5 }}
           >
-            <h4 className="font-body text-xs font-medium uppercase tracking-[0.2em] text-white/60 mb-8">Quicklinks</h4>
+            <h4 className="font-body text-xs font-medium uppercase tracking-[0.2em] text-white/60 mb-8">
+              Quicklinks
+            </h4>
             <nav className="space-y-1">
               {quickLinks.map((link, index) => (
                 <motion.a
@@ -108,9 +121,16 @@ export function FullscreenMegaMenu({ onClose }: FullscreenMegaMenuProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.4 }}
             >
-              <p className="font-body text-sm text-white/60 mb-4">Nicht sicher, was zu Ihnen passt?</p>
-              <a href="#" className="inline-flex items-center gap-3 font-body text-base font-medium text-white group">
-                <span className="group-hover:underline">Kostenlose Beratung</span>
+              <p className="font-body text-sm text-white/60 mb-4">
+                Nicht sicher, was zu Ihnen passt?
+              </p>
+              <a
+                href="#"
+                className="inline-flex items-center gap-3 font-body text-base font-medium text-white group"
+              >
+                <span className="group-hover:underline">
+                  Kostenlose Beratung
+                </span>
                 <motion.span
                   className="text-xl"
                   animate={{ x: [0, 4, 0] }}
