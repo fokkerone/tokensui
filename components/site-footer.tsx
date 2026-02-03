@@ -1,7 +1,6 @@
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import Logo from '@/assets/svg/logo';
-import TextPressure from '@/registry/default/ui/dynamic-font';
+import Link from "next/link";
+import Logo from "@/assets/svg/logo";
+import TextPressure from "@/registry/default/ui/dynamic-font";
 // export function SiteFooter() {
 //   const pathname = usePathname();
 
@@ -57,9 +56,9 @@ import TextPressure from '@/registry/default/ui/dynamic-font';
 // }
 
 //import { Logo, LogoImage, LogoText } from '@/';
-import { Separator } from '@/registry/default/ui/separator';
-import { trackEvent } from '@/lib/analytics';
-import { cn } from '@/lib/utils';
+import { Separator } from "@/registry/default/ui/separator";
+import { trackEvent } from "@/lib/analytics";
+import { cn } from "@/lib/utils";
 
 interface MenuItem {
   title: string;
@@ -87,57 +86,57 @@ interface Footer2Props {
 
 const SiteFooter = ({
   logo = {
-    src: 'https://deifkwefumgah.cloudfront.net/shadcnblocks/block/block-1.svg',
-    alt: 'blocks for shadcn/ui',
-    title: 'Shadcnblocks.com',
-    url: 'https://www.shadcnblocks.com',
+    src: "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/block-1.svg",
+    alt: "blocks for shadcn/ui",
+    title: "Shadcnblocks.com",
+    url: "https://www.shadcnblocks.com",
   },
-  tagline = 'Components made easy.',
+  tagline = "Components made easy.",
   menuItems = [
     {
-      title: 'Components',
+      title: "Components",
       links: [
-        { text: 'Overview', url: '#' },
-        { text: 'Pricing', url: '#' },
-        { text: 'Marketplace', url: '#' },
-        { text: 'Features', url: '#' },
-        { text: 'Integrations', url: '#' },
-        { text: 'Pricing', url: '#' },
+        { text: "Overview", url: "#" },
+        { text: "Pricing", url: "#" },
+        { text: "Marketplace", url: "#" },
+        { text: "Features", url: "#" },
+        { text: "Integrations", url: "#" },
+        { text: "Pricing", url: "#" },
       ],
     },
     {
-      title: 'Blocks',
+      title: "Blocks",
       links: [
-        { text: 'Charts', url: '#' },
-        { text: 'Team', url: '#' },
-        { text: 'Blog', url: '#' },
-        { text: 'Careers', url: '#' },
-        { text: 'Contact', url: '#' },
-        { text: 'Privacy', url: '#' },
+        { text: "Charts", url: "#" },
+        { text: "Team", url: "#" },
+        { text: "Blog", url: "#" },
+        { text: "Careers", url: "#" },
+        { text: "Contact", url: "#" },
+        { text: "Privacy", url: "#" },
       ],
     },
     {
-      title: 'Examples',
+      title: "Examples",
       links: [
-        { text: 'Help', url: '#' },
-        { text: 'Sales', url: '#' },
-        { text: 'Advertise', url: '#' },
+        { text: "Help", url: "#" },
+        { text: "Sales", url: "#" },
+        { text: "Advertise", url: "#" },
       ],
     },
 
     {
-      title: 'Docs',
+      title: "Docs",
       links: [
-        { text: 'Twitter', url: '#' },
-        { text: 'Instagram', url: '#' },
-        { text: 'LinkedIn', url: '#' },
+        { text: "Twitter", url: "#" },
+        { text: "Instagram", url: "#" },
+        { text: "LinkedIn", url: "#" },
       ],
     },
   ],
-  copyright = '© 2025 TOUI.dev. All rights reserved.',
+  copyright = "© 2025 TOUI.dev. All rights reserved.",
   bottomLinks = [
-    { text: 'Terms and Conditions', url: '#' },
-    { text: 'Privacy Policy', url: '#' },
+    { text: "Terms and Conditions", url: "#" },
+    { text: "Privacy Policy", url: "#" },
   ],
 }: Footer2Props) => {
   return (
@@ -171,7 +170,10 @@ const SiteFooter = ({
                 <h3 className="mb-4 font-bold">{section.title}</h3>
                 <ul className="text-muted-foreground space-y-4">
                   {section.links.map((link, linkIdx) => (
-                    <li key={linkIdx} className="hover:text-primary font-medium">
+                    <li
+                      key={linkIdx}
+                      className="hover:text-primary font-medium"
+                    >
                       <a href={link.url}>{link.text}</a>
                     </li>
                   ))}
