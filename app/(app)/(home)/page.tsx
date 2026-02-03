@@ -1,14 +1,39 @@
-"use client";
-
+import type { Metadata } from "next";
 import React from "react";
-import { InfiniteBoxCarousel } from "@/registry/default/ui/sidescroller";
+//import { InfiniteBoxCarousel } from "@/registry/default/ui/sidescroller";
 import { Container } from "@/registry/default/components/container/container";
 import { TypingText } from "@/registry/default/ui/typing-text";
-import { TwicImg } from "@twicpics/components/react";
+//import { TwicImg } from "@twicpics/components/react";
 import AntigravityScene from "@/components/antigravity-scene";
 import SiteHero from "@/components/site-hero";
 import { Features2 } from "../../../components/home/features2";
-import { Feature166 } from "../../../components/home/section_facts";
+import { siteConfig } from "@/config/site";
+//import { Feature166 } from "../../../components/home/section_facts";
+
+export const metadata: Metadata = {
+  title: siteConfig.name,
+  description: siteConfig.description,
+  openGraph: {
+    title: siteConfig.name,
+    description: siteConfig.description,
+    type: "website",
+    url: siteConfig.url,
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: siteConfig.name,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.name,
+    description: siteConfig.description,
+    images: [siteConfig.ogImage],
+  },
+};
 
 export default function Page() {
   return (
@@ -23,7 +48,7 @@ export default function Page() {
 
       <section className="-mt-12 pb-32">
         <Container>
-          <div className="aspect-[16/9] rounded-2xl dark:bg-neutral-900 border border-neutral-700/70"></div>
+          <div className="aspect-video rounded-2xl dark:bg-neutral-900 border border-neutral-700/70"></div>
         </Container>
       </section>
 
