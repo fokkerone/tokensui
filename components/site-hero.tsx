@@ -1,76 +1,82 @@
-import Link from 'next/link';
-import { Button } from '@/registry/default/ui/button';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/registry/default/ui/tooltip/radix';
-import { Zap } from 'lucide-react';
-import { trackEvent } from '@/lib/analytics';
-import { Icons } from '@/components/icons';
-import { MovingLabel } from '@/components/moving-border';
+"use client";
+
+import Link from "next/link";
+import { Button } from "@/registry/default/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/registry/default/ui/tooltip/radix";
+import { Zap } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
+import { Icons } from "@/components/icons";
+import { MovingLabel } from "@/components/moving-border";
 
 export default function SiteHero() {
   const brands = [
     {
-      title: 'Tailwind 4',
+      title: "Tailwind 4",
       logo: Icons.tailwind,
-      tooltip: '',
+      tooltip: "",
     },
     {
-      title: 'React 19',
+      title: "React 19",
       logo: Icons.react,
-      tooltip: '',
+      tooltip: "",
     },
     {
-      title: 'Next.js 16.1',
+      title: "Next.js 16.1",
       logo: Icons.nextjs,
-      tooltip: '',
+      tooltip: "",
     },
     {
-      title: 'Radix UI',
+      title: "Radix UI",
       logo: Icons.radixui,
-      tooltip: '',
-      className: 'h-full w-full ms-1',
+      tooltip: "",
+      className: "h-full w-full ms-1",
     },
     {
-      title: 'Base UI',
+      title: "Base UI",
       logo: Icons.baseui,
-      tooltip: '',
-      className: 'h-full w-full ms-1',
+      tooltip: "",
+      className: "h-full w-full ms-1",
     },
     {
-      title: 'shadcn/ui',
+      title: "shadcn/ui",
       logo: Icons.shadcn,
-      tooltip: '',
+      tooltip: "",
     },
     {
-      title: 'Motion',
+      title: "Motion",
       logo: Icons.motion,
-      tooltip: '',
-      className: 'size-10 -mt-2',
+      tooltip: "",
+      className: "size-10 -mt-2",
     },
 
     {
-      title: 'Three.js',
+      title: "Three.js",
       logo: Icons.threejs,
-      tooltip: 'Three.js',
-      className: 'size-6 ml-3',
+      tooltip: "Three.js",
+      className: "size-6 ml-3",
     },
   ];
 
   const handleGetStartedClick = () => {
     trackEvent({
-      name: 'site_hero_get_started_link_click',
+      name: "site_hero_get_started_link_click",
       properties: {
-        category: 'conversion',
-        label: 'Hero Get Started Click',
-        destination: '/docs/installation',
+        category: "conversion",
+        label: "Hero Get Started Click",
+        destination: "/docs/installation",
       },
     });
   };
 
   const handleBrandClick = (brand: string) => {
     trackEvent({
-      name: `site_hero_brand_${brand.toLowerCase().replace(/\./g, '')}_click`,
+      name: `site_hero_brand_${brand.toLowerCase().replace(/\./g, "")}_click`,
       properties: {
-        category: 'engagement',
+        category: "engagement",
         label: `Hero Brand ${brand} Click`,
         brand,
       },
@@ -79,10 +85,10 @@ export default function SiteHero() {
 
   const handleMovingLabelClick = () => {
     trackEvent({
-      name: 'site_hero_weekly_releases_label_click',
+      name: "site_hero_weekly_releases_label_click",
       properties: {
-        category: 'engagement',
-        label: 'Hero Weekly Releases Label Click',
+        category: "engagement",
+        label: "Hero Weekly Releases Label Click",
       },
     });
   };
@@ -102,11 +108,20 @@ export default function SiteHero() {
             <Zap className="size-4 text-muted-foreground" />
           </MovingLabel>
 
-          <h1 className="text-2xl lg:text-[5rem] font-bold text-center">UI/DX Quantum Leap</h1>
-          <h2 className="text-center text-3xl max-w-3xl">with nextgen DesignToken React UI library</h2>
+          <h1 className="text-2xl lg:text-[5rem] font-bold text-center">
+            UI/DX Quantum Leap
+          </h1>
+          <h2 className="text-center text-3xl max-w-3xl">
+            with nextgen DesignToken React UI library
+          </h2>
 
           <div className="flex items-center gap-3.5 mb-4">
-            <Button asChild variant="ghost" size="lg" className="text-nowrap px-4 rounded-full gap-1.5">
+            <Button
+              asChild
+              variant="ghost"
+              size="lg"
+              className="text-nowrap px-4 rounded-full gap-1.5"
+            >
               <Link href="/docs/installation" onClick={handleGetStartedClick}>
                 Get Started <span className="opacity-70">- It&apos;s free</span>
               </Link>
@@ -115,11 +130,19 @@ export default function SiteHero() {
 
           <div className="flex items-center justify-center gap-6 -ms-3">
             {brands.map((brand, index) => (
-              <div key={index} className="flex flex-col items-center" onClick={() => handleBrandClick(brand.title)}>
+              <div
+                key={index}
+                className="flex flex-col items-center"
+                onClick={() => handleBrandClick(brand.title)}
+              >
                 <Tooltip>
                   <TooltipTrigger className="size-6">
                     {brand.logo({
-                      className: 'opacity-70' + (brand.className ? ` ${brand.className}` : 'w-full h-full'),
+                      className:
+                        "opacity-70" +
+                        (brand.className
+                          ? ` ${brand.className}`
+                          : "w-full h-full"),
                     })}
                   </TooltipTrigger>
                   <TooltipContent>{brand.title}</TooltipContent>

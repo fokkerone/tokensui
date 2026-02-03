@@ -13,9 +13,6 @@ const nextConfig = {
   serverExternalPackages: ["@prisma/client"],
   reactStrictMode: true,
 
-  // Static optimization
-  swcMinify: true,
-
   // Enable experimental static optimization
   experimental: {
     optimizePackageImports: ["lucide-react", "@radix-ui/react-icons"],
