@@ -1,57 +1,80 @@
-import { Badge } from '@/registry/default/ui/badge';
-import { Button } from '@/registry/default/ui/button';
-import { Separator } from '@/registry/default/ui/separator';
-import { CircleCheck } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import type { Metadata } from "next";
+import { Badge } from "@/registry/default/ui/badge";
+import { Button } from "@/registry/default/ui/button";
+import { Separator } from "@/registry/default/ui/separator";
+import { CircleCheck } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+export const metadata: Metadata = {
+  title: "Pricing - Token UI",
+  description: "Choose the perfect plan for your AI portrait generation needs.",
+  openGraph: {
+    title: "Pricing - Token UI",
+    description:
+      "Choose the perfect plan for your AI portrait generation needs.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Pricing - Token UI",
+    description:
+      "Choose the perfect plan for your AI portrait generation needs.",
+  },
+};
 
 const plans = [
   {
-    name: 'Starter',
+    name: "Starter",
     price: 19,
-    description: 'Get 20 AI-generated portraits with 2 unique styles and filters.',
+    description:
+      "Get 20 AI-generated portraits with 2 unique styles and filters.",
     features: [
-      '5 hours turnaround time',
-      '20 AI portraits',
-      'Choice of 2 styles',
-      'Choice of 2 filters',
-      '2 retouch credits',
+      "5 hours turnaround time",
+      "20 AI portraits",
+      "Choice of 2 styles",
+      "Choice of 2 filters",
+      "2 retouch credits",
     ],
-    buttonText: 'Get 20 portraits in 5 hours',
+    buttonText: "Get 20 portraits in 5 hours",
   },
   {
-    name: 'Advanced',
+    name: "Advanced",
     price: 29,
     isRecommended: true,
-    description: 'Get 50 AI-generated portraits with 5 unique styles and filters.',
+    description:
+      "Get 50 AI-generated portraits with 5 unique styles and filters.",
     features: [
-      '3 hours turnaround time',
-      '50 AI portraits',
-      'Choice of 5 styles',
-      'Choice of 5 filters',
-      '5 retouch credits',
+      "3 hours turnaround time",
+      "50 AI portraits",
+      "Choice of 5 styles",
+      "Choice of 5 filters",
+      "5 retouch credits",
     ],
-    buttonText: 'Get 50 portraits in 3 hours',
+    buttonText: "Get 50 portraits in 3 hours",
     isPopular: true,
   },
   {
-    name: 'Premium',
+    name: "Premium",
     price: 49,
-    description: 'Get 100 AI-generated portraits with 10 unique styles and filters.',
+    description:
+      "Get 100 AI-generated portraits with 10 unique styles and filters.",
     features: [
-      '1-hour turnaround time',
-      '100 AI portraits',
-      'Choice of 10 styles',
-      'Choice of 10 filters',
-      '10 retouch credits',
+      "1-hour turnaround time",
+      "100 AI portraits",
+      "Choice of 10 styles",
+      "Choice of 10 filters",
+      "10 retouch credits",
     ],
-    buttonText: 'Get 100 portraits in 1 hour',
+    buttonText: "Get 100 portraits in 1 hour",
   },
 ];
 
 const Pricing = () => {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center py-12 px-6">
-      <h2 className="text-5xl font-semibold text-center tracking-[-0.03em]">Our Plans</h2>
+      <h2 className="text-5xl font-semibold text-center tracking-[-0.03em]">
+        Our Plans
+      </h2>
       <p className="mt-3 text-xl text-center text-muted-foreground">
         Choose the plan that fits your needs and get started today
       </p>
@@ -60,16 +83,20 @@ const Pricing = () => {
         {plans.map((plan) => (
           <div
             key={plan.name}
-            className={cn('relative border rounded-lg p-6', {
-              'border-2 border-primary py-10': plan.isPopular,
+            className={cn("relative border rounded-lg p-6", {
+              "border-2 border-primary py-10": plan.isPopular,
             })}
           >
             {plan.isPopular && (
-              <Badge className="absolute top-0 right-1/2 translate-x-1/2 -translate-y-1/2">Most Popular</Badge>
+              <Badge className="absolute top-0 right-1/2 translate-x-1/2 -translate-y-1/2">
+                Most Popular
+              </Badge>
             )}
             <h3 className="text-lg font-medium">{plan.name}</h3>
             <p className="mt-2 text-4xl font-semibold">${plan.price}</p>
-            <p className="mt-4 font-medium text-muted-foreground">{plan.description}</p>
+            <p className="mt-4 font-medium text-muted-foreground">
+              {plan.description}
+            </p>
             <Separator className="my-4" />
             <ul className="space-y-2">
               {plan.features.map((feature) => (
@@ -79,7 +106,11 @@ const Pricing = () => {
                 </li>
               ))}
             </ul>
-            <Button variant={plan.isPopular ? 'default' : 'outline'} size="lg" className="w-full mt-6">
+            <Button
+              variant={plan.isPopular ? "default" : "outline"}
+              size="lg"
+              className="w-full mt-6"
+            >
               {plan.buttonText}
             </Button>
           </div>

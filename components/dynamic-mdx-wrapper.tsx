@@ -15,14 +15,14 @@ interface DynamicMdxWrapperProps {
 }
 
 // Transform example keys to be library-agnostic
-// e.g., "base-button/default" -> "button/default"
+// e.g., "button-base/default" -> "button/default"
 function normalizeExampleKeys(examples: ComponentExamples | undefined, prefix: string): ComponentExamples {
   if (!examples) return {};
 
   const normalized: ComponentExamples = {};
   Object.entries(examples).forEach(([key, value]) => {
-    // Remove base- prefix if present
-    const normalizedKey = key.replace(`base-${prefix}/`, `${prefix}/`);
+    // Remove -base suffix if present
+    const normalizedKey = key.replace(`${prefix}-base/`, `${prefix}/`);
     normalized[normalizedKey] = value;
   });
 
@@ -35,8 +35,8 @@ function normalizeCodeKeys(code: ComponentCode | undefined, prefix: string): Com
 
   const normalized: ComponentCode = {};
   Object.entries(code).forEach(([key, value]) => {
-    // Remove base- prefix if present
-    const normalizedKey = key.replace(`base-${prefix}`, prefix);
+    // Remove -base suffix if present
+    const normalizedKey = key.replace(`${prefix}-base`, prefix);
     normalized[normalizedKey] = value;
   });
 
@@ -53,8 +53,8 @@ export function DynamicMdxWrapper({
 }: DynamicMdxWrapperProps) {
   const { uiLibrary } = useUiLibrary();
 
-  // Get the base component name (without "base-" prefix)
-  const baseName = componentName.startsWith('base-') ? componentName.replace('base-', '') : componentName;
+  // Get the base component name (without "-base" suffix)
+  const baseName = componentName.endsWith('-base') ? componentName.replace(/-base$/, '') : componentName;
 
   // Normalize keys so MDX can use generic paths like "button/default"
   const normalizedBaseExamples = React.useMemo(

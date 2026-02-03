@@ -86,11 +86,11 @@ export default async function DocPage({ params }: DocPageProps) {
     notFound();
   }
 
-  // Extract component name from slug (e.g., "base-button" -> "button")
+  // Extract component name from slug (e.g., "button-base" -> "button")
   const componentName = doc.slugAsParams.split('/').pop() || '';
-  const isBaseComponent = componentName.startsWith('base-');
-  const baseComponentName = isBaseComponent ? componentName : `base-${componentName}`;
-  const radixComponentName = isBaseComponent ? componentName.replace('base-', '') : componentName;
+  const isBaseComponent = componentName.endsWith('-base');
+  const baseComponentName = isBaseComponent ? componentName : `${componentName}-base`;
+  const radixComponentName = isBaseComponent ? componentName.replace(/-base$/, '') : componentName;
 
   // Load both Base UI and Radix UI versions if this is a component doc
   let baseExamples, radixExamples, baseCode, radixCode;
@@ -98,7 +98,7 @@ export default async function DocPage({ params }: DocPageProps) {
   if (doc.component) {
     try {
       baseExamples = await resolveComponent(baseComponentName);
-      baseCode = await resolveCode(baseComponentName);
+      baseCode = await resolveCode(radixComponentName);
     } catch (error) {
       console.log(`Base UI version not found for ${baseComponentName}`);
     }

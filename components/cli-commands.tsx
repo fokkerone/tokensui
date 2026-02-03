@@ -22,14 +22,14 @@ export default function CliCommands({ name }: { name: string }) {
   }, []);
 
   // Adjust component name based on UI library selection
-  // For Base UI: use "base-{name}" if not already prefixed
-  // For Radix UI: use "{name}" without prefix
+  // For Base UI: use "{name}-base" if not already suffixed
+  // For Radix UI: use "{name}" without suffix
   // Use name as-is for SSR to avoid hydration mismatch
   const componentName = mounted
-    ? uiLibrary === "base" && !name.startsWith("base-")
-      ? `base-${name}`
-      : uiLibrary === "radix" && name.startsWith("base-")
-        ? name.replace("base-", "")
+    ? uiLibrary === "base" && !name.endsWith("-base")
+      ? `${name}-base`
+      : uiLibrary === "radix" && name.endsWith("-base")
+        ? name.replace(/-base$/, "")
         : name
     : name;
 

@@ -13,7 +13,7 @@ export default function Component() {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink href="/">Breadcrumb</BreadcrumbLink>
+          <BreadcrumbLink href="/">Breadcrumb (base)</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>

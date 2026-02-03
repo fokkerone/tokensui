@@ -226,20 +226,20 @@ export const sitemapConfig: SitemapConfig = {
       items: [
         {
           title: "Button",
-          href: "/docs/base-button",
+          href: "/docs/button",
           description:
             "A button component that can be rendered as another tag or focusable when disabled.",
         },
         {
           title: "Accordion",
-          href: "/docs/base-accordion",
+          href: "/docs/accordion",
           description:
             "A button component that can be rendered as another tag or focusable when disabled.",
         },
 
         {
           title: "Alert Dialog",
-          href: "/docs/base-alert-dialog",
+          href: "/docs/alert-dialog",
           description: "A dialog that requires user response to proceed.",
         },
         {
@@ -249,189 +249,189 @@ export const sitemapConfig: SitemapConfig = {
         },
         {
           title: "Avatar",
-          href: "/docs/base-avatar",
+          href: "/docs/avatar",
           description:
             "User image component with fallback initials, status indicators, and customizable sizing.",
         },
         {
           title: "Badge",
-          href: "/docs/base-badge",
+          href: "/docs/badge",
           description:
             "A customizable badge component built with Base UI and useRender hook for composition.",
         },
         {
           title: "Breadcrumb",
-          href: "/docs/base-breadcrumb",
+          href: "/docs/breadcrumb",
           description:
             "Navigation trail showing current page location with customizable separators and responsive design.",
         },
         {
           title: "Checkbox",
-          href: "/docs/base-checkbox",
+          href: "/docs/checkbox",
           description:
             "A control that allows the user to toggle between checked and not checked.",
         },
         {
           title: "Collapsible",
-          href: "/docs/base-collapsible",
+          href: "/docs/collapsible",
           description:
             "An interactive component that expands/collapses a panel.",
         },
 
         {
           title: "Combobox",
-          href: "/docs/base-combobox",
+          href: "/docs/combobox",
           description:
             "A filterable select input that allows users to choose from predefined options. Built on top of Base UI Combobox component with shadcn styling.",
         },
 
         {
           title: "Dialog",
-          href: "/docs/base-dialog",
+          href: "/docs/dialog",
           description:
             "A modal overlay that captures focus and requires user interaction before dismissing or continuing.",
         },
         {
           title: "Input",
-          href: "/docs/base-input",
+          href: "/docs/input",
           description:
             "A form input field with support for input groups, number input spinners, date input, date time input, time inputs, and more.",
         },
 
         {
           title: "Menu",
-          href: "/docs/base-menu",
+          href: "/docs/menu-base",
           description:
             "A menu component with support for nested items, keyboard navigation, and customizable styling.",
         },
 
         {
           title: "Menubar",
-          href: "/docs/base-menubar",
+          href: "/docs/menubar",
           description:
             "A horizontal menu bar with keyboard navigation. Built on top of Base UI Menubar component with shadcn styling.",
         },
 
         {
           title: "Meter",
-          href: "/docs/base-meter",
+          href: "/docs/meter-base",
           description:
             "A meter component for displaying values within a known range, built with Base UI components.",
         },
         {
           title: "Navigation Menu",
-          href: "/docs/base-navigation-menu",
+          href: "/docs/navigation-menu",
           description:
             "A navigation menu component with keyboard navigation and accessibility features. Built on top of Base UI Navigation Menu component  .",
         },
         {
           title: "Number Field",
-          href: "/docs/base-number-field",
+          href: "/docs/number-field-base",
           description:
             "A number input component with increment/decrement controls and validation. Built on top of Base UI Number Field component.",
         },
         {
           title: "Phone Input",
-          href: "/docs/base-phone-input",
+          href: "/docs/phone-input",
           description:
             "A phone number input component with country selection and validation. Built on top of Base UI components with react-phone-number-input.",
         },
         {
           title: "Popover",
-          href: "/docs/base-popover",
+          href: "/docs/popover",
           description:
             "A floating panel that appears on demand. Built on top of Base UI Popover component with shadcn styling.",
         },
         {
           title: "Preview Card",
-          href: "/docs/base-preview-card",
+          href: "/docs/preview-card-base",
           description:
             "A preview card component for displaying content with hover effects and interactive states. Built on top of Base UI Preview Card component.",
         },
         {
           title: "Progress",
-          href: "/docs/base-progress",
+          href: "/docs/progress",
           description:
             "A progress bar component for displaying task completion status. Built on top of Base UI Progress component.",
         },
         {
           title: "Radio Group",
-          href: "/docs/base-radio-group",
+          href: "/docs/radio-group",
           description:
             "A set of checkable buttons—known as radio buttons—where no more than one of the buttons can be checked at a time. Built on top of Base UI Radio Group component.",
         },
 
         {
           title: "Scroll Area",
-          href: "/docs/base-scroll-area",
+          href: "/docs/scroll-area",
           description:
             "A component that provides a scrollable area with custom scrollbars, built with Base UI components.",
         },
 
         {
           title: "Select",
-          href: "/docs/base-select",
+          href: "/docs/select",
           description:
             "A component that provides a select dropdown with customizable options, built with Base UI components.",
         },
 
         {
           title: "Separator",
-          href: "/docs/base-separator",
+          href: "/docs/separator",
           description:
             "A component that provides a visual separator between content sections, built with Base UI components.",
         },
         {
           title: "Sheet",
-          href: "/docs/base-sheet",
+          href: "/docs/sheet",
           description:
             "A slide-out panel component that displays content from the side of the screen, built with Base UI components.",
         },
         {
           title: "Slider",
-          href: "/docs/base-slider",
+          href: "/docs/slider",
           description:
             "A slider component for selecting values within a range. Built on top of Base UI Slider component.",
         },
         {
           title: "Switch",
-          href: "/docs/base-switch",
+          href: "/docs/switch",
           description:
             "A switch component for toggling between two states. Built on top of Base UI Switch component.",
         },
         {
           title: "Tabs",
-          href: "/docs/base-tabs",
+          href: "/docs/tabs",
           description:
             "A tabs component for switching between different views or sections. Built on top of Base UI Tabs component.",
         },
         {
           title: "Toast",
-          href: "/docs/base-toast",
+          href: "/docs/toast-base",
           description:
             "A toast component for displaying brief messages to the user. Built on top of Base UI Toast component.",
         },
         {
           title: "Toggle",
-          href: "/docs/base-toggle",
+          href: "/docs/toggle",
           description:
             "A toggle component for switching between two states. Built on top of Base UI Toggle component.",
         },
         {
           title: "Toggle Group",
-          href: "/docs/base-toggle-group",
+          href: "/docs/toggle-group",
           description:
             "A set of two-state buttons that can be toggled on or off. Built on top of Base UI Toggle Group component.",
         },
         {
           title: "Toolbar",
-          href: "/docs/base-toolbar",
+          href: "/docs/toolbar-base",
           description:
             "A flexible toolbar component for organizing actions and controls. Built on top of Base UI Toolbar component with comprehensive styling.",
         },
         {
           title: "Tooltip",
-          href: "/docs/base-tooltip",
+          href: "/docs/tooltip",
           description:
             "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it. Built on top of Base UI Tooltip component with shadcn styling.",
         },

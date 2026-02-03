@@ -1,14 +1,19 @@
-'use client';
+"use client";
 
-import React from 'react';
-import Link from 'next/link';
-import { Badge } from '@/registry/default/ui/badge';
-import { Button } from '@/registry/default/ui/button';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/registry/default/ui/tooltip';
-import { ChevronRight, ExternalLink } from 'lucide-react';
-import { templates } from '@/config/templates';
-import { Icons } from '@/components/icons';
-import { SiteHeroTemplates } from '@/components/site-hero-templates';
+import React from "react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Badge } from "@/registry/default/ui/badge";
+import { Button } from "@/registry/default/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/registry/default/ui/tooltip";
+import { ChevronRight, ExternalLink } from "lucide-react";
+import { templates } from "@/config/templates";
+import { Icons } from "@/components/icons";
+import { SiteHeroTemplates } from "@/components/site-hero-templates";
 
 export default function Page() {
   return (
