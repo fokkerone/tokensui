@@ -1,20 +1,23 @@
-import { Suspense } from 'react';
-import { Metadata, Viewport } from 'next';
-import { DM_Serif_Display, Inter } from 'next/font/google';
-import { cn } from '@/registry/default/lib/utils';
-import { Toaster } from '@/registry/default/ui/sonner';
-import { NuqsAdapter } from 'nuqs/adapters/next/app';
-import { META_THEME_COLORS, siteConfig } from '@/config/site';
-import { QueryProvider } from '@/providers/query-provider';
-import { UiLibraryProvider } from '@/providers/ui-library-provider';
+import { Metadata, Viewport } from "next";
+import { DM_Serif_Display, Inter } from "next/font/google";
+import { cn } from "@/registry/default/lib/utils";
+import { Toaster } from "@/registry/default/ui/sonner";
+import { NuqsAdapter } from "nuqs/adapters/next/app";
+import { META_THEME_COLORS, siteConfig } from "@/config/site";
+import { QueryProvider } from "@/providers/query-provider";
+import { UiLibraryProvider } from "@/providers/ui-library-provider";
 // import { Analytics } from '@/components/analytics';
-import GoogleTag from '@/components/google-tag';
-import { ThemeProvider } from '@/components/providers';
-import '@/styles/globals.css';
-import { TwicInstall } from '@twicpics/components/react';
+import GoogleTag from "@/components/google-tag";
+import { ThemeProvider } from "@/components/providers";
+import "@/styles/globals.css";
+import { TwicInstall } from "@twicpics/components/react";
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
-const dmSerif = DM_Serif_Display({ subsets: ['latin'], weight: ['400'], variable: '--font-serif' });
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const dmSerif = DM_Serif_Display({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-serif",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -24,81 +27,81 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   description: siteConfig.description,
   keywords: [
-    'Tailwind',
-    'Tailwind CSS',
-    'Next.js',
-    'React',
-    'Radix UI',
-    'Tanstack Table',
-    'React Templates',
-    'Next.js Templates',
-    'React Components',
-    'Motion',
-    'Headless Components',
-    'Accordion',
-    'Alert',
-    'Alert Dialog',
-    'Aspect Ratio',
-    'Avatar',
-    'Badge',
-    'Breadcrumb',
-    'Button',
-    'Calendar',
-    'Card',
-    'Chart',
-    'Checkbox',
-    'Collapsible',
-    'Command',
-    'Context Menu',
-    'Data Grid',
-    'Data Grid Table',
-    'Data Grid Drag & Drop',
-    'Dialog',
-    'Drawer',
-    'Dropdown Menu',
-    'Form',
-    'Hover Card',
-    'Input',
-    'Input OTP',
-    'KBD',
-    'Label',
-    'List',
-    'Menubar',
-    'Navigation Menu',
-    'Nested Menu',
-    'Pagination',
-    'Popover',
-    'Progress',
-    'Radio Group',
-    'Resizable',
-    'Scroll Area',
-    'Scrollspy',
-    'React Select',
-    'Separator',
-    'Scrollspy',
-    'Sheet',
-    'Skeleton',
-    'Slider',
-    'Sonner',
-    'Spinners',
-    'Switch',
-    'Table',
-    'Tabs',
-    'Textarea',
-    'Toggle',
-    'Toggle Group',
-    'Tooltip',
+    "Tailwind",
+    "Tailwind CSS",
+    "Next.js",
+    "React",
+    "Radix UI",
+    "Tanstack Table",
+    "React Templates",
+    "Next.js Templates",
+    "React Components",
+    "Motion",
+    "Headless Components",
+    "Accordion",
+    "Alert",
+    "Alert Dialog",
+    "Aspect Ratio",
+    "Avatar",
+    "Badge",
+    "Breadcrumb",
+    "Button",
+    "Calendar",
+    "Card",
+    "Chart",
+    "Checkbox",
+    "Collapsible",
+    "Command",
+    "Context Menu",
+    "Data Grid",
+    "Data Grid Table",
+    "Data Grid Drag & Drop",
+    "Dialog",
+    "Drawer",
+    "Dropdown Menu",
+    "Form",
+    "Hover Card",
+    "Input",
+    "Input OTP",
+    "KBD",
+    "Label",
+    "List",
+    "Menubar",
+    "Navigation Menu",
+    "Nested Menu",
+    "Pagination",
+    "Popover",
+    "Progress",
+    "Radio Group",
+    "Resizable",
+    "Scroll Area",
+    "Scrollspy",
+    "React Select",
+    "Separator",
+    "Scrollspy",
+    "Sheet",
+    "Skeleton",
+    "Slider",
+    "Sonner",
+    "Spinners",
+    "Switch",
+    "Table",
+    "Tabs",
+    "Textarea",
+    "Toggle",
+    "Toggle Group",
+    "Tooltip",
   ],
   authors: [
     {
-      name: 'Token UI',
-      url: 'https://toui.dev',
+      name: "Token UI",
+      url: "https://toui.dev",
     },
   ],
-  creator: '@toui.dev',
+  creator: "@toui.dev",
   openGraph: {
-    type: 'website',
-    locale: 'en_US',
+    type: "website",
+    locale: "en_US",
     url: siteConfig.url,
     title: siteConfig.name,
     description: siteConfig.description,
@@ -113,14 +116,14 @@ export const metadata: Metadata = {
     ],
   },
   twitter: {
-    card: 'summary_large_image',
+    card: "summary_large_image",
     title: siteConfig.name,
     description: siteConfig.description,
-    images: ['https://toui.dev/brand/logo-default.png'],
-    creator: '@toui_dev',
+    images: ["https://toui.dev/brand/logo-default.png"],
+    creator: "@toui_dev",
   },
   icons: {
-    icon: '/favicon.ico',
+    icon: "/favicon.ico",
   },
 };
 
@@ -134,13 +137,18 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="light" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
             __html: `
             try {
-              if (localStorage.theme === 'dark' || ((!('theme' in localStorage) || localStorage.theme === 'system') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+              var d = document.documentElement;
+              var isDark = localStorage.theme === 'dark' || ((!('theme' in localStorage) || localStorage.theme === 'system') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+              d.classList.remove('light', 'dark');
+              d.classList.add(isDark ? 'dark' : 'light');
+              d.style.colorScheme = isDark ? 'dark' : 'light';
+              if (isDark) {
                 document.querySelector('meta[name="theme-color"]').setAttribute('content', '${META_THEME_COLORS.dark}')
               }
             } catch (_) {}
@@ -150,7 +158,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       </head>
       <body
         className={cn(
-          'min-h-screen text-base text-foreground bg-background antialiased font-sans',
+          "min-h-screen text-base text-foreground bg-background antialiased font-sans",
           inter.variable,
           dmSerif.variable,
         )}
@@ -159,15 +167,22 @@ export default function RootLayout({ children }: RootLayoutProps) {
           // domain is mandatory
           domain="https://toui-dev.twic.pics"
         />
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange enableColorScheme>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+          enableColorScheme
+        >
           <UiLibraryProvider>
             <QueryProvider>
-              <Suspense>
-                <NuqsAdapter>{children}</NuqsAdapter>
-                {/* <Analytics /> */}
-                <GoogleTag GA_ID={process.env.NEXT_PUBLIC_GA_ID} initialConsent="denied" />
-                <Toaster />
-              </Suspense>
+              <NuqsAdapter>{children}</NuqsAdapter>
+              {/* <Analytics /> */}
+              <GoogleTag
+                GA_ID={process.env.NEXT_PUBLIC_GA_ID}
+                initialConsent="denied"
+              />
+              <Toaster />
             </QueryProvider>
           </UiLibraryProvider>
         </ThemeProvider>

@@ -5,6 +5,16 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * Fix für React Suspense Streaming bei SSG
+ * React verpackt gestreamten Content in <div hidden id="S:X">
+ * Ohne JavaScript bleibt hidden aktiv → leere Seite
+ * Diese Regel macht den Inhalt sichtbar auch ohne JS
+ */
+[hidden][id^="S:"] {
+  display: contents !important;
+}
+
 :root {
 
     --background: var(--color-neutral-50);
