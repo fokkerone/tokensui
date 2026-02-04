@@ -167,6 +167,12 @@ export default async function DocPage({ params }: DocPageProps) {
   return (
     <main className="relative py-6 lg:gap-10 lg:py-8 xl:grid xl:grid-cols-[1fr_250px]">
       <div className="w-full min-w-0">
+        {/* UI Library Toggle - positioned above content for component docs */}
+        {doc.component && (
+          <div className="mb-6">
+            <LibraryToggleIsland />
+          </div>
+        )}
         <div className="space-y-2.5">
           <div className="flex items-center justify-between gap-2.5 ">
             <div className="mb-2.5 flex flex-col items-start space-y-1">
@@ -183,7 +189,6 @@ export default async function DocPage({ params }: DocPageProps) {
             </div>
 
             <div className="flex items-center gap-2.5">
-              {doc.component && <LibraryToggleIsland />}
               <DocsCopyPage
                 page={doc.body.raw}
                 url={

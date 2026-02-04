@@ -1,19 +1,24 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { useLocalStorage } from 'usehooks-ts';
+import * as React from "react";
+import { useLocalStorage } from "usehooks-ts";
 
-type UiLibrary = 'base' | 'radix';
+type UiLibrary = "base" | "radix";
 
 interface UiLibraryContextType {
   uiLibrary: UiLibrary;
   setUiLibrary: (library: UiLibrary) => void;
 }
 
-const UiLibraryContext = React.createContext<UiLibraryContextType | undefined>(undefined);
+const UiLibraryContext = React.createContext<UiLibraryContextType | undefined>(
+  undefined,
+);
 
 export function UiLibraryProvider({ children }: { children: React.ReactNode }) {
-  const [uiLibrary, setUiLibrary] = useLocalStorage<UiLibrary>('ui_library_preference', 'base');
+  const [uiLibrary, setUiLibrary] = useLocalStorage<UiLibrary>(
+    "ui_library_preference",
+    "base",
+  );
 
   const value = React.useMemo(
     () => ({
@@ -23,14 +28,18 @@ export function UiLibraryProvider({ children }: { children: React.ReactNode }) {
     [uiLibrary, setUiLibrary],
   );
 
-  return <UiLibraryContext.Provider value={value}>{children}</UiLibraryContext.Provider>;
+  return (
+    <UiLibraryContext.Provider value={value}>
+      {children}
+    </UiLibraryContext.Provider>
+  );
 }
 
 export function useUiLibrary() {
   const context = React.useContext(UiLibraryContext);
 
   if (context === undefined) {
-    throw new Error('useUiLibrary must be used within a UiLibraryProvider');
+    throw new Error("useUiLibrary must be used within a UiLibraryProvider");
   }
 
   return context;
