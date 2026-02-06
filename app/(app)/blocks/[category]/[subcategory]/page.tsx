@@ -8,15 +8,8 @@ import {
   BreadcrumbList,
   BreadcrumbSeparator,
 } from "@/registry/default/ui/breadcrumb";
-import {
-  getBlocks,
-  getPrimaryCategory,
-  getAllNavigationItems,
-} from "@/lib/blocks";
-import { BlockPreview } from "@/components/block-preview";
-import { BlocksNavMobileToggle } from "@/components/blocks-nav-mobile-toggle";
-import { BlocksNavToggle } from "@/components/blocks-nav-toggle";
-import { BlockNavigation } from "@/components/block-navigation";
+import { getBlocks, getPrimaryCategory } from "@/lib/blocks";
+import { BlockThumbnail } from "@/components/block-thumbnail";
 
 interface PageProps {
   params: Promise<{ category: string; subcategory: string }>;
@@ -99,15 +92,9 @@ export default async function SubcategoryPage({ params }: PageProps) {
 
   const blocks = await getBlocks(primaryCategory, secondaryCategory);
 
-  // Get all navigation items for dropdowns
-  const allCategories = getAllNavigationItems();
-
   return (
-    <div className="container-fixed space-y-6 px-0 lg:px-6 transition-all duration-300">
+    <div className="space-y-6">
       <div className="flex items-center gap-1.5 min-h-8 mb-2.5">
-        <BlocksNavMobileToggle />
-        <BlocksNavToggle />
-
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
@@ -131,42 +118,32 @@ export default async function SubcategoryPage({ params }: PageProps) {
         </Breadcrumb>
       </div>
 
-      <div className="flex flex-col gap-2.5 mb-8.5">
+      <div className="flex flex-col gap-2.5 mb-6">
         <h1 className="text-2xl font-bold m-0">{secondaryCategory.title}</h1>
         <p className="text-base text-muted-foreground max-w-2xl">
           {secondaryCategory.description}
         </p>
       </div>
 
-      {/* Subcategory Navigation */}
-      <BlockNavigation
-        category={category}
-        subcategory={subcategory}
-        allCategories={allCategories}
-        level="subcategory"
-      />
-
-      <div className="space-y-8 lg:space-y-16">
-        {blocks && blocks.length > 0 ? (
-          blocks.map((block, index) => (
-            <div key={block.slug || index} className="space-y-4">
-              <Link
-                href={`/blocks/${category}/${subcategory}/${block.slug}`}
-                className="inline-flex items-center gap-2 text-lg font-semibold hover:underline"
-              >
-                {block.name || block.slug}
-              </Link>
-              <BlockPreview block={block} />
-            </div>
-          ))
-        ) : (
-          <div className="text-center py-8">
-            <p className="text-sm text-muted-foreground">
-              No blocks found in this category.
-            </p>
-          </div>
-        )}
-      </div>
+      {/* Thumbnail Grid */}
+      {blocks && blocks.length > 0 ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          {blocks.map((block, index) => (
+            <BlockThumbnail
+              key={block.slug || index}
+              block={block}
+              primarySlug={category}
+              secondarySlug={subcategory}
+            />
+          ))}
+        </div>
+      ) : (
+        <div className="text-center py-8">
+          <p className="text-sm text-muted-foreground">
+            No blocks found in this category.
+          </p>
+        </div>
+      )}
     </div>
   );
 }

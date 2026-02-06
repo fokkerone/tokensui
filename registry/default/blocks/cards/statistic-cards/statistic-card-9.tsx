@@ -1,9 +1,21 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle, CardToolbar } from '@/registry/default/ui/card';
-import { Progress } from '@/registry/default/ui/progress';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/registry/default/ui/select';
+import { useEffect, useState } from "react";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardToolbar,
+} from "@/registry/default/ui/card";
+import { Progress } from "@/registry/default/ui/progress";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/registry/default/ui/select/radix";
 
 export default function StatisticCard6() {
   const [progress, setProgress] = useState(13);
@@ -36,7 +48,9 @@ export default function StatisticCard6() {
           {/* Progress bar and done tasks */}
           <div className="grow mb-6">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-sm font-medium text-foreground">Tasks Done</span>
+              <span className="text-sm font-medium text-foreground">
+                Tasks Done
+              </span>
               <span className="text-sm font-semibold text-success">12</span>
             </div>
             <Progress value={progress} />
@@ -52,17 +66,22 @@ export default function StatisticCard6() {
               </div>
               <div className="flex flex-col items-center justify-center bg-muted/60 rounded-lg py-3.5 px-2 gap-1">
                 <span className="text-lg font-bold text-yellow-500">14</span>
-                <span className="text-xs text-accent-foreground">In Progress</span>
+                <span className="text-xs text-accent-foreground">
+                  In Progress
+                </span>
               </div>
               <div className="flex flex-col items-center justify-center bg-muted/60 rounded-lg py-3.5 px-2 gap-1">
                 <span className="text-lg font-bold text-violet-500">8</span>
-                <span className="text-xs text-accent-foreground">In Review</span>
+                <span className="text-xs text-accent-foreground">
+                  In Review
+                </span>
               </div>
             </div>
 
             {/* AI prediction footer */}
             <div className="text-xs text-muted-foreground text-center">
-              AI prediction to finish all tasks: <span className="font-semibold text-foreground">1w 4d 2h</span>
+              AI prediction to finish all tasks:{" "}
+              <span className="font-semibold text-foreground">1w 4d 2h</span>
             </div>
           </div>
         </CardContent>

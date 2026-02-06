@@ -27,6 +27,7 @@
     "registry:clear": "rimraf ./public/r/* --glob",
     "cache:build": "pnpm run build:ui && pnpm run build:components && pnpm run build:blocks",
     "predeploy": "pnpm registry:clear && pnpm cache:clear && pnpm cache:build && pnpm run build:registry:local",
+    "generate:thumbnails": "node scripts/generate-block-thumbnails.mjs",
     "test:screenshots": "playwright test",
     "test:screenshots:ui": "playwright test --ui",
     "test:screenshots:debug": "playwright test --debug",

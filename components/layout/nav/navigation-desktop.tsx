@@ -17,7 +17,7 @@ export const NavigationDesktop = forwardRef<
   return (
     <nav
       ref={ref}
-      className={`group/mainnav hidden lg:flex items-center rounded-full pl-1 pr-6 py-1 transition-colors duration-300 ${
+      className={`group/mainnav hidden lg:flex items-center rounded-full pl-1 pr-6 py-1 transition-colors duration-300 pointer-events-auto ${
         megaMenuOpen ? "bg-transparent" : "bg-foreground"
       } ${className}`}
     >

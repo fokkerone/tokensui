@@ -1,13 +1,17 @@
-'use client';
+"use client";
 
-import React, { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
-import { useCopyToClipboard } from '@/registry/default/hooks/use-copy-to-clipboard';
-import { cn } from '@/registry/default/lib/utils';
-import { Button } from '@/registry/default/ui/button';
-import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/registry/default/ui/resizable';
-import { Separator } from '@/registry/default/ui/separator';
-import { Tabs, TabsList, TabsTrigger } from '@/registry/default/ui/tabs';
+import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useCopyToClipboard } from "@/registry/default/hooks/use-copy-to-clipboard";
+import { cn } from "@/registry/default/lib/utils";
+import { Button } from "@/registry/default/ui/button";
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from "@/registry/default/ui/resizable";
+import { Separator } from "@/registry/default/ui/separator";
+import { Tabs, TabsList, TabsTrigger } from "@/registry/default/ui/tabs/radix";
 import {
   ArrowUpRight,
   Check,
@@ -20,23 +24,23 @@ import {
   Smartphone,
   Sun,
   Tablet,
-} from 'lucide-react';
-import { useTheme } from 'next-themes';
-import { ImperativePanelHandle } from 'react-resizable-panels';
-import { BlockItem } from '@/config/types';
-import { trackBlockCodeCopy, trackEvent } from '@/lib/analytics';
-import { toAbsoluteUrl } from '@/lib/helpers';
-import { CliCodeCopyButton } from './cli-code-copy-button';
-import { OpenInV0Button } from './open-in-v0-button';
+} from "lucide-react";
+import { useTheme } from "next-themes";
+import { ImperativePanelHandle } from "react-resizable-panels";
+import { BlockItem } from "@/config/types";
+import { trackBlockCodeCopy, trackEvent } from "@/lib/analytics";
+import { toAbsoluteUrl } from "@/lib/helpers";
+import { CliCodeCopyButton } from "./cli-code-copy-button";
+import { OpenInV0Button } from "./open-in-v0-button";
 
-type ThemeType = 'dark' | 'light' | '';
+type ThemeType = "dark" | "light" | "";
 
-type ResponsiveMode = 'desktop' | 'tablet' | 'mobile';
+type ResponsiveMode = "desktop" | "tablet" | "mobile";
 
 type PreviewPanelContext = {
   block: BlockItem;
-  view: 'code' | 'preview';
-  setView: (view: 'code' | 'preview') => void;
+  view: "code" | "preview";
+  setView: (view: "code" | "preview") => void;
   resizablePanelRef: React.RefObject<ImperativePanelHandle | null>;
   theme: ThemeType;
   setTheme: React.Dispatch<React.SetStateAction<ThemeType>>;
@@ -50,24 +54,35 @@ type PreviewPanelContext = {
   setPanelWidth: React.Dispatch<React.SetStateAction<number>>;
 };
 
-const PreviewPanelContext = React.createContext<PreviewPanelContext | null>(null);
+const PreviewPanelContext = React.createContext<PreviewPanelContext | null>(
+  null,
+);
 
 function usePreviewPanel() {
   const context = React.useContext(PreviewPanelContext);
   if (!context) {
-    throw new Error('usePreviewPanel must be used within a PreviewPanelProvider.');
+    throw new Error(
+      "usePreviewPanel must be used within a PreviewPanelProvider.",
+    );
   }
   return context;
 }
 
-function PreviewPanelProvider({ block, children }: { block: BlockItem; children: React.ReactNode }) {
-  const [view, setView] = useState<PreviewPanelContext['view']>('preview');
+function PreviewPanelProvider({
+  block,
+  children,
+}: {
+  block: BlockItem;
+  children: React.ReactNode;
+}) {
+  const [view, setView] = useState<PreviewPanelContext["view"]>("preview");
   const resizablePanelRef = useRef<ImperativePanelHandle | null>(null);
 
-  const [theme, setTheme] = useState<ThemeType>('');
+  const [theme, setTheme] = useState<ThemeType>("");
   const [rtl, setRtl] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
-  const [responsiveMode, setResponsiveMode] = useState<ResponsiveMode>('desktop');
+  const [responsiveMode, setResponsiveMode] =
+    useState<ResponsiveMode>("desktop");
   const [panelWidth, setPanelWidth] = useState(1024);
 
   const reloadPreview = () => {
@@ -77,11 +92,11 @@ function PreviewPanelProvider({ block, children }: { block: BlockItem; children:
   // Auto-detect responsive mode based on panel width
   useEffect(() => {
     if (panelWidth >= 1024) {
-      setResponsiveMode('desktop');
+      setResponsiveMode("desktop");
     } else if (panelWidth >= 768) {
-      setResponsiveMode('tablet');
+      setResponsiveMode("tablet");
     } else {
-      setResponsiveMode('mobile');
+      setResponsiveMode("mobile");
     }
   }, [panelWidth]);
 
@@ -104,7 +119,10 @@ function PreviewPanelProvider({ block, children }: { block: BlockItem; children:
         setPanelWidth,
       }}
     >
-      <div data-view={view} className="flex min-w-0 flex-col items-stretch w-full">
+      <div
+        data-view={view}
+        className="flex min-w-0 flex-col items-stretch w-full"
+      >
         {children}
       </div>
     </PreviewPanelContext.Provider>
@@ -118,7 +136,7 @@ function PreviewPanelToolbar() {
       <div className="flex items-center grow gap-2">
         <PreviewPanelToolbarTabs />
       </div>
-      <div className={cn('flex items-center justify-between gap-1.5')}>
+      <div className={cn("flex items-center justify-between gap-1.5")}>
         <PreviewPanelResponsive />
         <Separator orientation="vertical" className="mx-2 hidden h-5 xl:flex" />
         {block.name && <CliCodeCopyButton name={block.name} />}
@@ -130,7 +148,8 @@ function PreviewPanelToolbar() {
 }
 
 function PreviewPanelResponsive() {
-  const { responsiveMode, setResponsiveMode, resizablePanelRef, block } = usePreviewPanel();
+  const { responsiveMode, setResponsiveMode, resizablePanelRef, block } =
+    usePreviewPanel();
 
   const handleResponsiveModeChange = (mode: ResponsiveMode) => {
     setResponsiveMode(mode);
@@ -139,13 +158,13 @@ function PreviewPanelResponsive() {
     if (resizablePanelRef.current) {
       let targetSize: number;
       switch (mode) {
-        case 'mobile':
+        case "mobile":
           targetSize = 25; // ~25% of available width for mobile view
           break;
-        case 'tablet':
+        case "tablet":
           targetSize = 50; // ~50% of available width for tablet view
           break;
-        case 'desktop':
+        case "desktop":
         default:
           targetSize = 100; // Full width for desktop view
           break;
@@ -156,11 +175,11 @@ function PreviewPanelResponsive() {
     trackEvent({
       name: `site_preview_responsive_${mode}_click`,
       properties: {
-        category: 'engagement',
+        category: "engagement",
         label: `Preview Responsive ${mode.charAt(0).toUpperCase() + mode.slice(1)} Click`,
         mode,
-        block_name: block.name || '',
-        block_path: block.path || '',
+        block_name: block.name || "",
+        block_path: block.path || "",
       },
     });
   };
@@ -170,27 +189,36 @@ function PreviewPanelResponsive() {
       <Button
         size="icon"
         variant="ghost"
-        className={cn('size-6 rounded-md p-0', responsiveMode === 'desktop' && 'bg-accent')}
+        className={cn(
+          "size-6 rounded-md p-0",
+          responsiveMode === "desktop" && "bg-accent",
+        )}
         title="Desktop view"
-        onClick={() => handleResponsiveModeChange('desktop')}
+        onClick={() => handleResponsiveModeChange("desktop")}
       >
         <Monitor />
       </Button>
       <Button
         size="icon"
         variant="ghost"
-        className={cn('size-6 rounded-md p-0', responsiveMode === 'tablet' && 'bg-accent')}
+        className={cn(
+          "size-6 rounded-md p-0",
+          responsiveMode === "tablet" && "bg-accent",
+        )}
         title="Tablet view"
-        onClick={() => handleResponsiveModeChange('tablet')}
+        onClick={() => handleResponsiveModeChange("tablet")}
       >
         <Tablet />
       </Button>
       <Button
         size="icon"
         variant="ghost"
-        className={cn('size-6 rounded-md p-0', responsiveMode === 'mobile' && 'bg-accent')}
+        className={cn(
+          "size-6 rounded-md p-0",
+          responsiveMode === "mobile" && "bg-accent",
+        )}
         title="Mobile view"
-        onClick={() => handleResponsiveModeChange('mobile')}
+        onClick={() => handleResponsiveModeChange("mobile")}
       >
         <Smartphone />
       </Button>
@@ -205,11 +233,11 @@ function PreviewPanelToolbarTabs() {
     trackEvent({
       name: `site_preview_${value}_tab_click`,
       properties: {
-        category: 'navigation',
+        category: "navigation",
         label: `Preview ${value.charAt(0).toUpperCase() + value.slice(1)} Tab Click`,
         tab: value,
-        block_name: block.name || '',
-        block_path: block.path || '',
+        block_name: block.name || "",
+        block_path: block.path || "",
       },
     });
   };
@@ -218,7 +246,7 @@ function PreviewPanelToolbarTabs() {
     <Tabs
       defaultValue="preview"
       onValueChange={(value: string) => {
-        setView(value as 'preview' | 'code');
+        setView(value as "preview" | "code");
         handleTabClick(value);
       }}
       className="hidden lg:flex"
@@ -243,20 +271,20 @@ function ThemeToggleButton() {
 
   useEffect(() => {
     setMounted(true);
-    setActiveTheme(theme === '' ? resolvedTheme : theme);
+    setActiveTheme(theme === "" ? resolvedTheme : theme);
   }, [theme, resolvedTheme]);
 
   const toggleTheme = () => {
-    const newTheme = activeTheme === 'light' ? 'dark' : 'light';
+    const newTheme = activeTheme === "light" ? "dark" : "light";
     setTheme(newTheme);
     trackEvent({
       name: `site_preview_theme_${newTheme}_click`,
       properties: {
-        category: 'engagement',
+        category: "engagement",
         label: `Preview Theme ${newTheme.charAt(0).toUpperCase() + newTheme.slice(1)} Click`,
         theme: newTheme,
-        block_name: block.name || '',
-        block_path: block.path || '',
+        block_name: block.name || "",
+        block_path: block.path || "",
       },
     });
   };
@@ -272,7 +300,7 @@ function ThemeToggleButton() {
 
   return (
     <Button size="icon" variant="outline" onClick={toggleTheme}>
-      {activeTheme === 'dark' ? <Sun /> : <Moon />}
+      {activeTheme === "dark" ? <Sun /> : <Moon />}
     </Button>
   );
 }
@@ -284,20 +312,25 @@ function RtlToggleButton() {
     const newRtl = !rtl;
     setRtl(newRtl);
     trackEvent({
-      name: `site_preview_direction_${newRtl ? 'rtl' : 'ltr'}_click`,
+      name: `site_preview_direction_${newRtl ? "rtl" : "ltr"}_click`,
       properties: {
-        category: 'engagement',
-        label: `Preview Direction ${newRtl ? 'RTL' : 'LTR'} Click`,
-        direction: newRtl ? 'rtl' : 'ltr',
-        block_name: block.name || '',
-        block_path: block.path || '',
+        category: "engagement",
+        label: `Preview Direction ${newRtl ? "RTL" : "LTR"} Click`,
+        direction: newRtl ? "rtl" : "ltr",
+        block_name: block.name || "",
+        block_path: block.path || "",
       },
     });
   };
 
   return (
-    <Button size="icon" variant="outline" className="text-muted-foreground text-[0.6rem]" onClick={toggleRtl}>
-      {rtl ? 'LTR' : 'RTL'}
+    <Button
+      size="icon"
+      variant="outline"
+      className="text-muted-foreground text-[0.6rem]"
+      onClick={toggleRtl}
+    >
+      {rtl ? "LTR" : "RTL"}
     </Button>
   );
 }
@@ -307,23 +340,23 @@ function PreviewPanelToolbarButtons() {
 
   const handleOpenClick = () => {
     trackEvent({
-      name: 'site_preview_open_new_tab_click',
+      name: "site_preview_open_new_tab_click",
       properties: {
-        category: 'engagement',
-        label: 'Preview Open in New Tab Click',
-        path: block.path || '',
+        category: "engagement",
+        label: "Preview Open in New Tab Click",
+        path: block.path || "",
       },
     });
   };
 
   const handleReloadClick = () => {
     trackEvent({
-      name: 'site_preview_reload_click',
+      name: "site_preview_reload_click",
       properties: {
-        category: 'engagement',
-        label: 'Preview Reload Click',
-        block_name: block.name || '',
-        block_path: block.path || '',
+        category: "engagement",
+        label: "Preview Reload Click",
+        block_name: block.name || "",
+        block_path: block.path || "",
       },
     });
     reloadPreview();
@@ -335,12 +368,21 @@ function PreviewPanelToolbarButtons() {
 
       <RtlToggleButton />
 
-      <Button size="icon" variant="outline" title="Reload Preview" onClick={handleReloadClick}>
+      <Button
+        size="icon"
+        variant="outline"
+        title="Reload Preview"
+        onClick={handleReloadClick}
+      >
         <RefreshCcw />
       </Button>
 
       <Button size="icon" variant="outline" asChild title="Open in New Tab">
-        <Link href={`/preview/${block.path}`} target="_blank" onClick={handleOpenClick}>
+        <Link
+          href={`/preview/${block.path}`}
+          target="_blank"
+          onClick={handleOpenClick}
+        >
           <ArrowUpRight />
         </Link>
       </Button>
@@ -351,7 +393,15 @@ function PreviewPanelToolbarButtons() {
 }
 
 function PreviewPanelView() {
-  const { theme, rtl, view, resizablePanelRef, reloadKey, block, setPanelWidth } = usePreviewPanel();
+  const {
+    theme,
+    rtl,
+    view,
+    resizablePanelRef,
+    reloadKey,
+    block,
+    setPanelWidth,
+  } = usePreviewPanel();
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const panelContainerRef = useRef<HTMLDivElement | null>(null);
 
@@ -359,21 +409,21 @@ function PreviewPanelView() {
     const iframe = iframeRef.current;
     if (iframe?.contentDocument?.documentElement) {
       const iframeDocument = iframe.contentDocument.documentElement;
-      if (theme === 'dark') {
-        iframeDocument.classList.remove('light');
-        iframeDocument.classList.add('dark');
+      if (theme === "dark") {
+        iframeDocument.classList.remove("light");
+        iframeDocument.classList.add("dark");
       }
-      if (theme === 'light') {
-        iframeDocument.classList.remove('dark');
-        iframeDocument.classList.add('light');
+      if (theme === "light") {
+        iframeDocument.classList.remove("dark");
+        iframeDocument.classList.add("light");
       }
-      iframeDocument.setAttribute('dir', rtl ? 'rtl' : 'ltr');
+      iframeDocument.setAttribute("dir", rtl ? "rtl" : "ltr");
     }
   }, [theme, rtl]);
 
   useEffect(() => {
     if (iframeRef.current) {
-      iframeRef.current.src = toAbsoluteUrl('/preview/' + block.path) || '#';
+      iframeRef.current.src = toAbsoluteUrl("/preview/" + block.path) || "#";
     }
   }, [block.path, reloadKey]);
 
@@ -403,11 +453,20 @@ function PreviewPanelView() {
   };
 
   return (
-    <div className={cn('relative -mr-3', view !== 'preview' && 'hidden', theme === 'dark' && 'dark')}>
+    <div
+      className={cn(
+        "relative -mr-3",
+        view !== "preview" && "hidden",
+        theme === "dark" && "dark",
+      )}
+    >
       <div className="absolute inset-0 rounded-xl right-4 bg-muted/30 overflow-hidden">
         <div className="absolute inset-0 rounded-xl bg-background [background-image:radial-gradient(#d4d4d4_1px,transparent_1px)] [background-size:16px_16px] dark:[background-image:radial-gradient(#404040_1px,transparent_1px)]"></div>
       </div>
-      <ResizablePanelGroup direction="horizontal" className="relative z-10 h-full">
+      <ResizablePanelGroup
+        direction="horizontal"
+        className="relative z-10 h-full"
+      >
         <ResizablePanel
           ref={resizablePanelRef}
           className="relative rounded-xl border border-border bg-background md:aspect-auto"
@@ -418,7 +477,7 @@ function PreviewPanelView() {
             <iframe
               ref={iframeRef}
               onLoad={handleLoad}
-              src={toAbsoluteUrl('/preview/' + block.path) || '#'}
+              src={toAbsoluteUrl("/preview/" + block.path) || "#"}
               className="relative w-full h-(--height) overflow-auto bg-background"
             />
             {loading && (
@@ -442,11 +501,14 @@ function PreviewPanelCode() {
 
   return (
     <div
-      className={cn('dark relative h-(--height) [&::-webkit-scrollbar-thumb:bg-white!]', view !== 'code' && 'hidden')}
+      className={cn(
+        "dark relative h-(--height) [&::-webkit-scrollbar-thumb:bg-white!]",
+        view !== "code" && "hidden",
+      )}
     >
       <div
         className={cn(
-          'relative flex items-stretch h-full overflow-hidden rounded-xl bg-card text-foreground border border-border',
+          "relative flex items-stretch h-full overflow-hidden rounded-xl bg-card text-foreground border border-border",
         )}
       >
         {/* Code Viewer */}
@@ -477,7 +539,11 @@ function PreviewPanelCode() {
                     }
                   }}
                 >
-                  {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+                  {copied ? (
+                    <Check className="h-4 w-4" />
+                  ) : (
+                    <Copy className="h-4 w-4" />
+                  )}
                 </Button>
               </>
             )}
@@ -485,7 +551,7 @@ function PreviewPanelCode() {
           <div className="grid h-full">
             {block.paid && !block.code ? (
               <div className="flex items-center justify-center h-full text-sm text-muted-foreground">
-                YOU NEEED TO Login{' '}
+                YOU NEEED TO Login{" "}
               </div>
             ) : (
               <PreviewPanelCodeHighlight block={block} />
@@ -501,10 +567,10 @@ function PreviewPanelCodeHighlight({ block }: { block: BlockItem }) {
   return (
     <div className="relative overflow-hidden grow">
       <div>
-        <div className={cn('relative overflow-hidden rounded-xl')}>
+        <div className={cn("relative overflow-hidden rounded-xl")}>
           <div
             data-rehype-pretty-code-fragment
-            dangerouslySetInnerHTML={{ __html: block.highlightedCode || '' }}
+            dangerouslySetInnerHTML={{ __html: block.highlightedCode || "" }}
             className="
               relative [tab-size:2]
               flex-1
@@ -547,7 +613,7 @@ export function BlockPreview({ block }: { block: BlockItem }) {
       className="flex items-stretch w-full h-full"
       style={
         {
-          '--height': `${block?.previewHeight || '600'}px`,
+          "--height": `${block?.previewHeight || "600"}px`,
         } as React.CSSProperties
       }
     >

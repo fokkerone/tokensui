@@ -1,13 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { useLocalStorage } from "usehooks-ts";
+import { usePathname } from "next/navigation";
 
 type UiLibrary = "base" | "radix";
 
 interface UiLibraryContextType {
   uiLibrary: UiLibrary;
-  setUiLibrary: (library: UiLibrary) => void;
 }
 
 const UiLibraryContext = React.createContext<UiLibraryContextType | undefined>(
@@ -15,17 +14,22 @@ const UiLibraryContext = React.createContext<UiLibraryContextType | undefined>(
 );
 
 export function UiLibraryProvider({ children }: { children: React.ReactNode }) {
-  const [uiLibrary, setUiLibrary] = useLocalStorage<UiLibrary>(
-    "ui_library_preference",
-    "base",
-  );
+  const pathname = usePathname();
+
+  // Derive UI library from URL
+  // /docs/{component}/radix -> radix
+  // /docs/{component} -> base (default)
+  const uiLibrary: UiLibrary = React.useMemo(() => {
+    const pathParts = pathname.split("/").filter(Boolean);
+    const lastPart = pathParts[pathParts.length - 1];
+    return lastPart === "radix" ? "radix" : "base";
+  }, [pathname]);
 
   const value = React.useMemo(
     () => ({
       uiLibrary,
-      setUiLibrary,
     }),
-    [uiLibrary, setUiLibrary],
+    [uiLibrary],
   );
 
   return (

@@ -11,10 +11,10 @@ import {
   getBlocks,
   getPrimaryCategory,
   getSecondaryCategory,
+  getAllCategoriesWithCounts,
 } from "@/lib/blocks";
-import { BlockPreview } from "@/components/block-preview";
-import { BlocksNavMobileToggle } from "@/components/blocks-nav-mobile-toggle";
-import { BlocksNavToggle } from "@/components/blocks-nav-toggle";
+import { BlockThumbnail } from "@/components/block-thumbnail";
+import { BlocksCategoryOverview } from "@/components/blocks-category-overview";
 
 interface PageProps {
   params: Promise<{ slug?: string[] }>;
@@ -94,19 +94,25 @@ export async function generateMetadata({
 export default async function Page({ params }: PageProps) {
   const resolvedParams = await params;
   const slug = resolvedParams.slug || [];
-  const pathname = `/blocks/${slug.join("/")}`;
 
+  // Show category overview when no slug is provided
+  if (slug.length === 0) {
+    const categories = getAllCategoriesWithCounts();
+    return (
+      <div className="">
+        <BlocksCategoryOverview categories={categories} />
+      </div>
+    );
+  }
+
+  const pathname = `/blocks/${slug.join("/")}`;
   const primaryCategory = getPrimaryCategory(pathname);
   const secondaryCategory = getSecondaryCategory(primaryCategory, pathname);
   const blocks = await getBlocks(primaryCategory, secondaryCategory);
 
-  console.log("Rendering blocks page for:", blocks);
   return (
-    <div className="container-fixed space-y-6 px-0 lg:px-6 transition-all duration-300">
+    <>
       <div className="flex items-center gap-1.5 min-h-8 mb-2.5">
-        <BlocksNavMobileToggle />
-
-        <BlocksNavToggle />
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
@@ -122,40 +128,50 @@ export default async function Page({ params }: PageProps) {
                 </BreadcrumbLink>
               </>
             )}
+            {secondaryCategory && (
+              <>
+                <BreadcrumbSeparator />
+                <BreadcrumbLink asChild>
+                  <Link
+                    href={`/blocks/${primaryCategory?.slug}/${secondaryCategory.slug}`}
+                  >
+                    {secondaryCategory.title}
+                  </Link>
+                </BreadcrumbLink>
+              </>
+            )}
           </BreadcrumbList>
         </Breadcrumb>
       </div>
-
       <div className="flex flex-col gap-2.5 mb-8.5">
         <h1 className="text-2xl font-bold m-0">{secondaryCategory?.title}</h1>
         <p className="text-base text-muted-foreground max-w-2xl">
           {secondaryCategory?.description}
         </p>
       </div>
-
-      <div className="space-y-8 lg:space-y-16">
-        {blocks && blocks.length > 0 ? (
-          blocks.map((block, index) => (
-            <div key={block.slug || index} className="space-y-4">
-              {primaryCategory && secondaryCategory && (
-                <Link
-                  href={`/blocks/${primaryCategory.slug}/${secondaryCategory.slug}/${block.slug}`}
-                  className="inline-flex items-center gap-2 text-lg font-semibold hover:underline"
-                >
-                  {block.name || block.slug}
-                </Link>
-              )}
-              <BlockPreview block={block} />
-            </div>
-          ))
-        ) : (
-          <div className="text-center py-8">
-            <p className="text-sm text-muted-foreground">
-              No blocks found in this category.
-            </p>
-          </div>
-        )}
-      </div>
-    </div>
+      {/* Thumbnail Grid for Subcategory */}
+      {blocks && blocks.length > 0 ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          {blocks.map(
+            (block, index) =>
+              primaryCategory &&
+              secondaryCategory && (
+                <BlockThumbnail
+                  key={block.slug || index}
+                  block={block}
+                  primarySlug={primaryCategory.slug}
+                  secondarySlug={secondaryCategory.slug}
+                />
+              ),
+          )}
+        </div>
+      ) : (
+        <div className="text-center py-8">
+          <p className="text-sm text-muted-foreground">
+            No blocks found in this category.
+          </p>
+        </div>
+      )}
+    </>
   );
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { allDocs } from "@/.contentlayer/generated";
 import { cn } from "@/registry/default/lib/utils";
 import { Badge } from "@/registry/default/ui/badge";
@@ -82,19 +82,42 @@ export async function generateMetadata({
   };
 }
 
+// Transform import paths in code to show library-specific paths
+// e.g., @/components/ui/breadcrumb -> @/components/ui/breadcrumb/base
+function transformCodeImports(
+  code: string,
+  highlightedCode: string,
+  library: "base" | "radix",
+): { code: string; highlightedCode: string } {
+  // Match @/components/ui/{component}" patterns and add library suffix
+  const importRegex = /(@\/components\/ui\/[a-z-]+)(")/g;
+  const transformedCode = code.replace(importRegex, `$1/${library}$2`);
+  const transformedHighlightedCode = highlightedCode.replace(
+    importRegex,
+    `$1/${library}$2`,
+  );
+  return { code: transformedCode, highlightedCode: transformedHighlightedCode };
+}
+
 // Helper to normalize example keys for library-agnostic MDX paths
 function normalizeExampleKeys(
   examples:
     | Record<string, { code: string; highlightedCode: string }>
     | undefined,
   prefix: string,
+  library: "base" | "radix",
 ): Record<string, { code: string; highlightedCode: string }> {
   if (!examples) return {};
   const normalized: Record<string, { code: string; highlightedCode: string }> =
     {};
   Object.entries(examples).forEach(([key, value]) => {
     const normalizedKey = key.replace(`${prefix}-base/`, `${prefix}/`);
-    normalized[normalizedKey] = value;
+    const transformed = transformCodeImports(
+      value.code,
+      value.highlightedCode,
+      library,
+    );
+    normalized[normalizedKey] = transformed;
   });
   return normalized;
 }
@@ -102,13 +125,19 @@ function normalizeExampleKeys(
 function normalizeCodeKeys(
   code: Record<string, { code: string; highlightedCode: string }> | undefined,
   prefix: string,
+  library: "base" | "radix",
 ): Record<string, { code: string; highlightedCode: string }> {
   if (!code) return {};
   const normalized: Record<string, { code: string; highlightedCode: string }> =
     {};
   Object.entries(code).forEach(([key, value]) => {
     const normalizedKey = key.replace(`${prefix}-base`, prefix);
-    normalized[normalizedKey] = value;
+    const transformed = transformCodeImports(
+      value.code,
+      value.highlightedCode,
+      library,
+    );
+    normalized[normalizedKey] = transformed;
   });
   return normalized;
 }
@@ -121,40 +150,66 @@ export default async function DocPage({ params }: DocPageProps) {
     notFound();
   }
 
-  // Extract component name from slug (e.g., "button-base" -> "button")
-  const componentName = doc.slugAsParams.split("/").pop() || "";
-  const isBaseComponent = componentName.endsWith("-base");
-  const baseComponentName = isBaseComponent
-    ? componentName
-    : `${componentName}-base`;
-  const radixComponentName = isBaseComponent
-    ? componentName.replace(/-base$/, "")
-    : componentName;
-  const baseName = isBaseComponent
-    ? componentName.replace(/-base$/, "")
-    : componentName;
+  // Handle redirect pages (e.g., /docs/button -> /docs/button/base)
+  if (doc.redirect) {
+    redirect(doc.redirect);
+  }
 
-  // Load component examples - default to Radix for SSG
+  // Extract component name and library from slug
+  // slugAsParams examples: "(components)/breadcrumb" or "(components)/breadcrumb/radix"
+  const slugParts = doc.slugAsParams.replace(/\(.*?\)\//g, "").split("/");
+  const lastPart = slugParts[slugParts.length - 1] || "";
+  const isRadixPage = lastPart === "radix";
+
+  // Get the actual component name (e.g., "breadcrumb")
+  const componentName = isRadixPage
+    ? slugParts[slugParts.length - 2]
+    : lastPart;
+
+  // Build registry names: "breadcrumb-base" for Base UI, "breadcrumb" for Radix
+  const baseComponentName = `${componentName}-base`;
+  const radixComponentName = componentName;
+  const currentLibrary: "base" | "radix" = isRadixPage ? "radix" : "base";
+
+  // Load component examples based on which library page we're on
   let componentExamples, componentCode;
 
   if (doc.component) {
     try {
-      // Load Radix examples by default for SSG
-      const radixExamples = await resolveComponent(radixComponentName);
-      const radixCode = await resolveCode(radixComponentName);
-      componentExamples = normalizeExampleKeys(radixExamples, baseName);
-      componentCode = normalizeCodeKeys(radixCode, baseName);
-    } catch (error) {
-      console.log(`Radix UI version not found for ${radixComponentName}`);
-      // Fallback to Base UI
-      try {
+      if (isRadixPage) {
+        // Load Radix examples for /docs/component/radix
+        const radixExamples = await resolveComponent(radixComponentName);
+        const radixCode = await resolveCode(radixComponentName);
+        componentExamples = normalizeExampleKeys(
+          radixExamples,
+          componentName,
+          currentLibrary,
+        );
+        componentCode = normalizeCodeKeys(
+          radixCode,
+          componentName,
+          currentLibrary,
+        );
+      } else {
+        // Load Base UI examples for /docs/component (default)
         const baseExamples = await resolveComponent(baseComponentName);
         const baseCode = await resolveCode(baseComponentName);
-        componentExamples = normalizeExampleKeys(baseExamples, baseName);
-        componentCode = normalizeCodeKeys(baseCode, baseName);
-      } catch (e) {
-        console.log(`Base UI version not found for ${baseComponentName}`);
+        componentExamples = normalizeExampleKeys(
+          baseExamples,
+          componentName,
+          currentLibrary,
+        );
+        componentCode = normalizeCodeKeys(
+          baseCode,
+          componentName,
+          currentLibrary,
+        );
       }
+    } catch (error) {
+      console.log(
+        `Examples not found for ${isRadixPage ? radixComponentName : baseComponentName}:`,
+        error,
+      );
     }
   } else {
     // For non-component docs, just load the default version
