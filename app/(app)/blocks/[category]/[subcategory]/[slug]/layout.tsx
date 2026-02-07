@@ -1,8 +1,12 @@
-'use client';
+"use client";
 
-import { PageScrollTop } from '@/components/page-scrolltop';
+import { PageScrollTop } from "@/components/page-scrolltop";
 
-export default function SingleBlockLayout({ children }: { children: React.ReactNode }) {
+export default function SingleBlockLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <div>
       {/* Full-width layout without sidebar */}

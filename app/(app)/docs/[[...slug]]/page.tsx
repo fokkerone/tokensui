@@ -56,7 +56,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `Token UI - Documentation - ${doc.title}`,
+    title: `Documentation - ${doc.title} - toui.dev`,
     description: doc.description,
     openGraph: {
       title: doc.title,

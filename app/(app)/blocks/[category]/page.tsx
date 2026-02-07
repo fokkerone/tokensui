@@ -10,7 +10,7 @@ import {
 } from "@/registry/default/ui/breadcrumb";
 import { getBlocks, getPrimaryCategory } from "@/lib/blocks";
 import { BlockThumbnail } from "@/components/block-thumbnail";
-
+import { siteConfig } from "@/config/site";
 interface PageProps {
   params: Promise<{ category: string }>;
 }
@@ -44,8 +44,10 @@ export async function generateMetadata({
   const primaryCategory = getPrimaryCategory(`/blocks/${category}`);
 
   const title = primaryCategory
-    ? `${primaryCategory.title} - Token UI Blocks`
-    : "Token UI Blocks";
+    ? ` Token UI - shadcn, Radix & Base UI Blocks - ${primaryCategory.title} - toui.dev`
+    : ` Blocks - toui.dev`;
+
+  console.log("Generating metadata for category:", category, "Title:", title);
   const description =
     primaryCategory?.description ||
     "Explore our collection of pre-built blocks.";

@@ -124,7 +124,7 @@ export default async function SingleBlockPage({ params }: PageProps) {
   const blockUrl = `/blocks/${category}/${subcategory}/${slug}`;
 
   return (
-    <div className="container-fixed space-y-6 px-0 lg:px-6 transition-all duration-300">
+    <div className="space-y-6 transition-all duration-300">
       <div className="flex items-center gap-1.5 min-h-8 mb-2.5">
         <Breadcrumb>
           <BreadcrumbList>
