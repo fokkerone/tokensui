@@ -1,12 +1,16 @@
 import { BellIcon, CalendarDaysIcon, MailIcon, SearchIcon } from "lucide-react";
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@/registry/default/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 import LogoSvg from "@/assets/svg/logo";
 //import NotificationDropdown from "@/components/shadcn-studio/blocks/dropdown-notification";
-import ProfileDropdown from "@/components/shadcn-studio/blocks/dropdown-profile";
+// import ProfileDropdown from "@/components/shadcn-studio/blocks/dropdown-profile";
 
 const Navbar = () => {
   return (

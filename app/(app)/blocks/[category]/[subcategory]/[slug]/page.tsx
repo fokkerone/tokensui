@@ -205,7 +205,7 @@ export default async function SingleBlockPage({ params }: PageProps) {
                   <span className="font-medium text-muted-foreground">
                     Name:
                   </span>
-                  <span>{blockDoc.id}</span>
+                  <span>{blockDoc.title}</span>
                 </li>
                 <li className="flex items-center gap-1">
                   <span className="font-medium text-muted-foreground">
