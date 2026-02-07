@@ -1,11 +1,15 @@
-import { blocksConfig } from '@/config/blocks';
-import { BlockItem, BlockPrimaryCategory, BlockSecondaryCategory } from '@/config/types';
+import { blocksConfig } from "@/config/blocks";
+import {
+  BlockItem,
+  BlockPrimaryCategory,
+  BlockSecondaryCategory,
+} from "@/config/types";
 
 // Get the active category from the current path
 export function getPrimaryCategory(path: string): BlockPrimaryCategory | null {
-  const pathSegments = path.split('/');
+  const pathSegments = path.split("/");
 
-  if (pathSegments[1] === 'blocks') {
+  if (pathSegments[1] === "blocks") {
     // If there's a specific category in the URL, use it
     if (pathSegments[2]) {
       return blocksConfig.find((cat) => cat.slug === pathSegments[2]) || null;
@@ -22,12 +26,14 @@ export function getSecondaryCategory(
 ): BlockSecondaryCategory | null {
   if (!primaryCategory) return null;
 
-  const pathSegments = path.split('/');
+  const pathSegments = path.split("/");
 
-  if (pathSegments[1] === 'blocks') {
+  if (pathSegments[1] === "blocks") {
     // If there's a specific secondary category in the URL, use it
     if (pathSegments[3]) {
-      return primaryCategory.sub?.find((cat) => cat.slug === pathSegments[3]) || null;
+      return (
+        primaryCategory.sub?.find((cat) => cat.slug === pathSegments[3]) || null
+      );
     }
     // Default to the first secondary category
     return primaryCategory.sub?.[0] || null;
@@ -39,7 +45,10 @@ export function getSecondaryCategory(
  * Get a single block by category and slug
  * Searches through all secondary categories of the primary category to find the block
  */
-export async function getBlockBySlug(categorySlug: string, blockSlug: string): Promise<BlockItem | null> {
+export async function getBlockBySlug(
+  categorySlug: string,
+  blockSlug: string,
+): Promise<BlockItem | null> {
   // Find the primary category
   const primaryCategory = blocksConfig.find((cat) => cat.slug === categorySlug);
 
@@ -69,7 +78,9 @@ export async function getAdjacentBlocks(
   currentBlockSlug: string,
 ): Promise<{ prev: BlockItem | null; next: BlockItem | null }> {
   const primaryCategory = blocksConfig.find((cat) => cat.slug === categorySlug);
-  const secondaryCategory = primaryCategory?.sub?.find((sub) => sub.slug === subcategorySlug);
+  const secondaryCategory = primaryCategory?.sub?.find(
+    (sub) => sub.slug === subcategorySlug,
+  );
 
   if (!primaryCategory || !secondaryCategory) {
     return { prev: null, next: null };
@@ -100,9 +111,51 @@ export function getAllNavigationItems() {
         ?.filter((sub) => sub.published)
         .map((secondaryCategory) => ({
           ...secondaryCategory,
-          blocks: secondaryCategory.blocks?.filter((block) => block.published) || [],
+          blocks:
+            secondaryCategory.blocks?.filter((block) => block.published) || [],
         })),
     }));
+}
+
+export interface CategoryCardData {
+  primaryTitle: string;
+  primarySlug: string;
+  secondaryTitle: string;
+  secondarySlug: string;
+  blockCount: number;
+  isNew?: boolean;
+  isPaid?: boolean;
+  description?: string;
+}
+
+/**
+ * Get all published categories with block counts for overview display
+ */
+export function getAllCategoriesWithCounts(): CategoryCardData[] {
+  const categories: CategoryCardData[] = [];
+
+  for (const primary of blocksConfig) {
+    if (!primary.published) continue;
+
+    for (const secondary of primary.sub || []) {
+      if (!secondary.published) continue;
+
+      const publishedBlocks = secondary.blocks?.filter((b) => b.published) || [];
+
+      categories.push({
+        primaryTitle: primary.title,
+        primarySlug: primary.slug,
+        secondaryTitle: secondary.title,
+        secondarySlug: secondary.slug,
+        blockCount: publishedBlocks.length,
+        isNew: secondary.new,
+        isPaid: secondary.paid,
+        description: secondary.description,
+      });
+    }
+  }
+
+  return categories;
 }
 
 // Get blocks from cache - loads cached blocks JSON and returns as object
@@ -117,11 +170,16 @@ export async function getBlocks(
 
   try {
     // Load and resolve cached blocks JSON to object
-    const cachedBlocks = await import(`@/registry/.cache/default/blocks/${cacheKey}.json`, {
-      assert: { type: 'json' },
-    });
+    const cachedBlocks = await import(
+      `@/registry/.cache/default/blocks/${cacheKey}.json`,
+      {
+        assert: { type: "json" },
+      }
+    );
 
-    const plainData = JSON.parse(JSON.stringify(cachedBlocks.default || cachedBlocks));
+    const plainData = JSON.parse(
+      JSON.stringify(cachedBlocks.default || cachedBlocks),
+    );
 
     // Return the blocks array from cache
     return plainData.blocks || [];

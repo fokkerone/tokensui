@@ -20,7 +20,7 @@ export const NavigationBrand = forwardRef<
     <motion.a
       ref={ref}
       href={href}
-      className={`relative z-10 ${className}`}
+      className={`relative z-10 pointer-events-auto ${className}`}
       whileHover={{ scale: 1.25 }}
       transition={{ duration: 0.5 }}
     >

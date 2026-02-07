@@ -1,18 +1,25 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 import {
   Breadcrumb,
   BreadcrumbItem,
   BreadcrumbLink,
   BreadcrumbList,
   BreadcrumbSeparator,
-} from '@/registry/default/ui/breadcrumb';
-import { getAdjacentBlocks, getAllNavigationItems, getBlockBySlug, getPrimaryCategory } from '@/lib/blocks';
-import { BlockNavigation } from '@/components/block-navigation';
-import { BlockPreview } from '@/components/block-preview';
-import { BlocksNavMobileToggle } from '@/components/blocks-nav-mobile-toggle';
-import { BlocksNavToggle } from '@/components/blocks-nav-toggle';
+} from "@/registry/default/ui/breadcrumb";
+import {
+  getAdjacentBlocks,
+  getAllNavigationItems,
+  getBlockBySlug,
+  getPrimaryCategory,
+} from "@/lib/blocks";
+import { BlockNavigation } from "@/components/block-navigation";
+import { BlocksNavMobileToggle } from "@/components/blocks-nav-mobile-toggle";
+import { BlocksNavToggle } from "@/components/blocks-nav-toggle";
+import { allBlocks } from "@/.contentlayer/generated";
+import { ServerMdx } from "@/components/server/server-mdx";
+import { BlockDetailClient } from "./block-detail-client";
 
 interface PageProps {
   params: Promise<{ category: string; subcategory: string; slug: string }>;
@@ -23,8 +30,10 @@ export const dynamicParams = false;
 /**
  * Generate static paths for all blocks at build time
  */
-export async function generateStaticParams(): Promise<{ category: string; subcategory: string; slug: string }[]> {
-  const { blocksConfig } = await import('@/config/blocks');
+export async function generateStaticParams(): Promise<
+  { category: string; subcategory: string; slug: string }[]
+> {
+  const { blocksConfig } = await import("@/config/blocks");
   const params: { category: string; subcategory: string; slug: string }[] = [];
 
   // Iterate through all primary categories
@@ -51,7 +60,9 @@ export async function generateStaticParams(): Promise<{ category: string; subcat
   return params;
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const resolvedParams = await params;
   const { category, subcategory, slug } = resolvedParams;
 
@@ -60,8 +71,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!block || !primaryCategory) {
     return {
-      title: 'Block Not Found',
-      description: 'The requested block could not be found.',
+      title: "Block Not Found",
+      description: "The requested block could not be found.",
     };
   }
 
@@ -74,10 +85,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     openGraph: {
       title,
       description,
-      type: 'website',
+      type: "website",
     },
     twitter: {
-      card: 'summary_large_image',
+      card: "summary_large_image",
       title,
       description,
     },
@@ -89,7 +100,9 @@ export default async function SingleBlockPage({ params }: PageProps) {
   const { category, subcategory, slug } = resolvedParams;
 
   const primaryCategory = getPrimaryCategory(`/blocks/${category}`);
-  const secondaryCategory = primaryCategory?.sub?.find((sub) => sub.slug === subcategory);
+  const secondaryCategory = primaryCategory?.sub?.find(
+    (sub) => sub.slug === subcategory,
+  );
   const block = await getBlockBySlug(category, slug);
 
   if (!block || !primaryCategory || !secondaryCategory) {
@@ -102,11 +115,17 @@ export default async function SingleBlockPage({ params }: PageProps) {
   // Get all navigation items for dropdowns
   const allCategories = getAllNavigationItems();
 
+  // Try to find MDX content for this specific block, fallback to index.mdx
+  const blockDoc =
+    allBlocks.find(
+      (doc) => doc.slugAsParams === `${category}/${subcategory}/${slug}`,
+    ) || allBlocks.find((doc) => doc._raw.sourceFileName === "index.mdx");
+
+  const blockUrl = `/blocks/${category}/${subcategory}/${slug}`;
+
   return (
     <div className="container-fixed space-y-6 px-0 lg:px-6 transition-all duration-300">
       <div className="flex items-center gap-1.5 min-h-8 mb-2.5">
-        <BlocksNavMobileToggle />
-        <BlocksNavToggle />
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
@@ -115,20 +134,26 @@ export default async function SingleBlockPage({ params }: PageProps) {
             <BreadcrumbSeparator />
             <BreadcrumbItem>
               <BreadcrumbLink asChild>
-                <Link href={`/blocks/${primaryCategory.slug}`}>{primaryCategory.title}</Link>
+                <Link href={`/blocks/${primaryCategory.slug}`}>
+                  {primaryCategory.title}
+                </Link>
               </BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
               <BreadcrumbLink asChild>
-                <Link href={`/blocks/${primaryCategory.slug}/${secondaryCategory.slug}`}>
+                <Link
+                  href={`/blocks/${primaryCategory.slug}/${secondaryCategory.slug}`}
+                >
                   {secondaryCategory.title}
                 </Link>
               </BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <span className="font-medium text-foreground">{block.name || slug}</span>
+              <span className="font-medium text-foreground">
+                {block.name || slug}
+              </span>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -152,9 +177,17 @@ export default async function SingleBlockPage({ params }: PageProps) {
         level="block"
       />
 
+      {/* Block Preview - Direct Render (no iframe) */}
       <div>
-        <BlockPreview block={block} />
+        <BlockDetailClient block={block} blockUrl={blockUrl} />
       </div>
+
+      {/* MDX Content (if exists) */}
+      {blockDoc && (
+        <div className="py-8 border-t mt-8">
+          <ServerMdx code={blockDoc.body.code} />
+        </div>
+      )}
     </div>
   );
 }

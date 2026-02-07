@@ -1,23 +1,20 @@
-'use client';
+"use client";
 
-import { BlocksNav } from '@/components/blocks-nav';
-import { BlocksSuggestion } from '@/components/blocks-suggest';
-import { PageScrollTop } from '@/components/page-scrolltop';
+import { BlocksSuggestion } from "@/components/blocks-suggest";
+import { PageScrollTop } from "@/components/page-scrolltop";
+import { Container } from "@/registry/default/components/container/container";
 
-export default function BlocksLayout({ children }: { children: React.ReactNode }) {
+export default function BlocksLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <div>
-      <div className="flex">
-        <div className="hidden lg:block w-[250px] shrink-0 in-data-sidebar-collapse:w-0 2xl:w-[250px] transition-all duration-300">
-          <div className="sticky top-16 max-h-screen overflow-y-auto py-1">
-            <BlocksNav />
-          </div>
-        </div>
-        <main className="flex-1">
-          <div className="container-fluid py-5">{children}</div>
-          <BlocksSuggestion />
-        </main>
-      </div>
+      <main>
+        <Container className="">{children}</Container>
+        <BlocksSuggestion />
+      </main>
       <PageScrollTop />
     </div>
   );

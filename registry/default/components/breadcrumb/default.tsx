@@ -13,7 +13,7 @@ export default function BreadcrumbDemo() {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink href="/">Breadcrumb</BreadcrumbLink>
+          <BreadcrumbLink href="/">Radix Breadcrumb</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>

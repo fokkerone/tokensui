@@ -9,18 +9,19 @@ export interface NavigationMobileProps {
   className?: string;
 }
 
-export const NavigationMobile = forwardRef<HTMLDivElement, NavigationMobileProps>(
-  ({ children, className = "" }, ref) => {
-    return (
-      <div
-        ref={ref}
-        className={`flex lg:hidden items-center gap-2 bg-foreground rounded-full px-2 py-1 ${className}`}
-      >
-        {children}
-      </div>
-    );
-  }
-);
+export const NavigationMobile = forwardRef<
+  HTMLDivElement,
+  NavigationMobileProps
+>(({ children, className = "" }, ref) => {
+  return (
+    <div
+      ref={ref}
+      className={`flex lg:hidden items-center gap-2 bg-foreground rounded-full px-2 py-1 pointer-events-auto ${className}`}
+    >
+      {children}
+    </div>
+  );
+});
 
 NavigationMobile.displayName = "NavigationMobile";
 

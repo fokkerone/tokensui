@@ -1,8 +1,27 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/registry/default/ui/accordion';
-import { Button } from '@/registry/default/ui/button';
-import { RadioGroup, RadioGroupItem } from '@/registry/default/ui/radio-group';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/registry/default/ui/select';
-import { ArrowRight, Heart, Minus, Plus, RefreshCw, Star, Truck } from 'lucide-react';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/registry/default/ui/accordion";
+import { Button } from "@/registry/default/ui/button";
+import { RadioGroup, RadioGroupItem } from "@/registry/default/ui/radio-group";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/registry/default/ui/select/radix";
+import {
+  ArrowRight,
+  Heart,
+  Minus,
+  Plus,
+  RefreshCw,
+  Star,
+  Truck,
+} from "lucide-react";
 
 /**
  * ProductDetails Component
@@ -35,14 +54,19 @@ const ProductDetails: React.FC = () => {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-5xl font-bold mb-2 tracking-tight">Essential Cotton T-Shirt</h1>
+        <h1 className="text-5xl font-bold mb-2 tracking-tight">
+          Essential Cotton T-Shirt
+        </h1>
         <p className="text-2xl font-light text-gray-500">Comfort meets style</p>
       </div>
 
       <div className="flex items-center space-x-2">
         <div className="flex">
           {[1, 2, 3, 4, 5].map((star) => (
-            <Star key={star} className="w-6 h-6 fill-yellow-400 stroke-yellow-400" />
+            <Star
+              key={star}
+              className="w-6 h-6 fill-yellow-400 stroke-yellow-400"
+            />
           ))}
         </div>
         <span className="text-lg font-medium text-gray-500">(125 reviews)</span>
@@ -51,20 +75,21 @@ const ProductDetails: React.FC = () => {
       <p className="text-4xl font-bold">$49.99</p>
 
       <p className="text-xl text-gray-600 leading-relaxed">
-        Our Essential Cotton T-Shirt is the perfect blend of comfort and style. Made from 100% organic cotton, it's
-        soft, breathable, and designed to last. An everyday staple that elevates your casual wardrobe.
+        Our Essential Cotton T-Shirt is the perfect blend of comfort and style.
+        Made from 100% organic cotton, it's soft, breathable, and designed to
+        last. An everyday staple that elevates your casual wardrobe.
       </p>
 
       {/* Color Selection */}
       <div>
         <h3 className="text-lg font-semibold text-gray-900 mb-3">Color</h3>
         <RadioGroup defaultValue="white" className="flex gap-3">
-          {['white', 'black', 'gray', 'blue'].map((color) => (
+          {["white", "black", "gray", "blue"].map((color) => (
             <RadioGroupItem
               key={color}
               value={color}
               id={`color-${color}`}
-              className={`w-12 h-12 rounded-full bg-${color === 'white' ? 'gray-200' : color}-500 border-2 border-gray-300 cursor-pointer transition-all duration-300 hover:scale-110 focus:ring-4 focus:ring-black`}
+              className={`w-12 h-12 rounded-full bg-${color === "white" ? "gray-200" : color}-500 border-2 border-gray-300 cursor-pointer transition-all duration-300 hover:scale-110 focus:ring-4 focus:ring-black`}
             />
           ))}
         </RadioGroup>
@@ -78,7 +103,7 @@ const ProductDetails: React.FC = () => {
             <SelectValue placeholder="Select a size" />
           </SelectTrigger>
           <SelectContent>
-            {['XS', 'S', 'M', 'L', 'XL', 'XXL'].map((size) => (
+            {["XS", "S", "M", "L", "XL", "XXL"].map((size) => (
               <SelectItem key={size} value={size.toLowerCase()}>
                 {size}
               </SelectItem>
@@ -106,7 +131,11 @@ const ProductDetails: React.FC = () => {
         <Button className="flex-1 bg-primary hover:bg-gray-800 dark:text-background py-8 text-xl font-semibold">
           Add to Bag
         </Button>
-        <Button variant="outline" size="icon" className="text-gray-500 hover:text-black border-gray-200 w-16 h-16">
+        <Button
+          variant="outline"
+          size="icon"
+          className="text-gray-500 hover:text-black border-gray-200 w-16 h-16"
+        >
           <Heart className="w-8 h-8" />
           <span className="sr-only">Add to Wishlist</span>
         </Button>
@@ -127,7 +156,9 @@ const ProductDetails: React.FC = () => {
       {/* Additional Information */}
       <Accordion type="single" collapsible className="w-full">
         <AccordionItem value="details">
-          <AccordionTrigger className="text-xl font-semibold">Product Details</AccordionTrigger>
+          <AccordionTrigger className="text-xl font-semibold">
+            Product Details
+          </AccordionTrigger>
           <AccordionContent>
             <ul className="list-disc pl-5 space-y-2 text-lg text-gray-600">
               <li>100% organic cotton</li>
@@ -139,7 +170,9 @@ const ProductDetails: React.FC = () => {
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="care">
-          <AccordionTrigger className="text-xl font-semibold">Care Instructions</AccordionTrigger>
+          <AccordionTrigger className="text-xl font-semibold">
+            Care Instructions
+          </AccordionTrigger>
           <AccordionContent>
             <ul className="list-disc pl-5 space-y-2 text-lg text-gray-600">
               <li>Machine wash cold</li>
@@ -150,11 +183,14 @@ const ProductDetails: React.FC = () => {
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="shipping">
-          <AccordionTrigger className="text-xl font-semibold">Shipping & Returns</AccordionTrigger>
+          <AccordionTrigger className="text-xl font-semibold">
+            Shipping & Returns
+          </AccordionTrigger>
           <AccordionContent>
             <p className="text-lg text-gray-600">
-              Free standard shipping on orders over $75. Express shipping available at checkout. Returns accepted within
-              30 days of delivery.
+              Free standard shipping on orders over $75. Express shipping
+              available at checkout. Returns accepted within 30 days of
+              delivery.
             </p>
           </AccordionContent>
         </AccordionItem>
