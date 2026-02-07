@@ -129,6 +129,11 @@ export const Block = defineDocumentType(() => ({
       default: true,
       required: false,
     },
+    tags: {
+      type: "list",
+      of: { type: "string" },
+      required: false,
+    },
   },
   computedFields: blockComputedFields,
 }));

@@ -10,6 +10,18 @@ async function ensureDir(dir) {
   await fs.mkdir(dir, { recursive: true });
 }
 
+async function dismissCookieBanner(page) {
+  try {
+    const acceptButton = await page.locator('button:has-text("Accept")').first();
+    if (await acceptButton.isVisible({ timeout: 1000 })) {
+      await acceptButton.click();
+      await page.waitForTimeout(1000);
+    }
+  } catch {
+    // Cookie banner not found or already dismissed
+  }
+}
+
 async function loadBlocksConfig() {
   try {
     const configContent = await fs.readFile(blocksConfigPath, 'utf-8');
@@ -80,16 +92,17 @@ async function generateThumbnails() {
   for (const block of blocks) {
     const url = `${baseUrl}/blocks/${block.primarySlug}/${block.secondarySlug}/${block.blockSlug}`;
     const outputDir = path.join(thumbnailBasePath, block.primarySlug, block.secondarySlug);
-    const outputPath = path.join(outputDir, `${block.blockSlug}.png`);
+    const outputPathLight = path.join(outputDir, `${block.blockSlug}.png`);
+    const outputPathDark = path.join(outputDir, `${block.blockSlug}-dark.png`);
 
     console.log(`📸 Processing: ${block.primarySlug}/${block.secondarySlug}/${block.blockSlug}`);
     console.log(`   URL: ${url}`);
-    console.log(`   Output: ${outputPath}`);
 
+    let page = null;
     try {
       await ensureDir(outputDir);
 
-      const page = await context.newPage();
+      page = await context.newPage();
 
       // Navigate to the preview page
       const response = await page.goto(url, {
@@ -101,45 +114,65 @@ async function generateThumbnails() {
         throw new Error(`Failed to load page: ${response?.status() || 'no response'}`);
       }
 
-      // Try to click cookie banner accept button if it exists
-      try {
-        const acceptButton = await page.locator('button:has-text("Accept")').first();
-        if (await acceptButton.isVisible({ timeout: 2000 })) {
-          await acceptButton.click();
-          await page.waitForTimeout(500);
-        }
-      } catch {
-        // Cookie banner not found or already dismissed, continue
-      }
-
       // Wait for the panel element to appear
       await page.waitForSelector('[data-panel]', { timeout: 10000 });
 
       // Wait for content to render
       await page.waitForTimeout(1500);
 
-      // Find the first data-panel element (the block preview panel)
-      const panelElement = await page.$('[data-panel]');
+      // === LIGHT MODE SCREENSHOT ===
+      // Dismiss cookie banner and wait
+      await dismissCookieBanner(page);
 
+      const panelElement = await page.$('[data-panel]');
       if (!panelElement) {
         throw new Error('Could not find [data-panel] element');
       }
 
-      // Take screenshot of just the panel element
       await panelElement.screenshot({
-        path: outputPath,
+        path: outputPathLight,
         type: 'png',
       });
 
-      // Verify file was created
-      const stats = await fs.stat(outputPath);
-      console.log(`   ✓ Created: ${stats.size} bytes`);
+      const statsLight = await fs.stat(outputPathLight);
+      console.log(`   ✓ Light: ${statsLight.size} bytes`);
 
-      await page.close();
+      // === DARK MODE SCREENSHOT ===
+      // Add "dark" class to html element
+      await page.evaluate(() => {
+        document.documentElement.classList.add('dark');
+      });
+
+      // Wait for theme transition
+      await page.waitForTimeout(500);
+
+      // Dismiss cookie banner again (may reappear after theme change)
+      await dismissCookieBanner(page);
+
+      const panelElementDark = await page.$('[data-panel]');
+      if (panelElementDark) {
+        await panelElementDark.screenshot({
+          path: outputPathDark,
+          type: 'png',
+        });
+
+        const statsDark = await fs.stat(outputPathDark);
+        console.log(`   ✓ Dark:  ${statsDark.size} bytes`);
+      }
+
       successCount++;
     } catch (error) {
       errorCount++;
       console.error(`   ✗ Error: ${error.message}`);
+    } finally {
+      // Always close the page to prevent resource leaks
+      if (page) {
+        try {
+          await page.close();
+        } catch {
+          // Page might already be closed
+        }
+      }
     }
   }
 

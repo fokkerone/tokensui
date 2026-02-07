@@ -666,6 +666,23 @@ export const blocksConfig: BlocksConfig = [
           },
         ],
       },
+
+      {
+        title: "Navigation",
+        slug: "navigation",
+        published: true,
+        new: true,
+        description: `Collections of App Navigation blocks to build application user interfaces.`,
+        blocks: [
+          {
+            slug: "navbar01",
+            previewHeight: 200,
+            published: true,
+            new: false,
+            paid: false,
+          },
+        ],
+      },
     ],
   },
 ];
