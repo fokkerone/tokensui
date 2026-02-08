@@ -46,33 +46,29 @@ const blog_data = [
 
 const Hero = ({ blogdata = blog_data }: { blogdata: BlogData[] }) => {
   return (
-    <section className="bg-muted pt-16 pb-12 sm:pb-16 lg:pb-24">
+    <section className="bg-indigo-700 pt-16 pb-12 sm:pb-16 lg:pb-24">
       <div className="mx-auto flex h-full max-w-7xl flex-col gap-16 px-4 sm:px-6 lg:px-8">
         {/* Hero Header */}
         <div className="flex max-w-4xl flex-col items-center gap-4 self-center text-center">
-          <Badge variant="outline" className="text-sm font-normal">
+          <Badge className="text-sm font-normal bg-indigo-400 text-indigo-900 border-0">
             Stop technocracy, embrace democracy
           </Badge>
           <h1 className="text-3xl leading-[1.29167] font-semibold text-balance sm:text-4xl lg:text-5xl">
             Real AI for the jilted generation
           </h1>
-          <p className="text-muted-foreground mx-auto max-w-2xl text-xl">
+          <p className="mx-auto max-w-2xl text-xl text-indigo-400">
             Tuck Frump is not just a quote, but a cultural phenomenon that has
             captivated the world with its blend of humor, satire, and political
             commentary.
           </p>
-          <div className="z-10 flex items-center gap-3 p-2">
+          <div className="z-10 flex items-center gap-0 p-2">
             <Input
               type="email"
               placeholder="Your email"
               required
               className="bg-background h-10 sm:w-90"
             />
-            <Button
-              size="sm"
-              className="relative w-fit overflow-hidden rounded-lg px-6 text-base before:absolute before:inset-0 before:rounded-[inherit] before:bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.5)_50%,transparent_75%,transparent_100%)] before:bg-[length:250%_250%,100%_100%] before:bg-[position:200%_0,0_0] before:bg-no-repeat before:transition-[background-position_0s_ease] before:duration-1000 hover:before:bg-[position:-100%_0,0_0] has-[>svg]:px-6 dark:before:bg-[linear-gradient(45deg,transparent_25%,rgba(0,0,0,0.2)_50%,transparent_75%,transparent_100%)]"
-              asChild
-            >
+            <Button size="sm" className="rounded-l-none bg-indigo-200" asChild>
               <a href="#">Subscribe</a>
             </Button>
           </div>
@@ -80,59 +76,64 @@ const Hero = ({ blogdata = blog_data }: { blogdata: BlogData[] }) => {
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {blogdata.map((item, index) => (
-            <Card
-              key={`${item.author}-${index}`}
-              className="group py-0 shadow-none"
-            >
-              <CardContent className="grid grid-cols-1 px-0 xl:grid-cols-2">
-                <div className="p-6">
-                  <div className="h-59.5 w-full overflow-hidden rounded-lg">
-                    <img
-                      src={item.img}
-                      alt={item.author}
-                      className="w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                  </div>
-                </div>
-                <div className="flex flex-col justify-center gap-3 p-6">
-                  <div className="flex items-center gap-1.5 py-1">
-                    <div className="text-muted-foreground flex grow items-center gap-1.5">
-                      <CalendarDaysIcon className="size-6" />
-                      <p>{item.date}</p>
-                    </div>
-                    <a href={item.categoryLink}>
-                      <Badge className="bg-primary/10 text-primary border-0 text-sm">
-                        {item.badge}
-                      </Badge>
-                    </a>
-                  </div>
-                  <a href={item.blogLink}>
-                    <h3 className="text-xl font-medium">{item.blogTitle}</h3>
-                  </a>
-
-                  <p className="text-muted-foreground">{item.blogTitle}</p>
-                  <div className="flex w-full items-center justify-between gap-1 py-1">
-                    <a href={item.authorLink} className="text-sm font-medium">
-                      {item.author}
-                    </a>
-                    <Button
-                      size="icon"
-                      variant="outline"
-                      className="group-hover:bg-primary! hover:bg-primary! hover:text-primary-foreground group-hover:text-primary-foreground group-hover:border-transparent hover:border-transparent"
-                      asChild
-                    >
-                      <a href={item.blogLink}>
-                        <ArrowUpRightIcon />
-                      </a>
-                    </Button>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+            <HeroCard key={`${item.author}-${index}`} data={item} />
           ))}
         </div>
       </div>
     </section>
+  );
+};
+
+const HeroCard = ({ data }: { data: BlogData }) => {
+  return (
+    <Card className="group py-0 shadow-none bg-indigo-500">
+      <CardContent className="grid grid-cols-1 px-0 xl:grid-cols-2">
+        <div className="p-6">
+          <div className="h-59.5 w-full overflow-hidden rounded-lg">
+            <img
+              src={data.img}
+              alt={data.author}
+              className="w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+          </div>
+        </div>
+        <div className="flex flex-col justify-center gap-3 p-6">
+          <div className="flex items-center gap-1.5 py-1">
+            <div className="text-muted-foreground text-sm flex grow items-center">
+              <p>{data.date}</p>
+            </div>
+            <a href={data.categoryLink}>
+              <Badge className="bg-primary/10 text-primary border-0 text-sm">
+                {data.badge}
+              </Badge>
+            </a>
+          </div>
+          <a href={data.blogLink}>
+            <h3 className="text-xl font-medium">{data.blogTitle}</h3>
+          </a>
+
+          <p className="text-muted-foreground">{data.blogTitle}</p>
+          <div className="flex w-full items-center justify-between gap-1 py-1">
+            <a
+              href={data.authorLink}
+              className="text-sm font-italic font-medium"
+            >
+              {data.author}
+            </a>
+            <Button
+              size="icon"
+              variant="outline"
+              className="group-hover:bg-primary! hover:bg-primary! hover:text-primary-foreground group-hover:text-primary-foreground group-hover:border-transparent hover:border-transparent"
+              asChild
+            >
+              <a href={data.blogLink}>
+                <ArrowUpRightIcon />
+              </a>
+            </Button>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
   );
 };
 
