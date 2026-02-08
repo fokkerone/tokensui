@@ -505,6 +505,13 @@ export const blocksConfig: BlocksConfig = [
             new: false,
             paid: true,
           },
+          {
+            slug: "hero-2",
+            previewHeight: "auto",
+            published: true,
+            new: false,
+            paid: false,
+          },
         ],
       },
       {
@@ -663,6 +670,23 @@ export const blocksConfig: BlocksConfig = [
             published: true,
             new: false,
             paid: true,
+          },
+        ],
+      },
+
+      {
+        title: "Navigation",
+        slug: "navigation",
+        published: true,
+        new: true,
+        description: `Collections of App Navigation blocks to build application user interfaces.`,
+        blocks: [
+          {
+            slug: "navbar01",
+            previewHeight: 200,
+            published: true,
+            new: false,
+            paid: false,
           },
         ],
       },

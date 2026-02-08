@@ -1,4 +1,4 @@
-import { Icons } from '@/components/icons';
+import { Icons } from "@/components/icons";
 
 export interface NavItem {
   title: string;
@@ -62,7 +62,7 @@ export interface BlockItem {
   published: boolean;
   paid?: boolean;
   new?: boolean;
-  previewHeight?: number;
+  previewHeight?: number | "auto";
   name?: string;
   filename?: string;
   code?: string;
@@ -93,4 +93,4 @@ export interface ComponentCode {
   };
 }
 
-export type PreviewMode = 'layout' | 'block';
+export type PreviewMode = "layout" | "block";

@@ -4,6 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   type ReactNode,
@@ -47,6 +48,23 @@ export function NavigationProvider({ children }: NavigationProviderProps) {
   const closeMobileMenu = useCallback(() => setMobileMenuOpen(false), []);
 
   const isVisible = megaMenuOpen || scrollVisible;
+
+  // Lock body scroll when megamenu is open
+  useEffect(() => {
+    if (megaMenuOpen) {
+      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+      document.body.style.overflow = 'hidden';
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    } else {
+      document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
+    }
+
+    return () => {
+      document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
+    };
+  }, [megaMenuOpen]);
 
   const value = useMemo<NavigationContextValue>(
     () => ({

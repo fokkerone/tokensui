@@ -16,7 +16,8 @@ export function BlockThumbnail({
   primarySlug,
   secondarySlug,
 }: BlockThumbnailProps) {
-  const thumbnailPath = `/blocks/thumbnails/${primarySlug}/${secondarySlug}/${block.slug}.png`;
+  const lightPath = `/blocks/thumbnails/${primarySlug}/${secondarySlug}/${block.slug}.png`;
+  const darkPath = `/blocks/thumbnails/${primarySlug}/${secondarySlug}/${block.slug}-dark.png`;
   const blockUrl = `/blocks/${primarySlug}/${secondarySlug}/${block.slug}`;
 
   return (
@@ -24,21 +25,22 @@ export function BlockThumbnail({
       <div className="relative overflow-hidden rounded-lg border bg-card transition-all hover:border-primary/50 hover:shadow-md">
         {/* Thumbnail Image */}
         <div className="relative aspect-[4/3] bg-muted">
+          {/* Light Mode */}
           <Image
-            src={thumbnailPath}
+            src={lightPath}
             alt={block.name || block.slug}
             fill
-            className="object-cover object-top transition-transform group-hover:scale-105"
+            className="object-cover object-top transition-transform group-hover:scale-105 dark:hidden"
             sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
-            onError={(e) => {
-              // Hide broken image, show placeholder
-              e.currentTarget.style.display = "none";
-            }}
           />
-          {/* Placeholder for missing thumbnails */}
-          {/* <div className="absolute inset-0 flex items-center justify-center bg-muted text-muted-foreground text-sm">
-            <span className="opacity-50">{block.name || block.slug}</span>
-          </div> */}
+          {/* Dark Mode */}
+          <Image
+            src={darkPath}
+            alt={block.name || block.slug}
+            fill
+            className="object-cover object-top transition-transform group-hover:scale-105 hidden dark:block"
+            sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
+          />
         </div>
 
         {/* Block Info */}

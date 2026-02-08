@@ -16,10 +16,16 @@ import { ArrowRight, Search } from "lucide-react";
 
 interface BlocksCategoryOverviewProps {
   categories: CategoryCardData[];
+  initialPrimaryFilter?: string;
+  showHeader?: boolean;
 }
 
-export function BlocksCategoryOverview({ categories }: BlocksCategoryOverviewProps) {
-  const [primaryFilter, setPrimaryFilter] = useState<string>("all");
+export function BlocksCategoryOverview({
+  categories,
+  initialPrimaryFilter = "all",
+  showHeader = true,
+}: BlocksCategoryOverviewProps) {
+  const [primaryFilter, setPrimaryFilter] = useState<string>(initialPrimaryFilter);
   const [secondaryFilter, setSecondaryFilter] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
 
@@ -70,12 +76,14 @@ export function BlocksCategoryOverview({ categories }: BlocksCategoryOverviewPro
 
   return (
     <div className="space-y-6">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-bold">Blocks</h1>
-        <p className="text-muted-foreground max-w-2xl">
-          Browse our collection of pre-built blocks and components ready to use in your projects.
-        </p>
-      </div>
+      {showHeader && (
+        <div className="space-y-2">
+          <h1 className="text-3xl font-bold">Blocks</h1>
+          <p className="text-muted-foreground max-w-2xl">
+            Browse our collection of pre-built blocks and components ready to use in your projects.
+          </p>
+        </div>
+      )}
 
       {/* Filter Bar */}
       <div className="flex flex-col sm:flex-row gap-3">

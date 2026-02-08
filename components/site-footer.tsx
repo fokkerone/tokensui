@@ -1,64 +1,8 @@
 import Link from "next/link";
 import Logo from "@/assets/svg/logo";
-import TextPressure from "@/registry/default/ui/dynamic-font";
-// export function SiteFooter() {
-//   const pathname = usePathname();
 
-//   const handleLinkClick = (linkName: string) => {
-//     trackEvent({
-//       name: `site_footer_${linkName}_link_click`,
-//       properties: {
-//         category: 'navigation',
-//         label: `Footer ${linkName} Click`,
-//         destination: linkName === 'keenthemes' ? 'https://keenthemes.com' : '/privacy-policy',
-//       },
-//     });
-//   };
-
-//   return (
-//     <footer className="border-t border-border py-5 md:py-0">
-//       <div
-//         className={cn(
-//           'flex flex-col items-center justify-between gap-4 md:h-16 py-4 md:flex-row',
-//           pathname.includes('blocks') ? 'container-fluid' : 'container',
-//         )}
-//       >
-//         <div className="text-balance text-center text-sm leading-loose text-muted-foreground md:text-left">
-//           &copy;
-//           {new Date().getFullYear()} Token UI. All rights reserved.
-//         </div>
-
-//         <div className="flex items-center gap-2.5 text-balance text-sm leading-loose">
-//           <div className="inline-flex gap-1 items-center">
-//             <span className="text-muted-foreground">A project by</span>{' '}
-//             <Link
-//               className="font-medium text-foreground hover:underline hover:underline-offset-2"
-//               href="/"
-//               target="_blank"
-//               onClick={() => handleLinkClick('keenthemes')}
-//             >
-//               Fokker Chartier
-//             </Link>
-//           </div>
-//           <Separator orientation="vertical" className="h-4" />
-//           <Link
-//             className="font-medium text-foreground hover:underline hover:underline-offset-2"
-//             href="#"
-//             target="_blank"
-//             onClick={() => handleLinkClick('hireus')}
-//           >
-//             Hire Me
-//           </Link>
-//         </div>
-//       </div>
-//     </footer>
-//   );
-// }
-
-//import { Logo, LogoImage, LogoText } from '@/';
-import { Separator } from "@/registry/default/ui/separator";
-import { trackEvent } from "@/lib/analytics";
-import { cn } from "@/lib/utils";
+import { Container } from "@/registry/default/components/container/container";
+import { blocksConfig } from "@/config/blocks";
 
 interface MenuItem {
   title: string;
@@ -68,7 +12,7 @@ interface MenuItem {
   }[];
 }
 
-interface Footer2Props {
+interface FooterProps {
   logo?: {
     url: string;
     src: string;
@@ -85,34 +29,23 @@ interface Footer2Props {
 }
 
 const SiteFooter = ({
-  logo = {
-    src: "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/block-1.svg",
-    alt: "blocks for shadcn/ui",
-    title: "Shadcnblocks.com",
-    url: "https://www.shadcnblocks.com",
-  },
-  tagline = "Components made easy.",
   menuItems = [
     {
       title: "Components",
       links: [
-        { text: "Overview", url: "#" },
-        { text: "Pricing", url: "#" },
-        { text: "Marketplace", url: "#" },
-        { text: "Features", url: "#" },
-        { text: "Integrations", url: "#" },
-        { text: "Pricing", url: "#" },
+        { text: "Unified", url: "/docs" },
+        { text: "Radix", url: "/docs" },
+        { text: "Base", url: "/docs" },
+        { text: "Animated", url: "/docs" },
       ],
     },
     {
       title: "Blocks",
       links: [
-        { text: "Charts", url: "#" },
-        { text: "Team", url: "#" },
-        { text: "Blog", url: "#" },
-        { text: "Careers", url: "#" },
-        { text: "Contact", url: "#" },
-        { text: "Privacy", url: "#" },
+        { text: "Charts", url: "/blocks/charts" },
+        { text: "Marketing", url: "/blocks/marketing" },
+        { text: "Ecommerce", url: "/blocks/ecommerce" },
+        { text: "Application", url: "/blocks/application" },
       ],
     },
     {
@@ -138,32 +71,24 @@ const SiteFooter = ({
     { text: "Terms and Conditions", url: "#" },
     { text: "Privacy Policy", url: "#" },
   ],
-}: Footer2Props) => {
+}: FooterProps) => {
   return (
     <section className="py-32">
-      <div className="container">
+      <Container>
         <footer>
-          <div className="grid grid-cols-2 gap-8 lg:grid-cols-6">
+          <div className="grid gap-8 lg:grid-cols-6">
             <div className="col-span-2 mb-8 lg:mb-0">
-              <div className="flex items-center gap-2 lg:justify-start">
-                <Logo className="h-10 dark:invert" />
-                <span className="text-xl font-bold leading-tight">
+              <div className="flex items-center gap-2 lg:justify-start mb-4">
+                <Logo className="h-6" />
+                <span className="text-lg font-bold leading-tight">
                   Token UI
-                  {/* <TextPressure
-                    text="Token UI"
-                    flex={true}
-                    alpha={false}
-                    stroke={false}
-                    width={false}
-                    weight={true}
-                    italic={true}
-                    textColor="#000000"
-                    strokeColor="#ff0000"
-                    minFontSize={18}
-                  /> */}
                 </span>
               </div>
-              {/* <p className="mt-2 font-medium font-serif italic">{tagline}</p> */}
+              <p className="mt-2 text-sm">
+                Open-source, copy-and-paste components, Blocks and templates
+                built with Base UI and Radix UI, using design tokens and editor
+                for consistent, scalable design.
+              </p>
             </div>
             {menuItems.map((section, sectionIdx) => (
               <div key={sectionIdx}>
@@ -181,6 +106,42 @@ const SiteFooter = ({
               </div>
             ))}
           </div>
+
+          {/* Blocks Section */}
+          <div className="mt-16 border-t pt-8">
+            <h3 className="mb-6 text-lg font-bold">Blocks</h3>
+            <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+              {blocksConfig
+                .filter((primary) => primary.published)
+                .map((primary) => (
+                  <div key={primary.slug}>
+                    <h4 className="mb-3 font-semibold">
+                      <Link href={`/blocks/${primary.slug}`}>
+                        {primary.title}
+                      </Link>
+                    </h4>
+                    <ul className="text-muted-foreground space-y-2 text-sm">
+                      {primary.sub
+                        ?.filter((secondary) => secondary.published)
+                        .map((secondary) => (
+                          <li
+                            key={secondary.slug}
+                            className="hover:text-primary"
+                          >
+                            <Link
+                              href={`/blocks/${primary.slug}/${secondary.slug}`}
+                            >
+                              {secondary.title}
+                            </Link>
+                          </li>
+                        ))}
+                    </ul>
+                  </div>
+                ))}
+            </div>
+          </div>
+
+          {/* Separator */}
           <div className="text-muted-foreground mt-24 flex flex-col justify-between gap-4 border-t pt-8 text-sm font-medium md:flex-row md:items-center">
             <p>{copyright}</p>
             <ul className="flex gap-4">
@@ -192,7 +153,7 @@ const SiteFooter = ({
             </ul>
           </div>
         </footer>
-      </div>
+      </Container>
     </section>
   );
 };

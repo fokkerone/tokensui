@@ -37,7 +37,7 @@
       "primary": "marketing",
       "secondary": "hero",
       "title": "Hero",
-      "totalBlocks": 1,
+      "totalBlocks": 2,
       "filename": "marketing.hero.json"
     },
     {
@@ -63,9 +63,17 @@
       "title": "Carts",
       "totalBlocks": 3,
       "filename": "ecommerce.carts.json"
+    },
+    {
+      "cacheKey": "application.navigation",
+      "primary": "application",
+      "secondary": "navigation",
+      "title": "Navigation",
+      "totalBlocks": 1,
+      "filename": "application.navigation.json"
     }
   ],
-  "totalCategories": 8,
-  "totalBlocks": 36,
-  "generatedAt": "2026-02-02T11:59:42.785Z"
+  "totalCategories": 9,
+  "totalBlocks": 38,
+  "generatedAt": "2026-02-08T10:18:12.435Z"
 }
