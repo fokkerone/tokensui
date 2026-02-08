@@ -11,6 +11,7 @@ import GoogleTag from "@/components/google-tag";
 import { ThemeProvider } from "@/components/providers";
 import "@/styles/globals.css";
 import { TwicInstall } from "@twicpics/components/react";
+import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const dmSerif = DM_Serif_Display({
@@ -188,13 +189,14 @@ export default function RootLayout({ children }: RootLayoutProps) {
               <NuqsAdapter>{children}</NuqsAdapter>
               {/* <Analytics /> */}
               <GoogleTag
-                GA_ID={process.env.NEXT_PUBLIC_GA_ID}
+                GA_ID={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}
                 initialConsent="denied"
               />
               <Toaster />
             </QueryProvider>
           </UiLibraryProvider>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
