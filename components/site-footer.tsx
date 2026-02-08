@@ -1,11 +1,8 @@
 import Link from "next/link";
 import Logo from "@/assets/svg/logo";
-import TextPressure from "@/registry/default/ui/dynamic-font";
 
 import { Container } from "@/registry/default/components/container/container";
-import { Separator } from "@/registry/default/ui/separator";
-import { trackEvent } from "@/lib/analytics";
-import { cn } from "@/lib/utils";
+import { blocksConfig } from "@/config/blocks";
 
 interface MenuItem {
   title: string;
@@ -79,15 +76,19 @@ const SiteFooter = ({
     <section className="py-32">
       <Container>
         <footer>
-          <div className="grid grid-cols-2 gap-8 lg:grid-cols-6">
+          <div className="grid gap-8 lg:grid-cols-6">
             <div className="col-span-2 mb-8 lg:mb-0">
-              <div className="flex items-center gap-2 lg:justify-start">
-                <Logo className="h-7" />
-                <span className="text-xl font-bold leading-tight">
+              <div className="flex items-center gap-2 lg:justify-start mb-4">
+                <Logo className="h-6" />
+                <span className="text-lg font-bold leading-tight">
                   Token UI
                 </span>
               </div>
-              {/* <p className="mt-2 font-medium font-serif italic">{tagline}</p> */}
+              <p className="mt-2 text-sm">
+                Open-source, copy-and-paste components, Blocks and templates
+                built with Base UI and Radix UI, using design tokens and editor
+                for consistent, scalable design.
+              </p>
             </div>
             {menuItems.map((section, sectionIdx) => (
               <div key={sectionIdx}>
@@ -105,6 +106,42 @@ const SiteFooter = ({
               </div>
             ))}
           </div>
+
+          {/* Blocks Section */}
+          <div className="mt-16 border-t pt-8">
+            <h3 className="mb-6 text-lg font-bold">Blocks</h3>
+            <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+              {blocksConfig
+                .filter((primary) => primary.published)
+                .map((primary) => (
+                  <div key={primary.slug}>
+                    <h4 className="mb-3 font-semibold">
+                      <Link href={`/blocks/${primary.slug}`}>
+                        {primary.title}
+                      </Link>
+                    </h4>
+                    <ul className="text-muted-foreground space-y-2 text-sm">
+                      {primary.sub
+                        ?.filter((secondary) => secondary.published)
+                        .map((secondary) => (
+                          <li
+                            key={secondary.slug}
+                            className="hover:text-primary"
+                          >
+                            <Link
+                              href={`/blocks/${primary.slug}/${secondary.slug}`}
+                            >
+                              {secondary.title}
+                            </Link>
+                          </li>
+                        ))}
+                    </ul>
+                  </div>
+                ))}
+            </div>
+          </div>
+
+          {/* Separator */}
           <div className="text-muted-foreground mt-24 flex flex-col justify-between gap-4 border-t pt-8 text-sm font-medium md:flex-row md:items-center">
             <p>{copyright}</p>
             <ul className="flex gap-4">

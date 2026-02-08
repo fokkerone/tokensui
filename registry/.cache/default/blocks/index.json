@@ -37,7 +37,7 @@
       "primary": "marketing",
       "secondary": "hero",
       "title": "Hero",
-      "totalBlocks": 1,
+      "totalBlocks": 2,
       "filename": "marketing.hero.json"
     },
     {
@@ -74,6 +74,6 @@
     }
   ],
   "totalCategories": 9,
-  "totalBlocks": 37,
-  "generatedAt": "2026-02-07T10:25:13.618Z"
+  "totalBlocks": 38,
+  "generatedAt": "2026-02-08T10:18:12.435Z"
 }

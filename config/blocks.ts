@@ -505,6 +505,13 @@ export const blocksConfig: BlocksConfig = [
             new: false,
             paid: true,
           },
+          {
+            slug: "hero-2",
+            previewHeight: "auto",
+            published: true,
+            new: false,
+            paid: false,
+          },
         ],
       },
       {
