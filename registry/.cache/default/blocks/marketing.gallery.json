@@ -1,0 +1,25 @@
+{
+  "category": {
+    "primary": "marketing",
+    "secondary": "gallery",
+    "title": "Gallery",
+    "cacheKey": "marketing.gallery"
+  },
+  "blocks": [
+    {
+      "slug": "gallery01",
+      "name": "gallery01",
+      "filename": "gallery01.tsx",
+      "code": null,
+      "paid": true,
+      "highlightedCode": null,
+      "path": "marketing/gallery/gallery01",
+      "published": true,
+      "new": false,
+      "previewHeight": "auto",
+      "relativePath": "marketing/gallery/gallery01.tsx"
+    }
+  ],
+  "total": 1,
+  "generatedAt": "2026-02-11T12:24:08.130Z"
+}
