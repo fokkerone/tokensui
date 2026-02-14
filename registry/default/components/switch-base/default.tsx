@@ -1,4 +1,4 @@
-import { Label } from "@/registry/default/ui/base-label";
+import { Label } from "@/registry/default/ui/label/base";
 import { Switch } from "@/registry/default/ui/switch/base";
 
 export default function SwitchDemo() {

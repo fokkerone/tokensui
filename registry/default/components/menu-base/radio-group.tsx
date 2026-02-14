@@ -1,4 +1,4 @@
-import { Button } from '@/registry/default/ui/button/base';
+import { Button } from "@/registry/default/ui/button/base";
 import {
   Menu,
   MenuContent,
@@ -8,7 +8,7 @@ import {
   MenuRadioItem,
   MenuSeparator,
   MenuTrigger,
-} from '@/registry/default/ui/base-menu';
+} from "@/registry/default/ui/menu/base";
 
 export default function MenuDemo() {
   return (

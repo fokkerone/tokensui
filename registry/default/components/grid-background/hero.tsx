@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { Button } from '@/registry/default/ui/button';
-import { GridBackground } from '@/registry/default/ui/grid-background';
+import { Button } from "@/registry/default/ui/button/radix";
+import { GridBackground } from "@/registry/default/ui/grid-background";
 
 export default function Component() {
   return (
@@ -9,16 +9,23 @@ export default function Component() {
       <GridBackground
         gridSize="4:4"
         colors={{
-          background: 'bg-gradient-to-br from-slate-900 via-fuchsia-900 to-slate-900',
-          borderColor: 'border-purple-500/20',
-          borderSize: '1px',
-          borderStyle: 'solid',
+          background:
+            "bg-gradient-to-br from-slate-900 via-fuchsia-900 to-slate-900",
+          borderColor: "border-purple-500/20",
+          borderSize: "1px",
+          borderStyle: "solid",
         }}
         beams={{
           count: 8,
-          colors: ['bg-purple-400', 'bg-indigo-400', 'bg-cyan-400', 'bg-violet-400', 'bg-fuchsia-400'],
+          colors: [
+            "bg-purple-400",
+            "bg-indigo-400",
+            "bg-cyan-400",
+            "bg-violet-400",
+            "bg-fuchsia-400",
+          ],
           speed: 5,
-          shadow: 'shadow-lg shadow-current/60',
+          shadow: "shadow-lg shadow-current/60",
         }}
       >
         {/* Content */}
@@ -34,7 +41,8 @@ export default function Component() {
 
           {/* Subtitle */}
           <p className="text-center text-xl text-purple-100 max-w-lg mx-auto animate-fade-in">
-            Deploy AI agents that deliver results that matter to your business and workflows.
+            Deploy AI agents that deliver results that matter to your business
+            and workflows.
           </p>
 
           {/* CTA buttons */}

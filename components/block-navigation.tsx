@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Button } from "@/registry/default/ui/button";
+import { Button } from "@/registry/default/ui/button/radix";
 import {
   Select,
   SelectContent,

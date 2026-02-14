@@ -4,7 +4,7 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Badge } from "@/registry/default/ui/badge";
-import { Button } from "@/registry/default/ui/button";
+import { Button } from "@/registry/default/ui/button/base";
 import {
   Tooltip,
   TooltipContent,

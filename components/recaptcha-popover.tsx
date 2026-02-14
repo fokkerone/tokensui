@@ -1,9 +1,9 @@
-import { Alert, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';
-import { Button } from '@/registry/default/ui/button';
-import { RiErrorWarningFill } from '@remixicon/react';
-import { Popover } from 'radix-ui';
-import { toast } from 'sonner';
-import { useRecaptchaV2 } from '@/hooks/use-recaptcha-v2';
+import { Alert, AlertIcon, AlertTitle } from "@/registry/default/ui/alert";
+import { Button } from "@/registry/default/ui/button/base";
+import { RiErrorWarningFill } from "@remixicon/react";
+import { Popover } from "radix-ui";
+import { toast } from "sonner";
+import { useRecaptchaV2 } from "@/hooks/use-recaptcha-v2";
 
 interface RecaptchaPopoverProps {
   open: boolean;
@@ -18,11 +18,10 @@ export function RecaptchaPopover({
   onOpenChange,
   onVerify,
   trigger,
-  verifyButtonText = 'Verify & Submit',
+  verifyButtonText = "Verify & Submit",
 }: RecaptchaPopoverProps) {
-  const { containerRef, getToken, resetCaptcha, initializeRecaptcha } = useRecaptchaV2(
-    process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || '',
-  );
+  const { containerRef, getToken, resetCaptcha, initializeRecaptcha } =
+    useRecaptchaV2(process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || "");
 
   const handleOpenChange = (newOpen: boolean) => {
     onOpenChange(newOpen);
@@ -45,18 +44,20 @@ export function RecaptchaPopover({
               <AlertIcon>
                 <RiErrorWarningFill />
               </AlertIcon>
-              <AlertTitle>Please complete the reCAPTCHA verification.</AlertTitle>
+              <AlertTitle>
+                Please complete the reCAPTCHA verification.
+              </AlertTitle>
             </Alert>
           ),
           {
-            position: 'top-center',
+            position: "top-center",
           },
         );
         return;
       }
       onVerify(token);
     } catch (error) {
-      console.error('Error getting reCAPTCHA token:', error);
+      console.error("Error getting reCAPTCHA token:", error);
       toast.custom(
         () => (
           <Alert variant="info" icon="destructive">
@@ -67,7 +68,7 @@ export function RecaptchaPopover({
           </Alert>
         ),
         {
-          position: 'top-center',
+          position: "top-center",
         },
       );
       return;
@@ -85,14 +86,19 @@ export function RecaptchaPopover({
           align="end"
           onInteractOutside={(e) => {
             // Prevent closing when interacting with reCAPTCHA iframe
-            if ((e.target as HTMLElement).tagName === 'IFRAME') {
+            if ((e.target as HTMLElement).tagName === "IFRAME") {
               e.preventDefault();
             }
           }}
         >
           <div className="flex flex-col gap-4">
             <div ref={containerRef} className="min-h-[78px]" />
-            <Button type="button" variant="outline" onClick={handleVerify} className="w-full">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={handleVerify}
+              className="w-full"
+            >
               {verifyButtonText}
             </Button>
           </div>

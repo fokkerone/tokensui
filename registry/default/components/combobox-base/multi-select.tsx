@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import * as React from 'react';
+import * as React from "react";
 import {
   Combobox,
   ComboboxChip,
@@ -13,8 +13,8 @@ import {
   ComboboxItemIndicator,
   ComboboxList,
   ComboboxValue,
-} from '@/registry/default/ui/base-combobox';
-import { Label } from '@/registry/default/ui/base-label';
+} from "@/registry/default/ui/base-combobox";
+import { Label } from "@/registry/default/ui/label/base";
 
 export default function MultiSelectComboboxExample() {
   const containerRef = React.useRef<HTMLDivElement | null>(null);
@@ -34,7 +34,10 @@ export default function MultiSelectComboboxExample() {
                     <ComboboxChipRemove />
                   </ComboboxChip>
                 ))}
-                <ComboboxInput id={id} placeholder={value.length > 0 ? '' : 'e.g. TypeScript'} />
+                <ComboboxInput
+                  id={id}
+                  placeholder={value.length > 0 ? "" : "e.g. TypeScript"}
+                />
               </React.Fragment>
             )}
           </ComboboxValue>
@@ -62,15 +65,15 @@ interface ProgrammingLanguage {
 }
 
 const langs: ProgrammingLanguage[] = [
-  { id: 'js', value: 'JavaScript' },
-  { id: 'ts', value: 'TypeScript' },
-  { id: 'py', value: 'Python' },
-  { id: 'java', value: 'Java' },
-  { id: 'cpp', value: 'C++' },
-  { id: 'cs', value: 'C#' },
-  { id: 'php', value: 'PHP' },
-  { id: 'ruby', value: 'Ruby' },
-  { id: 'go', value: 'Go' },
-  { id: 'rust', value: 'Rust' },
-  { id: 'swift', value: 'Swift' },
+  { id: "js", value: "JavaScript" },
+  { id: "ts", value: "TypeScript" },
+  { id: "py", value: "Python" },
+  { id: "java", value: "Java" },
+  { id: "cpp", value: "C++" },
+  { id: "cs", value: "C#" },
+  { id: "php", value: "PHP" },
+  { id: "ruby", value: "Ruby" },
+  { id: "go", value: "Go" },
+  { id: "rust", value: "Rust" },
+  { id: "swift", value: "Swift" },
 ];

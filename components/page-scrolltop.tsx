@@ -1,7 +1,7 @@
-import { Button } from '@/registry/default/ui/button';
-import { ArrowUp } from 'lucide-react';
-import { useIsMobile } from '@/hooks/use-mobile';
-import { useScrollPosition } from '@/hooks/use-scroll-position';
+import { Button } from "@/registry/default/ui/button/base";
+import { ArrowUp } from "lucide-react";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { useScrollPosition } from "@/hooks/use-scroll-position";
 
 export function PageScrollTop() {
   const isMobile = useIsMobile();
@@ -15,7 +15,7 @@ export function PageScrollTop() {
           variant="outline"
           className="group/scrolltop"
           size="icon"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         >
           <ArrowUp className="group-hover/scrolltop:-translate-y-0.5 transition-transform duration-300" />
         </Button>

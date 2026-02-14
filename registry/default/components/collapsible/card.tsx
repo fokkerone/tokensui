@@ -1,12 +1,22 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { cn } from '@/registry/default/lib/utils';
-import { Badge } from '@/registry/default/ui/badge';
-import { Button } from '@/registry/default/ui/button';
-import { Card, CardContent, CardHeader, CardHeading, CardToolbar } from '@/registry/default/ui/card';
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/registry/default/ui/collapsible/radix';
-import { ArrowDown, ArrowUp, ChevronDown, ChevronUp } from 'lucide-react';
+import * as React from "react";
+import { cn } from "@/registry/default/lib/utils";
+import { Badge } from "@/registry/default/ui/badge";
+import { Button } from "@/registry/default/ui/button/radix";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardHeading,
+  CardToolbar,
+} from "@/registry/default/ui/card/radix";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/registry/default/ui/collapsible/radix";
+import { ArrowDown, ArrowUp, ChevronDown, ChevronUp } from "lucide-react";
 
 export default function CollapsibleDemo() {
   const [isOpen, setIsOpen] = React.useState(false);
@@ -15,23 +25,23 @@ export default function CollapsibleDemo() {
     label: string;
     value: number;
     change: string;
-    changeType: 'increase' | 'decrease'; // Type to define whether it's an increase or decrease
+    changeType: "increase" | "decrease"; // Type to define whether it's an increase or decrease
   }
 
   const stats: StatItem[] = [
     {
-      label: 'Added to Cart',
+      label: "Added to Cart",
       value: 3842,
-      change: '+1.8%',
-      changeType: 'increase',
+      change: "+1.8%",
+      changeType: "increase",
     },
     {
-      label: 'Reached Checkout',
+      label: "Reached Checkout",
       value: 1256,
-      change: '-1.2%',
-      changeType: 'decrease',
+      change: "-1.2%",
+      changeType: "decrease",
     },
-    { label: 'Purchased', value: 649, change: '+2.4%', changeType: 'increase' },
+    { label: "Purchased", value: 649, change: "+2.4%", changeType: "increase" },
   ];
 
   return (
@@ -39,10 +49,19 @@ export default function CollapsibleDemo() {
       <Collapsible open={isOpen} onOpenChange={setIsOpen}>
         <CardHeader className="h-auto py-4">
           <CardHeading>
-            <div className="text-muted-foreground font-medium text-sm">Conversion Rate</div>
+            <div className="text-muted-foreground font-medium text-sm">
+              Conversion Rate
+            </div>
             <div className="flex items-center gap-1.5">
-              <span className="text-foreground font-semibold text-xl">29.9%</span>
-              <Badge variant="primary" appearance="outline" size="sm" shape="circle">
+              <span className="text-foreground font-semibold text-xl">
+                29.9%
+              </span>
+              <Badge
+                variant="primary"
+                appearance="outline"
+                size="sm"
+                shape="circle"
+              >
                 +4,5%
               </Badge>
             </div>
@@ -62,14 +81,18 @@ export default function CollapsibleDemo() {
               <div key={index} className="flex items-center justify-between">
                 <span className="text-muted-foreground">{stat.label}</span>
                 <div className="flex items-center space-x-2">
-                  <span className="text-foreground font-semibold">${stat.value.toLocaleString()}</span>
+                  <span className="text-foreground font-semibold">
+                    ${stat.value.toLocaleString()}
+                  </span>
                   <span
                     className={cn(
-                      'flex items-center justify-end text-sm font-medium min-w-20',
-                      stat.changeType === 'increase' ? 'text-success' : 'text-destructive',
+                      "flex items-center justify-end text-sm font-medium min-w-20",
+                      stat.changeType === "increase"
+                        ? "text-success"
+                        : "text-destructive",
                     )}
                   >
-                    {stat.changeType === 'increase' ? (
+                    {stat.changeType === "increase" ? (
                       <ArrowUp className="size-3.5" />
                     ) : (
                       <ArrowDown className="size-3.5" />

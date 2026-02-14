@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { Badge } from '@/registry/default/ui/badge';
-import { Button } from '@/registry/default/ui/button';
+import * as React from "react";
+import { Badge } from "@/registry/default/ui/badge";
+import { Button } from "@/registry/default/ui/button/radix";
 import {
   Command,
   CommandCheck,
@@ -11,35 +11,41 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from '@/registry/default/ui/command/radix';
-import { Popover, PopoverContent, PopoverTrigger } from '@/registry/default/ui/popover';
+} from "@/registry/default/ui/command/radix";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/registry/default/ui/popover";
 
 const topCities = [
-  { value: 'tokyo', label: 'Tokyo' },
-  { value: 'new_york', label: 'New York' },
-  { value: 'london', label: 'London' },
-  { value: 'paris', label: 'Paris' },
-  { value: 'dubai', label: 'Dubai' },
-  { value: 'singapore', label: 'Singapore' },
-  { value: 'hong_kong', label: 'Hong Kong' },
-  { value: 'los_angeles', label: 'Los Angeles' },
-  { value: 'seoul', label: 'Seoul' },
-  { value: 'amsterdam', label: 'Amsterdam' },
+  { value: "tokyo", label: "Tokyo" },
+  { value: "new_york", label: "New York" },
+  { value: "london", label: "London" },
+  { value: "paris", label: "Paris" },
+  { value: "dubai", label: "Dubai" },
+  { value: "singapore", label: "Singapore" },
+  { value: "hong_kong", label: "Hong Kong" },
+  { value: "los_angeles", label: "Los Angeles" },
+  { value: "seoul", label: "Seoul" },
+  { value: "amsterdam", label: "Amsterdam" },
 ];
 
 export default function ComboboxDemo() {
   const [open, setOpen] = React.useState(false);
   const [selectedValues, setSelectedValues] = React.useState<string[]>([
-    'new_york',
-    'london',
-    'tokyo',
-    'paris',
-    'dubai',
-    'singapore',
+    "new_york",
+    "london",
+    "tokyo",
+    "paris",
+    "dubai",
+    "singapore",
   ]);
 
   const toggleSelection = (value: string) => {
-    setSelectedValues((prev) => (prev.includes(value) ? prev.filter((v) => v !== value) : [...prev, value]));
+    setSelectedValues((prev) =>
+      prev.includes(value) ? prev.filter((v) => v !== value) : [...prev, value],
+    );
   };
 
   return (
@@ -57,7 +63,7 @@ export default function ComboboxDemo() {
               <span>
                 <Badge variant="outline" size="sm">
                   {selectedValues.length}
-                </Badge>{' '}
+                </Badge>{" "}
                 cities selected
               </span>
             ) : (
@@ -73,7 +79,11 @@ export default function ComboboxDemo() {
               <CommandEmpty>No city found.</CommandEmpty>
               <CommandGroup>
                 {topCities.map((city) => (
-                  <CommandItem key={city.value} value={city.value} onSelect={() => toggleSelection(city.value)}>
+                  <CommandItem
+                    key={city.value}
+                    value={city.value}
+                    onSelect={() => toggleSelection(city.value)}
+                  >
                     <span className="truncate">{city.label}</span>
                     {selectedValues.includes(city.value) && <CommandCheck />}
                   </CommandItem>

@@ -7,7 +7,7 @@ import {
   CardHeader,
   CardTitle,
   CardToolbar,
-} from "@/registry/default/ui/card";
+} from "@/registry/default/ui/card/radix";
 import {
   ChartConfig,
   ChartContainer,

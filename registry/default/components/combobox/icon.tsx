@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { cn } from '@/registry/default/lib/utils';
-import { Button } from '@/registry/default/ui/button';
+import * as React from "react";
+import { cn } from "@/registry/default/lib/utils";
+import { Button } from "@/registry/default/ui/button/radix";
 import {
   Command,
   CommandCheck,
@@ -12,9 +12,13 @@ import {
   CommandItem,
   CommandList,
   CommandSeparator,
-} from '@/registry/default/ui/command/radix';
-import { Popover, PopoverContent, PopoverTrigger } from '@/registry/default/ui/popover';
-import { ScrollArea } from '@/registry/default/ui/scroll-area';
+} from "@/registry/default/ui/command/radix";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/registry/default/ui/popover";
+import { ScrollArea } from "@/registry/default/ui/scroll-area";
 import {
   Activity,
   Brain,
@@ -29,26 +33,26 @@ import {
   Rocket,
   Server,
   ShieldCheck,
-} from 'lucide-react';
+} from "lucide-react";
 
 const serviceCategories = [
-  { value: 'database_systems', label: 'Database Systems', icon: <Database /> },
-  { value: 'caching_systems', label: 'Caching Systems', icon: <Server /> },
-  { value: 'ai_services', label: 'AI Services', icon: <Cpu /> },
-  { value: 'machine_learning', label: 'Machine Learning', icon: <Brain /> },
-  { value: 'cloud_storage', label: 'Cloud Storage', icon: <Cloud /> },
-  { value: 'ui_design_tools', label: 'UI Design Tools', icon: <PenTool /> },
-  { value: 'web_prototyping', label: 'Web Prototyping', icon: <Layout /> },
-  { value: 'cybersecurity', label: 'Cybersecurity', icon: <ShieldCheck /> },
-  { value: 'web_development', label: 'Web Development', icon: <Code /> },
-  { value: 'data_analytics', label: 'Data Analytics', icon: <Activity /> },
-  { value: 'devops', label: 'DevOps Tools', icon: <Rocket /> },
-  { value: 'networking', label: 'Networking', icon: <Globe /> },
+  { value: "database_systems", label: "Database Systems", icon: <Database /> },
+  { value: "caching_systems", label: "Caching Systems", icon: <Server /> },
+  { value: "ai_services", label: "AI Services", icon: <Cpu /> },
+  { value: "machine_learning", label: "Machine Learning", icon: <Brain /> },
+  { value: "cloud_storage", label: "Cloud Storage", icon: <Cloud /> },
+  { value: "ui_design_tools", label: "UI Design Tools", icon: <PenTool /> },
+  { value: "web_prototyping", label: "Web Prototyping", icon: <Layout /> },
+  { value: "cybersecurity", label: "Cybersecurity", icon: <ShieldCheck /> },
+  { value: "web_development", label: "Web Development", icon: <Code /> },
+  { value: "data_analytics", label: "Data Analytics", icon: <Activity /> },
+  { value: "devops", label: "DevOps Tools", icon: <Rocket /> },
+  { value: "networking", label: "Networking", icon: <Globe /> },
 ];
 
 export default function ComboboxDemo() {
   const [open, setOpen] = React.useState(false);
-  const [value, setValue] = React.useState('');
+  const [value, setValue] = React.useState("");
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -61,8 +65,10 @@ export default function ComboboxDemo() {
           aria-expanded={open}
           className="w-[250px] justify-between"
         >
-          <span className={cn('truncate')}>
-            {value ? serviceCategories.find((item) => item.value === value)?.label : 'Select a category...'}
+          <span className={cn("truncate")}>
+            {value
+              ? serviceCategories.find((item) => item.value === value)?.label
+              : "Select a category..."}
           </span>
           {/* <ButtonArrow /> */}
         </Button>
@@ -79,7 +85,7 @@ export default function ComboboxDemo() {
                     key={item.value}
                     value={item.value}
                     onSelect={(currentValue) => {
-                      setValue(currentValue === value ? '' : currentValue);
+                      setValue(currentValue === value ? "" : currentValue);
                       setOpen(false);
                     }}
                   >
@@ -95,7 +101,11 @@ export default function ComboboxDemo() {
           </CommandList>
           <CommandSeparator />
           <CommandGroup>
-            <Button variant="ghost" size="sm" className="w-full justify-start font-normal px-2.5">
+            <Button
+              variant="ghost"
+              size="sm"
+              className="w-full justify-start font-normal px-2.5"
+            >
               <Plus className="size-4" aria-hidden="true" />
               Add category
             </Button>

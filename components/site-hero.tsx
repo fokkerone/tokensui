@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Button } from "@/registry/default/ui/button";
+import { Button } from "@/registry/default/ui/button/base";
 import {
   Tooltip,
   TooltipContent,
@@ -117,15 +117,16 @@ export default function SiteHero() {
 
           <div className="flex items-center gap-3.5 mb-4">
             <Button
-              asChild
               variant="ghost"
               size="lg"
               className="text-nowrap px-4 rounded-full gap-1.5"
-            >
-              <Link href="/docs/installation" onClick={handleGetStartedClick}>
-                Get Started <span className="opacity-70">- It&apos;s free</span>
-              </Link>
-            </Button>
+              render={() => (
+                <Link href="/docs/installation" onClick={handleGetStartedClick}>
+                  Get Started{" "}
+                  <span className="opacity-70">- It&apos;s free</span>
+                </Link>
+              )}
+            ></Button>
           </div>
 
           <div className="flex items-center justify-center gap-6 -ms-3">

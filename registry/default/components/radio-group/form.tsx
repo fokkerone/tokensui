@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { Alert, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';
-import { Button } from '@/registry/default/ui/button';
+import { Alert, AlertIcon, AlertTitle } from "@/registry/default/ui/alert";
+import { Button } from "@/registry/default/ui/button/radix";
 import {
   Form,
   FormControl,
@@ -10,26 +10,29 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/registry/default/ui/form';
-import { RadioGroup, RadioGroupItem } from '@/registry/default/ui/radio-group/radix';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { RiCheckboxCircleFill } from '@remixicon/react';
-import { useForm } from 'react-hook-form';
-import { toast } from 'sonner';
-import { z } from 'zod';
+} from "@/registry/default/ui/form";
+import {
+  RadioGroup,
+  RadioGroupItem,
+} from "@/registry/default/ui/radio-group/radix";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { RiCheckboxCircleFill } from "@remixicon/react";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
+import { z } from "zod";
 
 export default function RadioGroupForm() {
   // Define schema for form validation
   const FormSchema = z.object({
     selectedOption: z.string().nonempty({
-      message: 'You must select an option.',
+      message: "You must select an option.",
     }),
   });
 
   // Initialize react-hook-form with zod schema
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
-    defaultValues: { selectedOption: '' },
+    defaultValues: { selectedOption: "" },
   });
 
   // Form submission handler
@@ -46,7 +49,10 @@ export default function RadioGroupForm() {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="w-[300px] space-y-6">
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        className="w-[300px] space-y-6"
+      >
         <FormField
           control={form.control}
           name="selectedOption"
@@ -62,20 +68,31 @@ export default function RadioGroupForm() {
                     </FormLabel>
                   </div>
                   <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="intermediate" id="intermediate-option" />
-                    <FormLabel htmlFor="intermediate-option" className="font-normal">
+                    <RadioGroupItem
+                      value="intermediate"
+                      id="intermediate-option"
+                    />
+                    <FormLabel
+                      htmlFor="intermediate-option"
+                      className="font-normal"
+                    >
                       Intermediate
                     </FormLabel>
                   </div>
                   <div className="flex items-center space-x-2">
                     <RadioGroupItem value="advanced" id="advanced-option" />
-                    <FormLabel htmlFor="advanced-option" className="font-normal">
+                    <FormLabel
+                      htmlFor="advanced-option"
+                      className="font-normal"
+                    >
                       Advanced
                     </FormLabel>
                   </div>
                 </RadioGroup>
               </FormControl>
-              <FormDescription>Please select one of the options to proceed.</FormDescription>
+              <FormDescription>
+                Please select one of the options to proceed.
+              </FormDescription>
               <FormMessage />
             </FormItem>
           )}

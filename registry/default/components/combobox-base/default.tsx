@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import * as React from 'react';
+import * as React from "react";
 import {
   Combobox,
   ComboboxClear,
@@ -13,8 +13,8 @@ import {
   ComboboxItemIndicator,
   ComboboxList,
   ComboboxValue,
-} from '@/registry/default/ui/base-combobox';
-import { Label } from '@/registry/default/ui/base-label';
+} from "@/registry/default/ui/base-combobox";
+import { Label } from "@/registry/default/ui/label/base";
 
 export default function ComboboxDemo() {
   const id = React.useId();
@@ -50,29 +50,29 @@ export default function ComboboxDemo() {
 }
 
 const fruits = [
-  'Apple',
-  'Banana',
-  'Orange',
-  'Pineapple',
-  'Grape',
-  'Mango',
-  'Strawberry',
-  'Blueberry',
-  'Raspberry',
-  'Blackberry',
-  'Cherry',
-  'Peach',
-  'Pear',
-  'Plum',
-  'Kiwi',
-  'Watermelon',
-  'Cantaloupe',
-  'Honeydew',
-  'Papaya',
-  'Guava',
-  'Lychee',
-  'Pomegranate',
-  'Apricot',
-  'Grapefruit',
-  'Passionfruit',
+  "Apple",
+  "Banana",
+  "Orange",
+  "Pineapple",
+  "Grape",
+  "Mango",
+  "Strawberry",
+  "Blueberry",
+  "Raspberry",
+  "Blackberry",
+  "Cherry",
+  "Peach",
+  "Pear",
+  "Plum",
+  "Kiwi",
+  "Watermelon",
+  "Cantaloupe",
+  "Honeydew",
+  "Papaya",
+  "Guava",
+  "Lychee",
+  "Pomegranate",
+  "Apricot",
+  "Grapefruit",
+  "Passionfruit",
 ];

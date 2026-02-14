@@ -1,16 +1,33 @@
-import { Badge } from '@/registry/default/ui/badge';
-import { Card, CardContent, CardHeader, CardTitle, CardToolbar } from '@/registry/default/ui/card';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/registry/default/ui/select/radix';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/registry/default/ui/tooltip/radix';
-import { Info } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { Badge } from "@/registry/default/ui/badge";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardToolbar,
+} from "@/registry/default/ui/card/radix";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/registry/default/ui/select/radix";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/registry/default/ui/tooltip/radix";
+import { Info } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const leadsData = {
   newLeads: 54,
   returningLeads: 198,
   newPercent: 21.43,
   returningPercent: 78.57,
-  topSource: 'LinkedIn',
+  topSource: "LinkedIn",
   conversionRate: 12.8,
 };
 
@@ -39,12 +56,16 @@ export default function StatisticCard4() {
             {/* New Leads */}
             <div className="flex-1 flex flex-col items-start gap-1">
               <div className="flex items-center gap-1 mb-1">
-                <span className="text-2xl font-bold text-foreground">{leadsData.newLeads}</span>
+                <span className="text-2xl font-bold text-foreground">
+                  {leadsData.newLeads}
+                </span>
                 <Badge size="sm" variant="primary" appearance="light">
                   {leadsData.newPercent}%
                 </Badge>
               </div>
-              <span className="text-sm text-muted-foreground font-medium">New leads</span>
+              <span className="text-sm text-muted-foreground font-medium">
+                New leads
+              </span>
               {/* Solid Progress Bar */}
               <div className="w-full mt-1">
                 <div className="h-2.5 rounded-xs bg-muted overflow-hidden">
@@ -58,17 +79,23 @@ export default function StatisticCard4() {
             {/* Returning Leads */}
             <div className="flex-1 flex flex-col items-start gap-1 border-s border-muted-foreground/10 ps-6">
               <div className="flex items-center gap-1 mb-1">
-                <span className="text-2xl font-bold text-foreground">{leadsData.returningLeads}</span>
+                <span className="text-2xl font-bold text-foreground">
+                  {leadsData.returningLeads}
+                </span>
               </div>
-              <span className="text-sm text-muted-foreground font-medium">Returning leads</span>
+              <span className="text-sm text-muted-foreground font-medium">
+                Returning leads
+              </span>
               {/* Dotted Bar */}
               <div className="w-full mt-1 flex gap-0.5">
                 {Array.from({ length: 30 }).map((_, i) => (
                   <div
                     key={i}
                     className={cn(
-                      'h-2.5 w-0.5 rounded-full flex-1',
-                      i < Math.round((leadsData.returningPercent / 100) * 30) ? 'bg-green-500' : 'bg-muted',
+                      "h-2.5 w-0.5 rounded-full flex-1",
+                      i < Math.round((leadsData.returningPercent / 100) * 30)
+                        ? "bg-green-500"
+                        : "bg-muted",
                     )}
                   />
                 ))}
@@ -80,7 +107,9 @@ export default function StatisticCard4() {
           <div className="flex items-center gap-x-4 mb-1.5">
             <div className="flex flex-col flex-1 gap-0.5">
               <span className="text-xs text-muted-foreground">Top Source</span>
-              <span className="text-sm font-medium text-foreground">{leadsData.topSource}</span>
+              <span className="text-sm font-medium text-foreground">
+                {leadsData.topSource}
+              </span>
             </div>
             <div className="flex flex-col flex-1 gap-0.5 ps-7.5">
               <span className="text-xs text-muted-foreground flex items-center gap-1">
@@ -96,7 +125,9 @@ export default function StatisticCard4() {
                   </Tooltip>
                 </TooltipProvider>
               </span>
-              <span className="text-sm font-medium text-foreground">{leadsData.conversionRate}%</span>
+              <span className="text-sm font-medium text-foreground">
+                {leadsData.conversionRate}%
+              </span>
             </div>
           </div>
         </CardContent>

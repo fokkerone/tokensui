@@ -1,4 +1,4 @@
-import { Button } from '@/registry/default/ui/button/base';
+import { Button } from "@/registry/default/ui/button/base";
 import {
   Menu,
   MenuCheckboxItem,
@@ -7,7 +7,7 @@ import {
   MenuGroupLabel,
   MenuSeparator,
   MenuTrigger,
-} from '@/registry/default/ui/base-menu';
+} from "@/registry/default/ui/menu/base";
 
 export default function MenuDemo() {
   return (
@@ -19,7 +19,9 @@ export default function MenuDemo() {
           <MenuGroupLabel>Notifications</MenuGroupLabel>
           <MenuSeparator />
           <MenuCheckboxItem defaultChecked>Push Notifications</MenuCheckboxItem>
-          <MenuCheckboxItem defaultChecked>Email Notifications</MenuCheckboxItem>
+          <MenuCheckboxItem defaultChecked>
+            Email Notifications
+          </MenuCheckboxItem>
           <MenuCheckboxItem>Security Alerts</MenuCheckboxItem>
         </MenuGroup>
       </MenuContent>

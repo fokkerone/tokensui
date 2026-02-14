@@ -1,14 +1,14 @@
-import { useState } from 'react';
-import { Alert, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';
-import { Button } from '@/registry/default/ui/button';
-import { Input } from '@/registry/default/ui/input';
-import { RiCheckboxCircleFill, RiErrorWarningFill } from '@remixicon/react';
-import { toast } from 'sonner';
-import { trackEvent } from '@/lib/analytics';
-import { RecaptchaPopover } from '@/components/recaptcha-popover';
+import { useState } from "react";
+import { Alert, AlertIcon, AlertTitle } from "@/registry/default/ui/alert";
+import { Button } from "@/registry/default/ui/button/base";
+import { Input } from "@/registry/default/ui/input/base";
+import { RiCheckboxCircleFill, RiErrorWarningFill } from "@remixicon/react";
+import { toast } from "sonner";
+import { trackEvent } from "@/lib/analytics";
+import { RecaptchaPopover } from "@/components/recaptcha-popover";
 
 export function SiteSubscribe() {
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [showRecaptcha, setShowRecaptcha] = useState(false);
 
@@ -20,11 +20,13 @@ export function SiteSubscribe() {
             <AlertIcon>
               <RiErrorWarningFill />
             </AlertIcon>
-            <AlertTitle>Invalid email address. Please check and try again.</AlertTitle>
+            <AlertTitle>
+              Invalid email address. Please check and try again.
+            </AlertTitle>
           </Alert>
         ),
         {
-          position: 'top-center',
+          position: "top-center",
         },
       );
       return false;
@@ -55,7 +57,7 @@ export function SiteSubscribe() {
           </Alert>
         ),
         {
-          position: 'top-center',
+          position: "top-center",
         },
       );
       return;
@@ -66,19 +68,19 @@ export function SiteSubscribe() {
 
     try {
       trackEvent({
-        name: 'site_newsletter_subscribe_submit',
+        name: "site_newsletter_subscribe_submit",
         properties: {
-          category: 'conversion',
-          label: 'Newsletter Subscribe Submit',
+          category: "conversion",
+          label: "Newsletter Subscribe Submit",
           email,
         },
       });
 
-      const res = await fetch('/api/subscribe', {
-        method: 'POST',
+      const res = await fetch("/api/subscribe", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
-          'x-recaptcha-token': token,
+          "Content-Type": "application/json",
+          "x-recaptcha-token": token,
         },
         body: JSON.stringify({ email }),
       });
@@ -92,22 +94,24 @@ export function SiteSubscribe() {
               <AlertIcon>
                 <RiCheckboxCircleFill />
               </AlertIcon>
-              <AlertTitle>Thank you for your subscription. Expect amazing stuff soon!</AlertTitle>
+              <AlertTitle>
+                Thank you for your subscription. Expect amazing stuff soon!
+              </AlertTitle>
             </Alert>
           ),
           {
-            position: 'top-center',
+            position: "top-center",
           },
         );
         trackEvent({
-          name: 'site_newsletter_subscribe_success',
+          name: "site_newsletter_subscribe_success",
           properties: {
-            category: 'conversion',
-            label: 'Newsletter Subscribe Success',
+            category: "conversion",
+            label: "Newsletter Subscribe Success",
             email,
           },
         });
-        setEmail('');
+        setEmail("");
       } else {
         toast.custom(
           () => (
@@ -115,27 +119,32 @@ export function SiteSubscribe() {
               <AlertIcon>
                 <RiErrorWarningFill />
               </AlertIcon>
-              <AlertTitle>{data.message || 'Oops! Something unexpected happened. Please try again later.'}</AlertTitle>
+              <AlertTitle>
+                {data.message ||
+                  "Oops! Something unexpected happened. Please try again later."}
+              </AlertTitle>
             </Alert>
           ),
           {
-            position: 'top-center',
+            position: "top-center",
           },
         );
       }
     } catch (err: unknown) {
-      console.error('Newsletter subscription error:', err);
+      console.error("Newsletter subscription error:", err);
       toast.custom(
         () => (
           <Alert variant="destructive" icon="destructive">
             <AlertIcon>
               <RiErrorWarningFill />
             </AlertIcon>
-            <AlertTitle>Oops! Something unexpected happened. Please try again later.</AlertTitle>
+            <AlertTitle>
+              Oops! Something unexpected happened. Please try again later.
+            </AlertTitle>
           </Alert>
         ),
         {
-          position: 'top-center',
+          position: "top-center",
         },
       );
     } finally {
@@ -158,8 +167,12 @@ export function SiteSubscribe() {
           style={style}
         >
           <div className="flex flex-col gap-1.5">
-            <h2 className="text-white text-3xl font-medium">Stay notified on every new release</h2>
-            <div className="text-white/50 text-2xl font-medium">Only the updates worth knowing</div>
+            <h2 className="text-white text-3xl font-medium">
+              Stay notified on every new release
+            </h2>
+            <div className="text-white/50 text-2xl font-medium">
+              Only the updates worth knowing
+            </div>
           </div>
 
           <form onSubmit={handleSubmit} className="flex gap-2.5">
@@ -190,7 +203,7 @@ export function SiteSubscribe() {
                   className="font-semibold rounded-lg h-auto px-5 py-3 bg-white hover:bg-white text-black/80 hover:text-black"
                   disabled={loading}
                 >
-                  {loading ? 'Subscribing...' : 'Subscribe'}
+                  {loading ? "Subscribing..." : "Subscribe"}
                 </Button>
               }
             />

@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import * as React from 'react';
+import * as React from "react";
 import {
   Combobox,
   ComboboxClear,
@@ -16,8 +16,8 @@ import {
   ComboboxItemIndicator,
   ComboboxList,
   ComboboxValue,
-} from '@/registry/default/ui/base-combobox';
-import { Label } from '@/registry/default/ui/base-label';
+} from "@/registry/default/ui/base-combobox";
+import { Label } from "@/registry/default/ui/label/base";
 
 export default function ComboboxGroups() {
   const id = React.useId();
@@ -37,7 +37,9 @@ export default function ComboboxGroups() {
         </div>
 
         <ComboboxContent className="pt-0">
-          <ComboboxEmpty className="not-empty:pt-3">No results found.</ComboboxEmpty>
+          <ComboboxEmpty className="not-empty:pt-3">
+            No results found.
+          </ComboboxEmpty>
           <ComboboxList>
             {(group: Group) => (
               <ComboboxGroup key={group.value} items={group.items}>
@@ -74,42 +76,42 @@ interface Item {
 
 const foodOptions: Group[] = [
   {
-    value: 'Fruits',
+    value: "Fruits",
     items: [
-      { value: 'apple', label: 'Apple' },
-      { value: 'orange', label: 'Orange' },
-      { value: 'banana', label: 'Banana' },
-      { value: 'grape', label: 'Grape' },
-      { value: 'mango', label: 'Mango' },
-      { value: 'strawberry', label: 'Strawberry' },
-      { value: 'pineapple', label: 'Pineapple' },
-      { value: 'watermelon', label: 'Watermelon' },
+      { value: "apple", label: "Apple" },
+      { value: "orange", label: "Orange" },
+      { value: "banana", label: "Banana" },
+      { value: "grape", label: "Grape" },
+      { value: "mango", label: "Mango" },
+      { value: "strawberry", label: "Strawberry" },
+      { value: "pineapple", label: "Pineapple" },
+      { value: "watermelon", label: "Watermelon" },
     ],
   },
   {
-    value: 'Vegetables',
+    value: "Vegetables",
     items: [
-      { value: 'carrot', label: 'Carrot' },
-      { value: 'broccoli', label: 'Broccoli' },
-      { value: 'spinach', label: 'Spinach' },
-      { value: 'potato', label: 'Potato' },
-      { value: 'tomato', label: 'Tomato' },
-      { value: 'onion', label: 'Onion' },
-      { value: 'cucumber', label: 'Cucumber' },
-      { value: 'pepper', label: 'Bell Pepper' },
+      { value: "carrot", label: "Carrot" },
+      { value: "broccoli", label: "Broccoli" },
+      { value: "spinach", label: "Spinach" },
+      { value: "potato", label: "Potato" },
+      { value: "tomato", label: "Tomato" },
+      { value: "onion", label: "Onion" },
+      { value: "cucumber", label: "Cucumber" },
+      { value: "pepper", label: "Bell Pepper" },
     ],
   },
   {
-    value: 'Dairy',
+    value: "Dairy",
     items: [
-      { value: 'milk', label: 'Milk' },
-      { value: 'cheese', label: 'Cheese' },
-      { value: 'yogurt', label: 'Yogurt' },
-      { value: 'butter', label: 'Butter' },
-      { value: 'cream', label: 'Cream' },
-      { value: 'ghee', label: 'Ghee' },
-      { value: 'paneer', label: 'Paneer' },
-      { value: 'ice-cream', label: 'Ice Cream' },
+      { value: "milk", label: "Milk" },
+      { value: "cheese", label: "Cheese" },
+      { value: "yogurt", label: "Yogurt" },
+      { value: "butter", label: "Butter" },
+      { value: "cream", label: "Cream" },
+      { value: "ghee", label: "Ghee" },
+      { value: "paneer", label: "Paneer" },
+      { value: "ice-cream", label: "Ice Cream" },
     ],
   },
 ];

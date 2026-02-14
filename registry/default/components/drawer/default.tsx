@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { Button } from '@/registry/default/ui/button';
+import * as React from "react";
+import { Button } from "@/registry/default/ui/button/radix";
 import {
   Drawer,
   DrawerClose,
@@ -11,9 +11,9 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from '@/registry/default/ui/drawer';
-import { Minus, Plus } from 'lucide-react';
-import { Bar, BarChart, ResponsiveContainer } from 'recharts';
+} from "@/registry/default/ui/drawer";
+import { Minus, Plus } from "lucide-react";
+import { Bar, BarChart, ResponsiveContainer } from "recharts";
 
 const data = [
   {
@@ -88,8 +88,12 @@ export default function Component() {
                 <span className="sr-only">Decrease</span>
               </Button>
               <div className="flex-1 text-center">
-                <div className="text-7xl font-bold tracking-tighter">{goal}</div>
-                <div className="text-muted-foreground text-[0.70rem] uppercase">Calories/day</div>
+                <div className="text-7xl font-bold tracking-tighter">
+                  {goal}
+                </div>
+                <div className="text-muted-foreground text-[0.70rem] uppercase">
+                  Calories/day
+                </div>
               </div>
               <Button
                 variant="outline"
@@ -109,7 +113,7 @@ export default function Component() {
                     dataKey="goal"
                     style={
                       {
-                        fill: 'var(--foreground)',
+                        fill: "var(--foreground)",
                         opacity: 0.9,
                       } as React.CSSProperties
                     }

@@ -1,14 +1,14 @@
-import { useRef, useState } from 'react';
-import { Button } from '@/registry/default/ui/button';
-import { Input, InputWrapper } from '@/registry/default/ui/input/radix';
-import { X } from 'lucide-react';
+import { useRef, useState } from "react";
+import { Button } from "@/registry/default/ui/button/radix";
+import { Input, InputWrapper } from "@/registry/default/ui/input/radix";
+import { X } from "lucide-react";
 
 export default function InputDemo() {
-  const [inputValue, setInputValue] = useState('Click to clear');
+  const [inputValue, setInputValue] = useState("Click to clear");
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleClearInput = () => {
-    setInputValue('');
+    setInputValue("");
     if (inputRef.current) {
       inputRef.current.focus();
     }
@@ -22,8 +22,13 @@ export default function InputDemo() {
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
         />
-        <Button onClick={handleClearInput} variant="outline" className="-me-4" disabled={inputValue === ''}>
-          {inputValue !== '' && <X size={16} />}
+        <Button
+          onClick={handleClearInput}
+          variant="outline"
+          className="-me-4"
+          disabled={inputValue === ""}
+        >
+          {inputValue !== "" && <X size={16} />}
         </Button>
       </InputWrapper>
     </div>

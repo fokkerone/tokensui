@@ -6,8 +6,8 @@ import {
   CardHeader,
   CardHeading,
   CardTitle,
-} from '@/registry/default/ui/card';
-import { Rating } from '@/registry/default/ui/rating';
+} from "@/registry/default/ui/card/radix";
+import { Rating } from "@/registry/default/ui/rating";
 
 export default function RatingStatisticsDemo() {
   return (
@@ -27,7 +27,10 @@ export default function RatingStatisticsDemo() {
           { stars: 2, count: 41, percentage: 3.3 },
           { stars: 1, count: 25, percentage: 2.0 },
         ].map((item) => (
-          <div key={item.stars} className="flex items-center justify-between gap-3">
+          <div
+            key={item.stars}
+            className="flex items-center justify-between gap-3"
+          >
             <div className="flex items-center gap-2.5">
               <span className="text-sm font-medium w-2">{item.stars}</span>
               <Rating rating={item.stars} />

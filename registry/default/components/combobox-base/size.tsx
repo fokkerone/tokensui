@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import * as React from 'react';
+import * as React from "react";
 import {
   Combobox,
   ComboboxClear,
@@ -13,8 +13,8 @@ import {
   ComboboxItemIndicator,
   ComboboxList,
   ComboboxValue,
-} from '@/registry/default/ui/base-combobox';
-import { Label } from '@/registry/default/ui/base-label';
+} from "@/registry/default/ui/base-combobox";
+import { Label } from "@/registry/default/ui/label/base";
 
 export default function ComboboxSizeDemo() {
   const id = React.useId();
@@ -27,7 +27,11 @@ export default function ComboboxSizeDemo() {
         <Combobox items={fruits}>
           <ComboboxControl>
             <ComboboxValue>
-              <ComboboxInput variant="sm" placeholder="e.g. Apple" id={`${id}-small`} />
+              <ComboboxInput
+                variant="sm"
+                placeholder="e.g. Apple"
+                id={`${id}-small`}
+              />
             </ComboboxValue>
             <ComboboxClear />
             <ComboboxIcon />
@@ -79,7 +83,11 @@ export default function ComboboxSizeDemo() {
         <Combobox items={fruits}>
           <ComboboxControl>
             <ComboboxValue>
-              <ComboboxInput variant="lg" placeholder="e.g. Apple" id={`${id}-large`} />
+              <ComboboxInput
+                variant="lg"
+                placeholder="e.g. Apple"
+                id={`${id}-large`}
+              />
             </ComboboxValue>
             <ComboboxClear />
             <ComboboxIcon />
@@ -103,29 +111,29 @@ export default function ComboboxSizeDemo() {
 }
 
 const fruits = [
-  'Apple',
-  'Banana',
-  'Orange',
-  'Pineapple',
-  'Grape',
-  'Mango',
-  'Strawberry',
-  'Blueberry',
-  'Raspberry',
-  'Blackberry',
-  'Cherry',
-  'Peach',
-  'Pear',
-  'Plum',
-  'Kiwi',
-  'Watermelon',
-  'Cantaloupe',
-  'Honeydew',
-  'Papaya',
-  'Guava',
-  'Lychee',
-  'Pomegranate',
-  'Apricot',
-  'Grapefruit',
-  'Passionfruit',
+  "Apple",
+  "Banana",
+  "Orange",
+  "Pineapple",
+  "Grape",
+  "Mango",
+  "Strawberry",
+  "Blueberry",
+  "Raspberry",
+  "Blackberry",
+  "Cherry",
+  "Peach",
+  "Pear",
+  "Plum",
+  "Kiwi",
+  "Watermelon",
+  "Cantaloupe",
+  "Honeydew",
+  "Papaya",
+  "Guava",
+  "Lychee",
+  "Pomegranate",
+  "Apricot",
+  "Grapefruit",
+  "Passionfruit",
 ];

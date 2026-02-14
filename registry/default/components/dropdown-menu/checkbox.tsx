@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { Button } from '@/registry/default/ui/button';
+import * as React from "react";
+import { Button } from "@/registry/default/ui/button/radix";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -9,15 +9,16 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@/registry/default/ui/dropdown-menu';
-import { DropdownMenuCheckboxItemProps } from '@radix-ui/react-dropdown-menu';
+} from "@/registry/default/ui/dropdown-menu";
+import { DropdownMenuCheckboxItemProps } from "@radix-ui/react-dropdown-menu";
 
 export default function DropdownMenuDemo() {
-  type Checked = DropdownMenuCheckboxItemProps['checked'];
+  type Checked = DropdownMenuCheckboxItemProps["checked"];
 
   const [showTaskList, setShowTaskList] = React.useState<Checked>(true);
   const [showCalendar, setShowCalendar] = React.useState<Checked>(false);
-  const [showNotifications, setShowNotifications] = React.useState<Checked>(true);
+  const [showNotifications, setShowNotifications] =
+    React.useState<Checked>(true);
   const [showAnalytics, setShowAnalytics] = React.useState<Checked>(false);
 
   return (

@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { useCallback, useState } from 'react';
+import { useCallback, useState } from "react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -11,15 +11,26 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from '@/registry/default/ui/alert-dialog';
-import { Button } from '@/registry/default/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/registry/default/ui/card';
-import { Checkbox } from '@/registry/default/ui/checkbox';
-import { Field, FieldContent, FieldError, FieldLabel } from '@/registry/default/ui/field/radix';
-import { InputGroup, InputGroupInput } from '@/registry/default/ui/input-group';
-import { Label } from '@/registry/default/ui/label';
-import { AlertTriangle, Loader2, Trash2 } from 'lucide-react';
-import { cn } from '@/lib/utils';
+} from "@/registry/default/ui/alert-dialog/radix";
+import { Button } from "@/registry/default/ui/button/radix";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/registry/default/ui/card/radix";
+import { Checkbox } from "@/registry/default/ui/checkbox";
+import {
+  Field,
+  FieldContent,
+  FieldError,
+  FieldLabel,
+} from "@/registry/default/ui/field/radix";
+import { InputGroup, InputGroupInput } from "@/registry/default/ui/input-group";
+import { Label } from "@/registry/default/ui/label/radix";
+import { AlertTriangle, Loader2, Trash2 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export interface AuthAccountDeleteProps {
   onDelete?: (data: { confirmText: string }) => void;
@@ -44,14 +55,22 @@ interface WarningBannerProps {
 function WarningBanner({ className }: WarningBannerProps) {
   return (
     <div
-      className={cn('flex items-start gap-3 rounded-lg border border-destructive/50 bg-destructive/5 p-4', className)}
+      className={cn(
+        "flex items-start gap-3 rounded-lg border border-destructive/50 bg-destructive/5 p-4",
+        className,
+      )}
     >
-      <AlertTriangle aria-hidden="true" className="size-5 shrink-0 text-destructive" />
+      <AlertTriangle
+        aria-hidden="true"
+        className="size-5 shrink-0 text-destructive"
+      />
       <div className="flex flex-1 flex-col gap-2">
-        <p className="font-medium text-destructive text-sm">This action cannot be undone</p>
+        <p className="font-medium text-destructive text-sm">
+          This action cannot be undone
+        </p>
         <p className="text-muted-foreground text-xs">
-          This will permanently delete your account and remove all of your data from our servers. This action is
-          irreversible.
+          This will permanently delete your account and remove all of your data
+          from our servers. This action is irreversible.
         </p>
       </div>
     </div>
@@ -73,18 +92,18 @@ function DataSummary({ dataSummary }: DataSummaryProps) {
       <ul className="flex flex-col gap-1 text-muted-foreground text-xs">
         {dataSummary.projects !== undefined && (
           <li>
-            •{' '}
+            •{" "}
             <span className="tabular-nums">
               {dataSummary.projects} project
-              {dataSummary.projects !== 1 ? 's' : ''}
+              {dataSummary.projects !== 1 ? "s" : ""}
             </span>
           </li>
         )}
         {dataSummary.files !== undefined && (
           <li>
-            •{' '}
+            •{" "}
             <span className="tabular-nums">
-              {dataSummary.files} file{dataSummary.files !== 1 ? 's' : ''}
+              {dataSummary.files} file{dataSummary.files !== 1 ? "s" : ""}
             </span>
           </li>
         )}
@@ -104,13 +123,19 @@ interface ConfirmTextFieldProps {
   onChange: (value: string) => void;
 }
 
-function ConfirmTextField({ id, value, error, confirmText, onChange }: ConfirmTextFieldProps) {
+function ConfirmTextField({
+  id,
+  value,
+  error,
+  confirmText,
+  onChange,
+}: ConfirmTextFieldProps) {
   return (
     <Field data-invalid={!!error}>
       <FieldLabel htmlFor={id}>
         Type <span className="font-mono">{confirmText}</span> to confirm
         <span aria-label="required" className="text-destructive">
-          {' '}
+          {" "}
           *
         </span>
       </FieldLabel>
@@ -124,7 +149,7 @@ function ConfirmTextField({ id, value, error, confirmText, onChange }: ConfirmTe
             onChange={(e) => onChange(e.target.value)}
             placeholder={`${confirmText}…`}
             required
-            style={{ fontSize: '16px' }}
+            style={{ fontSize: "16px" }}
             type="text"
             value={value}
           />
@@ -146,10 +171,19 @@ interface AcknowledgmentCheckboxProps {
   onCheckedChange: (checked: boolean) => void;
 }
 
-function AcknowledgmentCheckbox({ id, checked, label, onCheckedChange }: AcknowledgmentCheckboxProps) {
+function AcknowledgmentCheckbox({
+  id,
+  checked,
+  label,
+  onCheckedChange,
+}: AcknowledgmentCheckboxProps) {
   return (
     <div className="flex items-center gap-2">
-      <Checkbox checked={checked} id={id} onCheckedChange={(checked) => onCheckedChange(checked === true)} />
+      <Checkbox
+        checked={checked}
+        id={id}
+        onCheckedChange={(checked) => onCheckedChange(checked === true)}
+      />
       <Label
         className="cursor-pointer text-sm leading-relaxed peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
         htmlFor={id}
@@ -193,11 +227,11 @@ function DeleteConfirmationDialog({
 }: DeleteConfirmationDialogProps) {
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
-      if (e.key === 'Enter' && isFormValid && !isLoading) {
+      if (e.key === "Enter" && isFormValid && !isLoading) {
         e.preventDefault();
         onDelete();
       }
-      if (e.key === 'Escape' && !isLoading) {
+      if (e.key === "Escape" && !isLoading) {
         onOpenChange(false);
         onReset();
       }
@@ -205,20 +239,30 @@ function DeleteConfirmationDialog({
     [isFormValid, isLoading, onDelete, onOpenChange, onReset],
   );
 
-  const completedSteps = [typedConfirm === confirmText, acknowledgeDataLoss, acknowledgeIrreversible].filter(
-    Boolean,
-  ).length;
+  const completedSteps = [
+    typedConfirm === confirmText,
+    acknowledgeDataLoss,
+    acknowledgeIrreversible,
+  ].filter(Boolean).length;
 
   return (
-    <AlertDialogContent className="max-w-md" onKeyDown={handleKeyDown} style={{ overscrollBehavior: 'contain' }}>
+    <AlertDialogContent
+      className="max-w-md"
+      onKeyDown={handleKeyDown}
+      style={{ overscrollBehavior: "contain" }}
+    >
       <AlertDialogHeader>
         <AlertDialogTitle className="flex items-center gap-2">
-          <AlertTriangle aria-hidden="true" className="size-5 text-destructive" />
+          <AlertTriangle
+            aria-hidden="true"
+            className="size-5 text-destructive"
+          />
           Confirm account deletion
         </AlertDialogTitle>
         <AlertDialogDescription>
-          This action is permanent and cannot be undone. Please confirm by typing{' '}
-          <span className="font-mono font-semibold">{confirmText}</span> below.
+          This action is permanent and cannot be undone. Please confirm by
+          typing <span className="font-mono font-semibold">{confirmText}</span>{" "}
+          below.
         </AlertDialogDescription>
       </AlertDialogHeader>
 
@@ -249,7 +293,10 @@ function DeleteConfirmationDialog({
       </div>
 
       <AlertDialogFooter>
-        <AlertDialogCancel className="min-h-[32px] min-w-[32px] touch-manipulation" onClick={onReset}>
+        <AlertDialogCancel
+          className="min-h-[32px] min-w-[32px] touch-manipulation"
+          onClick={onReset}
+        >
           Cancel
         </AlertDialogCancel>
         <AlertDialogAction
@@ -281,15 +328,18 @@ export default function AuthAccountDelete({
   className,
   isLoading = false,
   errors,
-  confirmText = 'DELETE',
+  confirmText = "DELETE",
   dataSummary,
 }: AuthAccountDeleteProps) {
-  const [typedConfirm, setTypedConfirm] = useState('');
+  const [typedConfirm, setTypedConfirm] = useState("");
   const [acknowledgeDataLoss, setAcknowledgeDataLoss] = useState(false);
   const [acknowledgeIrreversible, setAcknowledgeIrreversible] = useState(false);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
-  const isFormValid = typedConfirm === confirmText && acknowledgeDataLoss && acknowledgeIrreversible;
+  const isFormValid =
+    typedConfirm === confirmText &&
+    acknowledgeDataLoss &&
+    acknowledgeIrreversible;
 
   const handleDelete = useCallback(() => {
     if (!isFormValid) {
@@ -301,7 +351,7 @@ export default function AuthAccountDelete({
   }, [isFormValid, typedConfirm, onDelete]);
 
   const handleReset = useCallback(() => {
-    setTypedConfirm('');
+    setTypedConfirm("");
     setAcknowledgeDataLoss(false);
     setAcknowledgeIrreversible(false);
   }, []);
@@ -320,10 +370,19 @@ export default function AuthAccountDelete({
   const generalError = errors?.general;
 
   return (
-    <Card className={cn('w-full max-w-sm border-destructive/50 shadow-xs', className)}>
+    <Card
+      className={cn(
+        "w-full max-w-sm border-destructive/50 shadow-xs",
+        className,
+      )}
+    >
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-destructive">Delete account</CardTitle>
-        <CardDescription>Permanently delete your account and all associated data</CardDescription>
+        <CardTitle className="flex items-center gap-2 text-destructive">
+          Delete account
+        </CardTitle>
+        <CardDescription>
+          Permanently delete your account and all associated data
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <div className="flex flex-col gap-6">
@@ -341,9 +400,16 @@ export default function AuthAccountDelete({
 
           {dataSummary && <DataSummary dataSummary={dataSummary} />}
 
-          <AlertDialog onOpenChange={handleDialogOpenChange} open={isDialogOpen}>
+          <AlertDialog
+            onOpenChange={handleDialogOpenChange}
+            open={isDialogOpen}
+          >
             <AlertDialogTrigger asChild>
-              <Button className="min-h-[32px] w-full touch-manipulation" type="button" variant="destructive">
+              <Button
+                className="min-h-[32px] w-full touch-manipulation"
+                type="button"
+                variant="destructive"
+              >
                 <Trash2 aria-hidden="true" className="size-4" />
                 Delete my account
               </Button>

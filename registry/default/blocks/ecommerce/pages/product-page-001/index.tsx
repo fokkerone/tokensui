@@ -1,20 +1,7 @@
-import Image from 'next/image';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/registry/default/ui/accordion';
-import { Button } from '@/registry/default/ui/button';
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from '@/registry/default/ui/carousel';
-import { RadioGroup, RadioGroupItem } from '@/registry/default/ui/radio-group';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/registry/default/ui/select';
-import { ArrowRight, Heart, Minus, Plus, RefreshCw, Star, Truck } from 'lucide-react';
-import { CallToAction } from './components/calltoaction';
-import { ProductDetails } from './components/details';
-import { MoreProducts } from './components/more-products';
-import { ProductCarousel } from './components/product-carousel';
+import { CallToAction } from "./components/calltoaction";
+import { ProductDetails } from "./components/details";
+import { MoreProducts } from "./components/more-products";
+import { ProductCarousel } from "./components/product-carousel";
 
 export default function ProductPage() {
   return (

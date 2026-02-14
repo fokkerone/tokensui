@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { Badge, BadgeProps } from '@/registry/default/ui/badge';
-import { Button } from '@/registry/default/ui/button';
+import * as React from "react";
+import { Badge, BadgeProps } from "@/registry/default/ui/badge";
+import { Button } from "@/registry/default/ui/button/radix";
 import {
   Command,
   CommandCheck,
@@ -12,39 +12,45 @@ import {
   CommandItem,
   CommandList,
   CommandSeparator,
-} from '@/registry/default/ui/command/radix';
-import { Popover, PopoverContent, PopoverTrigger } from '@/registry/default/ui/popover';
-import { ScrollArea } from '@/registry/default/ui/scroll-area';
-import { Plus } from 'lucide-react';
+} from "@/registry/default/ui/command/radix";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/registry/default/ui/popover";
+import { ScrollArea } from "@/registry/default/ui/scroll-area";
+import { Plus } from "lucide-react";
 
 const categories = [
-  { value: 'publishing', label: 'Digital Publishing', state: 'primary' },
-  { value: 'finance', label: 'Finance Tools', state: 'destructive' },
-  { value: 'b2b', label: 'B2B Solutions', state: 'primary' },
-  { value: 'enterprise', label: 'Enterprise Apps', state: 'secondary' },
-  { value: 'ecommerce', label: 'E-commerce Tools', state: 'destructive' },
-  { value: 'b2c', label: 'B2C Services', state: 'destructive' },
-  { value: 'automation', label: 'Automation Tools', state: 'destructive' },
-  { value: 'ai_tools', label: 'AI Applications', state: 'primary' },
-  { value: 'saas', label: 'SaaS Platforms', state: 'primary' },
-  { value: 'paas', label: 'PaaS Solutions', state: 'secondary' },
-  { value: 'healthcare', label: 'Healthcare Tech', state: 'primary' },
-  { value: 'education', label: 'Education Tools', state: 'secondary' },
-  { value: 'gaming', label: 'Gaming Platforms', state: 'warning' },
-  { value: 'retail', label: 'Retail Systems', state: 'destructive' },
-  { value: 'logistics', label: 'Logistics Tools', state: 'mono' },
-  { value: 'travel', label: 'Travel Services', state: 'primary' },
-  { value: 'real_estate', label: 'Real Estate Apps', state: 'primary' },
-  { value: 'hospitality', label: 'Hospitality Management', state: 'secondary' },
-  { value: 'legal', label: 'Legal Software', state: 'primary' },
-  { value: 'media', label: 'Media Platforms', state: 'destructive' },
+  { value: "publishing", label: "Digital Publishing", state: "primary" },
+  { value: "finance", label: "Finance Tools", state: "destructive" },
+  { value: "b2b", label: "B2B Solutions", state: "primary" },
+  { value: "enterprise", label: "Enterprise Apps", state: "secondary" },
+  { value: "ecommerce", label: "E-commerce Tools", state: "destructive" },
+  { value: "b2c", label: "B2C Services", state: "destructive" },
+  { value: "automation", label: "Automation Tools", state: "destructive" },
+  { value: "ai_tools", label: "AI Applications", state: "primary" },
+  { value: "saas", label: "SaaS Platforms", state: "primary" },
+  { value: "paas", label: "PaaS Solutions", state: "secondary" },
+  { value: "healthcare", label: "Healthcare Tech", state: "primary" },
+  { value: "education", label: "Education Tools", state: "secondary" },
+  { value: "gaming", label: "Gaming Platforms", state: "warning" },
+  { value: "retail", label: "Retail Systems", state: "destructive" },
+  { value: "logistics", label: "Logistics Tools", state: "mono" },
+  { value: "travel", label: "Travel Services", state: "primary" },
+  { value: "real_estate", label: "Real Estate Apps", state: "primary" },
+  { value: "hospitality", label: "Hospitality Management", state: "secondary" },
+  { value: "legal", label: "Legal Software", state: "primary" },
+  { value: "media", label: "Media Platforms", state: "destructive" },
 ];
 
 export default function ComboboxDemo() {
   const [open, setOpen] = React.useState(false);
-  const [value, setValue] = React.useState('');
+  const [value, setValue] = React.useState("");
 
-  const selectedCategory = categories.find((category) => category.value === value);
+  const selectedCategory = categories.find(
+    (category) => category.value === value,
+  );
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -58,7 +64,10 @@ export default function ComboboxDemo() {
           className="w-[250px]"
         >
           {selectedCategory ? (
-            <Badge variant={selectedCategory.state as keyof BadgeProps['variant']} appearance="outline">
+            <Badge
+              variant={selectedCategory.state as keyof BadgeProps["variant"]}
+              appearance="outline"
+            >
               {selectedCategory.label}
             </Badge>
           ) : (
@@ -79,11 +88,14 @@ export default function ComboboxDemo() {
                     key={category.value}
                     value={category.value}
                     onSelect={(currentValue) => {
-                      setValue(currentValue === value ? '' : currentValue);
+                      setValue(currentValue === value ? "" : currentValue);
                       setOpen(false);
                     }}
                   >
-                    <Badge variant={category.state as keyof BadgeProps['variant']} appearance="outline">
+                    <Badge
+                      variant={category.state as keyof BadgeProps["variant"]}
+                      appearance="outline"
+                    >
                       {category.label}
                     </Badge>
                     {value === category.value && <CommandCheck />}
@@ -94,7 +106,11 @@ export default function ComboboxDemo() {
           </CommandList>
           <CommandSeparator />
           <CommandGroup>
-            <Button variant="ghost" size="sm" className="w-full justify-start font-normal px-1.5">
+            <Button
+              variant="ghost"
+              size="sm"
+              className="w-full justify-start font-normal px-1.5"
+            >
               <Plus className="size-4" aria-hidden="true" />
               Add category
             </Button>

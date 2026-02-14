@@ -4,9 +4,9 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/registry/default/ui/avatar";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+} from "@/registry/default/ui/avatar/radix";
+import { Button } from "@/registry/default/ui/button/radix";
+import { Input } from "@/registry/default/ui/input/radix";
 
 import LogoSvg from "@/assets/svg/logo";
 //import NotificationDropdown from "@/components/shadcn-studio/blocks/dropdown-notification";

@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { cn } from '@/registry/default/lib/utils';
-import { Button } from '@/registry/default/ui/button';
+import * as React from "react";
+import { cn } from "@/registry/default/lib/utils";
+import { Button } from "@/registry/default/ui/button/radix";
 import {
   Command,
   CommandCheck,
@@ -12,37 +12,41 @@ import {
   CommandItem,
   CommandList,
   CommandSeparator,
-} from '@/registry/default/ui/command/radix';
-import { Popover, PopoverContent, PopoverTrigger } from '@/registry/default/ui/popover';
-import { ScrollArea } from '@/registry/default/ui/scroll-area';
-import { Plus } from 'lucide-react';
+} from "@/registry/default/ui/command/radix";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/registry/default/ui/popover";
+import { ScrollArea } from "@/registry/default/ui/scroll-area";
+import { Plus } from "lucide-react";
 
 const topCities = [
   {
-    value: 'amsterdam',
-    label: 'Amsterdam, Netherlands',
+    value: "amsterdam",
+    label: "Amsterdam, Netherlands",
   },
   {
-    value: 'london',
-    label: 'London, UK',
+    value: "london",
+    label: "London, UK",
   },
   {
-    value: 'paris',
-    label: 'Paris, France',
+    value: "paris",
+    label: "Paris, France",
   },
   {
-    value: 'tokyo',
-    label: 'Tokyo, Japan',
+    value: "tokyo",
+    label: "Tokyo, Japan",
   },
   {
-    value: 'san_francisco',
-    label: 'San Francisco, USA',
+    value: "san_francisco",
+    label: "San Francisco, USA",
   },
 ];
 
 export default function ComboboxDemo() {
   const [open, setOpen] = React.useState(false);
-  const [value, setValue] = React.useState('');
+  const [value, setValue] = React.useState("");
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -55,8 +59,10 @@ export default function ComboboxDemo() {
           // placeholder={!value}
           className="w-[200px]"
         >
-          <span className={cn('truncate')}>
-            {value ? topCities.find((city) => city.value === value)?.label : 'Select city...'}
+          <span className={cn("truncate")}>
+            {value
+              ? topCities.find((city) => city.value === value)?.label
+              : "Select city..."}
           </span>
           {/* <ButtonArrow /> */}
         </Button>
@@ -73,7 +79,7 @@ export default function ComboboxDemo() {
                     key={city.value}
                     value={city.value}
                     onSelect={(currentValue) => {
-                      setValue(currentValue === value ? '' : currentValue);
+                      setValue(currentValue === value ? "" : currentValue);
                       setOpen(false);
                     }}
                   >
@@ -86,7 +92,11 @@ export default function ComboboxDemo() {
           </CommandList>
           <CommandSeparator />
           <CommandGroup>
-            <Button variant="ghost" size="sm" className="w-full justify-start font-normal px-1.5">
+            <Button
+              variant="ghost"
+              size="sm"
+              className="w-full justify-start font-normal px-1.5"
+            >
               <Plus className="size-4" aria-hidden="true" />
               Add new city
             </Button>

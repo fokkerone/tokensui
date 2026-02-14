@@ -1,18 +1,22 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import Image from 'next/image';
-import Link, { LinkProps } from 'next/link';
-import { useRouter } from 'next/navigation';
-import Logo from '@/assets/svg/logo';
-import { cn } from '@/registry/default/lib/utils';
-import { Button } from '@/registry/default/ui/button';
-import { Drawer, DrawerContent, DrawerTrigger } from '@/registry/default/ui/drawer';
-import { Menu } from 'lucide-react';
-import { siteConfig } from '@/config/site';
-import { sitemapConfig } from '@/config/sitemap';
-import { useMetaColor } from '@/hooks/use-meta-color';
-import { CommandMenu } from '@/components/command-menu';
+import * as React from "react";
+import Image from "next/image";
+import Link, { LinkProps } from "next/link";
+import { useRouter } from "next/navigation";
+import Logo from "@/assets/svg/logo";
+import { cn } from "@/registry/default/lib/utils";
+import { Button } from "@/registry/default/ui/button/base";
+import {
+  Drawer,
+  DrawerContent,
+  DrawerTrigger,
+} from "@/registry/default/ui/drawer";
+import { Menu } from "lucide-react";
+import { siteConfig } from "@/config/site";
+import { sitemapConfig } from "@/config/sitemap";
+import { useMetaColor } from "@/hooks/use-meta-color";
+import { CommandMenu } from "@/components/command-menu";
 
 export function MobileNav() {
   const [open, setOpen] = React.useState(false);
@@ -21,7 +25,7 @@ export function MobileNav() {
   const onOpenChange = React.useCallback(
     (open: boolean) => {
       setOpen(open);
-      setMetaColor(open ? '#09090b' : metaColor);
+      setMetaColor(open ? "#09090b" : metaColor);
     },
     [setMetaColor, metaColor],
   );
@@ -42,7 +46,11 @@ export function MobileNav() {
               {sitemapConfig.mainNav?.map(
                 (item) =>
                   item.href && (
-                    <MobileLink key={item.href} href={item.href} onOpenChange={setOpen}>
+                    <MobileLink
+                      key={item.href}
+                      href={item.href}
+                      onOpenChange={setOpen}
+                    >
                       {item.title}
                     </MobileLink>
                   ),
@@ -57,7 +65,11 @@ export function MobileNav() {
                       <React.Fragment key={item.href}>
                         {!item.disabled &&
                           (item.href ? (
-                            <MobileLink href={item.href} onOpenChange={setOpen} className="text-muted-foreground">
+                            <MobileLink
+                              href={item.href}
+                              onOpenChange={setOpen}
+                              className="text-muted-foreground"
+                            >
                               {item.title}
                               {item.label && (
                                 <span className="ml-2 rounded-md bg-[#adfa1d] px-1.5 py-0.5 text-xs leading-none text-[#000000] no-underline group-hover:no-underline">
@@ -90,7 +102,13 @@ interface MobileLinkProps extends LinkProps {
   className?: string;
 }
 
-function MobileLink({ href, onOpenChange, className, children, ...props }: MobileLinkProps) {
+function MobileLink({
+  href,
+  onOpenChange,
+  className,
+  children,
+  ...props
+}: MobileLinkProps) {
   const router = useRouter();
   return (
     <Link
@@ -99,7 +117,7 @@ function MobileLink({ href, onOpenChange, className, children, ...props }: Mobil
         router.push(href.toString());
         onOpenChange?.(false);
       }}
-      className={cn('text-base', className)}
+      className={cn("text-base", className)}
       {...props}
     >
       {children}

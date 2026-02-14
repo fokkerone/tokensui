@@ -1,6 +1,12 @@
-import { Alert, AlertContent, AlertDescription, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';
-import { Button } from '@/registry/default/ui/button';
-import { RiAlertFill } from '@remixicon/react';
+import {
+  Alert,
+  AlertContent,
+  AlertDescription,
+  AlertIcon,
+  AlertTitle,
+} from "@/registry/default/ui/alert";
+import { Button } from "@/registry/default/ui/button/radix";
+import { RiAlertFill } from "@remixicon/react";
 
 export default function AlertDemo() {
   return (
@@ -13,7 +19,8 @@ export default function AlertDemo() {
           <AlertTitle>Example Alert Title</AlertTitle>
           <AlertDescription>
             <p>
-              Insert the alert description here. This is an example of a two-line message for better visual clarity.
+              Insert the alert description here. This is an example of a
+              two-line message for better visual clarity.
             </p>
             <div className="space-x-3.5">
               <Button variant="outline" size="md">
@@ -34,7 +41,8 @@ export default function AlertDemo() {
           <AlertTitle>Example Alert Title</AlertTitle>
           <AlertDescription>
             <p>
-              Insert the alert description here. This is an example of a two-line message for better visual clarity.
+              Insert the alert description here. This is an example of a
+              two-line message for better visual clarity.
             </p>
             <div className="space-x-3.5">
               <Button variant="default" size="md">

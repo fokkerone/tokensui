@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useCopyToClipboard } from "@/registry/default/hooks/use-copy-to-clipboard";
 import { cn } from "@/registry/default/lib/utils";
-import { Button } from "@/registry/default/ui/button";
+import { Button } from "@/registry/default/ui/button/base";
 import {
   ResizableHandle,
   ResizablePanel,
@@ -377,15 +377,20 @@ function PreviewPanelToolbarButtons() {
         <RefreshCcw />
       </Button>
 
-      <Button size="icon" variant="outline" asChild title="Open in New Tab">
-        <Link
-          href={`/preview/${block.path}`}
-          target="_blank"
-          onClick={handleOpenClick}
-        >
-          <ArrowUpRight />
-        </Link>
-      </Button>
+      <Button
+        size="icon"
+        variant="outline"
+        title="Open in New Tab"
+        render={() => (
+          <Link
+            href={`/preview/${block.path}`}
+            target="_blank"
+            onClick={handleOpenClick}
+          >
+            <ArrowUpRight />
+          </Link>
+        )}
+      />
 
       {block.name && <OpenInV0Button name={block.name} className="" />}
     </div>

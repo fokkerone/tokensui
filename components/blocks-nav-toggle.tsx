@@ -1,10 +1,14 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { Button } from '@/registry/default/ui/button';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/registry/default/ui/tooltip';
-import { PanelRightOpen } from 'lucide-react';
-import { useIsMobile } from '@/hooks/use-mobile';
+import { useEffect, useState } from "react";
+import { Button } from "@/registry/default/ui/button/base";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/registry/default/ui/tooltip";
+import { PanelRightOpen } from "lucide-react";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 export function BlocksNavToggle() {
   const [isCollapsed, setIsCollapsed] = useState(false);
@@ -18,9 +22,9 @@ export function BlocksNavToggle() {
 
   useEffect(() => {
     if (isCollapsed) {
-      document.body.setAttribute('data-sidebar-collapse', 'true');
+      document.body.setAttribute("data-sidebar-collapse", "true");
     } else {
-      document.body.removeAttribute('data-sidebar-collapse');
+      document.body.removeAttribute("data-sidebar-collapse");
     }
   }, [isCollapsed]);
 
@@ -28,7 +32,12 @@ export function BlocksNavToggle() {
     <div className="-ms-2 hidden lg:block 2xl:hidden">
       <Tooltip delayDuration={1250}>
         <TooltipTrigger asChild>
-          <Button variant="ghost" size="icon" className="size-8" onClick={handleToggle}>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="size-8"
+            onClick={handleToggle}
+          >
             <PanelRightOpen className="in-data-sidebar-collapse:-rotate-180 transition-transform duration-300" />
           </Button>
         </TooltipTrigger>

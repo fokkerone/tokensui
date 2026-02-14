@@ -1,7 +1,10 @@
-'use client';
+"use client";
 
-import { Label } from '@/registry/default/ui/base-label';
-import { RadioGroup, RadioGroupItem } from '@/registry/default/ui/base-radio-group';
+import { Label } from "@/registry/default/ui/label/base";
+import {
+  RadioGroup,
+  RadioGroupItem,
+} from "@/registry/default/ui/base-radio-group";
 
 export default function Component() {
   return (

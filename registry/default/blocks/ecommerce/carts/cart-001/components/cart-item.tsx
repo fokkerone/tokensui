@@ -1,6 +1,6 @@
-import { Badge } from '@/registry/default/ui/badge';
-import { Button } from '@/registry/default/ui/button';
-import { Minus, Plus, Trash2 } from 'lucide-react';
+import { Badge } from "@/registry/default/ui/badge";
+import { Button } from "@/registry/default/ui/button/radix";
+import { Minus, Plus, Trash2 } from "lucide-react";
 
 interface CartItemProps {
   id: string;
@@ -40,7 +40,9 @@ export const CartItem = ({
       <div className="flex-1 min-w-0">
         <div className="flex justify-between items-start gap-4">
           <div className="min-w-0 flex-1">
-            <h3 className="font-heading font-semibold text-lg text-foreground truncate">{name}</h3>
+            <h3 className="font-heading font-semibold text-lg text-foreground truncate">
+              {name}
+            </h3>
             <p className="text-sm text-muted-foreground mt-1">{variant}</p>
             <p className="text-sm text-muted-foreground">SKU: {sku}</p>
             {inStock && (
@@ -52,8 +54,12 @@ export const CartItem = ({
 
           {/* Price */}
           <div className="text-right flex-shrink-0">
-            <p className="font-heading font-semibold text-lg text-foreground">${totalPrice.toFixed(2)}</p>
-            <p className="text-sm text-muted-foreground">${price.toFixed(2)} each</p>
+            <p className="font-heading font-semibold text-lg text-foreground">
+              ${totalPrice.toFixed(2)}
+            </p>
+            <p className="text-sm text-muted-foreground">
+              ${price.toFixed(2)} each
+            </p>
           </div>
         </div>
 
@@ -69,7 +75,9 @@ export const CartItem = ({
             >
               <Minus className="h-4 w-4" />
             </Button>
-            <span className="w-10 text-center font-medium text-foreground">{quantity}</span>
+            <span className="w-10 text-center font-medium text-foreground">
+              {quantity}
+            </span>
             <Button
               variant="outline"
               size="icon"

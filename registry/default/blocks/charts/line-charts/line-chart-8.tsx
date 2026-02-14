@@ -1,8 +1,15 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { Card, CardContent } from '@/registry/default/ui/card';
-import { Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, YAxis } from 'recharts';
+import React from "react";
+import { Card, CardContent } from "@/registry/default/ui/card/radix";
+import {
+  Line,
+  LineChart,
+  ReferenceLine,
+  ResponsiveContainer,
+  Tooltip,
+  YAxis,
+} from "recharts";
 
 // Business Case 1: SaaS Revenue Tracking (Detailed wavy pattern with micro-fluctuations)
 const revenueData = [
@@ -199,40 +206,40 @@ const performanceData = [
 // Use custom or Tailwind standard colors: https://tailwindcss.com/docs/colors
 const businessCards = [
   {
-    title: 'Revenue Variance',
-    metric: 'Monthly change from baseline',
-    baseValue: '+15K',
-    baseCurrency: 'Start',
-    targetValue: '-15K',
-    targetCurrency: 'End',
+    title: "Revenue Variance",
+    metric: "Monthly change from baseline",
+    baseValue: "+15K",
+    baseCurrency: "Start",
+    targetValue: "-15K",
+    targetCurrency: "End",
     data: revenueData,
-    change: 'Volatile',
+    change: "Volatile",
     isPositive: false,
-    color: 'var(--color-blue-500)',
+    color: "var(--color-blue-500)",
   },
   {
-    title: 'Conversion Change',
-    metric: 'Rate variance from zero',
-    baseValue: '50%',
-    baseCurrency: 'Baseline',
-    targetValue: '+60.5%',
-    targetCurrency: 'Current',
+    title: "Conversion Change",
+    metric: "Rate variance from zero",
+    baseValue: "50%",
+    baseCurrency: "Baseline",
+    targetValue: "+60.5%",
+    targetCurrency: "Current",
     data: conversionData,
-    change: 'Cyclical',
+    change: "Cyclical",
     isPositive: true,
-    color: 'var(--color-emerald-500)',
+    color: "var(--color-emerald-500)",
   },
   {
-    title: 'Performance Drift',
-    metric: 'System variance tracking',
-    baseValue: '+5%',
-    baseCurrency: 'Peak',
-    targetValue: '-15%',
-    targetCurrency: 'Low',
+    title: "Performance Drift",
+    metric: "System variance tracking",
+    baseValue: "+5%",
+    baseCurrency: "Peak",
+    targetValue: "-15%",
+    targetCurrency: "Low",
     data: performanceData,
-    change: 'Declining',
+    change: "Declining",
     isPositive: false,
-    color: 'var(--color-amber-500)',
+    color: "var(--color-amber-500)",
   },
 ];
 
@@ -249,16 +256,24 @@ export default function LineChart8() {
               <CardContent className="flex flex-col gap-6">
                 {/* Header */}
                 <div className="flex flex-col">
-                  <h3 className="text-base font-semibold text-foreground m-0">{card.title}</h3>
-                  <p className="text-sm text-muted-foreground m-0">{card.metric}</p>
+                  <h3 className="text-base font-semibold text-foreground m-0">
+                    {card.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground m-0">
+                    {card.metric}
+                  </p>
                 </div>
 
                 {/* Chart Section */}
                 <div className="flex items-center justify-between">
                   {/* Left side - Base Currency */}
                   <div className="text-center">
-                    <div className="text-lg font-semibold text-foreground">{card.baseValue}</div>
-                    <div className="text-xs text-muted-foreground font-medium">{card.baseCurrency}</div>
+                    <div className="text-lg font-semibold text-foreground">
+                      {card.baseValue}
+                    </div>
+                    <div className="text-xs text-muted-foreground font-medium">
+                      {card.baseCurrency}
+                    </div>
                   </div>
 
                   {/* Center - Mini Chart */}
@@ -273,21 +288,39 @@ export default function LineChart8() {
                           bottom: 10,
                         }}
                       >
-                        <YAxis domain={['dataMin', 'dataMax']} hide={true} />
-                        <ReferenceLine y={0} stroke="var(--input)" strokeWidth={1} strokeDasharray="3 3" />
+                        <YAxis domain={["dataMin", "dataMax"]} hide={true} />
+                        <ReferenceLine
+                          y={0}
+                          stroke="var(--input)"
+                          strokeWidth={1}
+                          strokeDasharray="3 3"
+                        />
                         <Tooltip
-                          cursor={{ stroke: card.color, strokeWidth: 1, strokeDasharray: '2 2' }}
+                          cursor={{
+                            stroke: card.color,
+                            strokeWidth: 1,
+                            strokeDasharray: "2 2",
+                          }}
                           position={{ x: undefined, y: undefined }}
                           offset={10}
                           allowEscapeViewBox={{ x: true, y: true }}
                           content={({ active, payload, coordinate }) => {
-                            if (active && payload && payload.length && coordinate) {
+                            if (
+                              active &&
+                              payload &&
+                              payload.length &&
+                              coordinate
+                            ) {
                               const value = payload[0].value;
                               const formatValue = (val: number) => {
-                                if (card.title === 'Revenue Variance') {
-                                  return val >= 0 ? `+$${val.toLocaleString()}` : `-$${Math.abs(val).toLocaleString()}`;
-                                } else if (card.title === 'Conversion Change') {
-                                  return val >= 0 ? `+${val.toFixed(1)}%` : `${val.toFixed(1)}%`;
+                                if (card.title === "Revenue Variance") {
+                                  return val >= 0
+                                    ? `+$${val.toLocaleString()}`
+                                    : `-$${Math.abs(val).toLocaleString()}`;
+                                } else if (card.title === "Conversion Change") {
+                                  return val >= 0
+                                    ? `+${val.toFixed(1)}%`
+                                    : `${val.toFixed(1)}%`;
                                 } else {
                                   return val >= 0 ? `+${val}%` : `${val}%`;
                                 }
@@ -296,8 +329,13 @@ export default function LineChart8() {
                               // Smart positioning logic
                               const tooltipStyle: React.CSSProperties = {
                                 transform:
-                                  coordinate.x && coordinate.x > 120 ? 'translateX(-100%)' : 'translateX(10px)',
-                                marginTop: coordinate.y && coordinate.y > 30 ? '-40px' : '10px',
+                                  coordinate.x && coordinate.x > 120
+                                    ? "translateX(-100%)"
+                                    : "translateX(10px)",
+                                marginTop:
+                                  coordinate.y && coordinate.y > 30
+                                    ? "-40px"
+                                    : "10px",
                               };
 
                               return (
@@ -308,7 +346,9 @@ export default function LineChart8() {
                                   <p className="text-sm font-semibold text-foreground leading-tight mb-1.5">
                                     {formatValue(value as number)}
                                   </p>
-                                  <p className="text-xs text-muted-foreground leading-tight">{card.title}</p>
+                                  <p className="text-xs text-muted-foreground leading-tight">
+                                    {card.title}
+                                  </p>
                                 </div>
                               );
                             }
@@ -327,7 +367,7 @@ export default function LineChart8() {
                           activeDot={{
                             r: 5,
                             fill: card.color,
-                            stroke: 'white',
+                            stroke: "white",
                             strokeWidth: 2,
                             filter: `drop-shadow(0 0 6px ${card.color})`,
                           }}
@@ -338,8 +378,12 @@ export default function LineChart8() {
 
                   {/* Right side - Target Currency */}
                   <div className="text-center">
-                    <div className="text-lg font-semibold text-foreground">{card.targetValue}</div>
-                    <div className="text-xs text-muted-foreground font-medium">{card.targetCurrency}</div>
+                    <div className="text-lg font-semibold text-foreground">
+                      {card.targetValue}
+                    </div>
+                    <div className="text-xs text-muted-foreground font-medium">
+                      {card.targetCurrency}
+                    </div>
                   </div>
                 </div>
               </CardContent>

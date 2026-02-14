@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Label } from "@/registry/default/ui/base-label";
+import { Label } from "@/registry/default/ui/label/base";
 import { Slider, SliderThumb } from "@/registry/default/ui/slider/base";
 
 export default function Component() {

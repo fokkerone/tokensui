@@ -1,63 +1,81 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { Card, CardContent, CardHeader, CardHeading, CardTitle, CardToolbar } from '@/registry/default/ui/card';
-import { ChartConfig, ChartContainer, ChartTooltip } from '@/registry/default/ui/chart';
-import { ToggleGroup, ToggleGroupItem } from '@/registry/default/ui/toggle-group/radix';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/registry/default/ui/tooltip/radix';
-import { ChartNoAxesCombined, Info, TrendingUp } from 'lucide-react';
-import { Area, AreaChart, XAxis } from 'recharts';
+import React, { useState } from "react";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardHeading,
+  CardTitle,
+  CardToolbar,
+} from "@/registry/default/ui/card/radix";
+import {
+  ChartConfig,
+  ChartContainer,
+  ChartTooltip,
+} from "@/registry/default/ui/chart";
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@/registry/default/ui/toggle-group/radix";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/registry/default/ui/tooltip/radix";
+import { ChartNoAxesCombined, Info, TrendingUp } from "lucide-react";
+import { Area, AreaChart, XAxis } from "recharts";
 
 // Digital Marketing Impressions data for different periods (in thousands)
 const impressionsData = {
-  '5D': [
-    { period: 'Mon', impressions: 145.2 },
-    { period: 'Tue', impressions: 298.7 },
-    { period: 'Wed', impressions: 356.4 },
-    { period: 'Thu', impressions: 289.1 },
-    { period: 'Fri', impressions: 412.8 },
+  "5D": [
+    { period: "Mon", impressions: 145.2 },
+    { period: "Tue", impressions: 298.7 },
+    { period: "Wed", impressions: 356.4 },
+    { period: "Thu", impressions: 289.1 },
+    { period: "Fri", impressions: 412.8 },
   ],
-  '2W': [
-    { period: 'W1', impressions: 1245.5 },
-    { period: 'W2', impressions: 1687.3 },
-    { period: 'W3', impressions: 1354.9 },
-    { period: 'W4', impressions: 1892.6 },
-    { period: 'W5', impressions: 1456.2 },
-    { period: 'W6', impressions: 2134.7 },
+  "2W": [
+    { period: "W1", impressions: 1245.5 },
+    { period: "W2", impressions: 1687.3 },
+    { period: "W3", impressions: 1354.9 },
+    { period: "W4", impressions: 1892.6 },
+    { period: "W5", impressions: 1456.2 },
+    { period: "W6", impressions: 2134.7 },
   ],
-  '1M': [
-    { period: 'W1', impressions: 3245.5 },
-    { period: 'W2', impressions: 4187.3 },
-    { period: 'W3', impressions: 3654.9 },
-    { period: 'W4', impressions: 4892.6 },
-    { period: 'W5', impressions: 4156.2 },
-    { period: 'W6', impressions: 5234.7 },
-    { period: 'W7', impressions: 4823.1 },
-    { period: 'W8', impressions: 5567.4 },
+  "1M": [
+    { period: "W1", impressions: 3245.5 },
+    { period: "W2", impressions: 4187.3 },
+    { period: "W3", impressions: 3654.9 },
+    { period: "W4", impressions: 4892.6 },
+    { period: "W5", impressions: 4156.2 },
+    { period: "W6", impressions: 5234.7 },
+    { period: "W7", impressions: 4823.1 },
+    { period: "W8", impressions: 5567.4 },
   ],
-  '6M': [
-    { period: 'Jan', impressions: 18745.3 },
-    { period: 'Feb', impressions: 22187.7 },
-    { period: 'Mar', impressions: 19654.2 },
-    { period: 'Apr', impressions: 25892.8 },
-    { period: 'May', impressions: 23456.6 },
-    { period: 'Jun', impressions: 27234.4 },
+  "6M": [
+    { period: "Jan", impressions: 18745.3 },
+    { period: "Feb", impressions: 22187.7 },
+    { period: "Mar", impressions: 19654.2 },
+    { period: "Apr", impressions: 25892.8 },
+    { period: "May", impressions: 23456.6 },
+    { period: "Jun", impressions: 27234.4 },
   ],
 };
 
 const chartConfig = {
   impressions: {
-    label: 'Impressions',
-    color: 'var(--color-violet-500)',
+    label: "Impressions",
+    color: "var(--color-violet-500)",
   },
 } satisfies ChartConfig;
 
 // Period configuration
 const PERIODS = {
-  '5D': { key: '5D', label: '5D' },
-  '2W': { key: '2W', label: '2W' },
-  '1M': { key: '1M', label: '1M' },
-  '6M': { key: '6M', label: '6M' },
+  "5D": { key: "5D", label: "5D" },
+  "2W": { key: "2W", label: "2W" },
+  "1M": { key: "1M", label: "1M" },
+  "6M": { key: "6M", label: "6M" },
 } as const;
 
 type PeriodKey = keyof typeof PERIODS;
@@ -84,13 +102,16 @@ const CustomTooltip = ({ active, payload }: TooltipProps) => {
 };
 
 export default function AreaChart3() {
-  const [selectedPeriod, setSelectedPeriod] = useState<PeriodKey>('5D');
+  const [selectedPeriod, setSelectedPeriod] = useState<PeriodKey>("5D");
 
   // Get data for selected period
   const currentData = impressionsData[selectedPeriod];
 
   // Calculate total impressions for the selected period
-  const totalImpressions = currentData.reduce((sum, item) => sum + item.impressions, 0);
+  const totalImpressions = currentData.reduce(
+    (sum, item) => sum + item.impressions,
+    0,
+  );
 
   return (
     <div className="min-h-screen flex items-center justify-center p-6 lg:p-8">
@@ -105,7 +126,9 @@ export default function AreaChart3() {
                 <CardTitle className="text-base font-semibold text-foreground leading-none">
                   Campaign Analytics
                 </CardTitle>
-                <p className="text-sm text-muted-foreground">Impressions and engagement</p>
+                <p className="text-sm text-muted-foreground">
+                  Impressions and engagement
+                </p>
               </div>
             </CardHeading>
             <CardToolbar>
@@ -134,7 +157,10 @@ export default function AreaChart3() {
                 <div className="flex items-center gap-2 text-sm">
                   <TrendingUp className="size-4 text-emerald-600" />
                   <span className="text-emerald-600 font-medium">+42%</span>
-                  <span className="text-gray-600">compared to last {selectedPeriod === '5D' ? 'week' : 'period'}</span>
+                  <span className="text-gray-600">
+                    compared to last{" "}
+                    {selectedPeriod === "5D" ? "week" : "period"}
+                  </span>
                 </div>
               </div>
 
@@ -142,7 +168,9 @@ export default function AreaChart3() {
               <ToggleGroup
                 type="single"
                 value={selectedPeriod}
-                onValueChange={(value) => value && setSelectedPeriod(value as PeriodKey)}
+                onValueChange={(value) =>
+                  value && setSelectedPeriod(value as PeriodKey)
+                }
                 variant="outline"
                 className="w-full shadow-none!"
               >
@@ -174,12 +202,32 @@ export default function AreaChart3() {
                   }}
                 >
                   <defs>
-                    <linearGradient id="impressionsGradient" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor={chartConfig.impressions.color} stopOpacity={0.8} />
-                      <stop offset="95%" stopColor={chartConfig.impressions.color} stopOpacity={0.1} />
+                    <linearGradient
+                      id="impressionsGradient"
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="1"
+                    >
+                      <stop
+                        offset="5%"
+                        stopColor={chartConfig.impressions.color}
+                        stopOpacity={0.8}
+                      />
+                      <stop
+                        offset="95%"
+                        stopColor={chartConfig.impressions.color}
+                        stopOpacity={0.1}
+                      />
                     </linearGradient>
 
-                    <filter id="activeDotShadow" x="-50%" y="-50%" width="200%" height="200%">
+                    <filter
+                      id="activeDotShadow"
+                      x="-50%"
+                      y="-50%"
+                      width="200%"
+                      height="200%"
+                    >
                       <feDropShadow
                         dx="2"
                         dy="2"
@@ -196,7 +244,7 @@ export default function AreaChart3() {
                     content={<CustomTooltip />}
                     cursor={{
                       strokeWidth: 1,
-                      strokeDasharray: '2 2',
+                      strokeDasharray: "2 2",
                       stroke: chartConfig.impressions.color,
                       strokeOpacity: 1,
                     }}
@@ -211,16 +259,16 @@ export default function AreaChart3() {
                     dot={{
                       r: 4,
                       fill: chartConfig.impressions.color,
-                      stroke: 'white',
+                      stroke: "white",
                       strokeWidth: 2,
-                      filter: 'url(#activeDotShadow)',
+                      filter: "url(#activeDotShadow)",
                     }}
                     activeDot={{
                       r: 6,
                       fill: chartConfig.impressions.color,
-                      stroke: 'white',
+                      stroke: "white",
                       strokeWidth: 2,
-                      filter: 'url(#activeDotShadow)',
+                      filter: "url(#activeDotShadow)",
                     }}
                   />
                 </AreaChart>

@@ -15,7 +15,7 @@ import {
   MenuSubmenuRoot,
   MenuSubmenuTrigger,
   MenuTrigger,
-} from "@/registry/default/ui/base-menu";
+} from "@/registry/default/ui/menu/base";
 import {
   Bug,
   FileText,

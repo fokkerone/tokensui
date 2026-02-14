@@ -1,4 +1,4 @@
-import { Button } from '@/registry/default/ui/button/base';
+import { Button } from "@/registry/default/ui/button/base";
 import {
   Menu,
   MenuContent,
@@ -8,8 +8,8 @@ import {
   MenuSeparator,
   MenuShortcut,
   MenuTrigger,
-} from '@/registry/default/ui/base-menu';
-import { LogOut, Mail, Settings, User } from 'lucide-react';
+} from "@/registry/default/ui/menu/base";
+import { LogOut, Mail, Settings, User } from "lucide-react";
 
 export default function MenuDemo() {
   return (

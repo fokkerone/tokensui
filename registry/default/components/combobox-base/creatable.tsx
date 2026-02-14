@@ -23,7 +23,7 @@ import {
   DialogTitle,
 } from "@/registry/default/ui/base-dialog";
 import { Input } from "@/registry/default/ui/input/base";
-import { Label } from "@/registry/default/ui/base-label";
+import { Label } from "@/registry/default/ui/label/base";
 import { PlusIcon } from "lucide-react";
 
 export default function ComboboxCreatableDemo() {

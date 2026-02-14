@@ -1,6 +1,6 @@
-import { Button } from '@/registry/default/ui/button';
-import { Input } from '@/registry/default/ui/input';
-import { Label } from '@/registry/default/ui/label';
+import { Button } from "@/registry/default/ui/button/radix";
+import { Input } from "@/registry/default/ui/input/radix";
+import { Label } from "@/registry/default/ui/label/radix";
 import {
   Sheet,
   SheetBody,
@@ -11,9 +11,9 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from '@/registry/default/ui/sheet/radix';
-import { Textarea } from '@/registry/default/ui/textarea';
-import { useDirection } from '@radix-ui/react-direction';
+} from "@/registry/default/ui/sheet/radix";
+import { Textarea } from "@/registry/default/ui/textarea/radix";
+import { useDirection } from "@radix-ui/react-direction";
 
 export default function DemoSheet() {
   const direction = useDirection();
@@ -26,7 +26,9 @@ export default function DemoSheet() {
       <SheetContent dir={direction}>
         <SheetHeader>
           <SheetTitle>Quick Feedback</SheetTitle>
-          <SheetDescription>Share your feedback to help us improve.</SheetDescription>
+          <SheetDescription>
+            Share your feedback to help us improve.
+          </SheetDescription>
         </SheetHeader>
         <SheetBody>
           <div className="grid gap-5">
@@ -43,8 +45,14 @@ export default function DemoSheet() {
             {/* Feedback */}
             <div className="flex flex-col gap-2">
               <Label htmlFor="feedback">Feedback</Label>
-              <Textarea id="feedback" placeholder="Describe your suggestion." rows={4} />
-              <p className="text-sm text-muted-foreground">Please don’t include any sensitive information</p>
+              <Textarea
+                id="feedback"
+                placeholder="Describe your suggestion."
+                rows={4}
+              />
+              <p className="text-sm text-muted-foreground">
+                Please don’t include any sensitive information
+              </p>
             </div>
           </div>
         </SheetBody>

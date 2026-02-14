@@ -1,17 +1,26 @@
-'use client';
+"use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';
-import { Avatar, AvatarFallback, AvatarImage } from '@/registry/default/ui/avatar';
-import { Badge } from '@/registry/default/ui/badge';
-import { Button } from '@/registry/default/ui/button';
-import { DataGrid, DataGridContainer } from '@/registry/default/ui/data-grid';
-import { DataGridColumnHeader } from '@/registry/default/ui/data-grid-column-header';
-import { DataGridPagination } from '@/registry/default/ui/data-grid-pagination';
-import { DataGridTable } from '@/registry/default/ui/data-grid-table';
-import { createFilter, Filters, type Filter, type FilterFieldConfig } from '@/registry/default/ui/filters';
-import { ScrollArea, ScrollBar } from '@/registry/default/ui/scroll-area';
-import { Skeleton } from '@/registry/default/ui/skeleton';
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Alert, AlertIcon, AlertTitle } from "@/registry/default/ui/alert";
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@/registry/default/ui/avatar/radix";
+import { Badge } from "@/registry/default/ui/badge";
+import { Button } from "@/registry/default/ui/button/radix";
+import { DataGrid, DataGridContainer } from "@/registry/default/ui/data-grid";
+import { DataGridColumnHeader } from "@/registry/default/ui/data-grid-column-header";
+import { DataGridPagination } from "@/registry/default/ui/data-grid-pagination";
+import { DataGridTable } from "@/registry/default/ui/data-grid-table";
+import {
+  createFilter,
+  Filters,
+  type Filter,
+  type FilterFieldConfig,
+} from "@/registry/default/ui/filters";
+import { ScrollArea, ScrollBar } from "@/registry/default/ui/scroll-area";
+import { Skeleton } from "@/registry/default/ui/skeleton";
 import {
   ColumnDef,
   getCoreRowModel,
@@ -21,15 +30,24 @@ import {
   PaginationState,
   SortingState,
   useReactTable,
-} from '@tanstack/react-table';
-import { Building, Calendar, CircleAlert, DollarSign, FunnelX, Mail, MapPin, User } from 'lucide-react';
+} from "@tanstack/react-table";
+import {
+  Building,
+  Calendar,
+  CircleAlert,
+  DollarSign,
+  FunnelX,
+  Mail,
+  MapPin,
+  User,
+} from "lucide-react";
 
 interface IData {
   id: string;
   name: string;
-  availability: 'online' | 'away' | 'busy' | 'offline';
+  availability: "online" | "away" | "busy" | "offline";
   avatar: string;
-  status: 'active' | 'inactive';
+  status: "active" | "inactive";
   flag: string; // Emoji flags
   email: string;
   company: string;
@@ -41,171 +59,171 @@ interface IData {
 
 const demoData: IData[] = [
   {
-    id: '1',
-    name: 'Kathryn Campbell',
-    availability: 'online',
-    avatar: '1.png',
-    status: 'active',
-    flag: '🇺🇸',
-    email: 'kathryn@apple.com',
-    company: 'Apple',
-    role: 'CEO',
-    joined: '2021-04-15',
-    location: 'San Francisco, USA',
+    id: "1",
+    name: "Kathryn Campbell",
+    availability: "online",
+    avatar: "1.png",
+    status: "active",
+    flag: "🇺🇸",
+    email: "kathryn@apple.com",
+    company: "Apple",
+    role: "CEO",
+    joined: "2021-04-15",
+    location: "San Francisco, USA",
     balance: 5143.03,
   },
   {
-    id: '2',
-    name: 'Robert Smith',
-    availability: 'away',
-    avatar: '2.png',
-    status: 'inactive',
-    flag: '🇬🇧',
-    email: 'robert@openai.com',
-    company: 'OpenAI',
-    role: 'CTO',
-    joined: '2020-07-20',
-    location: 'London, UK',
+    id: "2",
+    name: "Robert Smith",
+    availability: "away",
+    avatar: "2.png",
+    status: "inactive",
+    flag: "🇬🇧",
+    email: "robert@openai.com",
+    company: "OpenAI",
+    role: "CTO",
+    joined: "2020-07-20",
+    location: "London, UK",
     balance: 4321.87,
   },
   {
-    id: '3',
-    name: 'Sophia Johnson',
-    availability: 'busy',
-    avatar: '3.png',
-    status: 'active',
-    flag: '🇨🇦',
-    email: 'sophia@meta.com',
-    company: 'Meta',
-    role: 'Designer',
-    joined: '2019-03-12',
-    location: 'Toronto, Canada',
+    id: "3",
+    name: "Sophia Johnson",
+    availability: "busy",
+    avatar: "3.png",
+    status: "active",
+    flag: "🇨🇦",
+    email: "sophia@meta.com",
+    company: "Meta",
+    role: "Designer",
+    joined: "2019-03-12",
+    location: "Toronto, Canada",
     balance: 7654.98,
   },
   {
-    id: '4',
-    name: 'Lucas Walker',
-    availability: 'offline',
-    avatar: '4.png',
-    status: 'inactive',
-    flag: '🇦🇺',
-    email: 'lucas@tesla.com',
-    company: 'Tesla',
-    role: 'Developer',
-    joined: '2022-01-18',
-    location: 'Sydney, Australia',
+    id: "4",
+    name: "Lucas Walker",
+    availability: "offline",
+    avatar: "4.png",
+    status: "inactive",
+    flag: "🇦🇺",
+    email: "lucas@tesla.com",
+    company: "Tesla",
+    role: "Developer",
+    joined: "2022-01-18",
+    location: "Sydney, Australia",
     balance: 3456.45,
   },
   {
-    id: '5',
-    name: 'Emily Davis',
-    availability: 'online',
-    avatar: '5.png',
-    status: 'active',
-    flag: '🇩🇪',
-    email: 'emily@sap.com',
-    company: 'SAP',
-    role: 'Lawyer',
-    joined: '2023-05-23',
-    location: 'Berlin, Germany',
+    id: "5",
+    name: "Emily Davis",
+    availability: "online",
+    avatar: "5.png",
+    status: "active",
+    flag: "🇩🇪",
+    email: "emily@sap.com",
+    company: "SAP",
+    role: "Lawyer",
+    joined: "2023-05-23",
+    location: "Berlin, Germany",
     balance: 9876.54,
   },
   {
-    id: '6',
-    name: 'James Lee',
-    availability: 'away',
-    avatar: '6.png',
-    status: 'active',
-    flag: '🇲🇾',
-    email: 'james@keenthemes.com',
-    company: 'Keenthemes',
-    role: 'Director',
-    joined: '2018-11-30',
-    location: 'Kuala Lumpur, MY',
+    id: "6",
+    name: "James Lee",
+    availability: "away",
+    avatar: "6.png",
+    status: "active",
+    flag: "🇲🇾",
+    email: "james@keenthemes.com",
+    company: "Keenthemes",
+    role: "Director",
+    joined: "2018-11-30",
+    location: "Kuala Lumpur, MY",
     balance: 6214.22,
   },
   {
-    id: '7',
-    name: 'Isabella Martinez',
-    availability: 'busy',
-    avatar: '7.png',
-    status: 'inactive',
-    flag: '🇪🇸',
-    email: 'isabella@bbva.es',
-    company: 'BBVA',
-    role: 'Product Manager',
-    joined: '2021-06-14',
-    location: 'Barcelona, Spain',
+    id: "7",
+    name: "Isabella Martinez",
+    availability: "busy",
+    avatar: "7.png",
+    status: "inactive",
+    flag: "🇪🇸",
+    email: "isabella@bbva.es",
+    company: "BBVA",
+    role: "Product Manager",
+    joined: "2021-06-14",
+    location: "Barcelona, Spain",
     balance: 5321.77,
   },
   {
-    id: '8',
-    name: 'Benjamin Harris',
-    availability: 'offline',
-    avatar: '8.png',
-    status: 'active',
-    flag: '🇯🇵',
-    email: 'benjamin@sony.jp',
-    company: 'Sony',
-    role: 'Marketing Lead',
-    joined: '2020-10-22',
-    location: 'Tokyo, Japan',
+    id: "8",
+    name: "Benjamin Harris",
+    availability: "offline",
+    avatar: "8.png",
+    status: "active",
+    flag: "🇯🇵",
+    email: "benjamin@sony.jp",
+    company: "Sony",
+    role: "Marketing Lead",
+    joined: "2020-10-22",
+    location: "Tokyo, Japan",
     balance: 8452.39,
   },
   {
-    id: '9',
-    name: 'Olivia Brown',
-    availability: 'online',
-    avatar: '9.png',
-    status: 'active',
-    flag: '🇫🇷',
-    email: 'olivia@lvmh.fr',
-    company: 'LVMH',
-    role: 'Data Scientist',
-    joined: '2019-09-17',
-    location: 'Paris, France',
+    id: "9",
+    name: "Olivia Brown",
+    availability: "online",
+    avatar: "9.png",
+    status: "active",
+    flag: "🇫🇷",
+    email: "olivia@lvmh.fr",
+    company: "LVMH",
+    role: "Data Scientist",
+    joined: "2019-09-17",
+    location: "Paris, France",
     balance: 7345.1,
   },
   {
-    id: '10',
-    name: 'Michael Clark',
-    availability: 'away',
-    avatar: '10.png',
-    status: 'inactive',
-    flag: '🇮🇹',
-    email: 'michael@eni.it',
-    company: 'ENI',
-    role: 'Engineer',
-    joined: '2023-02-11',
-    location: 'Milan, Italy',
+    id: "10",
+    name: "Michael Clark",
+    availability: "away",
+    avatar: "10.png",
+    status: "inactive",
+    flag: "🇮🇹",
+    email: "michael@eni.it",
+    company: "ENI",
+    role: "Engineer",
+    joined: "2023-02-11",
+    location: "Milan, Italy",
     balance: 5214.88,
   },
   {
-    id: '11',
-    name: 'Ava Wilson',
-    availability: 'busy',
-    avatar: '11.png',
-    status: 'active',
-    flag: '🇧🇷',
-    email: 'ava@vale.br',
-    company: 'Vale',
-    role: 'Software Engineer',
-    joined: '2022-12-01',
-    location: 'Rio de Janeiro, Brazil',
+    id: "11",
+    name: "Ava Wilson",
+    availability: "busy",
+    avatar: "11.png",
+    status: "active",
+    flag: "🇧🇷",
+    email: "ava@vale.br",
+    company: "Vale",
+    role: "Software Engineer",
+    joined: "2022-12-01",
+    location: "Rio de Janeiro, Brazil",
     balance: 9421.5,
   },
   {
-    id: '12',
-    name: 'David Young',
-    availability: 'offline',
-    avatar: '12.png',
-    status: 'active',
-    flag: '🇮🇳',
-    email: 'david@tata.in',
-    company: 'Tata',
-    role: 'Sales Manager',
-    joined: '2020-03-27',
-    location: 'Mumbai, India',
+    id: "12",
+    name: "David Young",
+    availability: "offline",
+    avatar: "12.png",
+    status: "active",
+    flag: "🇮🇳",
+    email: "david@tata.in",
+    company: "Tata",
+    role: "Sales Manager",
+    joined: "2020-03-27",
+    location: "Mumbai, India",
     balance: 4521.67,
   },
 ];
@@ -214,38 +232,40 @@ const demoData: IData[] = [
 const AvailabilityStatus = ({ availability }: { availability: string }) => {
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'online':
-        return 'bg-green-500';
-      case 'away':
-        return 'bg-yellow-500';
-      case 'busy':
-        return 'bg-red-500';
-      case 'offline':
-        return 'bg-gray-400';
+      case "online":
+        return "bg-green-500";
+      case "away":
+        return "bg-yellow-500";
+      case "busy":
+        return "bg-red-500";
+      case "offline":
+        return "bg-gray-400";
       default:
-        return 'bg-gray-400';
+        return "bg-gray-400";
     }
   };
 
   const getStatusLabel = (status: string) => {
     switch (status) {
-      case 'online':
-        return 'Online';
-      case 'away':
-        return 'Away';
-      case 'busy':
-        return 'Busy';
-      case 'offline':
-        return 'Offline';
+      case "online":
+        return "Online";
+      case "away":
+        return "Away";
+      case "busy":
+        return "Busy";
+      case "offline":
+        return "Offline";
       default:
-        return 'Unknown';
+        return "Unknown";
     }
   };
 
   return (
     <div className="flex items-center gap-1.5">
       <div className={`size-2 rounded-full ${getStatusColor(availability)}`} />
-      <span className="text-sm text-muted-foreground">{getStatusLabel(availability)}</span>
+      <span className="text-sm text-muted-foreground">
+        {getStatusLabel(availability)}
+      </span>
     </div>
   );
 };
@@ -255,8 +275,12 @@ export default function AsyncDataGridDemo() {
     pageIndex: 0,
     pageSize: 5,
   });
-  const [sorting, setSorting] = useState<SortingState>([{ id: 'name', desc: false }]);
-  const [filters, setFilters] = useState<Filter[]>([createFilter('status', 'is', ['active'])]);
+  const [sorting, setSorting] = useState<SortingState>([
+    { id: "name", desc: false },
+  ]);
+  const [filters, setFilters] = useState<Filter[]>([
+    createFilter("status", "is", ["active"]),
+  ]);
 
   // Async state management
   const [isLoading, setIsLoading] = useState(false);
@@ -266,101 +290,101 @@ export default function AsyncDataGridDemo() {
   // Filter field configurations
   const fields: FilterFieldConfig[] = [
     {
-      key: 'name',
-      label: 'Name',
+      key: "name",
+      label: "Name",
       icon: <User className="size-3.5" />,
-      type: 'text',
-      className: 'w-40',
-      placeholder: 'Search names...',
+      type: "text",
+      className: "w-40",
+      placeholder: "Search names...",
     },
     {
-      key: 'email',
-      label: 'Email',
+      key: "email",
+      label: "Email",
       icon: <Mail className="size-3.5" />,
-      type: 'email',
-      className: 'w-48',
-      placeholder: 'user@example.com',
+      type: "email",
+      className: "w-48",
+      placeholder: "user@example.com",
     },
     {
-      key: 'company',
-      label: 'Company',
+      key: "company",
+      label: "Company",
       icon: <Building className="size-3.5" />,
-      type: 'select',
+      type: "select",
       searchable: true,
-      className: 'w-[180px]',
+      className: "w-[180px]",
       options: [
-        { value: 'Apple', label: 'Apple' },
-        { value: 'OpenAI', label: 'OpenAI' },
-        { value: 'Meta', label: 'Meta' },
-        { value: 'Tesla', label: 'Tesla' },
-        { value: 'SAP', label: 'SAP' },
-        { value: 'Keenthemes', label: 'Keenthemes' },
-        { value: 'BBVA', label: 'BBVA' },
-        { value: 'Sony', label: 'Sony' },
-        { value: 'LVMH', label: 'LVMH' },
-        { value: 'ENI', label: 'ENI' },
-        { value: 'Vale', label: 'Vale' },
-        { value: 'Tata', label: 'Tata' },
+        { value: "Apple", label: "Apple" },
+        { value: "OpenAI", label: "OpenAI" },
+        { value: "Meta", label: "Meta" },
+        { value: "Tesla", label: "Tesla" },
+        { value: "SAP", label: "SAP" },
+        { value: "Keenthemes", label: "Keenthemes" },
+        { value: "BBVA", label: "BBVA" },
+        { value: "Sony", label: "Sony" },
+        { value: "LVMH", label: "LVMH" },
+        { value: "ENI", label: "ENI" },
+        { value: "Vale", label: "Vale" },
+        { value: "Tata", label: "Tata" },
       ],
     },
     {
-      key: 'role',
-      label: 'Role',
+      key: "role",
+      label: "Role",
       icon: <User className="size-3.5" />,
-      type: 'select',
+      type: "select",
       searchable: true,
-      className: 'w-[160px]',
+      className: "w-[160px]",
       options: [
-        { value: 'CEO', label: 'CEO' },
-        { value: 'CTO', label: 'CTO' },
-        { value: 'Designer', label: 'Designer' },
-        { value: 'Developer', label: 'Developer' },
-        { value: 'Lawyer', label: 'Lawyer' },
-        { value: 'Director', label: 'Director' },
-        { value: 'Product Manager', label: 'Product Manager' },
-        { value: 'Marketing Lead', label: 'Marketing Lead' },
-        { value: 'Data Scientist', label: 'Data Scientist' },
-        { value: 'Engineer', label: 'Engineer' },
-        { value: 'Software Engineer', label: 'Software Engineer' },
-        { value: 'Sales Manager', label: 'Sales Manager' },
+        { value: "CEO", label: "CEO" },
+        { value: "CTO", label: "CTO" },
+        { value: "Designer", label: "Designer" },
+        { value: "Developer", label: "Developer" },
+        { value: "Lawyer", label: "Lawyer" },
+        { value: "Director", label: "Director" },
+        { value: "Product Manager", label: "Product Manager" },
+        { value: "Marketing Lead", label: "Marketing Lead" },
+        { value: "Data Scientist", label: "Data Scientist" },
+        { value: "Engineer", label: "Engineer" },
+        { value: "Software Engineer", label: "Software Engineer" },
+        { value: "Sales Manager", label: "Sales Manager" },
       ],
     },
     {
-      key: 'status',
-      label: 'Status',
+      key: "status",
+      label: "Status",
       icon: <User className="size-3.5" />,
-      type: 'select',
+      type: "select",
       searchable: false,
-      className: 'w-[140px]',
+      className: "w-[140px]",
       options: [
         {
-          value: 'active',
-          label: 'Active',
+          value: "active",
+          label: "Active",
           icon: <div className="size-2 bg-green-500 rounded-full"></div>,
         },
         {
-          value: 'inactive',
-          label: 'Inactive',
+          value: "inactive",
+          label: "Inactive",
           icon: <div className="size-2 bg-destructive rounded-full"></div>,
         },
         {
-          value: 'archived',
-          label: 'Archived',
+          value: "archived",
+          label: "Archived",
           icon: <div className="size-2 bg-zinc-400 rounded-full"></div>,
         },
       ],
     },
     {
-      key: 'availability',
-      label: 'Availability',
+      key: "availability",
+      label: "Availability",
       icon: <User className="size-3.5" />,
-      type: 'select',
+      type: "select",
       searchable: false,
-      className: 'w-[160px]',
+      className: "w-[160px]",
       options: [
         {
-          value: 'online',
-          label: 'Online',
+          value: "online",
+          label: "Online",
           icon: (
             <div className="flex items-center gap-2">
               <div className="size-2 rounded-full bg-green-500" />
@@ -369,8 +393,8 @@ export default function AsyncDataGridDemo() {
           ),
         },
         {
-          value: 'away',
-          label: 'Away',
+          value: "away",
+          label: "Away",
           icon: (
             <div className="flex items-center gap-2">
               <div className="size-2 rounded-full bg-yellow-500" />
@@ -379,8 +403,8 @@ export default function AsyncDataGridDemo() {
           ),
         },
         {
-          value: 'busy',
-          label: 'Busy',
+          value: "busy",
+          label: "Busy",
           icon: (
             <div className="flex items-center gap-2">
               <div className="size-2 rounded-full bg-red-500" />
@@ -389,8 +413,8 @@ export default function AsyncDataGridDemo() {
           ),
         },
         {
-          value: 'offline',
-          label: 'Offline',
+          value: "offline",
+          label: "Offline",
           icon: (
             <div className="flex items-center gap-2">
               <div className="size-2 rounded-full bg-gray-400" />
@@ -401,29 +425,29 @@ export default function AsyncDataGridDemo() {
       ],
     },
     {
-      key: 'location',
-      label: 'Location',
+      key: "location",
+      label: "Location",
       icon: <MapPin className="size-3.5" />,
-      type: 'text',
-      className: 'w-40',
-      placeholder: 'Search locations...',
+      type: "text",
+      className: "w-40",
+      placeholder: "Search locations...",
     },
     {
-      key: 'joined',
-      label: 'Joined Date',
+      key: "joined",
+      label: "Joined Date",
       icon: <Calendar className="size-3.5" />,
-      type: 'date',
-      className: 'w-36',
+      type: "date",
+      className: "w-36",
     },
     {
-      key: 'balance',
-      label: 'Balance',
+      key: "balance",
+      label: "Balance",
       icon: <DollarSign className="size-3.5" />,
-      type: 'number',
+      type: "number",
       min: 0,
       max: 10000,
       step: 100,
-      className: 'w-32',
+      className: "w-32",
     },
   ];
 
@@ -439,13 +463,20 @@ export default function AsyncDataGridDemo() {
       if (!values || values.length === 0) return false;
 
       // For text/string values, check if they're not empty strings
-      if (values.every((value) => typeof value === 'string' && value.trim() === '')) return false;
+      if (
+        values.every(
+          (value) => typeof value === "string" && value.trim() === "",
+        )
+      )
+        return false;
 
       // For number values, check if they're not null/undefined
-      if (values.every((value) => value === null || value === undefined)) return false;
+      if (values.every((value) => value === null || value === undefined))
+        return false;
 
       // For arrays, check if they're not empty
-      if (values.every((value) => Array.isArray(value) && value.length === 0)) return false;
+      if (values.every((value) => Array.isArray(value) && value.length === 0))
+        return false;
 
       return true;
     });
@@ -457,43 +488,51 @@ export default function AsyncDataGridDemo() {
         const fieldValue = item[field as keyof IData];
 
         switch (operator) {
-          case 'is':
+          case "is":
             return values.includes(fieldValue);
-          case 'is_not':
+          case "is_not":
             return !values.includes(fieldValue);
-          case 'contains':
-            return values.some((value) => String(fieldValue).toLowerCase().includes(String(value).toLowerCase()));
-          case 'not_contains':
-            return !values.some((value) => String(fieldValue).toLowerCase().includes(String(value).toLowerCase()));
-          case 'equals':
+          case "contains":
+            return values.some((value) =>
+              String(fieldValue)
+                .toLowerCase()
+                .includes(String(value).toLowerCase()),
+            );
+          case "not_contains":
+            return !values.some((value) =>
+              String(fieldValue)
+                .toLowerCase()
+                .includes(String(value).toLowerCase()),
+            );
+          case "equals":
             return fieldValue === values[0];
-          case 'not_equals':
+          case "not_equals":
             return fieldValue !== values[0];
-          case 'greater_than':
+          case "greater_than":
             return Number(fieldValue) > Number(values[0]);
-          case 'less_than':
+          case "less_than":
             return Number(fieldValue) < Number(values[0]);
-          case 'greater_than_or_equal':
+          case "greater_than_or_equal":
             return Number(fieldValue) >= Number(values[0]);
-          case 'less_than_or_equal':
+          case "less_than_or_equal":
             return Number(fieldValue) <= Number(values[0]);
-          case 'between':
+          case "between":
             if (values.length >= 2) {
               const min = Number(values[0]);
               const max = Number(values[1]);
               return Number(fieldValue) >= min && Number(fieldValue) <= max;
             }
             return true;
-          case 'not_between':
+          case "not_between":
             if (values.length >= 2) {
               const min = Number(values[0]);
               const max = Number(values[1]);
               return Number(fieldValue) < min || Number(fieldValue) > max;
             }
             return true;
-          case 'before':
+          case "before":
             return new Date(String(fieldValue)) < new Date(String(values[0]));
-          case 'after':
+          case "after":
             return new Date(String(fieldValue)) > new Date(String(values[0]));
           default:
             return true;
@@ -510,7 +549,9 @@ export default function AsyncDataGridDemo() {
       setIsLoading(true); // Show loading on current data
 
       // Simulate API call delay
-      await new Promise((resolve) => setTimeout(resolve, 800 + Math.random() * 1200));
+      await new Promise((resolve) =>
+        setTimeout(resolve, 800 + Math.random() * 1200),
+      );
 
       // Apply filters and update data after timeout
       const filtered = applyFiltersToData(newFilters);
@@ -522,7 +563,7 @@ export default function AsyncDataGridDemo() {
 
   const handleFiltersChange = useCallback(
     (newFilters: Filter[]) => {
-      console.log('Async data grid filters updated:', newFilters);
+      console.log("Async data grid filters updated:", newFilters);
       setFilters(newFilters);
       // Reset pagination when filters change
       setPagination((prev) => ({ ...prev, pageIndex: 0 }));
@@ -545,19 +586,28 @@ export default function AsyncDataGridDemo() {
   const columns = useMemo<ColumnDef<IData>[]>(
     () => [
       {
-        accessorKey: 'name',
-        id: 'name',
-        header: ({ column }) => <DataGridColumnHeader title="Staff" column={column} />,
+        accessorKey: "name",
+        id: "name",
+        header: ({ column }) => (
+          <DataGridColumnHeader title="Staff" column={column} />
+        ),
         cell: ({ row }) => {
           return (
             <div className="flex items-center gap-3">
               <Avatar className="size-8">
-                <AvatarImage src={`/media/avatars/${row.original.avatar}`} alt={row.original.name} />
+                <AvatarImage
+                  src={`/media/avatars/${row.original.avatar}`}
+                  alt={row.original.name}
+                />
                 <AvatarFallback>{row.original.name.charAt(0)}</AvatarFallback>
               </Avatar>
               <div className="space-y-px">
-                <div className="font-medium text-foreground">{row.original.name}</div>
-                <div className="text-muted-foreground text-xs truncate max-w-[120px]">{row.original.email}</div>
+                <div className="font-medium text-foreground">
+                  {row.original.name}
+                </div>
+                <div className="text-muted-foreground text-xs truncate max-w-[120px]">
+                  {row.original.email}
+                </div>
               </div>
             </div>
           );
@@ -578,9 +628,11 @@ export default function AsyncDataGridDemo() {
         },
       },
       {
-        accessorKey: 'company',
-        id: 'company',
-        header: ({ column }) => <DataGridColumnHeader title="Company" column={column} />,
+        accessorKey: "company",
+        id: "company",
+        header: ({ column }) => (
+          <DataGridColumnHeader title="Company" column={column} />
+        ),
         cell: (info) => <span>{info.getValue() as string}</span>,
         size: 150,
         enableSorting: true,
@@ -590,9 +642,11 @@ export default function AsyncDataGridDemo() {
         },
       },
       {
-        accessorKey: 'role',
-        id: 'role',
-        header: ({ column }) => <DataGridColumnHeader title="Occupation" column={column} />,
+        accessorKey: "role",
+        id: "role",
+        header: ({ column }) => (
+          <DataGridColumnHeader title="Occupation" column={column} />
+        ),
         cell: (info) => <span>{info.getValue() as string}</span>,
         size: 125,
         enableSorting: true,
@@ -602,25 +656,25 @@ export default function AsyncDataGridDemo() {
         },
       },
       {
-        accessorKey: 'status',
-        id: 'status',
-        header: 'Status',
+        accessorKey: "status",
+        id: "status",
+        header: "Status",
         cell: ({ row }) => {
           const status = row.original.status;
 
-          if (status == 'active') {
+          if (status == "active") {
             return (
               <Badge variant="success" appearance="outline">
                 Active
               </Badge>
             );
-          } else if (status == 'inactive') {
+          } else if (status == "inactive") {
             return (
               <Badge variant="destructive" appearance="outline">
                 Inactive
               </Badge>
             );
-          } else if (status == 'archived') {
+          } else if (status == "archived") {
             return (
               <Badge variant="secondary" appearance="outline">
                 Archived
@@ -634,10 +688,12 @@ export default function AsyncDataGridDemo() {
         },
       },
       {
-        accessorKey: 'availability',
-        id: 'availability',
-        header: 'Availability',
-        cell: ({ row }) => <AvailabilityStatus availability={row.original.availability} />,
+        accessorKey: "availability",
+        id: "availability",
+        header: "Availability",
+        cell: ({ row }) => (
+          <AvailabilityStatus availability={row.original.availability} />
+        ),
         size: 120,
         enableSorting: true,
         meta: {
@@ -650,9 +706,11 @@ export default function AsyncDataGridDemo() {
         },
       },
       {
-        accessorKey: 'location',
-        id: 'location',
-        header: ({ column }) => <DataGridColumnHeader title="Location" column={column} />,
+        accessorKey: "location",
+        id: "location",
+        header: ({ column }) => (
+          <DataGridColumnHeader title="Location" column={column} />
+        ),
         cell: ({ row }) => (
           <div className="flex items-center gap-2">
             <span className="text-lg">{row.original.flag}</span>
@@ -671,10 +729,16 @@ export default function AsyncDataGridDemo() {
         },
       },
       {
-        accessorKey: 'balance',
-        id: 'balance',
-        header: ({ column }) => <DataGridColumnHeader title="Balance" column={column} />,
-        cell: ({ row }) => <span className="font-medium">${row.original.balance.toLocaleString()}</span>,
+        accessorKey: "balance",
+        id: "balance",
+        header: ({ column }) => (
+          <DataGridColumnHeader title="Balance" column={column} />
+        ),
+        cell: ({ row }) => (
+          <span className="font-medium">
+            ${row.original.balance.toLocaleString()}
+          </span>
+        ),
         size: 120,
         enableSorting: true,
         meta: {
@@ -685,7 +749,9 @@ export default function AsyncDataGridDemo() {
     [],
   );
 
-  const [columnOrder, setColumnOrder] = useState<string[]>(columns.map((column) => column.id as string));
+  const [columnOrder, setColumnOrder] = useState<string[]>(
+    columns.map((column) => column.id as string),
+  );
 
   const table = useReactTable({
     columns,
@@ -711,7 +777,13 @@ export default function AsyncDataGridDemo() {
       {/* Filters Section */}
       <div className="flex items-start gap-2.5 mb-3.5">
         <div className="flex-1">
-          <Filters filters={filters} fields={fields} onChange={handleFiltersChange} variant="outline" size="sm" />
+          <Filters
+            filters={filters}
+            fields={fields}
+            onChange={handleFiltersChange}
+            variant="outline"
+            size="sm"
+          />
         </div>
         {filters.length > 0 && (
           <Button
@@ -751,7 +823,12 @@ export default function AsyncDataGridDemo() {
       </DataGrid>
 
       {/* Async Info Alert */}
-      <Alert variant="success" appearance="light" close={false} className="mt-5">
+      <Alert
+        variant="success"
+        appearance="light"
+        close={false}
+        className="mt-5"
+      >
         <AlertIcon>
           <CircleAlert />
         </AlertIcon>

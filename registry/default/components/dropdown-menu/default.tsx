@@ -1,5 +1,5 @@
-import { Badge } from '@/registry/default/ui/badge';
-import { Button } from '@/registry/default/ui/button';
+import { Badge } from "@/registry/default/ui/badge";
+import { Button } from "@/registry/default/ui/button/radix";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,7 +13,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from '@/registry/default/ui/dropdown-menu';
+} from "@/registry/default/ui/dropdown-menu";
 import {
   Bug,
   FileText,
@@ -30,7 +30,7 @@ import {
   User,
   UserPlus,
   Users,
-} from 'lucide-react';
+} from "lucide-react";
 
 export default function DropdownMenuDemo() {
   return (

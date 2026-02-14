@@ -1,12 +1,17 @@
-import { Alert, AlertIcon, AlertTitle, AlertToolbar } from '@/registry/default/ui/alert';
-import { Button } from '@/registry/default/ui/button';
+import {
+  Alert,
+  AlertIcon,
+  AlertTitle,
+  AlertToolbar,
+} from "@/registry/default/ui/alert";
+import { Button } from "@/registry/default/ui/button/radix";
 import {
   RiCheckboxCircleFill,
   RiErrorWarningFill,
   RiNotificationFill,
   RiSpam3Fill,
   RiSpamFill,
-} from '@remixicon/react';
+} from "@remixicon/react";
 
 export default function AlertDemo() {
   return (

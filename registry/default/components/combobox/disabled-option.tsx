@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { cn } from '@/registry/default/lib/utils';
-import { Button } from '@/registry/default/ui/button';
+import * as React from "react";
+import { cn } from "@/registry/default/lib/utils";
+import { Button } from "@/registry/default/ui/button/radix";
 import {
   Command,
   CommandCheck,
@@ -11,45 +11,49 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from '@/registry/default/ui/command/radix';
-import { Popover, PopoverContent, PopoverTrigger } from '@/registry/default/ui/popover';
+} from "@/registry/default/ui/command/radix";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/registry/default/ui/popover";
 
 const programmingLanguages = [
   {
-    value: 'javascript',
-    label: 'JavaScript',
+    value: "javascript",
+    label: "JavaScript",
     disabled: false,
   },
   {
-    value: 'python',
-    label: 'Python',
+    value: "python",
+    label: "Python",
     disabled: false,
   },
   {
-    value: 'java',
-    label: 'Java',
+    value: "java",
+    label: "Java",
     disabled: true, // Disabled option
   },
   {
-    value: 'csharp',
-    label: 'C#',
+    value: "csharp",
+    label: "C#",
     disabled: false,
   },
   {
-    value: 'ruby',
-    label: 'Ruby',
+    value: "ruby",
+    label: "Ruby",
     disabled: false,
   },
   {
-    value: 'php',
-    label: 'PHP',
+    value: "php",
+    label: "PHP",
     disabled: true, // Disabled option
   },
 ];
 
 export default function ComboboxDemo() {
   const [open, setOpen] = React.useState(false);
-  const [value, setValue] = React.useState('');
+  const [value, setValue] = React.useState("");
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -62,8 +66,10 @@ export default function ComboboxDemo() {
           aria-expanded={open}
           className="w-[200px]"
         >
-          <span className={cn('truncate')}>
-            {value ? programmingLanguages.find((lang) => lang.value === value)?.label : 'Select language...'}
+          <span className={cn("truncate")}>
+            {value
+              ? programmingLanguages.find((lang) => lang.value === value)?.label
+              : "Select language..."}
           </span>
           {/* <ButtonArrow /> */}
         </Button>
@@ -80,11 +86,13 @@ export default function ComboboxDemo() {
                   value={lang.value}
                   onSelect={(currentValue) => {
                     if (!lang.disabled) {
-                      setValue(currentValue === value ? '' : currentValue);
+                      setValue(currentValue === value ? "" : currentValue);
                       setOpen(false);
                     }
                   }}
-                  className={cn(lang.disabled && 'cursor-not-allowed opacity-50')}
+                  className={cn(
+                    lang.disabled && "cursor-not-allowed opacity-50",
+                  )}
                   disabled={lang.disabled}
                 >
                   <span className="truncate">{lang.label}</span>

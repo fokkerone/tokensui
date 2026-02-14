@@ -3,7 +3,7 @@
 import React, { ReactNode, useEffect, useState } from "react";
 import { useCopyToClipboard } from "@/registry/default/hooks/use-copy-to-clipboard";
 import { cn } from "@/registry/default/lib/utils";
-import { Button } from "@/registry/default/ui/button";
+import { Button } from "@/registry/default/ui/button/base";
 import { Tabs, TabsList, TabsTrigger } from "@/registry/default/ui/tabs/radix";
 import { DirectionProvider } from "@radix-ui/react-direction";
 import {
@@ -258,7 +258,7 @@ function ComponentPreviewDemo() {
         // For Base UI: button/default → button-base/default
         // For Radix UI: button/default → button/default (unchanged)
         const componentPath =
-          uiLibrary === "base" && !path.split('/')[0].endsWith("-base")
+          uiLibrary === "base" && !path.split("/")[0].endsWith("-base")
             ? path.replace(/^([^/]+)/, "$1-base")
             : path;
 

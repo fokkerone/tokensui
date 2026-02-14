@@ -16,7 +16,7 @@ import {
   AutocompleteList,
   AutocompleteStatus,
 } from "@/registry/default/ui/base-autocomplete";
-import { Label } from "@/registry/default/ui/base-label";
+import { Label } from "@/registry/default/ui/label/base";
 import { Autocomplete as BaseAutocomplete } from "@base-ui/react";
 import { LoaderCircle } from "lucide-react";
 

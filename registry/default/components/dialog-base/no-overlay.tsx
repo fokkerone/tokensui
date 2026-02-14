@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Alert, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';
+import { useState } from "react";
+import { Alert, AlertIcon, AlertTitle } from "@/registry/default/ui/alert";
 import {
   Dialog,
   DialogClose,
@@ -9,7 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '@/registry/default/ui/base-dialog';
+} from "@/registry/default/ui/base-dialog";
 import {
   Form,
   FormControl,
@@ -18,26 +18,29 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/registry/default/ui/base-form';
-import { Button } from '@/registry/default/ui/button/base';
-import { Textarea } from '@/registry/default/ui/textarea';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { RiCheckboxCircleFill } from '@remixicon/react';
-import { useForm } from 'react-hook-form';
-import { toast } from 'sonner';
-import { z } from 'zod';
+} from "@/registry/default/ui/base-form";
+import { Button } from "@/registry/default/ui/button/base";
+import { Textarea } from "@/registry/default/ui/textarea/base";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { RiCheckboxCircleFill } from "@remixicon/react";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
+import { z } from "zod";
 
 export default function BaseDialogNoOverlay() {
   const [open, setOpen] = useState(false);
 
   const FormSchema = z.object({
-    feedback: z.string().min(1, 'Feedback is required').max(200, 'Feedback cannot exceed 200 characters'),
+    feedback: z
+      .string()
+      .min(1, "Feedback is required")
+      .max(200, "Feedback cannot exceed 200 characters"),
   });
 
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
-    defaultValues: { feedback: '' },
-    mode: 'onSubmit',
+    defaultValues: { feedback: "" },
+    mode: "onSubmit",
   });
 
   function onSubmit() {
@@ -56,7 +59,9 @@ export default function BaseDialogNoOverlay() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button variant="outline" />}>Show Dialog</DialogTrigger>
+      <DialogTrigger render={<Button variant="outline" />}>
+        Show Dialog
+      </DialogTrigger>
       <DialogContent className="sm:max-w-md" showBackdrop={false}>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
@@ -71,9 +76,14 @@ export default function BaseDialogNoOverlay() {
                 <FormItem>
                   <FormLabel>Feedback:</FormLabel>
                   <FormControl>
-                    <Textarea placeholder="Tell us how we can improve our product" {...field} />
+                    <Textarea
+                      placeholder="Tell us how we can improve our product"
+                      {...field}
+                    />
                   </FormControl>
-                  <FormDescription>Please don&apos;t include any sensitive information</FormDescription>
+                  <FormDescription>
+                    Please don&apos;t include any sensitive information
+                  </FormDescription>
                   <FormMessage />
                 </FormItem>
               )}

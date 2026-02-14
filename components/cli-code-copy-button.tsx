@@ -1,17 +1,24 @@
-import { useEffect, useState } from 'react';
-import { Button } from '@/registry/default/ui/button';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/registry/default/ui/tooltip/radix';
-import { Check } from 'lucide-react';
-import { trackBlockCliCopy } from '@/lib/analytics';
-import { useConfig } from '@/hooks/use-config';
-import { useCopyToClipboard } from '@/hooks/use-copy-to-clipboard';
-import { useUiLibrary } from '@/providers/ui-library-provider';
+import { useEffect, useState } from "react";
+import { Button } from "@/registry/default/ui/button/base";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/registry/default/ui/tooltip/radix";
+import { Check } from "lucide-react";
+import { trackBlockCliCopy } from "@/lib/analytics";
+import { useConfig } from "@/hooks/use-config";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
+import { useUiLibrary } from "@/providers/ui-library-provider";
 
-export function CliCodeCopyButton({ name }: { name: string } & React.ComponentProps<typeof Button>) {
+export function CliCodeCopyButton({
+  name,
+}: { name: string } & React.ComponentProps<typeof Button>) {
   const { copy, copied } = useCopyToClipboard();
   const [config] = useConfig();
   const { uiLibrary } = useUiLibrary();
-  const packageManager = config.packageManager || 'pnpm';
+  const packageManager = config.packageManager || "pnpm";
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -22,12 +29,13 @@ export function CliCodeCopyButton({ name }: { name: string } & React.ComponentPr
   // For Base UI: breadcrumb/default → breadcrumb-base-default
   // For Radix UI: breadcrumb/default → breadcrumb-default (unchanged)
   // Use 'radix' as default for SSR to avoid hydration mismatch
-  const flatName = name.replaceAll('/', '-');
-  const componentName = mounted && uiLibrary === 'base'
-    ? name.replace('/', '-base/').replaceAll('/', '-')
-    : flatName;
+  const flatName = name.replaceAll("/", "-");
+  const componentName =
+    mounted && uiLibrary === "base"
+      ? name.replace("/", "-base/").replaceAll("/", "-")
+      : flatName;
 
-  const REGISTRY = process.env.NEXT_PUBLIC_SHADCN_REGISTRY_URL || '@toui';
+  const REGISTRY = process.env.NEXT_PUBLIC_SHADCN_REGISTRY_URL || "@toui";
   const commands = {
     pnpm: `pnpm dlx shadcn@latest add ${REGISTRY}/${componentName}.json`,
     npm: `npx shadcn@latest add ${REGISTRY}/${componentName}.json`,
@@ -50,7 +58,7 @@ export function CliCodeCopyButton({ name }: { name: string } & React.ComponentPr
               trackBlockCliCopy(name, packageManager);
             }}
           >
-            {copied ? <Check className="text-secondary-foreground" /> : '>_'}
+            {copied ? <Check className="text-secondary-foreground" /> : ">_"}
             <span className="truncate">{commands[packageManager]}</span>
           </Button>
         </TooltipTrigger>

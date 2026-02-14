@@ -1,10 +1,14 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { cn } from '@/registry/default/lib/utils';
-import { Avatar, AvatarFallback, AvatarImage } from '@/registry/default/ui/avatar';
-import { Badge, BadgeButton } from '@/registry/default/ui/badge';
-import { Button } from '@/registry/default/ui/button';
+import * as React from "react";
+import { cn } from "@/registry/default/lib/utils";
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@/registry/default/ui/avatar/radix";
+import { Badge, BadgeButton } from "@/registry/default/ui/badge";
+import { Button } from "@/registry/default/ui/button/radix";
 import {
   Command,
   CommandCheck,
@@ -13,76 +17,85 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from '@/registry/default/ui/command/radix';
-import { Popover, PopoverContent, PopoverTrigger } from '@/registry/default/ui/popover';
-import { ScrollArea } from '@/registry/default/ui/scroll-area';
-import { X } from 'lucide-react';
+} from "@/registry/default/ui/command/radix";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/registry/default/ui/popover";
+import { ScrollArea } from "@/registry/default/ui/scroll-area";
+import { X } from "lucide-react";
 
 const users = [
   {
-    id: 'alice-johnson',
-    name: 'Alice Johnson',
-    email: 'alice.johnson@gmail.com',
-    avatar: '/media/avatars/1.png',
-    status: 'online',
+    id: "alice-johnson",
+    name: "Alice Johnson",
+    email: "alice.johnson@gmail.com",
+    avatar: "/media/avatars/1.png",
+    status: "online",
   },
   {
-    id: 'bob-smith',
-    name: 'Bob Smith',
-    email: 'bob.smith@yahoo.com',
-    avatar: '/media/avatars/2.png',
-    status: 'offline',
+    id: "bob-smith",
+    name: "Bob Smith",
+    email: "bob.smith@yahoo.com",
+    avatar: "/media/avatars/2.png",
+    status: "offline",
   },
   {
-    id: 'carol-davis',
-    name: 'Carol Davis',
-    email: 'carol.davis@hotmail.com',
-    avatar: '/media/avatars/3.png',
-    status: 'away',
+    id: "carol-davis",
+    name: "Carol Davis",
+    email: "carol.davis@hotmail.com",
+    avatar: "/media/avatars/3.png",
+    status: "away",
   },
   {
-    id: 'david-wilson',
-    name: 'David Wilson',
-    email: 'david.wilson@outlook.com',
-    avatar: '/media/avatars/4.png',
-    status: 'online',
+    id: "david-wilson",
+    name: "David Wilson",
+    email: "david.wilson@outlook.com",
+    avatar: "/media/avatars/4.png",
+    status: "online",
   },
   {
-    id: 'eve-martinez',
-    name: 'Eve Martinez',
-    email: 'eve.martinez@gmail.com',
-    avatar: '/media/avatars/5.png',
-    status: 'busy',
+    id: "eve-martinez",
+    name: "Eve Martinez",
+    email: "eve.martinez@gmail.com",
+    avatar: "/media/avatars/5.png",
+    status: "busy",
   },
   {
-    id: 'frank-garcia',
-    name: 'Frank Garcia',
-    email: 'frank.garcia@icloud.com',
-    avatar: '/media/avatars/6.png',
-    status: 'online',
+    id: "frank-garcia",
+    name: "Frank Garcia",
+    email: "frank.garcia@icloud.com",
+    avatar: "/media/avatars/6.png",
+    status: "online",
   },
   {
-    id: 'grace-lee',
-    name: 'Grace Lee',
-    email: 'grace.lee@protonmail.com',
-    avatar: '/media/avatars/7.png',
-    status: 'busy',
+    id: "grace-lee",
+    name: "Grace Lee",
+    email: "grace.lee@protonmail.com",
+    avatar: "/media/avatars/7.png",
+    status: "busy",
   },
   {
-    id: 'henry-walker',
-    name: 'Henry Walker',
-    email: 'henry.walker@gmail.com',
-    avatar: '/media/avatars/8.png',
-    status: 'online',
+    id: "henry-walker",
+    name: "Henry Walker",
+    email: "henry.walker@gmail.com",
+    avatar: "/media/avatars/8.png",
+    status: "online",
   },
 ];
 
 export default function ComboboxDemo() {
   const [open, setOpen] = React.useState(false);
-  const [selectedValues, setSelectedValues] = React.useState<string[]>(['alice-johnson', 'david-wilson']);
+  const [selectedValues, setSelectedValues] = React.useState<string[]>([
+    "alice-johnson",
+    "david-wilson",
+  ]);
 
   const toggleSelection = (value: string) => {
-    setSelectedValues((prev) => (prev.includes(value) ? prev.filter((v) => v !== value) : [...prev, value]));
+    setSelectedValues((prev) =>
+      prev.includes(value) ? prev.filter((v) => v !== value) : [...prev, value],
+    );
   };
 
   const removeSelection = (value: string) => {
@@ -93,7 +106,12 @@ export default function ComboboxDemo() {
     <div className="w-[350px]">
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
-          <Button variant="outline" role="combobox" aria-expanded={open} className="w-full p-1 relative">
+          <Button
+            variant="outline"
+            role="combobox"
+            aria-expanded={open}
+            className="w-full p-1 relative"
+          >
             <div className="flex flex-wrap items-center gap-1 pe-2.5">
               {selectedValues.length > 0 ? (
                 selectedValues.map((val) => {
@@ -102,7 +120,9 @@ export default function ComboboxDemo() {
                     <Badge key={val} variant="outline" className="gap-1.5">
                       <Avatar className="size-4">
                         <AvatarImage src={user.avatar} alt={user.name} />
-                        <AvatarFallback className="text-xs">{user.name[0]}</AvatarFallback>
+                        <AvatarFallback className="text-xs">
+                          {user.name[0]}
+                        </AvatarFallback>
                       </Avatar>
                       <span className="font-medium">{user.name}</span>
                       <BadgeButton
@@ -131,7 +151,11 @@ export default function ComboboxDemo() {
                 <CommandEmpty>No users found.</CommandEmpty>
                 <CommandGroup>
                   {users.map((user) => (
-                    <CommandItem key={user.id} value={user.name} onSelect={() => toggleSelection(user.id)}>
+                    <CommandItem
+                      key={user.id}
+                      value={user.name}
+                      onSelect={() => toggleSelection(user.id)}
+                    >
                       <span className="flex items-center gap-2">
                         <Avatar className="size-7">
                           <AvatarImage src={user.avatar} alt={user.name} />
@@ -139,7 +163,9 @@ export default function ComboboxDemo() {
                         </Avatar>
                         <span className="flex flex-col">
                           <span className="font-medium">{user.name}</span>
-                          <span className="text-muted-foreground text-sm">{user.email}</span>
+                          <span className="text-muted-foreground text-sm">
+                            {user.email}
+                          </span>
                         </span>
                       </span>
                       {selectedValues.includes(user.id) && <CommandCheck />}

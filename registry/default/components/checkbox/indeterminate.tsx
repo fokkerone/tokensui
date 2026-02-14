@@ -1,12 +1,14 @@
-'use client';
+"use client";
 
-import { useId, useState } from 'react';
-import { Checkbox } from '@/registry/default/ui/checkbox/radix';
-import { Label } from '@/registry/default/ui/label';
+import { useId, useState } from "react";
+import { Checkbox } from "@/registry/default/ui/checkbox/radix";
+import { Label } from "@/registry/default/ui/label/radix";
 
 export default function CheckboxDemo() {
   const id = useId();
-  const [checked, setChecked] = useState<'indeterminate' | boolean>('indeterminate');
+  const [checked, setChecked] = useState<"indeterminate" | boolean>(
+    "indeterminate",
+  );
 
   return (
     <div className="flex items-center space-x-2">
