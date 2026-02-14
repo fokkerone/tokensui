@@ -15,7 +15,7 @@ import {
   AlertIcon,
   AlertTitle,
 } from "@/registry/default/ui/alert";
-import { Badge } from "@/registry/default/ui/badge";
+import { Badge } from "@/registry/default/ui/badge/radix";
 import { Button } from "@/registry/default/ui/button/radix";
 import {
   Table,

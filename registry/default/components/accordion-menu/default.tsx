@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import {
   AccordionMenu,
@@ -7,12 +7,12 @@ import {
   AccordionMenuItem,
   AccordionMenuLabel,
   AccordionMenuSeparator,
-} from '@/registry/default/ui/accordion-menu';
-import { Alert, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';
-import { Badge } from '@/registry/default/ui/badge';
-import { RiCheckboxCircleFill } from '@remixicon/react';
-import { HelpCircle, Info, Mail, Settings, User } from 'lucide-react';
-import { toast } from 'sonner';
+} from "@/registry/default/ui/accordion-menu";
+import { Alert, AlertIcon, AlertTitle } from "@/registry/default/ui/alert";
+import { Badge } from "@/registry/default/ui/badge/radix";
+import { RiCheckboxCircleFill } from "@remixicon/react";
+import { HelpCircle, Info, Mail, Settings, User } from "lucide-react";
+import { toast } from "sonner";
 
 export default function AccordionMenuDemo() {
   return (
@@ -21,7 +21,7 @@ export default function AccordionMenuDemo() {
         type="single"
         collapsible
         classNames={{
-          separator: '-mx-2 mb-2.5',
+          separator: "-mx-2 mb-2.5",
         }}
       >
         {/* Menu Label */}
@@ -39,7 +39,11 @@ export default function AccordionMenuDemo() {
             value="/inbox"
             onClick={() => {
               toast.custom((t) => (
-                <Alert variant="info" icon="primary" onClose={() => toast.dismiss(t)}>
+                <Alert
+                  variant="info"
+                  icon="primary"
+                  onClose={() => toast.dismiss(t)}
+                >
                   <AlertIcon>
                     <RiCheckboxCircleFill />
                   </AlertIcon>
@@ -61,7 +65,11 @@ export default function AccordionMenuDemo() {
             value="settings"
             onClick={() => {
               toast.custom((t) => (
-                <Alert variant="info" icon="primary" onClose={() => toast.dismiss(t)}>
+                <Alert
+                  variant="info"
+                  icon="primary"
+                  onClose={() => toast.dismiss(t)}
+                >
                   <AlertIcon>
                     <RiCheckboxCircleFill />
                   </AlertIcon>

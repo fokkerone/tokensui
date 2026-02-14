@@ -1,6 +1,6 @@
-import { Badge } from '@/registry/default/ui/badge';
-import { Button } from '@/registry/default/ui/button/radix';
-import { Bell, CircleCheckBig, MailCheck } from 'lucide-react';
+import { Badge } from "@/registry/default/ui/badge/radix";
+import { Button } from "@/registry/default/ui/button/radix";
+import { Bell, CircleCheckBig, MailCheck } from "lucide-react";
 
 export default function ButtonDemo() {
   return (

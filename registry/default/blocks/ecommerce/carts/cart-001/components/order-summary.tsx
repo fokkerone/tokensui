@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Badge } from "@/registry/default/ui/badge";
+import { Badge } from "@/registry/default/ui/badge/radix";
 import { Button } from "@/registry/default/ui/button/radix";
 import { Input } from "@/registry/default/ui/input/radix";
 import { Separator } from "@/registry/default/ui/separator";

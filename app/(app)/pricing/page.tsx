@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Badge } from "@/registry/default/ui/badge";
+import { Badge } from "@/registry/default/ui/badge/base";
 import { Button } from "@/registry/default/ui/button/base";
 import { Separator } from "@/registry/default/ui/separator";
 import { CircleCheck } from "lucide-react";

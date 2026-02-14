@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { cn } from "@/registry/default/lib/utils";
-import { Badge } from "@/registry/default/ui/badge";
+import { Badge } from "@/registry/default/ui/badge/base";
 import { siteConfig } from "@/config/site";
 import { type SitemapConfig } from "@/config/sitemap";
 import { SidebarNavItem } from "@/config/types";

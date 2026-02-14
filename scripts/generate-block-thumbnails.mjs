@@ -140,7 +140,7 @@ async function generateThumbnails() {
       // === DARK MODE SCREENSHOT ===
       // Add "dark" class to html element
       await page.evaluate(() => {
-        document.documentElement.classList.add('dark');
+        globalThis.document.documentElement.classList.add('dark');
       });
 
       // Wait for theme transition

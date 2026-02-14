@@ -37,23 +37,6 @@ type ThemeType = "dark" | "light" | "";
 
 type ResponsiveMode = "desktop" | "tablet" | "mobile";
 
-type PreviewPanelContext = {
-  block: BlockItem;
-  view: "code" | "preview";
-  setView: (view: "code" | "preview") => void;
-  resizablePanelRef: React.RefObject<ImperativePanelHandle | null>;
-  theme: ThemeType;
-  setTheme: React.Dispatch<React.SetStateAction<ThemeType>>;
-  rtl: boolean;
-  setRtl: React.Dispatch<React.SetStateAction<boolean>>;
-  reloadKey: number;
-  reloadPreview: () => void;
-  responsiveMode: ResponsiveMode;
-  setResponsiveMode: React.Dispatch<React.SetStateAction<ResponsiveMode>>;
-  panelWidth: number;
-  setPanelWidth: React.Dispatch<React.SetStateAction<number>>;
-};
-
 const PreviewPanelContext = React.createContext<PreviewPanelContext | null>(
   null,
 );

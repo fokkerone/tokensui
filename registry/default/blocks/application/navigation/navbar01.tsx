@@ -1,10 +1,5 @@
-import { BellIcon, CalendarDaysIcon, MailIcon, SearchIcon } from "lucide-react";
+import { CalendarDaysIcon, MailIcon, SearchIcon } from "lucide-react";
 
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-} from "@/registry/default/ui/avatar/radix";
 import { Button } from "@/registry/default/ui/button/radix";
 import { Input } from "@/registry/default/ui/input/radix";
 

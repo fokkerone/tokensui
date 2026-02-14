@@ -7,7 +7,7 @@ import {
   AvatarImage,
 } from "@/registry/default/ui/avatar/radix";
 // Assuming you have Avatar components
-import { Badge } from "@/registry/default/ui/badge"; // Assuming you have a Badge component
+import { Badge } from "@/registry/default/ui/badge/radix"; // Assuming you have a Badge component
 import { Button } from "@/registry/default/ui/button/radix";
 import {
   Card,

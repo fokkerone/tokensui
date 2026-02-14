@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Badge, BadgeButton } from "@/registry/default/ui/badge";
+import { Badge, BadgeButton } from "@/registry/default/ui/badge/radix";
 import { Button } from "@/registry/default/ui/button/radix";
 import {
   Command,

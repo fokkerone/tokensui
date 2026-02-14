@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/registry/default/lib/utils";
-import { Badge } from "@/registry/default/ui/badge";
+import { Badge } from "@/registry/default/ui/badge/radix";
 import { Button } from "@/registry/default/ui/button/radix";
 import {
   Card,

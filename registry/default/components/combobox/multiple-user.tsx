@@ -7,7 +7,7 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@/registry/default/ui/avatar/radix";
-import { Badge, BadgeButton } from "@/registry/default/ui/badge";
+import { Badge, BadgeButton } from "@/registry/default/ui/badge/radix";
 import { Button } from "@/registry/default/ui/button/radix";
 import {
   Command,

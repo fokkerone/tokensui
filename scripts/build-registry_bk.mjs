@@ -1,49 +1,55 @@
-import fs from 'fs/promises';
-import path from 'path';
+import fs from "fs/promises";
+import path from "path";
 
 const REGISTRY = {
-  $schema: 'https://ui.shadcn.com/schema/registry.json',
-  name: 'reui',
-  homepage: 'https://reui.io',
+  $schema: "https://ui.shadcn.com/schema/registry.json",
+  name: "reui",
+  homepage: "https://reui.io",
   items: [],
 };
 
 // List of dependencies to skip from being added to the dependencies array
-const SKIP_DEPENDENCIES = ['react', 'react-dom', 'next', 'lucide-react', 'class-variance-authority'];
+const SKIP_DEPENDENCIES = [
+  "react",
+  "react-dom",
+  "next",
+  "lucide-react",
+  "class-variance-authority",
+];
 
-const REGISTRY_ROOT = path.resolve(process.cwd(), 'registry/default');
-const OUTPUT_FILE = path.resolve(process.cwd(), 'registry.json');
+const REGISTRY_ROOT = path.resolve(process.cwd(), "registry/default");
+const OUTPUT_FILE = path.resolve(process.cwd(), "registry.json");
 
 const FOLDER_TYPE_MAP = {
-  blocks: 'registry:block',
-  components: 'registry:component',
-  hooks: 'registry:hook',
-  lib: 'registry:lib',
-  ui: 'registry:ui',
+  blocks: "registry:block",
+  components: "registry:component",
+  hooks: "registry:hook",
+  lib: "registry:lib",
+  ui: "registry:ui",
 };
 
 const DEPENDENCIES_VERSION_MAP = {
-  cmdk: 'cmdk@1.1.1',
-  recharts: 'recharts@2.15.1',
+  cmdk: "cmdk@1.1.1",
+  recharts: "recharts@2.15.1",
 };
 
 const REGISTRY_DEPENDENCIES = {
   ui: {
-    'data-grid': [
-      'https://reui.io/r/data-grid-column-filter.json',
-      'https://reui.io/r/data-grid-column-header.json',
-      'https://reui.io/r/data-grid-column-visibility.json',
-      'https://reui.io/r/data-grid-pagination.json',
-      'https://reui.io/r/data-grid-table-dnd.json',
-      'https://reui.io/r/data-grid-table-dnd-rows.json',
-      'https://reui.io/r/data-grid-table.json',
+    "data-grid": [
+      "https://reui.io/r/data-grid-column-filter.json",
+      "https://reui.io/r/data-grid-column-header.json",
+      "https://reui.io/r/data-grid-column-visibility.json",
+      "https://reui.io/r/data-grid-pagination.json",
+      "https://reui.io/r/data-grid-table-dnd.json",
+      "https://reui.io/r/data-grid-table-dnd-rows.json",
+      "https://reui.io/r/data-grid-table.json",
     ],
     // Add other components as needed
   },
   // Add other types as needed
 };
 
-async function getFilesRecursive(dir, base = '') {
+async function getFilesRecursive(dir, base = "") {
   const dirents = await fs.readdir(dir, { withFileTypes: true });
   let files = [];
   for (const dirent of dirents) {
@@ -51,7 +57,10 @@ async function getFilesRecursive(dir, base = '') {
     const rel = path.join(base, dirent.name);
     if (dirent.isDirectory()) {
       files = files.concat(await getFilesRecursive(res, rel));
-    } else if (dirent.isFile() && (dirent.name.endsWith('.ts') || dirent.name.endsWith('.tsx'))) {
+    } else if (
+      dirent.isFile() &&
+      (dirent.name.endsWith(".ts") || dirent.name.endsWith(".tsx"))
+    ) {
       files.push(rel);
     }
   }
@@ -61,9 +70,11 @@ async function getFilesRecursive(dir, base = '') {
 async function buildRegistry() {
   const items = [];
   // Read package.json dependencies
-  const pkgJsonPath = path.resolve(process.cwd(), 'package.json');
-  const pkgJson = JSON.parse(await fs.readFile(pkgJsonPath, 'utf8'));
-  const thirdPartyDeps = pkgJson.dependencies ? Object.keys(pkgJson.dependencies) : [];
+  const pkgJsonPath = path.resolve(process.cwd(), "package.json");
+  const pkgJson = JSON.parse(await fs.readFile(pkgJsonPath, "utf8"));
+  const thirdPartyDeps = pkgJson.dependencies
+    ? Object.keys(pkgJson.dependencies)
+    : [];
 
   // Helper to extract 3rd-party deps from file content
   function extractThirdPartyDepsFromContent(content) {
@@ -74,16 +85,20 @@ async function buildRegistry() {
     while ((match = importRegex.exec(content))) {
       const dep = match[1];
       // Only consider top-level packages, not relative or aliased imports
-      if (!dep.startsWith('.') && !dep.startsWith('@/')) {
+      if (!dep.startsWith(".") && !dep.startsWith("@/")) {
         // For scoped packages, keep scope/name only
-        const base = dep.startsWith('@') ? dep.split('/').slice(0, 2).join('/') : dep.split('/')[0];
+        const base = dep.startsWith("@")
+          ? dep.split("/").slice(0, 2).join("/")
+          : dep.split("/")[0];
         if (thirdPartyDeps.includes(base)) deps.add(base);
       }
     }
     while ((match = requireRegex.exec(content))) {
       const dep = match[1];
-      if (!dep.startsWith('.') && !dep.startsWith('@/')) {
-        const base = dep.startsWith('@') ? dep.split('/').slice(0, 2).join('/') : dep.split('/')[0];
+      if (!dep.startsWith(".") && !dep.startsWith("@/")) {
+        const base = dep.startsWith("@")
+          ? dep.split("/").slice(0, 2).join("/")
+          : dep.split("/")[0];
         if (thirdPartyDeps.includes(base)) deps.add(base);
       }
     }
@@ -95,17 +110,19 @@ async function buildRegistry() {
     try {
       const files = await getFilesRecursive(absFolder);
       for (const file of files) {
-        const parts = file.split(path.sep).map((p) => p.replace(/\.[^/.]+$/, ''));
-        const name = parts.join('-');
-        const relPath = `registry/default/${folder}/${file.replace(/\\/g, '/')}`;
+        const parts = file
+          .split(path.sep)
+          .map((p) => p.replace(/\.[^/.]+$/, ""));
+        const name = parts.join("-");
+        const relPath = `registry/default/${folder}/${file.replace(/\\/g, "/")}`;
         // Read file content and extract 3rd-party deps
 
         const absFilePath = path.join(absFolder, file);
-        let fileContent = '';
+        let fileContent = "";
         try {
-          fileContent = await fs.readFile(absFilePath, 'utf8');
+          fileContent = await fs.readFile(absFilePath, "utf8");
         } catch (err) {
-          console.log('Failed to read file:', absFilePath, err);
+          console.log("Failed to read file:", absFilePath, err);
         }
         let deps = extractThirdPartyDepsFromContent(fileContent);
         // Filter out skipped dependencies
@@ -114,15 +131,22 @@ async function buildRegistry() {
         console.log(`[DEBUG] Detected dependencies:`, deps);
         // Scan for registry UI and component imports
         const uiImportRegex = /['"]@\/registry\/default\/ui\/([\w-]+)['"]/g;
-        const compImportRegex = /['"]@\/registry\/default\/components\/([\w\/-]+)(?:\.tsx)?['"]/g;
+        const compImportRegex =
+          /['"]@\/registry\/default\/components\/([\w/-]+)(?:\.tsx)?['"]/g;
         const uiMatches = Array.from(fileContent.matchAll(uiImportRegex));
         const compMatches = Array.from(fileContent.matchAll(compImportRegex));
-        const uiDeps = [...new Set(uiMatches.map((m) => `https://reui.io/r/${m[1].replace(/\//g, '-')}.json`))];
+        const uiDeps = [
+          ...new Set(
+            uiMatches.map(
+              (m) => `https://reui.io/r/${m[1].replace(/\//g, "-")}.json`,
+            ),
+          ),
+        ];
         const compDeps = [
           ...new Set(
             compMatches.map((m) => {
               // Remove subfolders, map e.g. data-grid/table-dnd to data-grid-table-dnd
-              const depName = m[1].replace(/\//g, '-');
+              const depName = m[1].replace(/\//g, "-");
               return `https://reui.io/r/${depName}.json`;
             }),
           ),
@@ -146,7 +170,7 @@ async function buildRegistry() {
           item.registryDependencies = registryDeps;
         } else if (allRegistryDeps.length > 0) {
           item.registryDependencies = allRegistryDeps;
-        } else if (type === 'registry:component') {
+        } else if (type === "registry:component") {
           item.registryDependencies = [];
         }
         items.push(item);
@@ -172,8 +196,13 @@ async function buildRegistry() {
         ...staticEntry,
         ...item,
         cssVars:
-          staticEntry.cssVars || item.cssVars ? { ...(staticEntry.cssVars || {}), ...(item.cssVars || {}) } : undefined,
-        css: staticEntry.css || item.css ? { ...(staticEntry.css || {}), ...(item.css || {}) } : undefined,
+          staticEntry.cssVars || item.cssVars
+            ? { ...(staticEntry.cssVars || {}), ...(item.cssVars || {}) }
+            : undefined,
+        css:
+          staticEntry.css || item.css
+            ? { ...(staticEntry.css || {}), ...(item.css || {}) }
+            : undefined,
       };
     }
     return item;

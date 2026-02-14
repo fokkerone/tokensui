@@ -2,14 +2,10 @@ import { Badge } from "@/registry/default/ui/badge/base";
 import { Button } from "@/registry/default/ui/button/base";
 import {
   Menu,
-  MenuArrow,
   MenuContent,
   MenuGroup,
   MenuGroupLabel,
   MenuItem,
-  MenuPopup,
-  MenuPortal,
-  MenuPositioner,
   MenuSeparator,
   MenuShortcut,
   MenuSubmenuRoot,

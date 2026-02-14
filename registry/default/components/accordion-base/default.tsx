@@ -1,10 +1,9 @@
 import {
   Accordion,
-  AccordionHeader,
   AccordionItem,
   AccordionPanel,
   AccordionTrigger,
-} from '@/registry/default/ui/accordion/base';
+} from "@/registry/default/ui/accordion/base";
 
 export default function Component() {
   return (
@@ -15,11 +14,15 @@ export default function Component() {
       </AccordionItem>
       <AccordionItem value="reui-2">
         <AccordionTrigger>Who benefits from ReUI?</AccordionTrigger>
-        <AccordionPanel>Developers looking to save time with pre-built CRUD solutions.</AccordionPanel>
+        <AccordionPanel>
+          Developers looking to save time with pre-built CRUD solutions.
+        </AccordionPanel>
       </AccordionItem>
       <AccordionItem value="reui-3">
         <AccordionTrigger>Why choose ReUI?</AccordionTrigger>
-        <AccordionPanel>ReUI simplifies development with plug-and-play CRUDs.</AccordionPanel>
+        <AccordionPanel>
+          ReUI simplifies development with plug-and-play CRUDs.
+        </AccordionPanel>
       </AccordionItem>
     </Accordion>
   );

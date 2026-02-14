@@ -1,38 +1,47 @@
-import fs from 'fs/promises';
-import path from 'path';
+import fs from "fs/promises";
+import path from "path";
 
 const REGISTRY = {
-  $schema: 'https://ui.shadcn.com/schema/registry.json',
-  name: 'toui',
-  homepage: 'https://toui.dev',
+  $schema: "https://ui.shadcn.com/schema/registry.json",
+  name: "toui",
+  homepage: "https://toui.dev",
   items: [],
 };
 
-const REGISTRY_URL = process.env.NEXT_PUBLIC_SHADCN_REGISTRY_URL || '@toui';
+const REGISTRY_URL = process.env.NEXT_PUBLIC_SHADCN_REGISTRY_URL || "@toui";
 
 // List of dependencies to skip from being added to the dependencies array
-const SKIP_DEPENDENCIES = ['react', 'react-dom', 'next', 'lucide-react', 'class-variance-authority'];
+const SKIP_DEPENDENCIES = [
+  "react",
+  "react-dom",
+  "next",
+  "lucide-react",
+  "class-variance-authority",
+];
 
-const REGISTRY_ROOT = path.resolve(process.cwd(), 'registry/default');
-const OUTPUT_FILE = path.resolve(process.cwd(), 'registry.json');
-const OUTPUT_PUBLIC_FILE = path.resolve(process.cwd(), 'public/r/registry.json');
+const REGISTRY_ROOT = path.resolve(process.cwd(), "registry/default");
+const OUTPUT_FILE = path.resolve(process.cwd(), "registry.json");
+const OUTPUT_PUBLIC_FILE = path.resolve(
+  process.cwd(),
+  "public/r/registry.json",
+);
 
 const FOLDER_TYPE_MAP = {
-  blocks: 'registry:block',
-  components: 'registry:component',
-  hooks: 'registry:hook',
-  lib: 'registry:lib',
-  ui: 'registry:ui',
+  blocks: "registry:block",
+  components: "registry:component",
+  hooks: "registry:hook",
+  lib: "registry:lib",
+  ui: "registry:ui",
 };
 
 const DEPENDENCIES_VERSION_MAP = {
-  cmdk: 'cmdk@1.1.1',
-  recharts: 'recharts@2.15.1',
+  cmdk: "cmdk@1.1.1",
+  recharts: "recharts@2.15.1",
 };
 
 const REGISTRY_DEPENDENCIES = {
   ui: {
-    'data-grid': [
+    "data-grid": [
       `${REGISTRY_URL}/data-grid-column-filter.json`,
       `${REGISTRY_URL}/data-grid-column-header.json`,
       `${REGISTRY_URL}/data-grid-column-visibility.json`,
@@ -46,17 +55,20 @@ const REGISTRY_DEPENDENCIES = {
   // Add other types as needed
 };
 
-async function getFilesRecursive(dir, base = '') {
+async function getFilesRecursive(dir, base = "") {
   const dirents = await fs.readdir(dir, { withFileTypes: true });
   let files = [];
   for (const dirent of dirents) {
     const res = path.join(dir, dirent.name);
     const rel = path.join(base, dirent.name);
-    console.log('{Using} registry URL:', REGISTRY_URL);
+    console.log("{Using} registry URL:", REGISTRY_URL);
 
     if (dirent.isDirectory()) {
       files = files.concat(await getFilesRecursive(res, rel));
-    } else if (dirent.isFile() && (dirent.name.endsWith('.ts') || dirent.name.endsWith('.tsx'))) {
+    } else if (
+      dirent.isFile() &&
+      (dirent.name.endsWith(".ts") || dirent.name.endsWith(".tsx"))
+    ) {
       files.push(rel);
     }
   }
@@ -66,9 +78,11 @@ async function getFilesRecursive(dir, base = '') {
 async function buildRegistry() {
   const items = [];
   // Read package.json dependencies
-  const pkgJsonPath = path.resolve(process.cwd(), 'package.json');
-  const pkgJson = JSON.parse(await fs.readFile(pkgJsonPath, 'utf8'));
-  const thirdPartyDeps = pkgJson.dependencies ? Object.keys(pkgJson.dependencies) : [];
+  const pkgJsonPath = path.resolve(process.cwd(), "package.json");
+  const pkgJson = JSON.parse(await fs.readFile(pkgJsonPath, "utf8"));
+  const thirdPartyDeps = pkgJson.dependencies
+    ? Object.keys(pkgJson.dependencies)
+    : [];
 
   // Map um UI-Komponenten und ihre CSS-Dateien zu speichern
   const uiComponentCssMap = new Map();
@@ -82,16 +96,20 @@ async function buildRegistry() {
     while ((match = importRegex.exec(content))) {
       const dep = match[1];
       // Only consider top-level packages, not relative or aliased imports
-      if (!dep.startsWith('.') && !dep.startsWith('@/')) {
+      if (!dep.startsWith(".") && !dep.startsWith("@/")) {
         // For scoped packages, keep scope/name only
-        const base = dep.startsWith('@') ? dep.split('/').slice(0, 2).join('/') : dep.split('/')[0];
+        const base = dep.startsWith("@")
+          ? dep.split("/").slice(0, 2).join("/")
+          : dep.split("/")[0];
         if (thirdPartyDeps.includes(base)) deps.add(base);
       }
     }
     while ((match = requireRegex.exec(content))) {
       const dep = match[1];
-      if (!dep.startsWith('.') && !dep.startsWith('@/')) {
-        const base = dep.startsWith('@') ? dep.split('/').slice(0, 2).join('/') : dep.split('/')[0];
+      if (!dep.startsWith(".") && !dep.startsWith("@/")) {
+        const base = dep.startsWith("@")
+          ? dep.split("/").slice(0, 2).join("/")
+          : dep.split("/")[0];
         if (thirdPartyDeps.includes(base)) deps.add(base);
       }
     }
@@ -100,37 +118,40 @@ async function buildRegistry() {
 
   for (const [folder, type] of Object.entries(FOLDER_TYPE_MAP)) {
     const absFolder = path.join(REGISTRY_ROOT, folder);
-    console.log('type:', type);
+    console.log("type:", type);
     try {
       const files = await getFilesRecursive(absFolder);
       for (const file of files) {
-        const parts = file.split(path.sep).map((p) => p.replace(/\.[^/.]+$/, ''));
+        const parts = file
+          .split(path.sep)
+          .map((p) => p.replace(/\.[^/.]+$/, ""));
 
         // Änderung 1: Wenn letzter Teil "index" ist, verwende den Ordnernamen
         let name;
-        if (type === 'registry:block') {
+        if (type === "registry:block") {
           // Für Blöcke: Wenn die Datei index heißt, verwende den Ordnernamen
-          if (parts[parts.length - 1] === 'index') {
+          if (parts[parts.length - 1] === "index") {
             // Verwende den vorherigen Teil als Name (Ordnername)
-            name = parts.length > 1 ? parts[parts.length - 2] : 'index';
+            name = parts.length > 1 ? parts[parts.length - 2] : "index";
           } else {
             name = parts[parts.length - 1];
           }
         } else {
           // Entferne "index" am Ende, wenn vorhanden
-          const filteredParts = parts[parts.length - 1] === 'index' ? parts.slice(0, -1) : parts;
-          name = filteredParts.join('-');
+          const filteredParts =
+            parts[parts.length - 1] === "index" ? parts.slice(0, -1) : parts;
+          name = filteredParts.join("-");
         }
 
-        const relPath = `registry/default/${folder}/${file.replace(/\\/g, '/')}`;
+        const relPath = `registry/default/${folder}/${file.replace(/\\/g, "/")}`;
         // Read file content and extract 3rd-party deps
 
         const absFilePath = path.join(absFolder, file);
-        let fileContent = '';
+        let fileContent = "";
         try {
-          fileContent = await fs.readFile(absFilePath, 'utf8');
+          fileContent = await fs.readFile(absFilePath, "utf8");
         } catch (err) {
-          console.log('Failed to read file:', absFilePath, err);
+          console.log("Failed to read file:", absFilePath, err);
         }
         let deps = extractThirdPartyDepsFromContent(fileContent);
         // Filter out skipped dependencies
@@ -139,16 +160,24 @@ async function buildRegistry() {
         // console.log(`[DEBUG] Detected dependencies:`, deps);
         // console.log(`[ENVNECNVENV]- ENV`, REGISTRY_URL);
         // Scan for registry UI and component imports
-        const uiImportRegex = /['"]@\/registry\/default\/ui\/([\w\/-]+)(?:\/(?:index|base|radix))?['"]/g;
-        const compImportRegex = /['"]@\/registry\/default\/components\/([\w\/-]+)(?:\.tsx)?['"]/g;
+        const uiImportRegex =
+          /['"]@\/registry\/default\/ui\/([\w/-]+)(?:\/(?:index|base|radix))?['"]/g;
+        const compImportRegex =
+          /['"]@\/registry\/default\/components\/([\w/-]+)(?:\.tsx)?['"]/g;
         const uiMatches = Array.from(fileContent.matchAll(uiImportRegex));
         const compMatches = Array.from(fileContent.matchAll(compImportRegex));
-        const uiDeps = [...new Set(uiMatches.map((m) => `${REGISTRY_URL}/${m[1].replace(/\//g, '-')}.json`))];
+        const uiDeps = [
+          ...new Set(
+            uiMatches.map(
+              (m) => `${REGISTRY_URL}/${m[1].replace(/\//g, "-")}.json`,
+            ),
+          ),
+        ];
         const compDeps = [
           ...new Set(
             compMatches.map((m) => {
               // Remove subfolders, map e.g. data-grid/table-dnd to data-grid-table-dnd
-              const depName = m[1].replace(/\//g, '-');
+              const depName = m[1].replace(/\//g, "-");
               return `${REGISTRY_URL}/${depName}.json`;
             }),
           ),
@@ -157,19 +186,19 @@ async function buildRegistry() {
         const allRegistryDeps = [...new Set([...uiDeps, ...compDeps])];
 
         // Berechne das target für die Hauptdatei basierend auf dem Ordnertyp
-        let mainFileTarget = '';
-        const fileDir = path.dirname(file);
-        const fileName = path.basename(file);
+        let mainFileTarget = "";
+        // const fileDir = path.dirname(file);
+        // const fileName = path.basename(file);
 
-        if (folder === 'ui') {
+        if (folder === "ui") {
           // Für UI-Komponenten: components/ui/{component-name}/{file}
           // Extrahiere den Komponentennamen (erster Ordner im Pfad)
-          const componentName = parts[0];
+          // const componentName = parts[0];
           // Erstelle den vollständigen Pfad relativ zum components/ui Ordner
-          mainFileTarget = `components/ui/${file.replace(/\\/g, '/')}`;
-        } else if (folder === 'blocks') {
+          mainFileTarget = `components/ui/${file.replace(/\\/g, "/")}`;
+        } else if (folder === "blocks") {
           // Für Blöcke: components/blocks/{block-name}/{file}
-          mainFileTarget = `components/blocks/${file.replace(/\\/g, '/')}`;
+          mainFileTarget = `components/blocks/${file.replace(/\\/g, "/")}`;
         }
         // Für andere Ordner (components, hooks, lib) kein target (leerer String)
 
@@ -188,7 +217,8 @@ async function buildRegistry() {
 
         // Änderung 2 & 3: Suche nach module.css Dateien im gleichen Ordner
         // Prüfe auf .module.css Import im Code
-        const cssImportRegex = /import\s+\w+\s+from\s+['"]\.\/([^'"]+\.module\.css)['"]/g;
+        const cssImportRegex =
+          /import\s+\w+\s+from\s+['"]\.\/([^'"]+\.module\.css)['"]/g;
         const cssMatches = Array.from(fileContent.matchAll(cssImportRegex));
 
         // Global für ALLE Ordner (ui, components, blocks, etc.)
@@ -199,18 +229,22 @@ async function buildRegistry() {
           for (const match of cssMatches) {
             const cssFileName = match[1];
             const cssAbsPath = path.join(absFolder, fileDir, cssFileName);
-            const cssRelPath = `registry/default/${folder}/${fileDir}/${cssFileName}`.replace(/\\/g, '/');
+            const cssRelPath =
+              `registry/default/${folder}/${fileDir}/${cssFileName}`.replace(
+                /\\/g,
+                "/",
+              );
 
             // Überprüfe, ob die CSS-Datei existiert
             try {
               await fs.access(cssAbsPath);
 
               // Berechne das target basierend auf dem Ordnertyp
-              let cssTarget = '';
-              if (folder === 'ui') {
+              let cssTarget = "";
+              if (folder === "ui") {
                 // Für UI-Komponenten: components/ui/{component-name}/{file}
                 cssTarget = `components/ui/${fileDir}/${cssFileName}`;
-              } else if (folder === 'blocks') {
+              } else if (folder === "blocks") {
                 // Für Blöcke: components/blocks/{block-name}/{file}
                 cssTarget = `components/blocks/${fileDir}/${cssFileName}`;
               } else {
@@ -220,19 +254,21 @@ async function buildRegistry() {
 
               item.files.push({
                 path: cssRelPath,
-                type: 'registry:ui',
+                type: "registry:ui",
                 target: cssTarget,
               });
-              console.log(`[DEBUG] CSS file added: ${cssRelPath} -> type: registry:ui, target: ${cssTarget}`);
+              console.log(
+                `[DEBUG] CSS file added: ${cssRelPath} -> type: registry:ui, target: ${cssTarget}`,
+              );
             } catch (err) {
-              console.log(`[DEBUG] CSS file not found: ${cssAbsPath}`);
+              console.log(`[DEBUG] CSS file not found: ${cssAbsPath} ${err}`);
             }
           }
         }
 
         // Speichere CSS-Dateien für UI-Komponenten in der Map
-        if (folder === 'ui' && cssMatches.length > 0) {
-          const cssFiles = item.files.filter((f) => f.path.endsWith('.css'));
+        if (folder === "ui" && cssMatches.length > 0) {
+          const cssFiles = item.files.filter((f) => f.path.endsWith(".css"));
           if (cssFiles.length > 0) {
             uiComponentCssMap.set(name, cssFiles);
             console.log(
@@ -248,16 +284,19 @@ async function buildRegistry() {
           item.registryDependencies = registryDeps;
         } else if (allRegistryDeps.length > 0) {
           item.registryDependencies = allRegistryDeps;
-        } else if (type === 'registry:component') {
+        } else if (type === "registry:component") {
           item.registryDependencies = [];
         }
 
         // Für Blöcke: Durchsuche auch Unterordner nach zusätzlichen Dateien und UI-Imports
-        if (folder === 'blocks') {
+        if (folder === "blocks") {
           const blockDir = path.join(absFolder, path.dirname(file));
           try {
             // Finde alle .tsx/.ts Dateien im Block-Ordner und Unterordnern
-            const blockFiles = await getFilesRecursive(blockDir, path.dirname(file));
+            const blockFiles = await getFilesRecursive(
+              blockDir,
+              path.dirname(file),
+            );
 
             // Sammle alle UI-Dependencies aus allen Dateien
             const allBlockUiDeps = new Set();
@@ -265,29 +304,36 @@ async function buildRegistry() {
             for (const blockFile of blockFiles) {
               try {
                 const blockFilePath = path.join(absFolder, blockFile);
-                const blockFileContent = await fs.readFile(blockFilePath, 'utf8');
-                const uiMatches = Array.from(blockFileContent.matchAll(uiImportRegex));
+                const blockFileContent = await fs.readFile(
+                  blockFilePath,
+                  "utf8",
+                );
+                const uiMatches = Array.from(
+                  blockFileContent.matchAll(uiImportRegex),
+                );
 
                 uiMatches.forEach((m) => {
-                  const depName = m[1].replace(/\//g, '-');
+                  const depName = m[1].replace(/\//g, "-");
                   allBlockUiDeps.add(`${REGISTRY_URL}/${depName}.json`);
                 });
               } catch (err) {
-                // Ignoriere Dateifehler
+                console.error(`[DEBUG] Error reading block file: ${err}`);
               }
             }
 
             // Füge die gefundenen UI-Dependencies hinzu
             if (allBlockUiDeps.size > 0) {
               const existingDeps = item.registryDependencies || [];
-              item.registryDependencies = [...new Set([...existingDeps, ...Array.from(allBlockUiDeps)])];
+              item.registryDependencies = [
+                ...new Set([...existingDeps, ...Array.from(allBlockUiDeps)]),
+              ];
               console.log(
                 `[DEBUG] Block "${name}" has ${allBlockUiDeps.size} UI dependencies:`,
                 Array.from(allBlockUiDeps),
               );
             }
           } catch (err) {
-            // Kein Problem, wenn der Ordner nicht existiert
+            console.error(`[DEBUG] Error reading block files: ${err}`);
           }
         }
 
@@ -300,7 +346,9 @@ async function buildRegistry() {
   }
 
   // Zweiter Durchlauf: Füge CSS-Dateien von importierten UI-Komponenten hinzu
-  console.log('[DEBUG] Second pass: Adding CSS files from imported UI components...');
+  console.log(
+    "[DEBUG] Second pass: Adding CSS files from imported UI components...",
+  );
   for (const item of items) {
     // Prüfe auf UI-Imports in dieser Komponente
     const uiImportRegex = /['"]@\/registry\/default\/ui\/([\w-]+)['"]/g;
@@ -310,29 +358,37 @@ async function buildRegistry() {
     if (mainFile && mainFile.path) {
       try {
         const absPath = path.join(process.cwd(), mainFile.path);
-        const content = await fs.readFile(absPath, 'utf8');
+        const content = await fs.readFile(absPath, "utf8");
         const uiMatches = Array.from(content.matchAll(uiImportRegex));
 
         if (uiMatches.length > 0) {
           const importedUiComponents = [...new Set(uiMatches.map((m) => m[1]))];
-          console.log(`[DEBUG] Component "${item.name}" imports UI components:`, importedUiComponents);
+          console.log(
+            `[DEBUG] Component "${item.name}" imports UI components:`,
+            importedUiComponents,
+          );
 
           for (const uiCompName of importedUiComponents) {
             const cssFiles = uiComponentCssMap.get(uiCompName);
             if (cssFiles && cssFiles.length > 0) {
               // Füge CSS-Dateien hinzu, wenn sie noch nicht vorhanden sind
               for (const cssFile of cssFiles) {
-                const alreadyExists = item.files.some((f) => f.path === cssFile.path);
+                const alreadyExists = item.files.some(
+                  (f) => f.path === cssFile.path,
+                );
                 if (!alreadyExists) {
                   item.files.push(cssFile);
-                  console.log(`[DEBUG] Added CSS from "${uiCompName}" to "${item.name}":`, cssFile.path);
+                  console.log(
+                    `[DEBUG] Added CSS from "${uiCompName}" to "${item.name}":`,
+                    cssFile.path,
+                  );
                 }
               }
             }
           }
         }
       } catch (err) {
-        // Fehler beim Lesen ignorieren
+        console.error(`[DEBUG] Error reading file: ${err}`);
       }
     }
   }
@@ -352,8 +408,13 @@ async function buildRegistry() {
         ...staticEntry,
         ...item,
         cssVars:
-          staticEntry.cssVars || item.cssVars ? { ...(staticEntry.cssVars || {}), ...(item.cssVars || {}) } : undefined,
-        css: staticEntry.css || item.css ? { ...(staticEntry.css || {}), ...(item.css || {}) } : undefined,
+          staticEntry.cssVars || item.cssVars
+            ? { ...(staticEntry.cssVars || {}), ...(item.cssVars || {}) }
+            : undefined,
+        css:
+          staticEntry.css || item.css
+            ? { ...(staticEntry.css || {}), ...(item.css || {}) }
+            : undefined,
       };
     }
     return item;

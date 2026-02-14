@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { cn } from '@/registry/default/lib/utils';
-import { Badge } from '@/registry/default/ui/badge';
-import { siteConfig } from '@/config/site';
-import { type SitemapConfig } from '@/config/sitemap';
-import { SidebarNavItem } from '@/config/types';
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { cn } from "@/registry/default/lib/utils";
+import { Badge } from "@/registry/default/ui/badge/base";
+import { siteConfig } from "@/config/site";
+import { type SitemapConfig } from "@/config/sitemap";
+import { SidebarNavItem } from "@/config/types";
 
 export interface DocsSidebarNavProps {
   config: SitemapConfig;
@@ -20,9 +20,13 @@ export function DocsSidebarNav({ config }: DocsSidebarNavProps) {
   return items.length ? (
     <div className="w-full">
       {items.map((item, index) => (
-        <div key={index} className={cn('pb-4')}>
-          <h4 className="mb-0 rounded-md px-0 pt-2 pb-2 text-sm font-semibold">{item.title}</h4>
-          {item?.items?.length && <DocsSidebarNavItems items={item.items} pathname={pathname} />}
+        <div key={index} className={cn("pb-4")}>
+          <h4 className="mb-0 rounded-md px-0 pt-2 pb-2 text-sm font-semibold">
+            {item.title}
+          </h4>
+          {item?.items?.length && (
+            <DocsSidebarNavItems items={item.items} pathname={pathname} />
+          )}
         </div>
       ))}
     </div>
@@ -34,7 +38,10 @@ interface DocsSidebarNavItemsProps {
   pathname: string | null;
 }
 
-export function DocsSidebarNavItems({ items, pathname }: DocsSidebarNavItemsProps) {
+export function DocsSidebarNavItems({
+  items,
+  pathname,
+}: DocsSidebarNavItemsProps) {
   return items?.length ? (
     <div className="grid grid-flow-row auto-rows-max gap-0.5 text-sm">
       {items.map((item, index) =>
@@ -43,12 +50,12 @@ export function DocsSidebarNavItems({ items, pathname }: DocsSidebarNavItemsProp
             key={index}
             href={item.href}
             className={cn(
-              'relative transition-colors group flex w-full items-center justify-between px-0 gap-2 py-1 font-normal text-foreground hover:text-text-primary',
-              item.disabled && 'cursor-not-allowed opacity-60',
-              pathname === item.href && 'text-primary font-semibold',
+              "relative transition-colors group flex w-full items-center justify-between px-0 gap-2 py-1 font-normal text-foreground hover:text-text-primary",
+              item.disabled && "cursor-not-allowed opacity-60",
+              pathname === item.href && "text-primary font-semibold",
             )}
-            target={item.external ? '_blank' : ''}
-            rel={item.external ? 'noreferrer' : ''}
+            target={item.external ? "_blank" : ""}
+            rel={item.external ? "noreferrer" : ""}
           >
             {item.title}
             {item.label && (
@@ -86,8 +93,8 @@ export function DocsSidebarNavItems({ items, pathname }: DocsSidebarNavItemsProp
           <span
             key={index}
             className={cn(
-              'flex w-full cursor-not-allowed items-center justify-between rounded-md p-2 text-muted-foreground hover:underline',
-              item.disabled && 'cursor-not-allowed opacity-60',
+              "flex w-full cursor-not-allowed items-center justify-between rounded-md p-2 text-muted-foreground hover:underline",
+              item.disabled && "cursor-not-allowed opacity-60",
             )}
           >
             {item.title}

@@ -1,4 +1,4 @@
-import { Badge } from "@/registry/default/ui/badge";
+import { Badge } from "@/registry/default/ui/badge/radix";
 import { Card, CardContent } from "@/registry/default/ui/card/radix";
 import { ArrowUpRight, TrendingDown, UserPlus } from "lucide-react";
 

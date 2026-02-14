@@ -19,7 +19,6 @@ import {
   Settings,
   Share2,
   ShieldCheck,
-  Trash,
   TriangleAlert,
 } from "lucide-react";
 import { cn } from "@/lib/utils";

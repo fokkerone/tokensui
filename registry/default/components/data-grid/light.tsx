@@ -6,7 +6,7 @@ import {
   AvatarImage,
   AvatarStatus,
 } from "@/registry/default/ui/avatar/radix";
-import { Badge } from "@/registry/default/ui/badge";
+import { Badge } from "@/registry/default/ui/badge/radix";
 import { DataGrid, DataGridContainer } from "@/registry/default/ui/data-grid";
 import { DataGridPagination } from "@/registry/default/ui/data-grid-pagination";
 import { DataGridTable } from "@/registry/default/ui/data-grid-table";
