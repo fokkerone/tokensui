@@ -4,7 +4,7 @@ import {
   AlertDescription,
   AlertIcon,
   AlertTitle,
-} from "@/registry/default/ui/alert";
+} from "@/registry/default/ui/alert/radix";
 import { Button } from "@/registry/default/ui/button/radix";
 import { RiAlertFill } from "@remixicon/react";
 
@@ -45,7 +45,7 @@ export default function AlertDemo() {
               two-line message for better visual clarity.
             </p>
             <div className="space-x-3.5">
-              <Button variant="default" size="md">
+              <Button variant="destructive" size="md">
                 Upgrade
               </Button>
               <Button variant="link" size="md">

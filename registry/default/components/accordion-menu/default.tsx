@@ -8,7 +8,11 @@ import {
   AccordionMenuLabel,
   AccordionMenuSeparator,
 } from "@/registry/default/ui/accordion-menu";
-import { Alert, AlertIcon, AlertTitle } from "@/registry/default/ui/alert";
+import {
+  Alert,
+  AlertIcon,
+  AlertTitle,
+} from "@/registry/default/ui/alert/radix";
 import { Badge } from "@/registry/default/ui/badge/radix";
 import { RiCheckboxCircleFill } from "@remixicon/react";
 import { HelpCircle, Info, Mail, Settings, User } from "lucide-react";

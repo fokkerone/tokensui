@@ -30,18 +30,23 @@ export default function CollapsibleDemo() {
 
   const stats: StatItem[] = [
     {
-      label: "Added to Cart",
-      value: 3842,
-      change: "+1.8%",
+      label: "Create CVA Variants",
+      value: 142,
+      change: "+32.8%",
       changeType: "increase",
     },
     {
-      label: "Reached Checkout",
-      value: 1256,
+      label: "inital Components",
+      value: 156,
       change: "-1.2%",
       changeType: "decrease",
     },
-    { label: "Purchased", value: 649, change: "+2.4%", changeType: "increase" },
+    {
+      label: "Purchases",
+      value: 649,
+      change: "+12.4%",
+      changeType: "increase",
+    },
   ];
 
   return (
@@ -50,11 +55,11 @@ export default function CollapsibleDemo() {
         <CardHeader className="h-auto py-4">
           <CardHeading>
             <div className="text-muted-foreground font-medium text-sm">
-              Conversion Rate
+              Completness Unified UI
             </div>
             <div className="flex items-center gap-1.5">
               <span className="text-foreground font-semibold text-xl">
-                29.9%
+                39.92%
               </span>
               <Badge
                 variant="primary"
@@ -62,14 +67,14 @@ export default function CollapsibleDemo() {
                 size="sm"
                 shape="circle"
               >
-                +4,5%
+                +23,5%
               </Badge>
             </div>
           </CardHeading>
           <CardToolbar>
             <CollapsibleTrigger asChild>
               <Button variant="outline" size="sm" className="">
-                Details
+                Base UI
                 {isOpen ? <ChevronUp /> : <ChevronDown />}
               </Button>
             </CollapsibleTrigger>

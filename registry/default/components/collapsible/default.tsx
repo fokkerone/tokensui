@@ -13,12 +13,16 @@ export default function CollapsibleDemo() {
 
   return (
     <div className="w-[500px] text-foreground text-sm rounded-lg border border-border p-4">
-      ReUI is a open-source collection of UI components and animated effects
-      built with React, Typescript, Tailwind CSS, and Motion
+      Token UI components are built with accessibility in mind. They follow the
+      WAI-ARIA design patterns and are keyboard navigable. They are also
+      compatible with screen readers.
       <Collapsible open={isOpen} onOpenChange={setIsOpen}>
         <CollapsibleContent>
-          Pairs beautifully with shadcn/ui. Save time and build your next
-          project faster.
+          Tokens are the visual design atoms of the design system —
+          specifically, they are named entities that store visual design
+          attributes. They can be used as a single source of truth to ensure
+          consistent design across different platforms and devices. Tokens can
+          represent colors, typography, spacing, shadows, and more.
         </CollapsibleContent>
 
         <div className="text-end">

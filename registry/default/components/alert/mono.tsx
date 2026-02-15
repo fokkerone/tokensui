@@ -3,7 +3,7 @@ import {
   AlertIcon,
   AlertTitle,
   AlertToolbar,
-} from "@/registry/default/ui/alert";
+} from "@/registry/default/ui/alert/radix";
 import { Button } from "@/registry/default/ui/button/radix";
 import {
   RiCheckboxCircleFill,

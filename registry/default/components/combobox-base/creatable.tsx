@@ -14,7 +14,7 @@ import {
   ComboboxItemIndicator,
   ComboboxList,
   ComboboxValue,
-} from "@/registry/default/ui/base-combobox";
+} from "@/registry/default/ui/combobox/base";
 import {
   Dialog,
   DialogClose,

@@ -1,0 +1,70 @@
+---
+title: Aspect Ratio 
+description: A component that maintains a consistent aspect ratio for its content, useful for responsive designs and media elements.
+component: true
+---
+
+<ExamplePreview path="aspect-ratio/default" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+  <CliCommands name="accordion" />
+</TabsContent>
+
+<TabsContent value="manual">    
+<Steps>
+<Step>
+Install the following dependencies:
+
+```bash
+npm i radix-ui
+```
+
+</Step>
+
+<Step>
+Copy and paste the following code into your project’s `components/ui/accordion.tsx` file.
+
+<ComponentPreview name="accordion" />
+
+</Step>
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Examples
+
+
+
+## API Reference
+
+### Accordion
+
+This component is based on the [Radix UI Accordion](https://www.radix-ui.com/primitives/docs/components/accordion#root) primitive and includes the following custom props:
+
+| **Prop**                                                                                    | **Type**                                                              | **Default** |
+| ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ----------- |
+| `variant` <PopoverInfo>Determines the visual style of the accordion.</PopoverInfo>          | ~enum~ <PopoverInfo> "default" \| "outline" \| "solid" </PopoverInfo> | ~default~   |
+| `indicator` <PopoverInfo>Specifies the indicator type to display on triggers.</PopoverInfo> | ~enum~ <PopoverInfo> "arrow" \| "plus" \| "none" </PopoverInfo>       | ~arrow~     |
+
+### AccordionTrigger
+
+This component is based on the [Accordion.Trigger](https://www.radix-ui.com/primitives/docs/components/accordion#trigger) primitive and includes the following custom props:
+
+| **Prop**                                                                             | **Type**                                                        | **Default** |
+| ------------------------------------------------------------------------------------ | --------------------------------------------------------------- | ----------- |
+| `indicator` <PopoverInfo>Specifies the indicator type for the trigger.</PopoverInfo> | ~enum~ <PopoverInfo> "arrow" \| "plus" \| "none" </PopoverInfo> | ~arrow~     |
+
+## Credits
+
+- Built with [Radix UI Accordion](https://www.radix-ui.com/primitives/docs/components/accordion).

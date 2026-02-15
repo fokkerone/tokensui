@@ -1,10 +1,14 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { Alert, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';
-import { Rating } from '@/registry/default/ui/rating';
-import { CircleAlert } from 'lucide-react';
-import { toast } from 'sonner';
+import { useState } from "react";
+import {
+  Alert,
+  AlertIcon,
+  AlertTitle,
+} from "@/registry/default/ui/alert/radix";
+import { Rating } from "@/registry/default/ui/rating";
+import { CircleAlert } from "lucide-react";
+import { toast } from "sonner";
 
 export default function RatingEditableDemo() {
   const [productRating, setProductRating] = useState(0);
@@ -13,7 +17,12 @@ export default function RatingEditableDemo() {
 
     toast.custom(
       (t) => (
-        <Alert variant="success" icon="success" close={true} onClose={() => toast.dismiss(t)}>
+        <Alert
+          variant="success"
+          icon="success"
+          close={true}
+          onClose={() => toast.dismiss(t)}
+        >
           <AlertIcon>
             <CircleAlert />
           </AlertIcon>
@@ -30,7 +39,12 @@ export default function RatingEditableDemo() {
 
   return (
     <div className="space-y-8">
-      <Rating rating={productRating} editable={true} onRatingChange={handleRatingChange} showValue={true} />
+      <Rating
+        rating={productRating}
+        editable={true}
+        onRatingChange={handleRatingChange}
+        showValue={true}
+      />
     </div>
   );
 }

@@ -11,7 +11,7 @@ import {
   AlertDescription,
   AlertIcon,
   AlertTitle,
-} from "@/registry/default/ui/alert";
+} from "@/registry/default/ui/alert/radix";
 import { Button } from "@/registry/default/ui/button/radix";
 import { TriangleAlert, User, X } from "lucide-react";
 import { cn } from "@/lib/utils";

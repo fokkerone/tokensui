@@ -14,7 +14,7 @@ import {
   AlertDescription,
   AlertIcon,
   AlertTitle,
-} from "@/registry/default/ui/alert";
+} from "@/registry/default/ui/alert/radix";
 import {
   Tabs,
   TabsContent,

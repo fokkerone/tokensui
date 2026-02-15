@@ -8,7 +8,7 @@ import {
   Collapsible,
   CollapsiblePanel,
   CollapsibleTrigger,
-} from "@/registry/default/ui/base-collapsible";
+} from "@/registry/default/ui/collapsible/base";
 import { Card, CardContent, CardHeader } from "@/registry/default/ui/card/base";
 import { ArrowDown, ArrowUp, ChevronDown, ChevronUp } from "lucide-react";
 
@@ -43,10 +43,12 @@ export default function CollapsibleDemo() {
       <Collapsible open={isOpen} onOpenChange={setIsOpen}>
         <CardHeader className="h-auto py-4">
           <div className="text-muted-foreground font-medium text-sm">
-            Conversion Rate
+            UI Unification
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="text-foreground font-semibold text-xl">29.9%</span>
+            <span className="text-foreground font-semibold text-xl">
+              129.9%
+            </span>
             <Badge
               variant="primary"
               appearance="outline"

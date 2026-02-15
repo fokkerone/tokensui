@@ -7,7 +7,7 @@ import {
   AlertDescription,
   AlertIcon,
   AlertTitle,
-} from "@/registry/default/ui/alert";
+} from "@/registry/default/ui/alert/radix";
 import { Button } from "@/registry/default/ui/button/radix";
 import { Card, CardContent } from "@/registry/default/ui/card/radix";
 import { Progress } from "@/registry/default/ui/progress";

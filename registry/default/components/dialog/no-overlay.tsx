@@ -1,5 +1,9 @@
 import { useState } from "react";
-import { Alert, AlertIcon, AlertTitle } from "@/registry/default/ui/alert";
+import {
+  Alert,
+  AlertIcon,
+  AlertTitle,
+} from "@/registry/default/ui/alert/radix";
 import { Button } from "@/registry/default/ui/button/radix";
 import {
   Dialog,

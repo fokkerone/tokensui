@@ -3,53 +3,32 @@
 import * as React from "react";
 import {
   Combobox,
-  ComboboxClear,
   ComboboxContent,
-  ComboboxControl,
   ComboboxEmpty,
-  ComboboxIcon,
   ComboboxInput,
   ComboboxItem,
-  ComboboxItemIndicator,
   ComboboxList,
-  ComboboxValue,
-} from "@/registry/default/ui/base-combobox";
-import { Label } from "@/registry/default/ui/label/base";
+} from "@/registry/default/ui/combobox/base";
 
 export default function ComboboxDemo() {
-  const id = React.useId();
-
   return (
-    <div className="max-w-xs w-full">
-      <Combobox items={fruits}>
-        <div className="flex flex-col gap-2">
-          <Label htmlFor={id}>Choose a fruit</Label>
-          <ComboboxControl>
-            <ComboboxValue>
-              <ComboboxInput placeholder="e.g. Apple" id={id} />
-            </ComboboxValue>
-            <ComboboxClear />
-            <ComboboxIcon />
-          </ComboboxControl>
-        </div>
-
-        <ComboboxContent>
-          <ComboboxEmpty>No fruits found.</ComboboxEmpty>
-          <ComboboxList>
-            {(item: string) => (
-              <ComboboxItem key={item} value={item}>
-                <ComboboxItemIndicator />
-                {item}
-              </ComboboxItem>
-            )}
-          </ComboboxList>
-        </ComboboxContent>
-      </Combobox>
-    </div>
+    <Combobox items={frameworks}>
+      <ComboboxInput placeholder="Select a framework" />
+      <ComboboxContent>
+        <ComboboxEmpty>No items found.</ComboboxEmpty>
+        <ComboboxList>
+          {(item) => (
+            <ComboboxItem key={item} value={item}>
+              {item}
+            </ComboboxItem>
+          )}
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
   );
 }
 
-const fruits = [
+const frameworks = [
   "Apple",
   "Banana",
   "Orange",

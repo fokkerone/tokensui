@@ -20,7 +20,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/registry/default/ui/card/radix";
-import { Checkbox } from "@/registry/default/ui/checkbox";
+import { Checkbox } from "@/registry/default/ui/checkbox/radix";
 import {
   Field,
   FieldContent,

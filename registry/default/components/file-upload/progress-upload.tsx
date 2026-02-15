@@ -14,7 +14,7 @@ import {
   AlertIcon,
   AlertTitle,
   AlertToolbar,
-} from "@/registry/default/ui/alert";
+} from "@/registry/default/ui/alert/radix";
 import { Badge } from "@/registry/default/ui/badge/radix";
 import { Button } from "@/registry/default/ui/button/radix";
 import { Progress } from "@/registry/default/ui/progress";

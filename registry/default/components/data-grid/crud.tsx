@@ -1,6 +1,10 @@
 import { useMemo, useState } from "react";
 import { useCopyToClipboard } from "@/registry/default/hooks/use-copy-to-clipboard";
-import { Alert, AlertIcon, AlertTitle } from "@/registry/default/ui/alert";
+import {
+  Alert,
+  AlertIcon,
+  AlertTitle,
+} from "@/registry/default/ui/alert/radix";
 import {
   Avatar,
   AvatarFallback,
@@ -16,7 +20,7 @@ import {
   CardTable,
   CardToolbar,
 } from "@/registry/default/ui/card/radix";
-import { Checkbox } from "@/registry/default/ui/checkbox";
+import { Checkbox } from "@/registry/default/ui/checkbox/radix";
 import { DataGrid } from "@/registry/default/ui/data-grid";
 import { DataGridColumnHeader } from "@/registry/default/ui/data-grid-column-header";
 import { DataGridPagination } from "@/registry/default/ui/data-grid-pagination";
