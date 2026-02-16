@@ -1,7 +1,11 @@
-'use client';
+"use client";
 
-import { Alert, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';
-import { Button } from '@/registry/default/ui/button';
+import {
+  Alert,
+  AlertIcon,
+  AlertTitle,
+} from "@/registry/default/ui/alert/radix";
+import { Button } from "@/registry/default/ui/button/base";
 import {
   Form,
   FormControl,
@@ -10,26 +14,26 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/registry/default/ui/form';
-import { Textarea } from '@/registry/default/ui/textarea';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { RiCheckboxCircleFill } from '@remixicon/react';
-import { useForm } from 'react-hook-form';
-import { toast } from 'sonner';
-import { z } from 'zod';
+} from "@/registry/default/ui/form";
+import { Textarea } from "@/registry/default/ui/textarea/radix";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { RiCheckboxCircleFill } from "@remixicon/react";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
+import { z } from "zod";
 
 export default function TextareaDemo() {
   // Validation schema
   const FormSchema = z.object({
     message: z
       .string()
-      .min(10, 'Message must be at least 10 characters long.')
-      .max(500, 'Message cannot exceed 500 characters.'),
+      .min(10, "Message must be at least 10 characters long.")
+      .max(500, "Message cannot exceed 500 characters."),
   });
 
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
-    defaultValues: { message: '' },
+    defaultValues: { message: "" },
   });
 
   function onSubmit() {
@@ -45,7 +49,10 @@ export default function TextareaDemo() {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="w-full max-w-md space-y-6">
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        className="w-full max-w-md space-y-6"
+      >
         {/* Textarea Field */}
         <FormField
           control={form.control}
@@ -56,7 +63,9 @@ export default function TextareaDemo() {
               <FormControl>
                 <Textarea placeholder="Type your message here..." {...field} />
               </FormControl>
-              <FormDescription>Share your thoughts or feedback between 10 to 500 characters.</FormDescription>
+              <FormDescription>
+                Share your thoughts or feedback between 10 to 500 characters.
+              </FormDescription>
               <FormMessage />
             </FormItem>
           )}

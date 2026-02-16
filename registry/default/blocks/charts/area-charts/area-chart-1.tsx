@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { Card, CardContent } from '@/registry/default/ui/card';
-import { CircleDollarSign, TrendingUp, UserPlus } from 'lucide-react';
-import { Area, AreaChart, ResponsiveContainer, Tooltip } from 'recharts';
+import React from "react";
+import { Card, CardContent } from "@/registry/default/ui/card/radix";
+import { CircleDollarSign, TrendingUp, UserPlus } from "lucide-react";
+import { Area, AreaChart, ResponsiveContainer, Tooltip } from "recharts";
 
 // Business Case 1: SaaS Revenue Tracking
 const revenueData = [
@@ -66,34 +66,34 @@ const activeUsersData = [
 // Use custom or Tailwind standard colors: https://tailwindcss.com/docs/colors
 const businessCards = [
   {
-    title: 'Revenue',
-    period: 'Last 28 days',
-    value: '6.238$',
-    timestamp: '',
+    title: "Revenue",
+    period: "Last 28 days",
+    value: "6.238$",
+    timestamp: "",
     data: revenueData,
-    color: 'var(--color-emerald-500)',
+    color: "var(--color-emerald-500)",
     icon: CircleDollarSign,
-    gradientId: 'revenueGradient',
+    gradientId: "revenueGradient",
   },
   {
-    title: 'New Customers',
-    period: 'Last 28 days',
-    value: '6.202',
-    timestamp: '3h ago',
+    title: "New Customers",
+    period: "Last 28 days",
+    value: "6.202",
+    timestamp: "3h ago",
     data: customersData,
-    color: 'var(--color-blue-500)',
+    color: "var(--color-blue-500)",
     icon: UserPlus,
-    gradientId: 'customersGradient',
+    gradientId: "customersGradient",
   },
   {
-    title: 'Active Users',
-    period: 'Last 28 days',
-    value: '18.945',
-    timestamp: '1h ago',
+    title: "Active Users",
+    period: "Last 28 days",
+    value: "18.945",
+    timestamp: "1h ago",
     data: activeUsersData,
-    color: 'var(--color-violet-500)',
+    color: "var(--color-violet-500)",
     icon: TrendingUp,
-    gradientId: 'usersGradient',
+    gradientId: "usersGradient",
   },
 ];
 
@@ -111,17 +111,23 @@ export default function AreaChart1() {
                   {/* Header with icon and title */}
                   <div className="flex items-center gap-2">
                     <Icon className="size-5" style={{ color: card.color }} />
-                    <span className="text-base font-semibold">{card.title}</span>
+                    <span className="text-base font-semibold">
+                      {card.title}
+                    </span>
                   </div>
 
                   <div className="flex items-end gap-2.5 justify-between">
                     {/* Details */}
                     <div className="flex flex-col gap-1">
                       {/* Period */}
-                      <div className="text-sm text-muted-foreground whitespace-nowrap">{card.period}</div>
+                      <div className="text-sm text-muted-foreground whitespace-nowrap">
+                        {card.period}
+                      </div>
 
                       {/* Value */}
-                      <div className="text-3xl font-bold text-foreground tracking-tight">{card.value}</div>
+                      <div className="text-3xl font-bold text-foreground tracking-tight">
+                        {card.value}
+                      </div>
                     </div>
 
                     {/* Chart */}
@@ -137,24 +143,53 @@ export default function AreaChart1() {
                           }}
                         >
                           <defs>
-                            <linearGradient id={card.gradientId} x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="0%" stopColor={card.color} stopOpacity={0.3} />
-                              <stop offset="100%" stopColor={card.color} stopOpacity={0.05} />
+                            <linearGradient
+                              id={card.gradientId}
+                              x1="0"
+                              y1="0"
+                              x2="0"
+                              y2="1"
+                            >
+                              <stop
+                                offset="0%"
+                                stopColor={card.color}
+                                stopOpacity={0.3}
+                              />
+                              <stop
+                                offset="100%"
+                                stopColor={card.color}
+                                stopOpacity={0.05}
+                              />
                             </linearGradient>
-                            <filter id={`dotShadow${i}`} x="-50%" y="-50%" width="200%" height="200%">
-                              <feDropShadow dx="2" dy="2" stdDeviation="3" floodColor="rgba(0,0,0,0.5)" />
+                            <filter
+                              id={`dotShadow${i}`}
+                              x="-50%"
+                              y="-50%"
+                              width="200%"
+                              height="200%"
+                            >
+                              <feDropShadow
+                                dx="2"
+                                dy="2"
+                                stdDeviation="3"
+                                floodColor="rgba(0,0,0,0.5)"
+                              />
                             </filter>
                           </defs>
 
                           <Tooltip
-                            cursor={{ stroke: card.color, strokeWidth: 1, strokeDasharray: '2 2' }}
+                            cursor={{
+                              stroke: card.color,
+                              strokeWidth: 1,
+                              strokeDasharray: "2 2",
+                            }}
                             content={({ active, payload }) => {
                               if (active && payload && payload.length) {
                                 const value = payload[0].value as number;
                                 const formatValue = (val: number) => {
-                                  if (card.title === 'Revenue') {
+                                  if (card.title === "Revenue") {
                                     return `${(val / 1000).toFixed(1)}k US$`;
-                                  } else if (card.title === 'New Customers') {
+                                  } else if (card.title === "New Customers") {
                                     return `${(val / 1000).toFixed(1)}k`;
                                   } else {
                                     return `${(val / 1000).toFixed(1)}k`;
@@ -163,7 +198,9 @@ export default function AreaChart1() {
 
                                 return (
                                   <div className="bg-background/95 backdrop-blur-sm border border-border shadow-lg rounded-lg p-2 pointer-events-none">
-                                    <p className="text-sm font-semibold text-foreground">{formatValue(value)}</p>
+                                    <p className="text-sm font-semibold text-foreground">
+                                      {formatValue(value)}
+                                    </p>
                                   </div>
                                 );
                               }
@@ -182,7 +219,7 @@ export default function AreaChart1() {
                             activeDot={{
                               r: 6,
                               fill: card.color,
-                              stroke: 'white',
+                              stroke: "white",
                               strokeWidth: 2,
                               filter: `url(#dotShadow${i})`,
                             }}

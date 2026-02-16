@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import {
   AccordionMenu,
@@ -7,12 +7,16 @@ import {
   AccordionMenuItem,
   AccordionMenuLabel,
   AccordionMenuSeparator,
-} from '@/registry/default/ui/accordion-menu';
-import { Alert, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';
-import { Badge } from '@/registry/default/ui/badge';
-import { RiCheckboxCircleFill } from '@remixicon/react';
-import { Briefcase, Mail, Settings, User } from 'lucide-react';
-import { toast } from 'sonner';
+} from "@/registry/default/ui/accordion-menu";
+import {
+  Alert,
+  AlertIcon,
+  AlertTitle,
+} from "@/registry/default/ui/alert/radix";
+import { Badge } from "@/registry/default/ui/badge/radix";
+import { RiCheckboxCircleFill } from "@remixicon/react";
+import { Briefcase, Mail, Settings, User } from "lucide-react";
+import { toast } from "sonner";
 
 export default function AccordionMenuDemo() {
   return (
@@ -23,7 +27,7 @@ export default function AccordionMenuDemo() {
         defaultValue=""
         selectedValue="selected"
         classNames={{
-          separator: '-mx-2 mb-2.5',
+          separator: "-mx-2 mb-2.5",
         }}
       >
         <AccordionMenuLabel>States</AccordionMenuLabel>
@@ -33,7 +37,11 @@ export default function AccordionMenuDemo() {
             value="default"
             onClick={() =>
               toast.custom((t) => (
-                <Alert variant="warning" icon="primary" onClose={() => toast.dismiss(t)}>
+                <Alert
+                  variant="warning"
+                  icon="primary"
+                  onClose={() => toast.dismiss(t)}
+                >
                   <AlertIcon>
                     <RiCheckboxCircleFill />
                   </AlertIcon>
@@ -50,7 +58,11 @@ export default function AccordionMenuDemo() {
             value="selected"
             onClick={() =>
               toast.custom((t) => (
-                <Alert variant="primary" icon="primary" onClose={() => toast.dismiss(t)}>
+                <Alert
+                  variant="primary"
+                  icon="primary"
+                  onClose={() => toast.dismiss(t)}
+                >
                   <AlertIcon>
                     <RiCheckboxCircleFill />
                   </AlertIcon>
@@ -76,7 +88,11 @@ export default function AccordionMenuDemo() {
             variant="destructive"
             onClick={() =>
               toast.custom((t) => (
-                <Alert variant="destructive" icon="primary" onClose={() => toast.dismiss(t)}>
+                <Alert
+                  variant="destructive"
+                  icon="primary"
+                  onClose={() => toast.dismiss(t)}
+                >
                   <AlertIcon>
                     <Briefcase />
                   </AlertIcon>

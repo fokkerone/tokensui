@@ -1,14 +1,20 @@
-import { Badge } from '@/registry/default/ui/badge';
-import { Button } from '@/registry/default/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardToolbar } from '@/registry/default/ui/card';
+import { Badge } from "@/registry/default/ui/badge/radix";
+import { Button } from "@/registry/default/ui/button/radix";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardToolbar,
+} from "@/registry/default/ui/card/radix";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@/registry/default/ui/dropdown-menu';
-import { BarChart2, MoreHorizontal } from 'lucide-react';
+} from "@/registry/default/ui/dropdown-menu";
+import { BarChart2, MoreHorizontal } from "lucide-react";
 
 export default function StatisticCard10() {
   return (
@@ -31,7 +37,9 @@ export default function StatisticCard10() {
                 <DropdownMenuItem>Export Data</DropdownMenuItem>
                 <DropdownMenuItem>Pin to Dashboard</DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem variant="destructive">Remove</DropdownMenuItem>
+                <DropdownMenuItem variant="destructive">
+                  Remove
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </CardToolbar>
@@ -40,14 +48,24 @@ export default function StatisticCard10() {
           <div className="space-y-3.5">
             {/* Revenue */}
             <div className="flex items-center gap-2.5 mb-2.5">
-              <span className="text-3xl font-bold text-foreground tracking-tight">$ 1,120,500</span>
-              <span className="text-xs text-muted-foreground font-medium leading-none">USD</span>
+              <span className="text-3xl font-bold text-foreground tracking-tight">
+                $ 1,120,500
+              </span>
+              <span className="text-xs text-muted-foreground font-medium leading-none">
+                USD
+              </span>
             </div>
 
             {/* Revenue trend */}
             <div className="flex items-center gap-2 mb-4">
               <Badge variant="success" appearance="light">
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="inline-block">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  className="inline-block"
+                >
                   <path
                     d="M3 5.5L7 9.5L11 5.5"
                     stroke="currentColor"
@@ -58,18 +76,28 @@ export default function StatisticCard10() {
                 </svg>
                 -12.7%
               </Badge>
-              <span className="text-sm text-muted-foreground">decreased from last quarter</span>
+              <span className="text-sm text-muted-foreground">
+                decreased from last quarter
+              </span>
             </div>
           </div>
 
           <div className="space-y-1">
             <div className="p-2.5 bg-muted/60 flex items-center justify-between rounded-lg">
-              <span className="text-sm text-accent-foreground">Avg. Subscription Value:</span>
-              <span className="text-base font-semibold text-foreground">$320</span>
+              <span className="text-sm text-accent-foreground">
+                Avg. Subscription Value:
+              </span>
+              <span className="text-base font-semibold text-foreground">
+                $320
+              </span>
             </div>
             <div className="p-2.5 bg-muted/60 flex items-center justify-between rounded-lg">
-              <span className="text-sm text-accent-foreground">Enterprise Clients:</span>
-              <span className="text-base font-semibold text-foreground">42</span>
+              <span className="text-sm text-accent-foreground">
+                Enterprise Clients:
+              </span>
+              <span className="text-base font-semibold text-foreground">
+                42
+              </span>
             </div>
           </div>
         </CardContent>

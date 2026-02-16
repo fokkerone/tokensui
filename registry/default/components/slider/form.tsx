@@ -1,18 +1,28 @@
-'use client';
+"use client";
 
-import { useId } from 'react';
-import { useSliderInput } from '@/registry/default/hooks/use-slider-input';
-import { Alert, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';
-import { Button } from '@/registry/default/ui/button';
-import { Form, FormField, FormItem, FormLabel, FormMessage } from '@/registry/default/ui/form';
-import { Input } from '@/registry/default/ui/input';
-import { Label } from '@/registry/default/ui/label';
-import { Slider, SliderThumb } from '@/registry/default/ui/slider/radix';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { RiCheckboxCircleFill } from '@remixicon/react';
-import { useForm } from 'react-hook-form';
-import { toast } from 'sonner';
-import { z } from 'zod';
+import { useId } from "react";
+import { useSliderInput } from "@/registry/default/hooks/use-slider-input";
+import {
+  Alert,
+  AlertIcon,
+  AlertTitle,
+} from "@/registry/default/ui/alert/radix";
+import { Button } from "@/registry/default/ui/button/radix";
+import {
+  Form,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/registry/default/ui/form";
+import { Input } from "@/registry/default/ui/input/radix";
+import { Label } from "@/registry/default/ui/label/radix";
+import { Slider, SliderThumb } from "@/registry/default/ui/slider/radix";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { RiCheckboxCircleFill } from "@remixicon/react";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
+import { z } from "zod";
 
 // Mock data
 const items = [
@@ -26,12 +36,12 @@ const items = [
 const FormSchema = z.object({
   range: z
     .array(z.number())
-    .length(2, 'You must select both minimum and maximum values.')
+    .length(2, "You must select both minimum and maximum values.")
     .refine(([min, max]) => max > min, {
-      message: 'Maximum value must be greater than the minimum value.',
+      message: "Maximum value must be greater than the minimum value.",
     })
     .refine(([min, max]) => min >= 100 && max <= 600, {
-      message: 'Values must be within the range of 100 to 600.',
+      message: "Values must be within the range of 100 to 600.",
     }),
 });
 
@@ -40,12 +50,18 @@ export default function PriceRangeForm() {
   const minValue = Math.min(...items.map((item) => item.price));
   const maxValue = Math.max(...items.map((item) => item.price));
 
-  const { sliderValues, setSliderValues, inputValues, handleSliderChange, handleInputChange, validateAndUpdateValue } =
-    useSliderInput({
-      minValue,
-      maxValue,
-      initialValue: [200, 500],
-    });
+  const {
+    sliderValues,
+    setSliderValues,
+    inputValues,
+    handleSliderChange,
+    handleInputChange,
+    validateAndUpdateValue,
+  } = useSliderInput({
+    minValue,
+    maxValue,
+    initialValue: [200, 500],
+  });
 
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
@@ -67,8 +83,8 @@ export default function PriceRangeForm() {
   // Updated handleSliderChange to reset form errors
   const handleSliderChangeWithValidation = (values: [number, number]) => {
     handleSliderChange(values); // Update slider values
-    form.setValue('range', values); // Update form values
-    form.trigger('range'); // Trigger validation to reset errors
+    form.setValue("range", values); // Update form values
+    form.trigger("range"); // Trigger validation to reset errors
   };
 
   return (
@@ -76,7 +92,7 @@ export default function PriceRangeForm() {
       <form
         onSubmit={form.handleSubmit((data) => {
           // Update slider range in the form value before submission
-          form.setValue('range', sliderValues);
+          form.setValue("range", sliderValues);
           onSubmit(data);
         })}
         className="w-full md:w-[400px] space-y-6"

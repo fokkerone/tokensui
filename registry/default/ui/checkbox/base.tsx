@@ -1,7 +1,7 @@
 import * as React from "react";
 import { cn } from "@/registry/default/lib/utils";
 import { Checkbox as BaseCheckbox } from "@base-ui/react";
-import { cva, VariantProps } from "class-variance-authority";
+import { VariantProps } from "class-variance-authority";
 import { Check, Minus } from "lucide-react";
 import { checkboxVariants } from "./variants";
 

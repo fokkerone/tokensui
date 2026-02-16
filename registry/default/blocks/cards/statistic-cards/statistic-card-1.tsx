@@ -1,58 +1,73 @@
-import { Badge } from '@/registry/default/ui/badge';
-import { Button } from '@/registry/default/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardToolbar } from '@/registry/default/ui/card';
+import { Badge } from "@/registry/default/ui/badge/radix";
+import { Button } from "@/registry/default/ui/button/radix";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardToolbar,
+} from "@/registry/default/ui/card/radix";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@/registry/default/ui/dropdown-menu';
-import { ArrowDown, ArrowUp, MoreHorizontal, Pin, Settings, Share2, Trash, TriangleAlert } from 'lucide-react';
+} from "@/registry/default/ui/dropdown-menu";
+import {
+  ArrowDown,
+  ArrowUp,
+  MoreHorizontal,
+  Pin,
+  Settings,
+  Share2,
+  Trash,
+  TriangleAlert,
+} from "lucide-react";
 
 const stats = [
   {
-    title: 'All Orders',
+    title: "All Orders",
     value: 122380,
     delta: 15.1,
     lastMonth: 105922,
     positive: true,
-    prefix: '',
-    suffix: '',
+    prefix: "",
+    suffix: "",
   },
   {
-    title: 'Order Created',
+    title: "Order Created",
     value: 1902380,
     delta: -2.0,
     lastMonth: 2002098,
     positive: false,
-    prefix: '',
-    suffix: '',
+    prefix: "",
+    suffix: "",
   },
   {
-    title: 'Organic Sales',
+    title: "Organic Sales",
     value: 98100000,
     delta: 0.4,
     lastMonth: 97800000,
     positive: true,
-    prefix: '$',
-    suffix: 'M',
+    prefix: "$",
+    suffix: "M",
     format: (v: number) => `$${(v / 1_000_000).toFixed(1)}M`,
     lastFormat: (v: number) => `$${(v / 1_000_000).toFixed(1)}M`,
   },
   {
-    title: 'Active Users',
+    title: "Active Users",
     value: 48210,
     delta: 3.7,
     lastMonth: 46480,
     positive: true,
-    prefix: '',
-    suffix: '',
+    prefix: "",
+    suffix: "",
   },
 ];
 
 function formatNumber(n: number) {
-  if (n >= 1_000_000) return (n / 1_000_000).toFixed(1) + 'M';
+  if (n >= 1_000_000) return (n / 1_000_000).toFixed(1) + "M";
   if (n >= 1_000) return n.toLocaleString();
   return n.toString();
 }
@@ -64,7 +79,9 @@ export default function StatisticCard1() {
         {stats.map((stat, index) => (
           <Card key={index}>
             <CardHeader className="border-0">
-              <CardTitle className="text-muted-foreground text-sm font-medium">{stat.title}</CardTitle>
+              <CardTitle className="text-muted-foreground text-sm font-medium">
+                {stat.title}
+              </CardTitle>
               <CardToolbar>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
@@ -98,15 +115,20 @@ export default function StatisticCard1() {
             <CardContent className="space-y-2.5">
               <div className="flex items-center gap-2.5">
                 <span className="text-2xl font-medium text-foreground tracking-tight">
-                  {stat.format ? stat.format(stat.value) : stat.prefix + formatNumber(stat.value) + stat.suffix}
+                  {stat.format
+                    ? stat.format(stat.value)
+                    : stat.prefix + formatNumber(stat.value) + stat.suffix}
                 </span>
-                <Badge variant={stat.positive ? 'success' : 'destructive'} appearance="light">
+                <Badge
+                  variant={stat.positive ? "success" : "destructive"}
+                  appearance="light"
+                >
                   {stat.delta > 0 ? <ArrowUp /> : <ArrowDown />}
                   {stat.delta}%
                 </Badge>
               </div>
               <div className="text-xs text-muted-foreground mt-2 border-t pt-2.5">
-                Vs last month:{' '}
+                Vs last month:{" "}
                 <span className="font-medium text-foreground">
                   {stat.lastFormat
                     ? stat.lastFormat(stat.lastMonth)

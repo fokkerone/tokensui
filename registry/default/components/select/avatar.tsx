@@ -1,4 +1,8 @@
-import { Avatar, AvatarFallback, AvatarImage } from '@/registry/default/ui/avatar';
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@/registry/default/ui/avatar/radix";
 import {
   Select,
   SelectContent,
@@ -7,7 +11,7 @@ import {
   SelectLabel,
   SelectTrigger,
   SelectValue,
-} from '@/registry/default/ui/select/radix';
+} from "@/registry/default/ui/select/radix";
 
 export default function SelectDemo() {
   return (
@@ -17,7 +21,9 @@ export default function SelectDemo() {
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
-          <SelectLabel className="text-xs py-1 font-normal text-muted-foreground ps-2">Select a user</SelectLabel>
+          <SelectLabel className="text-xs py-1 font-normal text-muted-foreground ps-2">
+            Select a user
+          </SelectLabel>
           <SelectItem value="1">
             <span className="flex items-center gap-2">
               <Avatar className="size-6">

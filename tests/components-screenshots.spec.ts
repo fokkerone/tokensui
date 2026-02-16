@@ -1,4 +1,4 @@
-import { expect, Page, test } from '@playwright/test';
+import { expect, Page, test } from "@playwright/test";
 
 /**
  * Visual Regression Tests for all documentation components
@@ -15,8 +15,8 @@ import { expect, Page, test } from '@playwright/test';
 interface ScreenshotOptions {
   page: Page;
   slug: string;
-  theme: 'light' | 'dark';
-  uiLibrary: 'radix' | 'base';
+  theme: "light" | "dark";
+  uiLibrary: "radix" | "base";
 }
 
 /**
@@ -31,11 +31,11 @@ async function acceptCookieBanner(page: Page) {
     const selectors = [
       '.crisp-client [data-id="dismiss"]', // Crisp Chat dismiss button
       '.crisp-client button[aria-label="Close"]',
-      '.crisp-client .cc-2im3',
+      ".crisp-client .cc-2im3",
       'button:has-text("Accept")',
       'button:has-text("Akzeptieren")',
-      '[data-cookie-accept]',
-      '#crisp-chatbox [data-dismiss]',
+      "[data-cookie-accept]",
+      "#crisp-chatbox [data-dismiss]",
     ];
 
     for (const selector of selectors) {
@@ -50,19 +50,19 @@ async function acceptCookieBanner(page: Page) {
     }
   } catch (error) {
     // Cookie banner might not exist or already dismissed
-    console.log('ℹ️ No cookie banner found or already dismissed');
+    console.log("ℹ️ No cookie banner found or already dismissed", error);
   }
 
   // Als Fallback: Verstecke Crisp Chat komplett für Screenshots
   await page.evaluate(() => {
     const crispElements = [
-      document.querySelector('.crisp-client'),
-      document.querySelector('#crisp-chatbox'),
-      document.querySelector('[data-crisp]'),
+      document.querySelector(".crisp-client"),
+      document.querySelector("#crisp-chatbox"),
+      document.querySelector("[data-crisp]"),
     ];
     crispElements.forEach((el) => {
       if (el) {
-        (el as HTMLElement).style.display = 'none';
+        (el as HTMLElement).style.display = "none";
       }
     });
   });
@@ -72,16 +72,25 @@ async function acceptCookieBanner(page: Page) {
  * Performs visual regression testing for all elements with data-regression="shot" on the page
  * Compares against baseline screenshots and generates diffs for any changes
  */
-async function performVisualRegressionTests({ page, slug, theme, uiLibrary }: ScreenshotOptions) {
+async function performVisualRegressionTests({
+  page,
+  slug,
+  theme,
+  uiLibrary,
+}: ScreenshotOptions) {
   // Find all elements with data-regression="shot"
   const shotElements = await page.locator('[data-regression="shot"]').all();
 
   if (shotElements.length === 0) {
-    console.log(`⚠️  No screenshot elements found on ${slug} (${theme}/${uiLibrary}) - skipping`);
+    console.log(
+      `⚠️  No screenshot elements found on ${slug} (${theme}/${uiLibrary}) - skipping`,
+    );
     return;
   }
 
-  console.log(`🔍 Found ${shotElements.length} elements to test on ${slug} (${theme}/${uiLibrary})`);
+  console.log(
+    `🔍 Found ${shotElements.length} elements to test on ${slug} (${theme}/${uiLibrary})`,
+  );
 
   for (let i = 0; i < shotElements.length; i++) {
     const element = shotElements[i];
@@ -89,8 +98,10 @@ async function performVisualRegressionTests({ page, slug, theme, uiLibrary }: Sc
     // Find the preceding h3 element by looking at document structure
     const h3Text = await page.evaluate((shotIndex: number): string => {
       // Get all h3 elements and screenshot elements
-      const allH3s = Array.from(document.querySelectorAll('h3'));
-      const allShots = Array.from(document.querySelectorAll('[data-regression="shot"]'));
+      const allH3s = Array.from(document.querySelectorAll("h3"));
+      const allShots = Array.from(
+        document.querySelectorAll('[data-regression="shot"]'),
+      );
 
       const currentShot = allShots[shotIndex];
       if (!currentShot) return `example-${shotIndex + 1}`;
@@ -124,15 +135,15 @@ async function performVisualRegressionTests({ page, slug, theme, uiLibrary }: Sc
     let variantName = h3Text
       .trim()
       .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '');
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
 
     if (!variantName) {
       variantName = `example-${i + 1}`;
     }
 
     // Component name from slug
-    const componentName = slug.replace('/docs/', '');
+    const componentName = slug.replace("/docs/", "");
 
     // Screenshot name: {component}/{variant}-{theme}-{library}.png
     const screenshotName = `${componentName}/${variantName}-${theme}-${uiLibrary}.png`;
@@ -156,86 +167,86 @@ async function performVisualRegressionTests({ page, slug, theme, uiLibrary }: Sc
  * Component routes to test
  */
 const componentRoutes = [
-  'accordion',
-  'accordion-menu',
-  'alert',
-  'alert-dialog',
-  'avatar',
-  'avatar-group',
-  'badge',
-  'autocomplete',
-  'menu-base',
-  'meter-base',
-  'number-field-base',
-  'preview-card-base',
-  'toast-base',
-  'toolbar-base',
-  'breadcrumb',
-  'button',
-  'calendar',
-  'card',
-  'carousel',
-  'chart',
-  'checkbox',
-  'code',
-  'collapsible',
-  'combobox',
-  'command',
-  'context-menu',
-  'counting-number',
-  'data-grid',
-  'date-picker',
-  'dialog',
-  'drawer',
-  'dropdown-menu',
-  'field',
-  'file-upload',
-  'filters',
-  'form',
-  'github-button',
-  'gradient-background',
-  'grid-background',
-  'hover-background',
-  'hover-card',
-  'input',
-  'kanban',
-  'kbd',
-  'label',
-  'marquee',
-  'menubar',
-  'navigation-menu',
-  'pagination',
-  'phone-input',
-  'popover',
-  'progress',
-  'radio-group',
-  'rating',
-  'resizable',
-  'scroll-area',
-  'scrollspy',
-  'select',
-  'separator',
-  'sheet',
-  'shimmering-text',
-  'skeleton',
-  'slider',
-  'sliding-number',
-  'sonner',
-  'sortable',
-  'stepper',
-  'svg-text',
-  'switch',
-  'table',
-  'tabs',
-  'text-reveal',
-  'textarea',
-  'toggle',
-  'toggle-group',
-  'tooltip',
-  'tree',
-  'typing-text',
-  'video-text',
-  'word-rotate',
+  "accordion",
+  "accordion-menu",
+  "alert",
+  "alert-dialog",
+  "avatar",
+  "avatar-group",
+  "badge",
+  "autocomplete",
+  "menu-base",
+  "meter-base",
+  "number-field-base",
+  "preview-card-base",
+  "toast-base",
+  "toolbar-base",
+  "breadcrumb",
+  "button",
+  "calendar",
+  "card",
+  "carousel",
+  "chart",
+  "checkbox",
+  "code",
+  "collapsible",
+  "combobox",
+  "command",
+  "context-menu",
+  "counting-number",
+  "data-grid",
+  "date-picker",
+  "dialog",
+  "drawer",
+  "dropdown-menu",
+  "field",
+  "file-upload",
+  "filters",
+  "form",
+  "github-button",
+  "gradient-background",
+  "grid-background",
+  "hover-background",
+  "hover-card",
+  "input",
+  "kanban",
+  "kbd",
+  "label",
+  "marquee",
+  "menubar",
+  "navigation-menu",
+  "pagination",
+  "phone-input",
+  "popover",
+  "progress",
+  "radio-group",
+  "rating",
+  "resizable",
+  "scroll-area",
+  "scrollspy",
+  "select",
+  "separator",
+  "sheet",
+  "shimmering-text",
+  "skeleton",
+  "slider",
+  "sliding-number",
+  "sonner",
+  "sortable",
+  "stepper",
+  "svg-text",
+  "switch",
+  "table",
+  "tabs",
+  "text-reveal",
+  "textarea",
+  "toggle",
+  "toggle-group",
+  "tooltip",
+  "tree",
+  "typing-text",
+  "video-text",
+  "word-rotate",
 ];
 
 // Generate tests for each component
@@ -250,18 +261,18 @@ componentRoutes.forEach((component) => {
       await acceptCookieBanner(page);
 
       // Wait for network to be idle
-      await page.waitForLoadState('networkidle');
+      await page.waitForLoadState("networkidle");
 
       // Wait for components to fully render (client-side rendering)
       await page.waitForTimeout(2000);
     });
 
-    test.describe('Radix UI', () => {
-      test('Light mode', async ({ page }) => {
-        await page.emulateMedia({ colorScheme: 'light' });
+    test.describe("Radix UI", () => {
+      test("Light mode", async ({ page }) => {
+        await page.emulateMedia({ colorScheme: "light" });
 
         // Click on Radix UI tab if it exists
-        const radixTab = page.getByRole('tab', { name: /Radix UI/i });
+        const radixTab = page.getByRole("tab", { name: /Radix UI/i });
         if ((await radixTab.count()) > 0) {
           await radixTab.click();
           await page.waitForTimeout(1000);
@@ -270,15 +281,15 @@ componentRoutes.forEach((component) => {
         await performVisualRegressionTests({
           page,
           slug,
-          theme: 'light',
-          uiLibrary: 'radix',
+          theme: "light",
+          uiLibrary: "radix",
         });
       });
 
-      test('Dark mode', async ({ page }) => {
-        await page.emulateMedia({ colorScheme: 'dark' });
+      test("Dark mode", async ({ page }) => {
+        await page.emulateMedia({ colorScheme: "dark" });
 
-        const radixTab = page.getByRole('tab', { name: /Radix UI/i });
+        const radixTab = page.getByRole("tab", { name: /Radix UI/i });
         if ((await radixTab.count()) > 0) {
           await radixTab.click();
           await page.waitForTimeout(1000);
@@ -287,18 +298,18 @@ componentRoutes.forEach((component) => {
         await performVisualRegressionTests({
           page,
           slug,
-          theme: 'dark',
-          uiLibrary: 'radix',
+          theme: "dark",
+          uiLibrary: "radix",
         });
       });
     });
 
-    test.describe('Base UI', () => {
-      test('Light mode', async ({ page }) => {
-        await page.emulateMedia({ colorScheme: 'light' });
+    test.describe("Base UI", () => {
+      test("Light mode", async ({ page }) => {
+        await page.emulateMedia({ colorScheme: "light" });
 
         // Click on Base UI tab if it exists
-        const baseTab = page.getByRole('tab', { name: /Base UI/i });
+        const baseTab = page.getByRole("tab", { name: /Base UI/i });
         if ((await baseTab.count()) > 0) {
           await baseTab.click();
           await page.waitForTimeout(1000);
@@ -307,15 +318,15 @@ componentRoutes.forEach((component) => {
         await performVisualRegressionTests({
           page,
           slug,
-          theme: 'light',
-          uiLibrary: 'base',
+          theme: "light",
+          uiLibrary: "base",
         });
       });
 
-      test('Dark mode', async ({ page }) => {
-        await page.emulateMedia({ colorScheme: 'dark' });
+      test("Dark mode", async ({ page }) => {
+        await page.emulateMedia({ colorScheme: "dark" });
 
-        const baseTab = page.getByRole('tab', { name: /Base UI/i });
+        const baseTab = page.getByRole("tab", { name: /Base UI/i });
         if ((await baseTab.count()) > 0) {
           await baseTab.click();
           await page.waitForTimeout(1000);
@@ -324,8 +335,8 @@ componentRoutes.forEach((component) => {
         await performVisualRegressionTests({
           page,
           slug,
-          theme: 'dark',
-          uiLibrary: 'base',
+          theme: "dark",
+          uiLibrary: "base",
         });
       });
     });

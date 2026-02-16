@@ -1,7 +1,11 @@
-'use client';
+"use client";
 
-import { Alert, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';
-import { Button } from '@/registry/default/ui/button';
+import {
+  Alert,
+  AlertIcon,
+  AlertTitle,
+} from "@/registry/default/ui/alert/radix";
+import { Button } from "@/registry/default/ui/button/radix";
 import {
   Form,
   FormControl,
@@ -10,17 +14,23 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/registry/default/ui/form';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/registry/default/ui/select/radix';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { RiCheckboxCircleFill } from '@remixicon/react';
-import { useForm } from 'react-hook-form';
-import { toast } from 'sonner';
-import { z } from 'zod';
+} from "@/registry/default/ui/form";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/registry/default/ui/select/radix";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { RiCheckboxCircleFill } from "@remixicon/react";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
+import { z } from "zod";
 
 export default function SelectForm() {
   const FormSchema = z.object({
-    email: z.email('Please enter a valid email address.'),
+    email: z.email("Please enter a valid email address."),
   });
 
   const form = useForm<z.infer<typeof FormSchema>>({
@@ -40,7 +50,10 @@ export default function SelectForm() {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="w-[300px] space-y-6">
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        className="w-[300px] space-y-6"
+      >
         <FormField
           control={form.control}
           name="email"
@@ -48,14 +61,23 @@ export default function SelectForm() {
             <FormItem>
               <FormLabel>Email</FormLabel>
               <FormControl>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <Select
+                  onValueChange={field.onChange}
+                  defaultValue={field.value}
+                >
                   <SelectTrigger>
                     <SelectValue placeholder="Select email address" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="m@example.com">hello@reui.com</SelectItem>
-                    <SelectItem value="m@google.com">support@reui.com</SelectItem>
-                    <SelectItem value="m@support.com">finance@reui.com</SelectItem>
+                    <SelectItem value="m@example.com">
+                      hello@reui.com
+                    </SelectItem>
+                    <SelectItem value="m@google.com">
+                      support@reui.com
+                    </SelectItem>
+                    <SelectItem value="m@support.com">
+                      finance@reui.com
+                    </SelectItem>
                   </SelectContent>
                 </Select>
               </FormControl>

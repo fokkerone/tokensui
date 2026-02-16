@@ -1,14 +1,21 @@
-import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/registry/default/ui/resizable';
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from "@/registry/default/ui/resizeable/radix";
 
-export default function Component() {
+const ResizableDemo = () => {
   return (
-    <ResizablePanelGroup direction="horizontal" className="max-w-md rounded-lg border md:min-w-[450px]">
+    <ResizablePanelGroup
+      direction="horizontal"
+      className="max-w-sm rounded-lg border"
+    >
       <ResizablePanel defaultSize={50}>
         <div className="flex h-[200px] items-center justify-center p-6">
           <span className="font-semibold">One</span>
         </div>
       </ResizablePanel>
-      <ResizableHandle />
+      <ResizableHandle withHandle aria-orientation="vertical" />
       <ResizablePanel defaultSize={50}>
         <ResizablePanelGroup direction="vertical">
           <ResizablePanel defaultSize={25}>
@@ -16,7 +23,7 @@ export default function Component() {
               <span className="font-semibold">Two</span>
             </div>
           </ResizablePanel>
-          <ResizableHandle />
+          <ResizableHandle withHandle aria-orientation="horizontal" />
           <ResizablePanel defaultSize={75}>
             <div className="flex h-full items-center justify-center p-6">
               <span className="font-semibold">Three</span>
@@ -26,4 +33,6 @@ export default function Component() {
       </ResizablePanel>
     </ResizablePanelGroup>
   );
-}
+};
+
+export default ResizableDemo;

@@ -1,5 +1,9 @@
-import { Alert, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';
-import { RiAlertFill } from '@remixicon/react';
+import {
+  Alert,
+  AlertIcon,
+  AlertTitle,
+} from "@/registry/default/ui/alert/radix";
+import { RiAlertFill } from "@remixicon/react";
 
 export default function Component() {
   return (

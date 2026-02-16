@@ -4,12 +4,12 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useCopyToClipboard } from "@/registry/default/hooks/use-copy-to-clipboard";
 import { cn } from "@/registry/default/lib/utils";
-import { Button } from "@/registry/default/ui/button";
+import { Button } from "@/registry/default/ui/button/base";
 import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
-} from "@/registry/default/ui/resizable";
+} from "@/registry/default/ui/resizeable/base";
 import { Separator } from "@/registry/default/ui/separator";
 import { Tabs, TabsList, TabsTrigger } from "@/registry/default/ui/tabs/radix";
 import {
@@ -37,28 +37,28 @@ type ThemeType = "dark" | "light" | "";
 
 type ResponsiveMode = "desktop" | "tablet" | "mobile";
 
-type PreviewPanelContext = {
+interface PreviewPanelContextType {
   block: BlockItem;
-  view: "code" | "preview";
-  setView: (view: "code" | "preview") => void;
-  resizablePanelRef: React.RefObject<ImperativePanelHandle | null>;
+  view: "preview" | "code";
+  setView: (view: "preview" | "code") => void;
+  resizablePanelRef: React.MutableRefObject<ImperativePanelHandle | null>;
   theme: ThemeType;
-  setTheme: React.Dispatch<React.SetStateAction<ThemeType>>;
+  setTheme: (theme: ThemeType) => void;
   rtl: boolean;
-  setRtl: React.Dispatch<React.SetStateAction<boolean>>;
+  setRtl: (rtl: boolean) => void;
   reloadKey: number;
   reloadPreview: () => void;
   responsiveMode: ResponsiveMode;
-  setResponsiveMode: React.Dispatch<React.SetStateAction<ResponsiveMode>>;
+  setResponsiveMode: (mode: ResponsiveMode) => void;
   panelWidth: number;
-  setPanelWidth: React.Dispatch<React.SetStateAction<number>>;
-};
+  setPanelWidth: (width: number) => void;
+}
 
-const PreviewPanelContext = React.createContext<PreviewPanelContext | null>(
+const PreviewPanelContext = React.createContext<PreviewPanelContextType | null>(
   null,
 );
 
-function usePreviewPanel() {
+function usePreviewPanel(): PreviewPanelContextType {
   const context = React.useContext(PreviewPanelContext);
   if (!context) {
     throw new Error(
@@ -75,7 +75,7 @@ function PreviewPanelProvider({
   block: BlockItem;
   children: React.ReactNode;
 }) {
-  const [view, setView] = useState<PreviewPanelContext["view"]>("preview");
+  const [view, setView] = useState<PreviewPanelContextType["view"]>("preview");
   const resizablePanelRef = useRef<ImperativePanelHandle | null>(null);
 
   const [theme, setTheme] = useState<ThemeType>("");
@@ -377,15 +377,20 @@ function PreviewPanelToolbarButtons() {
         <RefreshCcw />
       </Button>
 
-      <Button size="icon" variant="outline" asChild title="Open in New Tab">
-        <Link
-          href={`/preview/${block.path}`}
-          target="_blank"
-          onClick={handleOpenClick}
-        >
-          <ArrowUpRight />
-        </Link>
-      </Button>
+      <Button
+        size="icon"
+        variant="outline"
+        title="Open in New Tab"
+        render={() => (
+          <Link
+            href={`/preview/${block.path}`}
+            target="_blank"
+            onClick={handleOpenClick}
+          >
+            <ArrowUpRight />
+          </Link>
+        )}
+      />
 
       {block.name && <OpenInV0Button name={block.name} className="" />}
     </div>
@@ -468,7 +473,7 @@ function PreviewPanelView() {
         className="relative z-10 h-full"
       >
         <ResizablePanel
-          ref={resizablePanelRef}
+          // ref={resizablePanelRef}
           className="relative rounded-xl border border-border bg-background md:aspect-auto"
           defaultSize={100}
           minSize={30}
@@ -488,7 +493,10 @@ function PreviewPanelView() {
             )}
           </div>
         </ResizablePanel>
-        <ResizableHandle className="relative hidden w-3 bg-transparent p-0 after:absolute after:right-0 after:top-1/2 after:h-8 after:w-[6px] after:-translate-y-1/2 after:translate-x-[-1px] after:rounded-full after:bg-border after:transition-all hover:after:h-10 md:block" />
+        <ResizableHandle
+          aria-orientation="horizontal"
+          className="relative hidden w-3 bg-transparent p-0 after:absolute after:right-0 after:top-1/2 after:h-8 after:w-[6px] after:-translate-y-1/2 after:translate-x-[-1px] after:rounded-full after:bg-border after:transition-all hover:after:h-10 md:block"
+        />
         <ResizablePanel defaultSize={0} minSize={0} />
       </ResizablePanelGroup>
     </div>

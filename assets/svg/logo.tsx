@@ -1,5 +1,5 @@
-import type { SVGAttributes } from 'react';
-import { cn } from '@/lib/utils';
+import type { SVGAttributes } from "react";
+import { cn } from "@/lib/utils";
 
 interface LogoProps extends SVGAttributes<SVGElement> {
   className?: string;
@@ -14,6 +14,7 @@ const Logo = ({ className, ...props }: LogoProps) => {
       version="1.1"
       xmlns="http://www.w3.org/2000/svg"
       className={cn(`h-7 w-7 fill-neutral-100`, className)}
+      {...props}
     >
       <g transform="matrix(1,0,0,1,-1730.332246,-2131)">
         <g transform="matrix(0.5,0.866025,-0.866025,0.5,1880.036601,880.727271)">

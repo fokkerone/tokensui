@@ -1,14 +1,27 @@
-import { Button } from '@/registry/default/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardToolbar } from '@/registry/default/ui/card';
+import { Button } from "@/registry/default/ui/button/radix";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardToolbar,
+} from "@/registry/default/ui/card/radix";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@/registry/default/ui/dropdown-menu';
-import { MoreVertical, Pin, Settings, Share2, ShieldCheck, Trash, TriangleAlert } from 'lucide-react';
-import { cn } from '@/lib/utils';
+} from "@/registry/default/ui/dropdown-menu";
+import {
+  MoreVertical,
+  Pin,
+  Settings,
+  Share2,
+  ShieldCheck,
+  TriangleAlert,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export default function StatisticCard13() {
   const total = 30;
@@ -20,7 +33,9 @@ export default function StatisticCard13() {
         <CardHeader className="border-0 min-h-auto py-5">
           <CardTitle className="flex items-center gap-2.5">
             <ShieldCheck className="w-5 h-5 text-primary" />
-            <span className="text-sm font-semibold text-foreground">Compliance Checks</span>
+            <span className="text-sm font-semibold text-foreground">
+              Compliance Checks
+            </span>
           </CardTitle>
           <CardToolbar>
             <DropdownMenu>
@@ -60,7 +75,9 @@ export default function StatisticCard13() {
                 key={i}
                 className={cn(
                   `inline-block w-3 h-4 rounded-sm border transition-colors`,
-                  i < passing ? 'bg-primary border-primary' : 'bg-muted border-muted',
+                  i < passing
+                    ? "bg-primary border-primary"
+                    : "bg-muted border-muted",
                 )}
               />
             ))}
@@ -69,7 +86,9 @@ export default function StatisticCard13() {
           {/* Passing Checks */}
           <div className="flex items-center justify-between text-xs text-muted-foreground mt-1">
             <span>{passing}/16 checks passing</span>
-            <span className="font-semibold text-foreground">{Math.round((passing / total) * 100)}% assigned</span>
+            <span className="font-semibold text-foreground">
+              {Math.round((passing / total) * 100)}% assigned
+            </span>
           </div>
         </CardContent>
       </Card>

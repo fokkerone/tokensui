@@ -1,9 +1,17 @@
-'use client';
+"use client";
 
-import { Alert, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';
-import { Button } from '@/registry/default/ui/button';
-import { RiCheckboxCircleFill, RiErrorWarningFill, RiSpam3Fill } from '@remixicon/react';
-import { toast } from 'sonner';
+import {
+  Alert,
+  AlertIcon,
+  AlertTitle,
+} from "@/registry/default/ui/alert/radix";
+import { Button } from "@/registry/default/ui/button/base";
+import {
+  RiCheckboxCircleFill,
+  RiErrorWarningFill,
+  RiSpam3Fill,
+} from "@remixicon/react";
+import { toast } from "sonner";
 
 export default function SonnerDemo() {
   return (
@@ -15,7 +23,11 @@ export default function SonnerDemo() {
         onClick={() =>
           toast.custom(
             (t) => (
-              <Alert variant="success" icon="success" onClose={() => toast.dismiss(t)}>
+              <Alert
+                variant="success"
+                icon="success"
+                onClose={() => toast.dismiss(t)}
+              >
                 <AlertIcon>
                   <RiCheckboxCircleFill />
                 </AlertIcon>
@@ -37,7 +49,11 @@ export default function SonnerDemo() {
         onClick={() =>
           toast.custom(
             (t) => (
-              <Alert variant="info" icon="info" onClose={() => toast.dismiss(t)}>
+              <Alert
+                variant="info"
+                icon="info"
+                onClose={() => toast.dismiss(t)}
+              >
                 <AlertIcon>
                   <RiCheckboxCircleFill />
                 </AlertIcon>
@@ -59,7 +75,11 @@ export default function SonnerDemo() {
         onClick={() =>
           toast.custom(
             (t) => (
-              <Alert variant="warning" icon="warning" onClose={() => toast.dismiss(t)}>
+              <Alert
+                variant="warning"
+                icon="warning"
+                onClose={() => toast.dismiss(t)}
+              >
                 <AlertIcon>
                   <RiSpam3Fill />
                 </AlertIcon>
@@ -81,7 +101,11 @@ export default function SonnerDemo() {
         onClick={() =>
           toast.custom(
             (t) => (
-              <Alert variant="destructive" icon="destructive" onClose={() => toast.dismiss(t)}>
+              <Alert
+                variant="destructive"
+                icon="destructive"
+                onClose={() => toast.dismiss(t)}
+              >
                 <AlertIcon>
                   <RiErrorWarningFill />
                 </AlertIcon>

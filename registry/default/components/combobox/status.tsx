@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { cn } from '@/registry/default/lib/utils';
-import { Button } from '@/registry/default/ui/button';
+import * as React from "react";
+import { cn } from "@/registry/default/lib/utils";
+import { Button } from "@/registry/default/ui/button/radix";
 import {
   Command,
   CommandCheck,
@@ -11,40 +11,44 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from '@/registry/default/ui/command/radix';
-import { Popover, PopoverContent, PopoverTrigger } from '@/registry/default/ui/popover';
+} from "@/registry/default/ui/command/radix";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/registry/default/ui/popover";
 
 const statusOptions = [
   {
-    value: 'active',
-    label: 'Active',
-    state: 'bg-green-500',
+    value: "active",
+    label: "Active",
+    state: "bg-green-500",
   },
   {
-    value: 'inactive',
-    label: 'Inactive',
-    state: 'bg-zinc-600 dark:bg-zinc-300',
+    value: "inactive",
+    label: "Inactive",
+    state: "bg-zinc-600 dark:bg-zinc-300",
   },
   {
-    value: 'pending',
-    label: 'Pending',
-    state: 'bg-yellow-500',
+    value: "pending",
+    label: "Pending",
+    state: "bg-yellow-500",
   },
   {
-    value: 'suspended',
-    label: 'Suspended',
-    state: 'bg-violet-500',
+    value: "suspended",
+    label: "Suspended",
+    state: "bg-violet-500",
   },
   {
-    value: 'archived',
-    label: 'Archived',
-    state: 'bg-destructive',
+    value: "archived",
+    label: "Archived",
+    state: "bg-destructive",
   },
 ];
 
 export default function ComboboxDemo() {
   const [open, setOpen] = React.useState(false);
-  const [value, setValue] = React.useState('');
+  const [value, setValue] = React.useState("");
 
   const selectedStatus = statusOptions.find((status) => status.value === value);
 
@@ -61,7 +65,12 @@ export default function ComboboxDemo() {
         >
           {selectedStatus ? (
             <span className="flex items-center gap-2.5">
-              <span className={cn('ms-0.5 size-1.5 rounded-full', selectedStatus.state)}></span>
+              <span
+                className={cn(
+                  "ms-0.5 size-1.5 rounded-full",
+                  selectedStatus.state,
+                )}
+              ></span>
               <span className="truncate">{selectedStatus.label}</span>
             </span>
           ) : (
@@ -81,12 +90,14 @@ export default function ComboboxDemo() {
                   key={status.value}
                   value={status.value}
                   onSelect={(currentValue) => {
-                    setValue(currentValue === value ? '' : currentValue);
+                    setValue(currentValue === value ? "" : currentValue);
                     setOpen(false);
                   }}
                 >
                   <span className="flex items-center gap-2.5">
-                    <span className={cn('ms-1 size-1.5 rounded-full', status.state)}></span>
+                    <span
+                      className={cn("ms-1 size-1.5 rounded-full", status.state)}
+                    ></span>
                     <span className="truncate">{status.label}</span>
                   </span>
                   {value === status.value && <CommandCheck />}

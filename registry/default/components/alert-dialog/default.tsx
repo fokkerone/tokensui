@@ -8,9 +8,9 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from '@/registry/default/ui/alert-dialog/radix';
-import { Button } from '@/registry/default/ui/button';
-import { useDirection } from '@radix-ui/react-direction';
+} from "@/registry/default/ui/alert-dialog/radix";
+import { Button } from "@/registry/default/ui/button/radix";
+import { useDirection } from "@radix-ui/react-direction";
 
 export default function ConfirmationDialog() {
   const direction = useDirection();
@@ -24,7 +24,8 @@ export default function ConfirmationDialog() {
         <AlertDialogHeader>
           <AlertDialogTitle>Confirm Your Action</AlertDialogTitle>
           <AlertDialogDescription>
-            Once confirmed, this action cannot be reversed. It will delete your account and remove all associated data.
+            Once confirmed, this action cannot be reversed. It will delete your
+            account and remove all associated data.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

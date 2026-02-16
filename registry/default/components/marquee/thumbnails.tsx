@@ -1,19 +1,29 @@
-import { Avatar, AvatarFallback, AvatarImage } from '@/registry/default/ui/avatar';
-import { Card, CardContent } from '@/registry/default/ui/card';
-import { Marquee } from '@/registry/default/ui/marquee';
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@/registry/default/ui/avatar/radix";
+import { Card, CardContent } from "@/registry/default/ui/card/radix";
+import { Marquee } from "@/registry/default/ui/marquee";
 
 // Unique reviews data
 const testimonials = [
   {
-    name: 'Ava Green',
-    username: '@ava',
-    body: 'Cascade AI made my workflow 10x faster!',
-    img: 'https://randomuser.me/api/portraits/women/32.jpg',
-    country: '🇦🇺 Australia',
+    name: "Ava Green",
+    username: "@ava",
+    body: "Cascade AI made my workflow 10x faster!",
+    img: "https://randomuser.me/api/portraits/women/32.jpg",
+    country: "🇦🇺 Australia",
   },
 ];
 
-function TestimonialCard({ img, name, username, body, country }: (typeof testimonials)[number]) {
+function TestimonialCard({
+  img,
+  name,
+  username,
+  body,
+  country,
+}: (typeof testimonials)[number]) {
   return (
     <Card className="w-64">
       <CardContent>
@@ -26,10 +36,14 @@ function TestimonialCard({ img, name, username, body, country }: (typeof testimo
             <figcaption className="text-sm font-medium text-foreground flex items-center gap-1">
               {name} <span className="text-xs">{country}</span>
             </figcaption>
-            <p className="text-xs font-medium text-muted-foreground">{username}</p>
+            <p className="text-xs font-medium text-muted-foreground">
+              {username}
+            </p>
           </div>
         </div>
-        <blockquote className="mt-3 text-sm text-econdary-foreground">{body}</blockquote>
+        <blockquote className="mt-3 text-sm text-econdary-foreground">
+          {body}
+        </blockquote>
       </CardContent>
     </Card>
   );

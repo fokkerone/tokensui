@@ -1,11 +1,15 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { Button } from '@/registry/default/ui/button';
-import { Calendar } from '@/registry/default/ui/calendar';
-import { Popover, PopoverContent, PopoverTrigger } from '@/registry/default/ui/popover';
-import { format } from 'date-fns';
-import { Calendar as CalendarIcon, X } from 'lucide-react';
+import * as React from "react";
+import { Button } from "@/registry/default/ui/button/radix";
+import { Calendar } from "@/registry/default/ui/calendar";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/registry/default/ui/popover";
+import { format } from "date-fns";
+import { Calendar as CalendarIcon, X } from "lucide-react";
 
 export default function DatePickerDemo() {
   const [date, setDate] = React.useState<Date>();
@@ -21,7 +25,7 @@ export default function DatePickerDemo() {
         <div className="relative w-[250px]">
           <Button type="button" variant="outline" className="w-full">
             <CalendarIcon />
-            {date ? format(date, 'PPP') : <span>Pick a date</span>}
+            {date ? format(date, "PPP") : <span>Pick a date</span>}
           </Button>
           {date && (
             <Button

@@ -8,12 +8,12 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from '@/registry/default/ui/base-sheet';
-import { Button } from '@/registry/default/ui/button/radix';
-import { Input } from '@/registry/default/ui/input/radix';
-import { Label } from '@/registry/default/ui/label';
-import { Textarea } from '@/registry/default/ui/textarea';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp } from 'lucide-react';
+} from "@/registry/default/ui/base-sheet";
+import { Button } from "@/registry/default/ui/button/base";
+import { Input } from "@/registry/default/ui/input/base";
+import { Label } from "@/registry/default/ui/label/base";
+import { Textarea } from "@/registry/default/ui/textarea/base";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp } from "lucide-react";
 
 export default function DemoSheet() {
   return (
@@ -25,7 +25,9 @@ export default function DemoSheet() {
         <SheetContent side="top">
           <SheetHeader>
             <SheetTitle>Quick Feedback</SheetTitle>
-            <SheetDescription>Share your feedback to help us improve.</SheetDescription>
+            <SheetDescription>
+              Share your feedback to help us improve.
+            </SheetDescription>
           </SheetHeader>
           <SheetBody>
             <div className="grid gap-5">
@@ -42,8 +44,14 @@ export default function DemoSheet() {
               {/* Feedback */}
               <div className="flex flex-col gap-2">
                 <Label htmlFor="feedback">Feedback</Label>
-                <Textarea id="feedback" placeholder="Describe your suggestion." rows={4} />
-                <p className="text-sm text-muted-foreground">Please don&apos;t include any sensitive information</p>
+                <Textarea
+                  id="feedback"
+                  placeholder="Describe your suggestion."
+                  rows={4}
+                />
+                <p className="text-sm text-muted-foreground">
+                  Please don&apos;t include any sensitive information
+                </p>
               </div>
             </div>
           </SheetBody>
@@ -60,7 +68,9 @@ export default function DemoSheet() {
         <SheetContent side="right">
           <SheetHeader>
             <SheetTitle>Quick Feedback</SheetTitle>
-            <SheetDescription>Share your feedback to help us improve.</SheetDescription>
+            <SheetDescription>
+              Share your feedback to help us improve.
+            </SheetDescription>
           </SheetHeader>
           <SheetBody>
             <div className="grid gap-5">
@@ -77,8 +87,14 @@ export default function DemoSheet() {
               {/* Feedback */}
               <div className="flex flex-col gap-2">
                 <Label htmlFor="feedback">Feedback</Label>
-                <Textarea id="feedback" placeholder="Describe your suggestion." rows={4} />
-                <p className="text-sm text-muted-foreground">Please don&apos;t include any sensitive information</p>
+                <Textarea
+                  id="feedback"
+                  placeholder="Describe your suggestion."
+                  rows={4}
+                />
+                <p className="text-sm text-muted-foreground">
+                  Please don&apos;t include any sensitive information
+                </p>
               </div>
             </div>
           </SheetBody>
@@ -95,7 +111,9 @@ export default function DemoSheet() {
         <SheetContent side="bottom">
           <SheetHeader>
             <SheetTitle>Quick Feedback</SheetTitle>
-            <SheetDescription>Share your feedback to help us improve.</SheetDescription>
+            <SheetDescription>
+              Share your feedback to help us improve.
+            </SheetDescription>
           </SheetHeader>
           <SheetBody>
             <div className="grid gap-5">
@@ -112,8 +130,14 @@ export default function DemoSheet() {
               {/* Feedback */}
               <div className="flex flex-col gap-2">
                 <Label htmlFor="feedback">Feedback</Label>
-                <Textarea id="feedback" placeholder="Describe your suggestion." rows={4} />
-                <p className="text-sm text-muted-foreground">Please don&apos;t include any sensitive information</p>
+                <Textarea
+                  id="feedback"
+                  placeholder="Describe your suggestion."
+                  rows={4}
+                />
+                <p className="text-sm text-muted-foreground">
+                  Please don&apos;t include any sensitive information
+                </p>
               </div>
             </div>
           </SheetBody>
@@ -130,7 +154,9 @@ export default function DemoSheet() {
         <SheetContent side="left">
           <SheetHeader>
             <SheetTitle>Quick Feedback</SheetTitle>
-            <SheetDescription>Share your feedback to help us improve.</SheetDescription>
+            <SheetDescription>
+              Share your feedback to help us improve.
+            </SheetDescription>
           </SheetHeader>
           <SheetBody>
             <div className="grid gap-5">
@@ -147,8 +173,14 @@ export default function DemoSheet() {
               {/* Feedback */}
               <div className="flex flex-col gap-2">
                 <Label htmlFor="feedback">Feedback</Label>
-                <Textarea id="feedback" placeholder="Describe your suggestion." rows={4} />
-                <p className="text-sm text-muted-foreground">Please don&apos;t include any sensitive information</p>
+                <Textarea
+                  id="feedback"
+                  placeholder="Describe your suggestion."
+                  rows={4}
+                />
+                <p className="text-sm text-muted-foreground">
+                  Please don&apos;t include any sensitive information
+                </p>
               </div>
             </div>
           </SheetBody>

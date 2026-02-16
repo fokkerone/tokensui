@@ -1,30 +1,33 @@
 import {
   AlertDialog,
   AlertDialogAction,
-  AlertDialogClose,
+  AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from '@/registry/default/ui/base-alert-dialog';
-import { Button } from '@/registry/default/ui/button/radix';
+} from "@/registry/default/ui/alert-dialog/base";
+
+import { Button } from "@/registry/default/ui/button/radix";
 
 export default function BaseAlertDialogDefault() {
   return (
     <AlertDialog>
-      <AlertDialogTrigger render={<Button variant="outline">Show dialog</Button>} />
+      <AlertDialogTrigger
+        render={<Button variant="outline">Show dialog</Button>}
+      />
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
           <AlertDialogDescription>
-            This action cannot be undone. This will permanently delete your account and remove your data from our
-            servers.
+            This action cannot be undone. This will permanently delete your
+            account and remove your data from our servers.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogClose>Cancel</AlertDialogClose>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
           <AlertDialogAction>Continue</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

@@ -1,5 +1,16 @@
-import { Alert, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';
-import { Bell, CircleAlert, CircleCheck, MessageSquareWarning, ShieldAlert, TriangleAlert } from 'lucide-react';
+import {
+  Alert,
+  AlertIcon,
+  AlertTitle,
+} from "@/registry/default/ui/alert/radix";
+import {
+  Bell,
+  CircleAlert,
+  CircleCheck,
+  MessageSquareWarning,
+  ShieldAlert,
+  TriangleAlert,
+} from "lucide-react";
 
 export default function AlertDemo() {
   return (

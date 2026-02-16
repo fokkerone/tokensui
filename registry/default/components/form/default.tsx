@@ -1,7 +1,11 @@
-'use client';
+"use client";
 
-import { Alert, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';
-import { Button } from '@/registry/default/ui/button';
+import {
+  Alert,
+  AlertIcon,
+  AlertTitle,
+} from "@/registry/default/ui/alert/radix";
+import { Button } from "@/registry/default/ui/button/radix";
 import {
   Form,
   FormControl,
@@ -10,22 +14,22 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/registry/default/ui/form';
-import { Input } from '@/registry/default/ui/input';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { RiCheckboxCircleFill } from '@remixicon/react';
-import { useForm } from 'react-hook-form';
-import { toast } from 'sonner';
-import { z } from 'zod';
+} from "@/registry/default/ui/form";
+import { Input } from "@/registry/default/ui/input/radix";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { RiCheckboxCircleFill } from "@remixicon/react";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
+import { z } from "zod";
 
 const FormSchema = z.object({
-  email: z.string().check(z.email('Please enter a valid email address.')),
+  email: z.string().check(z.email("Please enter a valid email address.")),
 });
 
 export default function InputDemo() {
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
-    defaultValues: { email: '' },
+    defaultValues: { email: "" },
   });
 
   const onSubmit = () => {

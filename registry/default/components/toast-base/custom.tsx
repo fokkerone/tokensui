@@ -1,9 +1,14 @@
-'use client';
+"use client";
 
-import { useToast } from '@/registry/default/hooks/use-toast';
-import { Alert, AlertIcon, AlertTitle, AlertToolbar } from '@/registry/default/ui/alert';
-import { Button } from '@/registry/default/ui/button/base';
-import { CircleAlert } from 'lucide-react';
+import { useToast } from "@/registry/default/hooks/use-toast";
+import {
+  Alert,
+  AlertIcon,
+  AlertTitle,
+  AlertToolbar,
+} from "@/registry/default/ui/alert/radix";
+import { Button } from "@/registry/default/ui/button/base";
+import { CircleAlert } from "lucide-react";
 
 export default function ToastDemo() {
   const toast = useToast();
@@ -16,7 +21,11 @@ export default function ToastDemo() {
           const id = toast.add({
             data: {
               content: (
-                <Alert close={true} onClose={() => toast.close(id)} className="border border-border shadow-lg">
+                <Alert
+                  close={true}
+                  onClose={() => toast.close(id)}
+                  className="border border-border shadow-lg"
+                >
                   <AlertIcon>
                     <CircleAlert />
                   </AlertIcon>
@@ -40,7 +49,12 @@ export default function ToastDemo() {
           const id = toast.add({
             data: {
               content: (
-                <Alert close={true} variant="primary" icon="primary" onClose={() => toast.close(id)}>
+                <Alert
+                  close={true}
+                  variant="primary"
+                  icon="primary"
+                  onClose={() => toast.close(id)}
+                >
                   <AlertIcon>
                     <CircleAlert />
                   </AlertIcon>
@@ -59,7 +73,12 @@ export default function ToastDemo() {
           const id = toast.add({
             data: {
               content: (
-                <Alert close={true} variant="success" icon="success" onClose={() => toast.close(id)}>
+                <Alert
+                  close={true}
+                  variant="success"
+                  icon="success"
+                  onClose={() => toast.close(id)}
+                >
                   <AlertIcon>
                     <CircleAlert />
                   </AlertIcon>
@@ -78,7 +97,12 @@ export default function ToastDemo() {
           const id = toast.add({
             data: {
               content: (
-                <Alert close={true} variant="destructive" icon="destructive" onClose={() => toast.close(id)}>
+                <Alert
+                  close={true}
+                  variant="destructive"
+                  icon="destructive"
+                  onClose={() => toast.close(id)}
+                >
                   <AlertIcon>
                     <CircleAlert />
                   </AlertIcon>
@@ -97,7 +121,12 @@ export default function ToastDemo() {
           const id = toast.add({
             data: {
               content: (
-                <Alert close={true} variant="warning" icon="warning" onClose={() => toast.close(id)}>
+                <Alert
+                  close={true}
+                  variant="warning"
+                  icon="warning"
+                  onClose={() => toast.close(id)}
+                >
                   <AlertIcon>
                     <CircleAlert />
                   </AlertIcon>
@@ -116,7 +145,12 @@ export default function ToastDemo() {
           const id = toast.add({
             data: {
               content: (
-                <Alert close={true} variant="info" icon="info" onClose={() => toast.close(id)}>
+                <Alert
+                  close={true}
+                  variant="info"
+                  icon="info"
+                  onClose={() => toast.close(id)}
+                >
                   <AlertIcon>
                     <CircleAlert />
                   </AlertIcon>

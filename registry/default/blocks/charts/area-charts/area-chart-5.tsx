@@ -1,54 +1,68 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { Card, CardContent, CardHeader, CardHeading, CardTitle, CardToolbar } from '@/registry/default/ui/card';
-import { ChartConfig, ChartContainer, ChartTooltip } from '@/registry/default/ui/chart';
-import { ToggleGroup, ToggleGroupItem } from '@/registry/default/ui/toggle-group';
-import { Area, ComposedChart, Line, XAxis, YAxis } from 'recharts';
+import React, { useState } from "react";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardHeading,
+  CardTitle,
+  CardToolbar,
+} from "@/registry/default/ui/card/radix";
+import {
+  ChartConfig,
+  ChartContainer,
+  ChartTooltip,
+} from "@/registry/default/ui/chart";
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@/registry/default/ui/toggle-group";
+import { Area, ComposedChart, Line, XAxis, YAxis } from "recharts";
 
 // DeFi protocol financial data
 const financeData = {
   day: [
-    { month: '00:00', totalDeposits: 4.2, totalBorrowed: 3.1 },
-    { month: '04:00', totalDeposits: 4.3, totalBorrowed: 3.2 },
-    { month: '08:00', totalDeposits: 4.5, totalBorrowed: 3.3 },
-    { month: '12:00', totalDeposits: 4.7, totalBorrowed: 3.3 },
-    { month: '16:00', totalDeposits: 4.6, totalBorrowed: 3.2 },
-    { month: '20:00', totalDeposits: 4.4, totalBorrowed: 3.1 },
+    { month: "00:00", totalDeposits: 4.2, totalBorrowed: 3.1 },
+    { month: "04:00", totalDeposits: 4.3, totalBorrowed: 3.2 },
+    { month: "08:00", totalDeposits: 4.5, totalBorrowed: 3.3 },
+    { month: "12:00", totalDeposits: 4.7, totalBorrowed: 3.3 },
+    { month: "16:00", totalDeposits: 4.6, totalBorrowed: 3.2 },
+    { month: "20:00", totalDeposits: 4.4, totalBorrowed: 3.1 },
   ],
   week: [
-    { month: 'Mon', totalDeposits: 4.2, totalBorrowed: 3.1 },
-    { month: 'Tue', totalDeposits: 4.3, totalBorrowed: 3.2 },
-    { month: 'Wed', totalDeposits: 4.5, totalBorrowed: 3.3 },
-    { month: 'Thu', totalDeposits: 4.7, totalBorrowed: 3.3 },
-    { month: 'Fri', totalDeposits: 4.6, totalBorrowed: 3.2 },
-    { month: 'Sat', totalDeposits: 4.4, totalBorrowed: 3.1 },
-    { month: 'Sun', totalDeposits: 4.3, totalBorrowed: 3.0 },
+    { month: "Mon", totalDeposits: 4.2, totalBorrowed: 3.1 },
+    { month: "Tue", totalDeposits: 4.3, totalBorrowed: 3.2 },
+    { month: "Wed", totalDeposits: 4.5, totalBorrowed: 3.3 },
+    { month: "Thu", totalDeposits: 4.7, totalBorrowed: 3.3 },
+    { month: "Fri", totalDeposits: 4.6, totalBorrowed: 3.2 },
+    { month: "Sat", totalDeposits: 4.4, totalBorrowed: 3.1 },
+    { month: "Sun", totalDeposits: 4.3, totalBorrowed: 3.0 },
   ],
   month: [
-    { month: 'Jun', totalDeposits: 4.2, totalBorrowed: 3.1 },
-    { month: 'Jul', totalDeposits: 4.0, totalBorrowed: 2.9 },
-    { month: 'Aug', totalDeposits: 4.1, totalBorrowed: 3.0 },
-    { month: 'Sep', totalDeposits: 4.3, totalBorrowed: 3.1 },
-    { month: 'Oct', totalDeposits: 4.5, totalBorrowed: 3.2 },
-    { month: 'Nov', totalDeposits: 4.7, totalBorrowed: 3.3 },
-    { month: 'Dec', totalDeposits: 4.6, totalBorrowed: 3.2 },
-    { month: 'Jan', totalDeposits: 4.4, totalBorrowed: 3.1 },
-    { month: 'Feb', totalDeposits: 4.3, totalBorrowed: 3.0 },
-    { month: 'Mar', totalDeposits: 4.5, totalBorrowed: 3.2 },
-    { month: 'Apr', totalDeposits: 4.8, totalBorrowed: 3.4 },
-    { month: 'May', totalDeposits: 4.7, totalBorrowed: 3.3 },
+    { month: "Jun", totalDeposits: 4.2, totalBorrowed: 3.1 },
+    { month: "Jul", totalDeposits: 4.0, totalBorrowed: 2.9 },
+    { month: "Aug", totalDeposits: 4.1, totalBorrowed: 3.0 },
+    { month: "Sep", totalDeposits: 4.3, totalBorrowed: 3.1 },
+    { month: "Oct", totalDeposits: 4.5, totalBorrowed: 3.2 },
+    { month: "Nov", totalDeposits: 4.7, totalBorrowed: 3.3 },
+    { month: "Dec", totalDeposits: 4.6, totalBorrowed: 3.2 },
+    { month: "Jan", totalDeposits: 4.4, totalBorrowed: 3.1 },
+    { month: "Feb", totalDeposits: 4.3, totalBorrowed: 3.0 },
+    { month: "Mar", totalDeposits: 4.5, totalBorrowed: 3.2 },
+    { month: "Apr", totalDeposits: 4.8, totalBorrowed: 3.4 },
+    { month: "May", totalDeposits: 4.7, totalBorrowed: 3.3 },
   ],
 };
 
 const chartConfig = {
   totalDeposits: {
-    label: 'Total Deposits',
-    color: 'hsl(264, 82%, 70%)',
+    label: "Total Deposits",
+    color: "hsl(264, 82%, 70%)",
   },
   totalBorrowed: {
-    label: 'Total Borrowed',
-    color: 'hsl(172, 82%, 60%)',
+    label: "Total Borrowed",
+    color: "hsl(172, 82%, 60%)",
   },
 } satisfies ChartConfig;
 
@@ -67,7 +81,8 @@ const CustomTooltip = ({ active, payload, label }: TooltipProps) => {
   if (active && payload && payload.length) {
     // Filter to unique dataKeys to avoid duplicates from Area + Line components
     const uniquePayload = payload.filter(
-      (entry, index, self) => index === self.findIndex((item) => item.dataKey === entry.dataKey),
+      (entry, index, self) =>
+        index === self.findIndex((item) => item.dataKey === entry.dataKey),
     );
 
     return (
@@ -75,9 +90,15 @@ const CustomTooltip = ({ active, payload, label }: TooltipProps) => {
         <div className="text-xs text-zinc-400 mb-2">{label}</div>
         {uniquePayload.map((entry, index) => (
           <div key={index} className="flex items-center gap-2 mb-1">
-            <div className="w-2 h-2 rounded-full" style={{ backgroundColor: entry.color }} />
+            <div
+              className="w-2 h-2 rounded-full"
+              style={{ backgroundColor: entry.color }}
+            />
             <span className="text-sm text-zinc-300">
-              {entry.dataKey === 'totalDeposits' ? 'Total Deposits' : 'Total Borrowed'}:
+              {entry.dataKey === "totalDeposits"
+                ? "Total Deposits"
+                : "Total Borrowed"}
+              :
             </span>
             <span className="font-semibold">${entry.value.toFixed(2)}M</span>
           </div>
@@ -90,15 +111,15 @@ const CustomTooltip = ({ active, payload, label }: TooltipProps) => {
 
 // Period configuration
 const PERIODS = {
-  day: { key: 'day', label: 'Day' },
-  week: { key: 'week', label: 'Week' },
-  month: { key: 'month', label: 'Month' },
+  day: { key: "day", label: "Day" },
+  week: { key: "week", label: "Week" },
+  month: { key: "month", label: "Month" },
 } as const;
 
 type PeriodKey = keyof typeof PERIODS;
 
 export default function AreaChart5() {
-  const [selectedPeriod, setSelectedPeriod] = useState<PeriodKey>('month');
+  const [selectedPeriod, setSelectedPeriod] = useState<PeriodKey>("month");
 
   // Get data for selected period
   const currentData = financeData[selectedPeriod];
@@ -113,8 +134,12 @@ export default function AreaChart5() {
         <CardHeader className="min-h-auto gap-5 p-8 border-0">
           <CardHeading className="flex flex-wrap items-end gap-5">
             <div className="min-w-40 space-y-0.5 me-2.5">
-              <div className="text-sm text-zinc-400 mb-1">Total Value Locked</div>
-              <div className="text-3xl leading-none font-bold">${(totalValueLocked * 1000).toLocaleString()}.15</div>
+              <div className="text-sm text-zinc-400 mb-1">
+                Total Value Locked
+              </div>
+              <div className="text-3xl leading-none font-bold">
+                ${(totalValueLocked * 1000).toLocaleString()}.15
+              </div>
             </div>
             <div className="flex items-center flex-wrap gap-2.5 mb-1.5">
               <div className="space-y-0.5 pe-10">
@@ -154,7 +179,9 @@ export default function AreaChart5() {
             <ToggleGroup
               type="single"
               value={selectedPeriod}
-              onValueChange={(value) => value && setSelectedPeriod(value as PeriodKey)}
+              onValueChange={(value) =>
+                value && setSelectedPeriod(value as PeriodKey)
+              }
               className="bg-zinc-800 p-1 rounded-full"
             >
               {Object.values(PERIODS).map((period) => (
@@ -184,11 +211,18 @@ export default function AreaChart5() {
                   left: 15,
                   bottom: 25,
                 }}
-                style={{ overflow: 'visible' }}
+                style={{ overflow: "visible" }}
               >
                 <defs>
                   {/* Grid pattern */}
-                  <pattern id="gridPattern" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+                  <pattern
+                    id="gridPattern"
+                    x="0"
+                    y="0"
+                    width="30"
+                    height="30"
+                    patternUnits="userSpaceOnUse"
+                  >
                     <path
                       d="M 30 0 L 0 0 0 30"
                       fill="none"
@@ -199,22 +233,72 @@ export default function AreaChart5() {
                   </pattern>
 
                   {/* Linear gradients for areas */}
-                  <linearGradient id="depositsAreaGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor={chartConfig.totalDeposits.color} stopOpacity="0.3" />
-                    <stop offset="100%" stopColor={chartConfig.totalDeposits.color} stopOpacity="0.02" />
+                  <linearGradient
+                    id="depositsAreaGradient"
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="1"
+                  >
+                    <stop
+                      offset="0%"
+                      stopColor={chartConfig.totalDeposits.color}
+                      stopOpacity="0.3"
+                    />
+                    <stop
+                      offset="100%"
+                      stopColor={chartConfig.totalDeposits.color}
+                      stopOpacity="0.02"
+                    />
                   </linearGradient>
 
-                  <linearGradient id="borrowedAreaGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor={chartConfig.totalBorrowed.color} stopOpacity="0.3" />
-                    <stop offset="100%" stopColor={chartConfig.totalBorrowed.color} stopOpacity="0.02" />
+                  <linearGradient
+                    id="borrowedAreaGradient"
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="1"
+                  >
+                    <stop
+                      offset="0%"
+                      stopColor={chartConfig.totalBorrowed.color}
+                      stopOpacity="0.3"
+                    />
+                    <stop
+                      offset="100%"
+                      stopColor={chartConfig.totalBorrowed.color}
+                      stopOpacity="0.02"
+                    />
                   </linearGradient>
 
                   {/* Shadow filters for dots */}
-                  <filter id="dotShadow" x="-100%" y="-100%" width="300%" height="300%">
-                    <feDropShadow dx="2" dy="2" stdDeviation="3" floodColor="rgba(0,0,0,0.4)" />
+                  <filter
+                    id="dotShadow"
+                    x="-100%"
+                    y="-100%"
+                    width="300%"
+                    height="300%"
+                  >
+                    <feDropShadow
+                      dx="2"
+                      dy="2"
+                      stdDeviation="3"
+                      floodColor="rgba(0,0,0,0.4)"
+                    />
                   </filter>
-                  <filter id="activeDotShadow" x="-100%" y="-100%" width="300%" height="300%">
-                    <feDropShadow dx="3" dy="4" stdDeviation="6" floodColor="rgba(0,0,0,0.6)" />
+                  <filter
+                    id="activeDotShadow"
+                    x="-100%"
+                    y="-100%"
+                    width="300%"
+                    height="300%"
+                  >
+                    <feDropShadow
+                      dx="3"
+                      dy="4"
+                      stdDeviation="6"
+                      floodColor="rgba(0,0,0,0.6)"
+                    />
                   </filter>
                 </defs>
 
@@ -225,23 +309,23 @@ export default function AreaChart5() {
                   width="100%"
                   height="100%"
                   fill="url(#gridPattern)"
-                  style={{ pointerEvents: 'none' }}
+                  style={{ pointerEvents: "none" }}
                 />
 
                 <XAxis
                   dataKey="month"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fontSize: 12, fill: 'rgb(148 163 184)' }}
+                  tick={{ fontSize: 12, fill: "rgb(148 163 184)" }}
                   tickMargin={15}
                 />
 
                 <YAxis
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fontSize: 12, fill: 'rgb(148 163 184)' }}
+                  tick={{ fontSize: 12, fill: "rgb(148 163 184)" }}
                   tickFormatter={(value) => `$${value.toFixed(1)}M`}
-                  domain={['dataMin - 0.2', 'dataMax + 0.2']}
+                  domain={["dataMin - 0.2", "dataMax + 0.2"]}
                   tickMargin={15}
                 />
 
@@ -275,16 +359,16 @@ export default function AreaChart5() {
                   dot={{
                     r: 4,
                     fill: chartConfig.totalDeposits.color,
-                    stroke: 'white',
+                    stroke: "white",
                     strokeWidth: 2,
-                    filter: 'url(#dotShadow)',
+                    filter: "url(#dotShadow)",
                   }}
                   activeDot={{
                     r: 6,
                     fill: chartConfig.totalDeposits.color,
                     strokeWidth: 2,
-                    stroke: 'white',
-                    filter: 'url(#activeDotShadow)',
+                    stroke: "white",
+                    filter: "url(#activeDotShadow)",
                   }}
                 />
 
@@ -296,16 +380,16 @@ export default function AreaChart5() {
                   dot={{
                     r: 4,
                     fill: chartConfig.totalBorrowed.color,
-                    stroke: 'white',
+                    stroke: "white",
                     strokeWidth: 2,
-                    filter: 'url(#dotShadow)',
+                    filter: "url(#dotShadow)",
                   }}
                   activeDot={{
                     r: 6,
                     fill: chartConfig.totalBorrowed.color,
                     strokeWidth: 2,
-                    stroke: 'white',
-                    filter: 'url(#activeDotShadow)',
+                    stroke: "white",
+                    filter: "url(#activeDotShadow)",
                   }}
                 />
               </ComposedChart>

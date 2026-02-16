@@ -1,6 +1,5 @@
 "use client";
 
-import { useId } from "react";
 import ClockWidget from "./index";
 
 export default function CheckboxDemo() {

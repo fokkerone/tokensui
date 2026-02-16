@@ -1,8 +1,11 @@
-'use client';
+"use client";
 
-import { useId } from 'react';
-import { Label } from '@/registry/default/ui/label';
-import { RadioGroup, RadioGroupItem } from '@/registry/default/ui/radio-group/radix';
+import { useId } from "react";
+import { Label } from "@/registry/default/ui/label/radix";
+import {
+  RadioGroup,
+  RadioGroupItem,
+} from "@/registry/default/ui/radio-group/radix";
 
 export default function RadioGroupDemo() {
   const id1 = useId();

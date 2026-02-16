@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { Badge } from '@/registry/default/ui/badge';
-import { Button } from '@/registry/default/ui/button';
-import { Input } from '@/registry/default/ui/input';
-import { Separator } from '@/registry/default/ui/separator';
-import { RotateCcw, ShieldCheck, ShoppingCart, Truck } from 'lucide-react';
+import { useState } from "react";
+import { Badge } from "@/registry/default/ui/badge/radix";
+import { Button } from "@/registry/default/ui/button/radix";
+import { Input } from "@/registry/default/ui/input/radix";
+import { Separator } from "@/registry/default/ui/separator";
+import { RotateCcw, ShieldCheck, ShoppingCart, Truck } from "lucide-react";
 
 interface OrderSummaryProps {
   itemCount: number;
@@ -13,13 +13,19 @@ interface OrderSummaryProps {
   shipping: number;
 }
 
-export const OrderSummary = ({ itemCount, subtotal, shipping }: OrderSummaryProps) => {
-  const [promoCode, setPromoCode] = useState('');
+export const OrderSummary = ({
+  itemCount,
+  subtotal,
+  shipping,
+}: OrderSummaryProps) => {
+  const [promoCode, setPromoCode] = useState("");
   const total = subtotal + shipping;
 
   return (
     <div className="bg-card rounded-lg shadow-card p-6 animate-fade-in sticky top-6">
-      <h2 className="font-heading font-semibold text-xl text-foreground mb-6">Order Summary</h2>
+      <h2 className="font-heading font-semibold text-xl text-foreground mb-6">
+        Order Summary
+      </h2>
 
       {/* Promo Code Input */}
       <div className="flex gap-2 mb-4">
@@ -55,11 +61,15 @@ export const OrderSummary = ({ itemCount, subtotal, shipping }: OrderSummaryProp
       <div className="space-y-3 mb-4">
         <div className="flex justify-between text-sm">
           <span className="text-muted-foreground">Subtotal</span>
-          <span className="text-foreground font-medium">${subtotal.toFixed(2)}</span>
+          <span className="text-foreground font-medium">
+            ${subtotal.toFixed(2)}
+          </span>
         </div>
         <div className="flex justify-between text-sm">
           <span className="text-muted-foreground">Shipping</span>
-          <span className="text-foreground font-medium">${shipping.toFixed(2)}</span>
+          <span className="text-foreground font-medium">
+            ${shipping.toFixed(2)}
+          </span>
         </div>
       </div>
 
@@ -67,8 +77,12 @@ export const OrderSummary = ({ itemCount, subtotal, shipping }: OrderSummaryProp
 
       {/* Total */}
       <div className="flex justify-between items-center mb-6">
-        <span className="font-heading font-semibold text-lg text-foreground">Total</span>
-        <span className="font-heading font-bold text-xl text-foreground">${total.toFixed(2)}</span>
+        <span className="font-heading font-semibold text-lg text-foreground">
+          Total
+        </span>
+        <span className="font-heading font-bold text-xl text-foreground">
+          ${total.toFixed(2)}
+        </span>
       </div>
 
       {/* Checkout Button */}
@@ -77,7 +91,9 @@ export const OrderSummary = ({ itemCount, subtotal, shipping }: OrderSummaryProp
       </Button>
 
       {/* Tax Note */}
-      <p className="text-xs text-center text-muted-foreground mt-4">Taxes calculated at checkout</p>
+      <p className="text-xs text-center text-muted-foreground mt-4">
+        Taxes calculated at checkout
+      </p>
 
       <Separator className="my-6 bg-border" />
 

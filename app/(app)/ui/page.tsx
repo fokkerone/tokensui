@@ -4,12 +4,12 @@ import React from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Button } from "@/registry/default/ui/button";
+import { Button } from "@/registry/default/ui/button/base";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/registry/default/ui/collapsible";
+} from "@/registry/default/ui/collapsible/radix";
 import {
   HoverCard,
   HoverCardContent,
@@ -105,16 +105,16 @@ export default function Page() {
                                   variant="outline"
                                   size="sm"
                                   className="cursor-pointer"
-                                  asChild
-                                >
-                                  <Link
-                                    href={`/docs/${getSlug(component.title)}#${getSlug(example)}`}
-                                    target="_blank"
-                                    className="block cursor-pointer"
-                                  >
-                                    {example}
-                                  </Link>
-                                </Button>
+                                  render={() => (
+                                    <Link
+                                      href={`/docs/${getSlug(component.title)}#${getSlug(example)}`}
+                                      target="_blank"
+                                      className="block cursor-pointer"
+                                    >
+                                      {example}
+                                    </Link>
+                                  )}
+                                ></Button>
                               </HoverCardTrigger>
                               <HoverCardContent
                                 side="top"

@@ -1,20 +1,22 @@
 import {
   AlertDialog,
   AlertDialogAction,
-  AlertDialogClose,
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from '@/registry/default/ui/base-alert-dialog';
-import { Button } from '@/registry/default/ui/button/base';
+} from "@/registry/default/ui/alert-dialog/base";
+
+import { Button } from "@/registry/default/ui/button/base";
 
 export default function BaseAlertDialogDestructive() {
   return (
     <AlertDialog>
-      <AlertDialogTrigger render={<Button variant="destructive">Show dialog</Button>} />
+      <AlertDialogTrigger
+        render={<Button variant="destructive">Show dialog</Button>}
+      />
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Discard draft?</AlertDialogTitle>
@@ -23,8 +25,9 @@ export default function BaseAlertDialogDestructive() {
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogClose>Cancel</AlertDialogClose>
-          <AlertDialogAction render={<Button variant="destructive">Discard</Button>} />
+          <AlertDialogAction
+            render={<Button variant="destructive">Discard</Button>}
+          />
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

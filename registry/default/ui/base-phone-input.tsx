@@ -12,7 +12,7 @@ import {
   ComboboxSeparator,
   ComboboxTrigger,
   ComboboxValue,
-} from "@/registry/default/ui/base-combobox";
+} from "@/registry/default/ui/combobox/base";
 import { Input } from "@/registry/default/ui/input/base";
 import { ScrollArea } from "@/registry/default/ui/base-scroll-area";
 import { Button } from "@/registry/default/ui/button/base";

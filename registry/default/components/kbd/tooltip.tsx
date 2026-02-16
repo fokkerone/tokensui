@@ -1,6 +1,10 @@
-import { Button } from '@/registry/default/ui/button';
-import { Kbd, KbdGroup } from '@/registry/default/ui/kbd';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/registry/default/ui/tooltip';
+import { Button } from "@/registry/default/ui/button/radix";
+import { Kbd, KbdGroup } from "@/registry/default/ui/kbd";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/registry/default/ui/tooltip";
 
 export default function KbdTooltip() {
   return (
@@ -25,7 +29,7 @@ export default function KbdTooltip() {
         </TooltipTrigger>
         <TooltipContent>
           <div className="flex items-center gap-2">
-            Print Document{' '}
+            Print Document{" "}
             <KbdGroup>
               <Kbd>Ctrl</Kbd>
               <Kbd>P</Kbd>

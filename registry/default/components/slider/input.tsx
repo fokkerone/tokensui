@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useId } from 'react';
-import { useSliderInput } from '@/registry/default/hooks/use-slider-input';
-import { Input } from '@/registry/default/ui/input';
-import { Label } from '@/registry/default/ui/label';
-import { Slider, SliderThumb } from '@/registry/default/ui/slider/radix';
+import { useId } from "react";
+import { useSliderInput } from "@/registry/default/hooks/use-slider-input";
+import { Input } from "@/registry/default/ui/input/radix";
+import { Label } from "@/registry/default/ui/label/radix";
+import { Slider, SliderThumb } from "@/registry/default/ui/slider/radix";
 
 const items = [
   { id: 1, price: 80 },
@@ -21,7 +21,13 @@ export default function PriceRangeSlider() {
   const minValue = Math.min(...items.map((item) => item.price));
   const maxValue = Math.max(...items.map((item) => item.price));
 
-  const { sliderValues, inputValues, handleSliderChange, handleInputChange, validateAndUpdateValue } = useSliderInput({
+  const {
+    sliderValues,
+    inputValues,
+    handleSliderChange,
+    handleInputChange,
+    validateAndUpdateValue,
+  } = useSliderInput({
     minValue,
     maxValue,
     initialValue: [200, 800],

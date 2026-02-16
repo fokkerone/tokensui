@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { Button } from "@/registry/default/ui/button";
+import { Button } from "@/registry/default/ui/button/radix";
 import { useDataGrid } from "@/registry/default/ui/data-grid";
 import {
   Select,

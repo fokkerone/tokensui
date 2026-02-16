@@ -6,10 +6,11 @@ import {
   Dialog,
   DialogContent,
   DialogTitle,
-} from "@/registry/default/ui/dialog";
+} from "@/registry/default/ui/dialog/radix";
 import { type DialogProps } from "@radix-ui/react-dialog";
 import { Command as CommandPrimitive } from "cmdk";
 import { Check, LucideIcon, Search } from "lucide-react";
+
 import {
   commandItemVariants,
   commandGroupVariants,

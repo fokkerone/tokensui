@@ -1,0 +1,113 @@
+---
+title: Input Group 
+description: Add addons, buttons, and helper content to inputs.
+component: true
+---
+
+<ExamplePreview path="input-group/default" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+  <CliCommands name="input" />
+</TabsContent>
+
+<TabsContent value="manual">    
+<Steps>
+
+<Step>
+Install the following dependencies:
+
+```bash
+npm i radix-ui
+```
+
+</Step>
+
+<Step>
+Copy and paste the following code into your project’s `components/ui/input.tsx` file.
+
+<ComponentPreview name="input" />
+
+</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Alignment
+
+### Inline start
+
+<ExamplePreview path="input-group/inline-start" />
+
+### Inline end
+
+<ExamplePreview path="input-group/inline-end" />
+
+### Block start
+
+<ExamplePreview path="input-group/block-start" />
+
+### Block end
+
+<ExamplePreview path="input-group/block-end" />
+
+## Examples
+
+### Icon
+
+<ExamplePreview path="input-group/icon" />
+
+### Text
+
+<ExamplePreview path="input-group/text" />
+
+### Button
+
+<ExamplePreview path="input-group/button" />
+
+### KDB
+
+<ExamplePreview path="input-group/kdb" />
+
+### Dropdown
+
+<ExamplePreview path="input-group/dropdown" />
+
+### Spinner
+
+
+-- needs Spinner component -- 
+
+### Textarea
+
+<ExamplePreview path="input-group/textarea" />
+
+
+## API Reference
+
+This component extends the native HTML `<input>` element with additional styling and size variants.
+
+### Input
+
+This component is a custom implementation that extends the native HTML `<input>` element with the following custom props:
+
+| **Prop**                                                                                   | **Type**                                                 | **Default** |
+| ------------------------------------------------------------------------------------------ | -------------------------------------------------------- | ----------- |
+| `variant` <PopoverInfo>Controls the variant of the input field.</PopoverInfo>              | ~enum~ <PopoverInfo> "md" \| "sm" \| "xs" </PopoverInfo> | ~"md"~      |
+| `className` <PopoverInfo>Additional class names for styling the input field.</PopoverInfo> | ~string~                                                 | <Na/>       |
+
+## Credits
+
+- Built with [Radix UI Slot](https://www.radix-ui.com/primitives/docs/utilities/slot).
+- Built with [React Aria](https://react-spectrum.adobe.com/react-aria/index.html).

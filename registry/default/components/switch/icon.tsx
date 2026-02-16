@@ -1,7 +1,11 @@
-import { useId } from 'react';
-import { Label } from '@/registry/default/ui/label';
-import { Switch, SwitchIndicator, SwitchWrapper } from '@/registry/default/ui/switch/radix';
-import { Moon, Sun } from 'lucide-react';
+import { useId } from "react";
+import { Label } from "@/registry/default/ui/label/radix";
+import {
+  Switch,
+  SwitchIndicator,
+  SwitchWrapper,
+} from "@/registry/default/ui/switch/radix";
+import { Moon, Sun } from "lucide-react";
 
 export default function SwitchDemo() {
   const id = useId();

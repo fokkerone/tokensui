@@ -8,7 +8,7 @@ import {
   AutocompleteItem,
   AutocompleteList,
 } from "@/registry/default/ui/autocomplete/base";
-import { Label } from "@/registry/default/ui/base-label";
+import { Label } from "@/registry/default/ui/label/radix";
 
 export default function AutocompleteDemo() {
   return (

@@ -14,7 +14,7 @@ import {
   ComboboxItemIndicator,
   ComboboxList,
   ComboboxValue,
-} from "@/registry/default/ui/base-combobox";
+} from "@/registry/default/ui/combobox/base";
 import {
   Dialog,
   DialogClose,
@@ -23,7 +23,7 @@ import {
   DialogTitle,
 } from "@/registry/default/ui/base-dialog";
 import { Input } from "@/registry/default/ui/input/base";
-import { Label } from "@/registry/default/ui/base-label";
+import { Label } from "@/registry/default/ui/label/base";
 import { PlusIcon } from "lucide-react";
 
 export default function ComboboxCreatableDemo() {

@@ -1,17 +1,29 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
+import { useState } from "react";
 import {
   formatBytes,
   useFileUpload,
   type FileMetadata,
   type FileWithPreview,
-} from '@/registry/default/hooks/use-file-upload';
-import { Alert, AlertContent, AlertDescription, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';
-import { Button } from '@/registry/default/ui/button';
-import { ImageIcon, TriangleAlert, Upload, XIcon, ZoomInIcon } from 'lucide-react';
-import { toAbsoluteUrl } from '@/lib/helpers';
-import { cn } from '@/lib/utils';
+} from "@/registry/default/hooks/use-file-upload";
+import {
+  Alert,
+  AlertContent,
+  AlertDescription,
+  AlertIcon,
+  AlertTitle,
+} from "@/registry/default/ui/alert/radix";
+import { Button } from "@/registry/default/ui/button/radix";
+import {
+  ImageIcon,
+  TriangleAlert,
+  Upload,
+  XIcon,
+  ZoomInIcon,
+} from "lucide-react";
+import { toAbsoluteUrl } from "@/lib/helpers";
+import { cn } from "@/lib/utils";
 
 interface GalleryUploadProps {
   maxFiles?: number;
@@ -25,7 +37,7 @@ interface GalleryUploadProps {
 export default function GalleryUpload({
   maxFiles = 10,
   maxSize = 5 * 1024 * 1024, // 5MB
-  accept = 'image/*',
+  accept = "image/*",
   multiple = true,
   className,
   onFilesChange,
@@ -35,18 +47,18 @@ export default function GalleryUpload({
   // Create default images using FileMetadata type
   const defaultImages: FileMetadata[] = [
     {
-      id: 'default-1',
-      name: 'avatar-1.png',
+      id: "default-1",
+      name: "avatar-1.png",
       size: 44608,
-      type: 'image/png',
-      url: toAbsoluteUrl('/media/avatars/1.png'),
+      type: "image/png",
+      url: toAbsoluteUrl("/media/avatars/1.png"),
     },
     {
-      id: 'default-2',
-      name: 'avatar-2.png',
+      id: "default-2",
+      name: "avatar-2.png",
       size: 42144,
-      type: 'image/png',
-      url: toAbsoluteUrl('/media/avatars/2.png'),
+      type: "image/png",
+      url: toAbsoluteUrl("/media/avatars/2.png"),
     },
   ];
 
@@ -73,16 +85,18 @@ export default function GalleryUpload({
 
   const isImage = (file: File | FileMetadata) => {
     const type = file instanceof File ? file.type : file.type;
-    return type.startsWith('image/');
+    return type.startsWith("image/");
   };
 
   return (
-    <div className={cn('w-full max-w-4xl', className)}>
+    <div className={cn("w-full max-w-4xl", className)}>
       {/* Upload Area */}
       <div
         className={cn(
-          'relative rounded-lg border border-dashed p-8 text-center transition-colors',
-          isDragging ? 'border-primary bg-primary/5' : 'border-muted-foreground/25 hover:border-muted-foreground/50',
+          "relative rounded-lg border border-dashed p-8 text-center transition-colors",
+          isDragging
+            ? "border-primary bg-primary/5"
+            : "border-muted-foreground/25 hover:border-muted-foreground/50",
         )}
         onDragEnter={handleDragEnter}
         onDragLeave={handleDragLeave}
@@ -94,18 +108,26 @@ export default function GalleryUpload({
         <div className="flex flex-col items-center gap-4">
           <div
             className={cn(
-              'flex h-16 w-16 items-center justify-center rounded-full',
-              isDragging ? 'bg-primary/10' : 'bg-muted',
+              "flex h-16 w-16 items-center justify-center rounded-full",
+              isDragging ? "bg-primary/10" : "bg-muted",
             )}
           >
-            <ImageIcon className={cn('h-5 w-5', isDragging ? 'text-primary' : 'text-muted-foreground')} />
+            <ImageIcon
+              className={cn(
+                "h-5 w-5",
+                isDragging ? "text-primary" : "text-muted-foreground",
+              )}
+            />
           </div>
 
           <div className="space-y-2">
             <h3 className="text-lg font-semibold">Upload images to gallery</h3>
-            <p className="text-sm text-muted-foreground">Drag and drop images here or click to browse</p>
+            <p className="text-sm text-muted-foreground">
+              Drag and drop images here or click to browse
+            </p>
             <p className="text-xs text-muted-foreground">
-              PNG, JPG, GIF up to {formatBytes(maxSize)} each (max {maxFiles} files)
+              PNG, JPG, GIF up to {formatBytes(maxSize)} each (max {maxFiles}{" "}
+              files)
             </p>
           </div>
 
@@ -124,7 +146,10 @@ export default function GalleryUpload({
               Gallery ({files.length}/{maxFiles})
             </h4>
             <div className="text-xs text-muted-foreground">
-              Total: {formatBytes(files.reduce((acc, file) => acc + file.file.size, 0))}
+              Total:{" "}
+              {formatBytes(
+                files.reduce((acc, file) => acc + file.file.size, 0),
+              )}
             </div>
           </div>
           <Button onClick={clearFiles} variant="outline" size="sm">
@@ -165,15 +190,24 @@ export default function GalleryUpload({
                 )}
 
                 {/* Remove Button */}
-                <Button onClick={() => removeFile(fileItem.id)} variant="secondary" size="icon" className="size-7">
+                <Button
+                  onClick={() => removeFile(fileItem.id)}
+                  variant="secondary"
+                  size="icon"
+                  className="size-7"
+                >
                   <XIcon className="opacity-100/80" />
                 </Button>
               </div>
 
               {/* File Info */}
               <div className="absolute bottom-0 left-0 right-0 rounded-b-lg bg-black/70 p-2 text-white opacity-0 transition-opacity group-hover:opacity-100">
-                <p className="truncate text-xs font-medium">{fileItem.file.name}</p>
-                <p className="text-xs text-gray-300">{formatBytes(fileItem.file.size)}</p>
+                <p className="truncate text-xs font-medium">
+                  {fileItem.file.name}
+                </p>
+                <p className="text-xs text-gray-300">
+                  {formatBytes(fileItem.file.size)}
+                </p>
               </div>
             </div>
           ))}

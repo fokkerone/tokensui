@@ -292,10 +292,16 @@ export const sitemapConfig: SitemapConfig = {
             "A modal overlay that captures focus and requires user interaction before dismissing or continuing.",
         },
         {
-          title: "Input",
+          title: "Inputsdsds",
           href: "/docs/input",
           description:
             "A form input field with support for input groups, number input spinners, date input, date time input, time inputs, and more.",
+        },
+
+        {
+          title: "Input Group",
+          href: "/docs/input-group",
+          description: "Add addons, buttons, and helper content to inputs.",
         },
 
         {
@@ -448,11 +454,6 @@ export const sitemapConfig: SitemapConfig = {
         },
 
         {
-          title: "Field",
-          href: "/docs/field",
-          description: "FIELDLDLLD",
-        },
-        {
           title: "Accordion Menu",
           href: "/docs/accordion-menu",
           description:
@@ -463,6 +464,12 @@ export const sitemapConfig: SitemapConfig = {
           href: "/docs/alert-dialog",
           description:
             "Modal dialog that interrupts user workflow to deliver important messages requiring immediate attention.",
+        },
+        {
+          title: "Aspect Ratio",
+          href: "/docs/aspect-ratio",
+          description:
+            "A component that maintains a consistent aspect ratio for its content, useful for responsive designs and media elements.",
         },
         {
           title: "Avatar",
@@ -543,6 +550,12 @@ export const sitemapConfig: SitemapConfig = {
             "Action menu that appears below a trigger with keyboard navigation and submenu support.",
         },
         {
+          title: "Field",
+          href: "/docs/field",
+          description:
+            "A form field component that provides a consistent layout for labels, inputs, and error messages.  ",
+        },
+        {
           title: "Form",
           href: "/docs/form",
           description:
@@ -567,6 +580,20 @@ export const sitemapConfig: SitemapConfig = {
           update: true,
           description:
             "Text input field with validation states, error messages, and customizable styling options.",
+        },
+        {
+          title: "Input Group",
+          href: "/docs/input-group",
+          update: true,
+          description: "Add addons, buttons, and helper content to inputs.",
+        },
+
+        {
+          title: "Item",
+          href: "/docs/item",
+          update: true,
+          description:
+            "A versatile component for displaying content with media, title, description, and actions.",
         },
         {
           title: "Label",
@@ -605,6 +632,12 @@ export const sitemapConfig: SitemapConfig = {
             "Single-choice selection group with keyboard navigation and proper form association.",
         },
         {
+          title: "Resizable",
+          href: "/docs/resizable",
+          description:
+            "Component that allows resizing of elements with mouse, keyboard or touch interactions.",
+        },
+        {
           title: "Scroll Area",
           href: "/docs/scroll-area",
           description:
@@ -639,6 +672,12 @@ export const sitemapConfig: SitemapConfig = {
           href: "/docs/sortable",
           description:
             "Drag-and-drop list reordering with visual feedback and keyboard accessibility support.",
+        },
+        {
+          title: "Spinner",
+          href: "/docs/spinner",
+          description:
+            "Loading indicator with customizable size, color, and animation speed.",
         },
         {
           title: "Switch",

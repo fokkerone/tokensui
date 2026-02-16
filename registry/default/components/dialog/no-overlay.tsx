@@ -1,6 +1,10 @@
-import { useState } from 'react';
-import { Alert, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';
-import { Button } from '@/registry/default/ui/button';
+import { useState } from "react";
+import {
+  Alert,
+  AlertIcon,
+  AlertTitle,
+} from "@/registry/default/ui/alert/radix";
+import { Button } from "@/registry/default/ui/button/radix";
 import {
   Dialog,
   DialogBody,
@@ -11,28 +15,38 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '@/registry/default/ui/dialog/radix';
-import { Form, FormControl, FormDescription, FormField, FormItem, FormMessage } from '@/registry/default/ui/form';
-import { Textarea } from '@/registry/default/ui/textarea';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useDirection } from '@radix-ui/react-direction';
-import { RiCheckboxCircleFill } from '@remixicon/react';
-import { useForm } from 'react-hook-form';
-import { toast } from 'sonner';
-import { z } from 'zod';
+} from "@/registry/default/ui/dialog/radix";
+import {
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormMessage,
+} from "@/registry/default/ui/form";
+import { Textarea } from "@/registry/default/ui/textarea/radix";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useDirection } from "@radix-ui/react-direction";
+import { RiCheckboxCircleFill } from "@remixicon/react";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
+import { z } from "zod";
 
 export default function DialogDemo() {
   const direction = useDirection();
   const [open, setOpen] = useState(false);
 
   const FormSchema = z.object({
-    feedback: z.string().min(1, 'Feedback is required').max(200, 'Feedback cannot exceed 200 characters'),
+    feedback: z
+      .string()
+      .min(1, "Feedback is required")
+      .max(200, "Feedback cannot exceed 200 characters"),
   });
 
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
-    defaultValues: { feedback: '' },
-    mode: 'onSubmit',
+    defaultValues: { feedback: "" },
+    mode: "onSubmit",
   });
 
   function onSubmit() {
@@ -68,9 +82,14 @@ export default function DialogDemo() {
                 render={({ field }) => (
                   <FormItem>
                     <FormControl>
-                      <Textarea placeholder="Tell us how we can improve our product" {...field} />
+                      <Textarea
+                        placeholder="Tell us how we can improve our product"
+                        {...field}
+                      />
                     </FormControl>
-                    <FormDescription>Please don’t include any sensitive information</FormDescription>
+                    <FormDescription>
+                      Please don’t include any sensitive information
+                    </FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}

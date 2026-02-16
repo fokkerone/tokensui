@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { Label } from '@/registry/default/ui/base-label';
-import { PhoneInput } from '@/registry/default/ui/base-phone-input';
+import * as React from "react";
+import { Label } from "@/registry/default/ui/label/base";
+import { PhoneInput } from "@/registry/default/ui/base-phone-input";
 
 export default function BasePhoneInputSize() {
   return (
@@ -17,8 +17,14 @@ export default function BasePhoneInputSize() {
         />
       </div>
       <div>
-        <Label className="text-sm font-medium mb-2 block">Medium(Default)</Label>
-        <PhoneInput placeholder="Enter phone number" popupClassName="w-xs" scrollAreaClassName="h-[300px]" />
+        <Label className="text-sm font-medium mb-2 block">
+          Medium(Default)
+        </Label>
+        <PhoneInput
+          placeholder="Enter phone number"
+          popupClassName="w-xs"
+          scrollAreaClassName="h-[300px]"
+        />
       </div>
       <div>
         <Label className="text-sm font-medium mb-2 block">Large</Label>

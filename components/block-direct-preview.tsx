@@ -5,12 +5,12 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useCopyToClipboard } from "@/registry/default/hooks/use-copy-to-clipboard";
 import { cn } from "@/registry/default/lib/utils";
-import { Button } from "@/registry/default/ui/button";
+import { Button } from "@/registry/default/ui/button/radix";
 import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
-} from "@/registry/default/ui/resizable";
+} from "@/registry/default/ui/resizeable/base";
 import { Separator } from "@/registry/default/ui/separator";
 import { Tabs, TabsList, TabsTrigger } from "@/registry/default/ui/tabs/radix";
 import {
@@ -77,7 +77,8 @@ function DirectPreviewPanelProvider({
   blockUrl: string;
   children: React.ReactNode;
 }) {
-  const [view, setView] = useState<DirectPreviewPanelContext["view"]>("preview");
+  const [view, setView] =
+    useState<DirectPreviewPanelContext["view"]>("preview");
   const resizablePanelRef = useRef<ImperativePanelHandle | null>(null);
 
   const [theme, setTheme] = useState<ThemeType>("");
@@ -416,7 +417,11 @@ function DirectPreviewPanelView({
   }, []);
 
   // Determine the active theme (only after mount to prevent hydration mismatch)
-  const activeTheme = mounted ? (theme === "" ? resolvedTheme : theme) : undefined;
+  const activeTheme = mounted
+    ? theme === ""
+      ? resolvedTheme
+      : theme
+    : undefined;
 
   // Track panel width changes using ResizeObserver
   useEffect(() => {
@@ -445,12 +450,7 @@ function DirectPreviewPanelView({
   }, [BlockComponent]);
 
   return (
-    <div
-      className={cn(
-        "relative -mr-3",
-        view !== "preview" && "hidden",
-      )}
-    >
+    <div className={cn("relative -mr-3", view !== "preview" && "hidden")}>
       <div className="absolute inset-0 rounded-xl right-4 bg-muted/30 overflow-hidden">
         <div className="absolute inset-0 rounded-xl bg-background [background-image:radial-gradient(#d4d4d4_1px,transparent_1px)] [background-size:16px_16px] dark:[background-image:radial-gradient(#404040_1px,transparent_1px)]"></div>
       </div>
@@ -459,7 +459,7 @@ function DirectPreviewPanelView({
         className="relative z-10 h-full"
       >
         <ResizablePanel
-          ref={resizablePanelRef}
+          //ref={resizablePanelRef}
           className="relative rounded-xl border border-border bg-background md:aspect-auto"
           defaultSize={100}
           minSize={30}
@@ -484,7 +484,10 @@ function DirectPreviewPanelView({
             </div>
           </div>
         </ResizablePanel>
-        <ResizableHandle className="relative hidden w-3 bg-transparent p-0 after:absolute after:right-0 after:top-1/2 after:h-8 after:w-[6px] after:-translate-y-1/2 after:translate-x-[-1px] after:rounded-full after:bg-border after:transition-all hover:after:h-10 md:block" />
+        <ResizableHandle
+          aria-orientation="horizontal"
+          className="relative hidden w-3 bg-transparent p-0 after:absolute after:right-0 after:top-1/2 after:h-8 after:w-[6px] after:-translate-y-1/2 after:translate-x-[-1px] after:rounded-full after:bg-border after:transition-all hover:after:h-10 md:block"
+        />
         <ResizablePanel defaultSize={0} minSize={0} />
       </ResizablePanelGroup>
     </div>

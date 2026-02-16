@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useMemo, useState } from 'react';
-import { cn } from '@/registry/default/lib/utils';
-import { Button } from '@/registry/default/ui/button';
+import { useMemo, useState } from "react";
+import { cn } from "@/registry/default/lib/utils";
+import { Button } from "@/registry/default/ui/button/radix";
 import {
   Command,
   CommandCheck,
@@ -11,32 +11,39 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from '@/registry/default/ui/command/radix';
-import { Popover, PopoverContent, PopoverTrigger } from '@/registry/default/ui/popover';
-import { ScrollArea } from '@/registry/default/ui/scroll-area';
+} from "@/registry/default/ui/command/radix";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/registry/default/ui/popover";
+import { ScrollArea } from "@/registry/default/ui/scroll-area";
 
 export default function TimezoneSelector() {
   const [open, setOpen] = useState(false);
-  const [value, setValue] = useState<string>('Europe/London');
+  const [value, setValue] = useState<string>("Europe/London");
 
   // Fetch supported timezones
-  const timezones = Intl.supportedValuesOf('timeZone');
+  const timezones = Intl.supportedValuesOf("timeZone");
 
   const formattedTimezones = useMemo(() => {
     return timezones
       .map((timezone) => {
-        const formatter = new Intl.DateTimeFormat('en', {
+        const formatter = new Intl.DateTimeFormat("en", {
           timeZone: timezone,
-          timeZoneName: 'shortOffset',
+          timeZoneName: "shortOffset",
         });
         const parts = formatter.formatToParts(new Date());
-        const offset = parts.find((part) => part.type === 'timeZoneName')?.value || '';
-        const formattedOffset = offset === 'GMT' ? 'GMT+0' : offset;
+        const offset =
+          parts.find((part) => part.type === "timeZoneName")?.value || "";
+        const formattedOffset = offset === "GMT" ? "GMT+0" : offset;
 
         return {
           value: timezone,
-          label: `(${formattedOffset}) ${timezone.replace(/_/g, ' ')}`,
-          numericOffset: parseInt(formattedOffset.replace('GMT', '').replace('+', '') || '0'),
+          label: `(${formattedOffset}) ${timezone.replace(/_/g, " ")}`,
+          numericOffset: parseInt(
+            formattedOffset.replace("GMT", "").replace("+", "") || "0",
+          ),
         };
       })
       .sort((a, b) => a.numericOffset - b.numericOffset); // Sort by numeric offset
@@ -53,8 +60,11 @@ export default function TimezoneSelector() {
           aria-expanded={open}
           className="w-[250px] justify-between"
         >
-          <span className={cn('truncate')}>
-            {value ? formattedTimezones.find((timezone) => timezone.value === value)?.label : 'Select a timezone'}
+          <span className={cn("truncate")}>
+            {value
+              ? formattedTimezones.find((timezone) => timezone.value === value)
+                  ?.label
+              : "Select a timezone"}
           </span>
           {/* <ButtonArrow /> */}
         </Button>
@@ -71,7 +81,7 @@ export default function TimezoneSelector() {
                     key={itemValue}
                     value={itemValue}
                     onSelect={(currentValue) => {
-                      setValue(currentValue === value ? '' : currentValue);
+                      setValue(currentValue === value ? "" : currentValue);
                       setOpen(false);
                     }}
                   >

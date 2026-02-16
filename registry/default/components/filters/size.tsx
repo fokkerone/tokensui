@@ -1,8 +1,13 @@
-'use client';
+"use client";
 
-import { useCallback, useState } from 'react';
-import { Button } from '@/registry/default/ui/button';
-import { createFilter, Filters, type Filter, type FilterFieldConfig } from '@/registry/default/ui/filters';
+import { useCallback, useState } from "react";
+import { Button } from "@/registry/default/ui/button/radix";
+import {
+  createFilter,
+  Filters,
+  type Filter,
+  type FilterFieldConfig,
+} from "@/registry/default/ui/filters";
 import {
   AlertCircle,
   Ban,
@@ -15,17 +20,17 @@ import {
   Mail,
   Star,
   Tag,
-} from 'lucide-react';
+} from "lucide-react";
 
 const StatusIcon = ({ status }: { status: string }) => {
   switch (status) {
-    case 'todo':
+    case "todo":
       return <Clock className="text-primary" />;
-    case 'in-progress':
+    case "in-progress":
       return <AlertCircle className="text-yellow-500" />;
-    case 'done':
+    case "done":
       return <CheckCircle className="text-green-500" />;
-    case 'cancelled':
+    case "cancelled":
       return <Ban className="text-destructive" />;
     default:
       return <Circle className="text-muted-foreground" />;
@@ -35,10 +40,10 @@ const StatusIcon = ({ status }: { status: string }) => {
 // Priority icon component
 const PriorityIcon = ({ priority }: { priority: string }) => {
   const colors = {
-    low: 'text-green-500',
-    medium: 'text-yellow-500',
-    high: 'text-orange-500',
-    urgent: 'text-red-500',
+    low: "text-green-500",
+    medium: "text-yellow-500",
+    high: "text-orange-500",
+    urgent: "text-red-500",
   };
   return <Star className={colors[priority as keyof typeof colors]} />;
 };
@@ -47,100 +52,124 @@ export default function FiltersDemo() {
   // Basic filter fields for size variant demo
   const fields: FilterFieldConfig[] = [
     {
-      key: 'text',
-      label: 'Text',
+      key: "text",
+      label: "Text",
       icon: <Tag className="size-3.5" />,
-      type: 'text',
-      className: 'w-36',
-      placeholder: 'Search text...',
+      type: "text",
+      className: "w-36",
+      placeholder: "Search text...",
     },
     {
-      key: 'email',
-      label: 'Email',
+      key: "email",
+      label: "Email",
       icon: <Mail className="size-3.5" />,
-      type: 'email',
-      className: 'w-48',
-      placeholder: 'user@example.com',
+      type: "email",
+      className: "w-48",
+      placeholder: "user@example.com",
     },
     {
-      key: 'website',
-      label: 'Website',
+      key: "website",
+      label: "Website",
       icon: <Globe className="size-3.5" />,
-      type: 'url',
-      className: 'w-40',
-      placeholder: 'https://example.com',
+      type: "url",
+      className: "w-40",
+      placeholder: "https://example.com",
     },
     {
-      key: 'status',
-      label: 'Status',
+      key: "status",
+      label: "Status",
       icon: <Clock className="size-3.5" />,
-      type: 'select',
+      type: "select",
       searchable: false,
-      className: 'w-[200px]',
+      className: "w-[200px]",
       options: [
-        { value: 'todo', label: 'To Do', icon: <StatusIcon status="todo" /> },
-        { value: 'in-progress', label: 'In Progress', icon: <StatusIcon status="in-progress" /> },
-        { value: 'done', label: 'Done', icon: <StatusIcon status="done" /> },
-        { value: 'cancelled', label: 'Cancelled', icon: <StatusIcon status="cancelled" /> },
+        { value: "todo", label: "To Do", icon: <StatusIcon status="todo" /> },
+        {
+          value: "in-progress",
+          label: "In Progress",
+          icon: <StatusIcon status="in-progress" />,
+        },
+        { value: "done", label: "Done", icon: <StatusIcon status="done" /> },
+        {
+          value: "cancelled",
+          label: "Cancelled",
+          icon: <StatusIcon status="cancelled" />,
+        },
       ],
     },
     {
-      key: 'priority',
-      label: 'Priority',
+      key: "priority",
+      label: "Priority",
       icon: <AlertCircle className="size-3.5" />,
-      type: 'multiselect',
-      className: 'w-[180px]',
+      type: "multiselect",
+      className: "w-[180px]",
       options: [
-        { value: 'low', label: 'Low', icon: <PriorityIcon priority="low" /> },
-        { value: 'medium', label: 'Medium', icon: <PriorityIcon priority="medium" /> },
-        { value: 'high', label: 'High', icon: <PriorityIcon priority="high" /> },
-        { value: 'urgent', label: 'Urgent', icon: <PriorityIcon priority="urgent" /> },
+        { value: "low", label: "Low", icon: <PriorityIcon priority="low" /> },
+        {
+          value: "medium",
+          label: "Medium",
+          icon: <PriorityIcon priority="medium" />,
+        },
+        {
+          value: "high",
+          label: "High",
+          icon: <PriorityIcon priority="high" />,
+        },
+        {
+          value: "urgent",
+          label: "Urgent",
+          icon: <PriorityIcon priority="urgent" />,
+        },
       ],
     },
     {
-      key: 'dueDate',
-      label: 'Due Date',
+      key: "dueDate",
+      label: "Due Date",
       icon: <Calendar className="size-3.5" />,
-      type: 'date',
-      className: 'w-36',
+      type: "date",
+      className: "w-36",
     },
     {
-      key: 'score',
-      label: 'Score',
+      key: "score",
+      label: "Score",
       icon: <Star className="size-3.5" />,
-      type: 'number',
+      type: "number",
       min: 0,
       max: 100,
       step: 1,
     },
     {
-      key: 'isActive',
-      label: 'Active Status',
+      key: "isActive",
+      label: "Active Status",
       icon: <CheckCircle className="size-3.5" />,
-      type: 'boolean',
+      type: "boolean",
     },
   ];
 
-  const [smallFilters, setSmallFilters] = useState<Filter[]>([createFilter('priority', 'is', ['high', 'urgent'])]);
+  const [smallFilters, setSmallFilters] = useState<Filter[]>([
+    createFilter("priority", "is", ["high", "urgent"]),
+  ]);
 
-  const [mediumFilters, setMediumFilters] = useState<Filter[]>([createFilter('status', 'is', ['todo'])]);
+  const [mediumFilters, setMediumFilters] = useState<Filter[]>([
+    createFilter("status", "is", ["todo"]),
+  ]);
 
   const [largeFilters, setLargeFilters] = useState<Filter[]>([
-    createFilter('email', 'contains', ['example@example.com']),
+    createFilter("email", "contains", ["example@example.com"]),
   ]);
 
   const handleSmallFiltersChange = useCallback((filters: Filter[]) => {
-    console.log('Small filters updated:', filters);
+    console.log("Small filters updated:", filters);
     setSmallFilters(filters);
   }, []);
 
   const handleMediumFiltersChange = useCallback((filters: Filter[]) => {
-    console.log('Medium filters updated:', filters);
+    console.log("Medium filters updated:", filters);
     setMediumFilters(filters);
   }, []);
 
   const handleLargeFiltersChange = useCallback((filters: Filter[]) => {
-    console.log('Large filters updated:', filters);
+    console.log("Large filters updated:", filters);
     setLargeFilters(filters);
   }, []);
 

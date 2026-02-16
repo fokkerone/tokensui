@@ -1,15 +1,27 @@
-'use client';
+"use client";
 
 import {
   formatBytes,
   useFileUpload,
   type FileMetadata,
   type FileWithPreview,
-} from '@/registry/default/hooks/use-file-upload';
-import { Alert, AlertContent, AlertDescription, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';
-import { Button } from '@/registry/default/ui/button';
-import { FileIcon, ImageIcon, TriangleAlert, UploadIcon, XIcon } from 'lucide-react';
-import { cn } from '@/lib/utils';
+} from "@/registry/default/hooks/use-file-upload";
+import {
+  Alert,
+  AlertContent,
+  AlertDescription,
+  AlertIcon,
+  AlertTitle,
+} from "@/registry/default/ui/alert/radix";
+import { Button } from "@/registry/default/ui/button/radix";
+import {
+  FileIcon,
+  ImageIcon,
+  TriangleAlert,
+  UploadIcon,
+  XIcon,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface FileUploadDropzoneProps {
   maxFiles?: number;
@@ -23,7 +35,7 @@ interface FileUploadDropzoneProps {
 export default function FileUploadDropzone({
   maxFiles = 5,
   maxSize = 5 * 1024 * 1024, // 5MB
-  accept = 'image/*,application/pdf,.doc,.docx',
+  accept = "image/*,application/pdf,.doc,.docx",
   multiple = true,
   className,
   onFilesChange,
@@ -50,16 +62,18 @@ export default function FileUploadDropzone({
 
   const isImage = (file: File | FileMetadata) => {
     const type = file instanceof File ? file.type : file.type;
-    return type.startsWith('image/');
+    return type.startsWith("image/");
   };
 
   return (
-    <div className={cn('w-full max-w-2xl mx-auto', className)}>
+    <div className={cn("w-full max-w-2xl mx-auto", className)}>
       {/* Dropzone */}
       <div
         className={cn(
-          'relative border-2 border-dashed rounded-lg p-8 text-center transition-colors',
-          isDragging ? 'border-primary bg-primary/5' : 'border-muted-foreground/25 hover:border-muted-foreground/50',
+          "relative border-2 border-dashed rounded-lg p-8 text-center transition-colors",
+          isDragging
+            ? "border-primary bg-primary/5"
+            : "border-muted-foreground/25 hover:border-muted-foreground/50",
         )}
         onDragEnter={handleDragEnter}
         onDragLeave={handleDragLeave}
@@ -71,16 +85,23 @@ export default function FileUploadDropzone({
         <div className="flex flex-col items-center gap-4">
           <div
             className={cn(
-              'flex h-20 w-20 items-center justify-center rounded-full',
-              isDragging ? 'bg-primary/10' : 'bg-muted',
+              "flex h-20 w-20 items-center justify-center rounded-full",
+              isDragging ? "bg-primary/10" : "bg-muted",
             )}
           >
-            <ImageIcon className={cn('h-10 w-10', isDragging ? 'text-primary' : 'text-muted-foreground')} />
+            <ImageIcon
+              className={cn(
+                "h-10 w-10",
+                isDragging ? "text-primary" : "text-muted-foreground",
+              )}
+            />
           </div>
 
           <div className="space-y-2">
             <h3 className="text-lg font-semibold">Drop your images here</h3>
-            <p className="text-sm text-muted-foreground">SVG, PNG, JPG or GIF (max. {formatBytes(maxSize)})</p>
+            <p className="text-sm text-muted-foreground">
+              SVG, PNG, JPG or GIF (max. {formatBytes(maxSize)})
+            </p>
           </div>
 
           <Button onClick={openFileDialog} variant="outline" className="gap-2">
@@ -113,15 +134,25 @@ export default function FileUploadDropzone({
       {files.length > 0 && (
         <div className="mt-6 space-y-3">
           <div className="flex items-center justify-between">
-            <h4 className="text-sm font-medium">Uploaded files ({files.length})</h4>
-            <Button onClick={clearFiles} variant="ghost" size="sm" className="text-muted-foreground">
+            <h4 className="text-sm font-medium">
+              Uploaded files ({files.length})
+            </h4>
+            <Button
+              onClick={clearFiles}
+              variant="ghost"
+              size="sm"
+              className="text-muted-foreground"
+            >
               Remove all files
             </Button>
           </div>
 
           <div className="grid gap-3">
             {files.map((fileItem) => (
-              <div key={fileItem.id} className="flex items-center gap-3 rounded-lg border bg-card p-3">
+              <div
+                key={fileItem.id}
+                className="flex items-center gap-3 rounded-lg border bg-card p-3"
+              >
                 {/* File Preview */}
                 <div className="flex-shrink-0">
                   {isImage(fileItem.file) && fileItem.preview ? (
@@ -139,8 +170,12 @@ export default function FileUploadDropzone({
 
                 {/* File Info */}
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium">{fileItem.file.name}</p>
-                  <p className="text-xs text-muted-foreground">{formatBytes(fileItem.file.size)}</p>
+                  <p className="truncate text-sm font-medium">
+                    {fileItem.file.name}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    {formatBytes(fileItem.file.size)}
+                  </p>
                 </div>
 
                 {/* Remove Button */}

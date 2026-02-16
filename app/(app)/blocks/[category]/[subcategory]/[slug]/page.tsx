@@ -9,7 +9,7 @@ import {
   BreadcrumbSeparator,
 } from "@/registry/default/ui/breadcrumb";
 
-import { Badge } from "@/registry/default/ui/badge";
+import { Badge } from "@/registry/default/ui/badge/base";
 import {
   getAdjacentBlocks,
   getAllNavigationItems,

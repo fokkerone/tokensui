@@ -1,15 +1,25 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 import {
   formatBytes,
   useFileUpload,
   type FileMetadata,
   type FileWithPreview,
-} from '@/registry/default/hooks/use-file-upload';
-import { Alert, AlertContent, AlertDescription, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';
-import { Button } from '@/registry/default/ui/button';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/registry/default/ui/tooltip';
+} from "@/registry/default/hooks/use-file-upload";
+import {
+  Alert,
+  AlertContent,
+  AlertDescription,
+  AlertIcon,
+  AlertTitle,
+} from "@/registry/default/ui/alert/radix";
+import { Button } from "@/registry/default/ui/button/radix";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/registry/default/ui/tooltip";
 import {
   CloudUpload,
   FileArchiveIcon,
@@ -23,14 +33,14 @@ import {
   Upload,
   VideoIcon,
   XIcon,
-} from 'lucide-react';
-import { toAbsoluteUrl } from '@/lib/helpers';
-import { cn } from '@/lib/utils';
+} from "lucide-react";
+import { toAbsoluteUrl } from "@/lib/helpers";
+import { cn } from "@/lib/utils";
 
 // Extend FileWithPreview to include upload status and progress
 interface FileUploadItem extends FileWithPreview {
   progress: number;
-  status: 'uploading' | 'completed' | 'error';
+  status: "uploading" | "completed" | "error";
   error?: string;
 }
 
@@ -47,7 +57,7 @@ interface CardUploadProps {
 export default function CardUpload({
   maxFiles = 10,
   maxSize = 50 * 1024 * 1024, // 50MB
-  accept = '*',
+  accept = "*",
   multiple = true,
   className,
   onFilesChange,
@@ -56,25 +66,25 @@ export default function CardUpload({
   // Create default files using FileMetadata type
   const defaultFiles: FileMetadata[] = [
     {
-      id: 'default-card-1',
-      name: 'intro.zip',
+      id: "default-card-1",
+      name: "intro.zip",
       size: 252846,
-      type: 'application/zip',
-      url: toAbsoluteUrl('/media/files/intro.zip'),
+      type: "application/zip",
+      url: toAbsoluteUrl("/media/files/intro.zip"),
     },
     {
-      id: 'default-card-2',
-      name: 'image-01.jpg',
+      id: "default-card-2",
+      name: "image-01.jpg",
       size: 1536000,
-      type: 'image/jpeg',
-      url: 'https://picsum.photos/1000/800?grayscale&random=3',
+      type: "image/jpeg",
+      url: "https://picsum.photos/1000/800?grayscale&random=3",
     },
     {
-      id: 'default-card-3',
-      name: 'audio.mp3',
+      id: "default-card-3",
+      name: "audio.mp3",
       size: 1536000,
-      type: 'audio/mpeg',
-      url: toAbsoluteUrl('/media/files/audio.mp3'),
+      type: "audio/mpeg",
+      url: toAbsoluteUrl("/media/files/audio.mp3"),
     },
   ];
 
@@ -89,10 +99,11 @@ export default function CardUpload({
     } as unknown as File,
     preview: file.url,
     progress: 100,
-    status: 'completed' as const,
+    status: "completed" as const,
   }));
 
-  const [uploadFiles, setUploadFiles] = useState<FileUploadItem[]>(defaultUploadFiles);
+  const [uploadFiles, setUploadFiles] =
+    useState<FileUploadItem[]>(defaultUploadFiles);
 
   const [
     { isDragging, errors },
@@ -116,7 +127,9 @@ export default function CardUpload({
       // Convert to upload items when files change, preserving existing status
       const newUploadFiles = newFiles.map((file) => {
         // Check if this file already exists in uploadFiles
-        const existingFile = uploadFiles.find((existing) => existing.id === file.id);
+        const existingFile = uploadFiles.find(
+          (existing) => existing.id === file.id,
+        );
 
         if (existingFile) {
           // Preserve existing file status and progress
@@ -129,7 +142,7 @@ export default function CardUpload({
           return {
             ...file,
             progress: 0,
-            status: 'uploading' as const,
+            status: "uploading" as const,
           };
         }
       });
@@ -143,13 +156,15 @@ export default function CardUpload({
   useEffect(() => {
     if (!simulateUpload) return;
 
-    const uploadingFiles = uploadFiles.filter((file) => file.status === 'uploading');
+    const uploadingFiles = uploadFiles.filter(
+      (file) => file.status === "uploading",
+    );
     if (uploadingFiles.length === 0) return;
 
     const interval = setInterval(() => {
       setUploadFiles((prev) =>
         prev.map((file) => {
-          if (file.status !== 'uploading') return file;
+          if (file.status !== "uploading") return file;
 
           const increment = Math.random() * 20 + 5; // Random increment between 5-25%
           const newProgress = Math.min(file.progress + increment, 100);
@@ -160,8 +175,10 @@ export default function CardUpload({
             return {
               ...file,
               progress: 100,
-              status: shouldFail ? ('error' as const) : ('completed' as const),
-              error: shouldFail ? 'Upload failed. Please try again.' : undefined,
+              status: shouldFail ? ("error" as const) : ("completed" as const),
+              error: shouldFail
+                ? "Upload failed. Please try again."
+                : undefined,
             };
           }
 
@@ -183,30 +200,42 @@ export default function CardUpload({
   const retryUpload = (fileId: string) => {
     setUploadFiles((prev) =>
       prev.map((file) =>
-        file.id === fileId ? { ...file, progress: 0, status: 'uploading' as const, error: undefined } : file,
+        file.id === fileId
+          ? {
+              ...file,
+              progress: 0,
+              status: "uploading" as const,
+              error: undefined,
+            }
+          : file,
       ),
     );
   };
 
   const getFileIcon = (file: File | FileMetadata) => {
     const type = file instanceof File ? file.type : file.type;
-    if (type.startsWith('image/')) return <ImageIcon className="size-6" />;
-    if (type.startsWith('video/')) return <VideoIcon className="size-6" />;
-    if (type.startsWith('audio/')) return <HeadphonesIcon className="size-6" />;
-    if (type.includes('pdf')) return <FileTextIcon className="size-6" />;
-    if (type.includes('word') || type.includes('doc')) return <FileTextIcon className="size-6" />;
-    if (type.includes('excel') || type.includes('sheet')) return <FileSpreadsheetIcon className="size-6" />;
-    if (type.includes('zip') || type.includes('rar')) return <FileArchiveIcon className="size-6" />;
+    if (type.startsWith("image/")) return <ImageIcon className="size-6" />;
+    if (type.startsWith("video/")) return <VideoIcon className="size-6" />;
+    if (type.startsWith("audio/")) return <HeadphonesIcon className="size-6" />;
+    if (type.includes("pdf")) return <FileTextIcon className="size-6" />;
+    if (type.includes("word") || type.includes("doc"))
+      return <FileTextIcon className="size-6" />;
+    if (type.includes("excel") || type.includes("sheet"))
+      return <FileSpreadsheetIcon className="size-6" />;
+    if (type.includes("zip") || type.includes("rar"))
+      return <FileArchiveIcon className="size-6" />;
     return <FileTextIcon className="size-6" />;
   };
 
   return (
-    <div className={cn('w-full space-y-4', className)}>
+    <div className={cn("w-full space-y-4", className)}>
       {/* Upload Area */}
       <div
         className={cn(
-          'relative rounded-lg border border-dashed p-6 text-center transition-colors',
-          isDragging ? 'border-primary bg-primary/5' : 'border-muted-foreground/25 hover:border-muted-foreground/50',
+          "relative rounded-lg border border-dashed p-6 text-center transition-colors",
+          isDragging
+            ? "border-primary bg-primary/5"
+            : "border-muted-foreground/25 hover:border-muted-foreground/50",
         )}
         onDragEnter={handleDragEnter}
         onDragLeave={handleDragLeave}
@@ -218,8 +247,10 @@ export default function CardUpload({
         <div className="flex flex-col items-center gap-4">
           <div
             className={cn(
-              'flex h-12 w-12 items-center justify-center rounded-full bg-muted transition-colors',
-              isDragging ? 'border-primary bg-primary/10' : 'border-muted-foreground/25',
+              "flex h-12 w-12 items-center justify-center rounded-full bg-muted transition-colors",
+              isDragging
+                ? "border-primary bg-primary/10"
+                : "border-muted-foreground/25",
             )}
           >
             <Upload className="h-5 w-5 text-muted-foreground" />
@@ -227,7 +258,7 @@ export default function CardUpload({
 
           <div className="space-y-2">
             <p className="text-sm font-medium">
-              Drop files here or{' '}
+              Drop files here or{" "}
               <button
                 type="button"
                 onClick={openFileDialog}
@@ -237,7 +268,8 @@ export default function CardUpload({
               </button>
             </p>
             <p className="text-xs text-muted-foreground">
-              Maximum file size: {formatBytes(maxSize)} • Maximum files: {maxFiles}
+              Maximum file size: {formatBytes(maxSize)} • Maximum files:{" "}
+              {maxFiles}
             </p>
           </div>
         </div>
@@ -247,7 +279,9 @@ export default function CardUpload({
       {uploadFiles.length > 0 && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-medium">Files ({uploadFiles.length})</h3>
+            <h3 className="text-sm font-medium">
+              Files ({uploadFiles.length})
+            </h3>
             <div className="flex gap-2">
               <Button onClick={openFileDialog} variant="outline" size="sm">
                 <CloudUpload />
@@ -277,15 +311,23 @@ export default function CardUpload({
                 <div className="relative overflow-hidden rounded-lg border bg-card transition-colors">
                   {/* Image preview or file icon area */}
                   <div className="relative aspect-square bg-muted border-b border-border">
-                    {fileItem.file.type.startsWith('image/') && fileItem.preview ? (
+                    {fileItem.file.type.startsWith("image/") &&
+                    fileItem.preview ? (
                       <>
                         {/* Image cover */}
-                        <img src={fileItem.preview} alt={fileItem.file.name} className="h-full w-full object-cover" />
+                        <img
+                          src={fileItem.preview}
+                          alt={fileItem.file.name}
+                          className="h-full w-full object-cover"
+                        />
                         {/* Progress overlay for uploading images */}
-                        {fileItem.status === 'uploading' && (
+                        {fileItem.status === "uploading" && (
                           <div className="absolute inset-0 flex items-center justify-center bg-black/50">
                             <div className="relative">
-                              <svg className="size-12 -rotate-90" viewBox="0 0 48 48">
+                              <svg
+                                className="size-12 -rotate-90"
+                                viewBox="0 0 48 48"
+                              >
                                 <circle
                                   cx="24"
                                   cy="24"
@@ -315,9 +357,12 @@ export default function CardUpload({
                     ) : (
                       /* File icon area for non-images */
                       <div className="flex h-full items-center justify-center text-muted-foreground/80">
-                        {fileItem.status === 'uploading' ? (
+                        {fileItem.status === "uploading" ? (
                           <div className="relative">
-                            <svg className="size-12 -rotate-90" viewBox="0 0 48 48">
+                            <svg
+                              className="size-12 -rotate-90"
+                              viewBox="0 0 48 48"
+                            >
                               <circle
                                 cx="24"
                                 cy="24"
@@ -345,7 +390,9 @@ export default function CardUpload({
                             </div>
                           </div>
                         ) : (
-                          <div className="text-4xl">{getFileIcon(fileItem.file)}</div>
+                          <div className="text-4xl">
+                            {getFileIcon(fileItem.file)}
+                          </div>
                         )}
                       </div>
                     )}
@@ -354,11 +401,15 @@ export default function CardUpload({
                   {/* File info footer */}
                   <div className="p-3">
                     <div className="space-y-1">
-                      <p className="truncate text-sm font-medium">{fileItem.file.name}</p>
+                      <p className="truncate text-sm font-medium">
+                        {fileItem.file.name}
+                      </p>
                       <div className="relative flex items-center justify-between gap-2">
-                        <span className="text-xs text-muted-foreground">{formatBytes(fileItem.file.size)}</span>
+                        <span className="text-xs text-muted-foreground">
+                          {formatBytes(fileItem.file.size)}
+                        </span>
 
-                        {fileItem.status === 'error' && fileItem.error && (
+                        {fileItem.status === "error" && fileItem.error && (
                           <Tooltip>
                             <TooltipTrigger asChild>
                               <Button
@@ -370,7 +421,9 @@ export default function CardUpload({
                                 <RefreshCwIcon className="size-3 opacity-100" />
                               </Button>
                             </TooltipTrigger>
-                            <TooltipContent>Upload failed. Retry</TooltipContent>
+                            <TooltipContent>
+                              Upload failed. Retry
+                            </TooltipContent>
                           </Tooltip>
                         )}
                       </div>

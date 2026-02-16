@@ -1,6 +1,6 @@
 import { Button } from "@/registry/default/ui/button/base";
 import { Input } from "@/registry/default/ui/input/base";
-import { Label } from "@/registry/default/ui/base-label";
+import { Label } from "@/registry/default/ui/label/base";
 import {
   Sheet,
   SheetBody,
@@ -12,7 +12,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/registry/default/ui/base-sheet";
-import { Textarea } from "@/registry/default/ui/textarea";
+import { Textarea } from "@/registry/default/ui/textarea/base";
 
 export default function DemoSheet() {
   return (

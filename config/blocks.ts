@@ -515,6 +515,51 @@ export const blocksConfig: BlocksConfig = [
         ],
       },
       {
+        title: "Gallery",
+        slug: "gallery",
+        published: true,
+        new: true,
+        description: `
+          A collection of free modern hero sections designed to captivate visitors and drive conversions. Each hero block features unique layouts, compelling visuals, and clear calls-to-action. 
+          Perfect for landing pages, homepages, and promotional campaigns.
+        `,
+        blocks: [
+          {
+            slug: "gallery01",
+            previewHeight: "auto",
+            published: true,
+            new: false,
+            paid: true,
+          },
+        ],
+      },
+      {
+        title: "Faq´s",
+        slug: "faq",
+        published: true,
+        new: true,
+        description: `
+          A collection of free modern FAQs sections designed to captivate visitors and drive conversions. Each hero block features unique layouts, compelling visuals, and clear calls-to-action. 
+          Perfect for landing pages, homepages, and promotional campaigns.
+        `,
+        blocks: [
+          {
+            slug: "faq01",
+            previewHeight: "auto",
+            published: true,
+            new: false,
+            paid: false,
+          },
+          {
+            slug: "hero-2",
+            previewHeight: "auto",
+            published: true,
+            new: false,
+            paid: false,
+          },
+        ],
+      },
+      {
         title: "Pricing Tables",
         slug: "pricing-tables",
         published: false,

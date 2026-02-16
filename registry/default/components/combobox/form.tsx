@@ -1,9 +1,13 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { cn } from '@/registry/default/lib/utils';
-import { Alert, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';
-import { Button } from '@/registry/default/ui/button';
+import * as React from "react";
+import { cn } from "@/registry/default/lib/utils";
+import {
+  Alert,
+  AlertIcon,
+  AlertTitle,
+} from "@/registry/default/ui/alert/radix";
+import { Button } from "@/registry/default/ui/button/radix";
 import {
   Command,
   CommandCheck,
@@ -12,26 +16,41 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from '@/registry/default/ui/command/radix';
-import { Form, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/registry/default/ui/form';
-import { Popover, PopoverContent, PopoverTrigger } from '@/registry/default/ui/popover';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { RiCheckboxCircleFill } from '@remixicon/react';
-import { useForm } from 'react-hook-form';
-import { toast } from 'sonner';
-import { z } from 'zod';
+} from "@/registry/default/ui/command/radix";
+import {
+  Form,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/registry/default/ui/form";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/registry/default/ui/popover";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { RiCheckboxCircleFill } from "@remixicon/react";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
+import { z } from "zod";
 
 const topCities = [
-  { value: 'amsterdam', label: 'Amsterdam, Netherlands' },
-  { value: 'london', label: 'London, UK' },
-  { value: 'paris', label: 'Paris, France' },
-  { value: 'tokyo', label: 'Tokyo, Japan' },
-  { value: 'new_york', label: 'New York, USA' },
-  { value: 'dubai', label: 'Dubai, UAE' },
+  { value: "amsterdam", label: "Amsterdam, Netherlands" },
+  { value: "london", label: "London, UK" },
+  { value: "paris", label: "Paris, France" },
+  { value: "tokyo", label: "Tokyo, Japan" },
+  { value: "new_york", label: "New York, USA" },
+  { value: "dubai", label: "Dubai, UAE" },
 ];
 
 const FormSchema = z.object({
-  city: z.string().refine((value) => topCities.some((city) => city.value === value), { message: 'City is required.' }),
+  city: z
+    .string()
+    .refine((value) => topCities.some((city) => city.value === value), {
+      message: "City is required.",
+    }),
 });
 
 export default function ComboboxForm() {
@@ -40,7 +59,7 @@ export default function ComboboxForm() {
   });
 
   const [open, setOpen] = React.useState(false);
-  const [value, setValue] = React.useState('');
+  const [value, setValue] = React.useState("");
 
   function onSubmit() {
     toast.custom((t) => (
@@ -48,14 +67,19 @@ export default function ComboboxForm() {
         <AlertIcon>
           <RiCheckboxCircleFill />
         </AlertIcon>
-        <AlertTitle>Your form with &quot;{value}&quot; has successfully submitted</AlertTitle>
+        <AlertTitle>
+          Your form with &quot;{value}&quot; has successfully submitted
+        </AlertTitle>
       </Alert>
     ));
   }
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="w-[300px] space-y-6">
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        className="w-[300px] space-y-6"
+      >
         <FormField
           control={form.control}
           name="city"
@@ -64,9 +88,17 @@ export default function ComboboxForm() {
               <FormLabel>City</FormLabel>
               <Popover open={open} onOpenChange={setOpen}>
                 <PopoverTrigger asChild>
-                  <Button variant="outline" role="combobox" aria-expanded={open} className="w-full">
-                    <span className={cn('truncate')}>
-                      {field.value ? topCities.find((city) => city.value === field.value)?.label : 'Select a city...'}
+                  <Button
+                    variant="outline"
+                    role="combobox"
+                    aria-expanded={open}
+                    className="w-full"
+                  >
+                    <span className={cn("truncate")}>
+                      {field.value
+                        ? topCities.find((city) => city.value === field.value)
+                            ?.label
+                        : "Select a city..."}
                     </span>
                     {/* <ButtonArrow /> */}
                   </Button>

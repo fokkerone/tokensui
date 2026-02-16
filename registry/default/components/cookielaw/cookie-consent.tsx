@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { Button } from '@/registry/default/ui/button';
-import { CookieIcon } from 'lucide-react';
-import { useLocalStorage } from 'usehooks-ts';
-import { cn } from '@/lib/utils';
+import { useEffect, useState } from "react";
+import { Button } from "@/registry/default/ui/button/base";
+import { CookieIcon } from "lucide-react";
+import { useLocalStorage } from "usehooks-ts";
+import { cn } from "@/lib/utils";
 
 declare global {
   interface Window {
@@ -13,7 +13,7 @@ declare global {
 }
 
 export function CookieConsent({
-  variant = 'default',
+  variant = "default",
   mode = false,
   onAcceptCallback = () => {},
   onDeclineCallback = () => {},
@@ -21,22 +21,22 @@ export function CookieConsent({
   const [isOpen, setIsOpen] = useState(false);
   const [hide, setHide] = useState(false);
 
-  const [value, setValue, removeValue] = useLocalStorage('cookie_consent', '');
+  const [value, setValue, removeValue] = useLocalStorage("cookie_consent", "");
 
   const accept = () => {
     setIsOpen(false);
-    const choice = 'granted';
+    const choice = "granted";
 
     document.cookie = `cookie_consent=${encodeURIComponent(
       JSON.stringify({
         essential: true,
-        analytics: choice === 'granted',
+        analytics: choice === "granted",
       }),
     )}; path=/; max-age=${60 * 60 * 24 * 365}`;
 
     //document.cookie = `cookie_banner=true; path=/; max-age=${60 * 60 * 24 * 365}`;
-    setValue('granted');
-    window?.gtag?.('consent', 'update', {
+    setValue("granted");
+    window?.gtag?.("consent", "update", {
       ad_storage: choice,
       ad_user_data: choice,
       ad_personalization: choice,
@@ -55,7 +55,7 @@ export function CookieConsent({
       setHide(true);
     }, 700);
 
-    setValue('denied');
+    setValue("denied");
 
     onDeclineCallback();
   };
@@ -63,7 +63,7 @@ export function CookieConsent({
   useEffect(() => {
     try {
       setIsOpen(true);
-      if (value === 'granted' || value === 'denied') {
+      if (value === "granted" || value === "denied") {
         if (!mode) {
           setIsOpen(false);
           setTimeout(() => {
@@ -72,18 +72,18 @@ export function CookieConsent({
         }
       }
     } catch (error) {
-      console.error('Error checking cookie consent:', error);
+      console.error("Error checking cookie consent:", error);
     }
   }, []);
 
-  return variant === 'default' ? (
+  return variant === "default" ? (
     <div
       className={cn(
-        'fixed z-200 bottom-0 left-0 right-0 p-4 sm:p-0 sm:left-4 sm:bottom-4 w-full sm:max-w-md duration-700',
+        "fixed z-200 bottom-0 left-0 right-0 p-4 sm:p-0 sm:left-4 sm:bottom-4 w-full sm:max-w-md duration-700",
         !isOpen
-          ? 'transition-[opacity,transform] translate-y-8 opacity-0'
-          : 'transition-[opacity,transform] translate-y-0 opacity-100',
-        hide && 'hidden',
+          ? "transition-[opacity,transform] translate-y-8 opacity-0"
+          : "transition-[opacity,transform] translate-y-0 opacity-100",
+        hide && "hidden",
       )}
     >
       <div className="dark:bg-card bg-neutral-100 rounded-xl sm:rounded-[1rem] border border-border shadow-lg">
@@ -94,13 +94,17 @@ export function CookieConsent({
           </div>
           <div className="p-3 sm:p-4">
             <p className="text-xs sm:text-sm font-normal text-start text-muted-foreground">
-              We use cookies to ensure you get the best experience on our website. For more information on how we use
-              cookies, please see our cookie policy.
+              We use cookies to ensure you get the best experience on our
+              website. For more information on how we use cookies, please see
+              our cookie policy.
               <br />
               <br />
               <span className="text-xs">
-                By clicking <span className="font-medium text-black dark:text-white">Accept</span>, you agree to our use
-                of cookies.
+                By clicking{" "}
+                <span className="font-medium text-black dark:text-white">
+                  Accept
+                </span>
+                , you agree to our use of cookies.
               </span>
               <br />
               <a href="#" className="text-xs underline">
@@ -109,24 +113,34 @@ export function CookieConsent({
             </p>
           </div>
           <div className="grid grid-cols-2 items-center gap-2 p-3 sm:p-4 sm:py-5">
-            <Button onClick={accept} variant="default" className="w-full" rounded="md">
+            <Button
+              onClick={accept}
+              variant="default"
+              className="w-full"
+              rounded="md"
+            >
               Accept
             </Button>
-            <Button onClick={decline} variant="outline" className="w-full" rounded="md">
+            <Button
+              onClick={decline}
+              variant="outline"
+              className="w-full"
+              rounded="md"
+            >
               Decline
             </Button>
           </div>
         </div>
       </div>
     </div>
-  ) : variant === 'small' ? (
+  ) : variant === "small" ? (
     <div
       className={cn(
-        'fixed z-200 bottom-0 left-0 right-0 p-4   sm:p-0 sm:left-4 sm:bottom-4 w-full sm:max-w-md duration-700',
+        "fixed z-200 bottom-0 left-0 right-0 p-4   sm:p-0 sm:left-4 sm:bottom-4 w-full sm:max-w-md duration-700",
         !isOpen
-          ? 'transition-[opacity,transform] translate-y-8 opacity-0'
-          : 'transition-[opacity,transform] translate-y-0 opacity-100',
-        hide && 'hidden',
+          ? "transition-[opacity,transform] translate-y-8 opacity-0"
+          : "transition-[opacity,transform] translate-y-0 opacity-100",
+        hide && "hidden",
       )}
     >
       <div className="m-0 sm:m-3 dark:bg-card bg-background border border-border rounded-lg shadow-lg">
@@ -136,8 +150,9 @@ export function CookieConsent({
         </div>
         <div className="p-3 -mt-2">
           <p className="text-xs sm:text-sm text-left text-muted-foreground">
-            We use cookies to ensure you get the best experience on our website. For more information on how we use
-            cookies, please see our cookie policy.
+            We use cookies to ensure you get the best experience on our website.
+            For more information on how we use cookies, please see our cookie
+            policy.
           </p>
         </div>
         <div className="grid grid-cols-2 items-center gap-2 p-3 mt-2 border-t">
@@ -151,21 +166,23 @@ export function CookieConsent({
       </div>
     </div>
   ) : (
-    variant === 'minimal' && (
+    variant === "minimal" && (
       <div
         className={cn(
-          'fixed z-200 bottom-0 left-0 right-0 p-4 sm:p-0 sm:left-4 sm:bottom-4 w-full sm:max-w-[300px] duration-700',
+          "fixed z-200 bottom-0 left-0 right-0 p-4 sm:p-0 sm:left-4 sm:bottom-4 w-full sm:max-w-[300px] duration-700",
           !isOpen
-            ? 'transition-[opacity,transform] translate-y-8 opacity-0'
-            : 'transition-[opacity,transform] translate-y-0 opacity-100',
-          hide && 'hidden',
+            ? "transition-[opacity,transform] translate-y-8 opacity-0"
+            : "transition-[opacity,transform] translate-y-0 opacity-100",
+          hide && "hidden",
         )}
       >
         <div className="m-0 sm:m-3 dark:bg-card bg-background border border-border rounded-lg shadow-lg">
           <div className="p-3 flex items-center justify-between border-b border-border">
             <div className="flex items-center gap-2">
               <CookieIcon className="h-3 w-3 sm:h-4 sm:w-4" />
-              <span className="text-xs sm:text-sm font-medium">Cookie Notice</span>
+              <span className="text-xs sm:text-sm font-medium">
+                Cookie Notice
+              </span>
             </div>
           </div>
           <div className="p-3">

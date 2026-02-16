@@ -1,5 +1,5 @@
-import { Checkbox } from '@/registry/default/ui/checkbox';
-import { Label } from '@/registry/default/ui/label';
+import { Checkbox } from "@/registry/default/ui/checkbox/radix";
+import { Label } from "@/registry/default/ui/label/radix";
 
 export default function Component() {
   return (

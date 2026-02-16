@@ -1,10 +1,14 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { Avatar, AvatarFallback, AvatarImage } from '@/registry/default/ui/avatar';
+import Link from "next/link";
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@/registry/default/ui/avatar/radix";
 // Assuming you have Avatar components
-import { Badge } from '@/registry/default/ui/badge'; // Assuming you have a Badge component
-import { Button } from '@/registry/default/ui/button';
+import { Badge } from "@/registry/default/ui/badge/radix"; // Assuming you have a Badge component
+import { Button } from "@/registry/default/ui/button/radix";
 import {
   Card,
   CardContent,
@@ -13,51 +17,51 @@ import {
   CardHeading,
   CardTitle,
   CardToolbar,
-} from '@/registry/default/ui/card';
-import { Settings } from 'lucide-react';
+} from "@/registry/default/ui/card/radix";
+import { Settings } from "lucide-react";
 
 // User data
 const users = [
   {
-    id: '1',
-    name: 'Kathryn Campbell',
-    availability: 'online',
-    avatar: '1.png',
-    status: 'active',
-    email: 'kathryn@apple.com',
+    id: "1",
+    name: "Kathryn Campbell",
+    availability: "online",
+    avatar: "1.png",
+    status: "active",
+    email: "kathryn@apple.com",
   },
   {
-    id: '2',
-    name: 'Robert Smith',
-    availability: 'away',
-    avatar: '2.png',
-    status: 'inactive',
-    email: 'robert@openai.com',
+    id: "2",
+    name: "Robert Smith",
+    availability: "away",
+    avatar: "2.png",
+    status: "inactive",
+    email: "robert@openai.com",
   },
   {
-    id: '3',
-    name: 'Sophia Johnson',
-    availability: 'busy',
-    avatar: '3.png',
-    status: 'active',
-    email: 'sophia@meta.com',
+    id: "3",
+    name: "Sophia Johnson",
+    availability: "busy",
+    avatar: "3.png",
+    status: "active",
+    email: "sophia@meta.com",
   },
   {
-    id: '4',
-    name: 'Lucas Walker',
-    availability: 'offline',
-    avatar: '4.png',
-    status: 'inactive',
-    flag: '🇦🇺',
-    email: 'lucas@tesla.com',
+    id: "4",
+    name: "Lucas Walker",
+    availability: "offline",
+    avatar: "4.png",
+    status: "inactive",
+    flag: "🇦🇺",
+    email: "lucas@tesla.com",
   },
   {
-    id: '5',
-    name: 'Emily Davis',
-    availability: 'online',
-    avatar: '5.png',
-    status: 'active',
-    email: 'emily@sap.com',
+    id: "5",
+    name: "Emily Davis",
+    availability: "online",
+    avatar: "5.png",
+    status: "active",
+    email: "emily@sap.com",
   },
 ];
 
@@ -84,18 +88,29 @@ export default function CardDemo() {
               {/* Left: Avatar and User Info */}
               <div className="flex items-center gap-3">
                 <Avatar className="size-8">
-                  <AvatarImage src={`/media/avatars/${user.avatar}`} alt={user.name} />
+                  <AvatarImage
+                    src={`/media/avatars/${user.avatar}`}
+                    alt={user.name}
+                  />
                   <AvatarFallback>AS</AvatarFallback>
                 </Avatar>
                 <div>
-                  <Link href="#" className="text-sm font-medium text-foreground hover:text-primary">
+                  <Link
+                    href="#"
+                    className="text-sm font-medium text-foreground hover:text-primary"
+                  >
                     {user.name}
                   </Link>
-                  <div className="text-sm font-normal text-muted-foreground">{user.email}</div>
+                  <div className="text-sm font-normal text-muted-foreground">
+                    {user.email}
+                  </div>
                 </div>
               </div>
               {/* Right: Status Badge */}
-              <Badge appearance="light" variant={user.status === 'active' ? 'primary' : 'secondary'}>
+              <Badge
+                appearance="light"
+                variant={user.status === "active" ? "primary" : "secondary"}
+              >
                 {user.status.charAt(0).toUpperCase() + user.status.slice(1)}
               </Badge>
             </div>

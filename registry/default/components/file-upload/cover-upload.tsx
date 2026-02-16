@@ -1,11 +1,27 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { useFileUpload, type FileMetadata, type FileWithPreview } from '@/registry/default/hooks/use-file-upload';
-import { Alert, AlertContent, AlertDescription, AlertIcon, AlertTitle } from '@/registry/default/ui/alert';
-import { Button } from '@/registry/default/ui/button';
-import { CloudUpload, ImageIcon, TriangleAlert, Upload, XIcon } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { useState } from "react";
+import {
+  useFileUpload,
+  type FileMetadata,
+  type FileWithPreview,
+} from "@/registry/default/hooks/use-file-upload";
+import {
+  Alert,
+  AlertContent,
+  AlertDescription,
+  AlertIcon,
+  AlertTitle,
+} from "@/registry/default/ui/alert/radix";
+import { Button } from "@/registry/default/ui/button/radix";
+import {
+  CloudUpload,
+  ImageIcon,
+  TriangleAlert,
+  Upload,
+  XIcon,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface CoverUploadProps {
   maxSize?: number;
@@ -16,17 +32,17 @@ interface CoverUploadProps {
 
 export default function CoverUpload({
   maxSize = 5 * 1024 * 1024, // 5MB default
-  accept = 'image/*',
+  accept = "image/*",
   className,
   onImageChange,
 }: CoverUploadProps) {
   // Default cover image
   const defaultCoverImage: FileMetadata = {
-    id: 'default-cover',
-    name: 'cover-image.jpg',
+    id: "default-cover",
+    name: "cover-image.jpg",
     size: 2048000,
-    type: 'image/jpeg',
-    url: 'https://picsum.photos/1000/800?grayscale&random=3',
+    type: "image/jpeg",
+    url: "https://picsum.photos/1000/800?grayscale&random=3",
   };
 
   const [coverImage, setCoverImage] = useState<FileWithPreview | null>({
@@ -42,7 +58,14 @@ export default function CoverUpload({
 
   const [
     { isDragging, errors },
-    { handleDragEnter, handleDragLeave, handleDragOver, handleDrop, openFileDialog, getInputProps },
+    {
+      handleDragEnter,
+      handleDragLeave,
+      handleDragOver,
+      handleDrop,
+      openFileDialog,
+      getInputProps,
+    },
   ] = useFileUpload({
     maxFiles: 1,
     maxSize,
@@ -73,7 +96,7 @@ export default function CoverUpload({
 
           // Simulate occasional upload failure (10% chance)
           if (Math.random() < 0.1) {
-            setUploadError('Upload failed. Please try again.');
+            setUploadError("Upload failed. Please try again.");
             return 0;
           }
 
@@ -108,16 +131,16 @@ export default function CoverUpload({
   const hasImage = coverImage && coverImage.preview;
 
   return (
-    <div className={cn('w-full space-y-4', className)}>
+    <div className={cn("w-full space-y-4", className)}>
       {/* Cover Upload Area */}
       <div
         className={cn(
-          'group relative overflow-hidden rounded-xl transition-all duration-200 border border-border',
+          "group relative overflow-hidden rounded-xl transition-all duration-200 border border-border",
           isDragging
-            ? 'border-dashed border-primary bg-primary/5'
+            ? "border-dashed border-primary bg-primary/5"
             : hasImage
-              ? 'border-border bg-background hover:border-primary/50'
-              : 'border-dashed border-muted-foreground/25 bg-muted/30 hover:border-primary hover:bg-primary/5',
+              ? "border-border bg-background hover:border-primary/50"
+              : "border-dashed border-muted-foreground/25 bg-muted/30 hover:border-primary hover:bg-primary/5",
         )}
         onDragEnter={handleDragEnter}
         onDragLeave={handleDragLeave}
@@ -146,8 +169,8 @@ export default function CoverUpload({
                 src={coverImage.preview}
                 alt="Cover"
                 className={cn(
-                  'h-full w-full object-cover transition-opacity duration-300',
-                  imageLoading ? 'opacity-0' : 'opacity-100',
+                  "h-full w-full object-cover transition-opacity duration-300",
+                  imageLoading ? "opacity-0" : "opacity-100",
                 )}
                 onLoad={() => setImageLoading(false)}
                 onError={() => setImageLoading(false)}
@@ -168,7 +191,11 @@ export default function CoverUpload({
                     <Upload />
                     Change Cover
                   </Button>
-                  <Button onClick={removeCoverImage} variant="destructive" size="sm">
+                  <Button
+                    onClick={removeCoverImage}
+                    variant="destructive"
+                    size="sm"
+                  >
                     <XIcon />
                     Remove
                   </Button>
@@ -203,7 +230,9 @@ export default function CoverUpload({
                       />
                     </svg>
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="text-sm font-medium text-white">{Math.round(uploadProgress)}%</span>
+                      <span className="text-sm font-medium text-white">
+                        {Math.round(uploadProgress)}%
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -222,8 +251,12 @@ export default function CoverUpload({
 
             <div className="space-y-2">
               <h3 className="text-lg font-semibold">Upload Cover Image</h3>
-              <p className="text-sm text-muted-foreground">Drag and drop an image here, or click to browse</p>
-              <p className="text-xs text-muted-foreground">Recommended size: 1200x514px • Max size: 5MB</p>
+              <p className="text-sm text-muted-foreground">
+                Drag and drop an image here, or click to browse
+              </p>
+              <p className="text-xs text-muted-foreground">
+                Recommended size: 1200x514px • Max size: 5MB
+              </p>
             </div>
 
             <Button variant="outline" size="sm">
