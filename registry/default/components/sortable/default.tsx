@@ -16,15 +16,15 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
-// interface SortableItemProps {
-//   id: string;
-//   title: string;
-//   description: string;
-//   type: "image" | "document" | "audio" | "video";
-//   size: string;
-// }
+interface SortableItemProps {
+  id: string;
+  title: string;
+  description: string;
+  type: "image" | "document" | "audio" | "video";
+  size: string;
+}
 
-const defaultItems: SortableItem[] = [
+const defaultItems: SortableItemProps[] = [
   {
     id: "1",
     title: "Product Demo",
@@ -62,7 +62,7 @@ const defaultItems: SortableItem[] = [
   },
 ];
 
-const getTypeIcon = (type: SortableItem["type"]) => {
+const getTypeIcon = (type: SortableItemProps["type"]) => {
   switch (type) {
     case "image":
       return <ImageIcon className="h-4 w-4" />;
@@ -75,7 +75,7 @@ const getTypeIcon = (type: SortableItem["type"]) => {
   }
 };
 
-const getTypeColor = (type: SortableItem["type"]) => {
+const getTypeColor = (type: SortableItemProps["type"]) => {
   switch (type) {
     case "image":
       return "primary";
@@ -89,9 +89,9 @@ const getTypeColor = (type: SortableItem["type"]) => {
 };
 
 export default function SortableDefault() {
-  const [items, setItems] = useState<SortableItem[]>(defaultItems);
+  const [items, setItems] = useState<SortableItemProps[]>(defaultItems);
 
-  const handleValueChange = (newItems: SortableItem[]) => {
+  const handleValueChange = (newItems: SortableItemProps[]) => {
     console.log("🔴 VALUE CHANGED:", newItems);
     setItems(newItems);
 
@@ -102,7 +102,7 @@ export default function SortableDefault() {
     });
   };
 
-  const getItemValue = (item: SortableItem) => item.id;
+  const getItemValue = (item: SortableItemProps) => item.id;
 
   return (
     <div className="w-full max-w-4xl mx-auto p-6 space-y-8">

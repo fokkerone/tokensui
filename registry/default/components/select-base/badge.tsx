@@ -8,7 +8,7 @@ import {
   SelectValue,
 } from "@/registry/default/ui/select/base";
 import { VariantProps } from "class-variance-authority";
-import { badgeVariants } from "../../ui/base-badge";
+import { badgeVariants } from "@/registry/default/ui/badge/variants";
 
 type Item = {
   label: string;

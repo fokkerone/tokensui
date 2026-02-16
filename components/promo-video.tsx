@@ -1,6 +1,6 @@
 "use client";
 
-import { AspectRatio } from "@/registry/default/ui/aspect-ratio/aspect-ratio";
+import { AspectRatio } from "@/registry/default/ui/aspect-ratio/base";
 
 export function PromoVideo() {
   return (

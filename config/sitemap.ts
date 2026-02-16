@@ -632,6 +632,12 @@ export const sitemapConfig: SitemapConfig = {
             "Single-choice selection group with keyboard navigation and proper form association.",
         },
         {
+          title: "Resizable",
+          href: "/docs/resizable",
+          description:
+            "Component that allows resizing of elements with mouse, keyboard or touch interactions.",
+        },
+        {
           title: "Scroll Area",
           href: "/docs/scroll-area",
           description:

@@ -10,7 +10,7 @@ import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
-} from "@/registry/default/ui/resizable";
+} from "@/registry/default/ui/resizeable/base";
 import { Separator } from "@/registry/default/ui/separator";
 import { Tabs, TabsList, TabsTrigger } from "@/registry/default/ui/tabs/radix";
 import {
@@ -459,7 +459,7 @@ function DirectPreviewPanelView({
         className="relative z-10 h-full"
       >
         <ResizablePanel
-          ref={resizablePanelRef}
+          //ref={resizablePanelRef}
           className="relative rounded-xl border border-border bg-background md:aspect-auto"
           defaultSize={100}
           minSize={30}
@@ -484,7 +484,10 @@ function DirectPreviewPanelView({
             </div>
           </div>
         </ResizablePanel>
-        <ResizableHandle className="relative hidden w-3 bg-transparent p-0 after:absolute after:right-0 after:top-1/2 after:h-8 after:w-[6px] after:-translate-y-1/2 after:translate-x-[-1px] after:rounded-full after:bg-border after:transition-all hover:after:h-10 md:block" />
+        <ResizableHandle
+          aria-orientation="horizontal"
+          className="relative hidden w-3 bg-transparent p-0 after:absolute after:right-0 after:top-1/2 after:h-8 after:w-[6px] after:-translate-y-1/2 after:translate-x-[-1px] after:rounded-full after:bg-border after:transition-all hover:after:h-10 md:block"
+        />
         <ResizablePanel defaultSize={0} minSize={0} />
       </ResizablePanelGroup>
     </div>
