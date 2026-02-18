@@ -17,9 +17,9 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/registry/default/ui/select/radix";
-import { Textarea } from "@/registry/default/ui/textarea/radix";
-import { Input } from "@/registry/default/ui/input/radix";
+} from "@/registry/default/ui/select/base";
+import { Textarea } from "@/registry/default/ui/textarea/base";
+import { Input } from "@/registry/default/ui/input/base";
 
 const FieldDefault = () => {
   return (

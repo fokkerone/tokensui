@@ -6,7 +6,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/registry/default/ui/breadcrumb/radix";
+} from "@/registry/default/ui/breadcrumb/base";
 import { Button } from "@/registry/default/ui/button/radix";
 import {
   DropdownMenu,
@@ -15,7 +15,7 @@ import {
   DropdownMenuTrigger,
 } from "@/registry/default/ui/dropdown-menu";
 
-export default function BreadcrumbDemo() {
+export default function Component() {
   return (
     <Breadcrumb>
       <BreadcrumbList>
@@ -26,7 +26,7 @@ export default function BreadcrumbDemo() {
         <BreadcrumbItem>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="icon" className="size-6">
+              <Button variant="outline" size="icon-sm" className="">
                 <BreadcrumbEllipsis />
               </Button>
             </DropdownMenuTrigger>

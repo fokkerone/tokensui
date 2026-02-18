@@ -255,11 +255,11 @@ function ComponentPreviewDemo() {
         setComponent(null);
 
         // Adjust path based on UI library
-        // For Base UI: button/default → button-base/default
-        // For Radix UI: button/default → button/default (unchanged)
+        // For Base UI: button/default → button/default (unchanged, base is default)
+        // For Radix UI: button/default → button-radix/default
         const componentPath =
-          uiLibrary === "base" && !path.split("/")[0].endsWith("-base")
-            ? path.replace(/^([^/]+)/, "$1-base")
+          uiLibrary === "radix" && !path.split("/")[0].endsWith("-radix")
+            ? path.replace(/^([^/]+)/, "$1-radix")
             : path;
 
         const ComponentModule = await import(

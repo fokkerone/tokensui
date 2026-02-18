@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Button } from '@/registry/default/ui/button/radix';
+import { Button } from '@/registry/default/ui/button/base';
 import { LoaderCircleIcon } from 'lucide-react';
 
-export default function ButtonDemo() {
+export default function Component() {
   const [isDisabled, setIsDisabled] = useState(false);
 
   useEffect(() => {

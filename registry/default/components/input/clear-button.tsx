@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
-import { Button } from "@/registry/default/ui/button/radix";
-import { Input, InputWrapper } from "@/registry/default/ui/input/radix";
+import { Input, InputWrapper } from "@/registry/default/ui/input/base";
+import { Button } from "@/registry/default/ui/button/base";
 import { X } from "lucide-react";
 
 export default function InputDemo() {
@@ -24,7 +24,7 @@ export default function InputDemo() {
         />
         <Button
           onClick={handleClearInput}
-          variant="outline"
+          variant="icon"
           className="-me-4"
           disabled={inputValue === ""}
         >

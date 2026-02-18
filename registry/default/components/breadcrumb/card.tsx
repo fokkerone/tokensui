@@ -5,11 +5,11 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/registry/default/ui/breadcrumb/radix";
-import { Card, CardContent } from "@/registry/default/ui/card/radix";
+} from "@/registry/default/ui/breadcrumb/base";
+import { Card, CardContent } from "@/registry/default/ui/card/base";
 import { Home } from "lucide-react";
 
-export default function BreadcrumbDemo() {
+export default function Component() {
   return (
     <Card>
       <CardContent className="px-4 py-2.5">

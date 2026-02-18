@@ -1,10 +1,9 @@
 import {
   Alert,
-  AlertIcon,
   AlertTitle,
-  AlertToolbar,
-} from "@/registry/default/ui/alert/radix";
-import { Button } from "@/registry/default/ui/button/radix";
+  AlertAction,
+} from "@/registry/default/ui/alert/base";
+import { Button } from "@/registry/default/ui/button/base";
 import {
   RiCheckboxCircleFill,
   RiErrorWarningFill,
@@ -16,64 +15,58 @@ import {
 export default function AlertDemo() {
   return (
     <div className="flex flex-col items-center w-full lg:max-w-[75%] gap-6">
-      <Alert variant="primary" close={true}>
-        <AlertIcon>
-          <RiNotificationFill />
-        </AlertIcon>
+      <Alert>
+        <RiNotificationFill />
         <AlertTitle>This is a primary alert</AlertTitle>
-        <AlertToolbar>
+        <AlertAction>
           <Button variant="link" size="sm" className="flex mt-0.5">
             Upgrade
           </Button>
-        </AlertToolbar>
+        </AlertAction>
       </Alert>
 
-      <Alert variant="success" close={true}>
-        <AlertIcon>
-          <RiCheckboxCircleFill />
-        </AlertIcon>
+      <Alert variant="success">
+        <RiCheckboxCircleFill />
+
         <AlertTitle>This is a success alert</AlertTitle>
-        <AlertToolbar>
+        <AlertAction>
           <Button variant="link" size="sm" className="flex mt-0.5">
             Upgrade
           </Button>
-        </AlertToolbar>
+        </AlertAction>
       </Alert>
 
-      <Alert variant="destructive" close={true}>
-        <AlertIcon>
-          <RiErrorWarningFill />
-        </AlertIcon>
+      <Alert variant="destructive">
+        <RiErrorWarningFill />
+
         <AlertTitle>This is a destructive alert</AlertTitle>
-        <AlertToolbar>
+        <AlertAction>
           <Button variant="outline" size="sm" className="flex mt-0.5">
             Upgrade
           </Button>
-        </AlertToolbar>
+        </AlertAction>
       </Alert>
 
-      <Alert variant="info" close={true}>
-        <AlertIcon>
-          <RiSpamFill />
-        </AlertIcon>
+      <Alert variant="info">
+        <RiSpamFill />
+
         <AlertTitle>This is an info alert</AlertTitle>
-        <AlertToolbar>
+        <AlertAction>
           <Button variant="outline" size="sm" className="flex mt-0.5">
             Upgrade
           </Button>
-        </AlertToolbar>
+        </AlertAction>
       </Alert>
 
-      <Alert variant="warning" close={true}>
-        <AlertIcon>
-          <RiSpam3Fill />
-        </AlertIcon>
+      <Alert variant="warning">
+        <RiSpam3Fill />
+
         <AlertTitle>This is a warning alert</AlertTitle>
-        <AlertToolbar>
+        <AlertAction>
           <Button variant="outline" size="sm" className="flex mt-0.5">
             Upgrade
           </Button>
-        </AlertToolbar>
+        </AlertAction>
       </Alert>
     </div>
   );

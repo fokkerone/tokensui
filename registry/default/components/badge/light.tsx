@@ -1,10 +1,10 @@
-import { Badge } from '@/registry/default/ui/badge/radix';
+import { Badge } from "@/registry/default/ui/badge/base";
 
 export default function BadgeDemo() {
   return (
     <div className="flex items-center gap-4">
       <Badge variant="primary" appearance="light">
-        Primary
+        Base Primary
       </Badge>
       <Badge variant="success" appearance="light">
         Success

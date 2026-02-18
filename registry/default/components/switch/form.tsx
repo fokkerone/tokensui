@@ -1,10 +1,5 @@
 "use client";
 
-import {
-  Alert,
-  AlertIcon,
-  AlertTitle,
-} from "@/registry/default/ui/alert/radix";
 import { Button } from "@/registry/default/ui/button/base";
 import {
   Form,
@@ -14,40 +9,27 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/registry/default/ui/form";
-import { Switch } from "@/registry/default/ui/switch/radix";
+} from "@/registry/default/ui/form/base";
+import { Switch } from "@/registry/default/ui/switch/base";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { RiCheckboxCircleFill } from "@remixicon/react";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
 import { z } from "zod";
 
-export default function SwitchForm() {
-  // Define form validation schema using zod
-  const FormSchema = z.object({
+export default function Component() {
+  const schema = z.object({
     autoUpdate: z.boolean().refine((val) => val === true, {
       message: "You must enable auto-update to proceed.",
     }),
   });
 
-  // Initialize form with react-hook-form and zod
-  const form = useForm<z.infer<typeof FormSchema>>({
-    resolver: zodResolver(FormSchema),
+  const form = useForm<z.infer<typeof schema>>({
+    resolver: zodResolver(schema),
     defaultValues: { autoUpdate: false },
+    mode: "onSubmit",
   });
 
-  // Handle form submission
-  function onSubmit(data: z.infer<typeof FormSchema>) {
-    toast.custom((t) => (
-      <Alert variant="info" icon="primary" onClose={() => toast.dismiss(t)}>
-        <AlertIcon>
-          <RiCheckboxCircleFill />
-        </AlertIcon>
-        <AlertTitle>
-          Auto-update is {data.autoUpdate ? "enabled" : "disabled"}.
-        </AlertTitle>
-      </Alert>
-    ));
+  function onSubmit(data: z.infer<typeof schema>) {
+    console.log("Form submitted:", data);
   }
 
   return (
@@ -56,7 +38,6 @@ export default function SwitchForm() {
         onSubmit={form.handleSubmit(onSubmit)}
         className="w-[300px] space-y-6"
       >
-        {/* Switch Field */}
         <FormField
           control={form.control}
           name="autoUpdate"
@@ -79,14 +60,8 @@ export default function SwitchForm() {
             </FormItem>
           )}
         />
-
-        {/* Submit and Reset Buttons */}
         <div className="flex items-center justify-end gap-2.5">
-          <Button
-            type="reset"
-            variant="outline"
-            onClick={() => form.reset({ autoUpdate: false })}
-          >
+          <Button type="reset" variant="outline" onClick={() => form.reset()}>
             Reset
           </Button>
           <Button type="submit">Submit</Button>

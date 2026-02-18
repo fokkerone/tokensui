@@ -4,7 +4,7 @@ import {
   InputGroupInput,
   InputGroupText,
   InputGroupTextarea,
-} from "@/registry/default/ui/input-group/radix";
+} from "@/registry/default/ui/input-group/base";
 
 const InputGroupIcon = () => {
   return (

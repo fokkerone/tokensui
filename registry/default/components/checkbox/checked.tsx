@@ -1,21 +1,16 @@
 "use client";
 
-import { useId, useState } from "react";
-import { Checkbox } from "@/registry/default/ui/checkbox/radix";
-import { Label } from "@/registry/default/ui/label/radix";
+import { useId } from "react";
+import { Checkbox } from "@/registry/default/ui/checkbox/base";
+import { Label } from "@/registry/default/ui/label/base";
 
-export default function CheckboxDemo() {
+export default function Component() {
   const id = useId();
-  const [checked, setChecked] = useState<boolean>(true);
 
   return (
     <div className="flex items-center space-x-2">
-      <Checkbox
-        id={id}
-        checked={checked}
-        onCheckedChange={(value) => setChecked(!!value)}
-      />
-      <Label htmlFor={id}>Accept terms and conditions</Label>
+      <Checkbox id={id} defaultChecked />
+      <Label htmlFor={id}>Checked by default</Label>
     </div>
   );
 }

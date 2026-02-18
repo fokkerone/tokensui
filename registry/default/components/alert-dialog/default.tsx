@@ -8,29 +8,27 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/registry/default/ui/alert-dialog/radix";
-import { Button } from "@/registry/default/ui/button/radix";
-import { useDirection } from "@radix-ui/react-direction";
+} from "@/registry/default/ui/alert-dialog/base";
 
-export default function ConfirmationDialog() {
-  const direction = useDirection();
+import { Button } from "@/registry/default/ui/button/base";
 
+export default function BaseAlertDialogDefault() {
   return (
     <AlertDialog>
-      <AlertDialogTrigger asChild>
-        <Button variant="outline">Show Dialog</Button>
-      </AlertDialogTrigger>
-      <AlertDialogContent dir={direction}>
+      <AlertDialogTrigger
+        render={<Button variant="outline">Show dialog</Button>}
+      />
+      <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Confirm Your Action</AlertDialogTitle>
+          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
           <AlertDialogDescription>
-            Once confirmed, this action cannot be reversed. It will delete your
-            account and remove all associated data.
+            This action cannot be undone. This will permanently delete your
+            account and remove your data from our servers.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Go Back</AlertDialogCancel>
-          <AlertDialogAction>Proceed</AlertDialogAction>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction>Continue</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

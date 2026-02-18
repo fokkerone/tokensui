@@ -164,6 +164,7 @@ export default async function SingleBlockPage({ params }: PageProps) {
         <h1 className="text-2xl font-bold m-0">{block.name || slug}</h1>
         <p className="text-base text-muted-foreground max-w-2xl">
           Single block view - Copy and use this block in your project
+          {block.name ? `: ${block.name}` : ""}
         </p>
       </div>
       {/* Block Navigation */}

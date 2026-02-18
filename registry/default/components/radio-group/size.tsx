@@ -1,87 +1,64 @@
 "use client";
 
-import { useId } from "react";
-import { Label } from "@/registry/default/ui/label/radix";
+import { Label } from "@/registry/default/ui/label/base";
 import {
   RadioGroup,
   RadioGroupItem,
-} from "@/registry/default/ui/radio-group/radix";
+} from "@/registry/default/ui/radio-group/base";
 
-export default function RadioGroupDemo() {
-  const id1 = useId();
-  const id2 = useId();
-  const id3 = useId();
-  const id21 = useId();
-  const id22 = useId();
-  const id23 = useId();
-  const id31 = useId();
-  const id32 = useId();
-  const id33 = useId();
-
+export default function Component() {
   return (
-    <div className="flex flex-wrap gap-10">
-      <RadioGroup defaultValue="intermediate" size="sm">
-        <div className="flex items-center space-x-2">
-          <RadioGroupItem value="beginner" id={id1} />
-          <Label htmlFor={id1} variant="secondary">
-            Small 1
-          </Label>
-        </div>
-        <div className="flex items-center space-x-2">
-          <RadioGroupItem value="intermediate" id={id2} />
-          <Label htmlFor={id2} variant="secondary">
-            Small 2
-          </Label>
-        </div>
-        <div className="flex items-center space-x-2">
-          <RadioGroupItem value="advanced" id={id3} />
-          <Label htmlFor={id3} variant="secondary">
-            Small 3
-          </Label>
-        </div>
-      </RadioGroup>
+    <div className="flex flex-wrap items-center gap-6">
+      <div>
+        <RadioGroup defaultValue="small-option-1" size="sm">
+          <div className="flex items-center space-x-2">
+            <RadioGroupItem value="small-option-1" id="small-option-1" />
+            <Label htmlFor="small-option-1">Small 1</Label>
+          </div>
+          <div className="flex items-center space-x-2">
+            <RadioGroupItem value="small-option-2" id="small-option-2" />
+            <Label htmlFor="small-option-2">Small 2</Label>
+          </div>
+          <div className="flex items-center space-x-2">
+            <RadioGroupItem value="small-option-3" id="small-option-3" />
+            <Label htmlFor="small-option-3">Small 3</Label>
+          </div>
+        </RadioGroup>
+      </div>
 
-      <RadioGroup defaultValue="intermediate">
-        <div className="flex items-center space-x-2">
-          <RadioGroupItem value="beginner" id={id21} />
-          <Label htmlFor={id21} variant="secondary">
-            Medium 1
-          </Label>
-        </div>
-        <div className="flex items-center space-x-2">
-          <RadioGroupItem value="intermediate" id={id22} />
-          <Label htmlFor={id22} variant="secondary">
-            Medium 2
-          </Label>
-        </div>
-        <div className="flex items-center space-x-2">
-          <RadioGroupItem value="advanced" id={id23} />
-          <Label htmlFor={id23} variant="secondary">
-            Medium 3
-          </Label>
-        </div>
-      </RadioGroup>
+      <div>
+        <RadioGroup defaultValue="medium-option-1" size="md">
+          <div className="flex items-center space-x-2">
+            <RadioGroupItem value="medium-option-1" id="medium-option-1" />
+            <Label htmlFor="medium-option-1">Medium 1</Label>
+          </div>
+          <div className="flex items-center space-x-2">
+            <RadioGroupItem value="medium-option-2" id="medium-option-2" />
+            <Label htmlFor="medium-option-2">Medium 2</Label>
+          </div>
+          <div className="flex items-center space-x-2">
+            <RadioGroupItem value="medium-option-3" id="medium-option-3" />
+            <Label htmlFor="medium-option-3">Medium 3</Label>
+          </div>
+        </RadioGroup>
+      </div>
 
-      <RadioGroup defaultValue="intermediate" size="lg">
-        <div className="flex items-center space-x-2">
-          <RadioGroupItem value="beginner" id={id31} />
-          <Label htmlFor={id31} variant="secondary">
-            Large 1
-          </Label>
-        </div>
-        <div className="flex items-center space-x-2">
-          <RadioGroupItem value="intermediate" id={id32} />
-          <Label htmlFor={id32} variant="secondary">
-            Large 2
-          </Label>
-        </div>
-        <div className="flex items-center space-x-2">
-          <RadioGroupItem value="advanced" id={id33} />
-          <Label htmlFor={id33} variant="secondary">
-            Large 3
-          </Label>
-        </div>
-      </RadioGroup>
+      <div>
+        <RadioGroup defaultValue="large-option-1" size="lg">
+          <div className="flex items-center space-x-2">
+            <RadioGroupItem value="large-option-1" id="large-option-1" />
+            <Label htmlFor="large-option-1">Large 1</Label>
+          </div>
+          <div className="flex items-center space-x-2">
+            <RadioGroupItem value="large-option-2" id="large-option-2" />
+            <Label htmlFor="large-option-2">Large 2</Label>
+          </div>
+          <div className="flex items-center space-x-2">
+            <RadioGroupItem value="large-option-3" id="large-option-3" />
+            <Label htmlFor="large-option-3">Large 3</Label>
+          </div>
+        </RadioGroup>
+      </div>
     </div>
   );
 }

@@ -2,7 +2,7 @@ import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "@/registry/default/ui/input-group/radix";
+} from "@/registry/default/ui/input-group/base";
 import {
   CheckIcon,
   CreditCardIcon,

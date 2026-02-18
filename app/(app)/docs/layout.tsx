@@ -1,5 +1,5 @@
 import { Container } from "@/registry/default/components/container/container";
-import { ToastProvider } from "@/registry/default/ui/base-toast";
+import { ToastProvider } from "@/registry/default/ui/toast/base";
 import { ScrollArea } from "@/registry/default/ui/scroll-area";
 import { sitemapConfig } from "@/config/sitemap";
 import { ServerSidebarNav } from "@/components/server/server-sidebar-nav";

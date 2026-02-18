@@ -1,12 +1,11 @@
-import { Avatar, AvatarFallback, AvatarImage } from '@/registry/default/ui/avatar/radix';
+import { Avatar, AvatarFallback } from '@/registry/default/ui/avatar/base';
 import { User } from 'lucide-react';
 
-export default function AvatarDemo() {
+export default function Component() {
   return (
     <div className="flex gap-6">
-      <Avatar className="">
-        <AvatarImage src="/media/avatars/maxim222.png" alt="@maximus" />
-        <AvatarFallback delayMs={1000}>VC</AvatarFallback>
+      <Avatar>
+        <AvatarFallback>CH</AvatarFallback>
       </Avatar>
       <Avatar>
         <AvatarFallback className="text-destructive bg-destructive/10">AJ</AvatarFallback>

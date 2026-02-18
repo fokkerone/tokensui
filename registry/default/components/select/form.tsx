@@ -1,12 +1,6 @@
 "use client";
 
 import {
-  Alert,
-  AlertIcon,
-  AlertTitle,
-} from "@/registry/default/ui/alert/radix";
-import { Button } from "@/registry/default/ui/button/radix";
-import {
   Form,
   FormControl,
   FormDescription,
@@ -14,38 +8,46 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/registry/default/ui/form";
+} from "@/registry/default/ui/form/base";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/registry/default/ui/select/radix";
+} from "@/registry/default/ui/select/base";
+import { Button } from "@/registry/default/ui/button/base";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { RiCheckboxCircleFill } from "@remixicon/react";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
 import { z } from "zod";
 
-export default function SelectForm() {
-  const FormSchema = z.object({
-    email: z.email("Please enter a valid email address."),
+export default function Component() {
+  const schema = z.object({
+    country: z.string().min(1, "Please select a country."),
   });
 
-  const form = useForm<z.infer<typeof FormSchema>>({
-    resolver: zodResolver(FormSchema),
+  const form = useForm<z.infer<typeof schema>>({
+    resolver: zodResolver(schema),
+    defaultValues: { country: "" },
+    mode: "onSubmit",
   });
 
-  function onSubmit() {
-    toast.custom((t) => (
-      <Alert variant="info" icon="primary" onClose={() => toast.dismiss(t)}>
-        <AlertIcon>
-          <RiCheckboxCircleFill />
-        </AlertIcon>
-        <AlertTitle>Your form has successfully submitted</AlertTitle>
-      </Alert>
-    ));
+  const countryOptions = [
+    { label: "United States", value: "us" },
+    { label: "United Kingdom", value: "uk" },
+    { label: "Canada", value: "ca" },
+    { label: "Australia", value: "au" },
+    { label: "Germany", value: "de" },
+    { label: "France", value: "fr" },
+    { label: "Japan", value: "jp" },
+  ];
+
+  const renderCountryValue = (value: string) =>
+    countryOptions.find((option) => option.value === value)?.label ??
+    "Select your country...";
+
+  function onSubmit(data: z.infer<typeof schema>) {
+    console.log("Form submitted:", data);
   }
 
   return (
@@ -56,38 +58,34 @@ export default function SelectForm() {
       >
         <FormField
           control={form.control}
-          name="email"
+          name="country"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
-              <FormControl>
-                <Select
-                  onValueChange={field.onChange}
-                  defaultValue={field.value}
-                >
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select email address" />
+              <FormLabel>Country</FormLabel>
+              <Select value={field.value} onValueChange={field.onChange}>
+                <FormControl>
+                  <SelectTrigger className="w-full">
+                    <SelectValue>{renderCountryValue}</SelectValue>
+                    {/* {field.value && <SelectClear onClick={() => field.onChange('')} />} */}
                   </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="m@example.com">
-                      hello@reui.com
+                </FormControl>
+                <SelectContent>
+                  {countryOptions.map((option) => (
+                    <SelectItem key={option.value} value={option.value}>
+                      {option.label}
                     </SelectItem>
-                    <SelectItem value="m@google.com">
-                      support@reui.com
-                    </SelectItem>
-                    <SelectItem value="m@support.com">
-                      finance@reui.com
-                    </SelectItem>
-                  </SelectContent>
-                </Select>
-              </FormControl>
-              <FormDescription>Set your primary email address</FormDescription>
+                  ))}
+                </SelectContent>
+              </Select>
+              <FormDescription>
+                Choose your country of residence
+              </FormDescription>
               <FormMessage />
             </FormItem>
           )}
         />
         <div className="flex items-center justify-end gap-2.5">
-          <Button type="reset" variant="outline">
+          <Button type="reset" variant="outline" onClick={() => form.reset()}>
             Reset
           </Button>
           <Button type="submit">Submit</Button>

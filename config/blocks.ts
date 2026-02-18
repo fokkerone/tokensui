@@ -704,10 +704,12 @@ export const blocksConfig: BlocksConfig = [
         blocks: [
           {
             slug: "shell01",
-            previewHeight: 500,
+            previewHeight: "auto",
             published: true,
             new: false,
             paid: true,
+            description:
+              "A simple app shell layout with a sidebar and main content area.",
           },
           {
             slug: "shell02",

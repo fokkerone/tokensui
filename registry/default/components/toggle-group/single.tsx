@@ -1,15 +1,18 @@
-import { useState } from 'react';
-import { ToggleGroup, ToggleGroupItem } from '@/registry/default/ui/toggle-group/radix';
+import { useState } from "react";
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@/registry/default/ui/toggle-group/base";
 
 export default function TabsDemo() {
-  const [value, setValue] = useState('1W');
+  const [value, setValue] = useState("1W");
 
   return (
     <ToggleGroup
-      type="single"
-      value={value}
+      multiple={false}
+      value={[value]}
       onValueChange={(newValue) => {
-        if (newValue) setValue(newValue);
+        if (newValue) setValue(newValue[0]);
       }}
     >
       <ToggleGroupItem value="1D">1D</ToggleGroupItem>

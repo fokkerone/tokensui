@@ -3,7 +3,7 @@ import {
   ItemContent,
   ItemMedia,
   ItemTitle,
-} from "@/registry/default/ui/item/radix";
+} from "@/registry/default/ui/item/base";
 import { Spinner } from "@/registry/default/ui/spinner/radix";
 
 const SpinnerDemo = () => {

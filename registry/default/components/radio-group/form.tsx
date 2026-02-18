@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  Alert,
-  AlertIcon,
-  AlertTitle,
-} from "@/registry/default/ui/alert/radix";
-import { Button } from "@/registry/default/ui/button/radix";
+import { Button } from "@/registry/default/ui/button/base";
 import {
   Form,
   FormControl,
@@ -14,95 +9,81 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/registry/default/ui/form";
+} from "@/registry/default/ui/form/base";
 import {
   RadioGroup,
   RadioGroupItem,
-} from "@/registry/default/ui/radio-group/radix";
+} from "@/registry/default/ui/radio-group/base";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { RiCheckboxCircleFill } from "@remixicon/react";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
 import { z } from "zod";
 
-export default function RadioGroupForm() {
-  // Define schema for form validation
-  const FormSchema = z.object({
-    selectedOption: z.string().nonempty({
-      message: "You must select an option.",
+export default function Component() {
+  const schema = z.object({
+    notification: z.string().min(1, {
+      message: "Please select a notification preference.",
     }),
   });
 
-  // Initialize react-hook-form with zod schema
-  const form = useForm<z.infer<typeof FormSchema>>({
-    resolver: zodResolver(FormSchema),
-    defaultValues: { selectedOption: "" },
+  const form = useForm<z.infer<typeof schema>>({
+    resolver: zodResolver(schema),
+    defaultValues: { notification: "" },
+    mode: "onSubmit",
   });
 
-  // Form submission handler
-  function onSubmit(data: z.infer<typeof FormSchema>) {
-    toast.custom((t) => (
-      <Alert variant="info" icon="primary" onClose={() => toast.dismiss(t)}>
-        <AlertIcon>
-          <RiCheckboxCircleFill />
-        </AlertIcon>
-        <AlertTitle>Selected Option: {data.selectedOption}</AlertTitle>
-      </Alert>
-    ));
+  function onSubmit(data: z.infer<typeof schema>) {
+    console.log("Form submitted:", data);
   }
 
   return (
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className="w-[300px] space-y-6"
+        className="w-[400px] space-y-6"
       >
         <FormField
           control={form.control}
-          name="selectedOption"
+          name="notification"
           render={({ field }) => (
-            <FormItem>
-              <FormLabel>Select an option</FormLabel>
+            <FormItem className="space-y-3">
+              <FormLabel>Notification Preference</FormLabel>
               <FormControl>
-                <RadioGroup onValueChange={field.onChange} value={field.value}>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="default" id="default-option" />
-                    <FormLabel htmlFor="default-option" className="font-normal">
-                      Default
+                <RadioGroup
+                  value={field.value}
+                  onValueChange={field.onChange}
+                  defaultValue={field.value}
+                >
+                  <FormItem className="flex items-center">
+                    <FormControl>
+                      <RadioGroupItem value="all" id="all" />
+                    </FormControl>
+                    <FormLabel htmlFor="all">All notifications</FormLabel>
+                  </FormItem>
+                  <FormItem className="flex items-center">
+                    <FormControl>
+                      <RadioGroupItem value="direct" id="direct" />
+                    </FormControl>
+                    <FormLabel htmlFor="direct">
+                      Direct messages and mentions
                     </FormLabel>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem
-                      value="intermediate"
-                      id="intermediate-option"
-                    />
-                    <FormLabel
-                      htmlFor="intermediate-option"
-                      className="font-normal"
-                    >
-                      Intermediate
-                    </FormLabel>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="advanced" id="advanced-option" />
-                    <FormLabel
-                      htmlFor="advanced-option"
-                      className="font-normal"
-                    >
-                      Advanced
-                    </FormLabel>
-                  </div>
+                  </FormItem>
+                  <FormItem className="flex items-center">
+                    <FormControl>
+                      <RadioGroupItem value="none" id="none" />
+                    </FormControl>
+                    <FormLabel htmlFor="none">Nothing</FormLabel>
+                  </FormItem>
                 </RadioGroup>
               </FormControl>
               <FormDescription>
-                Please select one of the options to proceed.
+                Choose how you want to be notified.
               </FormDescription>
               <FormMessage />
             </FormItem>
           )}
         />
         <div className="flex items-center justify-end gap-2.5">
-          <Button type="reset" variant="outline">
+          <Button type="reset" variant="outline" onClick={() => form.reset()}>
             Reset
           </Button>
           <Button type="submit">Submit</Button>

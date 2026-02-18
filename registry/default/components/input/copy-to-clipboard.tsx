@@ -1,13 +1,13 @@
 import { useRef } from "react";
 import { useCopyToClipboard } from "@/registry/default/hooks/use-copy-to-clipboard";
-import { Button } from "@/registry/default/ui/button/radix";
-import { Input, InputWrapper } from "@/registry/default/ui/input/radix";
+import { Input, InputWrapper } from "@/registry/default/ui/input/base";
+import { Button } from "@/registry/default/ui/button/base";
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "@/registry/default/ui/tooltip";
+} from "@/registry/default/ui/tooltip/radix";
 import { CheckIcon, CopyIcon } from "lucide-react";
 
 export default function InputDemo() {
@@ -34,7 +34,7 @@ export default function InputDemo() {
             <TooltipTrigger asChild>
               <Button
                 onClick={handleCopy}
-                variant="secondary"
+                variant="icon"
                 disabled={copied}
                 className="-me-3.5"
               >

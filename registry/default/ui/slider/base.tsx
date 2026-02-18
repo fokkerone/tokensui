@@ -7,7 +7,7 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "@/registry/default/ui/base-tooltip";
+} from "@/registry/default/ui/tooltip/base";
 import { Slider as SliderPrimitive } from "@base-ui/react";
 import {
   sliderRootClasses,

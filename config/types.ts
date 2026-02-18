@@ -67,6 +67,8 @@ export interface BlockItem {
   filename?: string;
   code?: string;
   highlightedCode?: string;
+  description?: string;
+  keywords?: string[];
 }
 
 export type BlocksConfig = BlockPrimaryCategory[];

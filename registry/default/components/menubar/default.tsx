@@ -1,25 +1,28 @@
+import { useState } from 'react';
 import {
   Menubar,
   MenubarCheckboxItem,
   MenubarContent,
   MenubarItem,
   MenubarMenu,
+  MenubarPopup,
+  MenubarPositioner,
   MenubarRadioGroup,
   MenubarRadioItem,
   MenubarSeparator,
   MenubarShortcut,
   MenubarSub,
-  MenubarSubContent,
   MenubarSubTrigger,
   MenubarTrigger,
-} from '@/registry/default/ui/menubar/radix';
+} from '@/registry/default/ui/menubar/base';
 
 export default function MenubarDemo() {
+  const [profile, setProfile] = useState('benoit');
   return (
     <Menubar>
       <MenubarMenu>
         <MenubarTrigger>File</MenubarTrigger>
-        <MenubarContent>
+        <MenubarContent sideOffset={6} className="w-56">
           <MenubarItem>
             New Tab <MenubarShortcut>⌘T</MenubarShortcut>
           </MenubarItem>
@@ -30,13 +33,16 @@ export default function MenubarDemo() {
           <MenubarSeparator />
           <MenubarSub>
             <MenubarSubTrigger>Share</MenubarSubTrigger>
-            <MenubarSubContent>
-              <MenubarItem>Email link</MenubarItem>
-              <MenubarItem>Messages</MenubarItem>
-              <MenubarItem>Notes</MenubarItem>
-            </MenubarSubContent>
+            <MenubarContent>
+              <MenubarPositioner>
+                <MenubarPopup>
+                  <MenubarItem>Email link</MenubarItem>
+                  <MenubarItem>Messages</MenubarItem>
+                  <MenubarItem>Notes</MenubarItem>
+                </MenubarPopup>
+              </MenubarPositioner>
+            </MenubarContent>
           </MenubarSub>
-          <MenubarSeparator />
           <MenubarItem>
             Print... <MenubarShortcut>⌘P</MenubarShortcut>
           </MenubarItem>
@@ -44,7 +50,7 @@ export default function MenubarDemo() {
       </MenubarMenu>
       <MenubarMenu>
         <MenubarTrigger>Edit</MenubarTrigger>
-        <MenubarContent>
+        <MenubarContent sideOffset={6} className="w-40">
           <MenubarItem>
             Undo <MenubarShortcut>⌘Z</MenubarShortcut>
           </MenubarItem>
@@ -54,13 +60,13 @@ export default function MenubarDemo() {
           <MenubarSeparator />
           <MenubarSub>
             <MenubarSubTrigger>Find</MenubarSubTrigger>
-            <MenubarSubContent>
+            <MenubarContent sideOffset={6} className="w-40">
               <MenubarItem>Search the web</MenubarItem>
               <MenubarSeparator />
               <MenubarItem>Find...</MenubarItem>
               <MenubarItem>Find Next</MenubarItem>
               <MenubarItem>Find Previous</MenubarItem>
-            </MenubarSubContent>
+            </MenubarContent>
           </MenubarSub>
           <MenubarSeparator />
           <MenubarItem>Cut</MenubarItem>
@@ -70,9 +76,13 @@ export default function MenubarDemo() {
       </MenubarMenu>
       <MenubarMenu>
         <MenubarTrigger>View</MenubarTrigger>
-        <MenubarContent>
-          <MenubarCheckboxItem>Always Show Bookmarks Bar</MenubarCheckboxItem>
-          <MenubarCheckboxItem checked>Always Show Full URLs</MenubarCheckboxItem>
+        <MenubarContent sideOffset={6} className="w-60">
+          <MenubarCheckboxItem>
+            <span className="truncate">Always Show Bookmarks Bar</span>
+          </MenubarCheckboxItem>
+          <MenubarCheckboxItem defaultChecked>
+            <span className="truncate">Always Show Full URLs</span>
+          </MenubarCheckboxItem>
           <MenubarSeparator />
           <MenubarItem inset>
             Reload <MenubarShortcut>⌘R</MenubarShortcut>
@@ -88,11 +98,11 @@ export default function MenubarDemo() {
       </MenubarMenu>
       <MenubarMenu>
         <MenubarTrigger>Profiles</MenubarTrigger>
-        <MenubarContent>
-          <MenubarRadioGroup value="benoit">
+        <MenubarContent sideOffset={6} className="w-60">
+          <MenubarRadioGroup value={profile} onValueChange={setProfile}>
             <MenubarRadioItem value="andy">Andy</MenubarRadioItem>
             <MenubarRadioItem value="benoit">Benoit</MenubarRadioItem>
-            <MenubarRadioItem value="Luis">Luis</MenubarRadioItem>
+            <MenubarRadioItem value="luis">Luis</MenubarRadioItem>
           </MenubarRadioGroup>
           <MenubarSeparator />
           <MenubarItem inset>Edit...</MenubarItem>

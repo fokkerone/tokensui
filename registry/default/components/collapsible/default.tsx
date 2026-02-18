@@ -1,14 +1,14 @@
 "use client";
 
 import * as React from "react";
-import { Button } from "@/registry/default/ui/button/radix";
 import {
   Collapsible,
-  CollapsibleContent,
+  CollapsiblePanel,
   CollapsibleTrigger,
-} from "@/registry/default/ui/collapsible/radix";
+} from "@/registry/default/ui/collapsible/base";
+import { Button } from "@/registry/default/ui/button/base";
 
-export default function CollapsibleDemo() {
+export default function Component() {
   const [isOpen, setIsOpen] = React.useState(false);
 
   return (
@@ -17,13 +17,13 @@ export default function CollapsibleDemo() {
       WAI-ARIA design patterns and are keyboard navigable. They are also
       compatible with screen readers.
       <Collapsible open={isOpen} onOpenChange={setIsOpen}>
-        <CollapsibleContent>
+        <CollapsiblePanel>
           Tokens are the visual design atoms of the design system —
           specifically, they are named entities that store visual design
           attributes. They can be used as a single source of truth to ensure
           consistent design across different platforms and devices. Tokens can
           represent colors, typography, spacing, shadows, and more.
-        </CollapsibleContent>
+        </CollapsiblePanel>
 
         <div className="text-end">
           <CollapsibleTrigger asChild>

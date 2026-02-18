@@ -2,9 +2,9 @@
 
 import * as React from 'react';
 import { useEffect, useState } from 'react';
-import { Progress } from '@/registry/default/ui/progress/radix';
+import { Progress } from '@/registry/default/ui/progress/base';
 
-export default function Compponent() {
+export default function BaseProgressStatus() {
   const [downloadProgress, setDownloadProgress] = useState(0);
 
   // Get status message based on progress
@@ -39,15 +39,13 @@ export default function Compponent() {
   }, []);
 
   return (
-    <div className="w-full max-w-md space-y-8">
-      <div className="space-y-2">
-        <div className="flex justify-between text-sm">
-          <span>Workspace Setup</span>
-          <span className="text-muted-foreground">{Math.round(downloadProgress)}%</span>
-        </div>
-        <Progress value={downloadProgress} className="w-full" />
-        <div className="text-xs text-muted-foreground">{getStatusMessage(downloadProgress)}</div>
+    <div className="w-full max-w-xs space-y-2">
+      <div className="flex justify-between text-sm">
+        <span>Workspace Setup</span>
+        <span className="text-muted-foreground">{Math.round(downloadProgress)}%</span>
       </div>
+      <Progress value={downloadProgress}></Progress>
+      <div className="text-xs text-muted-foreground">{getStatusMessage(downloadProgress)}</div>
     </div>
   );
 }

@@ -54,7 +54,7 @@ const cards = [
 
 export default function StatisticCard8() {
   return (
-    <div className="min-h-screen flex items-center justify-center p-6 lg:p-12">
+    <div className="flex items-center justify-center p-6 lg:p-12">
       {/* Container */}
       <div className="@container grow w-full">
         {/* Grid */}

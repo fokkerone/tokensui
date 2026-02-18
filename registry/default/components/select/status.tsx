@@ -1,42 +1,62 @@
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/registry/default/ui/select/radix';
+import { useState } from "react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/registry/default/ui/select/base";
+import { cn } from "@/lib/utils";
 
-export default function SelectDemo() {
+const items = [
+  {
+    label: "In Progress",
+    value: "1",
+    state: "bg-violet-500",
+  },
+  {
+    label: "Completed",
+    value: "2",
+    state: "bg-green-500",
+  },
+  {
+    label: "Pending",
+    value: "3",
+    state: "bg-primary",
+  },
+  {
+    label: "Cancelled",
+    value: "4",
+    state: "bg-yellow-500",
+  },
+  {
+    label: "Rejected",
+    value: "5",
+    state: "bg-destructive",
+  },
+];
+
+export default function BaseSelectStatusDemo() {
+  const [value, setValue] = useState<string | null>(null);
+
+  const renderValue = (value: string | null) =>
+    items.find((item) => item.value === value)?.label ?? "Select framework";
+
   return (
-    <Select defaultValue="3" indicatorPosition="right">
-      <SelectTrigger className="w-[200px]">
-        <SelectValue placeholder="Select framework" />
+    <Select items={items}>
+      <SelectTrigger className="w-60">
+        <SelectValue>{renderValue}</SelectValue>
+        {/* {value && <SelectClear onClick={() => setValue(null)} />} */}
       </SelectTrigger>
       <SelectContent>
-        <SelectItem value="1">
-          <span className="flex items-center gap-2">
-            <span className="size-1.5 rounded-full bg-violet-500"></span>
-            <span>In Progress</span>
-          </span>
-        </SelectItem>
-        <SelectItem value="2">
-          <span className="flex items-center gap-2">
-            <span className="size-1.5 rounded-full bg-green-500"></span>
-            <span>Completed</span>
-          </span>
-        </SelectItem>
-        <SelectItem value="3">
-          <span className="flex items-center gap-2">
-            <span className="size-1.5 rounded-full bg-primary"></span>
-            <span>Pending</span>
-          </span>
-        </SelectItem>
-        <SelectItem value="4">
-          <span className="flex items-center gap-2">
-            <span className="size-1.5 rounded-full bg-yellow-500"></span>
-            <span>Cancelled</span>
-          </span>
-        </SelectItem>
-        <SelectItem value="5">
-          <span className="flex items-center gap-2">
-            <span className="size-1.5 rounded-full bg-destructive"></span>
-            <span>Rejected</span>
-          </span>
-        </SelectItem>
+        {items.map((item) => (
+          <SelectItem key={item.value} value={item.value}>
+            <span className="flex items-center gap-2">
+              <span className={cn("size-1.5 rounded-full", item.state)}></span>
+              <span>{item.label}</span>
+            </span>
+          </SelectItem>
+        ))}
       </SelectContent>
     </Select>
   );

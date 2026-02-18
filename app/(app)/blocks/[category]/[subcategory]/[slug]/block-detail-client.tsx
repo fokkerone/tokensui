@@ -33,7 +33,7 @@ export function BlockDetailClient({ block, blockUrl }: BlockDetailClientProps) {
 
   if (error) {
     return (
-      <div className="flex items-center justify-center h-[400px] text-muted-foreground">
+      <div className="flex items-center justify-center h-100 text-muted-foreground">
         {error}
       </div>
     );

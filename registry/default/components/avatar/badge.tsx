@@ -3,7 +3,7 @@ import {
   AvatarBadge,
   AvatarFallback,
   AvatarImage,
-} from "@/registry/default/ui/avatar/radix";
+} from "@/registry/default/ui/avatar/base";
 import { Badge } from "@/registry/default/ui/badge/radix";
 
 export default function AvatarDemo() {
@@ -12,11 +12,11 @@ export default function AvatarDemo() {
       <Avatar>
         <AvatarImage
           className="rounded-lg"
-          src="/media/avatars/14.png"
-          alt="Toui.dv Token UI. Shadcn on Tokens"
+          src="/media/avatars/maxim.jpeg"
+          alt="@maxim.chartier"
         />
         <AvatarFallback>CH</AvatarFallback>
-        <AvatarBadge>
+        <AvatarBadge className="-end-2 -top-2">
           <Badge
             variant="primary"
             size="sm"
@@ -32,12 +32,12 @@ export default function AvatarDemo() {
         <AvatarImage
           className="rounded-lg"
           src="/media/avatars/14.png"
-          alt="Toui.dv Token UI. Design Tokens with Base-UI and Radix-UI"
+          alt="@reui"
         />
         <AvatarFallback>CH</AvatarFallback>
-        <AvatarBadge>
+        <AvatarBadge className="-end-2 -bottom-2">
           <Badge
-            variant="info"
+            variant="destructive"
             size="sm"
             shape="circle"
             className="border border-background"

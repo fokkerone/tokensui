@@ -1,4 +1,4 @@
-import { Tabs, TabsList, TabsTrigger } from '@/registry/default/ui/tabs/radix';
+import { Tabs, TabsList, TabsTrigger } from '@/registry/default/ui/tabs/base';
 import { Bell, ShieldCheck, UserRound } from 'lucide-react';
 
 export default function TabsDemo() {

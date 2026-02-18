@@ -1,5 +1,5 @@
-import { Badge, BadgeButton } from '@/registry/default/ui/badge/radix';
-import { X } from 'lucide-react';
+import { Badge, BadgeButton } from "@/registry/default/ui/badge/base";
+import { X } from "lucide-react";
 
 export default function BadgeDemo() {
   return (

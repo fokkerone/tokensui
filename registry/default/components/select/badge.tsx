@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Badge } from "@/registry/default/ui/badge/radix";
 import {
   Select,
@@ -5,42 +6,74 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/registry/default/ui/select/radix";
+} from "@/registry/default/ui/select/base";
+import { VariantProps } from "class-variance-authority";
+import { badgeVariants } from "@/registry/default/ui/badge/variants";
 
-export default function SelectDemo() {
+type Item = {
+  label: string;
+  state: VariantProps<typeof badgeVariants>["variant"];
+  value: string | null;
+};
+
+const items: Item[] = [
+  {
+    label: "In Progress",
+    state: "primary",
+    value: "1",
+  },
+  {
+    label: "Completed",
+    value: "2",
+    state: "success",
+  },
+  {
+    label: "Pending",
+    value: "3",
+    state: "info",
+  },
+  {
+    label: "Cancelled",
+    value: "4",
+    state: "destructive",
+  },
+  {
+    label: "Rejected",
+    value: "5",
+    state: "warning",
+  },
+];
+
+export default function BaseSelectDemo() {
+  const [value, setValue] = useState<string | null>(null);
+  const selectedItem = items.find((item) => item.value === value) || null;
+
+  const renderValue = (item: Item | null) => {
+    return item ? (
+      <Badge variant={item.state} size="sm" appearance="outline">
+        {item.label}
+      </Badge>
+    ) : (
+      <span>Select a status</span>
+    );
+  };
   return (
-    <Select defaultValue="3" indicatorPosition="right">
-      <SelectTrigger className="w-[200px]">
-        <span className="inline-flex items-center space-x-2">
-          Status: <SelectValue placeholder="Select framework" />
-        </span>
+    <Select
+      value={value}
+      onValueChange={(value) => setValue(value as string | null)}
+    >
+      <SelectTrigger className="w-60">
+        <SelectValue>{renderValue(selectedItem)}</SelectValue>
+        {/* {value && <SelectClear onClick={() => setValue(null)} />} */}
       </SelectTrigger>
       <SelectContent>
-        <SelectItem value="1">
-          <Badge variant="primary" size="sm" appearance="outline">
-            In Progress
-          </Badge>
-        </SelectItem>
-        <SelectItem value="2">
-          <Badge variant="primary" size="sm" appearance="outline">
-            Completed
-          </Badge>
-        </SelectItem>
-        <SelectItem value="3">
-          <Badge variant="primary" size="sm" appearance="outline">
-            Pending
-          </Badge>
-        </SelectItem>
-        <SelectItem value="4">
-          <Badge variant="destructive" size="sm" appearance="outline">
-            Cancelled
-          </Badge>
-        </SelectItem>
-        <SelectItem value="5">
-          <Badge variant="destructive" size="sm" appearance="outline">
-            Rejected
-          </Badge>
-        </SelectItem>
+        {items.map((item) => (
+          <SelectItem key={item.value} value={item.value}>
+            <Badge variant={item.state} size="sm" appearance="outline">
+              {item.label}
+            </Badge>
+          </SelectItem>
+        ))}
       </SelectContent>
     </Select>
   );

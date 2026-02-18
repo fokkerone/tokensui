@@ -1,9 +1,9 @@
-import { Badge } from '@/registry/default/ui/badge/radix';
+import { Badge } from "@/registry/default/ui/badge/base";
 
 export default function Component() {
   return (
     <div className="flex items-center gap-4">
-      <Badge>Primary</Badge>
+      <Badge>Base-UI</Badge>
       <Badge variant="secondary">Secondary</Badge>
       <Badge variant="outline">Outline</Badge>
       <Badge variant="destructive">Destructive</Badge>

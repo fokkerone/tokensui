@@ -4,6 +4,7 @@ import * as ResizablePrimitive from "react-resizable-panels";
 
 import { cn } from "@/lib/utils";
 import { cva, type VariantProps } from "class-variance-authority";
+import React from "react";
 
 function ResizablePanelGroup({
   className,
@@ -21,7 +22,11 @@ function ResizablePanelGroup({
   );
 }
 
-function ResizablePanel({ ...props }: ResizablePrimitive.PanelProps) {
+interface ResizablePanelProps extends ResizablePrimitive.PanelProps {
+  ref?: React.Ref<any>;
+}
+
+function ResizablePanel({ ...props }: ResizablePanelProps) {
   return <ResizablePrimitive.Panel data-slot="resizable-panel" {...props} />;
 }
 

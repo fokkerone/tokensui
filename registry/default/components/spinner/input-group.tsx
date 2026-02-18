@@ -1,11 +1,11 @@
-import { Spinner } from "@/registry/default/ui/spinner/radix";
+import { Spinner } from "@/registry/default/ui/spinner/base";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
   InputGroupTextarea,
-} from "@/registry/default/ui/input-group/radix";
+} from "@/registry/default/ui/input-group/base";
 
 import { ArrowUpIcon } from "lucide-react";
 const SpinnerDemo = () => {
@@ -21,7 +21,7 @@ const SpinnerDemo = () => {
         <InputGroupTextarea placeholder="Send a message..." disabled />
         <InputGroupAddon align="block-end">
           <Spinner /> Validating...
-          <InputGroupButton className="ml-auto" variant="default" size="xs">
+          <InputGroupButton className="ml-auto" variant="default">
             <ArrowUpIcon />
             <span className="sr-only">Send</span>
           </InputGroupButton>

@@ -1,5 +1,5 @@
-import { Label } from "@/registry/default/ui/label/radix";
-import { Switch } from "@/registry/default/ui/switch/radix";
+import { Label } from "@/registry/default/ui/label/base";
+import { Switch } from "@/registry/default/ui/switch/base";
 
 export default function SwitchDemo() {
   return (

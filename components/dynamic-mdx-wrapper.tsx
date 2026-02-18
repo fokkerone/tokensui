@@ -21,8 +21,8 @@ function normalizeExampleKeys(examples: ComponentExamples | undefined, prefix: s
 
   const normalized: ComponentExamples = {};
   Object.entries(examples).forEach(([key, value]) => {
-    // Remove -base suffix if present
-    const normalizedKey = key.replace(`${prefix}-base/`, `${prefix}/`);
+    // Remove -radix suffix if present
+    const normalizedKey = key.replace(`${prefix}-radix/`, `${prefix}/`);
     normalized[normalizedKey] = value;
   });
 
@@ -35,9 +35,10 @@ function normalizeCodeKeys(code: ComponentCode | undefined, prefix: string): Com
 
   const normalized: ComponentCode = {};
   Object.entries(code).forEach(([key, value]) => {
-    // Remove -base suffix if present
-    const normalizedKey = key.replace(`${prefix}-base`, prefix);
-    normalized[normalizedKey] = value;
+    // Remove -radix suffix if present
+    const renamedKey = key.replace(`${prefix}-radix`, prefix);
+    normalized[renamedKey] = value;
+    normalized[`${prefix}/${renamedKey}`] = value;
   });
 
   return normalized;
@@ -53,8 +54,8 @@ export function DynamicMdxWrapper({
 }: DynamicMdxWrapperProps) {
   const { uiLibrary } = useUiLibrary();
 
-  // Get the base component name (without "-base" suffix)
-  const baseName = componentName.endsWith('-base') ? componentName.replace(/-base$/, '') : componentName;
+  // Get the base component name (without "-radix" suffix)
+  const baseName = componentName.endsWith('-radix') ? componentName.replace(/-radix$/, '') : componentName;
 
   // Normalize keys so MDX can use generic paths like "button/default"
   const normalizedBaseExamples = React.useMemo(

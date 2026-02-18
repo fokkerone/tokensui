@@ -1,10 +1,10 @@
-import { Badge } from "@/registry/default/ui/badge/radix";
+import { Badge } from "@/registry/default/ui/badge/base";
 import {
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
-} from "@/registry/default/ui/tabs/radix";
+} from "@/registry/default/ui/tabs/base";
 import { Bell, UserRound } from "lucide-react";
 
 export default function TabsDemo() {
@@ -20,7 +20,7 @@ export default function TabsDemo() {
         <TabsTrigger value="notifications">
           <Bell />
           Notifications
-          <Badge variant="destructive" shape="circle" size="xs">
+          <Badge variant="destructive" shape="circle" size="sm">
             5
           </Badge>
         </TabsTrigger>

@@ -1,0 +1,36 @@
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@/registry/default/ui/avatar/radix";
+import { Button } from "@/registry/default/ui/button/radix";
+import {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+} from "@/registry/default/ui/hover-card/radix";
+
+export default function Component() {
+  return (
+    <HoverCard>
+      <HoverCardTrigger asChild>
+        <Button variant="link">@tokenui</Button>
+      </HoverCardTrigger>
+      <HoverCardContent className="w-80">
+        <div className="flex justify-between gap-4">
+          <Avatar>
+            <AvatarImage src="/media/avatars/2.jpg" alt="Maxim Chartier" />
+            <AvatarFallback>RE</AvatarFallback>
+          </Avatar>
+          <div className="space-y-1">
+            <h4 className="text-sm font-semibold">@tokenui</h4>
+            <p className="text-sm">
+              Open-source collection of UI components and animated effects built
+              with React, Typescript, Tailwind CSS, and Motion.
+            </p>
+          </div>
+        </div>
+      </HoverCardContent>
+    </HoverCard>
+  );
+}

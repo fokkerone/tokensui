@@ -1,11 +1,6 @@
-import { Badge } from "@/registry/default/ui/badge/radix";
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@/registry/default/ui/tabs/radix";
-import { Bell, ShieldCheck, UserRound } from "lucide-react";
+import { Badge } from '@/registry/default/ui/badge/base';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/registry/default/ui/tabs/base';
+import { Bell, ShieldCheck, UserRound } from 'lucide-react';
 
 export default function TabsDemo() {
   return (

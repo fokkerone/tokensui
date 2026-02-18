@@ -1,9 +1,14 @@
-import { Input } from '@/registry/default/ui/input/radix';
+import { Input } from "@/registry/default/ui/input/base";
 
 export default function InputDemo() {
   return (
     <div className="w-80">
-      <Input type="text" placeholder="Readonly" readOnly={true} value="Readonly input" />
+      <Input
+        type="text"
+        placeholder="Readonly"
+        readOnly={true}
+        value="Readonly input"
+      />
     </div>
   );
 }

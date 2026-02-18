@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { Separator } from "@/registry/default/ui/separator/radix";
+import { Separator } from "@/registry/default/ui/separator/base";
 
 export default function SeparatorDemo() {
   return (
     <div className="text-foreground">
       <div className="">
-        <h4 className="text-xl font-medium leading-6">Select Day</h4>
+        <h4 className="text-xl font-medium leading-6">Select BaseUI Day</h4>
         <p className="text-sm text-muted-foreground">
           We are lazy on these days a week
         </p>
