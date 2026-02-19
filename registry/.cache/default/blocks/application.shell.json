@@ -29,10 +29,23 @@
       "path": "application/shell/shell02",
       "published": true,
       "new": false,
-      "previewHeight": 500,
+      "previewHeight": 1000,
       "relativePath": "application/shell/shell02.tsx"
+    },
+    {
+      "slug": "shell03",
+      "name": "shell03",
+      "filename": "shell03.tsx",
+      "code": null,
+      "paid": true,
+      "highlightedCode": null,
+      "path": "application/shell/shell03",
+      "published": true,
+      "new": false,
+      "previewHeight": 800,
+      "relativePath": "application/shell/shell03.tsx"
     }
   ],
-  "total": 2,
-  "generatedAt": "2026-02-18T06:00:18.400Z"
+  "total": 3,
+  "generatedAt": "2026-02-19T07:14:02.252Z"
 }

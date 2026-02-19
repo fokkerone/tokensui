@@ -628,6 +628,32 @@ export const blocksConfig: BlocksConfig = [
           },
         ],
       },
+
+      {
+        title: "Promos",
+        slug: "promos",
+        published: true,
+        new: true,
+        description: `
+          A complete pruducr detail page template for ecommerce applications.
+        `,
+        blocks: [
+          {
+            slug: "banner01",
+            previewHeight: 300,
+            published: true,
+            new: false,
+            paid: true,
+          },
+          {
+            slug: "banner02",
+            previewHeight: 300,
+            published: true,
+            new: false,
+            paid: true,
+          },
+        ],
+      },
       {
         title: "Carts",
         slug: "carts",
@@ -713,10 +739,19 @@ export const blocksConfig: BlocksConfig = [
           },
           {
             slug: "shell02",
-            previewHeight: 500,
+            previewHeight: 1000,
             published: true,
             new: false,
             paid: true,
+            iframe: true,
+          },
+          {
+            slug: "shell03",
+            previewHeight: 800,
+            published: true,
+            new: false,
+            paid: true,
+            iframe: true,
           },
         ],
       },

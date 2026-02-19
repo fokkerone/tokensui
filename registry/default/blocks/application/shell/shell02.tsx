@@ -36,7 +36,7 @@ import {
   SidebarMenuItem,
   SidebarProvider,
   SidebarTrigger,
-} from "@/components/ui/sidebar";
+} from "@/registry/default/ui/sidebar/radix";
 
 // import LogoSvg from "@/assets/svg/logo";
 // import SearchDialog from "@/components/shadcn-studio/blocks/dialog-search";

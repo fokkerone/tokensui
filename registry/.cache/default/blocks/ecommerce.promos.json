@@ -1,0 +1,38 @@
+{
+  "category": {
+    "primary": "ecommerce",
+    "secondary": "promos",
+    "title": "Promos",
+    "cacheKey": "ecommerce.promos"
+  },
+  "blocks": [
+    {
+      "slug": "banner01",
+      "name": "banner01",
+      "filename": "banner01.tsx",
+      "code": null,
+      "paid": true,
+      "highlightedCode": null,
+      "path": "ecommerce/promos/banner01",
+      "published": true,
+      "new": false,
+      "previewHeight": 300,
+      "relativePath": "ecommerce/promos/banner01.tsx"
+    },
+    {
+      "slug": "banner02",
+      "name": "banner02",
+      "filename": "banner02.tsx",
+      "code": null,
+      "paid": true,
+      "highlightedCode": null,
+      "path": "ecommerce/promos/banner02",
+      "published": true,
+      "new": false,
+      "previewHeight": 300,
+      "relativePath": "ecommerce/promos/banner02.tsx"
+    }
+  ],
+  "total": 2,
+  "generatedAt": "2026-02-19T07:14:02.251Z"
+}

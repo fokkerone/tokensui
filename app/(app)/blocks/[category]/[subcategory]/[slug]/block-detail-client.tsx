@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { BlockItem } from "@/config/types";
 import { BlockDirectPreview } from "@/components/block-direct-preview";
+import { BlockIframePreview } from "@/components/block-iframe-preview";
 
 interface BlockDetailClientProps {
   block: BlockItem;
@@ -10,6 +11,15 @@ interface BlockDetailClientProps {
 }
 
 export function BlockDetailClient({ block, blockUrl }: BlockDetailClientProps) {
+  // For iframe blocks, no need to dynamically import the component
+  if (block.iframe) {
+    return <BlockIframePreview block={block} blockUrl={blockUrl} />;
+  }
+
+  return <BlockDetailClientDirect block={block} blockUrl={blockUrl} />;
+}
+
+function BlockDetailClientDirect({ block, blockUrl }: BlockDetailClientProps) {
   const [BlockComponent, setBlockComponent] =
     useState<React.ComponentType | null>(null);
   const [error, setError] = useState<string | null>(null);

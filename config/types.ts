@@ -63,6 +63,7 @@ export interface BlockItem {
   paid?: boolean;
   new?: boolean;
   previewHeight?: number | "auto";
+  iframe?: boolean;
   name?: string;
   filename?: string;
   code?: string;

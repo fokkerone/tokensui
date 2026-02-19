@@ -42,9 +42,19 @@ import { cn } from "@/lib/utils";
 // import CartDropdown from "@/components/shadcn-studio/blocks/dropdown-cart";
 // import ProfileDropdown from "@/components/shadcn-studio/blocks/dropdown-profile";
 // import MenuSheet from "@/components/shadcn-studio/blocks/menu-sheet";
-// import type { NavigationSection } from "@/components/shadcn-studio/blocks/menu-sheet";
+//import type { NavigationSection } from "@/components/shadcn-studio/blocks/menu-sheet";
 
-const navigationData: NavigationSection[] = [
+type NavigationItem = {
+  title: string;
+  icon: React.ReactNode;
+  href?: string;
+  items?: Array<{
+    title: string;
+    href: string;
+  }>;
+};
+
+const navigationData: NavigationItem[] = [
   {
     title: "Dashboard",
     icon: (

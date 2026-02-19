@@ -9,7 +9,7 @@ import {
   SheetContent,
   SheetHeader,
   SheetTrigger,
-} from "@/registry/default/ui/sheet";
+} from "@/registry/default/ui/sheet/radix";
 import { Menu } from "lucide-react";
 import { BlocksNav } from "./blocks-nav";
 

@@ -650,10 +650,22 @@ export const sitemapConfig: SitemapConfig = {
             "Dropdown selection component with search, keyboard navigation, and customizable options.",
         },
         {
+          title: "Sidebar",
+          href: "/docs/sidebar",
+          description:
+            "Sidebar component for displaying navigation and other content, built with Base UI components.",
+        },
+        {
           title: "Separator",
           href: "/docs/separator",
           description:
             "Visual divider element with screen reader accessibility and customizable orientation.",
+        },
+        {
+          title: "Skeleton",
+          href: "/docs/skeleton",
+          description:
+            "Placeholder loading component with customizable appearance and animation.",
         },
         {
           title: "Sheet",
