@@ -23,7 +23,7 @@ const CircularDemo = () => {
         defaultValue={defaultValue}
         max={100}
         step={1}
-        onValueChange={(e) => setProgress(e)}
+        onValueChange={(e) => setProgress(Array.isArray(e) ? e[0] : e)}
       >
         <SliderThumb />
       </Slider>

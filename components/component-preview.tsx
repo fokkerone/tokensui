@@ -1,6 +1,6 @@
 "use client";
 
-import React, { ReactNode, useEffect, useState } from "react";
+import React, { ReactNode, useEffect, useRef, useState } from "react";
 import { useCopyToClipboard } from "@/registry/default/hooks/use-copy-to-clipboard";
 import { cn } from "@/registry/default/lib/utils";
 import { Button } from "@/registry/default/ui/button/base";
@@ -32,6 +32,9 @@ type ComponentPreviewContext = {
   code: string;
   codeHeight?: number;
   codeCollapsed?: boolean;
+  iframe?: boolean;
+  previewHeight?: number;
+  iframeRef: React.RefObject<HTMLIFrameElement | null>;
   view: "code" | "preview";
   setView: (view: "code" | "preview") => void;
   theme: themeType;
@@ -49,6 +52,8 @@ export interface ComponentPreviewProps {
   highlightedCode: string;
   codeHeight?: number;
   codeCollapsed?: boolean;
+  iframe?: boolean;
+  previewHeight?: number;
 }
 
 const ComponentPreviewContext =
@@ -69,18 +74,23 @@ function ComponentPreviewProvider({
   code,
   highlightedCode,
   codeHeight,
+  iframe,
+  previewHeight,
   children,
 }: {
   path: string;
   code: string;
   highlightedCode: string;
   codeHeight?: number;
+  iframe?: boolean;
+  previewHeight?: number;
   children: ReactNode;
 }) {
   const [view, setView] = useState<ComponentPreviewContext["view"]>("preview");
   const [theme, setTheme] = useState<themeType>("");
   const [rtl, setRtl] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
 
   const reload = () => {
     setReloadKey((prev) => prev + 1);
@@ -93,6 +103,9 @@ function ComponentPreviewProvider({
         code,
         highlightedCode,
         codeHeight,
+        iframe,
+        previewHeight,
+        iframeRef,
         children,
         view,
         setView,
@@ -151,7 +164,7 @@ function ThemeToggleButton() {
 }
 
 function RtlToggleButton() {
-  const { path, rtl, setRtl } = useComponentPreview();
+  const { path, rtl, setRtl, iframeRef } = useComponentPreview();
 
   return (
     <Button
@@ -159,9 +172,14 @@ function RtlToggleButton() {
       variant="outline"
       className={cn("size-7.5 leading-[0] text-muted-foreground text-[0.6rem]")}
       onClick={() => {
-        const newDirection = rtl ? "ltr" : "rtl";
-        setRtl(!rtl);
+        const newRtl = !rtl;
+        const newDirection = newRtl ? "rtl" : "ltr";
+        setRtl(newRtl);
         trackDirectionChange(path, newDirection);
+        iframeRef.current?.contentWindow?.postMessage(
+          { type: "preview-dir", dir: newDirection },
+          "*",
+        );
       }}
     >
       {rtl ? "LTR" : "RTL"}
@@ -242,13 +260,17 @@ function PreviewCopyCodeButton() {
 }
 
 function ComponentPreviewDemo() {
-  const { theme, rtl, path, view, reloadKey } = useComponentPreview();
+  const { theme, rtl, path, view, reloadKey, iframe, previewHeight, iframeRef } =
+    useComponentPreview();
   const [Component, setComponent] = useState<React.ComponentType | null>(null);
+  const [iframeLoaded, setIframeLoaded] = useState(false);
 
-  // Load the component dynamically
+  // Load the component dynamically (only in non-iframe mode)
   const { uiLibrary } = useUiLibrary();
 
   useEffect(() => {
+    if (iframe) return;
+
     const loadComponent = async () => {
       try {
         // Clear the component first to show loading state
@@ -281,16 +303,40 @@ function ComponentPreviewDemo() {
     };
 
     loadComponent();
-  }, [path, reloadKey, uiLibrary]); // reloadKey and uiLibrary dependencies will trigger reload
+  }, [path, reloadKey, uiLibrary, iframe]); // reloadKey and uiLibrary dependencies will trigger reload
 
   if (view !== "preview") return null; // Return null if not in preview mode
 
-  // Always render component skeleton
+  // Iframe mode: render component in isolated iframe
+  if (iframe) {
+    return (
+      <div
+        className="relative w-full overflow-hidden rounded-lg border border-border/90"
+        style={{ height: previewHeight || 600 }}
+      >
+        {!iframeLoaded && (
+          <div className="absolute inset-0 flex items-center justify-center text-xs text-muted-foreground gap-1.5">
+            <LoaderCircleIcon className="size-4 animate-spin" />
+            Loading
+          </div>
+        )}
+        <iframe
+          key={reloadKey}
+          ref={iframeRef}
+          onLoad={() => setIframeLoaded(true)}
+          src={`/preview/${path}?source=component`}
+          className="w-full h-full bg-background"
+        />
+      </div>
+    );
+  }
+
+  // Direct render mode
   return (
     <DirectionProvider dir={rtl ? "rtl" : "ltr"}>
       <div
         className={cn(
-          `flex lg:min-h-[350px] grow justify-center items-center bg-border/20 border 
+          `flex lg:min-h-[350px] grow justify-center items-center bg-border/20 border
           border-border/90 rounded-lg p-6 lg:p-10`,
           theme === "dark" && "dark",
           theme === "light" && "light",
@@ -341,6 +387,8 @@ export function ComponentPreview({
   code,
   highlightedCode,
   codeHeight = 800,
+  iframe,
+  previewHeight,
 }: ComponentPreviewProps) {
   if (!code) {
     return null;
@@ -353,6 +401,8 @@ export function ComponentPreview({
         code={code}
         highlightedCode={highlightedCode}
         codeHeight={codeHeight}
+        iframe={iframe}
+        previewHeight={previewHeight}
       >
         <ComponentPreviewToolbar />
         <ComponentPreviewDemo />

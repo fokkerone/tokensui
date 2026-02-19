@@ -8,6 +8,8 @@ interface ComponentPreviewIslandProps extends ExamplePreviewProps {
   path: string;
   code: string;
   highlightedCode: string;
+  iframe?: boolean;
+  previewHeight?: number;
 }
 
 /**

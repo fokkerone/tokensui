@@ -76,6 +76,8 @@ export type BlocksConfig = BlockPrimaryCategory[];
 
 export interface ExamplePreviewProps {
   path: string;
+  iframe?: boolean;
+  previewHeight?: number;
 }
 
 export interface ExampleCodesProps {

@@ -42,21 +42,28 @@ export default function PreviewPage() {
     return () => window.removeEventListener("message", handleMessage);
   }, []);
 
+  const source = searchParams.get("source");
+
   useEffect(() => {
     if (!blockPath) {
       setError("Block path not found");
       return;
     }
 
-    import(`@/registry/default/blocks/${blockPath}`)
+    const loadModule =
+      source === "component"
+        ? import(`@/registry/default/components/${blockPath}`)
+        : import(`@/registry/default/blocks/${blockPath}`);
+
+    loadModule
       .then((mod) => {
         setBlockComponent(() => mod.default);
       })
       .catch((err) => {
-        console.error("Failed to load block:", err);
-        setError(`Failed to load block: ${err.message}`);
+        console.error("Failed to load:", err);
+        setError(`Failed to load: ${err.message}`);
       });
-  }, [blockPath]);
+  }, [blockPath, source]);
 
   if (error) {
     return (
