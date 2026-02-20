@@ -4,7 +4,7 @@ import * as React from "react";
 import { Button } from "@/registry/default/ui/button/radix";
 import {
   Command,
-  CommandCheck,
+  // CommandCheck,
   CommandEmpty,
   CommandGroup,
   CommandInput,
@@ -302,7 +302,7 @@ export default function ComboboxDemo() {
                       />
                       <span className="truncate">{country.name}</span>
                     </span>
-                    {value === country.code && <CommandCheck />}
+                    {/* {value === country.code && <CommandCheck />} */}
                   </CommandItem>
                 ))}
               </CommandGroup>

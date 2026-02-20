@@ -101,11 +101,11 @@
       "primary": "application",
       "secondary": "navigation",
       "title": "Navigation",
-      "totalBlocks": 1,
+      "totalBlocks": 2,
       "filename": "application.navigation.json"
     }
   ],
   "totalCategories": 13,
-  "totalBlocks": 45,
-  "generatedAt": "2026-02-19T07:14:02.254Z"
+  "totalBlocks": 46,
+  "generatedAt": "2026-02-20T10:36:35.748Z"
 }

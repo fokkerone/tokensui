@@ -5,7 +5,7 @@ import { Badge, BadgeProps } from "@/registry/default/ui/badge/radix";
 import { Button } from "@/registry/default/ui/button/radix";
 import {
   Command,
-  CommandCheck,
+  // CommandCheck,
   CommandEmpty,
   CommandGroup,
   CommandInput,
@@ -98,7 +98,7 @@ export default function ComboboxDemo() {
                     >
                       {category.label}
                     </Badge>
-                    {value === category.value && <CommandCheck />}
+                    {/* {value === category.value && <CommandCheck />} */}
                   </CommandItem>
                 ))}
               </CommandGroup>

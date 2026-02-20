@@ -5,7 +5,7 @@ import { cn } from "@/registry/default/lib/utils";
 import { Button } from "@/registry/default/ui/button/radix";
 import {
   Command,
-  CommandCheck,
+  // CommandCheck,
   CommandEmpty,
   CommandGroup,
   CommandInput,
@@ -83,12 +83,12 @@ export default function ComboboxDemo() {
                     setOpen(false);
                   }}
                 >
-                  <CommandCheck
+                  {/* <CommandCheck
                     className={cn(
                       "ms-0",
                       value === city.value ? "opacity-100" : "opacity-0",
                     )}
-                  />
+                  /> */}
                   <span className="truncate">{city.label}</span>
                 </CommandItem>
               ))}

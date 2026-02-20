@@ -5,7 +5,7 @@ import { Badge } from "@/registry/default/ui/badge/radix";
 import { Button } from "@/registry/default/ui/button/radix";
 import {
   Command,
-  CommandCheck,
+  // CommandCheck,
   CommandEmpty,
   CommandGroup,
   CommandInput,
@@ -85,7 +85,7 @@ export default function ComboboxDemo() {
                     onSelect={() => toggleSelection(city.value)}
                   >
                     <span className="truncate">{city.label}</span>
-                    {selectedValues.includes(city.value) && <CommandCheck />}
+                    {/* {selectedValues.includes(city.value) && <CommandCheck />} */}
                   </CommandItem>
                 ))}
               </CommandGroup>

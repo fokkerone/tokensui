@@ -11,7 +11,7 @@ import { Badge, BadgeButton } from "@/registry/default/ui/badge/radix";
 import { Button } from "@/registry/default/ui/button/radix";
 import {
   Command,
-  CommandCheck,
+  // CommandCheck,
   CommandEmpty,
   CommandGroup,
   CommandInput,
@@ -168,7 +168,7 @@ export default function ComboboxDemo() {
                           </span>
                         </span>
                       </span>
-                      {selectedValues.includes(user.id) && <CommandCheck />}
+                      {/* {selectedValues.includes(user.id) && <CommandCheck />} */}
                     </CommandItem>
                   ))}
                 </CommandGroup>

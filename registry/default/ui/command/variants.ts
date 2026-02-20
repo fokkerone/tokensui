@@ -20,11 +20,11 @@ export const commandVariants = cva(
 );
 
 const commandItemVariants = cva(
-  `relative flex text-foreground cursor-default gap-2 
-  select-none items-center rounded-sm px-2 py-1.5 text-sm outline-hidden 
-  data-[disabled=true]:pointer-events-none data-[selected=true]:bg-accent 
-  data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0
-[&_svg:not([role=img]):not([class*=text-])]:opacity-60'`,
+  `data-selected:bg-muted data-selected:text-foreground data-selected:*:[svg]:text-foreground 
+  relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden 
+  select-none in-data-[slot=dialog-content]:rounded-lg! [&_svg:not([class*='size-'])]:size-4 
+  group/command-item data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 
+  [&_svg]:pointer-events-none [&_svg]:shrink-0`,
 );
 
 const commandGroupVariants = cva(

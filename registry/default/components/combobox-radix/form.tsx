@@ -10,7 +10,7 @@ import {
 import { Button } from "@/registry/default/ui/button/radix";
 import {
   Command,
-  CommandCheck,
+  // CommandCheck,
   CommandEmpty,
   CommandGroup,
   CommandInput,
@@ -120,7 +120,7 @@ export default function ComboboxForm() {
                             }}
                           >
                             <span className="truncate">{city.label}</span>
-                            {field.value === city.value && <CommandCheck />}
+                            {/* {field.value === city.value && <CommandCheck />} */}
                           </CommandItem>
                         ))}
                       </CommandGroup>

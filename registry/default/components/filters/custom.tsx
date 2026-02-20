@@ -5,7 +5,7 @@ import { Button } from "@/registry/default/ui/button/radix";
 import { Calendar } from "@/registry/default/ui/calendar";
 import {
   Command,
-  CommandCheck,
+  // CommandCheck,
   CommandEmpty,
   CommandGroup,
   CommandInput,
@@ -342,7 +342,7 @@ function CustomDateTimeInput({ values, onChange }: CustomRendererProps) {
     <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger className="cursor-pointer">
         {date ? (
-          format(date, "PPP") + (time ? ` - ${time}` : "")
+          format(date, "") + (time ? ` - ${time}` : "")
         ) : (
           <span>Pick a date and time</span>
         )}
@@ -763,7 +763,7 @@ function CustomCountryInput({ values, onChange }: CustomRendererProps) {
                       />
                       <span className="truncate">{country.name}</span>
                     </span>
-                    {value === country.code && <CommandCheck />}
+                    {/* {value === country.code && <CommandCheck />} */}
                   </CommandItem>
                 ))}
               </CommandGroup>

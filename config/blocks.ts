@@ -765,7 +765,14 @@ export const blocksConfig: BlocksConfig = [
         blocks: [
           {
             slug: "navbar01",
-            previewHeight: 200,
+            previewHeight: 400,
+            published: true,
+            new: false,
+            paid: false,
+          },
+          {
+            slug: "navbar02",
+            previewHeight: 400,
             published: true,
             new: false,
             paid: false,

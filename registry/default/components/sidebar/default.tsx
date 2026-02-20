@@ -6,7 +6,7 @@ import {
   SidebarContent,
   SidebarGroup,
   SidebarFooter,
-} from "@/components/ui/sidebar";
+} from "@/registry/default/ui/sidebar/base";
 
 export default function Demo({ children }: { children: React.ReactNode }) {
   return (

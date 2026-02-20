@@ -6,7 +6,7 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from "@/registry/default/ui/carousel";
+} from "@/registry/default/ui/carousel/base";
 
 export default function Component() {
   return (

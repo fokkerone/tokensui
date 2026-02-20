@@ -1,11 +1,11 @@
-import Image from 'next/image';
+import Image from "next/image";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from '@/registry/default/ui/carousel';
+} from "@/registry/default/ui/carousel/base";
 
 export const MoreProducts: React.FC = () => {
   return (
@@ -25,7 +25,9 @@ export const MoreProducts: React.FC = () => {
                     className="transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>
-                <h3 className="font-semibold text-xl">Essential Product {product}</h3>
+                <h3 className="font-semibold text-xl">
+                  Essential Product {product}
+                </h3>
                 <p className="text-gray-600 mt-1 text-lg font-medium">$39.99</p>
               </div>
             </CarouselItem>

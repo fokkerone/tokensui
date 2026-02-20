@@ -5,7 +5,7 @@ import { cn } from "@/registry/default/lib/utils";
 import { Button } from "@/registry/default/ui/button/radix";
 import {
   Command,
-  CommandCheck,
+  // CommandCheck,
   CommandEmpty,
   CommandGroup,
   CommandInput,
@@ -86,7 +86,7 @@ export default function TimezoneSelector() {
                     }}
                   >
                     <span className="truncate">{label}</span>
-                    {value === itemValue && <CommandCheck />}
+                    {/* {value === itemValue && <CommandCheck />} */}
                   </CommandItem>
                 ))}
               </CommandGroup>

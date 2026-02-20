@@ -38,7 +38,7 @@ import {
   SidebarTrigger,
 } from "@/registry/default/ui/sidebar/radix";
 
-// import LogoSvg from "@/assets/svg/logo";
+import LogoSvg from "@/assets/svg/logo";
 // import SearchDialog from "@/components/shadcn-studio/blocks/dialog-search";
 // import LanguageDropdown from "@/components/shadcn-studio/blocks/dropdown-language";
 // import ActivityDialog from "@/components/shadcn-studio/blocks/dialog-activity";
@@ -248,11 +248,11 @@ const ApplicationShell = () => {
               <SidebarMenuItem>
                 <SidebarMenuButton
                   size="lg"
-                  className="gap-2.5 !bg-transparent group-data-[collapsible=icon]:size-9! group-data-[collapsible=icon]:p-1! [&>svg]:size-8"
+                  className="gap-2.5 bg-transparent group-data-[collapsible=icon]:size-9! group-data-[collapsible=icon]:p-1! [&>svg]:size-8"
                   asChild
                 >
                   <a href="#">
-                    {/* <LogoSvg className="[&_rect]:fill-card [&_rect:first-child]:fill-primary" /> */}
+                    <LogoSvg className="[&_rect]:fill-card [&_rect:first-child]:fill-primary" />
                     <span className="text-xl font-semibold">Logistics</span>
                   </a>
                 </SidebarMenuButton>

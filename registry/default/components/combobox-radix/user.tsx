@@ -12,7 +12,7 @@ import {
 import { Button } from "@/registry/default/ui/button/radix";
 import {
   Command,
-  CommandCheck,
+  // CommandCheck,
   CommandEmpty,
   CommandGroup,
   CommandInput,
@@ -151,11 +151,11 @@ export default function ComboboxDemo() {
                         </span>
                       </span>
                     </span>
-                    <CommandCheck
+                    {/* <CommandCheck
                       className={cn(
                         value === user.name ? "opacity-100" : "opacity-0",
                       )}
-                    />
+                    /> */}
                   </CommandItem>
                 ))}
               </CommandGroup>

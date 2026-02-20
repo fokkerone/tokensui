@@ -5,7 +5,7 @@ import { cn } from "@/registry/default/lib/utils";
 import { Button } from "@/registry/default/ui/button/radix";
 import {
   Command,
-  CommandCheck,
+  // CommandCheck,
   CommandEmpty,
   CommandGroup,
   CommandInput,
@@ -121,7 +121,7 @@ export default function ComboboxDemo() {
                         <span className="text-sm">{country.flag}</span>
                         {country.label}
                       </span>
-                      {value === country.value && <CommandCheck />}
+                      {/* {value === country.value && <CommandCheck />} */}
                     </CommandItem>
                   ))}
                 </CommandGroup>

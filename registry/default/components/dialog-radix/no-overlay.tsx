@@ -7,7 +7,6 @@ import {
 import { Button } from "@/registry/default/ui/button/radix";
 import {
   Dialog,
-  DialogBody,
   DialogClose,
   DialogContent,
   DialogDescription,
@@ -75,26 +74,26 @@ export default function DialogDemo() {
               <DialogTitle>Suggest Idea</DialogTitle>
               <DialogDescription>Describe your suggestion.</DialogDescription>
             </DialogHeader>
-            <DialogBody>
-              <FormField
-                control={form.control}
-                name="feedback"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormControl>
-                      <Textarea
-                        placeholder="Tell us how we can improve our product"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormDescription>
-                      Please don’t include any sensitive information
-                    </FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </DialogBody>
+
+            <FormField
+              control={form.control}
+              name="feedback"
+              render={({ field }) => (
+                <FormItem>
+                  <FormControl>
+                    <Textarea
+                      placeholder="Tell us how we can improve our product"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormDescription>
+                    Please don’t include any sensitive information
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
             <DialogFooter>
               <DialogClose asChild>
                 <Button type="button" variant="outline">

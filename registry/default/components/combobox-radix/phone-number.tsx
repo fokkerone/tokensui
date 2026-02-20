@@ -4,7 +4,7 @@ import * as React from "react";
 import { Button } from "@/registry/default/ui/button/radix";
 import {
   Command,
-  CommandCheck,
+  // CommandCheck,
   CommandEmpty,
   CommandGroup,
   CommandInput,
@@ -149,9 +149,9 @@ export default function PhoneNumberInputDemo() {
                           {country.dialCode}
                         </span>
                       </span>
-                      {selectedCountry.code === country.code && (
-                        <CommandCheck />
-                      )}
+                      {/* {selectedCountry.code === country.code && (
+                        // <CommandCheck />
+                      )} */}
                     </CommandItem>
                   ))}
                 </CommandGroup>

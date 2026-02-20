@@ -2,7 +2,6 @@
 
 import { CircularProgress } from "@/registry/default/ui/progress/base";
 import { Slider, SliderThumb } from "@/registry/default/ui/slider/base";
-import { set } from "lodash";
 import { useState } from "react";
 
 const CircularDemo = () => {
