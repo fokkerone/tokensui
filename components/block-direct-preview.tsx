@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import dynamic from "next/dynamic";
+//import dynamic from "next/dynamic";
 import { useCopyToClipboard } from "@/registry/default/hooks/use-copy-to-clipboard";
 import { cn } from "@/registry/default/lib/utils";
 import { Button } from "@/registry/default/ui/button/radix";
@@ -11,8 +11,9 @@ import {
   ResizablePanel,
   ResizablePanelGroup,
 } from "@/registry/default/ui/resizeable/base";
-import { Separator } from "@/registry/default/ui/separator";
-import { Tabs, TabsList, TabsTrigger } from "@/registry/default/ui/tabs/radix";
+import { Separator } from "@/registry/default/ui/separator/base";
+import { Tabs, TabsList, TabsTrigger } from "@/registry/default/ui/tabs/base";
+
 import {
   ArrowUpRight,
   Check,
@@ -37,7 +38,7 @@ type ThemeType = "dark" | "light" | "";
 
 type ResponsiveMode = "desktop" | "tablet" | "mobile";
 
-type DirectPreviewPanelContext = {
+type DirectPreviewPanelContextProps = {
   block: BlockItem;
   view: "code" | "preview";
   setView: (view: "code" | "preview") => void;
@@ -56,7 +57,7 @@ type DirectPreviewPanelContext = {
 };
 
 const DirectPreviewPanelContext =
-  React.createContext<DirectPreviewPanelContext | null>(null);
+  React.createContext<DirectPreviewPanelContextProps | null>(null);
 
 function useDirectPreviewPanel() {
   const context = React.useContext(DirectPreviewPanelContext);
@@ -78,7 +79,7 @@ function DirectPreviewPanelProvider({
   children: React.ReactNode;
 }) {
   const [view, setView] =
-    useState<DirectPreviewPanelContext["view"]>("preview");
+    useState<DirectPreviewPanelContextProps["view"]>("preview");
   const resizablePanelRef = useRef<ImperativePanelHandle | null>(null);
 
   const [theme, setTheme] = useState<ThemeType>("");
@@ -449,6 +450,20 @@ function DirectPreviewPanelView({
     }
   }, [BlockComponent]);
 
+  console.log(
+    "!!!!DirectPreviewPanelView render - view:",
+    view,
+    "theme:",
+    theme,
+    "rtl:",
+    rtl,
+    "block:",
+    block.name,
+
+    "height:",
+    block?.previewHeight || "1600",
+  );
+
   return (
     <div className={cn("relative -mr-3", view !== "preview" && "hidden")}>
       <div className="absolute inset-0 rounded-xl right-4 bg-muted/30 overflow-hidden">
@@ -459,7 +474,7 @@ function DirectPreviewPanelView({
         className="relative z-10 h-full"
       >
         <ResizablePanel
-          //ref={resizablePanelRef}
+          ref={resizablePanelRef}
           className="relative rounded-xl border border-border bg-background md:aspect-auto"
           defaultSize={100}
           minSize={30}
@@ -468,7 +483,7 @@ function DirectPreviewPanelView({
             <div
               key={reloadKey}
               className={cn(
-                "relative w-full h-(--height) overflow-auto bg-background",
+                "relative w-full h-[var(--height)] overflow-auto bg-background",
                 activeTheme === "dark" && "dark",
               )}
               dir={rtl ? "rtl" : "ltr"}
@@ -485,7 +500,8 @@ function DirectPreviewPanelView({
           </div>
         </ResizablePanel>
         <ResizableHandle
-          aria-orientation="horizontal"
+          aria-orientation="vertical"
+          withHandle
           className="relative hidden w-3 bg-transparent p-0 after:absolute after:right-0 after:top-1/2 after:h-8 after:w-[6px] after:-translate-y-1/2 after:translate-x-[-1px] after:rounded-full after:bg-border after:transition-all hover:after:h-10 md:block"
         />
         <ResizablePanel defaultSize={0} minSize={0} />
@@ -622,7 +638,7 @@ export function BlockDirectPreview({
       className="flex items-stretch w-full h-full"
       style={
         {
-          "--height": `${block?.previewHeight || "600"}px`,
+          "--height": `${block?.previewHeight || "1600"}px`,
         } as React.CSSProperties
       }
     >

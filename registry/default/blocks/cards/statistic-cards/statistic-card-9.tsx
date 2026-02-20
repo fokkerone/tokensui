@@ -8,7 +8,7 @@ import {
   CardTitle,
   CardToolbar,
 } from "@/registry/default/ui/card/radix";
-import { Progress } from "@/registry/default/ui/progress";
+import { Progress } from "@/registry/default/ui/progress/radix";
 import {
   Select,
   SelectContent,

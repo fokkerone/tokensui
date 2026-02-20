@@ -1,4 +1,4 @@
-import { Spinner } from "@/registry/default/ui/spinner/radix";
+import { Spinner } from "@/registry/default/ui/spinner/base";
 
 const SpinnerDemo = () => {
   return (

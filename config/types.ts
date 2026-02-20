@@ -63,16 +63,21 @@ export interface BlockItem {
   paid?: boolean;
   new?: boolean;
   previewHeight?: number | "auto";
+  iframe?: boolean;
   name?: string;
   filename?: string;
   code?: string;
   highlightedCode?: string;
+  description?: string;
+  keywords?: string[];
 }
 
 export type BlocksConfig = BlockPrimaryCategory[];
 
 export interface ExamplePreviewProps {
   path: string;
+  iframe?: boolean;
+  previewHeight?: number;
 }
 
 export interface ExampleCodesProps {

@@ -1,6 +1,6 @@
-import { Button } from '@/registry/default/ui/button/radix';
+import { Button } from '@/registry/default/ui/button/base';
 
-export default function ButtonDemo() {
+export default function Component() {
   return (
     <div className="flex items-center gap-2.5">
       <Button variant="ghost">Default</Button>

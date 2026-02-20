@@ -4,20 +4,43 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/registry/default/ui/select/radix";
+} from "@/registry/default/ui/select/base";
 
-export default function SelectDemo() {
+const items = [
+  {
+    label: "Base UI",
+    value: "baseui",
+  },
+  {
+    label: "Banana",
+    value: "banana",
+  },
+  {
+    label: "Cherry",
+    value: "cherry",
+  },
+  {
+    label: "Orange",
+    value: "orange",
+  },
+  {
+    label: "Grape",
+    value: "grape",
+  },
+];
+
+export default function DefaultDemo() {
   return (
-    <Select>
-      <SelectTrigger className="w-[200px]">
-        <SelectValue placeholder="Radix UI" />
+    <Select items={items}>
+      <SelectTrigger className="w-60">
+        <SelectValue placeholder="BaseUI" />
       </SelectTrigger>
       <SelectContent>
-        <SelectItem value="apple">Button</SelectItem>
-        <SelectItem value="banana">Select</SelectItem>
-        <SelectItem value="cherry">Toggle</SelectItem>
-        <SelectItem value="orange">Separator</SelectItem>
-        <SelectItem value="grape">CheckboxGroup</SelectItem>
+        {items.map((item) => (
+          <SelectItem key={item.value} value={item.value}>
+            {item.label}
+          </SelectItem>
+        ))}
       </SelectContent>
     </Select>
   );

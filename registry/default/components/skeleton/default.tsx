@@ -1,4 +1,4 @@
-import { Skeleton } from '@/registry/default/ui/skeleton';
+import { Skeleton } from "@/registry/default/ui/skeleton/base";
 
 export default function SkeletonDemo() {
   return (

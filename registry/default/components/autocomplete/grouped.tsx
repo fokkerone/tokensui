@@ -18,8 +18,8 @@ import {
   AutocompleteInput,
   AutocompleteItem,
   AutocompleteList,
-} from "@/registry/default/ui/base-autocomplete";
-import { Label } from "@/registry/default/ui/label/radix";
+} from "@/registry/default/ui/autocomplete/base";
+import { Label } from "@/registry/default/ui/label/base";
 import { Autocomplete as BaseAutocomplete } from "@base-ui/react";
 
 export default function GroupedAutocompleteExample() {

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Tree, TreeItem, TreeItemLabel } from "@/registry/default/ui/tree";
+import { Tree, TreeItem, TreeItemLabel } from "@/registry/default/ui/tree/base";
 import { hotkeysCoreFeature, syncDataLoaderFeature } from "@headless-tree/core";
 import { useTree } from "@headless-tree/react";
 import { FileIcon, FolderIcon, FolderOpenIcon } from "lucide-react";

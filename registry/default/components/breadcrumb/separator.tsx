@@ -5,10 +5,10 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from '@/registry/default/ui/breadcrumb/radix';
-import { Home } from 'lucide-react';
+} from "@/registry/default/ui/breadcrumb/base";
+import { Home } from "lucide-react";
 
-export default function BreadcrumbDemo() {
+export default function Component() {
   return (
     <Breadcrumb>
       <BreadcrumbList>

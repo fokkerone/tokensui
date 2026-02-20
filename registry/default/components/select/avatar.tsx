@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   Avatar,
   AvatarFallback,
@@ -11,55 +12,81 @@ import {
   SelectLabel,
   SelectTrigger,
   SelectValue,
-} from "@/registry/default/ui/select/radix";
+} from "@/registry/default/ui/select/base";
 
-export default function SelectDemo() {
+interface Item {
+  label: string;
+  avatar: string;
+  value: string;
+}
+
+const items: Item[] = [
+  {
+    label: "Alan Bold",
+    avatar: "https://randomuser.me/api/portraits/men/46.jpg",
+    value: "1",
+  },
+  {
+    label: "Ethan James",
+    avatar: "https://randomuser.me/api/portraits/men/29.jpg",
+    value: "2",
+  },
+  {
+    label: "Nina Clark",
+    avatar: "https://randomuser.me/api/portraits/men/10.jpg",
+    value: "3",
+  },
+  {
+    label: "Sean Otto",
+    avatar: "https://randomuser.me/api/portraits/men/12.jpg",
+    value: "4",
+  },
+];
+
+export default function BaseSelectDemo() {
+  const [value, setValue] = useState<string | null>(null);
+
+  const renderValue = (item: Item | null) => {
+    return item ? (
+      <span className="flex items-center gap-2">
+        <Avatar className="size-5">
+          <AvatarImage src={item.avatar} alt="@reui" />
+          <AvatarFallback>{item.label.charAt(0)}</AvatarFallback>
+        </Avatar>
+        <span>{item.label}</span>
+      </span>
+    ) : (
+      <span>Select a user</span>
+    );
+  };
+
+  const selectedItem = items.find((item) => item.value === value) || null;
+
   return (
-    <Select defaultValue="3" indicatorPosition="right">
-      <SelectTrigger className="w-[200px]">
-        <SelectValue placeholder="Select user" />
+    <Select
+      value={value}
+      onValueChange={(value) => setValue(value as string | null)}
+    >
+      <SelectTrigger className="w-60">
+        <SelectValue>{renderValue(selectedItem)}</SelectValue>
+        {/* {value && <SelectClear onClick={() => setValue(null)} />} */}
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
           <SelectLabel className="text-xs py-1 font-normal text-muted-foreground ps-2">
             Select a user
           </SelectLabel>
-          <SelectItem value="1">
-            <span className="flex items-center gap-2">
-              <Avatar className="size-6">
-                <AvatarImage src="/media/avatars/3.png" alt="@reui" />
-                <AvatarFallback>AB</AvatarFallback>
-              </Avatar>
-              <span>Alan Bold</span>
-            </span>
-          </SelectItem>
-          <SelectItem value="2">
-            <span className="flex items-center gap-2">
-              <Avatar className="size-6">
-                <AvatarImage src="/media/avatars/4.png" alt="@reui" />
-                <AvatarFallback>EJ</AvatarFallback>
-              </Avatar>
-              <span>Ethan James</span>
-            </span>
-          </SelectItem>
-          <SelectItem value="3">
-            <span className="flex items-center gap-2">
-              <Avatar className="size-6">
-                <AvatarImage src="/media/avatars/10.png" alt="@reui" />
-                <AvatarFallback>NK</AvatarFallback>
-              </Avatar>
-              <span>Nina Clark</span>
-            </span>
-          </SelectItem>
-          <SelectItem value="4">
-            <span className="flex items-center gap-2">
-              <Avatar className="size-6">
-                <AvatarImage src="/media/avatars/12.png" alt="@reui" />
-                <AvatarFallback>JA</AvatarFallback>
-              </Avatar>
-              <span>Sean Otto</span>
-            </span>
-          </SelectItem>
+          {items.map((item) => (
+            <SelectItem key={item.value} value={item.value}>
+              <span className="flex items-center gap-2">
+                <Avatar className="size-6">
+                  <AvatarImage src={item.avatar} alt="Maxim" />
+                  <AvatarFallback>{item.label.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <span>{item.label}</span>
+              </span>
+            </SelectItem>
+          ))}
         </SelectGroup>
       </SelectContent>
     </Select>

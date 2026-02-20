@@ -1,7 +1,7 @@
-import { Button } from '@/registry/default/ui/button/radix';
+import { Button } from '@/registry/default/ui/button/base';
 import { Mail, Settings, User, X } from 'lucide-react';
 
-export default function ButtonDemo() {
+export default function Component() {
   return (
     <div className="flex items-center gap-4">
       <Button variant="default" size="icon">

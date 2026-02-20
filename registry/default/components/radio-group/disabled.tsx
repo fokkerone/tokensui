@@ -1,36 +1,33 @@
 "use client";
 
-import { useId } from "react";
-import { Label } from "@/registry/default/ui/label/radix";
+import { Label } from "@/registry/default/ui/label/base";
 import {
   RadioGroup,
   RadioGroupItem,
-} from "@/registry/default/ui/radio-group/radix";
+} from "@/registry/default/ui/radio-group/base";
 
-export default function RadioGroupDemo() {
-  const id1 = useId();
-  const id2 = useId();
-  const id3 = useId();
-
+export default function Component() {
   return (
-    <RadioGroup defaultValue="intermediate">
+    <RadioGroup defaultValue="disabled-option2">
       <div className="flex items-center space-x-2">
-        <RadioGroupItem value="default" id={id1} />
-        <Label htmlFor={id1} variant="secondary">
-          Default
-        </Label>
+        <RadioGroupItem value="disabled-option1" id="disabled-option1" />
+        <Label htmlFor="option1">Option 1</Label>
       </div>
       <div className="flex items-center space-x-2">
-        <RadioGroupItem value="disabled" id={id2} disabled />
-        <Label htmlFor={id2} variant="secondary">
-          Disabled
-        </Label>
+        <RadioGroupItem
+          value="disabled-option2"
+          id="disabled-option2"
+          disabled
+        />
+        <Label htmlFor="option2">Option 2</Label>
       </div>
       <div className="flex items-center space-x-2">
-        <RadioGroupItem value="another" id={id3} />
-        <Label htmlFor={id3} variant="secondary">
-          Another
-        </Label>
+        <RadioGroupItem
+          value="disabled-option3"
+          id="disabled-option3"
+          disabled
+        />
+        <Label htmlFor="option3">Option 3</Label>
       </div>
     </RadioGroup>
   );

@@ -1,19 +1,28 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/registry/default/ui/accordion/radix';
+import {
+  Accordion,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
+} from "@/registry/default/ui/accordion/base";
 
-export default function AccordionDemo() {
+export default function Component() {
   return (
-    <Accordion type="single" collapsible className="w-full lg:w-[75%]">
+    <Accordion className="w-full lg:w-[75%]">
       <AccordionItem value="reui-1">
-        <AccordionTrigger>Radix UI</AccordionTrigger>
-        <AccordionContent>ReUI provides ready-to-use CRUD examples for developers.</AccordionContent>
+        <AccordionTrigger>Base UI</AccordionTrigger>
+        <AccordionPanel>Example with Base UI</AccordionPanel>
       </AccordionItem>
       <AccordionItem value="reui-2">
         <AccordionTrigger>Who benefits from ReUI?</AccordionTrigger>
-        <AccordionContent>Developers looking to save time with pre-built CRUD solutions.</AccordionContent>
+        <AccordionPanel>
+          Developers looking to save time with pre-built CRUD solutions.
+        </AccordionPanel>
       </AccordionItem>
       <AccordionItem value="reui-3">
         <AccordionTrigger>Why choose ReUI?</AccordionTrigger>
-        <AccordionContent>ReUI simplifies development with plug-and-play CRUDs.</AccordionContent>
+        <AccordionPanel>
+          ReUI simplifies development with plug-and-play CRUDs.
+        </AccordionPanel>
       </AccordionItem>
     </Accordion>
   );

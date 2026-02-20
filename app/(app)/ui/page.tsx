@@ -14,7 +14,7 @@ import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-} from "@/registry/default/ui/hover-card";
+} from "@/registry/default/ui/hover-card/radix";
 import { LoaderCircleIcon, Minus, Plus } from "lucide-react";
 import { componentsConfig } from "@/config/components";
 import { getSlug } from "@/lib/helpers";

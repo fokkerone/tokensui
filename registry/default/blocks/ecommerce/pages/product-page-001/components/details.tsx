@@ -5,7 +5,10 @@ import {
   AccordionTrigger,
 } from "@/registry/default/ui/accordion/radix";
 import { Button } from "@/registry/default/ui/button/radix";
-import { RadioGroup, RadioGroupItem } from "@/registry/default/ui/radio-group";
+import {
+  RadioGroup,
+  RadioGroupItem,
+} from "@/registry/default/ui/radio-group/radix";
 import {
   Select,
   SelectContent,

@@ -7,13 +7,63 @@ import {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
-} from '@/registry/default/ui/select/radix';
+} from "@/registry/default/ui/select/base";
 
-export default function SelectDemo() {
+const items = [
+  {
+    label: "React",
+    value: "react",
+  },
+  {
+    label: "Next.js",
+    value: "nextjs",
+  },
+  {
+    label: "Angular",
+    value: "angular",
+  },
+  {
+    label: "Vue.js",
+    value: "vue",
+  },
+  {
+    label: "Svelte",
+    value: "svelte",
+  },
+  {
+    label: "Express",
+    value: "express",
+  },
+  {
+    label: "NestJS",
+    value: "nestjs",
+  },
+  {
+    label: "Django",
+    value: "django",
+  },
+  {
+    label: "Flask",
+    value: "flask",
+  },
+  {
+    label: "Laravel",
+    value: "laravel",
+  },
+];
+
+export default function GroupDemo() {
   return (
-    <Select>
-      <SelectTrigger className="w-[200px]">
-        <SelectValue placeholder="Choose a framework" />
+    <Select items={items}>
+      <SelectTrigger className="w-60 relative">
+        <SelectValue>
+          {(value) => {
+            if (!value) return "Select framework...";
+            const item = items.find((item) => item.value === value);
+
+            return item ? item.label : "Select framework...";
+          }}
+        </SelectValue>
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>

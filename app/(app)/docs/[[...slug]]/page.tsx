@@ -111,7 +111,7 @@ function normalizeExampleKeys(
   const normalized: Record<string, { code: string; highlightedCode: string }> =
     {};
   Object.entries(examples).forEach(([key, value]) => {
-    const normalizedKey = key.replace(`${prefix}-base/`, `${prefix}/`);
+    const normalizedKey = key.replace(`${prefix}-radix/`, `${prefix}/`);
     const transformed = transformCodeImports(
       value.code,
       value.highlightedCode,
@@ -131,13 +131,14 @@ function normalizeCodeKeys(
   const normalized: Record<string, { code: string; highlightedCode: string }> =
     {};
   Object.entries(code).forEach(([key, value]) => {
-    const normalizedKey = key.replace(`${prefix}-base`, prefix);
+    const renamedKey = key.replace(`${prefix}-radix`, prefix);
     const transformed = transformCodeImports(
       value.code,
       value.highlightedCode,
       library,
     );
-    normalized[normalizedKey] = transformed;
+    normalized[renamedKey] = transformed;
+    normalized[`${prefix}/${renamedKey}`] = transformed;
   });
   return normalized;
 }
@@ -166,9 +167,9 @@ export default async function DocPage({ params }: DocPageProps) {
     ? slugParts[slugParts.length - 2]
     : lastPart;
 
-  // Build registry names: "breadcrumb-base" for Base UI, "breadcrumb" for Radix
-  const baseComponentName = `${componentName}-base`;
-  const radixComponentName = componentName;
+  // Build registry names: "breadcrumb" for Base UI, "breadcrumb-radix" for Radix
+  const baseComponentName = componentName;
+  const radixComponentName = `${componentName}-radix`;
   const currentLibrary: "base" | "radix" = isRadixPage ? "radix" : "base";
 
   // Load component examples based on which library page we're on

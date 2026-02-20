@@ -1,19 +1,31 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/registry/default/ui/accordion/radix';
+import {
+  Accordion,
+  AccordionHeader,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
+} from '@/registry/default/ui/accordion/base';
 
-export default function AccordionDemo() {
+export default function Component() {
   return (
-    <Accordion type="single" variant="solid" collapsible className="w-full lg:w-[75%]">
-      <AccordionItem value="TokenUI-1">
-        <AccordionTrigger>What is Base TokenUI?</AccordionTrigger>
-        <AccordionContent>TokenUI provides ready-to-use CRUD examples for developers.</AccordionContent>
+    <Accordion multiple={false} className="w-full lg:w-[75%]" variant="solid">
+      <AccordionItem value="Token-UI-1">
+        <AccordionHeader>
+          <AccordionTrigger>What is Token-UI?</AccordionTrigger>
+        </AccordionHeader>
+        <AccordionPanel>Token-UI provides ready-to-use CRUD examples for developers.</AccordionPanel>
       </AccordionItem>
-      <AccordionItem value="TokenUI-2">
-        <AccordionTrigger>Who benefits from TokenUI?</AccordionTrigger>
-        <AccordionContent>Developers looking to save time with pre-built CRUD solutions.</AccordionContent>
+      <AccordionItem value="Token-UI-2">
+        <AccordionHeader>
+          <AccordionTrigger>Who benefits from Token-UI?</AccordionTrigger>
+        </AccordionHeader>
+        <AccordionPanel>Developers looking to save time with pre-built CRUD solutions.</AccordionPanel>
       </AccordionItem>
-      <AccordionItem value="TokenUI-3">
-        <AccordionTrigger>Why choose TokenUI?</AccordionTrigger>
-        <AccordionContent>TokenUI simplifies development with plug-and-play CRUDs.</AccordionContent>
+      <AccordionItem value="Token-UI-3">
+        <AccordionHeader>
+          <AccordionTrigger>Why choose Token-UI?</AccordionTrigger>
+        </AccordionHeader>
+        <AccordionPanel>Token-UI simplifies development with plug-and-play CRUDs.</AccordionPanel>
       </AccordionItem>
     </Accordion>
   );

@@ -5,19 +5,18 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/registry/default/ui/avatar/radix";
+} from "@/registry/default/ui/avatar/base";
 // Assuming you have Avatar components
-import { Badge } from "@/registry/default/ui/badge/radix"; // Assuming you have a Badge component
-import { Button } from "@/registry/default/ui/button/radix";
+import { Badge } from "@/registry/default/ui/badge/base"; // Assuming you have a Badge component
+import { Button } from "@/registry/default/ui/button/base";
 import {
   Card,
   CardContent,
   CardFooter,
   CardHeader,
-  CardHeading,
   CardTitle,
-  CardToolbar,
-} from "@/registry/default/ui/card/radix";
+} from "@/registry/default/ui/card/base";
+
 import { Settings } from "lucide-react";
 
 // User data
@@ -68,15 +67,13 @@ const users = [
 export default function CardDemo() {
   return (
     <Card className="w-[400px]">
-      <CardHeader>
-        <CardHeading>
+      <CardHeader className="border-b">
+        <div className="flex items-center justify-between">
           <CardTitle>Recent Users</CardTitle>
-        </CardHeading>
-        <CardToolbar>
           <Button size="icon-sm" variant="outline">
             <Settings />
           </Button>
-        </CardToolbar>
+        </div>
       </CardHeader>
       <CardContent className="py-1">
         {users.map((user) => {

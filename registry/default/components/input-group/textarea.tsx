@@ -4,7 +4,7 @@ import {
   InputGroupButton,
   InputGroupText,
   InputGroupTextarea,
-} from "@/registry/default/ui/input-group/radix";
+} from "@/registry/default/ui/input-group/base";
 import {
   IconBrandJavascript,
   IconCopy,

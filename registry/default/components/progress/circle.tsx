@@ -1,42 +1,33 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { ProgressCircle } from '@/registry/default/ui/progress/radix';
+import { CircularProgress } from "@/registry/default/ui/progress/base";
+import { Slider, SliderThumb } from "@/registry/default/ui/slider/base";
+import { useState } from "react";
 
-export default function Completion() {
-  const [cpuUsage, setCpuUsage] = useState(0);
-
-  useEffect(() => {
-    // CPU usage simulation
-    const cpuTimer = setInterval(() => {
-      setCpuUsage((prev) => {
-        const target = 30 + Math.sin(Date.now() / 3000) * 20 + Math.random() * 15;
-        return prev + (target - prev) * 0.1;
-      });
-    }, 100);
-
-    return () => {
-      clearInterval(cpuTimer);
-    };
-  }, []);
+const CircularDemo = () => {
+  const defaultValue = 13;
+  const [progress, setProgress] = useState(defaultValue);
 
   return (
-    <div className="flex items-center justify-center">
-      <div className="flex flex-col items-center gap-3">
-        <ProgressCircle
-          value={cpuUsage}
-          size={80}
-          strokeWidth={6}
-          className="text-fuchsia-500"
-          indicatorClassName="text-fuchsia-500"
-        >
-          <div className="text-center">
-            <div className="text-base font-bold">{Math.round(cpuUsage)}%</div>
-            <div className="text-xs text-muted-foreground">CPU</div>
-          </div>
-        </ProgressCircle>
-        <span className="text-xs text-muted-foreground">Processor Usage</span>
-      </div>
+    <div className="mx-auto flex w-full max-w-xs flex-col items-center">
+      <CircularProgress
+        labelClassName="text-xl font-bold"
+        showLabel
+        size={120}
+        strokeWidth={3}
+        value={progress}
+      />
+
+      <Slider
+        defaultValue={defaultValue}
+        max={100}
+        step={1}
+        onValueChange={(e) => setProgress(Array.isArray(e) ? e[0] : e)}
+      >
+        <SliderThumb />
+      </Slider>
     </div>
   );
-}
+};
+
+export default CircularDemo;

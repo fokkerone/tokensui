@@ -1,6 +1,6 @@
-import { Button } from "@/registry/default/ui/button/radix";
-import { Input } from "@/registry/default/ui/input/radix";
-import { Label } from "@/registry/default/ui/label/radix";
+import { Button } from "@/registry/default/ui/button/base";
+import { Input } from "@/registry/default/ui/input/base";
+import { Label } from "@/registry/default/ui/label/base";
 import {
   Sheet,
   SheetBody,
@@ -11,19 +11,16 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@/registry/default/ui/sheet/radix";
-import { Textarea } from "@/registry/default/ui/textarea/radix";
-import { useDirection } from "@radix-ui/react-direction";
+} from "@/registry/default/ui/sheet/base";
+import { Textarea } from "@/registry/default/ui/textarea/base";
 
 export default function DemoSheet() {
-  const direction = useDirection();
-
   return (
     <Sheet>
-      <SheetTrigger asChild>
-        <Button variant="outline">Open Sheet</Button>
+      <SheetTrigger render={<Button variant="outline" />}>
+        Open Sheet
       </SheetTrigger>
-      <SheetContent dir={direction}>
+      <SheetContent>
         <SheetHeader>
           <SheetTitle>Quick Feedback</SheetTitle>
           <SheetDescription>
@@ -51,18 +48,14 @@ export default function DemoSheet() {
                 rows={4}
               />
               <p className="text-sm text-muted-foreground">
-                Please don’t include any sensitive information
+                Please don&apos;t include any sensitive information
               </p>
             </div>
           </div>
         </SheetBody>
         <SheetFooter>
-          <SheetClose asChild>
-            <Button variant="outline">Cancel</Button>
-          </SheetClose>
-          <SheetClose asChild>
-            <Button type="submit">Submit Feedback</Button>
-          </SheetClose>
+          <SheetClose>Cancel</SheetClose>
+          <Button type="submit">Submit</Button>
         </SheetFooter>
       </SheetContent>
     </Sheet>

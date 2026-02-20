@@ -62,6 +62,13 @@ export async function getBlockBySlug(
     const block = blocks.find((b) => b.slug === blockSlug);
 
     if (block) {
+      // Merge config-only fields (like iframe) from blocksConfig into the cached block data
+      const configBlock = secondaryCategory.blocks?.find(
+        (b) => b.slug === blockSlug,
+      );
+      if (configBlock?.iframe) {
+        block.iframe = configBlock.iframe;
+      }
       return block;
     }
   }

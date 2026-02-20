@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { Button } from "@/registry/default/ui/button/base";
 import {
   Item,
   ItemActions,
@@ -6,11 +6,11 @@ import {
   ItemDescription,
   ItemMedia,
   ItemTitle,
-} from "@/registry/default/ui/item/radix";
+} from "@/registry/default/ui/item/base";
 
 import { BadgeCheckIcon, ChevronRightIcon } from "lucide-react";
 
-const ItemDemo = () => {
+export function ItemDemo() {
   return (
     <div className="flex w-full max-w-md flex-col gap-6">
       <Item variant="outline">
@@ -26,21 +26,25 @@ const ItemDemo = () => {
           </Button>
         </ItemActions>
       </Item>
-      <Item variant="outline" size="sm" asChild>
-        <a href="#">
-          <ItemMedia>
-            <BadgeCheckIcon className="size-5" />
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle>Your profile has been verified.</ItemTitle>
-          </ItemContent>
-          <ItemActions>
-            <ChevronRightIcon className="size-4" />
-          </ItemActions>
-        </a>
-      </Item>
+      <Item
+        variant="outline"
+        size="sm"
+        render={
+          <a href="#">
+            <ItemMedia>
+              <BadgeCheckIcon className="size-5" />
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>Your profile has been verified.</ItemTitle>
+            </ItemContent>
+            <ItemActions>
+              <ChevronRightIcon className="size-4" />
+            </ItemActions>
+          </a>
+        }
+      />
     </div>
   );
-};
+}
 
 export default ItemDemo;

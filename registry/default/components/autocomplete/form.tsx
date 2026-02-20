@@ -12,7 +12,7 @@ import {
   AutocompleteInput,
   AutocompleteItem,
   AutocompleteList,
-} from "@/registry/default/ui/base-autocomplete";
+} from "@/registry/default/ui/autocomplete/base";
 import {
   Form,
   FormControl,
@@ -21,7 +21,7 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/registry/default/ui/base-form";
+} from "@/registry/default/ui/form/base";
 import { Button } from "@/registry/default/ui/button/base";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { RiCheckboxCircleFill } from "@remixicon/react";

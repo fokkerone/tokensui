@@ -3,12 +3,12 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@/registry/default/ui/avatar/radix";
-import { Button } from "@/registry/default/ui/button/radix";
+import { Button } from "@/registry/default/ui/button/base";
 import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-} from "@/registry/default/ui/hover-card";
+} from "@/registry/default/ui/hover-card/radix";
 
 export default function Component() {
   return (
@@ -19,11 +19,8 @@ export default function Component() {
       <HoverCardContent className="w-80">
         <div className="flex justify-between gap-4">
           <Avatar>
-            <AvatarImage
-              src="https://reui.io/brand/logo-default.png"
-              alt="Token ui"
-            />
-            <AvatarFallback>RE</AvatarFallback>
+            <AvatarImage src="/media/avatars/2.jpg" alt="Maxim Chartier" />
+            <AvatarFallback>MC</AvatarFallback>
           </Avatar>
           <div className="space-y-1">
             <h4 className="text-sm font-semibold">@tokenui</h4>

@@ -1,36 +1,33 @@
 import {
   AlertDialog,
   AlertDialogAction,
-  AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/registry/default/ui/alert-dialog/radix";
-import { Button } from "@/registry/default/ui/button/radix";
-import { useDirection } from "@radix-ui/react-direction";
+} from "@/registry/default/ui/alert-dialog/base";
 
-export default function ConfirmationDialog() {
-  const direction = useDirection();
+import { Button } from "@/registry/default/ui/button/base";
 
+export default function BaseAlertDialogDestructive() {
   return (
     <AlertDialog>
-      <AlertDialogTrigger asChild>
-        <Button variant="outline">Show Dialog</Button>
-      </AlertDialogTrigger>
-      <AlertDialogContent dir={direction}>
+      <AlertDialogTrigger
+        render={<Button variant="destructive">Show dialog</Button>}
+      />
+      <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Confirm Your Action</AlertDialogTitle>
+          <AlertDialogTitle>Discard draft?</AlertDialogTitle>
           <AlertDialogDescription>
-            Once confirmed, this action cannot be reversed. It will delete your
-            account and remove all associated data.
+            You can&apos;t undo this action. All unsaved changes will be lost.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Go Back</AlertDialogCancel>
-          <AlertDialogAction variant="destructive">Proceed</AlertDialogAction>
+          <AlertDialogAction
+            render={<Button variant="destructive">Discard</Button>}
+          />
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

@@ -1,165 +1,164 @@
 "use client";
 
-import { useId } from "react";
-import { useSliderInput } from "@/registry/default/hooks/use-slider-input";
-import {
-  Alert,
-  AlertIcon,
-  AlertTitle,
-} from "@/registry/default/ui/alert/radix";
-import { Button } from "@/registry/default/ui/button/radix";
-import {
-  Form,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/registry/default/ui/form";
-import { Input } from "@/registry/default/ui/input/radix";
-import { Label } from "@/registry/default/ui/label/radix";
-import { Slider, SliderThumb } from "@/registry/default/ui/slider/radix";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { RiCheckboxCircleFill } from "@remixicon/react";
-import { useForm } from "react-hook-form";
-import { toast } from "sonner";
-import { z } from "zod";
+import React, { useRef, useState } from "react";
+import { Button } from "@/registry/default/ui/button/base";
+import { Input } from "@/registry/default/ui/input/base";
+import { Label } from "@/registry/default/ui/label/base";
+import { Slider, SliderThumb } from "@/registry/default/ui/slider/base";
+import { Droplets, RotateCcwIcon, Thermometer, Wind } from "lucide-react";
 
-// Mock data
-const items = [
-  { id: 1, price: 80 },
-  { id: 2, price: 95 },
-  { id: 3, price: 110 },
-  { id: 120, price: 900 },
-];
+function ClimateSlider({
+  minValue,
+  maxValue,
+  initialValue,
+  defaultValue,
+  label,
+  icon,
+  onRegisterReset,
+  disabled = false,
+}: {
+  minValue: number;
+  maxValue: number;
+  initialValue: number[];
+  defaultValue: number[];
+  label: string;
+  unit: string;
+  icon: React.ReactNode;
+  onRegisterReset: (resetFn: () => void) => void;
+  disabled?: boolean;
+}) {
+  const [sliderValue, setSliderValue] = useState(initialValue);
+  const [inputValue, setInputValue] = useState(initialValue[0].toString());
 
-// Form schema using zod
-const FormSchema = z.object({
-  range: z
-    .array(z.number())
-    .length(2, "You must select both minimum and maximum values.")
-    .refine(([min, max]) => max > min, {
-      message: "Maximum value must be greater than the minimum value.",
-    })
-    .refine(([min, max]) => min >= 100 && max <= 600, {
-      message: "Values must be within the range of 100 to 600.",
-    }),
-});
+  // Handle slider change
+  const handleSliderChange = (newValue: number | readonly number[]) => {
+    const value = Array.isArray(newValue) ? [...newValue] : [newValue];
+    setSliderValue(value);
+    setInputValue(value[0].toString());
+  };
 
-export default function PriceRangeForm() {
-  const id = useId();
-  const minValue = Math.min(...items.map((item) => item.price));
-  const maxValue = Math.max(...items.map((item) => item.price));
+  // Register the reset function when the component mounts
+  React.useEffect(() => {
+    const resetToDefault = () => {
+      setSliderValue(defaultValue);
+      setInputValue(defaultValue[0].toString());
+    };
+    onRegisterReset(resetToDefault);
+  }, [onRegisterReset, defaultValue]);
 
-  const {
-    sliderValues,
-    setSliderValues,
-    inputValues,
-    handleSliderChange,
-    handleInputChange,
-    validateAndUpdateValue,
-  } = useSliderInput({
-    minValue,
-    maxValue,
-    initialValue: [200, 500],
-  });
+  // Handle input change
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setInputValue(e.target.value);
+  };
 
-  const form = useForm<z.infer<typeof FormSchema>>({
-    resolver: zodResolver(FormSchema),
-    defaultValues: { range: [100, 450] },
-  });
-
-  // Handle form submission
-  function onSubmit(data: z.infer<typeof FormSchema>) {
-    toast.custom((t) => (
-      <Alert variant="info" icon="primary" onClose={() => toast.dismiss(t)}>
-        <AlertIcon>
-          <RiCheckboxCircleFill />
-        </AlertIcon>
-        <AlertTitle>{`Form submitted! Range: ${data.range[0]} - ${data.range[1]}`}</AlertTitle>
-      </Alert>
-    ));
-  }
-
-  // Updated handleSliderChange to reset form errors
-  const handleSliderChangeWithValidation = (values: [number, number]) => {
-    handleSliderChange(values); // Update slider values
-    form.setValue("range", values); // Update form values
-    form.trigger("range"); // Trigger validation to reset errors
+  // Validate and update value from input
+  const validateAndUpdateValue = () => {
+    const numValue = parseFloat(inputValue);
+    if (!isNaN(numValue) && numValue >= minValue && numValue <= maxValue) {
+      setSliderValue([numValue]);
+    } else {
+      // Reset to current slider value if invalid
+      setInputValue(sliderValue[0].toString());
+    }
   };
 
   return (
-    <Form {...form}>
-      <form
-        onSubmit={form.handleSubmit((data) => {
-          // Update slider range in the form value before submission
-          form.setValue("range", sliderValues);
-          onSubmit(data);
-        })}
-        className="w-full md:w-[400px] space-y-6"
-      >
-        {/* Slider and Inputs */}
-        <FormField
-          control={form.control}
-          name="range"
-          render={() => (
-            <FormItem>
-              <FormLabel>Select Price Range</FormLabel>
-              {/* Slider */}
-              <Slider
-                value={sliderValues}
-                onValueChange={handleSliderChangeWithValidation} // Use the updated handler
-                min={minValue}
-                max={maxValue}
-                step={10}
-              >
-                <SliderThumb />
-                <SliderThumb />
-              </Slider>
+    <div className="w-full space-y-0.5">
+      <div className="flex items-center gap-2">
+        <div className="text-muted-foreground">{icon}</div>
+        <Label className="text-sm font-medium">{label}</Label>
+      </div>
 
-              {/* Inputs as indicators */}
-              <div className="flex items-center justify-between mt-4 gap-4">
-                <div>
-                  <Label htmlFor={`${id}-min`}>Min Price</Label>
-                  <Input
-                    id={`${id}-min`}
-                    type="number"
-                    value={inputValues[0]}
-                    onChange={(e) => handleInputChange(e, 0)}
-                    onBlur={() => validateAndUpdateValue(inputValues[0], 0)}
-                  />
-                </div>
-                <div>
-                  <Label htmlFor={`${id}-max`}>Max Price</Label>
-                  <Input
-                    id={`${id}-max`}
-                    type="number"
-                    value={inputValues[1]}
-                    onChange={(e) => handleInputChange(e, 1)}
-                    onBlur={() => validateAndUpdateValue(inputValues[1], 1)}
-                  />
-                </div>
-              </div>
+      <div className="flex items-center gap-5">
+        <Slider
+          className="grow"
+          value={sliderValue}
+          onValueChange={handleSliderChange}
+          min={minValue}
+          max={maxValue}
+          step={0.5}
+          disabled={disabled}
+          aria-label={label}
+        >
+          <SliderThumb />
+        </Slider>
 
-              <FormMessage />
-            </FormItem>
-          )}
+        <Input
+          className="h-8 w-16 px-2 py-1 text-center"
+          type="number"
+          inputMode="decimal"
+          value={inputValue}
+          onChange={handleInputChange}
+          onBlur={validateAndUpdateValue}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              validateAndUpdateValue();
+            }
+          }}
+          disabled={disabled}
+          aria-label={`Enter ${label.toLowerCase()} value`}
         />
+      </div>
+    </div>
+  );
+}
 
-        {/* Submit and Reset */}
-        <div className="flex justify-end gap-2">
-          <Button
-            type="reset"
-            variant="outline"
-            onClick={() => {
-              form.reset();
-              setSliderValues([100, 450]);
-            }}
-          >
-            Reset
-          </Button>
-          <Button type="submit">Submit</Button>
-        </div>
-      </form>
-    </Form>
+export default function Component() {
+  // Create refs to store reset functions
+  const resetFunctionsRef = useRef<(() => void)[]>([]);
+  // Function to reset all sliders to default
+  const resetAll = () => {
+    resetFunctionsRef.current.forEach((resetFn) => resetFn());
+  };
+
+  // Function to register reset functions
+  const registerResetFunction = (resetFn: () => void, index: number) => {
+    resetFunctionsRef.current[index] = resetFn;
+  };
+
+  return (
+    <div className="space-y-4 w-full max-w-sm">
+      <div className="space-y-3">
+        <ClimateSlider
+          minValue={16}
+          maxValue={30}
+          initialValue={[22]}
+          defaultValue={[22]}
+          label="Temperature"
+          unit="°C"
+          icon={<Thermometer className="w-4 h-4" />}
+          onRegisterReset={(resetFn) => registerResetFunction(resetFn, 0)}
+        />
+        <ClimateSlider
+          minValue={30}
+          maxValue={80}
+          initialValue={[50]}
+          defaultValue={[50]}
+          label="Humidity"
+          unit="%"
+          icon={<Droplets className="w-4 h-4" />}
+          onRegisterReset={(resetFn) => registerResetFunction(resetFn, 1)}
+        />
+        <ClimateSlider
+          minValue={0}
+          maxValue={10}
+          initialValue={[3]}
+          defaultValue={[3]}
+          label="Fan Speed"
+          unit=""
+          icon={<Wind className="w-4 h-4" />}
+          onRegisterReset={(resetFn) => registerResetFunction(resetFn, 2)}
+        />
+      </div>
+
+      <Button className="w-full" variant="outline" onClick={resetAll}>
+        <RotateCcwIcon
+          className="-ms-1 opacity-60"
+          size={16}
+          aria-hidden="true"
+        />
+        Reset to Defaults
+      </Button>
+    </div>
   );
 }

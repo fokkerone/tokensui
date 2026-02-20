@@ -73,6 +73,14 @@
       "filename": "ecommerce.pages.json"
     },
     {
+      "cacheKey": "ecommerce.promos",
+      "primary": "ecommerce",
+      "secondary": "promos",
+      "title": "Promos",
+      "totalBlocks": 2,
+      "filename": "ecommerce.promos.json"
+    },
+    {
       "cacheKey": "ecommerce.carts",
       "primary": "ecommerce",
       "secondary": "carts",
@@ -81,15 +89,23 @@
       "filename": "ecommerce.carts.json"
     },
     {
+      "cacheKey": "application.shell",
+      "primary": "application",
+      "secondary": "shell",
+      "title": "App-Shell",
+      "totalBlocks": 3,
+      "filename": "application.shell.json"
+    },
+    {
       "cacheKey": "application.navigation",
       "primary": "application",
       "secondary": "navigation",
       "title": "Navigation",
-      "totalBlocks": 1,
+      "totalBlocks": 2,
       "filename": "application.navigation.json"
     }
   ],
-  "totalCategories": 11,
-  "totalBlocks": 40,
-  "generatedAt": "2026-02-11T12:24:08.151Z"
+  "totalCategories": 13,
+  "totalBlocks": 46,
+  "generatedAt": "2026-02-20T10:36:35.748Z"
 }

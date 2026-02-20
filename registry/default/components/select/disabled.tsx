@@ -1,10 +1,43 @@
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/registry/default/ui/select/radix';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/registry/default/ui/select/base";
 
-export default function SelectDemo() {
+const items = [
+  {
+    label: "Select a role",
+    value: null,
+  },
+  {
+    label: "Developer",
+    value: "developer",
+  },
+  {
+    label: "Designer",
+    value: "designer",
+  },
+  {
+    label: "Manager",
+    value: "manager",
+  },
+  {
+    label: "QA Engineer",
+    value: "qa",
+  },
+  {
+    label: "Data Analyst",
+    value: "data-analyst",
+  },
+];
+
+export default function BaseSelectDemo() {
   return (
-    <Select disabled>
-      <SelectTrigger className="w-[200px]">
-        <SelectValue placeholder="Select a role" />
+    <Select items={items} disabled>
+      <SelectTrigger className="w-60">
+        <SelectValue />
       </SelectTrigger>
       <SelectContent>
         <SelectItem value="developer">Developer</SelectItem>

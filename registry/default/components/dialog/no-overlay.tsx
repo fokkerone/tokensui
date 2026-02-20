@@ -4,10 +4,8 @@ import {
   AlertIcon,
   AlertTitle,
 } from "@/registry/default/ui/alert/radix";
-import { Button } from "@/registry/default/ui/button/radix";
 import {
   Dialog,
-  DialogBody,
   DialogClose,
   DialogContent,
   DialogDescription,
@@ -15,25 +13,25 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/registry/default/ui/dialog/radix";
+} from "@/registry/default/ui/dialog/base";
 import {
   Form,
   FormControl,
   FormDescription,
   FormField,
   FormItem,
+  FormLabel,
   FormMessage,
-} from "@/registry/default/ui/form";
-import { Textarea } from "@/registry/default/ui/textarea/radix";
+} from "@/registry/default/ui/form/base";
+import { Button } from "@/registry/default/ui/button/base";
+import { Textarea } from "@/registry/default/ui/textarea/base";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useDirection } from "@radix-ui/react-direction";
 import { RiCheckboxCircleFill } from "@remixicon/react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 
-export default function DialogDemo() {
-  const direction = useDirection();
+export default function BaseDialogNoOverlay() {
   const [open, setOpen] = useState(false);
 
   const FormSchema = z.object({
@@ -51,7 +49,7 @@ export default function DialogDemo() {
 
   function onSubmit() {
     toast.custom((t) => (
-      <Alert variant="success" icon="primary" onClose={() => toast.dismiss(t)}>
+      <Alert variant="info" icon="primary" onClose={() => toast.dismiss(t)}>
         <AlertIcon>
           <RiCheckboxCircleFill />
         </AlertIcon>
@@ -65,42 +63,37 @@ export default function DialogDemo() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button variant="outline">Show Dialog</Button>
+      <DialogTrigger render={<Button variant="outline" />}>
+        Show Dialog
       </DialogTrigger>
-      <DialogContent className="sm:max-w-md" overlay={false} dir={direction}>
+      <DialogContent className="sm:max-w-md" showBackdrop={false}>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             <DialogHeader>
               <DialogTitle>Suggest Idea</DialogTitle>
               <DialogDescription>Describe your suggestion.</DialogDescription>
             </DialogHeader>
-            <DialogBody>
-              <FormField
-                control={form.control}
-                name="feedback"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormControl>
-                      <Textarea
-                        placeholder="Tell us how we can improve our product"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormDescription>
-                      Please don’t include any sensitive information
-                    </FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </DialogBody>
+            <FormField
+              control={form.control}
+              name="feedback"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Feedback:</FormLabel>
+                  <FormControl>
+                    <Textarea
+                      placeholder="Tell us how we can improve our product"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormDescription>
+                    Please don&apos;t include any sensitive information
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
             <DialogFooter>
-              <DialogClose asChild>
-                <Button type="button" variant="outline">
-                  Close
-                </Button>
-              </DialogClose>
+              <DialogClose>Cancel</DialogClose>
               <Button type="submit">Submit</Button>
             </DialogFooter>
           </form>

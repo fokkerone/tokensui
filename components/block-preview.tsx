@@ -616,6 +616,7 @@ export function BlockPreview({ block }: { block: BlockItem }) {
     return null;
   }
 
+  console.log("Rendering BlockPreview for block:", block.name, block.path);
   return (
     <div
       className="flex items-stretch w-full h-full"

@@ -1,11 +1,11 @@
-import Image from 'next/image';
+import Image from "next/image";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from '@/registry/default/ui/carousel';
+} from "@/registry/default/ui/carousel/base";
 
 const ProductCarousel: React.FC = () => {
   return (

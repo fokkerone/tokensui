@@ -1,25 +1,19 @@
-import { Badge } from "@/registry/default/ui/badge/radix";
-import { Button } from "@/registry/default/ui/button/radix";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/registry/default/ui/popover/radix";
+import { Badge } from '@/registry/default/ui/badge/radix';
+import { Popover, PopoverContent, PopoverTrigger } from '@/registry/default/ui/popover/base';
+import { Button } from '@/registry/default/ui/button/radix';
 
-export default function PopoverDemo() {
+export default function BasePopoverDemo() {
   return (
     <Popover>
-      <PopoverTrigger asChild>
-        <Button variant="outline">Show Popover</Button>
-      </PopoverTrigger>
+      <PopoverTrigger render={<Button variant="outline" />}>Show Popover</PopoverTrigger>
       <PopoverContent className="max-w-[300px] text-sm space-y-2" side="top">
         {/* Title */}
         <p className="font-medium">Premium Plan</p>
 
         {/* Description */}
         <p className="text-muted-foreground">
-          Advanced analytics provides deeper insights into your data, including
-          trends, predictions, and detailed user behavior.
+          Advanced analytics provides deeper insights into your data, including trends, predictions, and detailed user
+          behavior.
         </p>
 
         {/* Additional Note */}
@@ -27,9 +21,7 @@ export default function PopoverDemo() {
           <Badge variant="destructive" size="sm">
             Note!
           </Badge>
-          <span className="text-xs text-muted-foreground">
-            Plan upgrade is required.
-          </span>
+          <span className="text-xs text-muted-foreground">Plan upgrade is required.</span>
         </p>
       </PopoverContent>
     </Popover>

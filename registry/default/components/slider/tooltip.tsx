@@ -1,48 +1,23 @@
-"use client";
+import { Slider } from "@/registry/default/ui/slider/base";
 
-import { useEffect, useState } from "react";
-import { Slider, SliderThumb } from "@/registry/default/ui/slider/radix";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/registry/default/ui/tooltip";
-import { se } from "date-fns/locale";
-
-export default function SliderDemo() {
-  const [value, setValue] = useState<number[]>([100, 450]);
-  const [isOpen, setIsOpen] = useState(false);
-
-  useEffect(() => {
-    setIsOpen(false);
-  }, []);
-
+export default function Component() {
   return (
-    <div className="w-full md:w-[400px]">
-      <Slider
-        defaultValue={[100]}
-        min={0}
-        max={600}
-        step={100}
-        onValueChange={(val) => {
-          setValue(val);
-        }}
-      >
-        <TooltipProvider>
-          <Tooltip open={isOpen}>
-            <TooltipTrigger asChild>
-              <SliderThumb
-                onPointerDown={() => setIsOpen(true)}
-                onPointerUp={() => setIsOpen(false)}
-              />
-            </TooltipTrigger>
-            <TooltipContent side="top" forceMount>
-              {value[0] ?? 0}
-            </TooltipContent>
-          </Tooltip>
-        </TooltipProvider>
-      </Slider>
+    <div className="*:not-first:mt-4 w-full max-w-xs">
+      <div>
+        <span
+          className="text-muted-foreground mb-3 flex w-full items-center justify-between gap-2 text-xs font-medium"
+          aria-hidden="true"
+        >
+          <span>Low</span>
+          <span>High</span>
+        </span>
+        <Slider
+          defaultValue={[50]}
+          step={10}
+          showTooltip={true}
+          aria-label="Slider with labels and tooltip"
+        />
+      </div>
     </div>
   );
 }

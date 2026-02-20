@@ -1,11 +1,36 @@
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/registry/default/ui/select/radix';
-import { RiGatsbyLine, RiNextjsLine, RiReactjsLine } from '@remixicon/react';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/registry/default/ui/select/base";
+import { RiGatsbyLine, RiNextjsLine, RiReactjsLine } from "@remixicon/react";
 
-export default function SelectDemo() {
+const items = [
+  {
+    label: "Select framework",
+    value: null,
+  },
+  {
+    label: "React",
+    value: "1",
+  },
+  {
+    label: "Next.js",
+    value: "2",
+  },
+  {
+    label: "Gatsby",
+    value: "3",
+  },
+];
+
+export default function BaseSelectDemo() {
   return (
-    <Select defaultValue="3" indicatorPosition="right">
-      <SelectTrigger className="w-[200px]">
-        <SelectValue placeholder="Select framework" />
+    <Select items={items} defaultValue="3">
+      <SelectTrigger className="w-60">
+        <SelectValue />
       </SelectTrigger>
       <SelectContent>
         <SelectItem value="1">

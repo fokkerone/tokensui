@@ -17,8 +17,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/registry/default/ui/dropdown-menu";
-import { Progress } from "@/registry/default/ui/progress";
-import { Separator } from "@/registry/default/ui/separator";
+import { Progress } from "@/registry/default/ui/progress/radix";
+import { Separator } from "@/registry/default/ui/separator/radix";
 import {
   BadgeAlertIcon,
   CheckCircle,

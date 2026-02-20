@@ -1,11 +1,11 @@
-import { Badge } from "@/registry/default/ui/badge/radix";
-import { Button } from "@/registry/default/ui/button/radix";
-import { Bell, CircleCheckBig, MailCheck } from "lucide-react";
+import { Badge } from '@/registry/default/ui/badge/base';
+import { Button } from '@/registry/default/ui/button/base';
+import { Bell, CircleCheckBig, MailCheck } from 'lucide-react';
 
-export default function ButtonDemo() {
+export default function Component() {
   return (
     <div className="flex flex-col items-center gap-10">
-      <Button variant="outline" size="icon" className="relative">
+      <Button variant="outline" className="relative">
         <Bell />
         <span className="border-2 border-background rounded-full size-3 bg-primary absolute -top-1 -end-1 animate-bounce" />
       </Button>

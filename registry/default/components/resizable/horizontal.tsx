@@ -15,7 +15,7 @@ export default function Component() {
           <span className="font-semibold">Header</span>
         </div>
       </ResizablePanel>
-      <ResizableHandle withHandle aria-orientation="horizontal" />
+      <ResizableHandle aria-orientation="horizontal" withHandle />
       <ResizablePanel defaultSize={75}>
         <div className="flex h-full items-center justify-center p-6">
           <span className="font-semibold">Content</span>

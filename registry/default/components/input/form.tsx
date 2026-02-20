@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  Alert,
-  AlertIcon,
-  AlertTitle,
-} from "@/registry/default/ui/alert/radix";
-import { Button } from "@/registry/default/ui/button/radix";
+import { Button } from "@/registry/default/ui/button/base";
 import {
   Form,
   FormControl,
@@ -14,42 +9,33 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/registry/default/ui/form";
-import { Input } from "@/registry/default/ui/input/radix";
+} from "@/registry/default/ui/form/base";
+import { Input } from "@/registry/default/ui/input/base";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { RiCheckboxCircleFill } from "@remixicon/react";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
 import { z } from "zod";
 
-const FormSchema = z.object({
-  email: z.email("Please enter a valid email address."),
-});
-
-export default function InputDemo() {
-  const form = useForm<z.infer<typeof FormSchema>>({
-    resolver: zodResolver(FormSchema),
-    defaultValues: { email: "" },
+export default function Component() {
+  const schema = z.object({
+    email: z.string().email("Please enter a valid email address."),
   });
 
-  const onSubmit = () => {
-    toast.custom((t) => (
-      <Alert variant="success" icon="primary" onClose={() => toast.dismiss(t)}>
-        <AlertIcon>
-          <RiCheckboxCircleFill />
-        </AlertIcon>
-        <AlertTitle>Your form has been successfully submitted</AlertTitle>
-      </Alert>
-    ));
-  };
+  const form = useForm<z.infer<typeof schema>>({
+    resolver: zodResolver(schema),
+    defaultValues: { email: "" },
+    mode: "onSubmit",
+  });
 
-  const handleReset = () => {
-    form.reset();
-  };
+  function onSubmit(data: z.infer<typeof schema>) {
+    console.log("Form submitted:", data);
+  }
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="w-80 space-y-6">
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        className="w-[300px] space-y-6"
+      >
         <FormField
           control={form.control}
           name="email"
@@ -57,7 +43,7 @@ export default function InputDemo() {
             <FormItem>
               <FormLabel>Email address:</FormLabel>
               <FormControl>
-                <Input placeholder="Email address" {...field} />
+                <Input placeholder="Enter your email" {...field} />
               </FormControl>
               <FormDescription>Enter your email to proceed</FormDescription>
               <FormMessage />
@@ -65,7 +51,7 @@ export default function InputDemo() {
           )}
         />
         <div className="flex items-center justify-end gap-2.5">
-          <Button type="button" variant="outline" onClick={handleReset}>
+          <Button type="reset" variant="outline" onClick={() => form.reset()}>
             Reset
           </Button>
           <Button type="submit">Submit</Button>

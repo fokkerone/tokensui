@@ -628,6 +628,32 @@ export const blocksConfig: BlocksConfig = [
           },
         ],
       },
+
+      {
+        title: "Promos",
+        slug: "promos",
+        published: true,
+        new: true,
+        description: `
+          A complete pruducr detail page template for ecommerce applications.
+        `,
+        blocks: [
+          {
+            slug: "banner01",
+            previewHeight: 300,
+            published: true,
+            new: false,
+            paid: true,
+          },
+          {
+            slug: "banner02",
+            previewHeight: 300,
+            published: true,
+            new: false,
+            paid: true,
+          },
+        ],
+      },
       {
         title: "Carts",
         slug: "carts",
@@ -704,17 +730,28 @@ export const blocksConfig: BlocksConfig = [
         blocks: [
           {
             slug: "shell01",
-            previewHeight: 500,
+            previewHeight: "auto",
             published: true,
             new: false,
             paid: true,
+            description:
+              "A simple app shell layout with a sidebar and main content area.",
           },
           {
             slug: "shell02",
-            previewHeight: 500,
+            previewHeight: 1000,
             published: true,
             new: false,
             paid: true,
+            iframe: true,
+          },
+          {
+            slug: "shell03",
+            previewHeight: 800,
+            published: true,
+            new: false,
+            paid: true,
+            iframe: true,
           },
         ],
       },
@@ -728,7 +765,14 @@ export const blocksConfig: BlocksConfig = [
         blocks: [
           {
             slug: "navbar01",
-            previewHeight: 200,
+            previewHeight: 400,
+            published: true,
+            new: false,
+            paid: false,
+          },
+          {
+            slug: "navbar02",
+            previewHeight: 400,
             published: true,
             new: false,
             paid: false,

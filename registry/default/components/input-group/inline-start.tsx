@@ -2,12 +2,12 @@ import {
   Field,
   FieldDescription,
   FieldLabel,
-} from "@/registry/default/ui/field/radix";
+} from "@/registry/default/ui/field/base";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "@/registry/default/ui/input-group/radix";
+} from "@/registry/default/ui/input-group/base";
 
 import { SearchIcon } from "lucide-react";
 

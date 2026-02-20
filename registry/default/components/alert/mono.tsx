@@ -1,9 +1,9 @@
 import {
   Alert,
-  AlertIcon,
   AlertTitle,
-  AlertToolbar,
-} from "@/registry/default/ui/alert/radix";
+  AlertDescription,
+  AlertAction,
+} from "@/registry/default/ui/alert/base";
 import { Button } from "@/registry/default/ui/button/radix";
 import {
   RiCheckboxCircleFill,
@@ -16,64 +16,28 @@ import {
 export default function AlertDemo() {
   return (
     <div className="flex flex-col items-center w-full lg:max-w-[75%] gap-6">
-      <Alert variant="primary" icon="primary" close={true}>
-        <AlertIcon>
-          <RiNotificationFill />
-        </AlertIcon>
+      <Alert>
+        <RiNotificationFill />
+
         <AlertTitle>This is a primary alert</AlertTitle>
-        <AlertToolbar>
+        <AlertDescription>
+          Enable it under your profile settings to get started.
+        </AlertDescription>
+        <AlertAction>
           <Button variant="link" size="sm" className="flex mt-0.5">
             Upgrade
           </Button>
-        </AlertToolbar>
+        </AlertAction>
       </Alert>
 
-      <Alert variant="success" icon="success" close={true}>
-        <AlertIcon>
-          <RiCheckboxCircleFill />
-        </AlertIcon>
+      <Alert>
+        <RiCheckboxCircleFill />
         <AlertTitle>This is a success alert</AlertTitle>
-        <AlertToolbar>
+        <AlertAction>
           <Button variant="default" size="sm" className="flex mt-0.5">
             Upgrade
           </Button>
-        </AlertToolbar>
-      </Alert>
-
-      <Alert variant="warning" icon="destructive" close={true}>
-        <AlertIcon>
-          <RiErrorWarningFill />
-        </AlertIcon>
-        <AlertTitle>This is a destructive alert</AlertTitle>
-        <AlertToolbar>
-          <Button variant="outline" size="sm" className="flex mt-0.5">
-            Upgrade
-          </Button>
-        </AlertToolbar>
-      </Alert>
-
-      <Alert variant="info" icon="info" close={true}>
-        <AlertIcon>
-          <RiSpamFill />
-        </AlertIcon>
-        <AlertTitle>This is an info alert</AlertTitle>
-        <AlertToolbar>
-          <Button variant="outline" size="sm" className="flex mt-0.5">
-            Upgrade
-          </Button>
-        </AlertToolbar>
-      </Alert>
-
-      <Alert variant="warning" icon="warning" close={true}>
-        <AlertIcon>
-          <RiSpam3Fill />
-        </AlertIcon>
-        <AlertTitle>This is a warning alert</AlertTitle>
-        <AlertToolbar>
-          <Button variant="outline" size="sm" className="flex mt-0.5">
-            Upgrade
-          </Button>
-        </AlertToolbar>
+        </AlertAction>
       </Alert>
     </div>
   );

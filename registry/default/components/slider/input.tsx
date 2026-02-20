@@ -2,9 +2,9 @@
 
 import { useId } from "react";
 import { useSliderInput } from "@/registry/default/hooks/use-slider-input";
-import { Input } from "@/registry/default/ui/input/radix";
-import { Label } from "@/registry/default/ui/label/radix";
-import { Slider, SliderThumb } from "@/registry/default/ui/slider/radix";
+import { Input } from "@/registry/default/ui/input/base";
+import { Label } from "@/registry/default/ui/label/base";
+import { Slider, SliderThumb } from "@/registry/default/ui/slider/base";
 
 const items = [
   { id: 1, price: 80 },
@@ -40,7 +40,9 @@ export default function PriceRangeSlider() {
         <Label>Price Range</Label>
         <Slider
           value={sliderValues}
-          onValueChange={handleSliderChange}
+          onValueChange={(value) =>
+            handleSliderChange(value as [number, number])
+          }
           min={minValue}
           max={maxValue}
           step={10}

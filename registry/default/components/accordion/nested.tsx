@@ -1,49 +1,69 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/registry/default/ui/accordion/radix';
+import {
+  Accordion,
+  AccordionHeader,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
+} from '@/registry/default/ui/accordion/base';
 
-export default function AccordionDemo() {
+export default function Component() {
   return (
-    <Accordion type="single" variant="outline" collapsible className="w-full lg:w-[75%]">
-      <AccordionItem value="1">
-        <AccordionTrigger>What is toui?</AccordionTrigger>
-        <AccordionContent>toui provides ready-to-use CRUD examples for developers.</AccordionContent>
+    <Accordion multiple={false} className="w-full lg:w-[75%]" variant="outline">
+      <AccordionItem value="Token-UI-1">
+        <AccordionHeader>
+          <AccordionTrigger>What is Token-UI?</AccordionTrigger>
+        </AccordionHeader>
+        <AccordionPanel>Token-UI provides ready-to-use CRUD examples for developers.</AccordionPanel>
       </AccordionItem>
-      <AccordionItem value="2">
-        <AccordionTrigger>Who benefits from toui?</AccordionTrigger>
-        <AccordionContent>
+      <AccordionItem value="Token-UI-2">
+        <AccordionHeader>
+          <AccordionTrigger>Who benefits from Token-UI?</AccordionTrigger>
+        </AccordionHeader>
+        <AccordionPanel>
           Developers looking to save time with pre-built CRUD solutions.
-          <Accordion type="single" variant="outline" collapsible className="mt-4">
+          <Accordion multiple={false} className="mt-4" variant="outline">
             <AccordionItem value="nested-1">
-              <AccordionTrigger>How does toui save time?</AccordionTrigger>
-              <AccordionContent>
+              <AccordionHeader>
+                <AccordionTrigger>How does Token-UI save time?</AccordionTrigger>
+              </AccordionHeader>
+              <AccordionPanel>
                 By providing ready-to-use examples that developers can plug into their projects.
-              </AccordionContent>
+              </AccordionPanel>
             </AccordionItem>
             <AccordionItem value="nested-2">
-              <AccordionTrigger>What makes toui unique?</AccordionTrigger>
-              <AccordionContent>
-                toui offers optimized solutions that adapt to your backend with minimal setup.
-              </AccordionContent>
+              <AccordionHeader>
+                <AccordionTrigger>What makes Token-UI unique?</AccordionTrigger>
+              </AccordionHeader>
+              <AccordionPanel>
+                Token-UI offers optimized solutions that adapt to your backend with minimal setup.
+              </AccordionPanel>
             </AccordionItem>
           </Accordion>
-        </AccordionContent>
+        </AccordionPanel>
       </AccordionItem>
-      <AccordionItem value="toui-3">
-        <AccordionTrigger>Why choose Token ui</AccordionTrigger>
-        <AccordionContent>
-          Token ui is Shadcn on Design Tokens provides BaseUI, RadixUI and TailwindCSS integration.
-          <Accordion type="single" variant="outline" collapsible className="mt-4">
+      <AccordionItem value="Token-UI-3">
+        <AccordionHeader>
+          <AccordionTrigger>Why choose Token-UI?</AccordionTrigger>
+        </AccordionHeader>
+        <AccordionPanel>
+          Token-UI simplifies development with plug-and-play CRUDs.
+          <Accordion multiple={false} className="mt-4">
             <AccordionItem value="nested-3">
-              <AccordionTrigger>What are Design Tokens</AccordionTrigger>
-              <AccordionContent>Examples include user management, product catalogs, and more.</AccordionContent>
+              <AccordionHeader>
+                <AccordionTrigger>What types of CRUDs are included?</AccordionTrigger>
+              </AccordionHeader>
+              <AccordionPanel>Examples include user management, product catalogs, and more.</AccordionPanel>
             </AccordionItem>
             <AccordionItem value="nested-4">
-              <AccordionTrigger>Customize Token UI</AccordionTrigger>
-              <AccordionContent>
-                Yes! toui CRUDs are fully customizable to suit your project&apos;s needs.
-              </AccordionContent>
+              <AccordionHeader>
+                <AccordionTrigger>Can I customize Token-UI CRUDs?</AccordionTrigger>
+              </AccordionHeader>
+              <AccordionPanel>
+                Yes! Token-UI CRUDs are fully customizable to suit your project&apos;s needs.
+              </AccordionPanel>
             </AccordionItem>
           </Accordion>
-        </AccordionContent>
+        </AccordionPanel>
       </AccordionItem>
     </Accordion>
   );

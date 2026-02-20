@@ -1,9 +1,9 @@
 'use client';
 
 import * as React from 'react';
-import { Progress } from '@/registry/default/ui/progress/radix';
+import { Progress, ProgressValue } from '@/registry/default/ui/progress/base';
 
-export default function Component() {
+export default function BaseProgressDefault() {
   const [progress, setProgress] = React.useState(13);
 
   React.useEffect(() => {
@@ -12,8 +12,10 @@ export default function Component() {
   }, []);
 
   return (
-    <div className="w-full max-w-md">
-      <Progress value={progress} />
+    <div className="w-full max-w-xs">
+      <Progress value={progress}>
+        <ProgressValue />
+      </Progress>
     </div>
   );
 }

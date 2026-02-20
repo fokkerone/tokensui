@@ -2,7 +2,7 @@ import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
-} from "@/registry/default/ui/resizeable/radix";
+} from "@/registry/default/ui/resizeable/base";
 
 const ResizableDemo = () => {
   return (

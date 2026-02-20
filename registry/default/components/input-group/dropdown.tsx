@@ -11,8 +11,7 @@ import {
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from "@/registry/default/ui/input-group/radix";
-
+} from "@/registry/default/ui/input-group/base";
 import { ChevronDownIcon, MoreHorizontal } from "lucide-react";
 
 const InputGroupDropdown = () => {

@@ -1,12 +1,7 @@
 "use client";
 
-import {
-  Alert,
-  AlertIcon,
-  AlertTitle,
-} from "@/registry/default/ui/alert/radix";
-import { Button } from "@/registry/default/ui/button/radix";
-import { Checkbox } from "@/registry/default/ui/checkbox/radix";
+import { Button } from "@/registry/default/ui/button/base";
+import { Checkbox } from "@/registry/default/ui/checkbox/base";
 import {
   Form,
   FormControl,
@@ -15,34 +10,26 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/registry/default/ui/form";
+} from "@/registry/default/ui/form/base";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { RiCheckboxCircleFill } from "@remixicon/react";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
 import { z } from "zod";
 
-export default function CheckboxForm() {
-  const FormSchema = z.object({
+export default function Component() {
+  const schema = z.object({
     acceptTerms: z.boolean().refine((val) => val === true, {
       message: "You must accept the terms and conditions.",
     }),
   });
 
-  const form = useForm<z.infer<typeof FormSchema>>({
-    resolver: zodResolver(FormSchema),
+  const form = useForm<z.infer<typeof schema>>({
+    resolver: zodResolver(schema),
     defaultValues: { acceptTerms: false },
+    mode: "onSubmit",
   });
 
-  function onSubmit() {
-    toast.custom((t) => (
-      <Alert variant="info" icon="primary" onClose={() => toast.dismiss(t)}>
-        <AlertIcon>
-          <RiCheckboxCircleFill />
-        </AlertIcon>
-        <AlertTitle>Your form has successfully submitted</AlertTitle>
-      </Alert>
-    ));
+  function onSubmit(data: z.infer<typeof schema>) {
+    console.log("Form submitted:", data);
   }
 
   return (
@@ -71,7 +58,7 @@ export default function CheckboxForm() {
           )}
         />
         <div className="flex items-center justify-end gap-2.5">
-          <Button type="reset" variant="outline">
+          <Button type="reset" variant="outline" onClick={() => form.reset()}>
             Reset
           </Button>
           <Button type="submit">Submit</Button>

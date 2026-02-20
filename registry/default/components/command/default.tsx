@@ -7,7 +7,7 @@ import {
   CommandList,
   CommandSeparator,
   CommandShortcut,
-} from "@/registry/default/ui/command/radix";
+} from "@/registry/default/ui/command/base";
 import {
   Calculator,
   Calendar,
@@ -20,7 +20,7 @@ import {
 export default function Component() {
   return (
     <Command className="rounded-lg border shadow-md md:min-w-[450px] max-w-[500px]">
-      <CommandInput placeholder="Type a command or search..." />
+      <CommandInput placeholder="Type a base command or search..." />
       <CommandList>
         <CommandEmpty>No results found.</CommandEmpty>
         <CommandGroup heading="Suggestions">

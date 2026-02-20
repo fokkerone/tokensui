@@ -1,0 +1,51 @@
+{
+  "category": {
+    "primary": "application",
+    "secondary": "shell",
+    "title": "App-Shell",
+    "cacheKey": "application.shell"
+  },
+  "blocks": [
+    {
+      "slug": "shell01",
+      "name": "shell01",
+      "filename": "shell01.tsx",
+      "code": null,
+      "paid": true,
+      "highlightedCode": null,
+      "path": "application/shell/shell01",
+      "published": true,
+      "new": false,
+      "previewHeight": "auto",
+      "relativePath": "application/shell/shell01.tsx"
+    },
+    {
+      "slug": "shell02",
+      "name": "shell02",
+      "filename": "shell02.tsx",
+      "code": null,
+      "paid": true,
+      "highlightedCode": null,
+      "path": "application/shell/shell02",
+      "published": true,
+      "new": false,
+      "previewHeight": 1000,
+      "relativePath": "application/shell/shell02.tsx"
+    },
+    {
+      "slug": "shell03",
+      "name": "shell03",
+      "filename": "shell03.tsx",
+      "code": null,
+      "paid": true,
+      "highlightedCode": null,
+      "path": "application/shell/shell03",
+      "published": true,
+      "new": false,
+      "previewHeight": 800,
+      "relativePath": "application/shell/shell03.tsx"
+    }
+  ],
+  "total": 3,
+  "generatedAt": "2026-02-20T10:36:35.731Z"
+}
