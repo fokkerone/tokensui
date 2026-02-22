@@ -12,9 +12,10 @@ import { Navigation, useNavigation } from "./nav";
 
 const navItems = [
   { label: "Components", href: "/ui", hasMegaMenu: true },
+  { label: "Pattern", href: "/pattern" },
   { label: "Blocks", href: "/blocks" },
-  { label: "Docs", href: "/docs" },
   { label: "Examples", href: "/examples" },
+  { label: "Docs", href: "/docs" },
 ];
 
 function HeaderContent() {

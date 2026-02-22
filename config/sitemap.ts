@@ -22,6 +22,12 @@ export const sitemapConfig: SitemapConfig = {
         "Pre-built UI blocks and page templates that showcase Token UI components in real-world layouts.",
     },
     {
+      title: "Pattern",
+      href: "/pattern",
+      description:
+        "Real-world UI patterns combining Token UI components and blocks into practical, ready-to-use layouts.",
+    },
+    {
       title: "Docs",
       href: "/docs",
       description:
