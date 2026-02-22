@@ -1,21 +1,9 @@
 import type { MetadataRoute } from 'next';
-import { sitemapConfig } from '../config/sitemap';
-import type { FooterNavItem, MainNavItem, SidebarNavItem } from '../config/types';
-
-function extractAllSidebarItems(items: SidebarNavItem[] = []): SidebarNavItem[] {
-  const all: SidebarNavItem[] = [];
-  for (const item of items) {
-    if (!item) continue;
-    all.push(item);
-    if (Array.isArray(item.items) && item.items.length > 0) {
-      all.push(...extractAllSidebarItems(item.items));
-    }
-    if (Array.isArray(item.children) && item.children.length > 0) {
-      all.push(...extractAllSidebarItems(item.children));
-    }
-  }
-  return all;
-}
+import { allDocs } from '@/.contentlayer/generated';
+import { blocksConfig } from '@/config/blocks';
+import { sitemapConfig } from '@/config/sitemap';
+import type { FooterNavItem, MainNavItem } from '@/config/types';
+import { getAllPatternComponents } from '@/lib/pattern';
 
 function toAbsolute(urlPath: string): string {
   return urlPath.startsWith('http') ? urlPath : `https://toui.dev${urlPath}`;
@@ -27,18 +15,46 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Home page
   entries.push({ url: 'https://toui.dev' });
 
-  // Main navigation links
+  // Static pages
   const main: MainNavItem[] = sitemapConfig.mainNav ?? [];
   for (const item of main) {
     if (item?.href) entries.push({ url: toAbsolute(item.href) });
   }
+  entries.push({ url: toAbsolute('/examples') });
 
-  // Docs navigation (recursive)
-  for (const section of sitemapConfig.docsNav ?? []) {
-    const flat = extractAllSidebarItems(section.items || []);
-    for (const item of flat) {
-      if (item?.href) entries.push({ url: toAbsolute(item.href) });
+  // All docs pages (including radix variants) from contentlayer
+  for (const doc of allDocs) {
+    if (doc.slug) {
+      entries.push({ url: toAbsolute(doc.slug) });
     }
+  }
+
+  // All block pages (category, subcategory, and individual blocks)
+  for (const category of blocksConfig) {
+    if (!category.published || !category.sub) continue;
+    entries.push({ url: toAbsolute(`/blocks/${category.slug}`) });
+
+    for (const subcategory of category.sub) {
+      if (!subcategory.published) continue;
+      entries.push({
+        url: toAbsolute(`/blocks/${category.slug}/${subcategory.slug}`),
+      });
+
+      for (const block of subcategory.blocks ?? []) {
+        if (!block.published) continue;
+        entries.push({
+          url: toAbsolute(
+            `/blocks/${category.slug}/${subcategory.slug}/${block.slug}`,
+          ),
+        });
+      }
+    }
+  }
+
+  // All pattern detail pages
+  const patternComponents = getAllPatternComponents();
+  for (const comp of patternComponents) {
+    entries.push({ url: toAbsolute(`/pattern/${comp.slug}`) });
   }
 
   // Footer nav links
