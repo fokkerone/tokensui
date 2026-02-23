@@ -41,6 +41,14 @@
       "filename": "marketing.hero.json"
     },
     {
+      "cacheKey": "marketing.footer",
+      "primary": "marketing",
+      "secondary": "footer",
+      "title": "Footer",
+      "totalBlocks": 3,
+      "filename": "marketing.footer.json"
+    },
+    {
       "cacheKey": "marketing.gallery",
       "primary": "marketing",
       "secondary": "gallery",
@@ -105,7 +113,7 @@
       "filename": "application.navigation.json"
     }
   ],
-  "totalCategories": 13,
-  "totalBlocks": 46,
-  "generatedAt": "2026-02-20T10:36:35.748Z"
+  "totalCategories": 14,
+  "totalBlocks": 49,
+  "generatedAt": "2026-02-23T15:38:50.380Z"
 }

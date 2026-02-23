@@ -67,6 +67,8 @@
     --size-lg : 32rem;
     --size-md : 24rem;   
 
+    --container-8xl: 96rem;
+    --container-9xl: 128rem;
 }
 
 .dark {
@@ -209,6 +211,12 @@
  --semantic-padding-lg: calc(var(--spacing)* 5);
  --semantic-padding-xl: calc(var(--spacing)* 8);
  --semantic-padding-xxl: calc(var(--spacing)* 2);
+
+
+ --container-8xl: 96rem;
+ --container-9xl: 128rem;
+  
+
 }
 
 @utility sem-h-* {
