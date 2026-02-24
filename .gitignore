@@ -41,5 +41,8 @@ tsconfig.tsbuildinfo
 .fleet
 .vscode
 
+# storybook
+storybook-static
+
 # Skip
 /scripts/sync-ui.mjs
