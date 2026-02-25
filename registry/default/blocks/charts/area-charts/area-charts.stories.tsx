@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react";
 import AreaChart1 from "./area-chart-1";
 import AreaChart2 from "./area-chart-2";
 import AreaChart3 from "./area-chart-3";

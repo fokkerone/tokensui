@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react";
 import StatisticCard1 from "./statistic-card-1";
 import StatisticCard2 from "./statistic-card-2";
 import StatisticCard3 from "./statistic-card-3";

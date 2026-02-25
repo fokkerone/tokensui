@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react";
 import { AlertCircle, CheckCircle, Info, TriangleAlert } from "lucide-react";
 import {
   Alert as BaseAlert,

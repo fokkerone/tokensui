@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react";
 import { Progress as BaseProgress } from "./base";
 import { Progress as RadixProgress } from "./radix";
 

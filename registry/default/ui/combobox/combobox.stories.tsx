@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react";
 import {
   Combobox as BaseCombobox,
   ComboboxInput as BaseComboboxInput,
@@ -24,17 +24,27 @@ const meta = {
 
 export default meta;
 
-const fruits = ["Apple", "Banana", "Cherry", "Date", "Elderberry", "Fig", "Grape"];
+const fruits = [
+  "Apple",
+  "Banana",
+  "Cherry",
+  "Date",
+  "Elderberry",
+  "Fig",
+  "Grape",
+];
 
 export const Base: StoryObj = {
   render: () => (
-    <BaseCombobox className="w-[200px]">
+    <BaseCombobox>
       <BaseComboboxInput placeholder="Search fruits... (Base)" />
       <BaseComboboxContent>
         <BaseComboboxEmpty>No fruit found.</BaseComboboxEmpty>
         <BaseComboboxList>
           {fruits.map((fruit) => (
-            <BaseComboboxItem key={fruit} value={fruit}>{fruit}</BaseComboboxItem>
+            <BaseComboboxItem key={fruit} value={fruit}>
+              {fruit}
+            </BaseComboboxItem>
           ))}
         </BaseComboboxList>
       </BaseComboboxContent>
@@ -44,13 +54,15 @@ export const Base: StoryObj = {
 
 export const Radix: StoryObj = {
   render: () => (
-    <RadixCombobox className="w-[200px]">
+    <RadixCombobox>
       <RadixComboboxInput placeholder="Search fruits... (Radix)" />
       <RadixComboboxContent>
         <RadixComboboxEmpty>No fruit found.</RadixComboboxEmpty>
         <RadixComboboxList>
           {fruits.map((fruit) => (
-            <RadixComboboxItem key={fruit} value={fruit}>{fruit}</RadixComboboxItem>
+            <RadixComboboxItem key={fruit} value={fruit}>
+              {fruit}
+            </RadixComboboxItem>
           ))}
         </RadixComboboxList>
       </RadixComboboxContent>

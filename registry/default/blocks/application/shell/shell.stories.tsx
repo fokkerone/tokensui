@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react";
 import Shell01 from "./shell01";
 import Shell02 from "./shell02";
 import Shell03 from "./shell03";

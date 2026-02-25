@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react";
 import { ScrollArea as BaseScrollArea } from "./base";
 import { ScrollArea as RadixScrollArea } from "./radix";
 

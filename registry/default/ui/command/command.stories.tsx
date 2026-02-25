@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react";
 import { Calculator, Calendar, CreditCard, Settings, User } from "lucide-react";
 import {
   Command as BaseCommand,

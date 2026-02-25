@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react";
 import { Textarea as BaseTextarea } from "./base";
 import { Textarea as RadixTextarea } from "./radix";
 

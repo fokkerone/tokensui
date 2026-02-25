@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react";
 import { RadioGroup as BaseRadioGroup, RadioGroupItem as BaseRadioGroupItem } from "./base";
 import { RadioGroup as RadixRadioGroup, RadioGroupItem as RadixRadioGroupItem } from "./radix";
 

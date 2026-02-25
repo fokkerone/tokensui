@@ -1,12 +1,8 @@
 import * as React from "react";
 import { Switch as SwitchPrimitive } from "@base-ui/react";
-import { cva, VariantProps } from "class-variance-authority";
+import { VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
-import {
-  switchVariants,
-  switchIndicatorVariants,
-  switchThumbVariants,
-} from "./variants";
+import { switchVariants, switchThumbVariants } from "./variants";
 // Define a context for `size` state
 const SwitchContext = React.createContext<{
   size: "sm" | "md" | "lg";

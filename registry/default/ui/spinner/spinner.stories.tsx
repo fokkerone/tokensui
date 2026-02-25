@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react";
 import { Spinner as BaseSpinner } from "./base";
 import { Spinner as RadixSpinner } from "./radix";
 

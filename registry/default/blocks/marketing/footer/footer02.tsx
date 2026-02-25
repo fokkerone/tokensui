@@ -1,4 +1,4 @@
-import { Logo } from "@/assets/logo";
+import Logo from "@/assets/svg/logo";
 
 import Link from "next/link";
 
@@ -128,7 +128,7 @@ export default function FooterSection() {
               aria-label="go home"
               className="block size-fit text-2xl font-bold"
             >
-              {/* <Logo /> */}
+              <Logo />
               Acme Inc
             </Link>
           </div>

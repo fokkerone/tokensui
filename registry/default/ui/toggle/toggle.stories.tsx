@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react";
 import { Bold, Italic, Underline } from "lucide-react";
 import { Toggle as BaseToggle } from "./base";
 import { Toggle as RadixToggle } from "./radix";

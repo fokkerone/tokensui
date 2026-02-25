@@ -44,8 +44,21 @@
       "new": true,
       "previewHeight": "auto",
       "relativePath": "marketing/footer/footer03.tsx"
+    },
+    {
+      "slug": "footer04",
+      "name": "footer04",
+      "filename": "footer04.tsx",
+      "code": null,
+      "paid": true,
+      "highlightedCode": null,
+      "path": "marketing/footer/footer04",
+      "published": true,
+      "new": true,
+      "previewHeight": "auto",
+      "relativePath": "marketing/footer/footer04.tsx"
     }
   ],
-  "total": 3,
-  "generatedAt": "2026-02-23T15:38:50.371Z"
+  "total": 4,
+  "generatedAt": "2026-02-25T09:56:44.670Z"
 }

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react";
 import { Button as BaseButton } from "./base";
 import { Button as RadixButton } from "./radix";
 
@@ -22,7 +22,18 @@ const meta = {
     },
     size: {
       control: "select",
-      options: ["xs", "sm", "md", "lg", "xl", "icon", "icon-xs", "icon-sm", "icon-lg", "icon-xl"],
+      options: [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "icon",
+        "icon-xs",
+        "icon-sm",
+        "icon-lg",
+        "icon-xl",
+      ],
     },
     rounded: {
       control: "select",
@@ -43,14 +54,19 @@ type Story = StoryObj<typeof meta>;
 export const Base: Story = {};
 
 export const Radix: Story = {
-  render: (args) => <RadixButton {...args} />,
+  render: (args) => {
+    const { className, ...radixArgs } = args;
+    return <RadixButton {...radixArgs} />;
+  },
 };
 
 export const AllVariants: Story = {
   render: () => (
     <div className="space-y-6">
       <div>
-        <p className="text-sm font-medium text-muted-foreground mb-2">Base UI</p>
+        <p className="text-sm font-medium text-muted-foreground mb-2">
+          Base UI
+        </p>
         <div className="flex flex-wrap items-center gap-3">
           <BaseButton variant="default">Default</BaseButton>
           <BaseButton variant="outline">Outline</BaseButton>
@@ -62,7 +78,9 @@ export const AllVariants: Story = {
         </div>
       </div>
       <div>
-        <p className="text-sm font-medium text-muted-foreground mb-2">Radix UI</p>
+        <p className="text-sm font-medium text-muted-foreground mb-2">
+          Radix UI
+        </p>
         <div className="flex flex-wrap items-center gap-3">
           <RadixButton variant="default">Default</RadixButton>
           <RadixButton variant="outline">Outline</RadixButton>
@@ -81,7 +99,9 @@ export const AllSizes: Story = {
   render: () => (
     <div className="space-y-6">
       <div>
-        <p className="text-sm font-medium text-muted-foreground mb-2">Base UI</p>
+        <p className="text-sm font-medium text-muted-foreground mb-2">
+          Base UI
+        </p>
         <div className="flex flex-wrap items-center gap-3">
           <BaseButton size="xs">Extra Small</BaseButton>
           <BaseButton size="sm">Small</BaseButton>
@@ -91,7 +111,9 @@ export const AllSizes: Story = {
         </div>
       </div>
       <div>
-        <p className="text-sm font-medium text-muted-foreground mb-2">Radix UI</p>
+        <p className="text-sm font-medium text-muted-foreground mb-2">
+          Radix UI
+        </p>
         <div className="flex flex-wrap items-center gap-3">
           <RadixButton size="xs">Extra Small</RadixButton>
           <RadixButton size="sm">Small</RadixButton>

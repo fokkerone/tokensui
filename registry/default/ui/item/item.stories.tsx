@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react";
 import { Item as BaseItem, ItemTitle as BaseItemTitle, ItemDescription as BaseItemDescription } from "./base";
 import { Item as RadixItem, ItemTitle as RadixItemTitle, ItemDescription as RadixItemDescription } from "./radix";
 

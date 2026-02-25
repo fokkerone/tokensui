@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react";
 import LineChart1 from "./line-chart-1";
 import LineChart2 from "./line-chart-2";
 import LineChart3 from "./line-chart-3";

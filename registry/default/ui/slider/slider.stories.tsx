@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react";
 import { Slider as BaseSlider, SliderThumb as BaseSliderThumb } from "./base";
 import { Slider as RadixSlider, SliderThumb as RadixSliderThumb } from "./radix";
 

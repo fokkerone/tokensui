@@ -9,7 +9,12 @@
       "Bash(xargs kill -9)",
       "Bash(open \"http://localhost:3333/blocks/charts/line-charts/line-chart-1\")",
       "Bash(node scripts/build-registry.mjs)",
-      "Bash(pnpm run registry)"
+      "Bash(pnpm run registry)",
+      "Bash(pnpm build-storybook:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npx storybook build:*)"
     ],
     "deny": [],
     "ask": []

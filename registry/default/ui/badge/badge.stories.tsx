@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react";
 import { Badge as BaseBadge } from "./base";
 import { Badge as RadixBadge } from "./radix";
 

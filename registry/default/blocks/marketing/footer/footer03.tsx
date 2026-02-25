@@ -1,4 +1,6 @@
-import { Logo } from "@/assets/logo";
+// import Logo from "@/assets/svg/logo";
+
+import { TextAnimate } from "@/registry/default/ui/animated-text";
 
 import Link from "next/link";
 
@@ -150,8 +152,8 @@ export default function FooterSection() {
             ))}
           </div>
         </div>
-        <div className="mt-8 flex flex-wrap items-end justify-between gap-6 border-t py-6">
-          <p>Pimmel</p>
+        <div className="mt-8 border-t py-6 overflow-hidden">
+          <TextAnimate text="Acme inc" type="rollIn" />
         </div>
       </div>
     </footer>

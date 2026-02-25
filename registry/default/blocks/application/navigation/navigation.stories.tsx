@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react";
+
 import Navbar01 from "./navbar01";
 import Navbar02 from "./navbar02";
 

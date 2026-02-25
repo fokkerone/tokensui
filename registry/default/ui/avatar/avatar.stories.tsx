@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react";
 import {
   Avatar as BaseAvatar,
   AvatarImage as BaseAvatarImage,

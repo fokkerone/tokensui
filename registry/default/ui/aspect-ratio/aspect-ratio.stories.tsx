@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react";
 import { AspectRatio as BaseAspectRatio } from "./base";
 import { AspectRatio as RadixAspectRatio } from "./radix";
 

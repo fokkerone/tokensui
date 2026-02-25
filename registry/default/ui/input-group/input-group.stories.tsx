@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react";
 import { Mail } from "lucide-react";
 import { InputGroup as BaseInputGroup } from "./base";
 import { InputGroup as RadixInputGroup } from "./radix";

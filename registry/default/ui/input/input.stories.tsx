@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react";
 import { Input as BaseInput } from "./base";
 import { Input as RadixInput } from "./radix";
 

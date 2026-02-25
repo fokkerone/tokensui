@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react";
 import { Switch as BaseSwitch } from "./base";
 import { Switch as RadixSwitch } from "./radix";
 
