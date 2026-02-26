@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { cn } from "@/registry/default/lib/utils";
+
 import { Toggle as TogglePrimitive } from "@base-ui/react";
 import { type VariantProps } from "class-variance-authority";
 import { toggleVariants } from "./variants";

@@ -514,6 +514,69 @@ export const blocksConfig: BlocksConfig = [
           },
         ],
       },
+
+      {
+        title: "Footer",
+        slug: "footer",
+        published: true,
+        new: true,
+        description: `
+          A collection of modern footer Blocks designed to captivate visitors and drive conversions. Each footer block features unique layouts, compelling visuals, and clear calls-to-action. 
+          Perfect for landing pages, homepages, and promotional campaigns.
+        `,
+        blocks: [
+          {
+            slug: "footer01",
+            previewHeight: "auto",
+            published: true,
+            new: false,
+            paid: false,
+          },
+
+          {
+            slug: "footer02",
+            previewHeight: "auto",
+            published: true,
+            new: false,
+            paid: false,
+          },
+          {
+            slug: "footer03",
+            previewHeight: "auto",
+            published: true,
+            new: true,
+            paid: true,
+          },
+
+          {
+            slug: "footer04",
+            previewHeight: "auto",
+            published: true,
+            new: true,
+            paid: true,
+          },
+        ],
+      },
+
+      {
+        title: "Team",
+        slug: "team",
+        published: true,
+        new: true,
+        description: `
+          A collection of modern team Blocks designed to captivate visitors and drive conversions. Each team block features unique layouts, compelling visuals, and clear calls-to-action. 
+          Perfect for landing pages, homepages, and promotional campaigns.
+        `,
+        blocks: [
+          {
+            slug: "team01",
+            previewHeight: "auto",
+            published: true,
+            new: false,
+            paid: false,
+          },
+        ],
+      },
       {
         title: "Gallery",
         slug: "gallery",

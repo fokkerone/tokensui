@@ -1,7 +1,6 @@
-import { ScrollArea } from '@/registry/default/ui/scroll-area/base';
+import { ScrollArea } from "@/registry/default/ui/scroll-area/base";
 import {
   Sheet,
-  SheetAction,
   SheetBody,
   SheetClose,
   SheetContent,
@@ -10,61 +9,63 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from '@/registry/default/ui/sheet/base';
-import { Button } from '@/registry/default/ui/button/radix';
+} from "@/registry/default/ui/sheet/base";
+import { Button } from "@/registry/default/ui/button/radix";
 
 export default function DemoSheet() {
   const faqSections = [
     {
-      title: 'Account Management',
+      title: "Account Management",
       content:
-        'Navigate to the registration page, provide the required information, and verify your email address. You can sign up using your email or through social media platforms.',
+        "Navigate to the registration page, provide the required information, and verify your email address. You can sign up using your email or through social media platforms.",
     },
     {
-      title: 'Payment and Billing',
+      title: "Payment and Billing",
       content:
-        'We accept all major credit cards, PayPal, and bank transfers. If you face issues, check your payment details or contact our support team.',
+        "We accept all major credit cards, PayPal, and bank transfers. If you face issues, check your payment details or contact our support team.",
     },
     {
-      title: 'Subscription Plans',
+      title: "Subscription Plans",
       content:
-        'Choose a plan that fits your needs. Upgrade, downgrade, or cancel at any time from the subscription settings page in your account.',
+        "Choose a plan that fits your needs. Upgrade, downgrade, or cancel at any time from the subscription settings page in your account.",
     },
     {
-      title: 'Technical Support',
+      title: "Technical Support",
       content:
-        'Our support team is available 24/7 via live chat or email. Check our Help Center for troubleshooting guides and tips.',
+        "Our support team is available 24/7 via live chat or email. Check our Help Center for troubleshooting guides and tips.",
     },
     {
-      title: 'Privacy and Security',
+      title: "Privacy and Security",
       content:
-        'Your data is encrypted and stored securely. We comply with GDPR and other privacy regulations to protect your information.',
+        "Your data is encrypted and stored securely. We comply with GDPR and other privacy regulations to protect your information.",
     },
     {
-      title: 'Feature Requests',
+      title: "Feature Requests",
       content:
-        'Got ideas for new features? Submit your request via the feedback form in the app or reach out to us directly.',
+        "Got ideas for new features? Submit your request via the feedback form in the app or reach out to us directly.",
     },
     {
-      title: 'Refund Policy',
+      title: "Refund Policy",
       content:
         "If you're not satisfied with your purchase, you can request a refund within 14 days. Please review our refund policy for more details.",
     },
     {
-      title: 'Mobile App Support',
+      title: "Mobile App Support",
       content:
-        'Our platform is fully compatible with iOS and Android devices. Download our app from the App Store or Google Play.',
+        "Our platform is fully compatible with iOS and Android devices. Download our app from the App Store or Google Play.",
     },
     {
-      title: 'User Roles and Permissions',
+      title: "User Roles and Permissions",
       content:
-        'Admins can assign roles and permissions to other users. These roles determine the level of access within the platform.',
+        "Admins can assign roles and permissions to other users. These roles determine the level of access within the platform.",
     },
   ];
 
   return (
     <Sheet>
-      <SheetTrigger render={<Button variant="outline" />}>Open Sheet</SheetTrigger>
+      <SheetTrigger render={<Button variant="outline" />}>
+        Open Sheet
+      </SheetTrigger>
       <SheetContent className="gap-2.5 p-0">
         <SheetHeader>
           <SheetTitle>Quick Help</SheetTitle>

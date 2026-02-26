@@ -1,0 +1,43 @@
+import type { Meta, StoryObj } from "@storybook/react";
+import { Skeleton as BaseSkeleton } from "./base";
+import { Skeleton as RadixSkeleton } from "./radix";
+
+const meta = {
+  title: "UI/Skeleton",
+  tags: ["autodocs"],
+  parameters: { layout: "centered" },
+} satisfies Meta;
+
+export default meta;
+
+export const Base: StoryObj = {
+  render: () => (
+    <div className="flex flex-col gap-3 w-64">
+      <BaseSkeleton className="h-4 w-full" />
+      <BaseSkeleton className="h-4 w-3/4" />
+      <BaseSkeleton className="h-4 w-1/2" />
+    </div>
+  ),
+};
+
+export const Radix: StoryObj = {
+  render: () => (
+    <div className="flex flex-col gap-3 w-64">
+      <RadixSkeleton className="h-4 w-full" />
+      <RadixSkeleton className="h-4 w-3/4" />
+      <RadixSkeleton className="h-4 w-1/2" />
+    </div>
+  ),
+};
+
+export const CardSkeleton: StoryObj = {
+  render: () => (
+    <div className="flex items-center gap-4">
+      <RadixSkeleton className="h-12 w-12 rounded-full" />
+      <div className="flex flex-col gap-2">
+        <RadixSkeleton className="h-4 w-[200px]" />
+        <RadixSkeleton className="h-4 w-[160px]" />
+      </div>
+    </div>
+  ),
+};

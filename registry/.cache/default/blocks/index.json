@@ -41,6 +41,22 @@
       "filename": "marketing.hero.json"
     },
     {
+      "cacheKey": "marketing.footer",
+      "primary": "marketing",
+      "secondary": "footer",
+      "title": "Footer",
+      "totalBlocks": 4,
+      "filename": "marketing.footer.json"
+    },
+    {
+      "cacheKey": "marketing.team",
+      "primary": "marketing",
+      "secondary": "team",
+      "title": "Team",
+      "totalBlocks": 1,
+      "filename": "marketing.team.json"
+    },
+    {
       "cacheKey": "marketing.gallery",
       "primary": "marketing",
       "secondary": "gallery",
@@ -105,7 +121,7 @@
       "filename": "application.navigation.json"
     }
   ],
-  "totalCategories": 13,
-  "totalBlocks": 46,
-  "generatedAt": "2026-02-20T10:36:35.748Z"
+  "totalCategories": 15,
+  "totalBlocks": 51,
+  "generatedAt": "2026-02-25T09:56:44.679Z"
 }

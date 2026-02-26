@@ -22,6 +22,7 @@ const dialogContentVariants = cva(
     },
   },
 );
+
 function Dialog({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Root>) {

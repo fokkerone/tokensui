@@ -1,0 +1,29 @@
+import type { Meta, StoryObj } from "@storybook/react";
+import { Item as BaseItem, ItemTitle as BaseItemTitle, ItemDescription as BaseItemDescription } from "./base";
+import { Item as RadixItem, ItemTitle as RadixItemTitle, ItemDescription as RadixItemDescription } from "./radix";
+
+const meta = {
+  title: "UI/Item",
+  tags: ["autodocs"],
+  parameters: { layout: "centered" },
+} satisfies Meta;
+
+export default meta;
+
+export const Base: StoryObj = {
+  render: () => (
+    <BaseItem className="max-w-sm">
+      <BaseItemTitle>Base UI Item</BaseItemTitle>
+      <BaseItemDescription>Description for the item.</BaseItemDescription>
+    </BaseItem>
+  ),
+};
+
+export const Radix: StoryObj = {
+  render: () => (
+    <RadixItem className="max-w-sm">
+      <RadixItemTitle>Radix UI Item</RadixItemTitle>
+      <RadixItemDescription>Description for the item.</RadixItemDescription>
+    </RadixItem>
+  ),
+};
