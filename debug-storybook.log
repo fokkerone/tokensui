@@ -1,0 +1,32 @@
+[10:28:54.196] [INFO] storybook v10.2.11
+[10:28:54.541] [DEBUG] Getting package.json info for /Users/chartier/Documents/Projekte/toui.dev/package.json...
+[10:28:55.813] [DEBUG] Serving static files from [36mpublic[39m at [36m/[39m
+[10:28:55.816] [INFO] Starting...
+[10:28:55.893] [WARN] unable to find package.json for radix-ui
+[10:28:56.121] [DEBUG] Starting preview..
+[10:28:56.124] [WARN] 🚨 Unable to index ./components/blocks/compontent-data.stories.tsx:
+  SyntaxError: Unterminated string constant. (22:55)
+    at constructor (file:///Users/chartier/Documents/Projekte/toui.dev/node_modules/.pnpm/storybook@10.2.11_@testing-library+dom@10.4.1_prettier@3.7.4_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/storybook/dist/_node-chunks/chunk-AXYQOIVF.js:12175:21)
+    at Parser.raise (file:///Users/chartier/Documents/Projekte/toui.dev/node_modules/.pnpm/storybook@10.2.11_@testing-library+dom@10.4.1_prettier@3.7.4_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/storybook/dist/_node-chunks/chunk-AXYQOIVF.js:16355:71)
+    at Parser.jsxReadString (file:///Users/chartier/Documents/Projekte/toui.dev/node_modules/.pnpm/storybook@10.2.11_@testing-library+dom@10.4.1_prettier@3.7.4_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/storybook/dist/_node-chunks/chunk-AXYQOIVF.js:14954:24)
+    at Parser.getTokenFromCode (file:///Users/chartier/Documents/Projekte/toui.dev/node_modules/.pnpm/storybook@10.2.11_@testing-library+dom@10.4.1_prettier@3.7.4_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/storybook/dist/_node-chunks/chunk-AXYQOIVF.js:15120:18)
+    at Parser.getTokenFromCode (file:///Users/chartier/Documents/Projekte/toui.dev/node_modules/.pnpm/storybook@10.2.11_@testing-library+dom@10.4.1_prettier@3.7.4_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/storybook/dist/_node-chunks/chunk-AXYQOIVF.js:18489:15)
+    at Parser.nextToken (file:///Users/chartier/Documents/Projekte/toui.dev/node_modules/.pnpm/storybook@10.2.11_@testing-library+dom@10.4.1_prettier@3.7.4_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/storybook/dist/_node-chunks/chunk-AXYQOIVF.js:15804:14)
+    at Parser.next (file:///Users/chartier/Documents/Projekte/toui.dev/node_modules/.pnpm/storybook@10.2.11_@testing-library+dom@10.4.1_prettier@3.7.4_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/storybook/dist/_node-chunks/chunk-AXYQOIVF.js:15734:203)
+    at Parser.eat (file:///Users/chartier/Documents/Projekte/toui.dev/node_modules/.pnpm/storybook@10.2.11_@testing-library+dom@10.4.1_prettier@3.7.4_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/storybook/dist/_node-chunks/chunk-AXYQOIVF.js:15737:41)
+    at Parser.jsxParseAttribute (file:///Users/chartier/Documents/Projekte/toui.dev/node_modules/.pnpm/storybook@10.2.11_@testing-library+dom@10.4.1_prettier@3.7.4_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/storybook/dist/_node-chunks/chunk-AXYQOIVF.js:15039:335)
+    at Parser.jsxParseOpeningElementAfterName (file:///Users/chartier/Documents/Projekte/toui.dev/node_modules/.pnpm/storybook@10.2.11_@testing-library+dom@10.4.1_prettier@3.7.4_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/storybook/dist/_node-chunks/chunk-AXYQOIVF.js:15048:32)
+[10:28:56.128] [ERROR] Failed to build the preview
+[10:28:56.129] [ERROR] Error: Unable to index ./components/blocks/compontent-data.stories.tsx
+    at _StoryIndexGenerator.getIndexAndStats (file://./node_modules/.pnpm/storybook@10.2.11_@testing-library+dom@10.4.1_prettier@3.7.4_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/storybook/dist/core-server/index.js:6085:15)
+    at async _StoryIndexGenerator.getIndex (file://./node_modules/.pnpm/storybook@10.2.11_@testing-library+dom@10.4.1_prettier@3.7.4_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/storybook/dist/core-server/index.js:6074:13)
+    at async getOptimizeDeps (file://./node_modules/.pnpm/@storybook+builder-vite@10.2.11_esbuild@0.25.12_rollup@4.59.0_storybook@10.2.11_@testin_28123af88d68983a3d67dc006ec311dc/node_modules/@storybook/builder-vite/dist/index.js:1862:15)
+    at async createViteServer (file://./node_modules/.pnpm/@storybook+builder-vite@10.2.11_esbuild@0.25.12_rollup@4.59.0_storybook@10.2.11_@testin_28123af88d68983a3d67dc006ec311dc/node_modules/@storybook/builder-vite/dist/index.js:1888:19)
+    at async Module.start (file://./node_modules/.pnpm/@storybook+builder-vite@10.2.11_esbuild@0.25.12_rollup@4.59.0_storybook@10.2.11_@testin_28123af88d68983a3d67dc006ec311dc/node_modules/@storybook/builder-vite/dist/index.js:1923:17)
+    at async storybookDevServer (file://./node_modules/.pnpm/storybook@10.2.11_@testing-library+dom@10.4.1_prettier@3.7.4_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/storybook/dist/core-server/index.js:7241:83)
+    at async buildOrThrow (file://./node_modules/.pnpm/storybook@10.2.11_@testing-library+dom@10.4.1_prettier@3.7.4_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/storybook/dist/core-server/index.js:4504:12)
+    at async buildDevStandalone (file://./node_modules/.pnpm/storybook@10.2.11_@testing-library+dom@10.4.1_prettier@3.7.4_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/storybook/dist/core-server/index.js:7611:66)
+    at async withTelemetry (file://./node_modules/.pnpm/storybook@10.2.11_@testing-library+dom@10.4.1_prettier@3.7.4_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/storybook/dist/_node-chunks/chunk-GEQXL5UM.js:218:12)
+    at async dev (file://./node_modules/.pnpm/storybook@10.2.11_@testing-library+dom@10.4.1_prettier@3.7.4_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/storybook/dist/bin/core.js:2734:3)
+[10:28:56.130] [WARN] Broken build, fix the error above.
+You may need to refresh the browser.

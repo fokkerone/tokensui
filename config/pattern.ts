@@ -36,7 +36,8 @@ export interface PatternConfig {
 
 export const patternConfig: PatternConfig = {
   seo: {
-    title: "UI Patterns – Real-World Examples with Token UI Components & Blocks",
+    title:
+      "UI Patterns – Real-World Examples with Token UI Components & Blocks",
     description:
       "Discover ready-to-use UI patterns: dashboard layouts, forms, navigation, and more. Real-world examples built with Token UI Components and Blocks.",
     keywords: [
@@ -739,7 +740,8 @@ export const patternConfig: PatternConfig = {
       cache: { base: ["cookielaw"] },
       published: true,
       new: true,
-      tags: ["Overlay", "Feedback"],
+      iframe: true,
+      tags: ["Overlay", "Feedback", "Form", "cookie"],
     },
     // --- Animation & Effects ---
     {

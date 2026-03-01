@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { BlockItem } from "@/config/types";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/registry/default/ui/badge/base";
 
 interface BlockThumbnailProps {
   block: BlockItem;
@@ -52,7 +52,7 @@ export function BlockThumbnail({
             <div className="flex gap-1 shrink-0">
               {block.new && (
                 <Badge
-                  variant="default"
+                  variant="primary"
                   className="text-[10px] px-1.5 py-0 bg-green-500 hover:bg-green-500"
                 >
                   New

@@ -1,9 +1,9 @@
 import { ArrowUpRightIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
-import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/registry/default/ui/badge/base";
+import { Input } from "@/registry/default/ui/input/base";
+import { Card, CardContent } from "@/registry/default/ui/card/base";
 
 export type BlogData = {
   img: string;

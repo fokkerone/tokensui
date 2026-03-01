@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/registry/default/ui/badge/base";
 import { Button } from "@/registry/default/ui/button/base";
 import { cn } from "@/registry/default/lib/utils";
 import { ArrowRight } from "lucide-react";
@@ -75,22 +75,14 @@ export function PatternOverviewGrid({
                       variant="outline"
                       className={cn(
                         "text-xs",
-                        activeTag === tag &&
-                          "border-primary/50 bg-primary/5",
+                        activeTag === tag && "border-primary/50 bg-primary/5",
                       )}
                     >
                       {tag}
                     </Badge>
                   ))}
                 </div>
-                {comp.isNew && (
-                  <Badge
-                    variant="default"
-                    className="text-xs bg-green-500 hover:bg-green-500 shrink-0"
-                  >
-                    New
-                  </Badge>
-                )}
+                {comp.isNew && <Badge variant="success">New</Badge>}
               </div>
 
               <h3 className="font-semibold text-lg mb-1 group-hover:text-primary transition-colors">

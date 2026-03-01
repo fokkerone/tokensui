@@ -4,6 +4,7 @@ import {
   defineNestedType,
   makeSource,
 } from "contentlayer2/source-files";
+
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
@@ -17,6 +18,7 @@ const computedFields = {
     type: "string",
     resolve: (doc) => `/${doc._raw.flattenedPath.replace(/\(.*?\)\//g, "")}`, // Removes any folder wrapped in parentheses
   },
+
   slugAsParams: {
     type: "string",
     resolve: (doc) =>
@@ -116,6 +118,7 @@ export const Block = defineDocumentType(() => ({
       type: "string",
       required: true,
     },
+
     description: {
       type: "string",
       required: true,
@@ -124,6 +127,19 @@ export const Block = defineDocumentType(() => ({
       type: "boolean",
       default: true,
     },
+    access: {
+      type: "string",
+      default: "free",
+    },
+    created: {
+      type: "date",
+      required: false,
+    },
+    updated: {
+      type: "date",
+      required: false,
+    },
+
     toc: {
       type: "boolean",
       default: true,
@@ -140,6 +156,7 @@ export const Block = defineDocumentType(() => ({
 
 export default makeSource({
   contentDirPath: "./content",
+  contentDirExclude: [".obsidian"],
   documentTypes: [Doc, Block],
   mdx: {
     remarkPlugins: [remarkGfm, codeImport],

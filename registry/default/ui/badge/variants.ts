@@ -28,11 +28,11 @@ export const badgeVariants = cva(
         true: "opacity-50 pointer-events-none",
       },
       size: {
-        xs: "h-sem-sm px-1.5 min-w-5 gap-1 text-[0.6875rem] leading-3 [&_svg]:size-3",
-        sm: "h-sem-sm px-1.5 min-w-5 gap-1 text-[0.6875rem] leading-3 [&_svg]:size-3",
-        md: "sem-h-md px-3 min-w-6 gap-1.5 text-xs [&_svg]:size-3.5 ",
-        lg: "sem-h-lg px-3 min-w-7 gap-1.5 text-xs [&_svg]:size-3.5",
-        xl: "sem-h-xl px-5 min-w-8 gap-2 text-sm [&_svg]:size-4",
+        xs: "h-sem-sm px-1.5 min-w-5 text-[0.6875rem] leading-3 [&_svg]:size-3",
+        sm: "h-sem-sm px-1.5 min-w-5  text-[0.6875rem] leading-3 [&_svg]:size-3",
+        md: "sem-h-md px-3 min-w-6 text-xs [&_svg]:size-3.5 ",
+        lg: "sem-h-lg px-3 min-w-7 text-xs [&_svg]:size-3.5",
+        xl: "sem-h-xl px-5 min-w-8 text-sm [&_svg]:size-4",
       },
       shape: {
         square: "rounded-none",
