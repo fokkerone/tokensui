@@ -3,15 +3,15 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { CategoryCardData } from "@/lib/blocks";
-import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
+import { Badge } from "@/registry/default/ui/badge/base";
+import { Input } from "@/registry/default/ui/input/base";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
+} from "@/registry/default/ui/select/base";
 import { ArrowRight, Search } from "lucide-react";
 
 interface BlocksCategoryOverviewProps {
@@ -25,7 +25,8 @@ export function BlocksCategoryOverview({
   initialPrimaryFilter = "all",
   showHeader = true,
 }: BlocksCategoryOverviewProps) {
-  const [primaryFilter, setPrimaryFilter] = useState<string>(initialPrimaryFilter);
+  const [primaryFilter, setPrimaryFilter] =
+    useState<string>(initialPrimaryFilter);
   const [secondaryFilter, setSecondaryFilter] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
 
@@ -37,17 +38,27 @@ export function BlocksCategoryOverview({
 
   // Get secondary categories based on selected primary
   const secondaryCategories = useMemo(() => {
-    const filtered = primaryFilter === "all"
-      ? categories
-      : categories.filter((c) => c.primaryTitle === primaryFilter);
+    const filtered =
+      primaryFilter === "all"
+        ? categories
+        : categories.filter((c) => c.primaryTitle === primaryFilter);
     const unique = Array.from(new Set(filtered.map((c) => c.secondaryTitle)));
     return unique.sort();
   }, [categories, primaryFilter]);
 
   // Reset secondary filter when primary changes
-  const handlePrimaryChange = (value: string) => {
-    setPrimaryFilter(value);
-    setSecondaryFilter("all");
+  const handlePrimaryChange = (value: string | null) => {
+    if (value !== null) {
+      setPrimaryFilter(value);
+      setSecondaryFilter("all");
+    }
+  };
+
+  // Handle secondary filter change with null check
+  const handleSecondaryChange = (value: string | null) => {
+    if (value !== null) {
+      setSecondaryFilter(value);
+    }
   };
 
   // Filter categories based on all filters
@@ -58,14 +69,21 @@ export function BlocksCategoryOverview({
         return false;
       }
       // Secondary filter
-      if (secondaryFilter !== "all" && category.secondaryTitle !== secondaryFilter) {
+      if (
+        secondaryFilter !== "all" &&
+        category.secondaryTitle !== secondaryFilter
+      ) {
         return false;
       }
       // Search filter
       if (searchQuery) {
         const query = searchQuery.toLowerCase();
-        const matchesTitle = category.secondaryTitle.toLowerCase().includes(query);
-        const matchesPrimary = category.primaryTitle.toLowerCase().includes(query);
+        const matchesTitle = category.secondaryTitle
+          .toLowerCase()
+          .includes(query);
+        const matchesPrimary = category.primaryTitle
+          .toLowerCase()
+          .includes(query);
         if (!matchesTitle && !matchesPrimary) {
           return false;
         }
@@ -80,7 +98,8 @@ export function BlocksCategoryOverview({
         <div className="space-y-2">
           <h1 className="text-3xl font-bold">Blocks</h1>
           <p className="text-muted-foreground max-w-2xl">
-            Browse our collection of pre-built blocks and components ready to use in your projects.
+            Browse our collection of pre-built blocks and components ready to
+            use in your projects.
           </p>
         </div>
       )}
@@ -100,7 +119,7 @@ export function BlocksCategoryOverview({
 
         {/* Primary Category Filter */}
         <Select value={primaryFilter} onValueChange={handlePrimaryChange}>
-          <SelectTrigger className="w-full sm:w-[180px]">
+          <SelectTrigger className="w-full sm:w-45">
             <SelectValue placeholder="Category" />
           </SelectTrigger>
           <SelectContent>
@@ -114,8 +133,8 @@ export function BlocksCategoryOverview({
         </Select>
 
         {/* Secondary Category Filter */}
-        <Select value={secondaryFilter} onValueChange={setSecondaryFilter}>
-          <SelectTrigger className="w-full sm:w-[180px]">
+        <Select value={secondaryFilter} onValueChange={handleSecondaryChange}>
+          <SelectTrigger className="w-full sm:w-45">
             <SelectValue placeholder="Subcategory" />
           </SelectTrigger>
           <SelectContent>
@@ -131,7 +150,8 @@ export function BlocksCategoryOverview({
 
       {/* Results count */}
       <p className="text-sm text-muted-foreground">
-        {filteredCategories.length} {filteredCategories.length === 1 ? "category" : "categories"} found
+        {filteredCategories.length}{" "}
+        {filteredCategories.length === 1 ? "category" : "categories"} found
       </p>
 
       {/* Cards Grid */}
@@ -147,11 +167,7 @@ export function BlocksCategoryOverview({
                 <Badge variant="secondary" className="text-xs">
                   {category.primaryTitle}
                 </Badge>
-                {category.isNew && (
-                  <Badge variant="default" className="text-xs bg-green-500 hover:bg-green-500">
-                    New
-                  </Badge>
-                )}
+                {category.isNew && <Badge variant="success">New</Badge>}
               </div>
 
               <h3 className="font-semibold text-lg mb-1 group-hover:text-primary transition-colors">
@@ -159,7 +175,8 @@ export function BlocksCategoryOverview({
               </h3>
 
               <p className="text-sm text-muted-foreground mb-4">
-                {category.blockCount} {category.blockCount === 1 ? "Block" : "Blocks"}
+                {category.blockCount}{" "}
+                {category.blockCount === 1 ? "Block" : "Blocks"}
               </p>
 
               <div className="flex items-center text-sm text-muted-foreground group-hover:text-primary transition-colors">
@@ -174,7 +191,9 @@ export function BlocksCategoryOverview({
       {/* Empty state */}
       {filteredCategories.length === 0 && (
         <div className="text-center py-12">
-          <p className="text-muted-foreground">No categories match your filters.</p>
+          <p className="text-muted-foreground">
+            No categories match your filters.
+          </p>
           <button
             onClick={() => {
               setPrimaryFilter("all");

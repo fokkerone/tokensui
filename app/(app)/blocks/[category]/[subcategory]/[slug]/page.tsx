@@ -19,6 +19,7 @@ import {
 import { BlockNavigation } from "@/components/block-navigation";
 import { BlocksNavMobileToggle } from "@/components/blocks-nav-mobile-toggle";
 import { BlocksNavToggle } from "@/components/blocks-nav-toggle";
+import { ComponentData } from "@/components/blocks/component-data";
 import { allBlocks } from "@/.contentlayer/generated";
 import { ServerMdx } from "@/components/server/server-mdx";
 import { BlockDetailClient } from "./block-detail-client";
@@ -178,11 +179,13 @@ export default async function SingleBlockPage({ params }: PageProps) {
         allCategories={allCategories}
         level="block"
       />
-      {/* Block Preview - Direct Render (no iframe) */}
+
       <div>
         <BlockDetailClient block={block} blockUrl={blockUrl} />
       </div>
-      {/* MDX Content (if exists) */}
+
+      {/* <pre>{JSON.stringify(blockDoc, null, 2)}</pre> */}
+
       {blockDoc && (
         <div className="py-8 border-t mt-8 flex gap-8">
           <div className="mb-4 text-sm text-muted-foreground flex-wrap w-1/6">
@@ -199,47 +202,22 @@ export default async function SingleBlockPage({ params }: PageProps) {
               className="mb-4 rounded hidden dark:block"
             />
 
-            <div className="rounded-md dark:bg-neutral-600 p-4">
-              <h3 className="mb-3 text-sm font-medium">Component Data</h3>
-              <ul className="space-y-2 text-sm">
-                <li className="flex items-center gap-1">
-                  <span className="font-medium text-muted-foreground">
-                    Name:
-                  </span>
-                  <span>{blockDoc.title}</span>
-                </li>
-                <li className="flex items-center gap-1">
-                  <span className="font-medium text-muted-foreground">
-                    Access:
-                  </span>
-                  <span>pro</span>
-                </li>
-                <li className="flex items-center gap-1">
-                  <span className="font-medium text-muted-foreground">
-                    Created:
-                  </span>
-                  <span>Oct 1, 2025</span>
-                </li>
-                <li className="flex items-center gap-1">
-                  <span className="font-medium text-muted-foreground">
-                    Type:
-                  </span>
-                  <span>block</span>
-                </li>
-                <li className="flex items-center gap-1">
-                  <span className="font-medium text-muted-foreground">
-                    Release:
-                  </span>
-                  <span>Oct 2025</span>
-                </li>
-              </ul>
+            <ComponentData
+              title={blockDoc.title}
+              access={blockDoc.access}
+              created={blockDoc.created || "N/A"}
+              updated={blockDoc.updated || "N/A"}
+              type={blockDoc.type || "N/A"}
+            />
+
+            <div className="mt-4 flex flex-wrap gap-1">
+              {blockDoc.tags &&
+                blockDoc.tags.map((tag) => (
+                  <Badge key={tag} className="" variant="secondary">
+                    {tag}
+                  </Badge>
+                ))}
             </div>
-            {blockDoc.tags &&
-              blockDoc.tags.map((tag) => (
-                <Badge key={tag} className="mr-2 ">
-                  {tag}
-                </Badge>
-              ))}
           </div>
           <div className="w-px mx-4 flex-3/4">
             <ServerMdx code={blockDoc.body.code} />

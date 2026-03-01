@@ -13,7 +13,7 @@ import {
   BreadcrumbList,
   BreadcrumbSeparator,
 } from "@/registry/default/ui/breadcrumb";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/registry/default/ui/badge/base";
 import { PatternExamplesGrid } from "@/components/pattern-examples-grid";
 
 interface PageProps {
@@ -86,7 +86,7 @@ export default async function PatternDetailPage({ params }: PageProps) {
           <h1 className="text-2xl font-bold">{comp.title} Pattern</h1>
           {comp.new && (
             <Badge
-              variant="default"
+              variant="primary"
               className="text-xs bg-green-500 hover:bg-green-500"
             >
               New
