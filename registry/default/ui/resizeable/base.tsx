@@ -14,7 +14,7 @@ function ResizablePanelGroup({
     <ResizablePrimitive.PanelGroup
       data-slot="resizable-panel-group"
       className={cn(
-        "flex h-full w-full aria-[orientation=vertical]:flex-col",
+        "flex min-h-full w-full aria-[orientation=vertical]:flex-col",
         className,
       )}
       {...props}

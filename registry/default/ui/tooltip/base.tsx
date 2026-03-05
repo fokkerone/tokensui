@@ -1,42 +1,58 @@
-import * as React from 'react';
-import { Tooltip as TooltipPrimitive } from '@base-ui/react';
-import { cva, type VariantProps } from 'class-variance-authority';
-import { cn } from '@/lib/utils';
+import * as React from "react";
+import { Tooltip as TooltipPrimitive } from "@base-ui/react";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "@/lib/utils";
 
-function TooltipProvider({ delay = 0, ...props }: React.ComponentProps<typeof TooltipPrimitive.Provider>) {
-  return <TooltipPrimitive.Provider data-slot="tooltip-provider" delay={delay} {...props} />;
+function TooltipProvider({
+  delay = 0,
+  ...props
+}: React.ComponentProps<typeof TooltipPrimitive.Provider>) {
+  return (
+    <TooltipPrimitive.Provider
+      data-slot="tooltip-provider"
+      delay={delay}
+      {...props}
+    />
+  );
 }
 
-function Tooltip({ ...props }: React.ComponentProps<typeof TooltipPrimitive.Root>) {
+function Tooltip({
+  ...props
+}: React.ComponentProps<typeof TooltipPrimitive.Root>) {
   return <TooltipPrimitive.Root data-slot="tooltip" {...props} />;
 }
 
-function TooltipTrigger({ ...props }: React.ComponentProps<typeof TooltipPrimitive.Trigger>) {
+function TooltipTrigger({
+  ...props
+}: React.ComponentProps<typeof TooltipPrimitive.Trigger>) {
   return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />;
 }
 
 const tooltipVariants = cva(
-  'z-55 animate-in fade-in-0 zoom-in-95 data-[closed]:animate-out data-[closed]:fade-out-0 data-[closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 w-fit origin-(--radix-tooltip-content-transform-origin) rounded-md px-3 py-1.5 text-xs text-balance',
+  "z-55 animate-in fade-in-0 zoom-in-95 data-[closed]:animate-out data-[closed]:fade-out-0 data-[closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 w-fit origin-(--radix-tooltip-content-transform-origin) rounded-md px-3 py-1.5 text-xs text-balance",
   {
     variants: {
       variant: {
         default:
-          'dark:border dark:border-border bg-zinc-950 text-white dark:bg-zinc-300 dark:text-black shadow-md shadow-black/5',
-        light: 'border border-border bg-background text-foreground shadow-md shadow-black/5',
+          "dark:border dark:border-border bg-zinc-950 text-white dark:bg-zinc-300 dark:text-black shadow-md shadow-black/5",
+        light:
+          "border border-border bg-background text-foreground shadow-md shadow-black/5",
       },
     },
     defaultVariants: {
-      variant: 'default',
+      variant: "default",
     },
   },
 );
 
 export interface TooltipContentProps
-  extends React.ComponentProps<typeof TooltipPrimitive.Popup>, VariantProps<typeof tooltipVariants> {
-  sideOffset?: TooltipPrimitive.Positioner.Props['sideOffset'];
-  side?: TooltipPrimitive.Positioner.Props['side'];
-  align?: TooltipPrimitive.Positioner.Props['align'];
-  alignOffset?: TooltipPrimitive.Positioner.Props['alignOffset'];
+  extends
+    React.ComponentProps<typeof TooltipPrimitive.Popup>,
+    VariantProps<typeof tooltipVariants> {
+  sideOffset?: TooltipPrimitive.Positioner.Props["sideOffset"];
+  side?: TooltipPrimitive.Positioner.Props["side"];
+  align?: TooltipPrimitive.Positioner.Props["align"];
+  alignOffset?: TooltipPrimitive.Positioner.Props["alignOffset"];
   showArrow?: boolean;
 }
 
@@ -59,7 +75,7 @@ function TooltipContent({
         side={side}
         align={align}
         alignOffset={alignOffset}
-        className="z-50"
+        className="z-500"
       >
         <TooltipPrimitive.Popup
           data-slot="tooltip-content"
@@ -74,39 +90,41 @@ function TooltipContent({
   );
 }
 
-const tooltipArrowBackgroundVariants = cva('', {
+const tooltipArrowBackgroundVariants = cva("", {
   variants: {
     variant: {
-      default: 'fill-zinc-950 dark:fill-zinc-300',
-      light: 'fill-background',
+      default: "fill-zinc-950 dark:fill-zinc-300",
+      light: "fill-background",
     },
   },
   defaultVariants: {
-    variant: 'default',
+    variant: "default",
   },
 });
 
-const tooltipArrowStrokeVariants = cva('', {
+const tooltipArrowStrokeVariants = cva("", {
   variants: {
     variant: {
-      default: '',
-      light: 'stroke-background stroke-border',
+      default: "",
+      light: "stroke-background stroke-border",
     },
   },
   defaultVariants: {
-    variant: 'default',
+    variant: "default",
   },
 });
 
 export interface TooltipArrowProps
-  extends React.ComponentProps<typeof TooltipPrimitive.Arrow>, VariantProps<typeof tooltipArrowBackgroundVariants> {}
+  extends
+    React.ComponentProps<typeof TooltipPrimitive.Arrow>,
+    VariantProps<typeof tooltipArrowBackgroundVariants> {}
 
 function TooltipArrow({ className, variant, ...props }: TooltipArrowProps) {
   return (
     <TooltipPrimitive.Arrow
       data-slot="tooltip-arrow"
       className={cn(
-        'z-50 data-[side=bottom]:top-[-8px] data-[side=left]:right-[-13px] data-[side=left]:rotate-90 data-[side=right]:left-[-13px] data-[side=right]:-rotate-90 data-[side=top]:bottom-[-8px] data-[side=top]:rotate-180',
+        "z-50 data-[side=bottom]:top-[-8px] data-[side=left]:right-[-13px] data-[side=left]:rotate-90 data-[side=right]:left-[-13px] data-[side=right]:-rotate-90 data-[side=top]:bottom-[-8px] data-[side=top]:rotate-180",
         className,
       )}
       {...props}
@@ -125,4 +143,11 @@ function TooltipArrow({ className, variant, ...props }: TooltipArrowProps) {
   );
 }
 
-export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider, TooltipArrow, tooltipVariants };
+export {
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+  TooltipProvider,
+  TooltipArrow,
+  tooltipVariants,
+};
