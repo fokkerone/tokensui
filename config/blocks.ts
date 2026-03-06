@@ -816,6 +816,15 @@ export const blocksConfig: BlocksConfig = [
             paid: true,
             iframe: true,
           },
+
+          {
+            slug: "shell05",
+            previewHeight: 800,
+            published: true,
+            new: false,
+            paid: true,
+            iframe: true,
+          },
         ],
       },
 
@@ -837,6 +846,14 @@ export const blocksConfig: BlocksConfig = [
             slug: "navbar02",
             previewHeight: 400,
             published: true,
+            new: false,
+            paid: false,
+          },
+          {
+            slug: "navbar03",
+            previewHeight: 800,
+            published: true,
+            iframe: true,
             new: false,
             paid: false,
           },

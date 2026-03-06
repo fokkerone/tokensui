@@ -613,6 +613,13 @@ export const sitemapConfig: SitemapConfig = {
           description:
             "Application menu bar with nested menus, keyboard shortcuts, and cross-platform behavior.",
         },
+
+        {
+          title: "Navbar",
+          href: "/docs/navbar",
+          description:
+            "Fixed navigation bar with support for branding, links, usermenu",
+        },
         {
           title: "Navigation Menu",
           href: "/docs/navigation-menu",

@@ -602,6 +602,17 @@ export const patternConfig: PatternConfig = {
       tags: ["Overlay", "Navigation"],
     },
     {
+      slug: "navbar",
+      title: "Navbar",
+      description:
+        "Navbar patterns: navigation bars, menu items, and responsive headers.",
+      cache: { base: ["navbar"], radix: ["navbar-radix"] },
+      published: true,
+      iframe: true,
+      new: true,
+      tags: ["Overlay", "Navigation"],
+    },
+    {
       slug: "context-menu",
       title: "Context Menu",
       description:
@@ -681,7 +692,7 @@ export const patternConfig: PatternConfig = {
       new: true,
       tags: ["Layout"],
     },
-    // --- Feedback ---
+
     {
       slug: "meter",
       title: "Meter",

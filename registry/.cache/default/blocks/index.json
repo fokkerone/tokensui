@@ -109,7 +109,7 @@
       "primary": "application",
       "secondary": "shell",
       "title": "App-Shell",
-      "totalBlocks": 3,
+      "totalBlocks": 4,
       "filename": "application.shell.json"
     },
     {
@@ -117,11 +117,11 @@
       "primary": "application",
       "secondary": "navigation",
       "title": "Navigation",
-      "totalBlocks": 2,
+      "totalBlocks": 3,
       "filename": "application.navigation.json"
     }
   ],
   "totalCategories": 15,
-  "totalBlocks": 51,
-  "generatedAt": "2026-02-27T08:38:18.186Z"
+  "totalBlocks": 53,
+  "generatedAt": "2026-03-05T12:42:22.020Z"
 }

@@ -119,7 +119,7 @@ const Footerlinks = [
 
 export default function FooterSection() {
   return (
-    <footer className="border-b bg-white pt-12 dark:bg-transparent">
+    <footer className="border-b pt-12 dark:bg-transparent">
       <div className="mx-auto max-w-8xl px-6">
         <div className="grid gap-4 md:grid-cols-5">
           <div className="md:col-span-2">
