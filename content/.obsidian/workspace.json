@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "blocks/charts/area-charts/area-chart-1.mdx",
+                "file": "blocks/ecommerce/pages/product-page-001.mdx",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "area-chart-1"
+              "title": "product-page-001"
             }
           }
         ]
@@ -78,7 +78,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300.5
   },
   "right": {
     "id": "5d5704dd7f250895",
@@ -183,6 +183,8 @@
   },
   "active": "271d6829762e0a5a",
   "lastOpenFiles": [
+    "blocks/cards/statistic-cards/statistic-card-7.mdx",
+    "blocks/charts/area-charts/area-chart-1.mdx",
     "docs/(components)/navbar/radix.mdx",
     "docs/(components)/navbar/__radix.mdx",
     "docs/(components)/navbar/index.mdx",
@@ -192,8 +194,6 @@
     "docs/(components)/navigation-menu copy",
     "blocks/marketing/footer/footer01.mdx",
     "blocks/marketing/footer/product-page-001.mdx",
-    "blocks/marketing/footer",
-    "blocks/ecommerce/pages/product-page-001.mdx",
     "2025-12-01.md",
     "Untitled 1.canvas",
     "2026-02-27.md",

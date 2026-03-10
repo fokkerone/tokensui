@@ -6,6 +6,24 @@ const blocksConfigPath = path.resolve('./config/blocks.ts');
 const thumbnailBasePath = path.resolve('./public/blocks/thumbnails');
 const baseUrl = process.env.BASE_URL || 'http://localhost:3333';
 
+// CSS injected on every page to hide non-block UI elements
+const HIDE_UI_CSS = `
+  /* Next.js dev toolbar */
+  nextjs-portal { display: none !important; }
+  /* Vercel preview toolbar */
+  vercel-toolbar { display: none !important; }
+  /* Site header / navigation */
+  [vaul-drawer-wrapper] header { display: none !important; }
+  /* Site footer */
+  [vaul-drawer-wrapper] footer { display: none !important; }
+  /* Cookie consent */
+  [data-cookie-consent] { display: none !important; }
+  /* PageScrollTop fixed button */
+  .fixed.bottom-10 { display: none !important; }
+  /* BlocksSuggestion */
+  [data-blocks-suggestion] { display: none !important; }
+`;
+
 async function ensureDir(dir) {
   await fs.mkdir(dir, { recursive: true });
 }
@@ -15,7 +33,7 @@ async function dismissCookieBanner(page) {
     const acceptButton = await page.locator('button:has-text("Accept")').first();
     if (await acceptButton.isVisible({ timeout: 1000 })) {
       await acceptButton.click();
-      await page.waitForTimeout(1000);
+      await page.waitForTimeout(500);
     }
   } catch {
     // Cookie banner not found or already dismissed
@@ -38,16 +56,12 @@ async function loadBlocksConfig() {
 
 function getAllBlocks(config) {
   const blocks = [];
-
   for (const primary of config) {
     if (!primary.published) continue;
-
     for (const secondary of primary.sub || []) {
       if (!secondary.published) continue;
-
       for (const block of secondary.blocks || []) {
         if (!block.published) continue;
-
         blocks.push({
           primarySlug: primary.slug,
           secondarySlug: secondary.slug,
@@ -57,8 +71,46 @@ function getAllBlocks(config) {
       }
     }
   }
-
   return blocks;
+}
+
+async function captureBlock(context, url, outputPath) {
+  let page = null;
+  try {
+    page = await context.newPage();
+
+    const response = await page.goto(url, {
+      waitUntil: 'networkidle',
+      timeout: 30000,
+    });
+
+    if (!response || !response.ok()) {
+      throw new Error(`Failed to load page: ${response?.status() || 'no response'}`);
+    }
+
+    await page.waitForSelector('[data-panel]', { timeout: 10000 });
+    await page.waitForTimeout(1500);
+
+    await dismissCookieBanner(page);
+
+    // Inject CSS to hide non-block UI
+    await page.addStyleTag({ content: HIDE_UI_CSS });
+    await page.waitForTimeout(200);
+
+    const panelElement = await page.$('[data-panel]');
+    if (!panelElement) {
+      throw new Error('Could not find [data-panel] element');
+    }
+
+    await panelElement.screenshot({ path: outputPath, type: 'png' });
+
+    const stats = await fs.stat(outputPath);
+    return stats.size;
+  } finally {
+    if (page) {
+      try { await page.close(); } catch { /* ignore */ }
+    }
+  }
 }
 
 async function generateThumbnails() {
@@ -67,7 +119,6 @@ async function generateThumbnails() {
   console.log(`🌐 Base URL: ${baseUrl}`);
   console.log('');
 
-  // Load config
   const blocksConfig = await loadBlocksConfig();
   const blocks = getAllBlocks(blocksConfig);
   console.log(`📦 Found ${blocks.length} published blocks`);
@@ -78,104 +129,76 @@ async function generateThumbnails() {
     return;
   }
 
-  // Launch browser
-  console.log('🌐 Launching browser...');
   const browser = await chromium.launch({ headless: true });
-  const context = await browser.newContext({
+
+  // Light context — force light color scheme regardless of system preference
+  const lightContext = await browser.newContext({
     viewport: { width: 1280, height: 800 },
     deviceScaleFactor: 1,
+    colorScheme: 'light',
+  });
+  await lightContext.addInitScript(() => {
+    localStorage.setItem('theme', 'light');
+  });
+
+  // Dark context — force dark color scheme + set localStorage before page load
+  const darkContext = await browser.newContext({
+    viewport: { width: 1280, height: 800 },
+    deviceScaleFactor: 1,
+    colorScheme: 'dark',
+  });
+  await darkContext.addInitScript(() => {
+    localStorage.setItem('theme', 'dark');
   });
 
   let successCount = 0;
   let errorCount = 0;
 
+  // === PASS 1: LIGHT MODE ===
+  console.log('☀️  Pass 1/2 — Light mode screenshots');
+  console.log('');
+
   for (const block of blocks) {
     const url = `${baseUrl}/blocks/${block.primarySlug}/${block.secondarySlug}/${block.blockSlug}`;
     const outputDir = path.join(thumbnailBasePath, block.primarySlug, block.secondarySlug);
-    const outputPathLight = path.join(outputDir, `${block.blockSlug}.png`);
-    const outputPathDark = path.join(outputDir, `${block.blockSlug}-dark.png`);
+    const outputPath = path.join(outputDir, `${block.blockSlug}.png`);
 
-    console.log(`📸 Processing: ${block.primarySlug}/${block.secondarySlug}/${block.blockSlug}`);
-    console.log(`   URL: ${url}`);
-
-    let page = null;
+    console.log(`📸 ${block.primarySlug}/${block.secondarySlug}/${block.blockSlug}`);
     try {
       await ensureDir(outputDir);
-
-      page = await context.newPage();
-
-      // Navigate to the preview page
-      const response = await page.goto(url, {
-        waitUntil: 'networkidle',
-        timeout: 30000
-      });
-
-      if (!response || !response.ok()) {
-        throw new Error(`Failed to load page: ${response?.status() || 'no response'}`);
-      }
-
-      // Wait for the panel element to appear
-      await page.waitForSelector('[data-panel]', { timeout: 10000 });
-
-      // Wait for content to render
-      await page.waitForTimeout(1500);
-
-      // === LIGHT MODE SCREENSHOT ===
-      // Dismiss cookie banner and wait
-      await dismissCookieBanner(page);
-
-      const panelElement = await page.$('[data-panel]');
-      if (!panelElement) {
-        throw new Error('Could not find [data-panel] element');
-      }
-
-      await panelElement.screenshot({
-        path: outputPathLight,
-        type: 'png',
-      });
-
-      const statsLight = await fs.stat(outputPathLight);
-      console.log(`   ✓ Light: ${statsLight.size} bytes`);
-
-      // === DARK MODE SCREENSHOT ===
-      // Add "dark" class to html element
-      await page.evaluate(() => {
-        globalThis.document.documentElement.classList.add('dark');
-      });
-
-      // Wait for theme transition
-      await page.waitForTimeout(500);
-
-      // Dismiss cookie banner again (may reappear after theme change)
-      await dismissCookieBanner(page);
-
-      const panelElementDark = await page.$('[data-panel]');
-      if (panelElementDark) {
-        await panelElementDark.screenshot({
-          path: outputPathDark,
-          type: 'png',
-        });
-
-        const statsDark = await fs.stat(outputPathDark);
-        console.log(`   ✓ Dark:  ${statsDark.size} bytes`);
-      }
-
+      const size = await captureBlock(lightContext, url, outputPath);
+      console.log(`   ✓ Light: ${size} bytes`);
       successCount++;
     } catch (error) {
       errorCount++;
       console.error(`   ✗ Error: ${error.message}`);
-    } finally {
-      // Always close the page to prevent resource leaks
-      if (page) {
-        try {
-          await page.close();
-        } catch {
-          // Page might already be closed
-        }
-      }
     }
   }
 
+  // === PASS 2: DARK MODE ===
+  console.log('');
+  console.log('🌙  Pass 2/2 — Dark mode screenshots');
+  console.log('');
+
+  for (const block of blocks) {
+    const url = `${baseUrl}/blocks/${block.primarySlug}/${block.secondarySlug}/${block.blockSlug}`;
+    const outputDir = path.join(thumbnailBasePath, block.primarySlug, block.secondarySlug);
+    const outputPath = path.join(outputDir, `${block.blockSlug}-dark.png`);
+
+    console.log(`📸 ${block.primarySlug}/${block.secondarySlug}/${block.blockSlug}`);
+    try {
+      await ensureDir(outputDir);
+      const size = await captureBlock(darkContext, url, outputPath);
+      console.log(`   ✓ Dark:  ${size} bytes`);
+      successCount++;
+    } catch (error) {
+      errorCount++;
+      console.error(`   ✗ Error: ${error.message}`);
+    }
+  }
+
+  await lightContext.close();
+  await darkContext.close();
   await browser.close();
 
   console.log('');

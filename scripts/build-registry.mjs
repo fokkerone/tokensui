@@ -136,6 +136,19 @@ async function buildRegistry() {
           } else {
             name = parts[parts.length - 1];
           }
+        } else if (type === "registry:component" && parts.length >= 2) {
+          // Für Komponenten-Beispiele: {folder}-base-{file} für nicht-Radix-Ordner
+          // z.B. tree/default → tree-base-default
+          //      tree-radix/default → tree-radix-default (kein "base")
+          const filteredParts =
+            parts[parts.length - 1] === "index" ? parts.slice(0, -1) : parts;
+          const folderName = filteredParts[0];
+          const isRadix = folderName.endsWith("-radix");
+          if (isRadix) {
+            name = filteredParts.join("-");
+          } else {
+            name = `${folderName}-base-${filteredParts.slice(1).join("-")}`;
+          }
         } else {
           // Entferne "index" am Ende, wenn vorhanden
           const filteredParts =
@@ -428,7 +441,8 @@ async function buildRegistry() {
   await fs.writeFile(OUTPUT_FILE, JSON.stringify(registryData, null, 2));
   console.log(`Registry written to ${OUTPUT_FILE}`);
 
-  // Also write to public directory
+  // Also write to public directory (ensure dir exists)
+  await fs.mkdir(path.dirname(OUTPUT_PUBLIC_FILE), { recursive: true });
   await fs.writeFile(OUTPUT_PUBLIC_FILE, JSON.stringify(registryData, null, 2));
   console.log(`Registry written to ${OUTPUT_PUBLIC_FILE}`);
 }

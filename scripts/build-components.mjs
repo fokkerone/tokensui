@@ -21,7 +21,7 @@ async function processComponentDocs(componentFolder, componentName) {
     const entryPath = path.join(componentFolder, entry);
     const stat = await fs.stat(entryPath);
 
-    if (stat.isFile()) {
+    if (stat.isFile() && !entry.includes('.stories.')) {
       const fileExtension = path.extname(entry).slice(1);
       const rawCode = await fs.readFile(entryPath, 'utf-8');
       const code = rawCode

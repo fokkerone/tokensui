@@ -75,7 +75,7 @@ export default function FiltersDemo() {
           value: "john",
           label: "John Doe",
           icon: (
-            <Avatar className="size-5">
+            <Avatar size="xs">
               <AvatarImage
                 src="https://randomuser.me/api/portraits/men/1.jpg"
                 alt="John Doe"
@@ -88,7 +88,7 @@ export default function FiltersDemo() {
           value: "jane",
           label: "Jane Smith",
           icon: (
-            <Avatar className="size-5">
+            <Avatar size="xs">
               <AvatarImage
                 src="https://randomuser.me/api/portraits/women/2.jpg"
                 alt="Jane Smith"
@@ -101,7 +101,7 @@ export default function FiltersDemo() {
           value: "bob",
           label: "Bob Johnson",
           icon: (
-            <Avatar className="size-5">
+            <Avatar size="xs">
               <AvatarImage
                 src="https://randomuser.me/api/portraits/men/3.jpg"
                 alt="Bob Johnson"
@@ -114,7 +114,7 @@ export default function FiltersDemo() {
           value: "alice",
           label: "Alice Brown",
           icon: (
-            <Avatar className="size-5">
+            <Avatar size="xs">
               <AvatarImage
                 src="https://randomuser.me/api/portraits/women/4.jpg"
                 alt="Alice Brown"
@@ -127,7 +127,7 @@ export default function FiltersDemo() {
           value: "nick",
           label: "Nick Bold",
           icon: (
-            <Avatar className="size-5">
+            <Avatar size="xs">
               <AvatarImage
                 src="https://randomuser.me/api/portraits/men/4.jpg"
                 alt="Nick Bold"
