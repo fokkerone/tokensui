@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "footer01",
+  "dependencies": [],
+  "registryDependencies": [
+    "@toui/animated-text.json",
+    "@toui/button-base.json",
+    "@toui/separator-base.json",
+    "@toui/badge-base.json",
+    "@toui/input-base.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/blocks/marketing/footer/footer01.tsx",
+      "content": "const Footer01 = () => {\n  return (\n    <footer className=\"bg-gray-800 text-white py-8\">\n      <div className=\"container mx-auto px-4\">\n        <div className=\"flex flex-col md:flex-row justify-between items-center\">\n          <p className=\"text-sm\">&copy; 2026 ACME.INC. No rights reserved.</p>\n          <div className=\"mt-4 md:mt-0\">\n            <a href=\"#\" className=\"text-gray-400 hover:text-white mx-2\">\n              Privacy Policy\n            </a>\n            <a href=\"#\" className=\"text-gray-400 hover:text-white mx-2\">\n              Terms of Service\n            </a>\n          </div>\n        </div>\n      </div>\n    </footer>\n  );\n};\n\nexport default Footer01;\n",
+      "type": "registry:block",
+      "target": "components/blocks/marketing/footer/footer01.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

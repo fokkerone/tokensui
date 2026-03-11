@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hover-card-hover-card.stories",
+  "dependencies": [
+    "@storybook/react",
+    "@base-ui/react",
+    "clsx",
+    "tailwind-merge",
+    "radix-ui"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/hover-card/hover-card.stories.tsx",
+      "content": "import type { Meta, StoryObj } from \"@storybook/react\";\nimport {\n  HoverCard as BaseHoverCard,\n  HoverCardTrigger as BaseHoverCardTrigger,\n  HoverCardContent as BaseHoverCardContent,\n} from \"./base\";\nimport {\n  HoverCard as RadixHoverCard,\n  HoverCardTrigger as RadixHoverCardTrigger,\n  HoverCardContent as RadixHoverCardContent,\n} from \"./radix\";\n\nconst meta = {\n  title: \"UI/Hover Card\",\n  tags: [\"autodocs\"],\n  parameters: { layout: \"centered\" },\n} satisfies Meta;\n\nexport default meta;\n\nexport const Base: StoryObj = {\n  render: () => (\n    <BaseHoverCard>\n      <BaseHoverCardTrigger render={<a href=\"#\" className=\"text-sm underline\">Hover me (Base)</a>} />\n      <BaseHoverCardContent className=\"w-64\">\n        <p className=\"text-sm\">Base UI hover card content.</p>\n      </BaseHoverCardContent>\n    </BaseHoverCard>\n  ),\n};\n\nexport const Radix: StoryObj = {\n  render: () => (\n    <RadixHoverCard>\n      <RadixHoverCardTrigger asChild>\n        <a href=\"#\" className=\"text-sm underline\">Hover me (Radix)</a>\n      </RadixHoverCardTrigger>\n      <RadixHoverCardContent className=\"w-64\">\n        <p className=\"text-sm\">Radix UI hover card content.</p>\n      </RadixHoverCardContent>\n    </RadixHoverCard>\n  ),\n};\n",
+      "type": "registry:ui",
+      "target": "components/ui/hover-card/hover-card.stories.tsx"
+    },
+    {
+      "path": "registry/default/ui/hover-card/base.tsx",
+      "content": "\"use client\";\n\nimport { PreviewCard as PreviewCardPrimitive } from \"@base-ui/react/preview-card\";\nimport { cn } from \"@/lib/utils\";\n\nfunction HoverCard({ ...props }: PreviewCardPrimitive.Root.Props) {\n  return <PreviewCardPrimitive.Root data-slot=\"hover-card\" {...props} />;\n}\n\nfunction HoverCardTrigger({ ...props }: PreviewCardPrimitive.Trigger.Props) {\n  return (\n    <PreviewCardPrimitive.Trigger data-slot=\"hover-card-trigger\" {...props} />\n  );\n}\n\nfunction HoverCardContent({\n  className,\n  side = \"bottom\",\n  sideOffset = 4,\n  align = \"center\",\n  alignOffset = 4,\n  ...props\n}: PreviewCardPrimitive.Popup.Props &\n  Pick<\n    PreviewCardPrimitive.Positioner.Props,\n    \"align\" | \"alignOffset\" | \"side\" | \"sideOffset\"\n  >) {\n  return (\n    <PreviewCardPrimitive.Portal data-slot=\"hover-card-portal\">\n      <PreviewCardPrimitive.Positioner\n        align={align}\n        alignOffset={alignOffset}\n        side={side}\n        sideOffset={sideOffset}\n        className=\"isolate z-50\"\n      >\n        <PreviewCardPrimitive.Popup\n          data-slot=\"hover-card-content\"\n          className={cn(\n            \"data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 bg-popover text-popover-foreground w-64 rounded-lg p-2.5 text-sm shadow-md ring-1 duration-100 data-[side=inline-start]:slide-in-from-right-2 data-[side=inline-end]:slide-in-from-left-2 z-50 origin-(--transform-origin) outline-hidden\",\n            className,\n          )}\n          {...props}\n        />\n      </PreviewCardPrimitive.Positioner>\n    </PreviewCardPrimitive.Portal>\n  );\n}\n\nexport { HoverCard, HoverCardTrigger, HoverCardContent };\n",
+      "type": "registry:component",
+      "target": "components/ui/hover-card/index.tsx"
+    },
+    {
+      "path": "registry/default/ui/hover-card/radix.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { cn } from \"@/registry/default/lib/utils\";\nimport { HoverCard as HoverCardPrimitive } from \"radix-ui\";\n\nfunction HoverCard({\n  ...props\n}: React.ComponentProps<typeof HoverCardPrimitive.Root>) {\n  return <HoverCardPrimitive.Root data-slot=\"hover-card\" {...props} />;\n}\n\nfunction HoverCardTrigger({\n  ...props\n}: React.ComponentProps<typeof HoverCardPrimitive.Trigger>) {\n  return (\n    <HoverCardPrimitive.Trigger data-slot=\"hover-card-trigger\" {...props} />\n  );\n}\n\nfunction HoverCardContent({\n  className,\n  align = \"center\",\n  sideOffset = 4,\n  ...props\n}: React.ComponentProps<typeof HoverCardPrimitive.Content>) {\n  return (\n    <HoverCardPrimitive.Portal data-slot=\"hover-card-portal\">\n      <HoverCardPrimitive.Content\n        data-slot=\"hover-card-content\"\n        align={align}\n        sideOffset={sideOffset}\n        className={cn(\n          \"bg-popover text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-50 w-64 origin-(--radix-hover-card-content-transform-origin) rounded-md border p-4 shadow-md outline-hidden\",\n          className,\n        )}\n        {...props}\n      />\n    </HoverCardPrimitive.Portal>\n  );\n}\n\nexport { HoverCard, HoverCardTrigger, HoverCardContent };\n",
+      "type": "registry:component",
+      "target": "components/ui/hover-card/index.tsx"
+    },
+    {
+      "path": "registry/default/lib/utils.ts",
+      "content": "import { clsx, type ClassValue } from 'clsx';\nimport { twMerge } from 'tailwind-merge';\n\n/**\n * Merges Tailwind class names, resolving any conflicts.\n *\n * @param inputs - An array of class names to merge.\n * @returns A string of merged and optimized class names.\n */\nexport function cn(...inputs: ClassValue[]): string {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:lib",
+      "target": ""
+    }
+  ],
+  "type": "registry:ui"
+}

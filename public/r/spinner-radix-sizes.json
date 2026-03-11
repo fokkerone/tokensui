@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner-radix-sizes",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@toui/spinner-radix.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/components/spinner-radix/sizes.tsx",
+      "content": "import { Spinner } from \"@/registry/default/ui/spinner/radix\";\n\nconst SpinnerDemo = () => {\n  return (\n    <div className=\"flex items-center gap-6\">\n      <Spinner className=\"size-3\" />\n      <Spinner className=\"size-4\" />\n      <Spinner className=\"size-6\" />\n      <Spinner className=\"size-8\" />\n    </div>\n  );\n};\n\nexport default SpinnerDemo;\n",
+      "type": "registry:component",
+      "target": ""
+    },
+    {
+      "path": "registry/default/ui/spinner/radix.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\nimport { Loader2Icon } from \"lucide-react\";\n\nfunction Spinner({ className, ...props }: React.ComponentProps<\"svg\">) {\n  return (\n    <Loader2Icon\n      role=\"status\"\n      aria-label=\"Loading\"\n      className={cn(\"size-4 animate-spin\", className)}\n      {...props}\n    />\n  );\n}\n\nexport { Spinner };\n",
+      "type": "registry:ui",
+      "target": "components/ui/spinner/index.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

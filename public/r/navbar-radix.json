@@ -1,0 +1,53 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "navbar-radix",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge",
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "@toui/button-radix.json",
+    "@toui/tooltip-radix.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/navbar/radix.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { cn } from \"@/registry/default/lib/utils\";\nimport { Button } from \"@/registry/default/ui/button/radix\";\n\nimport {\n  Tooltip,\n  TooltipContent,\n  TooltipProvider,\n  TooltipTrigger,\n} from \"@/registry/default/ui/tooltip/radix\";\n\ninterface NavbarItemProps {\n  children: React.ReactNode;\n  label: string;\n  active?: boolean;\n  className?: string;\n}\n\nconst NavbarItem = ({ children, label, active }: NavbarItemProps) => {\n  return (\n    <Tooltip>\n      <TooltipTrigger asChild>\n        {active ? (\n          <div className=\"dark:bg-primary/30  dark:text-energy-green-400 rounded-full inline-flex box-content items-center justify-center gap-2 whitespace-nowrap text-sm  [&_svg:not([class*='size-'])]:size-4 p-4\">\n            {children}\n            <span className=\"sr-only\">{label}</span>\n          </div>\n        ) : (\n          <Button variant=\"ghost\" size=\"xl\" asChild>\n            <span>\n              {children}\n              <span className=\"sr-only\">{label}</span>\n            </span>\n          </Button>\n        )}\n      </TooltipTrigger>\n      <TooltipContent side=\"right\">{label}</TooltipContent>\n    </Tooltip>\n  );\n};\n\ninterface AppLogoProps {\n  children: ReactNode;\n  [key: string]: unknown;\n}\nconst AppLogo = ({ children, className, ...props }: AppLogoProps) => {\n  return (\n    <div className=\"flex h-12 items-center justify-center\" {...props}>\n      <div className=\"flex pt-3 items-center justify-center text-primary-foreground size-7\">\n        {children}\n      </div>\n    </div>\n  );\n};\n\ninterface NavbarMainItemsProps {\n  children: ReactNode;\n  [key: string]: any;\n}\nconst NavbarMainItems = ({ children, ...props }: NavbarMainItemsProps) => {\n  return (\n    <div className=\"flex flex-col gap-2 px-2 py-4\" {...props}>\n      {children}\n    </div>\n  );\n};\n\ninterface BottomNavItemsProps {\n  children: ReactNode;\n  [key: string]: any;\n}\n\nconst BottomNavItems = ({ children, ...props }: BottomNavItemsProps) => {\n  return (\n    <div className=\"flex flex-col gap-2 px-2\" {...props}>\n      {children}\n    </div>\n  );\n};\n\ninterface NavbarContentProps {\n  children: ReactNode;\n  [key: string]: any;\n}\n\nconst NavbarContent = ({ children, ...props }: NavbarContentProps) => {\n  return (\n    <div className=\"flex flex-1 flex-col justify-between py-4\" {...props}>\n      {children}\n    </div>\n  );\n};\n\ninterface NavbarProps {\n  children?: ReactNode;\n  [key: string]: any;\n}\n\nconst Navbar = ({ children, className, ...props }: NavbarProps) => {\n  return (\n    <TooltipProvider delayDuration={220}>\n      <div\n        className={cn(\n          \"flex fixed top-0 left-0 h-screen w-16 flex-col border-r border-sand-600/40 dark:border-sand-700/20 bg-sand-400 dark:bg-black/40\",\n          className,\n        )}\n        {...props}\n      >\n        {children}\n      </div>\n    </TooltipProvider>\n  );\n};\n\nexport {\n  Navbar,\n  NavbarItem,\n  NavbarMainItems,\n  BottomNavItems,\n  AppLogo,\n  NavbarContent,\n};\n",
+      "type": "registry:ui",
+      "target": "components/ui/navbar/index.tsx"
+    },
+    {
+      "path": "registry/default/lib/utils.ts",
+      "content": "import { clsx, type ClassValue } from 'clsx';\nimport { twMerge } from 'tailwind-merge';\n\n/**\n * Merges Tailwind class names, resolving any conflicts.\n *\n * @param inputs - An array of class names to merge.\n * @returns A string of merged and optimized class names.\n */\nexport function cn(...inputs: ClassValue[]): string {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:lib",
+      "target": ""
+    },
+    {
+      "path": "registry/default/ui/button/radix.tsx",
+      "content": "import * as React from \"react\";\nimport { type VariantProps } from \"class-variance-authority\";\nimport { Slot } from \"radix-ui\";\nimport { cn } from \"@/lib/utils\";\nimport { buttonVariants } from \"./variants\";\n\ninterface ButtonProps\n  extends React.ComponentProps<\"button\">, VariantProps<typeof buttonVariants> {\n  asChild?: boolean;\n}\n\nconst Button = ({\n  className,\n  variant = \"default\",\n  size = \"md\",\n  rounded,\n  asChild = false,\n  ...props\n}: ButtonProps) => {\n  const Comp = asChild ? Slot.Root : \"button\";\n\n  return (\n    <Comp\n      data-slot=\"button\"\n      data-variant={variant}\n      data-size={size}\n      className={cn(buttonVariants({ variant, size, rounded, className }))}\n      {...props}\n    />\n  );\n};\n\nexport { Button, buttonVariants, type ButtonProps };\n",
+      "type": "registry:ui",
+      "target": "components/ui/button/index.tsx"
+    },
+    {
+      "path": "registry/default/ui/tooltip/radix.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { Tooltip as TooltipPrimitive } from 'radix-ui';\nimport { cn } from '@/lib/utils';\n\nfunction TooltipProvider({ delayDuration = 0, ...props }: React.ComponentProps<typeof TooltipPrimitive.Provider>) {\n  return <TooltipPrimitive.Provider data-slot=\"tooltip-provider\" delayDuration={delayDuration} {...props} />;\n}\n\nfunction Tooltip({ ...props }: React.ComponentProps<typeof TooltipPrimitive.Root>) {\n  return (\n    <TooltipProvider>\n      <TooltipPrimitive.Root data-slot=\"tooltip\" {...props} />\n    </TooltipProvider>\n  );\n}\n\nfunction TooltipTrigger({ ...props }: React.ComponentProps<typeof TooltipPrimitive.Trigger>) {\n  return <TooltipPrimitive.Trigger data-slot=\"tooltip-trigger\" {...props} />;\n}\n\nfunction TooltipContent({\n  className,\n  sideOffset = 0,\n  children,\n  ...props\n}: React.ComponentProps<typeof TooltipPrimitive.Content>) {\n  return (\n    <TooltipPrimitive.Portal>\n      <TooltipPrimitive.Content\n        data-slot=\"tooltip-content\"\n        sideOffset={sideOffset}\n        className={cn(\n          'bg-foreground text-background animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-50 w-fit origin-(--radix-tooltip-content-transform-origin) rounded-md px-3 py-1.5 text-xs text-balance',\n          className,\n        )}\n        {...props}\n      >\n        {children}\n        <TooltipPrimitive.Arrow className=\"bg-foreground fill-foreground z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px]\" />\n      </TooltipPrimitive.Content>\n    </TooltipPrimitive.Portal>\n  );\n}\n\nexport { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider };\n",
+      "type": "registry:ui",
+      "target": "components/ui/tooltip/index.tsx"
+    },
+    {
+      "path": "registry/default/ui/button/variants.ts",
+      "content": "import { cva } from \"class-variance-authority\";\nimport styles from \"./button.module.css\";\n\nexport const buttonVariants = cva(\n  `focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 \n  dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 \n  border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-[3px] aria-invalid:ring-[3px] [&_svg:not([class*='size-'])]:size-4 inline-flex items-center justify-center whitespace-nowrap transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none \n  shrink-0 [&_svg]:shrink-0 outline-none group/button select-none ${styles.root}`,\n  {\n    variants: {\n      variant: {\n        default: \"bg-primary text-primary-foreground hover:bg-primary/80\",\n        outline:\n          \"border-border bg-transparent hover:bg-input/50 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground\",\n        dashed:\n          \"border-border border-dashed bg-transparent hover:bg-input/50 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground\",\n\n        icon: \"bg-transparent hover:bg-transparent hover:[&_svg]:text-foreground aria-expanded:transparent\",\n        secondary:\n          \"bg-secondary text-secondary-foreground hover:bg-secondary/80 aria-expanded:bg-secondary aria-expanded:text-secondary-foreground\",\n        ghost:\n          \"hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground\",\n        destructive:\n          \"bg-destructive/10 hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/20 text-destructive focus-visible:border-destructive/40 dark:hover:bg-destructive/30\",\n        link: \"text-primary underline-offset-4 hover:underline\",\n      },\n      rounded: {\n        xl: \"rounded-full\",\n        md: \"rounded-sm\",\n        none: \"rounded-none\",\n      },\n      size: {\n        md: \"h-s-md gap-1.5 px-3 has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5\",\n        xs: \"h-s-xs gap-1 px-2.5 text-xs has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg:not([class*='size-'])]:size-3 text-[0.675rem]\",\n        sm: \"h-s-sm gap-1 px-3 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2\",\n        lg: \"h-s-lg gap-1.5 px-4 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3\",\n        xl: \"h-s-xl gap-2 px-8 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3 text-xl\",\n        icon: \"size-s-md\",\n        \"icon-xs\": \"size-s-xs [&_svg:not([class*='size-'])]:size-3\",\n        \"icon-sm\": \"size-s-sm\",\n        \"icon-lg\": \"size-s-lg\",\n        \"icon-xl\": \"size-s-xl\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n      size: \"md\",\n      rounded: \"xl\",\n    },\n  },\n);\n",
+      "type": "registry:component",
+      "target": "components/ui/button/variants.ts"
+    },
+    {
+      "path": "registry/default/ui/button/button.module.css",
+      "content": ".root{\n    --btn-bg: var(--color-bg-default);\n    --btn-text: var(--color-text-default);\n    --btn-border: var(--color-border-default);    \n    }",
+      "type": "registry:component",
+      "target": "components/ui/button/button.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

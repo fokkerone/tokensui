@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress-base-sizes",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge",
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@toui/progress-base.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/components/progress/sizes.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Progress, ProgressValue } from \"@/registry/default/ui/progress/base\";\n\nexport default function BaseProgressSizes() {\n  const [progress, setProgress] = React.useState(45);\n\n  React.useEffect(() => {\n    const timer = setTimeout(() => setProgress(75), 500);\n    return () => clearTimeout(timer);\n  }, []);\n\n  return (\n    <div className=\"w-full max-w-xs space-y-6\">\n      <div className=\"space-y-2\">\n        <h3 className=\"text-sm font-medium\">Small</h3>\n        <Progress value={progress} className=\"h-1\">\n          <ProgressValue />\n        </Progress>\n      </div>\n\n      <div className=\"space-y-2\">\n        <h3 className=\"text-sm font-medium\">Medium (Default)</h3>\n        <Progress value={progress}>\n          <ProgressValue />\n        </Progress>\n      </div>\n\n      <div className=\"space-y-2\">\n        <h3 className=\"text-sm font-medium\">Large</h3>\n        <Progress value={progress} className=\"h-3\">\n          <ProgressValue />\n        </Progress>\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": ""
+    },
+    {
+      "path": "registry/default/ui/progress/base.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/registry/default/lib/utils\";\nimport { Progress as BaseProgress } from \"@base-ui/react\";\nimport { CircularProgress } from \"./circular\";\nfunction Progress({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<typeof BaseProgress.Root>) {\n  return (\n    <BaseProgress.Root data-slot=\"progress\" className=\"relative\" {...props}>\n      <BaseProgress.Track\n        data-slot=\"progress-track\"\n        className={cn(\n          \"bg-secondary block h-1.5 w-full overflow-hidden rounded-full\",\n          className,\n        )}\n      >\n        <BaseProgress.Indicator\n          data-slot=\"progress-indicator\"\n          className=\"bg-primary block h-full w-full transition-all\"\n        />\n      </BaseProgress.Track>\n      {children}\n    </BaseProgress.Root>\n  );\n}\n\nfunction ProgressValue({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseProgress.Value>) {\n  return (\n    <BaseProgress.Value\n      data-slot=\"progress-value\"\n      className={cn(\n        \"text-foreground mt-1.5 flex justify-end text-sm font-medium\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Progress, ProgressValue, CircularProgress };\n",
+      "type": "registry:ui",
+      "target": "components/ui/progress/index.tsx"
+    },
+    {
+      "path": "registry/default/lib/utils.ts",
+      "content": "import { clsx, type ClassValue } from 'clsx';\nimport { twMerge } from 'tailwind-merge';\n\n/**\n * Merges Tailwind class names, resolving any conflicts.\n *\n * @param inputs - An array of class names to merge.\n * @returns A string of merged and optimized class names.\n */\nexport function cn(...inputs: ClassValue[]): string {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:lib",
+      "target": ""
+    },
+    {
+      "path": "registry/default/ui/progress/circular.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ninterface CircularProgressProps {\n  value: number;\n  renderLabel?: (progress: number) => number | string;\n  size?: number;\n  strokeWidth?: number;\n  circleStrokeWidth?: number;\n  progressStrokeWidth?: number;\n  shape?: \"square\" | \"round\";\n  className?: string;\n  progressClassName?: string;\n  labelClassName?: string;\n  showLabel?: boolean;\n}\n\nconst CircularProgress = ({\n  value,\n  renderLabel,\n  className,\n  progressClassName,\n  labelClassName,\n  showLabel,\n  shape = \"round\",\n  size = 400,\n  strokeWidth,\n  circleStrokeWidth = 10,\n  progressStrokeWidth = 10,\n}: CircularProgressProps) => {\n  const radius = size / 2 - 10;\n  const circumference = Math.ceil(3.14 * radius * 2);\n  const percentage = Math.ceil(circumference * ((100 - value) / 100));\n\n  const viewBox = `-${size * 0.125} -${size * 0.125} ${size * 1.25} ${\n    size * 1.25\n  }`;\n\n  return (\n    <div className=\"relative\">\n      <svg\n        className=\"relative\"\n        height={size}\n        style={{ transform: \"rotate(-90deg)\" }}\n        version=\"1.1\"\n        viewBox={viewBox}\n        width={size}\n        xmlns=\"http://www.w3.org/2000/svg\"\n      >\n        {/* Base Circle */}\n        <circle\n          className={cn(\"stroke-primary/25\", className)}\n          cx={size / 2}\n          cy={size / 2}\n          fill=\"transparent\"\n          r={radius}\n          strokeDasharray={circumference}\n          strokeDashoffset=\"0\"\n          strokeWidth={strokeWidth ?? circleStrokeWidth}\n        />\n\n        {/* Progress */}\n        <circle\n          className={cn(\"stroke-primary\", progressClassName)}\n          cx={size / 2}\n          cy={size / 2}\n          fill=\"transparent\"\n          r={radius}\n          strokeDasharray={circumference}\n          strokeDashoffset={percentage}\n          strokeLinecap={shape}\n          strokeWidth={strokeWidth ?? progressStrokeWidth}\n        />\n      </svg>\n      {showLabel && (\n        <div\n          className={cn(\n            \"absolute inset-0 flex items-center justify-center text-4xl\",\n            labelClassName,\n          )}\n        >\n          {renderLabel ? renderLabel(value) : value}\n        </div>\n      )}\n    </div>\n  );\n};\n\nexport { CircularProgress };\n",
+      "type": "registry:component",
+      "target": "components/ui/progress/circular.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

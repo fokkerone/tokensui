@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton-skeleton.stories",
+  "dependencies": [
+    "@storybook/react"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/skeleton/skeleton.stories.tsx",
+      "content": "import type { Meta, StoryObj } from \"@storybook/react\";\nimport { Skeleton as BaseSkeleton } from \"./base\";\nimport { Skeleton as RadixSkeleton } from \"./radix\";\n\nconst meta = {\n  title: \"UI/Skeleton\",\n  tags: [\"autodocs\"],\n  parameters: { layout: \"centered\" },\n} satisfies Meta;\n\nexport default meta;\n\nexport const Base: StoryObj = {\n  render: () => (\n    <div className=\"flex flex-col gap-3 w-64\">\n      <BaseSkeleton className=\"h-4 w-full\" />\n      <BaseSkeleton className=\"h-4 w-3/4\" />\n      <BaseSkeleton className=\"h-4 w-1/2\" />\n    </div>\n  ),\n};\n\nexport const Radix: StoryObj = {\n  render: () => (\n    <div className=\"flex flex-col gap-3 w-64\">\n      <RadixSkeleton className=\"h-4 w-full\" />\n      <RadixSkeleton className=\"h-4 w-3/4\" />\n      <RadixSkeleton className=\"h-4 w-1/2\" />\n    </div>\n  ),\n};\n\nexport const CardSkeleton: StoryObj = {\n  render: () => (\n    <div className=\"flex items-center gap-4\">\n      <RadixSkeleton className=\"h-12 w-12 rounded-full\" />\n      <div className=\"flex flex-col gap-2\">\n        <RadixSkeleton className=\"h-4 w-[200px]\" />\n        <RadixSkeleton className=\"h-4 w-[160px]\" />\n      </div>\n    </div>\n  ),\n};\n",
+      "type": "registry:ui",
+      "target": "components/ui/skeleton/skeleton.stories.tsx"
+    },
+    {
+      "path": "registry/default/ui/skeleton/base.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\n\nfunction Skeleton({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"skeleton\"\n      className={cn(\"bg-muted rounded-md animate-pulse\", className)}\n      {...props}\n    />\n  );\n}\n\nexport { Skeleton };\n",
+      "type": "registry:component",
+      "target": "components/ui/skeleton/index.tsx"
+    },
+    {
+      "path": "registry/default/ui/skeleton/radix.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\n\nfunction Skeleton({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"skeleton\"\n      className={cn(\"bg-muted rounded-md animate-pulse\", className)}\n      {...props}\n    />\n  );\n}\n\nexport { Skeleton };\n",
+      "type": "registry:component",
+      "target": "components/ui/skeleton/index.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

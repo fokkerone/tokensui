@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slider",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/slider/index.tsx",
+      "content": "export * from './radix'\n",
+      "type": "registry:ui",
+      "target": "components/ui/slider/index.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

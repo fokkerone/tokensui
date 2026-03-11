@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "aspect-ratio-radix-default",
+  "dependencies": [],
+  "registryDependencies": [
+    "@toui/aspect-ratio-base.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/components/aspect-ratio-radix/default.tsx",
+      "content": "\"use client\";\n\nimport { AspectRatio } from \"@/registry/default/ui/aspect-ratio/base\";\nimport Image from \"next/image\";\n\nconst AspectRatioDemo = () => {\n  return (\n    <div className=\"w-full max-w-88\">\n      <AspectRatio\n        ratio={4 / 3}\n        className=\"bg-primary dark:brightness-80 rounded-lg\"\n      >\n        <Image\n          src=\"/media/ui/empty-image.svg\"\n          alt=\"Photo\"\n          fill\n          className=\"rounded-lg object-cover\"\n        />\n      </AspectRatio>\n    </div>\n  );\n};\n\nexport default AspectRatioDemo;\n",
+      "type": "registry:component",
+      "target": ""
+    },
+    {
+      "path": "registry/default/ui/aspect-ratio/base.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\n\nfunction AspectRatio({\n  ratio,\n  className,\n  ...props\n}: React.ComponentProps<\"div\"> & { ratio: number }) {\n  return (\n    <div\n      data-slot=\"aspect-ratio\"\n      style={\n        {\n          \"--ratio\": ratio,\n        } as React.CSSProperties\n      }\n      className={cn(\"relative aspect-(--ratio)\", className)}\n      {...props}\n    />\n  );\n}\n\nexport { AspectRatio };\n",
+      "type": "registry:ui",
+      "target": "components/ui/aspect-ratio/index.tsx"
+    }
+  ],
+  "type": "registry:component"
+}
