@@ -1,0 +1,54 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-group-base-size",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge",
+    "class-variance-authority",
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@toui/label-base.json",
+    "@toui/radio-group-base.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/components/radio-group/size.tsx",
+      "content": "\"use client\";\n\nimport { Label } from \"@/registry/default/ui/label/base\";\nimport {\n  RadioGroup,\n  RadioGroupItem,\n} from \"@/registry/default/ui/radio-group/base\";\n\nexport default function Component() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-6\">\n      <div>\n        <RadioGroup defaultValue=\"small-option-1\" size=\"sm\">\n          <div className=\"flex items-center space-x-2\">\n            <RadioGroupItem value=\"small-option-1\" id=\"small-option-1\" />\n            <Label htmlFor=\"small-option-1\">Small 1</Label>\n          </div>\n          <div className=\"flex items-center space-x-2\">\n            <RadioGroupItem value=\"small-option-2\" id=\"small-option-2\" />\n            <Label htmlFor=\"small-option-2\">Small 2</Label>\n          </div>\n          <div className=\"flex items-center space-x-2\">\n            <RadioGroupItem value=\"small-option-3\" id=\"small-option-3\" />\n            <Label htmlFor=\"small-option-3\">Small 3</Label>\n          </div>\n        </RadioGroup>\n      </div>\n\n      <div>\n        <RadioGroup defaultValue=\"medium-option-1\" size=\"md\">\n          <div className=\"flex items-center space-x-2\">\n            <RadioGroupItem value=\"medium-option-1\" id=\"medium-option-1\" />\n            <Label htmlFor=\"medium-option-1\">Medium 1</Label>\n          </div>\n          <div className=\"flex items-center space-x-2\">\n            <RadioGroupItem value=\"medium-option-2\" id=\"medium-option-2\" />\n            <Label htmlFor=\"medium-option-2\">Medium 2</Label>\n          </div>\n          <div className=\"flex items-center space-x-2\">\n            <RadioGroupItem value=\"medium-option-3\" id=\"medium-option-3\" />\n            <Label htmlFor=\"medium-option-3\">Medium 3</Label>\n          </div>\n        </RadioGroup>\n      </div>\n\n      <div>\n        <RadioGroup defaultValue=\"large-option-1\" size=\"lg\">\n          <div className=\"flex items-center space-x-2\">\n            <RadioGroupItem value=\"large-option-1\" id=\"large-option-1\" />\n            <Label htmlFor=\"large-option-1\">Large 1</Label>\n          </div>\n          <div className=\"flex items-center space-x-2\">\n            <RadioGroupItem value=\"large-option-2\" id=\"large-option-2\" />\n            <Label htmlFor=\"large-option-2\">Large 2</Label>\n          </div>\n          <div className=\"flex items-center space-x-2\">\n            <RadioGroupItem value=\"large-option-3\" id=\"large-option-3\" />\n            <Label htmlFor=\"large-option-3\">Large 3</Label>\n          </div>\n        </RadioGroup>\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": ""
+    },
+    {
+      "path": "registry/default/ui/label/base.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { cn } from \"@/registry/default/lib/utils\";\nimport { type VariantProps } from \"class-variance-authority\";\nimport { labelVariants } from \"./variants\";\n\nfunction Label({\n  className,\n  variant,\n  ...props\n}: React.ComponentProps<\"label\"> & VariantProps<typeof labelVariants>) {\n  return (\n    <label\n      data-slot=\"label\"\n      className={cn(labelVariants({ variant }), className)}\n      {...props}\n    />\n  );\n}\n\nexport { Label };\n",
+      "type": "registry:ui",
+      "target": "components/ui/label/index.tsx"
+    },
+    {
+      "path": "registry/default/ui/radio-group/base.tsx",
+      "content": "\"use client\";\n\nimport { Radio as RadioPrimitive } from \"@base-ui/react/radio\";\nimport { RadioGroup as RadioGroupPrimitive } from \"@base-ui/react/radio-group\";\nimport { VariantProps } from \"class-variance-authority\";\nimport { cn } from \"@/lib/utils\";\nimport { Circle } from \"lucide-react\";\nimport { radioGroupVariants, radioItemVariants } from \"./variants\";\n\ninterface RadioGroupProps\n  extends\n    React.ComponentProps<typeof RadioGroupPrimitive>,\n    VariantProps<typeof radioGroupVariants> {\n  size?: \"sm\" | \"md\" | \"lg\";\n}\nfunction RadioGroup({ className, variant, size, ...props }: RadioGroupProps) {\n  return (\n    <RadioGroupPrimitive\n      data-slot=\"radio-group\"\n      className={cn(radioGroupVariants({ variant, size }), className)}\n      {...props}\n    />\n  );\n}\n\nfunction RadioGroupItem({\n  className,\n  size,\n  ...props\n}: RadioPrimitive.Root.Props & { size?: \"sm\" | \"md\" | \"lg\" }) {\n  return (\n    <RadioPrimitive.Root\n      data-slot=\"radio-group-item\"\n      className={cn(radioItemVariants({ size }), className)}\n      {...props}\n    >\n      <RadioPrimitive.Indicator\n        data-slot=\"radio-group-indicator\"\n        className=\"flex items-center justify-center\"\n      >\n        <Circle className=\"fill-current text-current\" />\n      </RadioPrimitive.Indicator>\n    </RadioPrimitive.Root>\n  );\n}\n\nexport { RadioGroup, RadioGroupItem };\n",
+      "type": "registry:ui",
+      "target": "components/ui/radio-group/index.tsx"
+    },
+    {
+      "path": "registry/default/lib/utils.ts",
+      "content": "import { clsx, type ClassValue } from 'clsx';\nimport { twMerge } from 'tailwind-merge';\n\n/**\n * Merges Tailwind class names, resolving any conflicts.\n *\n * @param inputs - An array of class names to merge.\n * @returns A string of merged and optimized class names.\n */\nexport function cn(...inputs: ClassValue[]): string {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:lib",
+      "target": ""
+    },
+    {
+      "path": "registry/default/ui/label/variants.ts",
+      "content": "import { cva } from \"class-variance-authority\";\n\nconst labelVariants = cva(\n  \"text-sm leading-none text-foreground peer-disabled:cursor-not-allowed peer-disabled:opacity-50\",\n  {\n    variants: {\n      variant: {\n        primary: \"font-medium\",\n        secondary: \"font-normal\",\n      },\n    },\n    defaultVariants: {\n      variant: \"primary\",\n    },\n  },\n);\n\nexport { labelVariants };\n",
+      "type": "registry:component",
+      "target": "components/ui/label/variants.ts"
+    },
+    {
+      "path": "registry/default/ui/radio-group/variants.ts",
+      "content": "import { cva } from \"class-variance-authority\";\n\n// Define a cva function for the RadioGroup root.\nconst radioGroupVariants = cva(\"grid gap-2.5\", {\n  variants: {\n    variant: {\n      primary: \"\",\n      mono: \"\",\n    },\n    size: {\n      sm: \"\",\n      md: \"\",\n      lg: \"\",\n    },\n  },\n  defaultVariants: {\n    variant: \"primary\",\n    size: \"md\",\n  },\n});\n\nconst radioItemVariants = cva(\n  ` peer aspect-square rounded-full border outline-hidden ring-offset-background focus:outline-none focus-visible:ring-2 \n    focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50\n    aria-invalid:border-destructive/60 aria-invalid:ring-destructive/10 \n    dark:aria-invalid:border-destructive dark:aria-invalid:ring-destructive/20\n    [[data-invalid=true]_&]:border-destructive/60 [[data-invalid=true]_&]:ring-destructive/10  dark:[[data-invalid=true]_&]:border-destructive dark:[[data-invalid=true]_&]:ring-destructive/20\n    border-input text-primary data-[state=checked]:bg-primary data-[state=checked]:border-primary data-[state=checked]:text-primary-foreground  \n  `,\n  {\n    variants: {\n      size: {\n        sm: \"size-4.5 [&_svg]:size-2\",\n        md: \"size-5 [&_svg]:size-2.5\",\n        lg: \"size-5.5 [&_svg]:size-3\",\n      },\n    },\n    defaultVariants: {\n      size: \"md\",\n    },\n  },\n);\n\nexport { radioGroupVariants, radioItemVariants };\n",
+      "type": "registry:component",
+      "target": "components/ui/radio-group/variants.ts"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-group-variants",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/radio-group/variants.ts",
+      "content": "import { cva } from \"class-variance-authority\";\n\n// Define a cva function for the RadioGroup root.\nconst radioGroupVariants = cva(\"grid gap-2.5\", {\n  variants: {\n    variant: {\n      primary: \"\",\n      mono: \"\",\n    },\n    size: {\n      sm: \"\",\n      md: \"\",\n      lg: \"\",\n    },\n  },\n  defaultVariants: {\n    variant: \"primary\",\n    size: \"md\",\n  },\n});\n\nconst radioItemVariants = cva(\n  ` peer aspect-square rounded-full border outline-hidden ring-offset-background focus:outline-none focus-visible:ring-2 \n    focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50\n    aria-invalid:border-destructive/60 aria-invalid:ring-destructive/10 \n    dark:aria-invalid:border-destructive dark:aria-invalid:ring-destructive/20\n    [[data-invalid=true]_&]:border-destructive/60 [[data-invalid=true]_&]:ring-destructive/10  dark:[[data-invalid=true]_&]:border-destructive dark:[[data-invalid=true]_&]:ring-destructive/20\n    border-input text-primary data-[state=checked]:bg-primary data-[state=checked]:border-primary data-[state=checked]:text-primary-foreground  \n  `,\n  {\n    variants: {\n      size: {\n        sm: \"size-4.5 [&_svg]:size-2\",\n        md: \"size-5 [&_svg]:size-2.5\",\n        lg: \"size-5.5 [&_svg]:size-3\",\n      },\n    },\n    defaultVariants: {\n      size: \"md\",\n    },\n  },\n);\n\nexport { radioGroupVariants, radioItemVariants };\n",
+      "type": "registry:ui",
+      "target": "components/ui/radio-group/variants.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

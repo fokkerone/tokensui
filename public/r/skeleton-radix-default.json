@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton-radix-default",
+  "dependencies": [],
+  "registryDependencies": [
+    "@toui/skeleton-radix.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/components/skeleton-radix/default.tsx",
+      "content": "import { Skeleton } from \"@/registry/default/ui/skeleton/radix\";\n\nexport default function SkeletonDemo() {\n  return (\n    <div className=\"flex items-center space-x-4\">\n      <Skeleton className=\"size-16 rounded-full\" />\n      <div className=\"space-y-2\">\n        <Skeleton className=\"h-5 w-[225px]\" />\n        <Skeleton className=\"h-4 w-[175px]\" />\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": ""
+    },
+    {
+      "path": "registry/default/ui/skeleton/radix.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\n\nfunction Skeleton({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"skeleton\"\n      className={cn(\"bg-muted rounded-md animate-pulse\", className)}\n      {...props}\n    />\n  );\n}\n\nexport { Skeleton };\n",
+      "type": "registry:ui",
+      "target": "components/ui/skeleton/index.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

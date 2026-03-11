@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/select/index.tsx",
+      "content": "export {\n  Select,\n  SelectContent,\n  SelectGroup,\n  SelectIndicator,\n  SelectItem,\n  SelectLabel,\n  SelectScrollDownButton,\n  SelectScrollUpButton,\n  SelectSeparator,\n  SelectTrigger,\n  SelectValue,\n} from \"./radix\";\n",
+      "type": "registry:ui",
+      "target": "components/ui/select/index.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

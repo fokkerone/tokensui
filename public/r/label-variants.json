@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "label-variants",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/label/variants.ts",
+      "content": "import { cva } from \"class-variance-authority\";\n\nconst labelVariants = cva(\n  \"text-sm leading-none text-foreground peer-disabled:cursor-not-allowed peer-disabled:opacity-50\",\n  {\n    variants: {\n      variant: {\n        primary: \"font-medium\",\n        secondary: \"font-normal\",\n      },\n    },\n    defaultVariants: {\n      variant: \"primary\",\n    },\n  },\n);\n\nexport { labelVariants };\n",
+      "type": "registry:ui",
+      "target": "components/ui/label/variants.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

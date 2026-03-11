@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "aspect-ratio-base-default",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "@toui/aspect-ratio-radix.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/components/aspect-ratio/default.tsx",
+      "content": "\"use client\";\n\nimport { AspectRatio } from \"@/registry/default/ui/aspect-ratio/radix\";\nimport Image from \"next/image\";\n\nconst AspectRatioDemo = () => {\n  return (\n    <div className=\"w-full max-w-[22rem]\">\n      <AspectRatio\n        ratio={4 / 3}\n        className=\"bg-primary dark:brightness-80 rounded-lg\"\n      >\n        <Image\n          src=\"/media/ui/empty-image.svg\"\n          alt=\"Photo\"\n          fill\n          className=\"rounded-lg object-cover\"\n        />\n      </AspectRatio>\n    </div>\n  );\n};\n\nexport default AspectRatioDemo;\n",
+      "type": "registry:component",
+      "target": ""
+    },
+    {
+      "path": "registry/default/ui/aspect-ratio/radix.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { AspectRatio as AspectRatioPrimitive } from 'radix-ui';\n\nfunction AspectRatio({ ...props }: React.ComponentProps<typeof AspectRatioPrimitive.Root>) {\n  return <AspectRatioPrimitive.Root data-slot=\"aspect-ratio\" {...props} />;\n}\n\nexport { AspectRatio };\n",
+      "type": "registry:ui",
+      "target": "components/ui/aspect-ratio/index.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox-variants",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/checkbox/variants.ts",
+      "content": "import { cva } from \"class-variance-authority\";\n\nconst checkboxVariants = cva(\n  `\n    group/checkbox peer bg-background shrink-0 rounded-sm border border-input ring-offset-background focus-visible:outline-none \n    focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 \n    aria-invalid:border-destructive/60 aria-invalid:ring-destructive/10 dark:aria-invalid:border-destructive dark:aria-invalid:ring-destructive/20\n    in-data-[invalid=true]:border-destructive/60  \n    dark:[[data-invalid=true]_&]:ring-destructive/20,\n    flex items-center justify-center \n    in-data-[invalid=true]:ring-destructive/10\n    dark:in-data-[invalid=true]:border-destructive dark:in-data-[invalid=true]:ring-destructive/20\n\n    data-[state=checked]:bg-primary data-checked:bg-primary\n    data-[state=checked]:border-primary data-checked:border-primary\n    data-[state=checked]:text-primary-foreground data-checked:text-primary-foreground\n    data-[state=indeterminate]:bg-primary data-indeterminate:bg-primary\n    data-[state=indeterminate]:border-primary data-indeterminate:border-primary\n    data-[state=indeterminate]:text-primary-foreground data-indeterminate:text-primary-foreground\n\n    `,\n  {\n    variants: {\n      size: {\n        sm: \"size-4.5 [&_svg]:size-3\",\n        md: \"size-5 [&_svg]:size-3.5\",\n        lg: \"size-5.5 [&_svg]:size-4\",\n      },\n    },\n    defaultVariants: {\n      size: \"md\",\n    },\n  },\n);\n\nexport { checkboxVariants };\n\n// Define the variants for the Checkbox using cva.\n// const checkboxVariants = cva(\n//   `\n//\n//     focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50\n//     aria-invalid:border-destructive/60 aria-invalid:ring-destructive/10 dark:aria-invalid:border-destructive dark:aria-invalid:ring-destructive/20\n//\n//     data-checked:bg-primary\n//     data-checked:border-primary\n//     data-checked:text-primary-foreground\n//     data-indeterminate:bg-primary\n//     data-indeterminate:border-primary\n//     data-indeterminate:text-primary-foreground\n//   `,\n//   {\n//     variants: {\n//       size: {\n//         sm: \"size-4.5 [&_svg]:size-3\",\n//         md: \"size-5 [&_svg]:size-3.5\",\n//         lg: \"size-5.5 [&_svg]:size-4\",\n//       },\n//     },\n//     defaultVariants: {\n//       size: \"md\",\n//     },\n//   },\n// );\n",
+      "type": "registry:ui",
+      "target": "components/ui/checkbox/variants.ts"
+    }
+  ],
+  "type": "registry:ui"
+}
