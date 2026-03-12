@@ -59,20 +59,8 @@ async function fixRegistryTargets() {
       // Set target based on folder type
       if (folder === "ui") {
         // UI components: components/ui/{relativePath}
-        // SPECIAL CASE: radix.tsx and base.tsx should always map to index.tsx
-        let targetPath = relativePath;
-
-        // Check if the file is radix.tsx or base.tsx
-        if (
-          targetPath.endsWith("/radix.tsx") ||
-          targetPath.endsWith("/base.tsx")
-        ) {
-          // Replace radix.tsx or base.tsx with index.tsx
-          targetPath = targetPath.replace(/\/(radix|base)\.tsx$/, "/index.tsx");
-          console.log(`  Mapping ${relativePath} → ${targetPath}`);
-        }
-
-        const newTarget = `components/ui/${targetPath}`;
+        // Keep original filename (base.tsx stays base.tsx, radix.tsx stays radix.tsx)
+        const newTarget = `components/ui/${relativePath}`;
 
         // Only mark as modified if target actually changed
         if (fileEntry.target !== newTarget) {

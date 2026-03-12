@@ -11,7 +11,7 @@
       "path": "registry/default/ui/radio-group/base.tsx",
       "content": "\"use client\";\n\nimport { Radio as RadioPrimitive } from \"@base-ui/react/radio\";\nimport { RadioGroup as RadioGroupPrimitive } from \"@base-ui/react/radio-group\";\nimport { VariantProps } from \"class-variance-authority\";\nimport { cn } from \"@/lib/utils\";\nimport { Circle } from \"lucide-react\";\nimport { radioGroupVariants, radioItemVariants } from \"./variants\";\n\ninterface RadioGroupProps\n  extends\n    React.ComponentProps<typeof RadioGroupPrimitive>,\n    VariantProps<typeof radioGroupVariants> {\n  size?: \"sm\" | \"md\" | \"lg\";\n}\nfunction RadioGroup({ className, variant, size, ...props }: RadioGroupProps) {\n  return (\n    <RadioGroupPrimitive\n      data-slot=\"radio-group\"\n      className={cn(radioGroupVariants({ variant, size }), className)}\n      {...props}\n    />\n  );\n}\n\nfunction RadioGroupItem({\n  className,\n  size,\n  ...props\n}: RadioPrimitive.Root.Props & { size?: \"sm\" | \"md\" | \"lg\" }) {\n  return (\n    <RadioPrimitive.Root\n      data-slot=\"radio-group-item\"\n      className={cn(radioItemVariants({ size }), className)}\n      {...props}\n    >\n      <RadioPrimitive.Indicator\n        data-slot=\"radio-group-indicator\"\n        className=\"flex items-center justify-center\"\n      >\n        <Circle className=\"fill-current text-current\" />\n      </RadioPrimitive.Indicator>\n    </RadioPrimitive.Root>\n  );\n}\n\nexport { RadioGroup, RadioGroupItem };\n",
       "type": "registry:ui",
-      "target": "components/ui/radio-group/index.tsx"
+      "target": "components/ui/radio-group/base.tsx"
     },
     {
       "path": "registry/default/ui/radio-group/variants.ts",

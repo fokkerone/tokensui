@@ -29,19 +29,19 @@
       "path": "registry/default/ui/input/radix.tsx",
       "content": "import * as React from \"react\";\nimport { cn } from \"@/registry/default/lib/utils\";\nimport { type VariantProps } from \"class-variance-authority\";\nimport {\n  inputVariants,\n  inputAddonVariants,\n  inputGroupVariants,\n  inputWrapperVariants,\n} from \"./variants\";\n\nfunction Input({\n  className,\n  type,\n  variant,\n  ...props\n}: React.ComponentProps<\"input\"> & VariantProps<typeof inputVariants>) {\n  return (\n    <input\n      data-slot=\"input\"\n      type={type}\n      className={cn(inputVariants({ variant }), className)}\n      {...props}\n    />\n  );\n}\n\nfunction InputAddon({\n  className,\n  variant,\n  mode,\n  ...props\n}: React.ComponentProps<\"div\"> & VariantProps<typeof inputAddonVariants>) {\n  return (\n    <div\n      data-slot=\"input-addon\"\n      className={cn(inputAddonVariants({ variant, mode }), className)}\n      {...props}\n    />\n  );\n}\n\nfunction InputGroup({\n  className,\n  ...props\n}: React.ComponentProps<\"div\"> & VariantProps<typeof inputGroupVariants>) {\n  return (\n    <div\n      data-slot=\"input-group\"\n      className={cn(inputGroupVariants(), className)}\n      {...props}\n    />\n  );\n}\n\nfunction InputWrapper({\n  className,\n  variant,\n  ...props\n}: React.ComponentProps<\"div\"> & VariantProps<typeof inputWrapperVariants>) {\n  return (\n    <div\n      data-slot=\"input-wrapper\"\n      className={cn(\n        inputVariants({ variant }),\n        inputWrapperVariants({ variant }),\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport {\n  Input,\n  InputAddon,\n  InputGroup,\n  InputWrapper,\n  inputVariants,\n  inputAddonVariants,\n};\n",
       "type": "registry:ui",
-      "target": "components/ui/input/index.tsx"
+      "target": "components/ui/input/radix.tsx"
     },
     {
       "path": "registry/default/ui/label/radix.tsx",
       "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { cn } from \"@/registry/default/lib/utils\";\nimport { type VariantProps } from \"class-variance-authority\";\nimport { Label as LabelPrimitive } from \"radix-ui\";\nimport { labelVariants } from \"./variants\";\n\nfunction Label({\n  className,\n  variant,\n  ...props\n}: React.ComponentProps<typeof LabelPrimitive.Root> &\n  VariantProps<typeof labelVariants>) {\n  return (\n    <LabelPrimitive.Root\n      data-slot=\"label\"\n      className={cn(labelVariants({ variant }), className)}\n      {...props}\n    />\n  );\n}\n\nexport { Label };\n",
       "type": "registry:ui",
-      "target": "components/ui/label/index.tsx"
+      "target": "components/ui/label/radix.tsx"
     },
     {
       "path": "registry/default/ui/slider/radix.tsx",
       "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { cn } from \"@/registry/default/lib/utils\";\nimport { Slider as SliderPrimitive } from \"radix-ui\";\nimport {\n  sliderRootClasses,\n  sliderThumbClasses,\n  sliderTrackClasses,\n} from \"./variants\";\n\nfunction Slider({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<typeof SliderPrimitive.Root>) {\n  return (\n    <SliderPrimitive.Root\n      data-slot=\"slider\"\n      className={cn(sliderRootClasses, className)}\n      {...props}\n    >\n      <SliderPrimitive.Track className={cn(sliderTrackClasses)}>\n        <SliderPrimitive.Range className=\"absolute h-full bg-primary\" />\n      </SliderPrimitive.Track>\n      {children}\n    </SliderPrimitive.Root>\n  );\n}\n\nfunction SliderThumb({\n  className,\n  ...props\n}: React.ComponentProps<typeof SliderPrimitive.Thumb>) {\n  return (\n    <SliderPrimitive.Thumb\n      data-slot=\"slider-thumb\"\n      className={cn(sliderThumbClasses, className)}\n      {...props}\n    />\n  );\n}\n\nexport { Slider, SliderThumb };\n",
       "type": "registry:ui",
-      "target": "components/ui/slider/index.tsx"
+      "target": "components/ui/slider/radix.tsx"
     },
     {
       "path": "registry/default/lib/utils.ts",

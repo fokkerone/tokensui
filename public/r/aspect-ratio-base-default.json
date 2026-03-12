@@ -18,7 +18,7 @@
       "path": "registry/default/ui/aspect-ratio/radix.tsx",
       "content": "'use client';\n\nimport * as React from 'react';\nimport { AspectRatio as AspectRatioPrimitive } from 'radix-ui';\n\nfunction AspectRatio({ ...props }: React.ComponentProps<typeof AspectRatioPrimitive.Root>) {\n  return <AspectRatioPrimitive.Root data-slot=\"aspect-ratio\" {...props} />;\n}\n\nexport { AspectRatio };\n",
       "type": "registry:ui",
-      "target": "components/ui/aspect-ratio/index.tsx"
+      "target": "components/ui/aspect-ratio/radix.tsx"
     }
   ],
   "type": "registry:component"
