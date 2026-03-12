@@ -9,8 +9,8 @@
     "@base-ui/react"
   ],
   "registryDependencies": [
-    "@toui/field-radix.json",
-    "@toui/input-group-base.json"
+    "@toui/field-radix",
+    "@toui/input-group-base"
   ],
   "files": [
     {

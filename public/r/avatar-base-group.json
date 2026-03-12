@@ -9,8 +9,8 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@toui/avatar-base.json",
-    "@toui/button-radix.json"
+    "@toui/avatar-base",
+    "@toui/button-radix"
   ],
   "files": [
     {

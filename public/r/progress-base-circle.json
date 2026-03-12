@@ -8,8 +8,8 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "@toui/progress-base.json",
-    "@toui/slider-base.json"
+    "@toui/progress-base",
+    "@toui/slider-base"
   ],
   "files": [
     {

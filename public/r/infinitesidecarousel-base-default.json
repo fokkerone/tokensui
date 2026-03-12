@@ -6,7 +6,7 @@
     "usehooks-ts"
   ],
   "registryDependencies": [
-    "@toui/sidescroller.json"
+    "@toui/sidescroller"
   ],
   "files": [
     {

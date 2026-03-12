@@ -11,7 +11,7 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "@toui/dialog-base.json"
+    "@toui/dialog-base"
   ],
   "files": [
     {

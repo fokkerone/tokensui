@@ -10,9 +10,9 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@toui/breadcrumb-base.json",
-    "@toui/button-radix.json",
-    "@toui/dropdown-menu.json"
+    "@toui/breadcrumb-base",
+    "@toui/button-radix",
+    "@toui/dropdown-menu"
   ],
   "files": [
     {

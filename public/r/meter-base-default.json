@@ -7,7 +7,7 @@
     "@base-ui/react"
   ],
   "registryDependencies": [
-    "@toui/meter-base.json"
+    "@toui/meter-base"
   ],
   "files": [
     {

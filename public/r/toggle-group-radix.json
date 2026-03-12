@@ -8,7 +8,7 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "@toui/toggle-radix.json"
+    "@toui/toggle-radix"
   ],
   "files": [
     {

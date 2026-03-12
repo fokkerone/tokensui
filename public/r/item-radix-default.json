@@ -10,7 +10,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/item-radix.json"
+    "@toui/item-radix"
   ],
   "files": [
     {

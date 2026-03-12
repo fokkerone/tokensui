@@ -8,7 +8,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/tree-base.json"
+    "@toui/tree-base"
   ],
   "files": [
     {

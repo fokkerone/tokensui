@@ -9,13 +9,13 @@
     "recharts"
   ],
   "registryDependencies": [
-    "@toui/card-radix.json",
-    "@toui/badge-radix.json",
-    "@toui/button-radix.json",
-    "@toui/chart.json",
-    "@toui/dropdown-menu.json",
-    "@toui/select-radix.json",
-    "@toui/toggle-group.json"
+    "@toui/card-radix",
+    "@toui/badge-radix",
+    "@toui/button-radix",
+    "@toui/chart",
+    "@toui/dropdown-menu",
+    "@toui/select-radix",
+    "@toui/toggle-group"
   ],
   "files": [
     {

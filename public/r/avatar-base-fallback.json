@@ -9,7 +9,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/avatar-base.json"
+    "@toui/avatar-base"
   ],
   "files": [
     {

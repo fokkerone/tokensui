@@ -9,11 +9,11 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@toui/accordion-radix.json",
-    "@toui/button-radix.json",
-    "@toui/radio-group-radix.json",
-    "@toui/select-radix.json",
-    "@toui/carousel-base.json"
+    "@toui/accordion-radix",
+    "@toui/button-radix",
+    "@toui/radio-group-radix",
+    "@toui/select-radix",
+    "@toui/carousel-base"
   ],
   "files": [
     {

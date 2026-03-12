@@ -9,10 +9,10 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/badge-radix.json",
-    "@toui/button-radix.json",
-    "@toui/input-radix.json",
-    "@toui/separator.json"
+    "@toui/badge-radix",
+    "@toui/button-radix",
+    "@toui/input-radix",
+    "@toui/separator"
   ],
   "files": [
     {

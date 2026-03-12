@@ -15,9 +15,9 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@toui/button-base.json",
-    "@toui/data-grid.json",
-    "@toui/data-grid-table.json"
+    "@toui/button-base",
+    "@toui/data-grid",
+    "@toui/data-grid-table"
   ],
   "files": [
     {

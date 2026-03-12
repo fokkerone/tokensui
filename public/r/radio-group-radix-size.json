@@ -9,8 +9,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/label-radix.json",
-    "@toui/radio-group-radix.json"
+    "@toui/label-radix",
+    "@toui/radio-group-radix"
   ],
   "files": [
     {

@@ -8,8 +8,8 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "@toui/button-base.json",
-    "@toui/tooltip-base.json"
+    "@toui/button-base",
+    "@toui/tooltip-base"
   ],
   "files": [
     {

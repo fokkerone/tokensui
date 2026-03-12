@@ -9,11 +9,11 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/button-base.json",
-    "@toui/input-base.json",
-    "@toui/label-base.json",
-    "@toui/sheet-base.json",
-    "@toui/textarea-base.json"
+    "@toui/button-base",
+    "@toui/input-base",
+    "@toui/label-base",
+    "@toui/sheet-base",
+    "@toui/textarea-base"
   ],
   "files": [
     {

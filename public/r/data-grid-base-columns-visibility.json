@@ -10,16 +10,16 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/avatar-radix.json",
-    "@toui/badge-radix.json",
-    "@toui/button-radix.json",
-    "@toui/card-radix.json",
-    "@toui/data-grid.json",
-    "@toui/data-grid-column-header.json",
-    "@toui/data-grid-column-visibility.json",
-    "@toui/data-grid-pagination.json",
-    "@toui/data-grid-table.json",
-    "@toui/scroll-area.json"
+    "@toui/avatar-radix",
+    "@toui/badge-radix",
+    "@toui/button-radix",
+    "@toui/card-radix",
+    "@toui/data-grid",
+    "@toui/data-grid-column-header",
+    "@toui/data-grid-column-visibility",
+    "@toui/data-grid-pagination",
+    "@toui/data-grid-table",
+    "@toui/scroll-area"
   ],
   "files": [
     {

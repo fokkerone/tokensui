@@ -12,7 +12,7 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "@toui/dialog-radix.json"
+    "@toui/dialog-radix"
   ],
   "files": [
     {

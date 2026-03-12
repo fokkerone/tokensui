@@ -10,12 +10,12 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/card-radix.json",
-    "@toui/chart.json",
-    "@toui/toggle-group.json",
-    "@toui/select-radix.json",
-    "@toui/toggle-group-radix.json",
-    "@toui/tooltip-radix.json"
+    "@toui/card-radix",
+    "@toui/chart",
+    "@toui/toggle-group",
+    "@toui/select-radix",
+    "@toui/toggle-group-radix",
+    "@toui/tooltip-radix"
   ],
   "files": [
     {

@@ -12,10 +12,10 @@
     "react-day-picker"
   ],
   "registryDependencies": [
-    "@toui/button-radix.json",
-    "@toui/calendar.json",
-    "@toui/popover.json",
-    "@toui/scroll-area.json"
+    "@toui/button-radix",
+    "@toui/calendar",
+    "@toui/popover",
+    "@toui/scroll-area"
   ],
   "files": [
     {

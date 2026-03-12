@@ -11,9 +11,9 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/avatar-radix.json",
-    "@toui/button-radix.json",
-    "@toui/filters.json"
+    "@toui/avatar-radix",
+    "@toui/button-radix",
+    "@toui/filters"
   ],
   "files": [
     {

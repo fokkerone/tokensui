@@ -3,7 +3,7 @@
   "name": "svg-text-base-default",
   "dependencies": [],
   "registryDependencies": [
-    "@toui/svg-text.json"
+    "@toui/svg-text"
   ],
   "files": [
     {

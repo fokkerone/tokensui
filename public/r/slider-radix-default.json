@@ -7,7 +7,7 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@toui/slider-radix.json"
+    "@toui/slider-radix"
   ],
   "files": [
     {

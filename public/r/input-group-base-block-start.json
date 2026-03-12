@@ -9,8 +9,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/field-base.json",
-    "@toui/input-group-base.json"
+    "@toui/field-base",
+    "@toui/input-group-base"
   ],
   "files": [
     {

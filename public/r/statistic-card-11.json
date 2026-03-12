@@ -8,16 +8,16 @@
     "tailwind-merge"
   ],
   "registryDependencies": [
-    "@toui/button-radix.json",
-    "@toui/card-radix.json",
-    "@toui/progress-radix.json",
-    "@toui/badge-radix.json",
-    "@toui/dropdown-menu.json",
-    "@toui/select-radix.json",
-    "@toui/separator.json",
-    "@toui/tooltip.json",
-    "@toui/tooltip-radix.json",
-    "@toui/separator-radix.json"
+    "@toui/button-radix",
+    "@toui/card-radix",
+    "@toui/progress-radix",
+    "@toui/badge-radix",
+    "@toui/dropdown-menu",
+    "@toui/select-radix",
+    "@toui/separator",
+    "@toui/tooltip",
+    "@toui/tooltip-radix",
+    "@toui/separator-radix"
   ],
   "files": [
     {

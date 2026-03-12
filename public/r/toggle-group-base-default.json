@@ -8,7 +8,7 @@
     "@base-ui/react"
   ],
   "registryDependencies": [
-    "@toui/toggle-group-base.json"
+    "@toui/toggle-group-base"
   ],
   "files": [
     {

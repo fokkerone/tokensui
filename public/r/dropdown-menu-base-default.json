@@ -9,9 +9,9 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/badge-radix.json",
-    "@toui/button-radix.json",
-    "@toui/dropdown-menu.json"
+    "@toui/badge-radix",
+    "@toui/button-radix",
+    "@toui/dropdown-menu"
   ],
   "files": [
     {

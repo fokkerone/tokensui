@@ -3,7 +3,7 @@
   "name": "video-text-base-default",
   "dependencies": [],
   "registryDependencies": [
-    "@toui/video-text.json"
+    "@toui/video-text"
   ],
   "files": [
     {

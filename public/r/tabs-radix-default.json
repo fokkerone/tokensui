@@ -8,7 +8,7 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@toui/tabs-radix.json"
+    "@toui/tabs-radix"
   ],
   "files": [
     {

@@ -10,7 +10,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/combobox-radix.json"
+    "@toui/combobox-radix"
   ],
   "files": [
     {

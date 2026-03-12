@@ -12,8 +12,8 @@
     "recharts"
   ],
   "registryDependencies": [
-    "@toui/button-radix.json",
-    "@toui/drawer.json"
+    "@toui/button-radix",
+    "@toui/drawer"
   ],
   "files": [
     {

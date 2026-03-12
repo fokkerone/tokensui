@@ -10,8 +10,8 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@toui/checkbox-radix.json",
-    "@toui/data-grid.json"
+    "@toui/checkbox-radix",
+    "@toui/data-grid"
   ],
   "files": [
     {

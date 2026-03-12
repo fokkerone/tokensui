@@ -5,7 +5,7 @@
     "motion"
   ],
   "registryDependencies": [
-    "@toui/grid-background.json"
+    "@toui/grid-background"
   ],
   "files": [
     {

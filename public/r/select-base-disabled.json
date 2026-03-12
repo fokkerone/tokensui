@@ -7,7 +7,7 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "@toui/select-base.json"
+    "@toui/select-base"
   ],
   "files": [
     {

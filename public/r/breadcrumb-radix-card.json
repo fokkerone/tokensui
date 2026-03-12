@@ -9,8 +9,8 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "@toui/breadcrumb-radix.json",
-    "@toui/card-radix.json"
+    "@toui/breadcrumb-radix",
+    "@toui/card-radix"
   ],
   "files": [
     {

@@ -12,17 +12,17 @@
     "cmdk"
   ],
   "registryDependencies": [
-    "@toui/alert-radix.json",
-    "@toui/avatar-radix.json",
-    "@toui/badge-radix.json",
-    "@toui/button-radix.json",
-    "@toui/data-grid.json",
-    "@toui/data-grid-column-header.json",
-    "@toui/data-grid-pagination.json",
-    "@toui/data-grid-table.json",
-    "@toui/filters.json",
-    "@toui/scroll-area.json",
-    "@toui/skeleton.json"
+    "@toui/alert-radix",
+    "@toui/avatar-radix",
+    "@toui/badge-radix",
+    "@toui/button-radix",
+    "@toui/data-grid",
+    "@toui/data-grid-column-header",
+    "@toui/data-grid-pagination",
+    "@toui/data-grid-table",
+    "@toui/filters",
+    "@toui/scroll-area",
+    "@toui/skeleton"
   ],
   "files": [
     {

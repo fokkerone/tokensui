@@ -9,7 +9,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/tabs-base.json"
+    "@toui/tabs-base"
   ],
   "files": [
     {

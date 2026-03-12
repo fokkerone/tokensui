@@ -8,8 +8,8 @@
     "@base-ui/react"
   ],
   "registryDependencies": [
-    "@toui/label-base.json",
-    "@toui/separator-base.json"
+    "@toui/label-base",
+    "@toui/separator-base"
   ],
   "files": [
     {

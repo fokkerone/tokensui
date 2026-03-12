@@ -8,7 +8,7 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "@toui/separator-radix.json"
+    "@toui/separator-radix"
   ],
   "files": [
     {

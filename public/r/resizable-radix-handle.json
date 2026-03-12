@@ -6,7 +6,7 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "@toui/resizeable-base.json"
+    "@toui/resizeable-base"
   ],
   "files": [
     {

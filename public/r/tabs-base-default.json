@@ -8,7 +8,7 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "@toui/tabs-base.json"
+    "@toui/tabs-base"
   ],
   "files": [
     {

@@ -9,13 +9,13 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/alert-dialog-radix.json",
-    "@toui/button-radix.json",
-    "@toui/card-radix.json",
-    "@toui/checkbox-radix.json",
-    "@toui/field-radix.json",
-    "@toui/input-group.json",
-    "@toui/label-radix.json"
+    "@toui/alert-dialog-radix",
+    "@toui/button-radix",
+    "@toui/card-radix",
+    "@toui/checkbox-radix",
+    "@toui/field-radix",
+    "@toui/input-group",
+    "@toui/label-radix"
   ],
   "files": [
     {

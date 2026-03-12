@@ -10,10 +10,10 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/data-grid.json",
-    "@toui/data-grid-pagination.json",
-    "@toui/data-grid-table.json",
-    "@toui/scroll-area.json"
+    "@toui/data-grid",
+    "@toui/data-grid-pagination",
+    "@toui/data-grid-table",
+    "@toui/scroll-area"
   ],
   "files": [
     {

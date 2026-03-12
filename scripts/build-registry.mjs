@@ -42,13 +42,13 @@ const DEPENDENCIES_VERSION_MAP = {
 const REGISTRY_DEPENDENCIES = {
   ui: {
     "data-grid": [
-      `${REGISTRY_URL}/data-grid-column-filter.json`,
-      `${REGISTRY_URL}/data-grid-column-header.json`,
-      `${REGISTRY_URL}/data-grid-column-visibility.json`,
-      `${REGISTRY_URL}/data-grid-pagination.json`,
-      `${REGISTRY_URL}/data-grid-table-dnd.json`,
-      `${REGISTRY_URL}/data-grid-table-dnd-rows.json`,
-      `${REGISTRY_URL}/data-grid-table.json`,
+      `${REGISTRY_URL}/data-grid-column-filter`,
+      `${REGISTRY_URL}/data-grid-column-header`,
+      `${REGISTRY_URL}/data-grid-column-visibility`,
+      `${REGISTRY_URL}/data-grid-pagination`,
+      `${REGISTRY_URL}/data-grid-table-dnd`,
+      `${REGISTRY_URL}/data-grid-table-dnd-rows`,
+      `${REGISTRY_URL}/data-grid-table`,
     ],
     // Add other components as needed
   },
@@ -190,9 +190,7 @@ async function buildRegistry() {
         const compMatches = Array.from(fileContent.matchAll(compImportRegex));
         const uiDeps = [
           ...new Set(
-            uiMatches.map(
-              (m) => `${REGISTRY_URL}/${m[1].replace(/\//g, "-")}.json`,
-            ),
+            uiMatches.map((m) => `${REGISTRY_URL}/${m[1].replace(/\//g, "-")}`),
           ),
         ];
         const compDeps = [
@@ -200,7 +198,7 @@ async function buildRegistry() {
             compMatches.map((m) => {
               // Remove subfolders, map e.g. data-grid/table-dnd to data-grid-table-dnd
               const depName = m[1].replace(/\//g, "-");
-              return `${REGISTRY_URL}/${depName}.json`;
+              return `${REGISTRY_URL}/${depName}`;
             }),
           ),
         ];
@@ -336,7 +334,7 @@ async function buildRegistry() {
 
                 uiMatches.forEach((m) => {
                   const depName = m[1].replace(/\//g, "-");
-                  allBlockUiDeps.add(`${REGISTRY_URL}/${depName}.json`);
+                  allBlockUiDeps.add(`${REGISTRY_URL}/${depName}`);
                 });
               } catch (err) {
                 console.error(`[DEBUG] Error reading block file: ${err}`);

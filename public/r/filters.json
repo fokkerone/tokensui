@@ -11,11 +11,11 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "@toui/command-radix.json",
-    "@toui/dropdown-menu.json",
-    "@toui/popover.json",
-    "@toui/switch.json",
-    "@toui/tooltip.json"
+    "@toui/command-radix",
+    "@toui/dropdown-menu",
+    "@toui/popover",
+    "@toui/switch",
+    "@toui/tooltip"
   ],
   "files": [
     {

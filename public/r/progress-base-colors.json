@@ -7,7 +7,7 @@
     "@base-ui/react"
   ],
   "registryDependencies": [
-    "@toui/progress-base.json"
+    "@toui/progress-base"
   ],
   "files": [
     {

@@ -11,8 +11,8 @@
     "tailwind-merge"
   ],
   "registryDependencies": [
-    "@toui/button-radix.json",
-    "@toui/filters.json"
+    "@toui/button-radix",
+    "@toui/filters"
   ],
   "files": [
     {

@@ -15,11 +15,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/input-radix.json",
-        "@toui/navigation-menu-radix.json",
-        "@toui/navbar-base.json",
-        "@toui/sidebar-radix.json"
+        "@toui/button-radix",
+        "@toui/input-radix",
+        "@toui/navigation-menu-radix",
+        "@toui/navbar-base",
+        "@toui/sidebar-radix"
       ]
     },
     {
@@ -34,11 +34,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/navigation-menu-radix.json",
-        "@toui/input-radix.json",
-        "@toui/navbar-base.json",
-        "@toui/sidebar-radix.json"
+        "@toui/button-radix",
+        "@toui/navigation-menu-radix",
+        "@toui/input-radix",
+        "@toui/navbar-base",
+        "@toui/sidebar-radix"
       ]
     },
     {
@@ -55,11 +55,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/navbar-base.json",
-        "@toui/sidebar-radix.json",
-        "@toui/button-radix.json",
-        "@toui/input-radix.json",
-        "@toui/navigation-menu-radix.json"
+        "@toui/navbar-base",
+        "@toui/sidebar-radix",
+        "@toui/button-radix",
+        "@toui/input-radix",
+        "@toui/navigation-menu-radix"
       ]
     },
     {
@@ -74,21 +74,21 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/card-radix.json",
-        "@toui/avatar-radix.json",
-        "@toui/navigation-menu.json",
-        "@toui/breadcrumb-radix.json",
-        "@toui/progress-radix.json",
-        "@toui/sidebar-radix.json",
-        "@toui/separator-radix.json",
-        "@toui/scroll-area-radix.json",
-        "@toui/collapsible-radix.json",
-        "@toui/resizeable-base.json",
-        "@toui/button-base.json",
-        "@toui/separator-base.json",
-        "@toui/card-base.json",
-        "@toui/avatar-base.json"
+        "@toui/button-radix",
+        "@toui/card-radix",
+        "@toui/avatar-radix",
+        "@toui/navigation-menu",
+        "@toui/breadcrumb-radix",
+        "@toui/progress-radix",
+        "@toui/sidebar-radix",
+        "@toui/separator-radix",
+        "@toui/scroll-area-radix",
+        "@toui/collapsible-radix",
+        "@toui/resizeable-base",
+        "@toui/button-base",
+        "@toui/separator-base",
+        "@toui/card-base",
+        "@toui/avatar-base"
       ]
     },
     {
@@ -103,21 +103,21 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/progress-radix.json",
-        "@toui/card-radix.json",
-        "@toui/avatar-radix.json",
-        "@toui/sidebar-radix.json",
-        "@toui/navigation-menu.json",
-        "@toui/breadcrumb-radix.json",
-        "@toui/separator-radix.json",
-        "@toui/scroll-area-radix.json",
-        "@toui/collapsible-radix.json",
-        "@toui/resizeable-base.json",
-        "@toui/button-base.json",
-        "@toui/separator-base.json",
-        "@toui/card-base.json",
-        "@toui/avatar-base.json"
+        "@toui/button-radix",
+        "@toui/progress-radix",
+        "@toui/card-radix",
+        "@toui/avatar-radix",
+        "@toui/sidebar-radix",
+        "@toui/navigation-menu",
+        "@toui/breadcrumb-radix",
+        "@toui/separator-radix",
+        "@toui/scroll-area-radix",
+        "@toui/collapsible-radix",
+        "@toui/resizeable-base",
+        "@toui/button-base",
+        "@toui/separator-base",
+        "@toui/card-base",
+        "@toui/avatar-base"
       ]
     },
     {
@@ -132,21 +132,21 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/separator-radix.json",
-        "@toui/scroll-area-radix.json",
-        "@toui/card-radix.json",
-        "@toui/avatar-radix.json",
-        "@toui/collapsible-radix.json",
-        "@toui/breadcrumb-radix.json",
-        "@toui/navigation-menu.json",
-        "@toui/progress-radix.json",
-        "@toui/sidebar-radix.json",
-        "@toui/resizeable-base.json",
-        "@toui/button-base.json",
-        "@toui/separator-base.json",
-        "@toui/card-base.json",
-        "@toui/avatar-base.json"
+        "@toui/button-radix",
+        "@toui/separator-radix",
+        "@toui/scroll-area-radix",
+        "@toui/card-radix",
+        "@toui/avatar-radix",
+        "@toui/collapsible-radix",
+        "@toui/breadcrumb-radix",
+        "@toui/navigation-menu",
+        "@toui/progress-radix",
+        "@toui/sidebar-radix",
+        "@toui/resizeable-base",
+        "@toui/button-base",
+        "@toui/separator-base",
+        "@toui/card-base",
+        "@toui/avatar-base"
       ]
     },
     {
@@ -161,21 +161,21 @@
         }
       ],
       "registryDependencies": [
-        "@toui/resizeable-base.json",
-        "@toui/button-base.json",
-        "@toui/separator-base.json",
-        "@toui/card-base.json",
-        "@toui/avatar-base.json",
-        "@toui/collapsible-radix.json",
-        "@toui/sidebar-radix.json",
-        "@toui/button-radix.json",
-        "@toui/card-radix.json",
-        "@toui/avatar-radix.json",
-        "@toui/navigation-menu.json",
-        "@toui/breadcrumb-radix.json",
-        "@toui/progress-radix.json",
-        "@toui/separator-radix.json",
-        "@toui/scroll-area-radix.json"
+        "@toui/resizeable-base",
+        "@toui/button-base",
+        "@toui/separator-base",
+        "@toui/card-base",
+        "@toui/avatar-base",
+        "@toui/collapsible-radix",
+        "@toui/sidebar-radix",
+        "@toui/button-radix",
+        "@toui/card-radix",
+        "@toui/avatar-radix",
+        "@toui/navigation-menu",
+        "@toui/breadcrumb-radix",
+        "@toui/progress-radix",
+        "@toui/separator-radix",
+        "@toui/scroll-area-radix"
       ]
     },
     {
@@ -190,22 +190,22 @@
         }
       ],
       "registryDependencies": [
-        "@toui/sidebar-radix.json",
-        "@toui/resizeable-base.json",
-        "@toui/separator-base.json",
-        "@toui/card-base.json",
-        "@toui/sidebar-radix-sidebar-pattern01.json",
-        "@toui/button-radix.json",
-        "@toui/card-radix.json",
-        "@toui/avatar-radix.json",
-        "@toui/navigation-menu.json",
-        "@toui/breadcrumb-radix.json",
-        "@toui/progress-radix.json",
-        "@toui/separator-radix.json",
-        "@toui/scroll-area-radix.json",
-        "@toui/collapsible-radix.json",
-        "@toui/button-base.json",
-        "@toui/avatar-base.json"
+        "@toui/sidebar-radix",
+        "@toui/resizeable-base",
+        "@toui/separator-base",
+        "@toui/card-base",
+        "@toui/sidebar-radix-sidebar-pattern01",
+        "@toui/button-radix",
+        "@toui/card-radix",
+        "@toui/avatar-radix",
+        "@toui/navigation-menu",
+        "@toui/breadcrumb-radix",
+        "@toui/progress-radix",
+        "@toui/separator-radix",
+        "@toui/scroll-area-radix",
+        "@toui/collapsible-radix",
+        "@toui/button-base",
+        "@toui/avatar-base"
       ]
     },
     {
@@ -220,22 +220,22 @@
         }
       ],
       "registryDependencies": [
-        "@toui/sidebar-radix.json",
-        "@toui/resizeable-base.json",
-        "@toui/separator-base.json",
-        "@toui/card-base.json",
-        "@toui/sidebar-radix-sidebar-pattern02.json",
-        "@toui/button-radix.json",
-        "@toui/card-radix.json",
-        "@toui/avatar-radix.json",
-        "@toui/navigation-menu.json",
-        "@toui/breadcrumb-radix.json",
-        "@toui/progress-radix.json",
-        "@toui/separator-radix.json",
-        "@toui/scroll-area-radix.json",
-        "@toui/collapsible-radix.json",
-        "@toui/button-base.json",
-        "@toui/avatar-base.json"
+        "@toui/sidebar-radix",
+        "@toui/resizeable-base",
+        "@toui/separator-base",
+        "@toui/card-base",
+        "@toui/sidebar-radix-sidebar-pattern02",
+        "@toui/button-radix",
+        "@toui/card-radix",
+        "@toui/avatar-radix",
+        "@toui/navigation-menu",
+        "@toui/breadcrumb-radix",
+        "@toui/progress-radix",
+        "@toui/separator-radix",
+        "@toui/scroll-area-radix",
+        "@toui/collapsible-radix",
+        "@toui/button-base",
+        "@toui/avatar-base"
       ]
     },
     {
@@ -250,13 +250,13 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-dialog-radix.json",
-        "@toui/button-radix.json",
-        "@toui/card-radix.json",
-        "@toui/checkbox-radix.json",
-        "@toui/field-radix.json",
-        "@toui/input-group.json",
-        "@toui/label-radix.json"
+        "@toui/alert-dialog-radix",
+        "@toui/button-radix",
+        "@toui/card-radix",
+        "@toui/checkbox-radix",
+        "@toui/field-radix",
+        "@toui/input-group",
+        "@toui/label-radix"
       ]
     },
     {
@@ -271,9 +271,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/card-radix.json"
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/card-radix"
       ]
     },
     {
@@ -288,16 +288,16 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/card-radix.json",
-        "@toui/dropdown-menu.json",
-        "@toui/progress-radix.json",
-        "@toui/select-radix.json",
-        "@toui/separator.json",
-        "@toui/tooltip.json",
-        "@toui/tooltip-radix.json",
-        "@toui/separator-radix.json"
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/card-radix",
+        "@toui/dropdown-menu",
+        "@toui/progress-radix",
+        "@toui/select-radix",
+        "@toui/separator",
+        "@toui/tooltip",
+        "@toui/tooltip-radix",
+        "@toui/separator-radix"
       ]
     },
     {
@@ -312,16 +312,16 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/card-radix.json",
-        "@toui/dropdown-menu.json",
-        "@toui/progress-radix.json",
-        "@toui/select-radix.json",
-        "@toui/separator.json",
-        "@toui/tooltip.json",
-        "@toui/tooltip-radix.json",
-        "@toui/separator-radix.json"
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/card-radix",
+        "@toui/dropdown-menu",
+        "@toui/progress-radix",
+        "@toui/select-radix",
+        "@toui/separator",
+        "@toui/tooltip",
+        "@toui/tooltip-radix",
+        "@toui/separator-radix"
       ]
     },
     {
@@ -336,16 +336,16 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/card-radix.json",
-        "@toui/progress-radix.json",
-        "@toui/badge-radix.json",
-        "@toui/dropdown-menu.json",
-        "@toui/select-radix.json",
-        "@toui/separator.json",
-        "@toui/tooltip.json",
-        "@toui/tooltip-radix.json",
-        "@toui/separator-radix.json"
+        "@toui/button-radix",
+        "@toui/card-radix",
+        "@toui/progress-radix",
+        "@toui/badge-radix",
+        "@toui/dropdown-menu",
+        "@toui/select-radix",
+        "@toui/separator",
+        "@toui/tooltip",
+        "@toui/tooltip-radix",
+        "@toui/separator-radix"
       ]
     },
     {
@@ -360,16 +360,16 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/card-radix.json",
-        "@toui/button-radix.json",
-        "@toui/dropdown-menu.json",
-        "@toui/progress-radix.json",
-        "@toui/select-radix.json",
-        "@toui/separator.json",
-        "@toui/tooltip.json",
-        "@toui/tooltip-radix.json",
-        "@toui/separator-radix.json"
+        "@toui/badge-radix",
+        "@toui/card-radix",
+        "@toui/button-radix",
+        "@toui/dropdown-menu",
+        "@toui/progress-radix",
+        "@toui/select-radix",
+        "@toui/separator",
+        "@toui/tooltip",
+        "@toui/tooltip-radix",
+        "@toui/separator-radix"
       ]
     },
     {
@@ -384,16 +384,16 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/card-radix.json",
-        "@toui/dropdown-menu.json",
-        "@toui/badge-radix.json",
-        "@toui/progress-radix.json",
-        "@toui/select-radix.json",
-        "@toui/separator.json",
-        "@toui/tooltip.json",
-        "@toui/tooltip-radix.json",
-        "@toui/separator-radix.json"
+        "@toui/button-radix",
+        "@toui/card-radix",
+        "@toui/dropdown-menu",
+        "@toui/badge-radix",
+        "@toui/progress-radix",
+        "@toui/select-radix",
+        "@toui/separator",
+        "@toui/tooltip",
+        "@toui/tooltip-radix",
+        "@toui/separator-radix"
       ]
     },
     {
@@ -408,16 +408,16 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/card-radix.json",
-        "@toui/dropdown-menu.json",
-        "@toui/progress-radix.json",
-        "@toui/select-radix.json",
-        "@toui/separator.json",
-        "@toui/tooltip.json",
-        "@toui/tooltip-radix.json",
-        "@toui/separator-radix.json"
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/card-radix",
+        "@toui/dropdown-menu",
+        "@toui/progress-radix",
+        "@toui/select-radix",
+        "@toui/separator",
+        "@toui/tooltip",
+        "@toui/tooltip-radix",
+        "@toui/separator-radix"
       ]
     },
     {
@@ -432,16 +432,16 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix.json",
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/dropdown-menu.json",
-        "@toui/progress-radix.json",
-        "@toui/select-radix.json",
-        "@toui/separator.json",
-        "@toui/tooltip.json",
-        "@toui/tooltip-radix.json",
-        "@toui/separator-radix.json"
+        "@toui/card-radix",
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/dropdown-menu",
+        "@toui/progress-radix",
+        "@toui/select-radix",
+        "@toui/separator",
+        "@toui/tooltip",
+        "@toui/tooltip-radix",
+        "@toui/separator-radix"
       ]
     },
     {
@@ -456,16 +456,16 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/card-radix.json",
-        "@toui/dropdown-menu.json",
-        "@toui/progress-radix.json",
-        "@toui/select-radix.json",
-        "@toui/separator.json",
-        "@toui/tooltip.json",
-        "@toui/tooltip-radix.json",
-        "@toui/separator-radix.json"
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/card-radix",
+        "@toui/dropdown-menu",
+        "@toui/progress-radix",
+        "@toui/select-radix",
+        "@toui/separator",
+        "@toui/tooltip",
+        "@toui/tooltip-radix",
+        "@toui/separator-radix"
       ]
     },
     {
@@ -480,16 +480,16 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/card-radix.json",
-        "@toui/select-radix.json",
-        "@toui/separator.json",
-        "@toui/tooltip.json",
-        "@toui/button-radix.json",
-        "@toui/dropdown-menu.json",
-        "@toui/progress-radix.json",
-        "@toui/tooltip-radix.json",
-        "@toui/separator-radix.json"
+        "@toui/badge-radix",
+        "@toui/card-radix",
+        "@toui/select-radix",
+        "@toui/separator",
+        "@toui/tooltip",
+        "@toui/button-radix",
+        "@toui/dropdown-menu",
+        "@toui/progress-radix",
+        "@toui/tooltip-radix",
+        "@toui/separator-radix"
       ]
     },
     {
@@ -504,16 +504,16 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/card-radix.json",
-        "@toui/select-radix.json",
-        "@toui/tooltip-radix.json",
-        "@toui/button-radix.json",
-        "@toui/dropdown-menu.json",
-        "@toui/progress-radix.json",
-        "@toui/separator.json",
-        "@toui/tooltip.json",
-        "@toui/separator-radix.json"
+        "@toui/badge-radix",
+        "@toui/card-radix",
+        "@toui/select-radix",
+        "@toui/tooltip-radix",
+        "@toui/button-radix",
+        "@toui/dropdown-menu",
+        "@toui/progress-radix",
+        "@toui/separator",
+        "@toui/tooltip",
+        "@toui/separator-radix"
       ]
     },
     {
@@ -528,16 +528,16 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/card-radix.json",
-        "@toui/badge-radix.json",
-        "@toui/dropdown-menu.json",
-        "@toui/progress-radix.json",
-        "@toui/select-radix.json",
-        "@toui/separator.json",
-        "@toui/tooltip.json",
-        "@toui/tooltip-radix.json",
-        "@toui/separator-radix.json"
+        "@toui/button-radix",
+        "@toui/card-radix",
+        "@toui/badge-radix",
+        "@toui/dropdown-menu",
+        "@toui/progress-radix",
+        "@toui/select-radix",
+        "@toui/separator",
+        "@toui/tooltip",
+        "@toui/tooltip-radix",
+        "@toui/separator-radix"
       ]
     },
     {
@@ -552,16 +552,16 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/card-radix.json",
-        "@toui/dropdown-menu.json",
-        "@toui/progress-radix.json",
-        "@toui/separator-radix.json",
-        "@toui/select-radix.json",
-        "@toui/separator.json",
-        "@toui/tooltip.json",
-        "@toui/tooltip-radix.json"
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/card-radix",
+        "@toui/dropdown-menu",
+        "@toui/progress-radix",
+        "@toui/separator-radix",
+        "@toui/select-radix",
+        "@toui/separator",
+        "@toui/tooltip",
+        "@toui/tooltip-radix"
       ]
     },
     {
@@ -576,16 +576,16 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/card-radix.json",
-        "@toui/button-radix.json",
-        "@toui/dropdown-menu.json",
-        "@toui/progress-radix.json",
-        "@toui/select-radix.json",
-        "@toui/separator.json",
-        "@toui/tooltip.json",
-        "@toui/tooltip-radix.json",
-        "@toui/separator-radix.json"
+        "@toui/badge-radix",
+        "@toui/card-radix",
+        "@toui/button-radix",
+        "@toui/dropdown-menu",
+        "@toui/progress-radix",
+        "@toui/select-radix",
+        "@toui/separator",
+        "@toui/tooltip",
+        "@toui/tooltip-radix",
+        "@toui/separator-radix"
       ]
     },
     {
@@ -600,16 +600,16 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/card-radix.json",
-        "@toui/button-radix.json",
-        "@toui/dropdown-menu.json",
-        "@toui/progress-radix.json",
-        "@toui/select-radix.json",
-        "@toui/separator.json",
-        "@toui/tooltip.json",
-        "@toui/tooltip-radix.json",
-        "@toui/separator-radix.json"
+        "@toui/badge-radix",
+        "@toui/card-radix",
+        "@toui/button-radix",
+        "@toui/dropdown-menu",
+        "@toui/progress-radix",
+        "@toui/select-radix",
+        "@toui/separator",
+        "@toui/tooltip",
+        "@toui/tooltip-radix",
+        "@toui/separator-radix"
       ]
     },
     {
@@ -624,16 +624,16 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix.json",
-        "@toui/progress-radix.json",
-        "@toui/select-radix.json",
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/dropdown-menu.json",
-        "@toui/separator.json",
-        "@toui/tooltip.json",
-        "@toui/tooltip-radix.json",
-        "@toui/separator-radix.json"
+        "@toui/card-radix",
+        "@toui/progress-radix",
+        "@toui/select-radix",
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/dropdown-menu",
+        "@toui/separator",
+        "@toui/tooltip",
+        "@toui/tooltip-radix",
+        "@toui/separator-radix"
       ]
     },
     {
@@ -650,12 +650,12 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix.json",
-        "@toui/chart.json",
-        "@toui/select-radix.json",
-        "@toui/toggle-group-radix.json",
-        "@toui/tooltip-radix.json",
-        "@toui/toggle-group.json"
+        "@toui/card-radix",
+        "@toui/chart",
+        "@toui/select-radix",
+        "@toui/toggle-group-radix",
+        "@toui/tooltip-radix",
+        "@toui/toggle-group"
       ]
     },
     {
@@ -672,12 +672,12 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix.json",
-        "@toui/chart.json",
-        "@toui/select-radix.json",
-        "@toui/toggle-group-radix.json",
-        "@toui/tooltip-radix.json",
-        "@toui/toggle-group.json"
+        "@toui/card-radix",
+        "@toui/chart",
+        "@toui/select-radix",
+        "@toui/toggle-group-radix",
+        "@toui/tooltip-radix",
+        "@toui/toggle-group"
       ]
     },
     {
@@ -694,12 +694,12 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix.json",
-        "@toui/chart.json",
-        "@toui/toggle-group-radix.json",
-        "@toui/tooltip-radix.json",
-        "@toui/select-radix.json",
-        "@toui/toggle-group.json"
+        "@toui/card-radix",
+        "@toui/chart",
+        "@toui/toggle-group-radix",
+        "@toui/tooltip-radix",
+        "@toui/select-radix",
+        "@toui/toggle-group"
       ]
     },
     {
@@ -716,12 +716,12 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix.json",
-        "@toui/chart.json",
-        "@toui/toggle-group.json",
-        "@toui/select-radix.json",
-        "@toui/toggle-group-radix.json",
-        "@toui/tooltip-radix.json"
+        "@toui/card-radix",
+        "@toui/chart",
+        "@toui/toggle-group",
+        "@toui/select-radix",
+        "@toui/toggle-group-radix",
+        "@toui/tooltip-radix"
       ]
     },
     {
@@ -738,12 +738,12 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix.json",
-        "@toui/chart.json",
-        "@toui/toggle-group.json",
-        "@toui/select-radix.json",
-        "@toui/toggle-group-radix.json",
-        "@toui/tooltip-radix.json"
+        "@toui/card-radix",
+        "@toui/chart",
+        "@toui/toggle-group",
+        "@toui/select-radix",
+        "@toui/toggle-group-radix",
+        "@toui/tooltip-radix"
       ]
     },
     {
@@ -760,13 +760,13 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/card-radix.json",
-        "@toui/chart.json",
-        "@toui/dropdown-menu.json",
-        "@toui/select-radix.json",
-        "@toui/toggle-group.json"
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/card-radix",
+        "@toui/chart",
+        "@toui/dropdown-menu",
+        "@toui/select-radix",
+        "@toui/toggle-group"
       ]
     },
     {
@@ -783,13 +783,13 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/card-radix.json",
-        "@toui/chart.json",
-        "@toui/select-radix.json",
-        "@toui/button-radix.json",
-        "@toui/dropdown-menu.json",
-        "@toui/toggle-group.json"
+        "@toui/badge-radix",
+        "@toui/card-radix",
+        "@toui/chart",
+        "@toui/select-radix",
+        "@toui/button-radix",
+        "@toui/dropdown-menu",
+        "@toui/toggle-group"
       ]
     },
     {
@@ -806,13 +806,13 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/card-radix.json",
-        "@toui/chart.json",
-        "@toui/toggle-group.json",
-        "@toui/badge-radix.json",
-        "@toui/dropdown-menu.json",
-        "@toui/select-radix.json"
+        "@toui/button-radix",
+        "@toui/card-radix",
+        "@toui/chart",
+        "@toui/toggle-group",
+        "@toui/badge-radix",
+        "@toui/dropdown-menu",
+        "@toui/select-radix"
       ]
     },
     {
@@ -829,13 +829,13 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/card-radix.json",
-        "@toui/chart.json",
-        "@toui/dropdown-menu.json",
-        "@toui/badge-radix.json",
-        "@toui/select-radix.json",
-        "@toui/toggle-group.json"
+        "@toui/button-radix",
+        "@toui/card-radix",
+        "@toui/chart",
+        "@toui/dropdown-menu",
+        "@toui/badge-radix",
+        "@toui/select-radix",
+        "@toui/toggle-group"
       ]
     },
     {
@@ -852,13 +852,13 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/card-radix.json",
-        "@toui/chart.json",
-        "@toui/select-radix.json",
-        "@toui/button-radix.json",
-        "@toui/dropdown-menu.json",
-        "@toui/toggle-group.json"
+        "@toui/badge-radix",
+        "@toui/card-radix",
+        "@toui/chart",
+        "@toui/select-radix",
+        "@toui/button-radix",
+        "@toui/dropdown-menu",
+        "@toui/toggle-group"
       ]
     },
     {
@@ -875,13 +875,13 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/card-radix.json",
-        "@toui/chart.json",
-        "@toui/button-radix.json",
-        "@toui/dropdown-menu.json",
-        "@toui/select-radix.json",
-        "@toui/toggle-group.json"
+        "@toui/badge-radix",
+        "@toui/card-radix",
+        "@toui/chart",
+        "@toui/button-radix",
+        "@toui/dropdown-menu",
+        "@toui/select-radix",
+        "@toui/toggle-group"
       ]
     },
     {
@@ -898,13 +898,13 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/card-radix.json",
-        "@toui/chart.json",
-        "@toui/toggle-group.json",
-        "@toui/badge-radix.json",
-        "@toui/dropdown-menu.json",
-        "@toui/select-radix.json"
+        "@toui/button-radix",
+        "@toui/card-radix",
+        "@toui/chart",
+        "@toui/toggle-group",
+        "@toui/badge-radix",
+        "@toui/dropdown-menu",
+        "@toui/select-radix"
       ]
     },
     {
@@ -921,13 +921,13 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix.json",
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/chart.json",
-        "@toui/dropdown-menu.json",
-        "@toui/select-radix.json",
-        "@toui/toggle-group.json"
+        "@toui/card-radix",
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/chart",
+        "@toui/dropdown-menu",
+        "@toui/select-radix",
+        "@toui/toggle-group"
       ]
     },
     {
@@ -944,13 +944,13 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix.json",
-        "@toui/chart.json",
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/dropdown-menu.json",
-        "@toui/select-radix.json",
-        "@toui/toggle-group.json"
+        "@toui/card-radix",
+        "@toui/chart",
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/dropdown-menu",
+        "@toui/select-radix",
+        "@toui/toggle-group"
       ]
     },
     {
@@ -965,10 +965,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/input-radix.json",
-        "@toui/separator.json"
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/input-radix",
+        "@toui/separator"
       ]
     },
     {
@@ -983,10 +983,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/input-radix.json",
-        "@toui/separator.json"
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/input-radix",
+        "@toui/separator"
       ]
     },
     {
@@ -1001,10 +1001,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/input-radix.json",
-        "@toui/separator.json"
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/input-radix",
+        "@toui/separator"
       ]
     },
     {
@@ -1019,10 +1019,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/input-radix.json",
-        "@toui/separator.json"
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/input-radix",
+        "@toui/separator"
       ]
     },
     {
@@ -1061,11 +1061,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/accordion-radix.json",
-        "@toui/radio-group-radix.json",
-        "@toui/select-radix.json",
-        "@toui/carousel-base.json"
+        "@toui/button-radix",
+        "@toui/accordion-radix",
+        "@toui/radio-group-radix",
+        "@toui/select-radix",
+        "@toui/carousel-base"
       ]
     },
     {
@@ -1080,11 +1080,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/accordion-radix.json",
-        "@toui/button-radix.json",
-        "@toui/radio-group-radix.json",
-        "@toui/select-radix.json",
-        "@toui/carousel-base.json"
+        "@toui/accordion-radix",
+        "@toui/button-radix",
+        "@toui/radio-group-radix",
+        "@toui/select-radix",
+        "@toui/carousel-base"
       ]
     },
     {
@@ -1099,11 +1099,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/carousel-base.json",
-        "@toui/button-radix.json",
-        "@toui/accordion-radix.json",
-        "@toui/radio-group-radix.json",
-        "@toui/select-radix.json"
+        "@toui/carousel-base",
+        "@toui/button-radix",
+        "@toui/accordion-radix",
+        "@toui/radio-group-radix",
+        "@toui/select-radix"
       ]
     },
     {
@@ -1118,11 +1118,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/carousel-base.json",
-        "@toui/button-radix.json",
-        "@toui/accordion-radix.json",
-        "@toui/radio-group-radix.json",
-        "@toui/select-radix.json"
+        "@toui/carousel-base",
+        "@toui/button-radix",
+        "@toui/accordion-radix",
+        "@toui/radio-group-radix",
+        "@toui/select-radix"
       ]
     },
     {
@@ -1137,11 +1137,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/accordion-radix.json",
-        "@toui/radio-group-radix.json",
-        "@toui/select-radix.json",
-        "@toui/carousel-base.json"
+        "@toui/button-radix",
+        "@toui/accordion-radix",
+        "@toui/radio-group-radix",
+        "@toui/select-radix",
+        "@toui/carousel-base"
       ]
     },
     {
@@ -1156,7 +1156,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json"
+        "@toui/button-base"
       ]
     },
     {
@@ -1171,7 +1171,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json"
+        "@toui/button-base"
       ]
     },
     {
@@ -1186,8 +1186,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/accordion-radix.json",
-        "@toui/container-container.json"
+        "@toui/accordion-radix",
+        "@toui/container-container"
       ]
     },
     {
@@ -1202,11 +1202,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/animated-text.json",
-        "@toui/button-base.json",
-        "@toui/separator-base.json",
-        "@toui/badge-base.json",
-        "@toui/input-base.json"
+        "@toui/animated-text",
+        "@toui/button-base",
+        "@toui/separator-base",
+        "@toui/badge-base",
+        "@toui/input-base"
       ]
     },
     {
@@ -1221,11 +1221,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/animated-text.json",
-        "@toui/button-base.json",
-        "@toui/separator-base.json",
-        "@toui/badge-base.json",
-        "@toui/input-base.json"
+        "@toui/animated-text",
+        "@toui/button-base",
+        "@toui/separator-base",
+        "@toui/badge-base",
+        "@toui/input-base"
       ]
     },
     {
@@ -1240,11 +1240,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/animated-text.json",
-        "@toui/button-base.json",
-        "@toui/separator-base.json",
-        "@toui/badge-base.json",
-        "@toui/input-base.json"
+        "@toui/animated-text",
+        "@toui/button-base",
+        "@toui/separator-base",
+        "@toui/badge-base",
+        "@toui/input-base"
       ]
     },
     {
@@ -1259,11 +1259,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json",
-        "@toui/separator-base.json",
-        "@toui/badge-base.json",
-        "@toui/input-base.json",
-        "@toui/animated-text.json"
+        "@toui/button-base",
+        "@toui/separator-base",
+        "@toui/badge-base",
+        "@toui/input-base",
+        "@toui/animated-text"
       ]
     },
     {
@@ -1278,7 +1278,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix.json"
+        "@toui/card-radix"
       ]
     },
     {
@@ -1293,9 +1293,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-base.json",
-        "@toui/input-base.json",
-        "@toui/card-base.json"
+        "@toui/badge-base",
+        "@toui/input-base",
+        "@toui/card-base"
       ]
     },
     {
@@ -1310,9 +1310,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-base.json",
-        "@toui/input-base.json",
-        "@toui/card-base.json"
+        "@toui/badge-base",
+        "@toui/input-base",
+        "@toui/card-base"
       ]
     },
     {
@@ -1338,7 +1338,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/accordion-base.json"
+        "@toui/accordion-base"
       ]
     },
     {
@@ -1352,7 +1352,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/accordion-base.json"
+        "@toui/accordion-base"
       ]
     },
     {
@@ -1366,7 +1366,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/accordion-base.json"
+        "@toui/accordion-base"
       ]
     },
     {
@@ -1380,7 +1380,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/accordion-base.json"
+        "@toui/accordion-base"
       ]
     },
     {
@@ -1397,9 +1397,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/accordion-menu.json",
-        "@toui/alert-radix.json",
-        "@toui/badge-radix.json"
+        "@toui/accordion-menu",
+        "@toui/alert-radix",
+        "@toui/badge-radix"
       ]
     },
     {
@@ -1416,9 +1416,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/accordion-menu.json",
-        "@toui/alert-radix.json",
-        "@toui/badge-radix.json"
+        "@toui/accordion-menu",
+        "@toui/alert-radix",
+        "@toui/badge-radix"
       ]
     },
     {
@@ -1435,9 +1435,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/accordion-menu.json",
-        "@toui/alert-radix.json",
-        "@toui/badge-radix.json"
+        "@toui/accordion-menu",
+        "@toui/alert-radix",
+        "@toui/badge-radix"
       ]
     },
     {
@@ -1451,7 +1451,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/accordion-menu.json"
+        "@toui/accordion-menu"
       ]
     },
     {
@@ -1468,9 +1468,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/accordion-menu.json",
-        "@toui/alert-radix.json",
-        "@toui/badge-radix.json"
+        "@toui/accordion-menu",
+        "@toui/alert-radix",
+        "@toui/badge-radix"
       ]
     },
     {
@@ -1487,9 +1487,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/accordion-menu.json",
-        "@toui/alert-radix.json",
-        "@toui/badge-radix.json"
+        "@toui/accordion-menu",
+        "@toui/alert-radix",
+        "@toui/badge-radix"
       ]
     },
     {
@@ -1503,7 +1503,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/accordion-radix.json"
+        "@toui/accordion-radix"
       ]
     },
     {
@@ -1517,7 +1517,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/accordion-radix.json"
+        "@toui/accordion-radix"
       ]
     },
     {
@@ -1531,7 +1531,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/accordion-radix.json"
+        "@toui/accordion-radix"
       ]
     },
     {
@@ -1545,7 +1545,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/accordion-radix.json"
+        "@toui/accordion-radix"
       ]
     },
     {
@@ -1559,7 +1559,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/accordion-radix.json"
+        "@toui/accordion-radix"
       ]
     },
     {
@@ -1575,8 +1575,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-base.json",
-        "@toui/button-radix.json"
+        "@toui/alert-base",
+        "@toui/button-radix"
       ]
     },
     {
@@ -1590,8 +1590,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-base.json",
-        "@toui/button-base.json"
+        "@toui/alert-base",
+        "@toui/button-base"
       ]
     },
     {
@@ -1607,7 +1607,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json"
+        "@toui/alert-radix"
       ]
     },
     {
@@ -1621,7 +1621,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json"
+        "@toui/alert-radix"
       ]
     },
     {
@@ -1637,8 +1637,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-base.json",
-        "@toui/button-radix.json"
+        "@toui/alert-base",
+        "@toui/button-radix"
       ]
     },
     {
@@ -1654,7 +1654,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json"
+        "@toui/alert-radix"
       ]
     },
     {
@@ -1670,7 +1670,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-base.json"
+        "@toui/alert-base"
       ]
     },
     {
@@ -1686,8 +1686,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-base.json",
-        "@toui/button-base.json"
+        "@toui/alert-base",
+        "@toui/button-base"
       ]
     },
     {
@@ -1701,8 +1701,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-dialog-base.json",
-        "@toui/button-base.json"
+        "@toui/alert-dialog-base",
+        "@toui/button-base"
       ]
     },
     {
@@ -1716,8 +1716,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-dialog-base.json",
-        "@toui/button-base.json"
+        "@toui/alert-dialog-base",
+        "@toui/button-base"
       ]
     },
     {
@@ -1731,8 +1731,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-dialog-base.json",
-        "@toui/button-base.json"
+        "@toui/alert-dialog-base",
+        "@toui/button-base"
       ]
     },
     {
@@ -1746,8 +1746,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-dialog-base.json",
-        "@toui/button-radix.json"
+        "@toui/alert-dialog-base",
+        "@toui/button-radix"
       ]
     },
     {
@@ -1763,8 +1763,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-dialog-radix.json",
-        "@toui/button-radix.json"
+        "@toui/alert-dialog-radix",
+        "@toui/button-radix"
       ]
     },
     {
@@ -1780,8 +1780,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-dialog-radix.json",
-        "@toui/button-radix.json"
+        "@toui/alert-dialog-radix",
+        "@toui/button-radix"
       ]
     },
     {
@@ -1797,8 +1797,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/button-radix.json"
+        "@toui/alert-radix",
+        "@toui/button-radix"
       ]
     },
     {
@@ -1812,8 +1812,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-base.json",
-        "@toui/button-radix.json"
+        "@toui/alert-base",
+        "@toui/button-radix"
       ]
     },
     {
@@ -1829,7 +1829,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json"
+        "@toui/alert-radix"
       ]
     },
     {
@@ -1843,7 +1843,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json"
+        "@toui/alert-radix"
       ]
     },
     {
@@ -1859,8 +1859,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/button-radix.json"
+        "@toui/alert-radix",
+        "@toui/button-radix"
       ]
     },
     {
@@ -1876,7 +1876,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json"
+        "@toui/alert-radix"
       ]
     },
     {
@@ -1892,7 +1892,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json"
+        "@toui/alert-radix"
       ]
     },
     {
@@ -1908,8 +1908,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/button-radix.json"
+        "@toui/alert-radix",
+        "@toui/button-radix"
       ]
     },
     {
@@ -1923,7 +1923,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/aspect-ratio-radix.json"
+        "@toui/aspect-ratio-radix"
       ]
     },
     {
@@ -1937,7 +1937,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/aspect-ratio-base.json"
+        "@toui/aspect-ratio-base"
       ]
     },
     {
@@ -1953,9 +1953,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-base.json",
-        "@toui/autocomplete-base.json",
-        "@toui/label-base.json"
+        "@toui/avatar-base",
+        "@toui/autocomplete-base",
+        "@toui/label-base"
       ]
     },
     {
@@ -1969,8 +1969,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/autocomplete-base.json",
-        "@toui/label-base.json"
+        "@toui/autocomplete-base",
+        "@toui/label-base"
       ]
     },
     {
@@ -1984,8 +1984,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/autocomplete-base.json",
-        "@toui/label-base.json"
+        "@toui/autocomplete-base",
+        "@toui/label-base"
       ]
     },
     {
@@ -1999,8 +1999,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/autocomplete-base.json",
-        "@toui/label-base.json"
+        "@toui/autocomplete-base",
+        "@toui/label-base"
       ]
     },
     {
@@ -2020,10 +2020,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/autocomplete-base.json",
-        "@toui/form-base.json",
-        "@toui/button-base.json"
+        "@toui/alert-radix",
+        "@toui/autocomplete-base",
+        "@toui/form-base",
+        "@toui/button-base"
       ]
     },
     {
@@ -2039,9 +2039,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-base.json",
-        "@toui/autocomplete-base.json",
-        "@toui/label-base.json"
+        "@toui/avatar-base",
+        "@toui/autocomplete-base",
+        "@toui/label-base"
       ]
     },
     {
@@ -2055,8 +2055,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/autocomplete-base.json",
-        "@toui/label-base.json"
+        "@toui/autocomplete-base",
+        "@toui/label-base"
       ]
     },
     {
@@ -2072,9 +2072,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-base.json",
-        "@toui/autocomplete-base.json",
-        "@toui/label-radix.json"
+        "@toui/avatar-base",
+        "@toui/autocomplete-base",
+        "@toui/label-radix"
       ]
     },
     {
@@ -2088,8 +2088,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/autocomplete-base.json",
-        "@toui/label-radix.json"
+        "@toui/autocomplete-base",
+        "@toui/label-radix"
       ]
     },
     {
@@ -2103,8 +2103,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/autocomplete-base.json",
-        "@toui/label-base.json"
+        "@toui/autocomplete-base",
+        "@toui/label-base"
       ]
     },
     {
@@ -2118,8 +2118,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/autocomplete-base.json",
-        "@toui/label-radix.json"
+        "@toui/autocomplete-base",
+        "@toui/label-radix"
       ]
     },
     {
@@ -2139,10 +2139,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/autocomplete-base.json",
-        "@toui/form-base.json",
-        "@toui/button-base.json"
+        "@toui/alert-radix",
+        "@toui/autocomplete-base",
+        "@toui/form-base",
+        "@toui/button-base"
       ]
     },
     {
@@ -2158,9 +2158,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-base.json",
-        "@toui/autocomplete-base.json",
-        "@toui/label-radix.json"
+        "@toui/avatar-base",
+        "@toui/autocomplete-base",
+        "@toui/label-radix"
       ]
     },
     {
@@ -2174,8 +2174,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/autocomplete-base.json",
-        "@toui/label-radix.json"
+        "@toui/autocomplete-base",
+        "@toui/label-radix"
       ]
     },
     {
@@ -2189,8 +2189,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-base.json",
-        "@toui/badge-radix.json"
+        "@toui/avatar-base",
+        "@toui/badge-radix"
       ]
     },
     {
@@ -2204,7 +2204,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-base.json"
+        "@toui/avatar-base"
       ]
     },
     {
@@ -2218,7 +2218,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-base.json"
+        "@toui/avatar-base"
       ]
     },
     {
@@ -2232,8 +2232,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-base.json",
-        "@toui/button-radix.json"
+        "@toui/avatar-base",
+        "@toui/button-radix"
       ]
     },
     {
@@ -2247,7 +2247,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-base.json"
+        "@toui/avatar-base"
       ]
     },
     {
@@ -2261,7 +2261,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-base.json"
+        "@toui/avatar-base"
       ]
     },
     {
@@ -2275,7 +2275,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-base.json"
+        "@toui/avatar-base"
       ]
     },
     {
@@ -2289,7 +2289,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-base.json"
+        "@toui/avatar-base"
       ]
     },
     {
@@ -2303,8 +2303,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/avatar-group.json"
+        "@toui/avatar-radix",
+        "@toui/avatar-group"
       ]
     },
     {
@@ -2318,8 +2318,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/avatar-group.json"
+        "@toui/avatar-radix",
+        "@toui/avatar-group"
       ]
     },
     {
@@ -2333,8 +2333,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/badge-radix.json"
+        "@toui/avatar-radix",
+        "@toui/badge-radix"
       ]
     },
     {
@@ -2348,7 +2348,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json"
+        "@toui/avatar-radix"
       ]
     },
     {
@@ -2362,7 +2362,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json"
+        "@toui/avatar-radix"
       ]
     },
     {
@@ -2376,7 +2376,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json"
+        "@toui/avatar-radix"
       ]
     },
     {
@@ -2390,7 +2390,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json"
+        "@toui/avatar-radix"
       ]
     },
     {
@@ -2404,7 +2404,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json"
+        "@toui/avatar-radix"
       ]
     },
     {
@@ -2418,7 +2418,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json"
+        "@toui/avatar-radix"
       ]
     },
     {
@@ -2432,7 +2432,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json"
+        "@toui/avatar-radix"
       ]
     },
     {
@@ -2446,7 +2446,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json"
+        "@toui/avatar-radix"
       ]
     },
     {
@@ -2460,7 +2460,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json"
+        "@toui/badge-radix"
       ]
     },
     {
@@ -2474,7 +2474,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-base.json"
+        "@toui/badge-base"
       ]
     },
     {
@@ -2488,7 +2488,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-base.json"
+        "@toui/badge-base"
       ]
     },
     {
@@ -2502,7 +2502,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-base.json"
+        "@toui/badge-base"
       ]
     },
     {
@@ -2516,7 +2516,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json"
+        "@toui/badge-radix"
       ]
     },
     {
@@ -2530,7 +2530,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-base.json"
+        "@toui/badge-base"
       ]
     },
     {
@@ -2544,7 +2544,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-base.json"
+        "@toui/badge-base"
       ]
     },
     {
@@ -2558,7 +2558,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-base.json"
+        "@toui/badge-base"
       ]
     },
     {
@@ -2572,7 +2572,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-base.json"
+        "@toui/badge-base"
       ]
     },
     {
@@ -2586,7 +2586,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-base.json"
+        "@toui/badge-base"
       ]
     },
     {
@@ -2600,7 +2600,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-base.json"
+        "@toui/badge-base"
       ]
     },
     {
@@ -2614,7 +2614,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-base.json"
+        "@toui/badge-base"
       ]
     },
     {
@@ -2628,7 +2628,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-base.json"
+        "@toui/badge-base"
       ]
     },
     {
@@ -2642,7 +2642,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json"
+        "@toui/badge-radix"
       ]
     },
     {
@@ -2656,7 +2656,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json"
+        "@toui/badge-radix"
       ]
     },
     {
@@ -2670,7 +2670,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json"
+        "@toui/badge-radix"
       ]
     },
     {
@@ -2684,7 +2684,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json"
+        "@toui/badge-radix"
       ]
     },
     {
@@ -2698,7 +2698,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json"
+        "@toui/badge-radix"
       ]
     },
     {
@@ -2712,7 +2712,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json"
+        "@toui/badge-radix"
       ]
     },
     {
@@ -2726,7 +2726,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json"
+        "@toui/badge-radix"
       ]
     },
     {
@@ -2740,7 +2740,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json"
+        "@toui/badge-radix"
       ]
     },
     {
@@ -2754,7 +2754,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json"
+        "@toui/badge-radix"
       ]
     },
     {
@@ -2768,7 +2768,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json"
+        "@toui/badge-radix"
       ]
     },
     {
@@ -2782,7 +2782,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json"
+        "@toui/badge-radix"
       ]
     },
     {
@@ -2796,7 +2796,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json"
+        "@toui/badge-radix"
       ]
     },
     {
@@ -2810,7 +2810,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json"
+        "@toui/badge-radix"
       ]
     },
     {
@@ -2824,8 +2824,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/breadcrumb-base.json",
-        "@toui/card-base.json"
+        "@toui/breadcrumb-base",
+        "@toui/card-base"
       ]
     },
     {
@@ -2839,7 +2839,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/breadcrumb-base.json"
+        "@toui/breadcrumb-base"
       ]
     },
     {
@@ -2853,9 +2853,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/breadcrumb-base.json",
-        "@toui/button-radix.json",
-        "@toui/dropdown-menu.json"
+        "@toui/breadcrumb-base",
+        "@toui/button-radix",
+        "@toui/dropdown-menu"
       ]
     },
     {
@@ -2869,7 +2869,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/breadcrumb-base.json"
+        "@toui/breadcrumb-base"
       ]
     },
     {
@@ -2883,7 +2883,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/breadcrumb-base.json"
+        "@toui/breadcrumb-base"
       ]
     },
     {
@@ -2897,8 +2897,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/breadcrumb-radix.json",
-        "@toui/card-radix.json"
+        "@toui/breadcrumb-radix",
+        "@toui/card-radix"
       ]
     },
     {
@@ -2912,7 +2912,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/breadcrumb-radix.json"
+        "@toui/breadcrumb-radix"
       ]
     },
     {
@@ -2926,9 +2926,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/breadcrumb-radix.json",
-        "@toui/button-radix.json",
-        "@toui/dropdown-menu.json"
+        "@toui/breadcrumb-radix",
+        "@toui/button-radix",
+        "@toui/dropdown-menu"
       ]
     },
     {
@@ -2942,7 +2942,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/breadcrumb-radix.json"
+        "@toui/breadcrumb-radix"
       ]
     },
     {
@@ -2956,7 +2956,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/breadcrumb-radix.json"
+        "@toui/breadcrumb-radix"
       ]
     },
     {
@@ -2972,9 +2972,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json",
-        "@toui/calendar.json",
-        "@toui/popover-radix.json"
+        "@toui/button-base",
+        "@toui/calendar",
+        "@toui/popover-radix"
       ]
     },
     {
@@ -2988,8 +2988,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-base.json",
-        "@toui/button-base.json"
+        "@toui/badge-base",
+        "@toui/button-base"
       ]
     },
     {
@@ -3003,7 +3003,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json"
+        "@toui/button-base"
       ]
     },
     {
@@ -3017,7 +3017,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json"
+        "@toui/button-base"
       ]
     },
     {
@@ -3031,7 +3031,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json"
+        "@toui/button-base"
       ]
     },
     {
@@ -3045,7 +3045,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json"
+        "@toui/button-base"
       ]
     },
     {
@@ -3059,7 +3059,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json"
+        "@toui/button-base"
       ]
     },
     {
@@ -3073,7 +3073,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json"
+        "@toui/button-base"
       ]
     },
     {
@@ -3087,7 +3087,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json"
+        "@toui/button-base"
       ]
     },
     {
@@ -3101,7 +3101,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json"
+        "@toui/button-base"
       ]
     },
     {
@@ -3115,7 +3115,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json"
+        "@toui/button-base"
       ]
     },
     {
@@ -3129,7 +3129,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json"
+        "@toui/button-base"
       ]
     },
     {
@@ -3143,7 +3143,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json"
+        "@toui/button-base"
       ]
     },
     {
@@ -3157,7 +3157,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json"
+        "@toui/button-base"
       ]
     },
     {
@@ -3171,7 +3171,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json"
+        "@toui/button-base"
       ]
     },
     {
@@ -3185,7 +3185,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json"
+        "@toui/button-base"
       ]
     },
     {
@@ -3199,7 +3199,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json"
+        "@toui/button-base"
       ]
     },
     {
@@ -3215,9 +3215,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/calendar.json",
-        "@toui/popover.json"
+        "@toui/button-radix",
+        "@toui/calendar",
+        "@toui/popover"
       ]
     },
     {
@@ -3231,8 +3231,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json"
+        "@toui/badge-radix",
+        "@toui/button-radix"
       ]
     },
     {
@@ -3246,7 +3246,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json"
+        "@toui/button-radix"
       ]
     },
     {
@@ -3260,7 +3260,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json"
+        "@toui/button-radix"
       ]
     },
     {
@@ -3274,7 +3274,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json"
+        "@toui/button-radix"
       ]
     },
     {
@@ -3288,7 +3288,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json"
+        "@toui/button-radix"
       ]
     },
     {
@@ -3302,7 +3302,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json"
+        "@toui/button-radix"
       ]
     },
     {
@@ -3316,7 +3316,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json"
+        "@toui/button-radix"
       ]
     },
     {
@@ -3330,7 +3330,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json"
+        "@toui/button-radix"
       ]
     },
     {
@@ -3344,7 +3344,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json"
+        "@toui/button-radix"
       ]
     },
     {
@@ -3358,7 +3358,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json"
+        "@toui/button-radix"
       ]
     },
     {
@@ -3372,7 +3372,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json"
+        "@toui/button-radix"
       ]
     },
     {
@@ -3386,7 +3386,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json"
+        "@toui/button-radix"
       ]
     },
     {
@@ -3400,7 +3400,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json"
+        "@toui/button-radix"
       ]
     },
     {
@@ -3414,7 +3414,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json"
+        "@toui/button-radix"
       ]
     },
     {
@@ -3428,7 +3428,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json"
+        "@toui/button-radix"
       ]
     },
     {
@@ -3442,7 +3442,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/calendar.json"
+        "@toui/calendar"
       ]
     },
     {
@@ -3456,7 +3456,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/calendar.json"
+        "@toui/calendar"
       ]
     },
     {
@@ -3470,10 +3470,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-base.json",
-        "@toui/badge-base.json",
-        "@toui/button-base.json",
-        "@toui/card-base.json"
+        "@toui/avatar-base",
+        "@toui/badge-base",
+        "@toui/button-base",
+        "@toui/card-base"
       ]
     },
     {
@@ -3487,10 +3487,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-base.json",
-        "@toui/badge-base.json",
-        "@toui/button-base.json",
-        "@toui/card-base.json"
+        "@toui/avatar-base",
+        "@toui/badge-base",
+        "@toui/button-base",
+        "@toui/card-base"
       ]
     },
     {
@@ -3504,10 +3504,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/card-radix.json"
+        "@toui/avatar-radix",
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/card-radix"
       ]
     },
     {
@@ -3521,10 +3521,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/card-radix.json"
+        "@toui/avatar-radix",
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/card-radix"
       ]
     },
     {
@@ -3538,8 +3538,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix.json",
-        "@toui/carousel-base.json"
+        "@toui/card-radix",
+        "@toui/carousel-base"
       ]
     },
     {
@@ -3553,8 +3553,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix.json",
-        "@toui/carousel-base.json"
+        "@toui/card-radix",
+        "@toui/carousel-base"
       ]
     },
     {
@@ -3568,8 +3568,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix.json",
-        "@toui/carousel-base.json"
+        "@toui/card-radix",
+        "@toui/carousel-base"
       ]
     },
     {
@@ -3583,8 +3583,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix.json",
-        "@toui/carousel-base.json"
+        "@toui/card-radix",
+        "@toui/carousel-base"
       ]
     },
     {
@@ -3598,8 +3598,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix.json",
-        "@toui/carousel-radix.json"
+        "@toui/card-radix",
+        "@toui/carousel-radix"
       ]
     },
     {
@@ -3613,8 +3613,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix.json",
-        "@toui/carousel-base.json"
+        "@toui/card-radix",
+        "@toui/carousel-base"
       ]
     },
     {
@@ -3628,8 +3628,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix.json",
-        "@toui/carousel-base.json"
+        "@toui/card-radix",
+        "@toui/carousel-base"
       ]
     },
     {
@@ -3643,8 +3643,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix.json",
-        "@toui/carousel-base.json"
+        "@toui/card-radix",
+        "@toui/carousel-base"
       ]
     },
     {
@@ -3660,8 +3660,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix.json",
-        "@toui/chart.json"
+        "@toui/card-radix",
+        "@toui/chart"
       ]
     },
     {
@@ -3675,8 +3675,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/checkbox-base.json",
-        "@toui/label-base.json"
+        "@toui/checkbox-base",
+        "@toui/label-base"
       ]
     },
     {
@@ -3690,8 +3690,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/checkbox-base.json",
-        "@toui/label-base.json"
+        "@toui/checkbox-base",
+        "@toui/label-base"
       ]
     },
     {
@@ -3705,8 +3705,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/checkbox-base.json",
-        "@toui/label-base.json"
+        "@toui/checkbox-base",
+        "@toui/label-base"
       ]
     },
     {
@@ -3724,9 +3724,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json",
-        "@toui/checkbox-base.json",
-        "@toui/form-base.json"
+        "@toui/button-base",
+        "@toui/checkbox-base",
+        "@toui/form-base"
       ]
     },
     {
@@ -3740,8 +3740,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/checkbox-base.json",
-        "@toui/label-radix.json"
+        "@toui/checkbox-base",
+        "@toui/label-radix"
       ]
     },
     {
@@ -3755,8 +3755,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/checkbox-base.json",
-        "@toui/label-base.json"
+        "@toui/checkbox-base",
+        "@toui/label-base"
       ]
     },
     {
@@ -3770,8 +3770,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/checkbox-radix.json",
-        "@toui/label-radix.json"
+        "@toui/checkbox-radix",
+        "@toui/label-radix"
       ]
     },
     {
@@ -3785,8 +3785,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/checkbox-radix.json",
-        "@toui/label-radix.json"
+        "@toui/checkbox-radix",
+        "@toui/label-radix"
       ]
     },
     {
@@ -3800,8 +3800,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/checkbox-radix.json",
-        "@toui/label-radix.json"
+        "@toui/checkbox-radix",
+        "@toui/label-radix"
       ]
     },
     {
@@ -3821,10 +3821,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/button-radix.json",
-        "@toui/checkbox-radix.json",
-        "@toui/form.json"
+        "@toui/alert-radix",
+        "@toui/button-radix",
+        "@toui/checkbox-radix",
+        "@toui/form"
       ]
     },
     {
@@ -3838,8 +3838,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/checkbox-radix.json",
-        "@toui/label-radix.json"
+        "@toui/checkbox-radix",
+        "@toui/label-radix"
       ]
     },
     {
@@ -3853,8 +3853,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/checkbox-radix.json",
-        "@toui/label-radix.json"
+        "@toui/checkbox-radix",
+        "@toui/label-radix"
       ]
     },
     {
@@ -3892,7 +3892,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/code.json"
+        "@toui/code"
       ]
     },
     {
@@ -3906,7 +3906,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/code.json"
+        "@toui/code"
       ]
     },
     {
@@ -3920,7 +3920,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/code.json"
+        "@toui/code"
       ]
     },
     {
@@ -3934,7 +3934,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/code.json"
+        "@toui/code"
       ]
     },
     {
@@ -3948,10 +3948,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-base.json",
-        "@toui/button-base.json",
-        "@toui/collapsible-base.json",
-        "@toui/card-base.json"
+        "@toui/badge-base",
+        "@toui/button-base",
+        "@toui/collapsible-base",
+        "@toui/card-base"
       ]
     },
     {
@@ -3965,8 +3965,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/collapsible-base.json",
-        "@toui/button-base.json"
+        "@toui/collapsible-base",
+        "@toui/button-base"
       ]
     },
     {
@@ -3980,10 +3980,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/card-radix.json",
-        "@toui/collapsible-radix.json"
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/card-radix",
+        "@toui/collapsible-radix"
       ]
     },
     {
@@ -3997,8 +3997,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/collapsible-radix.json"
+        "@toui/button-radix",
+        "@toui/collapsible-radix"
       ]
     },
     {
@@ -4012,7 +4012,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/combobox-base.json"
+        "@toui/combobox-base"
       ]
     },
     {
@@ -4028,8 +4028,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/combobox-base.json",
-        "@toui/field-base.json"
+        "@toui/combobox-base",
+        "@toui/field-base"
       ]
     },
     {
@@ -4043,8 +4043,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/combobox-base.json",
-        "@toui/field-base.json"
+        "@toui/combobox-base",
+        "@toui/field-base"
       ]
     },
     {
@@ -4058,8 +4058,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/combobox-base.json",
-        "@toui/field-base.json"
+        "@toui/combobox-base",
+        "@toui/field-base"
       ]
     },
     {
@@ -4073,10 +4073,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/command-radix.json",
-        "@toui/popover.json",
-        "@toui/scroll-area.json"
+        "@toui/button-radix",
+        "@toui/command-radix",
+        "@toui/popover",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -4090,11 +4090,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/command-radix.json",
-        "@toui/popover.json",
-        "@toui/scroll-area.json"
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/command-radix",
+        "@toui/popover",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -4108,10 +4108,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/command-radix.json",
-        "@toui/popover.json",
-        "@toui/scroll-area.json"
+        "@toui/button-radix",
+        "@toui/command-radix",
+        "@toui/popover",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -4127,9 +4127,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/command-radix.json",
-        "@toui/popover.json"
+        "@toui/button-radix",
+        "@toui/command-radix",
+        "@toui/popover"
       ]
     },
     {
@@ -4143,7 +4143,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/combobox-radix.json"
+        "@toui/combobox-radix"
       ]
     },
     {
@@ -4157,9 +4157,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/command-radix.json",
-        "@toui/popover.json"
+        "@toui/button-radix",
+        "@toui/command-radix",
+        "@toui/popover"
       ]
     },
     {
@@ -4179,11 +4179,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/button-radix.json",
-        "@toui/command-radix.json",
-        "@toui/form.json",
-        "@toui/popover.json"
+        "@toui/alert-radix",
+        "@toui/button-radix",
+        "@toui/command-radix",
+        "@toui/form",
+        "@toui/popover"
       ]
     },
     {
@@ -4197,10 +4197,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/command-radix.json",
-        "@toui/popover.json",
-        "@toui/scroll-area.json"
+        "@toui/button-radix",
+        "@toui/command-radix",
+        "@toui/popover",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -4214,10 +4214,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/command-radix.json",
-        "@toui/popover.json",
-        "@toui/scroll-area.json"
+        "@toui/button-radix",
+        "@toui/command-radix",
+        "@toui/popover",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -4231,9 +4231,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/command-radix.json",
-        "@toui/popover.json"
+        "@toui/button-radix",
+        "@toui/command-radix",
+        "@toui/popover"
       ]
     },
     {
@@ -4247,10 +4247,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/command-radix.json",
-        "@toui/popover.json"
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/command-radix",
+        "@toui/popover"
       ]
     },
     {
@@ -4264,10 +4264,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/command-radix.json",
-        "@toui/popover.json"
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/command-radix",
+        "@toui/popover"
       ]
     },
     {
@@ -4281,10 +4281,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/command-radix.json",
-        "@toui/popover.json"
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/command-radix",
+        "@toui/popover"
       ]
     },
     {
@@ -4298,12 +4298,12 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/command-radix.json",
-        "@toui/popover.json",
-        "@toui/scroll-area.json"
+        "@toui/avatar-radix",
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/command-radix",
+        "@toui/popover",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -4317,11 +4317,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/command-radix.json",
-        "@toui/input-radix.json",
-        "@toui/popover.json",
-        "@toui/scroll-area.json"
+        "@toui/button-radix",
+        "@toui/command-radix",
+        "@toui/input-radix",
+        "@toui/popover",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -4335,9 +4335,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/command-radix.json",
-        "@toui/popover.json"
+        "@toui/button-radix",
+        "@toui/command-radix",
+        "@toui/popover"
       ]
     },
     {
@@ -4351,10 +4351,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/command-radix.json",
-        "@toui/popover.json",
-        "@toui/scroll-area.json"
+        "@toui/button-radix",
+        "@toui/command-radix",
+        "@toui/popover",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -4368,11 +4368,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/button-radix.json",
-        "@toui/command-radix.json",
-        "@toui/popover.json",
-        "@toui/scroll-area.json"
+        "@toui/avatar-radix",
+        "@toui/button-radix",
+        "@toui/command-radix",
+        "@toui/popover",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -4386,7 +4386,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/command-base.json"
+        "@toui/command-base"
       ]
     },
     {
@@ -4400,7 +4400,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/command-base.json"
+        "@toui/command-base"
       ]
     },
     {
@@ -4414,7 +4414,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/command-radix.json"
+        "@toui/command-radix"
       ]
     },
     {
@@ -4428,7 +4428,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/command-radix.json"
+        "@toui/command-radix"
       ]
     },
     {
@@ -4454,7 +4454,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/context-menu-base.json"
+        "@toui/context-menu-base"
       ]
     },
     {
@@ -4468,7 +4468,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/context-menu-radix.json"
+        "@toui/context-menu-radix"
       ]
     },
     {
@@ -4484,7 +4484,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json"
+        "@toui/button-base"
       ]
     },
     {
@@ -4510,7 +4510,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/counting-number.json"
+        "@toui/counting-number"
       ]
     },
     {
@@ -4524,7 +4524,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/counting-number.json"
+        "@toui/counting-number"
       ]
     },
     {
@@ -4538,7 +4538,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/counting-number.json"
+        "@toui/counting-number"
       ]
     },
     {
@@ -4554,11 +4554,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/data-grid.json",
-        "@toui/data-grid-pagination.json",
-        "@toui/data-grid-table.json",
-        "@toui/scroll-area.json"
+        "@toui/avatar-radix",
+        "@toui/data-grid",
+        "@toui/data-grid-pagination",
+        "@toui/data-grid-table",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -4574,15 +4574,15 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/card-radix.json",
-        "@toui/data-grid.json",
-        "@toui/data-grid-column-header.json",
-        "@toui/data-grid-pagination.json",
-        "@toui/data-grid-table.json",
-        "@toui/scroll-area.json"
+        "@toui/avatar-radix",
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/card-radix",
+        "@toui/data-grid",
+        "@toui/data-grid-column-header",
+        "@toui/data-grid-pagination",
+        "@toui/data-grid-table",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -4598,11 +4598,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/data-grid.json",
-        "@toui/data-grid-pagination.json",
-        "@toui/data-grid-table.json",
-        "@toui/scroll-area.json"
+        "@toui/avatar-radix",
+        "@toui/data-grid",
+        "@toui/data-grid-pagination",
+        "@toui/data-grid-table",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -4618,13 +4618,13 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/badge-radix.json",
-        "@toui/data-grid.json",
-        "@toui/data-grid-column-header.json",
-        "@toui/data-grid-pagination.json",
-        "@toui/data-grid-table.json",
-        "@toui/scroll-area.json"
+        "@toui/avatar-radix",
+        "@toui/badge-radix",
+        "@toui/data-grid",
+        "@toui/data-grid-column-header",
+        "@toui/data-grid-pagination",
+        "@toui/data-grid-table",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -4640,12 +4640,12 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/data-grid.json",
-        "@toui/data-grid-column-header.json",
-        "@toui/data-grid-pagination.json",
-        "@toui/data-grid-table.json",
-        "@toui/scroll-area.json"
+        "@toui/avatar-radix",
+        "@toui/data-grid",
+        "@toui/data-grid-column-header",
+        "@toui/data-grid-pagination",
+        "@toui/data-grid-table",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -4661,16 +4661,16 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/card-radix.json",
-        "@toui/data-grid.json",
-        "@toui/data-grid-column-header.json",
-        "@toui/data-grid-column-visibility.json",
-        "@toui/data-grid-pagination.json",
-        "@toui/data-grid-table.json",
-        "@toui/scroll-area.json"
+        "@toui/avatar-radix",
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/card-radix",
+        "@toui/data-grid",
+        "@toui/data-grid-column-header",
+        "@toui/data-grid-column-visibility",
+        "@toui/data-grid-pagination",
+        "@toui/data-grid-table",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -4689,21 +4689,21 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/avatar-radix.json",
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/card-radix.json",
-        "@toui/checkbox-radix.json",
-        "@toui/data-grid.json",
-        "@toui/data-grid-column-header.json",
-        "@toui/data-grid-pagination.json",
-        "@toui/data-grid-table.json",
-        "@toui/dropdown-menu.json",
-        "@toui/input-radix.json",
-        "@toui/label-radix.json",
-        "@toui/popover.json",
-        "@toui/scroll-area.json"
+        "@toui/alert-radix",
+        "@toui/avatar-radix",
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/card-radix",
+        "@toui/checkbox-radix",
+        "@toui/data-grid",
+        "@toui/data-grid-column-header",
+        "@toui/data-grid-pagination",
+        "@toui/data-grid-table",
+        "@toui/dropdown-menu",
+        "@toui/input-radix",
+        "@toui/label-radix",
+        "@toui/popover",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -4719,10 +4719,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/data-grid.json",
-        "@toui/data-grid-pagination.json",
-        "@toui/data-grid-table.json",
-        "@toui/scroll-area.json"
+        "@toui/data-grid",
+        "@toui/data-grid-pagination",
+        "@toui/data-grid-table",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -4738,11 +4738,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/data-grid.json",
-        "@toui/data-grid-pagination.json",
-        "@toui/data-grid-table.json",
-        "@toui/scroll-area.json"
+        "@toui/avatar-radix",
+        "@toui/data-grid",
+        "@toui/data-grid-pagination",
+        "@toui/data-grid-table",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -4760,12 +4760,12 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/badge-radix.json",
-        "@toui/data-grid.json",
-        "@toui/data-grid-pagination.json",
-        "@toui/data-grid-table-dnd.json",
-        "@toui/scroll-area.json"
+        "@toui/avatar-radix",
+        "@toui/badge-radix",
+        "@toui/data-grid",
+        "@toui/data-grid-pagination",
+        "@toui/data-grid-table-dnd",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -4783,10 +4783,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/data-grid.json",
-        "@toui/data-grid-table-dnd-rows.json",
-        "@toui/scroll-area.json"
+        "@toui/avatar-radix",
+        "@toui/data-grid",
+        "@toui/data-grid-table-dnd-rows",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -4802,13 +4802,13 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/data-grid.json",
-        "@toui/data-grid-pagination.json",
-        "@toui/data-grid-table.json",
-        "@toui/scroll-area.json"
+        "@toui/avatar-radix",
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/data-grid",
+        "@toui/data-grid-pagination",
+        "@toui/data-grid-table",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -4824,12 +4824,12 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/badge-radix.json",
-        "@toui/data-grid.json",
-        "@toui/data-grid-pagination.json",
-        "@toui/data-grid-table.json",
-        "@toui/scroll-area.json"
+        "@toui/avatar-radix",
+        "@toui/badge-radix",
+        "@toui/data-grid",
+        "@toui/data-grid-pagination",
+        "@toui/data-grid-table",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -4845,13 +4845,13 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/badge-radix.json",
-        "@toui/data-grid.json",
-        "@toui/data-grid-column-header.json",
-        "@toui/data-grid-pagination.json",
-        "@toui/data-grid-table.json",
-        "@toui/scroll-area.json"
+        "@toui/avatar-radix",
+        "@toui/badge-radix",
+        "@toui/data-grid",
+        "@toui/data-grid-column-header",
+        "@toui/data-grid-pagination",
+        "@toui/data-grid-table",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -4867,13 +4867,13 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/badge-radix.json",
-        "@toui/data-grid.json",
-        "@toui/data-grid-column-header.json",
-        "@toui/data-grid-pagination.json",
-        "@toui/data-grid-table.json",
-        "@toui/scroll-area.json"
+        "@toui/avatar-radix",
+        "@toui/badge-radix",
+        "@toui/data-grid",
+        "@toui/data-grid-column-header",
+        "@toui/data-grid-pagination",
+        "@toui/data-grid-table",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -4889,13 +4889,13 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/badge-radix.json",
-        "@toui/data-grid.json",
-        "@toui/data-grid-column-header.json",
-        "@toui/data-grid-pagination.json",
-        "@toui/data-grid-table.json",
-        "@toui/scroll-area.json"
+        "@toui/avatar-radix",
+        "@toui/badge-radix",
+        "@toui/data-grid",
+        "@toui/data-grid-column-header",
+        "@toui/data-grid-pagination",
+        "@toui/data-grid-table",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -4911,11 +4911,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/data-grid.json",
-        "@toui/data-grid-pagination.json",
-        "@toui/data-grid-table.json",
-        "@toui/scroll-area.json"
+        "@toui/avatar-radix",
+        "@toui/data-grid",
+        "@toui/data-grid-pagination",
+        "@toui/data-grid-table",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -4931,16 +4931,16 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/card-radix.json",
-        "@toui/data-grid.json",
-        "@toui/data-grid-column-header.json",
-        "@toui/data-grid-pagination.json",
-        "@toui/data-grid-table.json",
-        "@toui/scroll-area.json",
-        "@toui/skeleton.json"
+        "@toui/avatar-radix",
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/card-radix",
+        "@toui/data-grid",
+        "@toui/data-grid-column-header",
+        "@toui/data-grid-pagination",
+        "@toui/data-grid-table",
+        "@toui/scroll-area",
+        "@toui/skeleton"
       ]
     },
     {
@@ -4956,12 +4956,12 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/data-grid.json",
-        "@toui/data-grid-column-header.json",
-        "@toui/data-grid-pagination.json",
-        "@toui/data-grid-table.json",
-        "@toui/scroll-area.json"
+        "@toui/avatar-radix",
+        "@toui/data-grid",
+        "@toui/data-grid-column-header",
+        "@toui/data-grid-pagination",
+        "@toui/data-grid-table",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -4977,12 +4977,12 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/badge-radix.json",
-        "@toui/data-grid.json",
-        "@toui/data-grid-pagination.json",
-        "@toui/data-grid-table.json",
-        "@toui/scroll-area.json"
+        "@toui/avatar-radix",
+        "@toui/badge-radix",
+        "@toui/data-grid",
+        "@toui/data-grid-pagination",
+        "@toui/data-grid-table",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -4998,11 +4998,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/data-grid.json",
-        "@toui/data-grid-pagination.json",
-        "@toui/data-grid-table.json",
-        "@toui/scroll-area.json"
+        "@toui/avatar-radix",
+        "@toui/data-grid",
+        "@toui/data-grid-pagination",
+        "@toui/data-grid-table",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -5018,14 +5018,14 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/data-grid.json",
-        "@toui/data-grid-column-header.json",
-        "@toui/data-grid-pagination.json",
-        "@toui/data-grid-table.json",
-        "@toui/scroll-area.json"
+        "@toui/avatar-radix",
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/data-grid",
+        "@toui/data-grid-column-header",
+        "@toui/data-grid-pagination",
+        "@toui/data-grid-table",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -5042,10 +5042,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/calendar.json",
-        "@toui/popover.json",
-        "@toui/scroll-area.json"
+        "@toui/button-radix",
+        "@toui/calendar",
+        "@toui/popover",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -5061,9 +5061,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/calendar.json",
-        "@toui/popover.json"
+        "@toui/button-radix",
+        "@toui/calendar",
+        "@toui/popover"
       ]
     },
     {
@@ -5084,11 +5084,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/button-radix.json",
-        "@toui/calendar.json",
-        "@toui/form.json",
-        "@toui/popover.json"
+        "@toui/alert-radix",
+        "@toui/button-radix",
+        "@toui/calendar",
+        "@toui/form",
+        "@toui/popover"
       ]
     },
     {
@@ -5105,9 +5105,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/calendar.json",
-        "@toui/popover.json"
+        "@toui/button-radix",
+        "@toui/calendar",
+        "@toui/popover"
       ]
     },
     {
@@ -5124,9 +5124,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/calendar.json",
-        "@toui/popover.json"
+        "@toui/button-radix",
+        "@toui/calendar",
+        "@toui/popover"
       ]
     },
     {
@@ -5146,11 +5146,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/dialog-base.json",
-        "@toui/form-base.json",
-        "@toui/button-base.json",
-        "@toui/textarea-base.json"
+        "@toui/alert-radix",
+        "@toui/dialog-base",
+        "@toui/form-base",
+        "@toui/button-base",
+        "@toui/textarea-base"
       ]
     },
     {
@@ -5164,9 +5164,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json",
-        "@toui/dialog-base.json",
-        "@toui/scroll-area-base.json"
+        "@toui/button-base",
+        "@toui/dialog-base",
+        "@toui/scroll-area-base"
       ]
     },
     {
@@ -5186,11 +5186,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/dialog-base.json",
-        "@toui/form-base.json",
-        "@toui/button-base.json",
-        "@toui/textarea-base.json"
+        "@toui/alert-radix",
+        "@toui/dialog-base",
+        "@toui/form-base",
+        "@toui/button-base",
+        "@toui/textarea-base"
       ]
     },
     {
@@ -5204,9 +5204,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/dialog-base.json",
-        "@toui/scroll-area-base.json",
-        "@toui/button-radix.json"
+        "@toui/dialog-base",
+        "@toui/scroll-area-base",
+        "@toui/button-radix"
       ]
     },
     {
@@ -5227,11 +5227,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/button-radix.json",
-        "@toui/dialog-radix.json",
-        "@toui/form.json",
-        "@toui/textarea-radix.json"
+        "@toui/alert-radix",
+        "@toui/button-radix",
+        "@toui/dialog-radix",
+        "@toui/form",
+        "@toui/textarea-radix"
       ]
     },
     {
@@ -5247,9 +5247,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/dialog-radix.json",
-        "@toui/scroll-area.json"
+        "@toui/button-radix",
+        "@toui/dialog-radix",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -5270,11 +5270,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/button-radix.json",
-        "@toui/dialog-radix.json",
-        "@toui/form.json",
-        "@toui/textarea-radix.json"
+        "@toui/alert-radix",
+        "@toui/button-radix",
+        "@toui/dialog-radix",
+        "@toui/form",
+        "@toui/textarea-radix"
       ]
     },
     {
@@ -5290,9 +5290,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/dialog-radix.json",
-        "@toui/scroll-area.json"
+        "@toui/button-radix",
+        "@toui/dialog-radix",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -5308,8 +5308,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/drawer.json"
+        "@toui/button-radix",
+        "@toui/drawer"
       ]
     },
     {
@@ -5325,8 +5325,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/dropdown-menu.json"
+        "@toui/button-radix",
+        "@toui/dropdown-menu"
       ]
     },
     {
@@ -5340,9 +5340,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/dropdown-menu.json"
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/dropdown-menu"
       ]
     },
     {
@@ -5356,8 +5356,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/dropdown-menu.json"
+        "@toui/button-radix",
+        "@toui/dropdown-menu"
       ]
     },
     {
@@ -5371,12 +5371,12 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/checkbox-radix.json",
-        "@toui/field-radix.json",
-        "@toui/select-base.json",
-        "@toui/textarea-base.json",
-        "@toui/input-base.json"
+        "@toui/button-radix",
+        "@toui/checkbox-radix",
+        "@toui/field-radix",
+        "@toui/select-base",
+        "@toui/textarea-base",
+        "@toui/input-base"
       ]
     },
     {
@@ -5390,12 +5390,12 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/checkbox-radix.json",
-        "@toui/field-radix.json",
-        "@toui/select-radix.json",
-        "@toui/textarea-radix.json",
-        "@toui/input-radix.json"
+        "@toui/button-radix",
+        "@toui/checkbox-radix",
+        "@toui/field-radix",
+        "@toui/select-radix",
+        "@toui/textarea-radix",
+        "@toui/input-radix"
       ]
     },
     {
@@ -5409,8 +5409,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/button-radix.json"
+        "@toui/alert-radix",
+        "@toui/button-radix"
       ]
     },
     {
@@ -5424,9 +5424,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/button-radix.json",
-        "@toui/tooltip.json"
+        "@toui/alert-radix",
+        "@toui/button-radix",
+        "@toui/tooltip"
       ]
     },
     {
@@ -5440,8 +5440,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/button-radix.json"
+        "@toui/alert-radix",
+        "@toui/button-radix"
       ]
     },
     {
@@ -5455,8 +5455,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/button-radix.json"
+        "@toui/alert-radix",
+        "@toui/button-radix"
       ]
     },
     {
@@ -5470,7 +5470,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json"
+        "@toui/button-radix"
       ]
     },
     {
@@ -5484,8 +5484,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/button-radix.json"
+        "@toui/alert-radix",
+        "@toui/button-radix"
       ]
     },
     {
@@ -5499,8 +5499,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/button-radix.json"
+        "@toui/alert-radix",
+        "@toui/button-radix"
       ]
     },
     {
@@ -5514,10 +5514,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/button-radix.json",
-        "@toui/card-radix.json",
-        "@toui/progress-radix.json"
+        "@toui/alert-radix",
+        "@toui/button-radix",
+        "@toui/card-radix",
+        "@toui/progress-radix"
       ]
     },
     {
@@ -5531,10 +5531,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/progress-radix.json"
+        "@toui/alert-radix",
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/progress-radix"
       ]
     },
     {
@@ -5550,11 +5550,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/button-radix.json",
-        "@toui/card-radix.json",
-        "@toui/progress-radix.json",
-        "@toui/sortable.json"
+        "@toui/alert-radix",
+        "@toui/button-radix",
+        "@toui/card-radix",
+        "@toui/progress-radix",
+        "@toui/sortable"
       ]
     },
     {
@@ -5568,10 +5568,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/table.json"
+        "@toui/alert-radix",
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/table"
       ]
     },
     {
@@ -5585,9 +5585,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/button-radix.json",
-        "@toui/filters.json"
+        "@toui/avatar-radix",
+        "@toui/button-radix",
+        "@toui/filters"
       ]
     },
     {
@@ -5603,17 +5603,17 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/avatar-radix.json",
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/data-grid.json",
-        "@toui/data-grid-column-header.json",
-        "@toui/data-grid-pagination.json",
-        "@toui/data-grid-table.json",
-        "@toui/filters.json",
-        "@toui/scroll-area.json",
-        "@toui/skeleton.json"
+        "@toui/alert-radix",
+        "@toui/avatar-radix",
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/data-grid",
+        "@toui/data-grid-column-header",
+        "@toui/data-grid-pagination",
+        "@toui/data-grid-table",
+        "@toui/filters",
+        "@toui/scroll-area",
+        "@toui/skeleton"
       ]
     },
     {
@@ -5630,13 +5630,13 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/calendar.json",
-        "@toui/command-radix.json",
-        "@toui/filters.json",
-        "@toui/popover.json",
-        "@toui/scroll-area.json",
-        "@toui/slider.json"
+        "@toui/button-radix",
+        "@toui/calendar",
+        "@toui/command-radix",
+        "@toui/filters",
+        "@toui/popover",
+        "@toui/scroll-area",
+        "@toui/slider"
       ]
     },
     {
@@ -5652,15 +5652,15 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/data-grid.json",
-        "@toui/data-grid-column-header.json",
-        "@toui/data-grid-pagination.json",
-        "@toui/data-grid-table.json",
-        "@toui/filters.json",
-        "@toui/scroll-area.json"
+        "@toui/avatar-radix",
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/data-grid",
+        "@toui/data-grid-column-header",
+        "@toui/data-grid-pagination",
+        "@toui/data-grid-table",
+        "@toui/filters",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -5674,9 +5674,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/button-radix.json",
-        "@toui/filters.json"
+        "@toui/avatar-radix",
+        "@toui/button-radix",
+        "@toui/filters"
       ]
     },
     {
@@ -5690,8 +5690,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/filters.json"
+        "@toui/button-radix",
+        "@toui/filters"
       ]
     },
     {
@@ -5705,7 +5705,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/filters.json"
+        "@toui/filters"
       ]
     },
     {
@@ -5719,9 +5719,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/dropdown-menu.json",
-        "@toui/filters.json"
+        "@toui/button-radix",
+        "@toui/dropdown-menu",
+        "@toui/filters"
       ]
     },
     {
@@ -5738,15 +5738,15 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/data-grid.json",
-        "@toui/data-grid-column-header.json",
-        "@toui/data-grid-pagination.json",
-        "@toui/data-grid-table.json",
-        "@toui/filters.json",
-        "@toui/scroll-area.json"
+        "@toui/avatar-radix",
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/data-grid",
+        "@toui/data-grid-column-header",
+        "@toui/data-grid-pagination",
+        "@toui/data-grid-table",
+        "@toui/filters",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -5760,9 +5760,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/button-radix.json",
-        "@toui/filters.json"
+        "@toui/avatar-radix",
+        "@toui/button-radix",
+        "@toui/filters"
       ]
     },
     {
@@ -5776,8 +5776,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/filters.json"
+        "@toui/button-radix",
+        "@toui/filters"
       ]
     },
     {
@@ -5791,9 +5791,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/button-radix.json",
-        "@toui/filters.json"
+        "@toui/avatar-radix",
+        "@toui/button-radix",
+        "@toui/filters"
       ]
     },
     {
@@ -5825,10 +5825,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/button-radix.json",
-        "@toui/form.json",
-        "@toui/input-radix.json"
+        "@toui/alert-radix",
+        "@toui/button-radix",
+        "@toui/form",
+        "@toui/input-radix"
       ]
     },
     {
@@ -5842,7 +5842,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/github-button.json"
+        "@toui/github-button"
       ]
     },
     {
@@ -5856,7 +5856,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/github-button.json"
+        "@toui/github-button"
       ]
     },
     {
@@ -5870,7 +5870,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/github-button.json"
+        "@toui/github-button"
       ]
     },
     {
@@ -5884,7 +5884,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/github-button.json"
+        "@toui/github-button"
       ]
     },
     {
@@ -5898,7 +5898,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/gradient-background.json"
+        "@toui/gradient-background"
       ]
     },
     {
@@ -5912,7 +5912,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/gradient-background.json"
+        "@toui/gradient-background"
       ]
     },
     {
@@ -5926,7 +5926,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/grid-background.json"
+        "@toui/grid-background"
       ]
     },
     {
@@ -5940,8 +5940,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/grid-background.json"
+        "@toui/button-radix",
+        "@toui/grid-background"
       ]
     },
     {
@@ -5955,7 +5955,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/hover-background.json"
+        "@toui/hover-background"
       ]
     },
     {
@@ -5969,7 +5969,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/hover-background.json"
+        "@toui/hover-background"
       ]
     },
     {
@@ -5983,9 +5983,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/button-base.json",
-        "@toui/hover-card-radix.json"
+        "@toui/avatar-radix",
+        "@toui/button-base",
+        "@toui/hover-card-radix"
       ]
     },
     {
@@ -5999,9 +5999,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/button-radix.json",
-        "@toui/hover-card-radix.json"
+        "@toui/avatar-radix",
+        "@toui/button-radix",
+        "@toui/hover-card-radix"
       ]
     },
     {
@@ -6015,7 +6015,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/sidescroller.json"
+        "@toui/sidescroller"
       ]
     },
     {
@@ -6029,7 +6029,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-base.json"
+        "@toui/input-base"
       ]
     },
     {
@@ -6043,8 +6043,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-base.json",
-        "@toui/button-base.json"
+        "@toui/input-base",
+        "@toui/button-base"
       ]
     },
     {
@@ -6058,9 +6058,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-base.json",
-        "@toui/button-base.json",
-        "@toui/tooltip-radix.json"
+        "@toui/input-base",
+        "@toui/button-base",
+        "@toui/tooltip-radix"
       ]
     },
     {
@@ -6074,8 +6074,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-base.json",
-        "@toui/datefield.json"
+        "@toui/input-base",
+        "@toui/datefield"
       ]
     },
     {
@@ -6089,8 +6089,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-base.json",
-        "@toui/datefield.json"
+        "@toui/input-base",
+        "@toui/datefield"
       ]
     },
     {
@@ -6104,7 +6104,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-base.json"
+        "@toui/input-base"
       ]
     },
     {
@@ -6118,7 +6118,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-base.json"
+        "@toui/input-base"
       ]
     },
     {
@@ -6132,7 +6132,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-base.json"
+        "@toui/input-base"
       ]
     },
     {
@@ -6150,9 +6150,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json",
-        "@toui/form-base.json",
-        "@toui/input-base.json"
+        "@toui/button-base",
+        "@toui/form-base",
+        "@toui/input-base"
       ]
     },
     {
@@ -6166,8 +6166,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-base.json",
-        "@toui/button-base.json"
+        "@toui/input-base",
+        "@toui/button-base"
       ]
     },
     {
@@ -6181,7 +6181,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-base.json"
+        "@toui/input-base"
       ]
     },
     {
@@ -6195,7 +6195,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-base.json"
+        "@toui/input-base"
       ]
     },
     {
@@ -6209,8 +6209,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-base.json",
-        "@toui/datefield.json"
+        "@toui/input-base",
+        "@toui/datefield"
       ]
     },
     {
@@ -6224,8 +6224,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/field-radix.json",
-        "@toui/input-group-base.json"
+        "@toui/field-radix",
+        "@toui/input-group-base"
       ]
     },
     {
@@ -6239,8 +6239,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/field-base.json",
-        "@toui/input-group-base.json"
+        "@toui/field-base",
+        "@toui/input-group-base"
       ]
     },
     {
@@ -6256,8 +6256,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-group-base.json",
-        "@toui/popover.json"
+        "@toui/input-group-base",
+        "@toui/popover"
       ]
     },
     {
@@ -6271,7 +6271,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-group-base.json"
+        "@toui/input-group-base"
       ]
     },
     {
@@ -6285,8 +6285,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/dropdown-menu.json",
-        "@toui/input-group-base.json"
+        "@toui/dropdown-menu",
+        "@toui/input-group-base"
       ]
     },
     {
@@ -6300,7 +6300,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-group-base.json"
+        "@toui/input-group-base"
       ]
     },
     {
@@ -6314,8 +6314,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/field-base.json",
-        "@toui/input-group-base.json"
+        "@toui/field-base",
+        "@toui/input-group-base"
       ]
     },
     {
@@ -6329,8 +6329,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/field-base.json",
-        "@toui/input-group-base.json"
+        "@toui/field-base",
+        "@toui/input-group-base"
       ]
     },
     {
@@ -6344,8 +6344,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-group-base.json",
-        "@toui/kbd.json"
+        "@toui/input-group-base",
+        "@toui/kbd"
       ]
     },
     {
@@ -6359,7 +6359,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-group-base.json"
+        "@toui/input-group-base"
       ]
     },
     {
@@ -6375,7 +6375,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-group-base.json"
+        "@toui/input-group-base"
       ]
     },
     {
@@ -6389,8 +6389,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/field-radix.json",
-        "@toui/input-group-base.json"
+        "@toui/field-radix",
+        "@toui/input-group-base"
       ]
     },
     {
@@ -6404,8 +6404,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/field-base.json",
-        "@toui/input-group-base.json"
+        "@toui/field-base",
+        "@toui/input-group-base"
       ]
     },
     {
@@ -6421,8 +6421,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-group-radix.json",
-        "@toui/popover.json"
+        "@toui/input-group-radix",
+        "@toui/popover"
       ]
     },
     {
@@ -6436,7 +6436,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-group-radix.json"
+        "@toui/input-group-radix"
       ]
     },
     {
@@ -6450,8 +6450,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/dropdown-menu.json",
-        "@toui/input-group-radix.json"
+        "@toui/dropdown-menu",
+        "@toui/input-group-radix"
       ]
     },
     {
@@ -6465,7 +6465,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-group-radix.json"
+        "@toui/input-group-radix"
       ]
     },
     {
@@ -6479,8 +6479,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/field-radix.json",
-        "@toui/input-group-base.json"
+        "@toui/field-radix",
+        "@toui/input-group-base"
       ]
     },
     {
@@ -6494,8 +6494,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/field-radix.json",
-        "@toui/input-group-radix.json"
+        "@toui/field-radix",
+        "@toui/input-group-radix"
       ]
     },
     {
@@ -6509,8 +6509,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-group-radix.json",
-        "@toui/kbd.json"
+        "@toui/input-group-radix",
+        "@toui/kbd"
       ]
     },
     {
@@ -6524,8 +6524,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-group-radix.json",
-        "@toui/spinner.json"
+        "@toui/input-group-radix",
+        "@toui/spinner"
       ]
     },
     {
@@ -6539,7 +6539,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-group-radix.json"
+        "@toui/input-group-radix"
       ]
     },
     {
@@ -6555,7 +6555,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-group-radix.json"
+        "@toui/input-group-radix"
       ]
     },
     {
@@ -6569,7 +6569,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-radix.json"
+        "@toui/input-radix"
       ]
     },
     {
@@ -6583,8 +6583,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/input-radix.json"
+        "@toui/button-radix",
+        "@toui/input-radix"
       ]
     },
     {
@@ -6598,9 +6598,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/input-radix.json",
-        "@toui/tooltip.json"
+        "@toui/button-radix",
+        "@toui/input-radix",
+        "@toui/tooltip"
       ]
     },
     {
@@ -6614,8 +6614,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/datefield.json",
-        "@toui/input-radix.json"
+        "@toui/datefield",
+        "@toui/input-radix"
       ]
     },
     {
@@ -6629,8 +6629,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/datefield.json",
-        "@toui/input-radix.json"
+        "@toui/datefield",
+        "@toui/input-radix"
       ]
     },
     {
@@ -6644,7 +6644,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-radix.json"
+        "@toui/input-radix"
       ]
     },
     {
@@ -6658,7 +6658,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-radix.json"
+        "@toui/input-radix"
       ]
     },
     {
@@ -6672,7 +6672,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-radix.json"
+        "@toui/input-radix"
       ]
     },
     {
@@ -6692,10 +6692,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/button-radix.json",
-        "@toui/form.json",
-        "@toui/input-radix.json"
+        "@toui/alert-radix",
+        "@toui/button-radix",
+        "@toui/form",
+        "@toui/input-radix"
       ]
     },
     {
@@ -6709,8 +6709,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/input-radix.json"
+        "@toui/button-radix",
+        "@toui/input-radix"
       ]
     },
     {
@@ -6724,7 +6724,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-radix.json"
+        "@toui/input-radix"
       ]
     },
     {
@@ -6738,7 +6738,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-radix.json"
+        "@toui/input-radix"
       ]
     },
     {
@@ -6752,8 +6752,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/datefield.json",
-        "@toui/input-radix.json"
+        "@toui/datefield",
+        "@toui/input-radix"
       ]
     },
     {
@@ -6767,8 +6767,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json",
-        "@toui/item-base.json"
+        "@toui/button-base",
+        "@toui/item-base"
       ]
     },
     {
@@ -6782,7 +6782,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/item-radix.json"
+        "@toui/item-radix"
       ]
     },
     {
@@ -6796,10 +6796,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/kanban.json"
+        "@toui/avatar-radix",
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/kanban"
       ]
     },
     {
@@ -6813,10 +6813,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/kanban.json"
+        "@toui/avatar-radix",
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/kanban"
       ]
     },
     {
@@ -6830,7 +6830,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/kbd.json"
+        "@toui/kbd"
       ]
     },
     {
@@ -6844,9 +6844,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/kbd.json",
-        "@toui/tooltip.json"
+        "@toui/button-radix",
+        "@toui/kbd",
+        "@toui/tooltip"
       ]
     },
     {
@@ -6860,8 +6860,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/checkbox-base.json",
-        "@toui/label-base.json"
+        "@toui/checkbox-base",
+        "@toui/label-base"
       ]
     },
     {
@@ -6875,8 +6875,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/checkbox-radix.json",
-        "@toui/label-radix.json"
+        "@toui/checkbox-radix",
+        "@toui/label-radix"
       ]
     },
     {
@@ -6890,9 +6890,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/card-radix.json",
-        "@toui/marquee.json"
+        "@toui/avatar-radix",
+        "@toui/card-radix",
+        "@toui/marquee"
       ]
     },
     {
@@ -6906,9 +6906,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/card-radix.json",
-        "@toui/marquee.json"
+        "@toui/avatar-radix",
+        "@toui/card-radix",
+        "@toui/marquee"
       ]
     },
     {
@@ -6922,9 +6922,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/card-radix.json",
-        "@toui/marquee.json"
+        "@toui/avatar-radix",
+        "@toui/card-radix",
+        "@toui/marquee"
       ]
     },
     {
@@ -6938,9 +6938,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/card-radix.json",
-        "@toui/marquee.json"
+        "@toui/avatar-radix",
+        "@toui/card-radix",
+        "@toui/marquee"
       ]
     },
     {
@@ -6954,8 +6954,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json",
-        "@toui/menu-base.json"
+        "@toui/button-base",
+        "@toui/menu-base"
       ]
     },
     {
@@ -6969,8 +6969,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json",
-        "@toui/menu-base.json"
+        "@toui/button-base",
+        "@toui/menu-base"
       ]
     },
     {
@@ -6984,9 +6984,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-base.json",
-        "@toui/button-base.json",
-        "@toui/menu-base.json"
+        "@toui/badge-base",
+        "@toui/button-base",
+        "@toui/menu-base"
       ]
     },
     {
@@ -7000,8 +7000,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json",
-        "@toui/menu-base.json"
+        "@toui/button-base",
+        "@toui/menu-base"
       ]
     },
     {
@@ -7015,7 +7015,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/menubar-base.json"
+        "@toui/menubar-base"
       ]
     },
     {
@@ -7029,7 +7029,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/menubar-radix.json"
+        "@toui/menubar-radix"
       ]
     },
     {
@@ -7043,7 +7043,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/meter-base.json"
+        "@toui/meter-base"
       ]
     },
     {
@@ -7057,7 +7057,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/navbar-base.json"
+        "@toui/navbar-base"
       ]
     },
     {
@@ -7083,7 +7083,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/navigation-menu-base.json"
+        "@toui/navigation-menu-base"
       ]
     },
     {
@@ -7097,7 +7097,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/navigation-menu-base.json"
+        "@toui/navigation-menu-base"
       ]
     },
     {
@@ -7111,7 +7111,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/navigation-menu-radix.json"
+        "@toui/navigation-menu-radix"
       ]
     },
     {
@@ -7125,7 +7125,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/number-field-base.json"
+        "@toui/number-field-base"
       ]
     },
     {
@@ -7139,7 +7139,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/number-field-base.json"
+        "@toui/number-field-base"
       ]
     },
     {
@@ -7153,9 +7153,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/card-radix.json",
-        "@toui/pagination.json"
+        "@toui/button-radix",
+        "@toui/card-radix",
+        "@toui/pagination"
       ]
     },
     {
@@ -7169,8 +7169,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/pagination.json"
+        "@toui/button-radix",
+        "@toui/pagination"
       ]
     },
     {
@@ -7184,8 +7184,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/pagination.json"
+        "@toui/button-radix",
+        "@toui/pagination"
       ]
     },
     {
@@ -7199,7 +7199,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/phone-input-base.json"
+        "@toui/phone-input-base"
       ]
     },
     {
@@ -7218,9 +7218,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json",
-        "@toui/form-base.json",
-        "@toui/phone-input-base.json"
+        "@toui/button-base",
+        "@toui/form-base",
+        "@toui/phone-input-base"
       ]
     },
     {
@@ -7234,8 +7234,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/label-base.json",
-        "@toui/phone-input-base.json"
+        "@toui/label-base",
+        "@toui/phone-input-base"
       ]
     },
     {
@@ -7261,9 +7261,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/popover-base.json",
-        "@toui/button-radix.json"
+        "@toui/badge-radix",
+        "@toui/popover-base",
+        "@toui/button-radix"
       ]
     },
     {
@@ -7277,8 +7277,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/popover-base.json",
-        "@toui/button-radix.json"
+        "@toui/popover-base",
+        "@toui/button-radix"
       ]
     },
     {
@@ -7292,9 +7292,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/popover-base.json",
-        "@toui/button-radix.json"
+        "@toui/badge-radix",
+        "@toui/popover-base",
+        "@toui/button-radix"
       ]
     },
     {
@@ -7308,9 +7308,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/popover-radix.json"
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/popover-radix"
       ]
     },
     {
@@ -7324,8 +7324,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/preview-card-base.json"
+        "@toui/avatar-radix",
+        "@toui/preview-card-base"
       ]
     },
     {
@@ -7339,7 +7339,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/progress-base.json"
+        "@toui/progress-base"
       ]
     },
     {
@@ -7353,8 +7353,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/progress-base.json",
-        "@toui/slider-base.json"
+        "@toui/progress-base",
+        "@toui/slider-base"
       ]
     },
     {
@@ -7368,7 +7368,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/progress-base.json"
+        "@toui/progress-base"
       ]
     },
     {
@@ -7382,7 +7382,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/progress-base.json"
+        "@toui/progress-base"
       ]
     },
     {
@@ -7396,7 +7396,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/progress-base.json"
+        "@toui/progress-base"
       ]
     },
     {
@@ -7410,7 +7410,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/progress-base.json"
+        "@toui/progress-base"
       ]
     },
     {
@@ -7424,8 +7424,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/progress-radix.json",
-        "@toui/slider-radix.json"
+        "@toui/progress-radix",
+        "@toui/slider-radix"
       ]
     },
     {
@@ -7439,7 +7439,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/progress-radix.json"
+        "@toui/progress-radix"
       ]
     },
     {
@@ -7453,7 +7453,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/progress-radix.json"
+        "@toui/progress-radix"
       ]
     },
     {
@@ -7467,7 +7467,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/progress-radix.json"
+        "@toui/progress-radix"
       ]
     },
     {
@@ -7481,7 +7481,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/progress-radix.json"
+        "@toui/progress-radix"
       ]
     },
     {
@@ -7495,8 +7495,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/label-base.json",
-        "@toui/radio-group-base.json"
+        "@toui/label-base",
+        "@toui/radio-group-base"
       ]
     },
     {
@@ -7510,8 +7510,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/label-base.json",
-        "@toui/radio-group-base.json"
+        "@toui/label-base",
+        "@toui/radio-group-base"
       ]
     },
     {
@@ -7525,8 +7525,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/label-base.json",
-        "@toui/radio-group-base.json"
+        "@toui/label-base",
+        "@toui/radio-group-base"
       ]
     },
     {
@@ -7544,9 +7544,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json",
-        "@toui/form-base.json",
-        "@toui/radio-group-base.json"
+        "@toui/button-base",
+        "@toui/form-base",
+        "@toui/radio-group-base"
       ]
     },
     {
@@ -7560,8 +7560,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/label-base.json",
-        "@toui/radio-group-base.json"
+        "@toui/label-base",
+        "@toui/radio-group-base"
       ]
     },
     {
@@ -7575,8 +7575,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/label-radix.json",
-        "@toui/radio-group-radix.json"
+        "@toui/label-radix",
+        "@toui/radio-group-radix"
       ]
     },
     {
@@ -7590,8 +7590,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/label-radix.json",
-        "@toui/radio-group-radix.json"
+        "@toui/label-radix",
+        "@toui/radio-group-radix"
       ]
     },
     {
@@ -7611,10 +7611,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/button-radix.json",
-        "@toui/form.json",
-        "@toui/radio-group-radix.json"
+        "@toui/alert-radix",
+        "@toui/button-radix",
+        "@toui/form",
+        "@toui/radio-group-radix"
       ]
     },
     {
@@ -7628,8 +7628,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/label-radix.json",
-        "@toui/radio-group-radix.json"
+        "@toui/label-radix",
+        "@toui/radio-group-radix"
       ]
     },
     {
@@ -7643,7 +7643,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/rating.json"
+        "@toui/rating"
       ]
     },
     {
@@ -7657,7 +7657,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/rating.json"
+        "@toui/rating"
       ]
     },
     {
@@ -7673,8 +7673,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/rating.json"
+        "@toui/alert-radix",
+        "@toui/rating"
       ]
     },
     {
@@ -7688,7 +7688,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/rating.json"
+        "@toui/rating"
       ]
     },
     {
@@ -7702,7 +7702,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/rating.json"
+        "@toui/rating"
       ]
     },
     {
@@ -7716,8 +7716,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix.json",
-        "@toui/rating.json"
+        "@toui/card-radix",
+        "@toui/rating"
       ]
     },
     {
@@ -7731,7 +7731,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/resizeable-base.json"
+        "@toui/resizeable-base"
       ]
     },
     {
@@ -7745,7 +7745,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/resizeable-base.json"
+        "@toui/resizeable-base"
       ]
     },
     {
@@ -7759,7 +7759,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/resizeable-base.json"
+        "@toui/resizeable-base"
       ]
     },
     {
@@ -7773,7 +7773,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/resizeable-radix.json"
+        "@toui/resizeable-radix"
       ]
     },
     {
@@ -7787,7 +7787,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/resizeable-base.json"
+        "@toui/resizeable-base"
       ]
     },
     {
@@ -7801,7 +7801,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/resizeable-base.json"
+        "@toui/resizeable-base"
       ]
     },
     {
@@ -7815,11 +7815,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-base.json",
-        "@toui/badge-base.json",
-        "@toui/scroll-area-base.json",
-        "@toui/button-base.json",
-        "@toui/card-radix.json"
+        "@toui/avatar-base",
+        "@toui/badge-base",
+        "@toui/scroll-area-base",
+        "@toui/button-base",
+        "@toui/card-radix"
       ]
     },
     {
@@ -7833,11 +7833,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/card-radix.json",
-        "@toui/scroll-area-radix.json"
+        "@toui/avatar-radix",
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/card-radix",
+        "@toui/scroll-area-radix"
       ]
     },
     {
@@ -7851,9 +7851,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/scroll-area.json",
-        "@toui/scrollspy.json"
+        "@toui/button-radix",
+        "@toui/scroll-area",
+        "@toui/scrollspy"
       ]
     },
     {
@@ -7867,9 +7867,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/scroll-area.json",
-        "@toui/scrollspy.json"
+        "@toui/button-radix",
+        "@toui/scroll-area",
+        "@toui/scrollspy"
       ]
     },
     {
@@ -7883,8 +7883,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/select-base.json"
+        "@toui/avatar-radix",
+        "@toui/select-base"
       ]
     },
     {
@@ -7898,9 +7898,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/select-base.json",
-        "@toui/badge-variants.json"
+        "@toui/badge-radix",
+        "@toui/select-base",
+        "@toui/badge-variants"
       ]
     },
     {
@@ -7914,7 +7914,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/select-base.json"
+        "@toui/select-base"
       ]
     },
     {
@@ -7928,7 +7928,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/select-base.json"
+        "@toui/select-base"
       ]
     },
     {
@@ -7942,7 +7942,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/select-base.json"
+        "@toui/select-base"
       ]
     },
     {
@@ -7956,7 +7956,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/select-base.json"
+        "@toui/select-base"
       ]
     },
     {
@@ -7974,9 +7974,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/form-base.json",
-        "@toui/select-base.json",
-        "@toui/button-base.json"
+        "@toui/form-base",
+        "@toui/select-base",
+        "@toui/button-base"
       ]
     },
     {
@@ -7990,7 +7990,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/select-base.json"
+        "@toui/select-base"
       ]
     },
     {
@@ -8006,7 +8006,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/select-base.json"
+        "@toui/select-base"
       ]
     },
     {
@@ -8020,7 +8020,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/select-base.json"
+        "@toui/select-base"
       ]
     },
     {
@@ -8034,8 +8034,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix.json",
-        "@toui/select-radix.json"
+        "@toui/avatar-radix",
+        "@toui/select-radix"
       ]
     },
     {
@@ -8049,8 +8049,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/select-radix.json"
+        "@toui/badge-radix",
+        "@toui/select-radix"
       ]
     },
     {
@@ -8064,10 +8064,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/command-radix.json",
-        "@toui/popover.json",
-        "@toui/scroll-area.json"
+        "@toui/button-radix",
+        "@toui/command-radix",
+        "@toui/popover",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -8083,7 +8083,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/select-radix.json"
+        "@toui/select-radix"
       ]
     },
     {
@@ -8097,7 +8097,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/select-radix.json"
+        "@toui/select-radix"
       ]
     },
     {
@@ -8111,7 +8111,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/select-radix.json"
+        "@toui/select-radix"
       ]
     },
     {
@@ -8125,7 +8125,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/select-radix.json"
+        "@toui/select-radix"
       ]
     },
     {
@@ -8145,10 +8145,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/button-radix.json",
-        "@toui/form.json",
-        "@toui/select-radix.json"
+        "@toui/alert-radix",
+        "@toui/button-radix",
+        "@toui/form",
+        "@toui/select-radix"
       ]
     },
     {
@@ -8162,7 +8162,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/select-radix.json"
+        "@toui/select-radix"
       ]
     },
     {
@@ -8178,7 +8178,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/select-radix.json"
+        "@toui/select-radix"
       ]
     },
     {
@@ -8192,7 +8192,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/select-radix.json"
+        "@toui/select-radix"
       ]
     },
     {
@@ -8206,7 +8206,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/select-radix.json"
+        "@toui/select-radix"
       ]
     },
     {
@@ -8220,7 +8220,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/select-radix.json"
+        "@toui/select-radix"
       ]
     },
     {
@@ -8234,7 +8234,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/separator-base.json"
+        "@toui/separator-base"
       ]
     },
     {
@@ -8248,7 +8248,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/separator-radix.json"
+        "@toui/separator-radix"
       ]
     },
     {
@@ -8262,11 +8262,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json",
-        "@toui/input-base.json",
-        "@toui/label-base.json",
-        "@toui/sheet-base.json",
-        "@toui/textarea-base.json"
+        "@toui/button-base",
+        "@toui/input-base",
+        "@toui/label-base",
+        "@toui/sheet-base",
+        "@toui/textarea-base"
       ]
     },
     {
@@ -8280,9 +8280,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/scroll-area-base.json",
-        "@toui/sheet-base.json",
-        "@toui/button-radix.json"
+        "@toui/scroll-area-base",
+        "@toui/sheet-base",
+        "@toui/button-radix"
       ]
     },
     {
@@ -8296,11 +8296,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/sheet-base.json",
-        "@toui/button-base.json",
-        "@toui/input-base.json",
-        "@toui/label-base.json",
-        "@toui/textarea-base.json"
+        "@toui/sheet-base",
+        "@toui/button-base",
+        "@toui/input-base",
+        "@toui/label-base",
+        "@toui/textarea-base"
       ]
     },
     {
@@ -8316,11 +8316,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/input-radix.json",
-        "@toui/label-radix.json",
-        "@toui/sheet-radix.json",
-        "@toui/textarea-radix.json"
+        "@toui/button-radix",
+        "@toui/input-radix",
+        "@toui/label-radix",
+        "@toui/sheet-radix",
+        "@toui/textarea-radix"
       ]
     },
     {
@@ -8336,9 +8336,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/scroll-area.json",
-        "@toui/sheet-radix.json"
+        "@toui/button-radix",
+        "@toui/scroll-area",
+        "@toui/sheet-radix"
       ]
     },
     {
@@ -8354,11 +8354,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/input-radix.json",
-        "@toui/label-radix.json",
-        "@toui/sheet-radix.json",
-        "@toui/textarea-radix.json"
+        "@toui/button-radix",
+        "@toui/input-radix",
+        "@toui/label-radix",
+        "@toui/sheet-radix",
+        "@toui/textarea-radix"
       ]
     },
     {
@@ -8372,7 +8372,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/shimmering-text.json"
+        "@toui/shimmering-text"
       ]
     },
     {
@@ -8386,7 +8386,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/shimmering-text.json"
+        "@toui/shimmering-text"
       ]
     },
     {
@@ -8400,7 +8400,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/sidebar-base.json"
+        "@toui/sidebar-base"
       ]
     },
     {
@@ -8414,7 +8414,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/sidebar-radix.json"
+        "@toui/sidebar-radix"
       ]
     },
     {
@@ -8428,8 +8428,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/sidebar-radix.json",
-        "@toui/collapsible-radix.json"
+        "@toui/sidebar-radix",
+        "@toui/collapsible-radix"
       ]
     },
     {
@@ -8443,8 +8443,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/sidebar-radix.json",
-        "@toui/collapsible-radix.json"
+        "@toui/sidebar-radix",
+        "@toui/collapsible-radix"
       ]
     },
     {
@@ -8458,7 +8458,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/skeleton-base.json"
+        "@toui/skeleton-base"
       ]
     },
     {
@@ -8472,7 +8472,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/skeleton-radix.json"
+        "@toui/skeleton-radix"
       ]
     },
     {
@@ -8486,7 +8486,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/slider-base.json"
+        "@toui/slider-base"
       ]
     },
     {
@@ -8500,10 +8500,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json",
-        "@toui/input-base.json",
-        "@toui/label-base.json",
-        "@toui/slider-base.json"
+        "@toui/button-base",
+        "@toui/input-base",
+        "@toui/label-base",
+        "@toui/slider-base"
       ]
     },
     {
@@ -8517,9 +8517,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-base.json",
-        "@toui/label-base.json",
-        "@toui/slider-base.json"
+        "@toui/input-base",
+        "@toui/label-base",
+        "@toui/slider-base"
       ]
     },
     {
@@ -8533,8 +8533,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/label-base.json",
-        "@toui/slider-base.json"
+        "@toui/label-base",
+        "@toui/slider-base"
       ]
     },
     {
@@ -8548,7 +8548,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/slider-base.json"
+        "@toui/slider-base"
       ]
     },
     {
@@ -8562,8 +8562,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/label-base.json",
-        "@toui/slider-base.json"
+        "@toui/label-base",
+        "@toui/slider-base"
       ]
     },
     {
@@ -8577,8 +8577,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/label-base.json",
-        "@toui/slider-base.json"
+        "@toui/label-base",
+        "@toui/slider-base"
       ]
     },
     {
@@ -8592,7 +8592,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/slider-base.json"
+        "@toui/slider-base"
       ]
     },
     {
@@ -8606,7 +8606,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/slider-base.json"
+        "@toui/slider-base"
       ]
     },
     {
@@ -8620,7 +8620,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/slider-radix.json"
+        "@toui/slider-radix"
       ]
     },
     {
@@ -8640,12 +8640,12 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/button-radix.json",
-        "@toui/form.json",
-        "@toui/input-radix.json",
-        "@toui/label-radix.json",
-        "@toui/slider-radix.json"
+        "@toui/alert-radix",
+        "@toui/button-radix",
+        "@toui/form",
+        "@toui/input-radix",
+        "@toui/label-radix",
+        "@toui/slider-radix"
       ]
     },
     {
@@ -8659,9 +8659,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-radix.json",
-        "@toui/label-radix.json",
-        "@toui/slider-radix.json"
+        "@toui/input-radix",
+        "@toui/label-radix",
+        "@toui/slider-radix"
       ]
     },
     {
@@ -8675,7 +8675,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/slider-radix.json"
+        "@toui/slider-radix"
       ]
     },
     {
@@ -8691,8 +8691,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/slider-radix.json",
-        "@toui/tooltip.json"
+        "@toui/slider-radix",
+        "@toui/tooltip"
       ]
     },
     {
@@ -8706,7 +8706,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/sliding-number.json"
+        "@toui/sliding-number"
       ]
     },
     {
@@ -8720,8 +8720,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/slider.json",
-        "@toui/sliding-number.json"
+        "@toui/slider",
+        "@toui/sliding-number"
       ]
     },
     {
@@ -8737,7 +8737,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json"
+        "@toui/button-radix"
       ]
     },
     {
@@ -8754,8 +8754,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/button-base.json"
+        "@toui/alert-radix",
+        "@toui/button-base"
       ]
     },
     {
@@ -8771,8 +8771,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/sortable.json"
+        "@toui/badge-radix",
+        "@toui/sortable"
       ]
     },
     {
@@ -8788,8 +8788,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/sortable.json"
+        "@toui/badge-radix",
+        "@toui/sortable"
       ]
     },
     {
@@ -8805,8 +8805,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix.json",
-        "@toui/sortable.json"
+        "@toui/card-radix",
+        "@toui/sortable"
       ]
     },
     {
@@ -8820,8 +8820,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/item-base.json",
-        "@toui/spinner-radix.json"
+        "@toui/item-base",
+        "@toui/spinner-radix"
       ]
     },
     {
@@ -8835,8 +8835,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/spinner-base.json",
-        "@toui/input-group-base.json"
+        "@toui/spinner-base",
+        "@toui/input-group-base"
       ]
     },
     {
@@ -8850,7 +8850,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/spinner-base.json"
+        "@toui/spinner-base"
       ]
     },
     {
@@ -8864,8 +8864,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/item-radix.json",
-        "@toui/spinner-radix.json"
+        "@toui/item-radix",
+        "@toui/spinner-radix"
       ]
     },
     {
@@ -8879,8 +8879,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/spinner-radix.json",
-        "@toui/input-group-radix.json"
+        "@toui/spinner-radix",
+        "@toui/input-group-radix"
       ]
     },
     {
@@ -8894,7 +8894,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/spinner-radix.json"
+        "@toui/spinner-radix"
       ]
     },
     {
@@ -8908,8 +8908,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json",
-        "@toui/stepper.json"
+        "@toui/button-base",
+        "@toui/stepper"
       ]
     },
     {
@@ -8923,7 +8923,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/stepper.json"
+        "@toui/stepper"
       ]
     },
     {
@@ -8937,7 +8937,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/stepper.json"
+        "@toui/stepper"
       ]
     },
     {
@@ -8951,7 +8951,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/stepper.json"
+        "@toui/stepper"
       ]
     },
     {
@@ -8965,7 +8965,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/stepper.json"
+        "@toui/stepper"
       ]
     },
     {
@@ -8979,7 +8979,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/stepper.json"
+        "@toui/stepper"
       ]
     },
     {
@@ -8993,8 +8993,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/stepper.json"
+        "@toui/button-radix",
+        "@toui/stepper"
       ]
     },
     {
@@ -9008,7 +9008,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/stepper.json"
+        "@toui/stepper"
       ]
     },
     {
@@ -9022,7 +9022,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/stepper.json"
+        "@toui/stepper"
       ]
     },
     {
@@ -9036,7 +9036,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/stepper.json"
+        "@toui/stepper"
       ]
     },
     {
@@ -9050,9 +9050,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/button-base.json",
-        "@toui/stepper.json"
+        "@toui/badge-radix",
+        "@toui/button-base",
+        "@toui/stepper"
       ]
     },
     {
@@ -9066,7 +9066,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/stepper.json"
+        "@toui/stepper"
       ]
     },
     {
@@ -9080,7 +9080,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/stepper.json"
+        "@toui/stepper"
       ]
     },
     {
@@ -9094,7 +9094,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/stepper.json"
+        "@toui/stepper"
       ]
     },
     {
@@ -9108,7 +9108,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/stepper.json"
+        "@toui/stepper"
       ]
     },
     {
@@ -9122,7 +9122,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/svg-text.json"
+        "@toui/svg-text"
       ]
     },
     {
@@ -9136,8 +9136,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/label-base.json",
-        "@toui/switch-base.json"
+        "@toui/label-base",
+        "@toui/switch-base"
       ]
     },
     {
@@ -9151,8 +9151,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/label-base.json",
-        "@toui/switch-base.json"
+        "@toui/label-base",
+        "@toui/switch-base"
       ]
     },
     {
@@ -9170,9 +9170,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json",
-        "@toui/form-base.json",
-        "@toui/switch-base.json"
+        "@toui/button-base",
+        "@toui/form-base",
+        "@toui/switch-base"
       ]
     },
     {
@@ -9186,7 +9186,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/switch-base.json"
+        "@toui/switch-base"
       ]
     },
     {
@@ -9200,8 +9200,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/label-base.json",
-        "@toui/switch-base.json"
+        "@toui/label-base",
+        "@toui/switch-base"
       ]
     },
     {
@@ -9215,8 +9215,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/label-radix.json",
-        "@toui/switch-radix.json"
+        "@toui/label-radix",
+        "@toui/switch-radix"
       ]
     },
     {
@@ -9230,7 +9230,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/switch-radix.json"
+        "@toui/switch-radix"
       ]
     },
     {
@@ -9244,8 +9244,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/label-radix.json",
-        "@toui/switch-radix.json"
+        "@toui/label-radix",
+        "@toui/switch-radix"
       ]
     },
     {
@@ -9259,8 +9259,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/label-radix.json",
-        "@toui/switch-radix.json"
+        "@toui/label-radix",
+        "@toui/switch-radix"
       ]
     },
     {
@@ -9274,8 +9274,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/label-radix.json",
-        "@toui/switch-radix.json"
+        "@toui/label-radix",
+        "@toui/switch-radix"
       ]
     },
     {
@@ -9295,10 +9295,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/button-base.json",
-        "@toui/form.json",
-        "@toui/switch-radix.json"
+        "@toui/alert-radix",
+        "@toui/button-base",
+        "@toui/form",
+        "@toui/switch-radix"
       ]
     },
     {
@@ -9312,8 +9312,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/label-radix.json",
-        "@toui/switch-radix.json"
+        "@toui/label-radix",
+        "@toui/switch-radix"
       ]
     },
     {
@@ -9327,8 +9327,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/label-radix.json",
-        "@toui/switch-radix.json"
+        "@toui/label-radix",
+        "@toui/switch-radix"
       ]
     },
     {
@@ -9342,8 +9342,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/label-radix.json",
-        "@toui/switch-radix.json"
+        "@toui/label-radix",
+        "@toui/switch-radix"
       ]
     },
     {
@@ -9357,8 +9357,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/label-radix.json",
-        "@toui/switch-radix.json"
+        "@toui/label-radix",
+        "@toui/switch-radix"
       ]
     },
     {
@@ -9372,7 +9372,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/table.json"
+        "@toui/table"
       ]
     },
     {
@@ -9386,8 +9386,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/table.json"
+        "@toui/badge-radix",
+        "@toui/table"
       ]
     },
     {
@@ -9403,7 +9403,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tabs-base.json"
+        "@toui/tabs-base"
       ]
     },
     {
@@ -9419,7 +9419,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tabs-base.json"
+        "@toui/tabs-base"
       ]
     },
     {
@@ -9433,8 +9433,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-base.json",
-        "@toui/tabs-base.json"
+        "@toui/badge-base",
+        "@toui/tabs-base"
       ]
     },
     {
@@ -9448,8 +9448,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-base.json",
-        "@toui/tabs-base.json"
+        "@toui/badge-base",
+        "@toui/tabs-base"
       ]
     },
     {
@@ -9463,7 +9463,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tabs-base.json"
+        "@toui/tabs-base"
       ]
     },
     {
@@ -9477,7 +9477,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tabs-base.json"
+        "@toui/tabs-base"
       ]
     },
     {
@@ -9491,7 +9491,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tabs-base.json"
+        "@toui/tabs-base"
       ]
     },
     {
@@ -9505,7 +9505,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tabs-base.json"
+        "@toui/tabs-base"
       ]
     },
     {
@@ -9519,8 +9519,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-base.json",
-        "@toui/tabs-base.json"
+        "@toui/badge-base",
+        "@toui/tabs-base"
       ]
     },
     {
@@ -9534,8 +9534,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-base.json",
-        "@toui/tabs-base.json"
+        "@toui/badge-base",
+        "@toui/tabs-base"
       ]
     },
     {
@@ -9549,7 +9549,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tabs-base.json"
+        "@toui/tabs-base"
       ]
     },
     {
@@ -9563,7 +9563,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tabs-base.json"
+        "@toui/tabs-base"
       ]
     },
     {
@@ -9577,7 +9577,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tabs-base.json"
+        "@toui/tabs-base"
       ]
     },
     {
@@ -9591,7 +9591,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tabs-base.json"
+        "@toui/tabs-base"
       ]
     },
     {
@@ -9605,8 +9605,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/tabs-base.json"
+        "@toui/badge-radix",
+        "@toui/tabs-base"
       ]
     },
     {
@@ -9622,7 +9622,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tabs-radix.json"
+        "@toui/tabs-radix"
       ]
     },
     {
@@ -9638,7 +9638,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tabs-radix.json"
+        "@toui/tabs-radix"
       ]
     },
     {
@@ -9652,8 +9652,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/tabs-radix.json"
+        "@toui/badge-radix",
+        "@toui/tabs-radix"
       ]
     },
     {
@@ -9667,8 +9667,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/tabs-radix.json"
+        "@toui/badge-radix",
+        "@toui/tabs-radix"
       ]
     },
     {
@@ -9682,7 +9682,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tabs-radix.json"
+        "@toui/tabs-radix"
       ]
     },
     {
@@ -9696,7 +9696,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tabs-radix.json"
+        "@toui/tabs-radix"
       ]
     },
     {
@@ -9710,7 +9710,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tabs-base.json"
+        "@toui/tabs-base"
       ]
     },
     {
@@ -9724,7 +9724,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tabs-radix.json"
+        "@toui/tabs-radix"
       ]
     },
     {
@@ -9738,8 +9738,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/tabs-radix.json"
+        "@toui/badge-radix",
+        "@toui/tabs-radix"
       ]
     },
     {
@@ -9753,8 +9753,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/tabs-radix.json"
+        "@toui/badge-radix",
+        "@toui/tabs-radix"
       ]
     },
     {
@@ -9768,7 +9768,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tabs-radix.json"
+        "@toui/tabs-radix"
       ]
     },
     {
@@ -9782,7 +9782,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tabs-radix.json"
+        "@toui/tabs-radix"
       ]
     },
     {
@@ -9796,7 +9796,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tabs-radix.json"
+        "@toui/tabs-radix"
       ]
     },
     {
@@ -9810,7 +9810,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tabs-radix.json"
+        "@toui/tabs-radix"
       ]
     },
     {
@@ -9824,8 +9824,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/tabs-radix.json"
+        "@toui/badge-radix",
+        "@toui/tabs-radix"
       ]
     },
     {
@@ -9839,7 +9839,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/text-reveal.json"
+        "@toui/text-reveal"
       ]
     },
     {
@@ -9853,7 +9853,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/text-reveal.json"
+        "@toui/text-reveal"
       ]
     },
     {
@@ -9867,7 +9867,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/text-reveal.json"
+        "@toui/text-reveal"
       ]
     },
     {
@@ -9881,7 +9881,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/text-reveal.json"
+        "@toui/text-reveal"
       ]
     },
     {
@@ -9895,7 +9895,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/text-reveal.json"
+        "@toui/text-reveal"
       ]
     },
     {
@@ -9909,7 +9909,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/text-reveal.json"
+        "@toui/text-reveal"
       ]
     },
     {
@@ -9923,7 +9923,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/text-reveal.json"
+        "@toui/text-reveal"
       ]
     },
     {
@@ -9937,7 +9937,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/text-reveal.json"
+        "@toui/text-reveal"
       ]
     },
     {
@@ -9951,7 +9951,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/text-reveal.json"
+        "@toui/text-reveal"
       ]
     },
     {
@@ -9965,7 +9965,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/text-reveal.json"
+        "@toui/text-reveal"
       ]
     },
     {
@@ -9979,7 +9979,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/text-reveal.json"
+        "@toui/text-reveal"
       ]
     },
     {
@@ -9993,7 +9993,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/text-reveal.json"
+        "@toui/text-reveal"
       ]
     },
     {
@@ -10007,7 +10007,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/textarea-radix.json"
+        "@toui/textarea-radix"
       ]
     },
     {
@@ -10021,7 +10021,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/textarea-radix.json"
+        "@toui/textarea-radix"
       ]
     },
     {
@@ -10041,10 +10041,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/button-base.json",
-        "@toui/form.json",
-        "@toui/textarea-radix.json"
+        "@toui/alert-radix",
+        "@toui/button-base",
+        "@toui/form",
+        "@toui/textarea-radix"
       ]
     },
     {
@@ -10058,7 +10058,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/textarea-radix.json"
+        "@toui/textarea-radix"
       ]
     },
     {
@@ -10072,7 +10072,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/textarea-radix.json"
+        "@toui/textarea-radix"
       ]
     },
     {
@@ -10110,7 +10110,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json"
+        "@toui/button-base"
       ]
     },
     {
@@ -10124,8 +10124,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix.json",
-        "@toui/button-base.json"
+        "@toui/alert-radix",
+        "@toui/button-base"
       ]
     },
     {
@@ -10139,7 +10139,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json"
+        "@toui/button-base"
       ]
     },
     {
@@ -10153,7 +10153,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json"
+        "@toui/button-base"
       ]
     },
     {
@@ -10167,7 +10167,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json"
+        "@toui/button-base"
       ]
     },
     {
@@ -10181,7 +10181,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json"
+        "@toui/button-base"
       ]
     },
     {
@@ -10195,7 +10195,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/toggle-base.json"
+        "@toui/toggle-base"
       ]
     },
     {
@@ -10209,7 +10209,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/toggle-base.json"
+        "@toui/toggle-base"
       ]
     },
     {
@@ -10223,7 +10223,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/toggle-base.json"
+        "@toui/toggle-base"
       ]
     },
     {
@@ -10237,7 +10237,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/toggle-base.json"
+        "@toui/toggle-base"
       ]
     },
     {
@@ -10251,7 +10251,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/toggle-group-base.json"
+        "@toui/toggle-group-base"
       ]
     },
     {
@@ -10265,7 +10265,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/toggle-group-base.json"
+        "@toui/toggle-group-base"
       ]
     },
     {
@@ -10279,7 +10279,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/toggle-group-base.json"
+        "@toui/toggle-group-base"
       ]
     },
     {
@@ -10293,7 +10293,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/toggle-group-base.json"
+        "@toui/toggle-group-base"
       ]
     },
     {
@@ -10307,7 +10307,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/toggle-group-radix.json"
+        "@toui/toggle-group-radix"
       ]
     },
     {
@@ -10321,7 +10321,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/toggle-group-radix.json"
+        "@toui/toggle-group-radix"
       ]
     },
     {
@@ -10335,7 +10335,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/toggle-group-radix.json"
+        "@toui/toggle-group-radix"
       ]
     },
     {
@@ -10349,7 +10349,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/toggle-group-radix.json"
+        "@toui/toggle-group-radix"
       ]
     },
     {
@@ -10363,7 +10363,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/toggle-radix.json"
+        "@toui/toggle-radix"
       ]
     },
     {
@@ -10377,7 +10377,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/toggle-radix.json"
+        "@toui/toggle-radix"
       ]
     },
     {
@@ -10391,7 +10391,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/toggle-radix.json"
+        "@toui/toggle-radix"
       ]
     },
     {
@@ -10405,7 +10405,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/toggle-radix.json"
+        "@toui/toggle-radix"
       ]
     },
     {
@@ -10419,11 +10419,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/popover-base.json",
-        "@toui/select-base.json",
-        "@toui/toggle-base.json",
-        "@toui/toggle-group-base.json",
-        "@toui/toolbar-base.json"
+        "@toui/popover-base",
+        "@toui/select-base",
+        "@toui/toggle-base",
+        "@toui/toggle-group-base",
+        "@toui/toolbar-base"
       ]
     },
     {
@@ -10437,8 +10437,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json",
-        "@toui/tooltip-base.json"
+        "@toui/button-base",
+        "@toui/tooltip-base"
       ]
     },
     {
@@ -10452,8 +10452,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json",
-        "@toui/tooltip-base.json"
+        "@toui/button-base",
+        "@toui/tooltip-base"
       ]
     },
     {
@@ -10467,8 +10467,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json",
-        "@toui/tooltip-base.json"
+        "@toui/button-base",
+        "@toui/tooltip-base"
       ]
     },
     {
@@ -10482,8 +10482,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json",
-        "@toui/tooltip-base.json"
+        "@toui/button-base",
+        "@toui/tooltip-base"
       ]
     },
     {
@@ -10497,8 +10497,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json",
-        "@toui/tooltip-radix.json"
+        "@toui/button-base",
+        "@toui/tooltip-radix"
       ]
     },
     {
@@ -10512,8 +10512,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json",
-        "@toui/tooltip-radix.json"
+        "@toui/button-base",
+        "@toui/tooltip-radix"
       ]
     },
     {
@@ -10530,7 +10530,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tree-base.json"
+        "@toui/tree-base"
       ]
     },
     {
@@ -10547,7 +10547,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tree-base.json"
+        "@toui/tree-base"
       ]
     },
     {
@@ -10564,7 +10564,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tree-base.json"
+        "@toui/tree-base"
       ]
     },
     {
@@ -10581,7 +10581,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tree-base.json"
+        "@toui/tree-base"
       ]
     },
     {
@@ -10598,7 +10598,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tree-radix.json"
+        "@toui/tree-radix"
       ]
     },
     {
@@ -10615,7 +10615,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tree-radix.json"
+        "@toui/tree-radix"
       ]
     },
     {
@@ -10632,7 +10632,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tree-radix.json"
+        "@toui/tree-radix"
       ]
     },
     {
@@ -10649,7 +10649,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tree-radix.json"
+        "@toui/tree-radix"
       ]
     },
     {
@@ -10663,7 +10663,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/typing-text.json"
+        "@toui/typing-text"
       ]
     },
     {
@@ -10677,7 +10677,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/typing-text.json"
+        "@toui/typing-text"
       ]
     },
     {
@@ -10691,7 +10691,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/typing-text.json"
+        "@toui/typing-text"
       ]
     },
     {
@@ -10705,7 +10705,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/typing-text.json"
+        "@toui/typing-text"
       ]
     },
     {
@@ -10719,7 +10719,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/typing-text.json"
+        "@toui/typing-text"
       ]
     },
     {
@@ -10733,7 +10733,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/video-text.json"
+        "@toui/video-text"
       ]
     },
     {
@@ -10747,7 +10747,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/word-rotate.json"
+        "@toui/word-rotate"
       ]
     },
     {
@@ -10761,7 +10761,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/word-rotate.json"
+        "@toui/word-rotate"
       ]
     },
     {
@@ -10775,7 +10775,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/word-rotate.json"
+        "@toui/word-rotate"
       ]
     },
     {
@@ -10789,7 +10789,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/word-rotate.json"
+        "@toui/word-rotate"
       ]
     },
     {
@@ -10989,7 +10989,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json"
+        "@toui/button-base"
       ]
     },
     {
@@ -11006,7 +11006,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-variants.json"
+        "@toui/button-variants"
       ]
     },
     {
@@ -11321,7 +11321,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-variants.json"
+        "@toui/button-variants"
       ]
     },
     {
@@ -11458,7 +11458,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json"
+        "@toui/button-radix"
       ]
     },
     {
@@ -11503,8 +11503,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json",
-        "@toui/input-group-base.json"
+        "@toui/button-base",
+        "@toui/input-group-base"
       ]
     },
     {
@@ -11521,8 +11521,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/input-group-radix.json"
+        "@toui/button-radix",
+        "@toui/input-group-radix"
       ]
     },
     {
@@ -11539,7 +11539,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/dialog-base.json"
+        "@toui/dialog-base"
       ]
     },
     {
@@ -11558,7 +11558,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/dialog-radix.json"
+        "@toui/dialog-radix"
       ]
     },
     {
@@ -11653,11 +11653,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix.json",
-        "@toui/button-radix.json",
-        "@toui/command-radix.json",
-        "@toui/popover.json",
-        "@toui/separator.json"
+        "@toui/badge-radix",
+        "@toui/button-radix",
+        "@toui/command-radix",
+        "@toui/popover",
+        "@toui/separator"
       ]
     },
     {
@@ -11674,9 +11674,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/data-grid.json",
-        "@toui/dropdown-menu.json"
+        "@toui/button-radix",
+        "@toui/data-grid",
+        "@toui/dropdown-menu"
       ]
     },
     {
@@ -11693,7 +11693,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/dropdown-menu.json"
+        "@toui/dropdown-menu"
       ]
     },
     {
@@ -11708,10 +11708,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/data-grid.json",
-        "@toui/select-radix.json",
-        "@toui/skeleton.json"
+        "@toui/button-radix",
+        "@toui/data-grid",
+        "@toui/select-radix",
+        "@toui/skeleton"
       ]
     },
     {
@@ -11732,9 +11732,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json",
-        "@toui/data-grid.json",
-        "@toui/data-grid-table.json"
+        "@toui/button-base",
+        "@toui/data-grid",
+        "@toui/data-grid-table"
       ]
     },
     {
@@ -11755,9 +11755,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/data-grid.json",
-        "@toui/data-grid-table.json"
+        "@toui/button-radix",
+        "@toui/data-grid",
+        "@toui/data-grid-table"
       ]
     },
     {
@@ -11774,8 +11774,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/checkbox-radix.json",
-        "@toui/data-grid.json"
+        "@toui/checkbox-radix",
+        "@toui/data-grid"
       ]
     },
     {
@@ -11792,13 +11792,13 @@
         }
       ],
       "registryDependencies": [
-        "@toui/data-grid-column-filter.json",
-        "@toui/data-grid-column-header.json",
-        "@toui/data-grid-column-visibility.json",
-        "@toui/data-grid-pagination.json",
-        "@toui/data-grid-table-dnd.json",
-        "@toui/data-grid-table-dnd-rows.json",
-        "@toui/data-grid-table.json"
+        "@toui/data-grid-column-filter",
+        "@toui/data-grid-column-header",
+        "@toui/data-grid-column-visibility",
+        "@toui/data-grid-pagination",
+        "@toui/data-grid-table-dnd",
+        "@toui/data-grid-table-dnd-rows",
+        "@toui/data-grid-table"
       ]
     },
     {
@@ -11815,7 +11815,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-radix.json"
+        "@toui/input-radix"
       ]
     },
     {
@@ -11832,7 +11832,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json"
+        "@toui/button-base"
       ]
     },
     {
@@ -11849,7 +11849,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json"
+        "@toui/button-radix"
       ]
     },
     {
@@ -11916,8 +11916,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/label-base.json",
-        "@toui/separator-base.json"
+        "@toui/label-base",
+        "@toui/separator-base"
       ]
     },
     {
@@ -11932,8 +11932,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/label-radix.json",
-        "@toui/separator.json"
+        "@toui/label-radix",
+        "@toui/separator"
       ]
     },
     {
@@ -11974,11 +11974,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/command-radix.json",
-        "@toui/dropdown-menu.json",
-        "@toui/popover.json",
-        "@toui/switch.json",
-        "@toui/tooltip.json"
+        "@toui/command-radix",
+        "@toui/dropdown-menu",
+        "@toui/popover",
+        "@toui/switch",
+        "@toui/tooltip"
       ]
     },
     {
@@ -11996,7 +11996,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/label-base.json"
+        "@toui/label-base"
       ]
     },
     {
@@ -12014,7 +12014,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/label-base.json"
+        "@toui/label-base"
       ]
     },
     {
@@ -12033,7 +12033,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/label-radix.json"
+        "@toui/label-radix"
       ]
     },
     {
@@ -12170,9 +12170,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json",
-        "@toui/input-base.json",
-        "@toui/textarea-base.json"
+        "@toui/button-base",
+        "@toui/input-base",
+        "@toui/textarea-base"
       ]
     },
     {
@@ -12187,9 +12187,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/input-radix.json",
-        "@toui/textarea-radix.json"
+        "@toui/button-radix",
+        "@toui/input-radix",
+        "@toui/textarea-radix"
       ]
     },
     {
@@ -12216,9 +12216,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/input-radix.json",
-        "@toui/textarea-radix.json"
+        "@toui/button-radix",
+        "@toui/input-radix",
+        "@toui/textarea-radix"
       ]
     },
     {
@@ -12249,7 +12249,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/separator-base.json"
+        "@toui/separator-base"
       ]
     },
     {
@@ -12266,7 +12266,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/separator-radix.json"
+        "@toui/separator-radix"
       ]
     },
     {
@@ -12428,8 +12428,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json",
-        "@toui/tooltip-base.json"
+        "@toui/button-base",
+        "@toui/tooltip-base"
       ]
     },
     {
@@ -12444,8 +12444,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/tooltip-radix.json"
+        "@toui/button-radix",
+        "@toui/tooltip-radix"
       ]
     },
     {
@@ -12528,10 +12528,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json",
-        "@toui/combobox-base.json",
-        "@toui/input-base.json",
-        "@toui/scroll-area.json"
+        "@toui/button-base",
+        "@toui/combobox-base",
+        "@toui/input-base",
+        "@toui/scroll-area"
       ]
     },
     {
@@ -12878,7 +12878,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json"
+        "@toui/button-base"
       ]
     },
     {
@@ -12923,7 +12923,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/separator-base.json"
+        "@toui/separator-base"
       ]
     },
     {
@@ -12940,12 +12940,12 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix.json",
-        "@toui/input-radix.json",
-        "@toui/separator-radix.json",
-        "@toui/sheet-radix.json",
-        "@toui/skeleton-radix.json",
-        "@toui/tooltip.json"
+        "@toui/button-radix",
+        "@toui/input-radix",
+        "@toui/separator-radix",
+        "@toui/sheet-radix",
+        "@toui/skeleton-radix",
+        "@toui/tooltip"
       ]
     },
     {
@@ -13013,7 +13013,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tooltip-base.json"
+        "@toui/tooltip-base"
       ]
     },
     {
@@ -13304,7 +13304,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-base.json"
+        "@toui/badge-base"
       ]
     },
     {
@@ -13375,7 +13375,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/toggle-variants.json"
+        "@toui/toggle-variants"
       ]
     },
     {
@@ -13404,7 +13404,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/toggle-radix.json"
+        "@toui/toggle-radix"
       ]
     },
     {
@@ -13421,7 +13421,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-base.json"
+        "@toui/button-base"
       ]
     },
     {

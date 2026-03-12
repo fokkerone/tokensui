@@ -8,7 +8,7 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@toui/switch-radix.json"
+    "@toui/switch-radix"
   ],
   "files": [
     {

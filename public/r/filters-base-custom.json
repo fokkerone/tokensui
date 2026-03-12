@@ -13,13 +13,13 @@
     "cmdk"
   ],
   "registryDependencies": [
-    "@toui/button-radix.json",
-    "@toui/calendar.json",
-    "@toui/command-radix.json",
-    "@toui/filters.json",
-    "@toui/popover.json",
-    "@toui/scroll-area.json",
-    "@toui/slider.json"
+    "@toui/button-radix",
+    "@toui/calendar",
+    "@toui/command-radix",
+    "@toui/filters",
+    "@toui/popover",
+    "@toui/scroll-area",
+    "@toui/slider"
   ],
   "files": [
     {

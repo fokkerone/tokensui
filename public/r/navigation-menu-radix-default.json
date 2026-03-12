@@ -9,7 +9,7 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@toui/navigation-menu-radix.json"
+    "@toui/navigation-menu-radix"
   ],
   "files": [
     {

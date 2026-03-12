@@ -11,7 +11,7 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "@toui/command-radix.json"
+    "@toui/command-radix"
   ],
   "files": [
     {

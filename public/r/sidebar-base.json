@@ -12,7 +12,7 @@
     "@radix-ui/react-tooltip"
   ],
   "registryDependencies": [
-    "@toui/separator-base.json"
+    "@toui/separator-base"
   ],
   "files": [
     {

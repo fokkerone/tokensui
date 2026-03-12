@@ -5,7 +5,7 @@
     "motion"
   ],
   "registryDependencies": [
-    "@toui/word-rotate.json"
+    "@toui/word-rotate"
   ],
   "files": [
     {

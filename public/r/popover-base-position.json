@@ -8,8 +8,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/popover-base.json",
-    "@toui/button-radix.json"
+    "@toui/popover-base",
+    "@toui/button-radix"
   ],
   "files": [
     {

@@ -5,7 +5,7 @@
     "motion"
   ],
   "registryDependencies": [
-    "@toui/text-reveal.json"
+    "@toui/text-reveal"
   ],
   "files": [
     {

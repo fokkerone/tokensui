@@ -8,8 +8,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/breadcrumb-base.json",
-    "@toui/card-base.json"
+    "@toui/breadcrumb-base",
+    "@toui/card-base"
   ],
   "files": [
     {

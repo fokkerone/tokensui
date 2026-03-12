@@ -9,12 +9,12 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/button-radix.json",
-    "@toui/input-radix.json",
-    "@toui/separator-radix.json",
-    "@toui/sheet-radix.json",
-    "@toui/skeleton-radix.json",
-    "@toui/tooltip.json"
+    "@toui/button-radix",
+    "@toui/input-radix",
+    "@toui/separator-radix",
+    "@toui/sheet-radix",
+    "@toui/skeleton-radix",
+    "@toui/tooltip"
   ],
   "files": [
     {

@@ -10,9 +10,9 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@toui/avatar-base.json",
-    "@toui/autocomplete-base.json",
-    "@toui/label-radix.json"
+    "@toui/avatar-base",
+    "@toui/autocomplete-base",
+    "@toui/label-radix"
   ],
   "files": [
     {

@@ -3,7 +3,7 @@
   "name": "aspect-ratio-radix-default",
   "dependencies": [],
   "registryDependencies": [
-    "@toui/aspect-ratio-base.json"
+    "@toui/aspect-ratio-base"
   ],
   "files": [
     {

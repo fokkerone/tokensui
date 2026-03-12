@@ -11,9 +11,9 @@
     "cmdk"
   ],
   "registryDependencies": [
-    "@toui/button-radix.json",
-    "@toui/dropdown-menu.json",
-    "@toui/filters.json"
+    "@toui/button-radix",
+    "@toui/dropdown-menu",
+    "@toui/filters"
   ],
   "files": [
     {

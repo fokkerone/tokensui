@@ -7,7 +7,7 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "@toui/context-menu-radix.json"
+    "@toui/context-menu-radix"
   ],
   "files": [
     {

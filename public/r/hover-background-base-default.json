@@ -5,7 +5,7 @@
     "motion"
   ],
   "registryDependencies": [
-    "@toui/hover-background.json"
+    "@toui/hover-background"
   ],
   "files": [
     {

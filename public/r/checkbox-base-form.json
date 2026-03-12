@@ -12,9 +12,9 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/button-base.json",
-    "@toui/checkbox-base.json",
-    "@toui/form-base.json"
+    "@toui/button-base",
+    "@toui/checkbox-base",
+    "@toui/form-base"
   ],
   "files": [
     {

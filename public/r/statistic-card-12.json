@@ -9,16 +9,16 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/badge-radix.json",
-    "@toui/card-radix.json",
-    "@toui/button-radix.json",
-    "@toui/dropdown-menu.json",
-    "@toui/progress-radix.json",
-    "@toui/select-radix.json",
-    "@toui/separator.json",
-    "@toui/tooltip.json",
-    "@toui/tooltip-radix.json",
-    "@toui/separator-radix.json"
+    "@toui/badge-radix",
+    "@toui/card-radix",
+    "@toui/button-radix",
+    "@toui/dropdown-menu",
+    "@toui/progress-radix",
+    "@toui/select-radix",
+    "@toui/separator",
+    "@toui/tooltip",
+    "@toui/tooltip-radix",
+    "@toui/separator-radix"
   ],
   "files": [
     {

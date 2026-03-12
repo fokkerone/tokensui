@@ -9,7 +9,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/input-base.json"
+    "@toui/input-base"
   ],
   "files": [
     {

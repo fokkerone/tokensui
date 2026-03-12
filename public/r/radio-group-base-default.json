@@ -9,8 +9,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/label-base.json",
-    "@toui/radio-group-base.json"
+    "@toui/label-base",
+    "@toui/radio-group-base"
   ],
   "files": [
     {

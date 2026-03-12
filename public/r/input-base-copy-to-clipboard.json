@@ -10,9 +10,9 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/input-base.json",
-    "@toui/button-base.json",
-    "@toui/tooltip-radix.json"
+    "@toui/input-base",
+    "@toui/button-base",
+    "@toui/tooltip-radix"
   ],
   "files": [
     {

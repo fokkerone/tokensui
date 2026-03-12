@@ -7,7 +7,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/toggle-radix.json"
+    "@toui/toggle-radix"
   ],
   "files": [
     {
