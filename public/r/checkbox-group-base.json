@@ -11,7 +11,7 @@
       "path": "registry/default/ui/checkbox-group/base.tsx",
       "content": "import { cn } from '@/registry/default/lib/utils';\nimport { CheckboxGroup as BaseCheckboxGroup } from '@base-ui/react';\n\nfunction CheckboxGroup({ className, ...props }: React.ComponentProps<typeof BaseCheckboxGroup>) {\n  return (\n    <BaseCheckboxGroup\n      data-slot=\"checkbox-group\"\n      className={cn('flex flex-col items-start gap-1.5', className)}\n      {...props}\n    />\n  );\n}\n\nexport { CheckboxGroup };\n",
       "type": "registry:ui",
-      "target": "components/ui/checkbox-group/index.tsx"
+      "target": "components/ui/checkbox-group/base.tsx"
     },
     {
       "path": "registry/default/lib/utils.ts",

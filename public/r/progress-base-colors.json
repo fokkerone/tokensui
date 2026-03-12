@@ -20,7 +20,7 @@
       "path": "registry/default/ui/progress/base.tsx",
       "content": "import * as React from \"react\";\nimport { cn } from \"@/registry/default/lib/utils\";\nimport { Progress as BaseProgress } from \"@base-ui/react\";\nimport { CircularProgress } from \"./circular\";\nfunction Progress({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<typeof BaseProgress.Root>) {\n  return (\n    <BaseProgress.Root data-slot=\"progress\" className=\"relative\" {...props}>\n      <BaseProgress.Track\n        data-slot=\"progress-track\"\n        className={cn(\n          \"bg-secondary block h-1.5 w-full overflow-hidden rounded-full\",\n          className,\n        )}\n      >\n        <BaseProgress.Indicator\n          data-slot=\"progress-indicator\"\n          className=\"bg-primary block h-full w-full transition-all\"\n        />\n      </BaseProgress.Track>\n      {children}\n    </BaseProgress.Root>\n  );\n}\n\nfunction ProgressValue({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseProgress.Value>) {\n  return (\n    <BaseProgress.Value\n      data-slot=\"progress-value\"\n      className={cn(\n        \"text-foreground mt-1.5 flex justify-end text-sm font-medium\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Progress, ProgressValue, CircularProgress };\n",
       "type": "registry:ui",
-      "target": "components/ui/progress/index.tsx"
+      "target": "components/ui/progress/base.tsx"
     },
     {
       "path": "registry/default/lib/utils.ts",
