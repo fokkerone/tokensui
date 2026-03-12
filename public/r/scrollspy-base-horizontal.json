@@ -6,9 +6,9 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@toui/button-radix.json",
-    "@toui/scroll-area.json",
-    "@toui/scrollspy.json"
+    "@toui/button-radix",
+    "@toui/scroll-area",
+    "@toui/scrollspy"
   ],
   "files": [
     {

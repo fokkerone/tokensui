@@ -7,7 +7,7 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "@toui/button-base.json"
+    "@toui/button-base"
   ],
   "files": [
     {

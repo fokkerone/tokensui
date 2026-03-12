@@ -8,7 +8,7 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@toui/menubar-radix.json"
+    "@toui/menubar-radix"
   ],
   "files": [
     {

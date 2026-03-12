@@ -7,7 +7,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/stepper.json"
+    "@toui/stepper"
   ],
   "files": [
     {

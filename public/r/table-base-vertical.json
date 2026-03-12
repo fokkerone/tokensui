@@ -8,8 +8,8 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@toui/badge-radix.json",
-    "@toui/table.json"
+    "@toui/badge-radix",
+    "@toui/table"
   ],
   "files": [
     {

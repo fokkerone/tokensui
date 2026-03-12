@@ -11,7 +11,7 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "@toui/filters.json"
+    "@toui/filters"
   ],
   "files": [
     {

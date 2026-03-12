@@ -8,7 +8,7 @@
     "tailwind-merge"
   ],
   "registryDependencies": [
-    "@toui/input-group-base.json"
+    "@toui/input-group-base"
   ],
   "files": [
     {

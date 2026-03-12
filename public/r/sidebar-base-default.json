@@ -12,7 +12,7 @@
     "@radix-ui/react-tooltip"
   ],
   "registryDependencies": [
-    "@toui/sidebar-base.json"
+    "@toui/sidebar-base"
   ],
   "files": [
     {

@@ -3,11 +3,11 @@
   "name": "footer01",
   "dependencies": [],
   "registryDependencies": [
-    "@toui/animated-text.json",
-    "@toui/button-base.json",
-    "@toui/separator-base.json",
-    "@toui/badge-base.json",
-    "@toui/input-base.json"
+    "@toui/animated-text",
+    "@toui/button-base",
+    "@toui/separator-base",
+    "@toui/badge-base",
+    "@toui/input-base"
   ],
   "files": [
     {

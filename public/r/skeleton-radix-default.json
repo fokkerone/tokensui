@@ -3,7 +3,7 @@
   "name": "skeleton-radix-default",
   "dependencies": [],
   "registryDependencies": [
-    "@toui/skeleton-radix.json"
+    "@toui/skeleton-radix"
   ],
   "files": [
     {

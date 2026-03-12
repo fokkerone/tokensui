@@ -7,7 +7,7 @@
     "motion"
   ],
   "registryDependencies": [
-    "@toui/github-button.json"
+    "@toui/github-button"
   ],
   "files": [
     {

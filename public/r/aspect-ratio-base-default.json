@@ -5,7 +5,7 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@toui/aspect-ratio-radix.json"
+    "@toui/aspect-ratio-radix"
   ],
   "files": [
     {

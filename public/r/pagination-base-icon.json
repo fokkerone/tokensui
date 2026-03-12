@@ -9,8 +9,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/button-radix.json",
-    "@toui/pagination.json"
+    "@toui/button-radix",
+    "@toui/pagination"
   ],
   "files": [
     {

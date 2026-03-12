@@ -9,8 +9,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/sidebar-radix.json",
-    "@toui/collapsible-radix.json"
+    "@toui/sidebar-radix",
+    "@toui/collapsible-radix"
   ],
   "files": [
     {

@@ -9,8 +9,8 @@
     "tailwind-merge"
   ],
   "registryDependencies": [
-    "@toui/spinner-base.json",
-    "@toui/input-group-base.json"
+    "@toui/spinner-base",
+    "@toui/input-group-base"
   ],
   "files": [
     {

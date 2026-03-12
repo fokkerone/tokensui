@@ -12,9 +12,9 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/button-base.json",
-    "@toui/form-base.json",
-    "@toui/radio-group-base.json"
+    "@toui/button-base",
+    "@toui/form-base",
+    "@toui/radio-group-base"
   ],
   "files": [
     {

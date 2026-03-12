@@ -7,7 +7,7 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "@toui/card-radix.json"
+    "@toui/card-radix"
   ],
   "files": [
     {

@@ -5,7 +5,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/spinner-radix.json"
+    "@toui/spinner-radix"
   ],
   "files": [
     {

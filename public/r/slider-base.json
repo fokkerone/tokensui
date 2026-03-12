@@ -8,7 +8,7 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "@toui/tooltip-base.json"
+    "@toui/tooltip-base"
   ],
   "files": [
     {

@@ -8,7 +8,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/input-radix.json"
+    "@toui/input-radix"
   ],
   "files": [
     {

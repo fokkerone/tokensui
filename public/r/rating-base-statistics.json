@@ -8,8 +8,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/card-radix.json",
-    "@toui/rating.json"
+    "@toui/card-radix",
+    "@toui/rating"
   ],
   "files": [
     {

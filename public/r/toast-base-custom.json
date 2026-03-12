@@ -9,8 +9,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/alert-radix.json",
-    "@toui/button-base.json"
+    "@toui/alert-radix",
+    "@toui/button-base"
   ],
   "files": [
     {

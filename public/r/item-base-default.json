@@ -9,8 +9,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/button-base.json",
-    "@toui/item-base.json"
+    "@toui/button-base",
+    "@toui/item-base"
   ],
   "files": [
     {

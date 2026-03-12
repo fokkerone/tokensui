@@ -9,21 +9,21 @@
     "tailwind-merge"
   ],
   "registryDependencies": [
-    "@toui/button-radix.json",
-    "@toui/progress-radix.json",
-    "@toui/card-radix.json",
-    "@toui/avatar-radix.json",
-    "@toui/sidebar-radix.json",
-    "@toui/navigation-menu.json",
-    "@toui/breadcrumb-radix.json",
-    "@toui/separator-radix.json",
-    "@toui/scroll-area-radix.json",
-    "@toui/collapsible-radix.json",
-    "@toui/resizeable-base.json",
-    "@toui/button-base.json",
-    "@toui/separator-base.json",
-    "@toui/card-base.json",
-    "@toui/avatar-base.json"
+    "@toui/button-radix",
+    "@toui/progress-radix",
+    "@toui/card-radix",
+    "@toui/avatar-radix",
+    "@toui/sidebar-radix",
+    "@toui/navigation-menu",
+    "@toui/breadcrumb-radix",
+    "@toui/separator-radix",
+    "@toui/scroll-area-radix",
+    "@toui/collapsible-radix",
+    "@toui/resizeable-base",
+    "@toui/button-base",
+    "@toui/separator-base",
+    "@toui/card-base",
+    "@toui/avatar-base"
   ],
   "files": [
     {

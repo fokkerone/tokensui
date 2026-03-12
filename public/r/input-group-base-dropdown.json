@@ -10,8 +10,8 @@
     "@base-ui/react"
   ],
   "registryDependencies": [
-    "@toui/dropdown-menu.json",
-    "@toui/input-group-base.json"
+    "@toui/dropdown-menu",
+    "@toui/input-group-base"
   ],
   "files": [
     {

@@ -12,22 +12,22 @@
     "motion"
   ],
   "registryDependencies": [
-    "@toui/sidebar-radix.json",
-    "@toui/resizeable-base.json",
-    "@toui/separator-base.json",
-    "@toui/card-base.json",
-    "@toui/sidebar-radix-sidebar-pattern02.json",
-    "@toui/button-radix.json",
-    "@toui/card-radix.json",
-    "@toui/avatar-radix.json",
-    "@toui/navigation-menu.json",
-    "@toui/breadcrumb-radix.json",
-    "@toui/progress-radix.json",
-    "@toui/separator-radix.json",
-    "@toui/scroll-area-radix.json",
-    "@toui/collapsible-radix.json",
-    "@toui/button-base.json",
-    "@toui/avatar-base.json"
+    "@toui/sidebar-radix",
+    "@toui/resizeable-base",
+    "@toui/separator-base",
+    "@toui/card-base",
+    "@toui/sidebar-radix-sidebar-pattern02",
+    "@toui/button-radix",
+    "@toui/card-radix",
+    "@toui/avatar-radix",
+    "@toui/navigation-menu",
+    "@toui/breadcrumb-radix",
+    "@toui/progress-radix",
+    "@toui/separator-radix",
+    "@toui/scroll-area-radix",
+    "@toui/collapsible-radix",
+    "@toui/button-base",
+    "@toui/avatar-base"
   ],
   "files": [
     {

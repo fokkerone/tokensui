@@ -9,8 +9,8 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@toui/accordion-radix.json",
-    "@toui/container-container.json"
+    "@toui/accordion-radix",
+    "@toui/container-container"
   ],
   "files": [
     {

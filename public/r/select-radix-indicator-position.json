@@ -9,7 +9,7 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@toui/select-radix.json"
+    "@toui/select-radix"
   ],
   "files": [
     {

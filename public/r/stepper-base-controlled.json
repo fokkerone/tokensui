@@ -8,8 +8,8 @@
     "tailwind-merge"
   ],
   "registryDependencies": [
-    "@toui/button-base.json",
-    "@toui/stepper.json"
+    "@toui/button-base",
+    "@toui/stepper"
   ],
   "files": [
     {

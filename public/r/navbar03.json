@@ -11,11 +11,11 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@toui/navbar-base.json",
-    "@toui/sidebar-radix.json",
-    "@toui/button-radix.json",
-    "@toui/input-radix.json",
-    "@toui/navigation-menu-radix.json"
+    "@toui/navbar-base",
+    "@toui/sidebar-radix",
+    "@toui/button-radix",
+    "@toui/input-radix",
+    "@toui/navigation-menu-radix"
   ],
   "files": [
     {

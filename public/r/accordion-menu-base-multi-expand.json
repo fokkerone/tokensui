@@ -11,9 +11,9 @@
     "tailwind-merge"
   ],
   "registryDependencies": [
-    "@toui/accordion-menu.json",
-    "@toui/alert-radix.json",
-    "@toui/badge-radix.json"
+    "@toui/accordion-menu",
+    "@toui/alert-radix",
+    "@toui/badge-radix"
   ],
   "files": [
     {

@@ -9,7 +9,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/navigation-menu-base.json"
+    "@toui/navigation-menu-base"
   ],
   "files": [
     {

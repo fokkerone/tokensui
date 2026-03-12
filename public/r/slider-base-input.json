@@ -8,9 +8,9 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "@toui/input-base.json",
-    "@toui/label-base.json",
-    "@toui/slider-base.json"
+    "@toui/input-base",
+    "@toui/label-base",
+    "@toui/slider-base"
   ],
   "files": [
     {

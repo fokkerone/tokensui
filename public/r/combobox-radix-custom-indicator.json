@@ -12,9 +12,9 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/button-radix.json",
-    "@toui/command-radix.json",
-    "@toui/popover.json"
+    "@toui/button-radix",
+    "@toui/command-radix",
+    "@toui/popover"
   ],
   "files": [
     {

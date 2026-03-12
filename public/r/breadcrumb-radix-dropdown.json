@@ -9,9 +9,9 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "@toui/breadcrumb-radix.json",
-    "@toui/button-radix.json",
-    "@toui/dropdown-menu.json"
+    "@toui/breadcrumb-radix",
+    "@toui/button-radix",
+    "@toui/dropdown-menu"
   ],
   "files": [
     {

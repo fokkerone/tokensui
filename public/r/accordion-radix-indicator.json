@@ -9,7 +9,7 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@toui/accordion-radix.json"
+    "@toui/accordion-radix"
   ],
   "files": [
     {

@@ -16,10 +16,10 @@
     "@radix-ui/react-slot"
   ],
   "registryDependencies": [
-    "@toui/alert-radix.json",
-    "@toui/button-radix.json",
-    "@toui/form.json",
-    "@toui/radio-group-radix.json"
+    "@toui/alert-radix",
+    "@toui/button-radix",
+    "@toui/form",
+    "@toui/radio-group-radix"
   ],
   "files": [
     {

@@ -37,10 +37,10 @@ export function CliCodeCopyButton({
 
   const REGISTRY = process.env.NEXT_PUBLIC_SHADCN_REGISTRY_URL || "@toui";
   const commands = {
-    pnpm: `pnpm dlx shadcn@latest add ${REGISTRY}/${componentName}.json`,
-    npm: `npx shadcn@latest add ${REGISTRY}/${componentName}.json`,
-    yarn: `npx shadcn@latest add ${REGISTRY}/${componentName}.json`,
-    bun: `bunx --bun shadcn@latest add ${REGISTRY}/${componentName}.json`,
+    pnpm: `pnpm dlx shadcn@latest add ${REGISTRY}/${componentName}`,
+    npm: `npx shadcn@latest add ${REGISTRY}/${componentName}`,
+    yarn: `npx shadcn@latest add ${REGISTRY}/${componentName}`,
+    bun: `bunx --bun shadcn@latest add ${REGISTRY}/${componentName}`,
   };
 
   return (

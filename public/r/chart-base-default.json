@@ -9,8 +9,8 @@
     "recharts"
   ],
   "registryDependencies": [
-    "@toui/card-radix.json",
-    "@toui/chart.json"
+    "@toui/card-radix",
+    "@toui/chart"
   ],
   "files": [
     {

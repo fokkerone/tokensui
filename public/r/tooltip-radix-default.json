@@ -8,8 +8,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/button-base.json",
-    "@toui/tooltip-radix.json"
+    "@toui/button-base",
+    "@toui/tooltip-radix"
   ],
   "files": [
     {

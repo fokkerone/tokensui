@@ -3,7 +3,7 @@
   "name": "kbd-base-default",
   "dependencies": [],
   "registryDependencies": [
-    "@toui/kbd.json"
+    "@toui/kbd"
   ],
   "files": [
     {

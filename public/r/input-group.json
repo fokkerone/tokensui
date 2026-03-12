@@ -8,9 +8,9 @@
     "tailwind-merge"
   ],
   "registryDependencies": [
-    "@toui/button-radix.json",
-    "@toui/input-radix.json",
-    "@toui/textarea-radix.json"
+    "@toui/button-radix",
+    "@toui/input-radix",
+    "@toui/textarea-radix"
   ],
   "files": [
     {

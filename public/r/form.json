@@ -11,7 +11,7 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@toui/label-radix.json"
+    "@toui/label-radix"
   ],
   "files": [
     {

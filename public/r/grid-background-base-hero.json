@@ -7,8 +7,8 @@
     "motion"
   ],
   "registryDependencies": [
-    "@toui/button-radix.json",
-    "@toui/grid-background.json"
+    "@toui/button-radix",
+    "@toui/grid-background"
   ],
   "files": [
     {

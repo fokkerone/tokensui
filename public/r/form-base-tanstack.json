@@ -9,7 +9,7 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "@toui/label-base.json"
+    "@toui/label-base"
   ],
   "files": [
     {

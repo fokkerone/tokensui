@@ -10,10 +10,10 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/button-base.json",
-    "@toui/combobox-base.json",
-    "@toui/input-base.json",
-    "@toui/scroll-area.json"
+    "@toui/button-base",
+    "@toui/combobox-base",
+    "@toui/input-base",
+    "@toui/scroll-area"
   ],
   "files": [
     {

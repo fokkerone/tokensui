@@ -13,10 +13,10 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/avatar-radix.json",
-    "@toui/badge-radix.json",
-    "@toui/button-radix.json",
-    "@toui/kanban.json"
+    "@toui/avatar-radix",
+    "@toui/badge-radix",
+    "@toui/button-radix",
+    "@toui/kanban"
   ],
   "files": [
     {

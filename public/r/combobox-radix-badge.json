@@ -11,11 +11,11 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/badge-radix.json",
-    "@toui/button-radix.json",
-    "@toui/command-radix.json",
-    "@toui/popover.json",
-    "@toui/scroll-area.json"
+    "@toui/badge-radix",
+    "@toui/button-radix",
+    "@toui/command-radix",
+    "@toui/popover",
+    "@toui/scroll-area"
   ],
   "files": [
     {

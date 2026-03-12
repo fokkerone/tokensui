@@ -12,9 +12,9 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@toui/button-base.json",
-    "@toui/calendar.json",
-    "@toui/popover-radix.json"
+    "@toui/button-base",
+    "@toui/calendar",
+    "@toui/popover-radix"
   ],
   "files": [
     {

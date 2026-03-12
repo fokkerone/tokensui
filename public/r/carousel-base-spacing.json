@@ -10,8 +10,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/card-radix.json",
-    "@toui/carousel-base.json"
+    "@toui/card-radix",
+    "@toui/carousel-base"
   ],
   "files": [
     {

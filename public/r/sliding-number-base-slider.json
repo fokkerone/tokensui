@@ -5,8 +5,8 @@
     "framer-motion"
   ],
   "registryDependencies": [
-    "@toui/slider.json",
-    "@toui/sliding-number.json"
+    "@toui/slider",
+    "@toui/sliding-number"
   ],
   "files": [
     {

@@ -14,8 +14,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/badge-radix.json",
-    "@toui/sortable.json"
+    "@toui/badge-radix",
+    "@toui/sortable"
   ],
   "files": [
     {

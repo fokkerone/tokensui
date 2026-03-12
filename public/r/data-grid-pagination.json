@@ -10,10 +10,10 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/button-radix.json",
-    "@toui/data-grid.json",
-    "@toui/select-radix.json",
-    "@toui/skeleton.json"
+    "@toui/button-radix",
+    "@toui/data-grid",
+    "@toui/select-radix",
+    "@toui/skeleton"
   ],
   "files": [
     {

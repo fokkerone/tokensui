@@ -10,12 +10,12 @@
     "@base-ui/react"
   ],
   "registryDependencies": [
-    "@toui/button-radix.json",
-    "@toui/checkbox-radix.json",
-    "@toui/field-radix.json",
-    "@toui/select-base.json",
-    "@toui/textarea-base.json",
-    "@toui/input-base.json"
+    "@toui/button-radix",
+    "@toui/checkbox-radix",
+    "@toui/field-radix",
+    "@toui/select-base",
+    "@toui/textarea-base",
+    "@toui/input-base"
   ],
   "files": [
     {

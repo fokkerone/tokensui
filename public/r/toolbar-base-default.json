@@ -9,11 +9,11 @@
     "tailwind-merge"
   ],
   "registryDependencies": [
-    "@toui/popover-base.json",
-    "@toui/select-base.json",
-    "@toui/toggle-base.json",
-    "@toui/toggle-group-base.json",
-    "@toui/toolbar-base.json"
+    "@toui/popover-base",
+    "@toui/select-base",
+    "@toui/toggle-base",
+    "@toui/toggle-group-base",
+    "@toui/toolbar-base"
   ],
   "files": [
     {

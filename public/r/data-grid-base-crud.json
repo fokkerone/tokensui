@@ -13,21 +13,21 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@toui/alert-radix.json",
-    "@toui/avatar-radix.json",
-    "@toui/badge-radix.json",
-    "@toui/button-radix.json",
-    "@toui/card-radix.json",
-    "@toui/checkbox-radix.json",
-    "@toui/data-grid.json",
-    "@toui/data-grid-column-header.json",
-    "@toui/data-grid-pagination.json",
-    "@toui/data-grid-table.json",
-    "@toui/dropdown-menu.json",
-    "@toui/input-radix.json",
-    "@toui/label-radix.json",
-    "@toui/popover.json",
-    "@toui/scroll-area.json"
+    "@toui/alert-radix",
+    "@toui/avatar-radix",
+    "@toui/badge-radix",
+    "@toui/button-radix",
+    "@toui/card-radix",
+    "@toui/checkbox-radix",
+    "@toui/data-grid",
+    "@toui/data-grid-column-header",
+    "@toui/data-grid-pagination",
+    "@toui/data-grid-table",
+    "@toui/dropdown-menu",
+    "@toui/input-radix",
+    "@toui/label-radix",
+    "@toui/popover",
+    "@toui/scroll-area"
   ],
   "files": [
     {

@@ -9,7 +9,7 @@
     "tailwind-merge"
   ],
   "registryDependencies": [
-    "@toui/input-group-radix.json"
+    "@toui/input-group-radix"
   ],
   "files": [
     {

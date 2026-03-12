@@ -11,12 +11,12 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@toui/card-radix.json",
-    "@toui/chart.json",
-    "@toui/select-radix.json",
-    "@toui/toggle-group-radix.json",
-    "@toui/tooltip-radix.json",
-    "@toui/toggle-group.json"
+    "@toui/card-radix",
+    "@toui/chart",
+    "@toui/select-radix",
+    "@toui/toggle-group-radix",
+    "@toui/tooltip-radix",
+    "@toui/toggle-group"
   ],
   "files": [
     {

@@ -11,9 +11,9 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/button-radix.json",
-    "@toui/calendar.json",
-    "@toui/popover.json"
+    "@toui/button-radix",
+    "@toui/calendar",
+    "@toui/popover"
   ],
   "files": [
     {

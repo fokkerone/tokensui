@@ -7,13 +7,13 @@
     "tailwind-merge"
   ],
   "registryDependencies": [
-    "@toui/data-grid-column-filter.json",
-    "@toui/data-grid-column-header.json",
-    "@toui/data-grid-column-visibility.json",
-    "@toui/data-grid-pagination.json",
-    "@toui/data-grid-table-dnd.json",
-    "@toui/data-grid-table-dnd-rows.json",
-    "@toui/data-grid-table.json"
+    "@toui/data-grid-column-filter",
+    "@toui/data-grid-column-header",
+    "@toui/data-grid-column-visibility",
+    "@toui/data-grid-pagination",
+    "@toui/data-grid-table-dnd",
+    "@toui/data-grid-table-dnd-rows",
+    "@toui/data-grid-table"
   ],
   "files": [
     {

@@ -9,8 +9,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/autocomplete-base.json",
-    "@toui/label-base.json"
+    "@toui/autocomplete-base",
+    "@toui/label-base"
   ],
   "files": [
     {

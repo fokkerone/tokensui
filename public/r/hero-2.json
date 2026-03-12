@@ -10,9 +10,9 @@
     "@base-ui/react"
   ],
   "registryDependencies": [
-    "@toui/badge-base.json",
-    "@toui/input-base.json",
-    "@toui/card-base.json"
+    "@toui/badge-base",
+    "@toui/input-base",
+    "@toui/card-base"
   ],
   "files": [
     {

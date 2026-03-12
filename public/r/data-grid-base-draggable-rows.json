@@ -15,10 +15,10 @@
     "@dnd-kit/utilities"
   ],
   "registryDependencies": [
-    "@toui/avatar-radix.json",
-    "@toui/data-grid.json",
-    "@toui/data-grid-table-dnd-rows.json",
-    "@toui/scroll-area.json"
+    "@toui/avatar-radix",
+    "@toui/data-grid",
+    "@toui/data-grid-table-dnd-rows",
+    "@toui/scroll-area"
   ],
   "files": [
     {

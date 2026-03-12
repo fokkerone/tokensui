@@ -9,9 +9,9 @@
     "@base-ui/react"
   ],
   "registryDependencies": [
-    "@toui/badge-radix.json",
-    "@toui/popover-base.json",
-    "@toui/button-radix.json"
+    "@toui/badge-radix",
+    "@toui/popover-base",
+    "@toui/button-radix"
   ],
   "files": [
     {

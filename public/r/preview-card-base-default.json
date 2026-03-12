@@ -9,8 +9,8 @@
     "@base-ui/react"
   ],
   "registryDependencies": [
-    "@toui/avatar-radix.json",
-    "@toui/preview-card-base.json"
+    "@toui/avatar-radix",
+    "@toui/preview-card-base"
   ],
   "files": [
     {

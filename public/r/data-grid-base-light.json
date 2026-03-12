@@ -10,12 +10,12 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/avatar-radix.json",
-    "@toui/badge-radix.json",
-    "@toui/data-grid.json",
-    "@toui/data-grid-pagination.json",
-    "@toui/data-grid-table.json",
-    "@toui/scroll-area.json"
+    "@toui/avatar-radix",
+    "@toui/badge-radix",
+    "@toui/data-grid",
+    "@toui/data-grid-pagination",
+    "@toui/data-grid-table",
+    "@toui/scroll-area"
   ],
   "files": [
     {

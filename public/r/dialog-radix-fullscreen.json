@@ -10,9 +10,9 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/button-radix.json",
-    "@toui/dialog-radix.json",
-    "@toui/scroll-area.json"
+    "@toui/button-radix",
+    "@toui/dialog-radix",
+    "@toui/scroll-area"
   ],
   "files": [
     {

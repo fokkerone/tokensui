@@ -9,8 +9,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/badge-radix.json",
-    "@toui/select-radix.json"
+    "@toui/badge-radix",
+    "@toui/select-radix"
   ],
   "files": [
     {

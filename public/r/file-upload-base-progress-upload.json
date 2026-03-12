@@ -9,10 +9,10 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@toui/alert-radix.json",
-    "@toui/badge-radix.json",
-    "@toui/button-radix.json",
-    "@toui/progress-radix.json"
+    "@toui/alert-radix",
+    "@toui/badge-radix",
+    "@toui/button-radix",
+    "@toui/progress-radix"
   ],
   "files": [
     {

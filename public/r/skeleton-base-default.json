@@ -3,7 +3,7 @@
   "name": "skeleton-base-default",
   "dependencies": [],
   "registryDependencies": [
-    "@toui/skeleton-base.json"
+    "@toui/skeleton-base"
   ],
   "files": [
     {

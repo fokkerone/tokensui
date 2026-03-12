@@ -9,8 +9,8 @@
     "motion"
   ],
   "registryDependencies": [
-    "@toui/avatar-radix.json",
-    "@toui/avatar-group.json"
+    "@toui/avatar-radix",
+    "@toui/avatar-group"
   ],
   "files": [
     {

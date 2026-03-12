@@ -10,8 +10,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/label-base.json",
-    "@toui/phone-input-base.json"
+    "@toui/label-base",
+    "@toui/phone-input-base"
   ],
   "files": [
     {

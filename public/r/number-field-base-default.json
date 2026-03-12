@@ -9,7 +9,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/number-field-base.json"
+    "@toui/number-field-base"
   ],
   "files": [
     {

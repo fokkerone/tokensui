@@ -6,9 +6,9 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@toui/button-radix.json",
-    "@toui/kbd.json",
-    "@toui/tooltip.json"
+    "@toui/button-radix",
+    "@toui/kbd",
+    "@toui/tooltip"
   ],
   "files": [
     {

@@ -9,11 +9,11 @@
     "tailwind-merge"
   ],
   "registryDependencies": [
-    "@toui/button-radix.json",
-    "@toui/navigation-menu-radix.json",
-    "@toui/input-radix.json",
-    "@toui/navbar-base.json",
-    "@toui/sidebar-radix.json"
+    "@toui/button-radix",
+    "@toui/navigation-menu-radix",
+    "@toui/input-radix",
+    "@toui/navbar-base",
+    "@toui/sidebar-radix"
   ],
   "files": [
     {

@@ -7,7 +7,7 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "@toui/textarea-radix.json"
+    "@toui/textarea-radix"
   ],
   "files": [
     {

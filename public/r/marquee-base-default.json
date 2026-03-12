@@ -8,9 +8,9 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@toui/avatar-radix.json",
-    "@toui/card-radix.json",
-    "@toui/marquee.json"
+    "@toui/avatar-radix",
+    "@toui/card-radix",
+    "@toui/marquee"
   ],
   "files": [
     {

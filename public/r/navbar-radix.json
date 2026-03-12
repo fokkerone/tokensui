@@ -8,8 +8,8 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@toui/button-radix.json",
-    "@toui/tooltip-radix.json"
+    "@toui/button-radix",
+    "@toui/tooltip-radix"
   ],
   "files": [
     {

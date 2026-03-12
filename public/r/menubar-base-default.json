@@ -6,7 +6,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/menubar-base.json"
+    "@toui/menubar-base"
   ],
   "files": [
     {

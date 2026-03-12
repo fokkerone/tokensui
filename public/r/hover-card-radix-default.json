@@ -8,9 +8,9 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@toui/avatar-radix.json",
-    "@toui/button-radix.json",
-    "@toui/hover-card-radix.json"
+    "@toui/avatar-radix",
+    "@toui/button-radix",
+    "@toui/hover-card-radix"
   ],
   "files": [
     {

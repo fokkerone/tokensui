@@ -11,8 +11,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/combobox-base.json",
-    "@toui/field-base.json"
+    "@toui/combobox-base",
+    "@toui/field-base"
   ],
   "files": [
     {

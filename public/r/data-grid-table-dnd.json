@@ -14,9 +14,9 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/button-radix.json",
-    "@toui/data-grid.json",
-    "@toui/data-grid-table.json"
+    "@toui/button-radix",
+    "@toui/data-grid",
+    "@toui/data-grid-table"
   ],
   "files": [
     {

@@ -9,8 +9,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/avatar-radix.json",
-    "@toui/select-radix.json"
+    "@toui/avatar-radix",
+    "@toui/select-radix"
   ],
   "files": [
     {

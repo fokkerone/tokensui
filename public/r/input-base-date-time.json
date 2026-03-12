@@ -10,8 +10,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/input-base.json",
-    "@toui/datefield.json"
+    "@toui/input-base",
+    "@toui/datefield"
   ],
   "files": [
     {

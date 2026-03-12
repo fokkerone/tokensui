@@ -5,7 +5,7 @@
     "motion"
   ],
   "registryDependencies": [
-    "@toui/gradient-background.json"
+    "@toui/gradient-background"
   ],
   "files": [
     {

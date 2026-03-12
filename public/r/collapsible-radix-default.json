@@ -8,8 +8,8 @@
     "tailwind-merge"
   ],
   "registryDependencies": [
-    "@toui/button-radix.json",
-    "@toui/collapsible-radix.json"
+    "@toui/button-radix",
+    "@toui/collapsible-radix"
   ],
   "files": [
     {

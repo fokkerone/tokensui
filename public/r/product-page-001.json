@@ -11,11 +11,11 @@
     "@radix-ui/react-slot"
   ],
   "registryDependencies": [
-    "@toui/button-radix.json",
-    "@toui/accordion-radix.json",
-    "@toui/radio-group-radix.json",
-    "@toui/select-radix.json",
-    "@toui/carousel-base.json"
+    "@toui/button-radix",
+    "@toui/accordion-radix",
+    "@toui/radio-group-radix",
+    "@toui/select-radix",
+    "@toui/carousel-base"
   ],
   "files": [
     {

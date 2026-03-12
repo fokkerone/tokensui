@@ -11,9 +11,9 @@
     "tailwind-merge"
   ],
   "registryDependencies": [
-    "@toui/button-base.json",
-    "@toui/form-base.json",
-    "@toui/switch-base.json"
+    "@toui/button-base",
+    "@toui/form-base",
+    "@toui/switch-base"
   ],
   "files": [
     {

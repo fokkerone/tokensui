@@ -8,7 +8,7 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "@toui/input-base.json"
+    "@toui/input-base"
   ],
   "files": [
     {

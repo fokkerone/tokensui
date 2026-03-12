@@ -10,9 +10,9 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/button-radix.json",
-    "@toui/data-grid.json",
-    "@toui/dropdown-menu.json"
+    "@toui/button-radix",
+    "@toui/data-grid",
+    "@toui/dropdown-menu"
   ],
   "files": [
     {

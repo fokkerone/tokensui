@@ -9,8 +9,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/checkbox-base.json",
-    "@toui/label-base.json"
+    "@toui/checkbox-base",
+    "@toui/label-base"
   ],
   "files": [
     {

@@ -8,7 +8,7 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "@toui/badge-base.json"
+    "@toui/badge-base"
   ],
   "files": [
     {

@@ -7,7 +7,7 @@
     "@base-ui/react"
   ],
   "registryDependencies": [
-    "@toui/separator-base.json"
+    "@toui/separator-base"
   ],
   "files": [
     {

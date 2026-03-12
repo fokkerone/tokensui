@@ -9,7 +9,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/navbar-base.json"
+    "@toui/navbar-base"
   ],
   "files": [
     {

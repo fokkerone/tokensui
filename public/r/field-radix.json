@@ -8,8 +8,8 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@toui/label-radix.json",
-    "@toui/separator.json"
+    "@toui/label-radix",
+    "@toui/separator"
   ],
   "files": [
     {

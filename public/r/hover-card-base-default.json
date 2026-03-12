@@ -9,9 +9,9 @@
     "@base-ui/react"
   ],
   "registryDependencies": [
-    "@toui/avatar-radix.json",
-    "@toui/button-base.json",
-    "@toui/hover-card-radix.json"
+    "@toui/avatar-radix",
+    "@toui/button-base",
+    "@toui/hover-card-radix"
   ],
   "files": [
     {

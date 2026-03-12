@@ -18,11 +18,11 @@
     "@radix-ui/react-slot"
   ],
   "registryDependencies": [
-    "@toui/alert-radix.json",
-    "@toui/button-radix.json",
-    "@toui/command-radix.json",
-    "@toui/form.json",
-    "@toui/popover.json"
+    "@toui/alert-radix",
+    "@toui/button-radix",
+    "@toui/command-radix",
+    "@toui/form",
+    "@toui/popover"
   ],
   "files": [
     {

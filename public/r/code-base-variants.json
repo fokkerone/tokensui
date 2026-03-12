@@ -9,7 +9,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/code.json"
+    "@toui/code"
   ],
   "files": [
     {

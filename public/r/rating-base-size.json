@@ -8,7 +8,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/rating.json"
+    "@toui/rating"
   ],
   "files": [
     {

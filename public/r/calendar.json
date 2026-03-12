@@ -9,7 +9,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@toui/button-variants.json"
+    "@toui/button-variants"
   ],
   "files": [
     {

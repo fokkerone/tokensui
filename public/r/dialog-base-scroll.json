@@ -10,9 +10,9 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@toui/dialog-base.json",
-    "@toui/scroll-area-base.json",
-    "@toui/button-radix.json"
+    "@toui/dialog-base",
+    "@toui/scroll-area-base",
+    "@toui/button-radix"
   ],
   "files": [
     {
