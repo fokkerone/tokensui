@@ -65,11 +65,20 @@ async function getFilesRecursive(dir, base = "") {
 
     if (dirent.isDirectory()) {
       files = files.concat(await getFilesRecursive(res, rel));
-    } else if (
-      dirent.isFile() &&
-      (dirent.name.endsWith(".ts") || dirent.name.endsWith(".tsx"))
-    ) {
-      files.push(rel);
+    } else if (dirent.isFile()) {
+      // Skip Storybook files completely
+      if (
+        dirent.name.endsWith(".stories.tsx") ||
+        dirent.name.endsWith(".stories.ts")
+      ) {
+        console.log(`[SKIP] Storybook file: ${rel}`);
+        continue;
+      }
+
+      // Only include TypeScript files
+      if (dirent.name.endsWith(".ts") || dirent.name.endsWith(".tsx")) {
+        files.push(rel);
+      }
     }
   }
   return files;
