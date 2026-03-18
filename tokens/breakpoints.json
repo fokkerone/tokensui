@@ -1,0 +1,14 @@
+{
+  "container": {
+    "8xl": {
+      "$type": "dimension",
+      "$value": "96rem",
+      "$description": "Container max-width 8xl (1536px)"
+    },
+    "9xl": {
+      "$type": "dimension",
+      "$value": "128rem",
+      "$description": "Container max-width 9xl (2048px)"
+    }
+  }
+}

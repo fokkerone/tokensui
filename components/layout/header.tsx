@@ -16,6 +16,7 @@ const navItems = [
   { label: "Blocks", href: "/blocks" },
   { label: "Examples", href: "/examples" },
   { label: "Docs", href: "/docs" },
+  { label: "Tokens", href: "/tokens" },
 ];
 
 function HeaderContent() {

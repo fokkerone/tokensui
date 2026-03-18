@@ -1,0 +1,122 @@
+{
+  "size": {
+    "xl": {
+      "$type": "dimension",
+      "$value": "48rem",
+      "$description": "Extra-large container size"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "32rem",
+      "$description": "Large container size"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "24rem",
+      "$description": "Medium container size"
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "$value": "0.625rem",
+    "$description": "Base border radius"
+  },
+  "radius-sm": {
+    "$type": "dimension",
+    "$value": "calc(var(--radius) - 4px)",
+    "$description": "Small border radius variant"
+  },
+  "radius-md": {
+    "$type": "dimension",
+    "$value": "calc(var(--radius) - 2px)",
+    "$description": "Medium border radius variant"
+  },
+  "radius-lg": {
+    "$type": "dimension",
+    "$value": "var(--radius)",
+    "$description": "Large border radius variant (= base)"
+  },
+  "radius-xl": {
+    "$type": "dimension",
+    "$value": "calc(var(--radius) + 4px)"
+  },
+  "radius-2xl": {
+    "$type": "dimension",
+    "$value": "calc(var(--radius) + 8px)"
+  },
+  "radius-3xl": {
+    "$type": "dimension",
+    "$value": "calc(var(--radius) + 12px)"
+  },
+  "radius-4xl": {
+    "$type": "dimension",
+    "$value": "calc(var(--radius) + 16px)"
+  },
+  "font": {
+    "sans": {
+      "$type": "fontFamily",
+      "$value": "'Inter Variable', sans-serif",
+      "$description": "Primary sans-serif font"
+    }
+  },
+  "semantic": {
+    "size": {
+      "xs": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 6.5)",
+        "$description": "Component height xs"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 7.5)",
+        "$description": "Component height sm"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 9)",
+        "$description": "Component height md"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 11)",
+        "$description": "Component height lg"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 14)",
+        "$description": "Component height xl"
+      },
+      "xxl": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 18)",
+        "$description": "Component height xxl"
+      }
+    },
+    "padding": {
+      "xs": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 2)"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 4)"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 4)"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 5)"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 8)"
+      },
+      "xxl": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 2)"
+      }
+    }
+  }
+}
