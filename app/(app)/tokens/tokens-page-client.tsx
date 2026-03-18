@@ -2,38 +2,45 @@
 
 import { useState } from "react";
 import { Button } from "@/registry/default/ui/button/radix";
-import { CheckIcon, Loader2Icon, WandSparklesIcon } from "lucide-react";
+import { CheckIcon, DownloadIcon, Loader2Icon } from "lucide-react";
 
 type State = "idle" | "loading" | "success" | "error";
 
 export function TokensPageClient() {
   const [state, setState] = useState<State>("idle");
-  const [message, setMessage] = useState<string>("");
+  const [errorMsg, setErrorMsg] = useState<string>("");
 
-  async function buildCSS() {
+  async function downloadCSS() {
     setState("loading");
-    setMessage("");
+    setErrorMsg("");
     try {
-      const res = await fetch("/api/tokens/build", { method: "POST" });
-      const data = await res.json();
-      if (data.ok) {
-        setState("success");
-        setMessage("tokens/output/tokens.css erfolgreich erstellt");
-        setTimeout(() => setState("idle"), 3000);
-      } else {
-        setState("error");
-        setMessage(data.error ?? data.stderr ?? "Unbekannter Fehler");
+      const res = await fetch("/api/tokens/download");
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error ?? `HTTP ${res.status}`);
       }
-    } catch {
+
+      // Stream the response into a Blob and trigger a browser download
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "tokens.css";
+      a.click();
+      URL.revokeObjectURL(url);
+
+      setState("success");
+      setTimeout(() => setState("idle"), 3000);
+    } catch (err: unknown) {
       setState("error");
-      setMessage("Netzwerkfehler");
+      setErrorMsg(err instanceof Error ? err.message : "Unbekannter Fehler");
     }
   }
 
   return (
     <div className="flex flex-col items-end gap-2">
       <Button
-        onClick={buildCSS}
+        onClick={downloadCSS}
         disabled={state === "loading"}
         variant={state === "error" ? "destructive" : "default"}
         size="sm"
@@ -44,26 +51,18 @@ export function TokensPageClient() {
         ) : state === "success" ? (
           <CheckIcon className="size-3.5" />
         ) : (
-          <WandSparklesIcon className="size-3.5" />
+          <DownloadIcon className="size-3.5" />
         )}
         {state === "loading"
-          ? "Baue CSS…"
+          ? "Generiere…"
           : state === "success"
-            ? "Fertig"
+            ? "Heruntergeladen"
             : state === "error"
               ? "Fehler – nochmal?"
-              : "CSS generieren"}
+              : "tokens.css herunterladen"}
       </Button>
-      {message && (
-        <p
-          className={`text-xs ${
-            state === "error"
-              ? "text-destructive-foreground"
-              : "text-muted-foreground"
-          }`}
-        >
-          {message}
-        </p>
+      {errorMsg && (
+        <p className="text-xs text-destructive">{errorMsg}</p>
       )}
     </div>
   );
