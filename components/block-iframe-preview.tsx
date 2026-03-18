@@ -27,7 +27,7 @@ import {
   Tablet,
 } from "lucide-react";
 import { useTheme } from "next-themes";
-import { ImperativePanelHandle } from "react-resizable-panels";
+import { PanelImperativeHandle } from "react-resizable-panels";
 import { BlockItem } from "@/config/types";
 import { trackBlockCodeCopy, trackEvent } from "@/lib/analytics";
 import { CliCodeCopyButton } from "./cli-code-copy-button";
@@ -41,7 +41,7 @@ type IframePreviewContextProps = {
   block: BlockItem;
   view: "code" | "preview";
   setView: (view: "code" | "preview") => void;
-  resizablePanelRef: React.RefObject<ImperativePanelHandle | null>;
+  resizablePanelRef: React.RefObject<PanelImperativeHandle | null>;
   theme: ThemeType;
   setTheme: React.Dispatch<React.SetStateAction<ThemeType>>;
   rtl: boolean;
@@ -80,7 +80,7 @@ function IframePreviewProvider({
 }) {
   const [view, setView] =
     useState<IframePreviewContextProps["view"]>("preview");
-  const resizablePanelRef = useRef<ImperativePanelHandle | null>(null);
+  const resizablePanelRef = useRef<PanelImperativeHandle | null>(null);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
 
   const [theme, setTheme] = useState<ThemeType>("");
@@ -145,15 +145,9 @@ function IframePreviewToolbar() {
       </div>
       <div className={cn("flex items-center justify-between gap-1.5")}>
         <IframePreviewResponsive />
-        <Separator
-          orientation="vertical"
-          className="mx-2 hidden h-5 xl:flex"
-        />
+        <Separator orientation="vertical" className="mx-2 hidden h-5 xl:flex" />
         {block.name && <CliCodeCopyButton name={block.name} />}
-        <Separator
-          orientation="vertical"
-          className="mx-2 hidden h-5 lg:flex"
-        />
+        <Separator orientation="vertical" className="mx-2 hidden h-5 lg:flex" />
         <IframePreviewToolbarButtons />
       </div>
     </div>
@@ -458,11 +452,11 @@ function IframePreviewView() {
         <div className="absolute inset-0 rounded-xl bg-background [background-image:radial-gradient(#d4d4d4_1px,transparent_1px)] [background-size:16px_16px] dark:[background-image:radial-gradient(#404040_1px,transparent_1px)]"></div>
       </div>
       <ResizablePanelGroup
-        direction="horizontal"
+        orientation="horizontal"
         className="relative z-10 h-full"
       >
         <ResizablePanel
-          ref={resizablePanelRef}
+          panelRef={resizablePanelRef}
           className="relative rounded-xl border border-border bg-background md:aspect-auto"
           defaultSize={100}
           minSize={30}

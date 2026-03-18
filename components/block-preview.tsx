@@ -26,7 +26,7 @@ import {
   Tablet,
 } from "lucide-react";
 import { useTheme } from "next-themes";
-import { ImperativePanelHandle } from "react-resizable-panels";
+import { PanelImperativeHandle } from "react-resizable-panels";
 import { BlockItem } from "@/config/types";
 import { trackBlockCodeCopy, trackEvent } from "@/lib/analytics";
 import { toAbsoluteUrl } from "@/lib/helpers";
@@ -41,7 +41,7 @@ interface PreviewPanelContextType {
   block: BlockItem;
   view: "preview" | "code";
   setView: (view: "preview" | "code") => void;
-  resizablePanelRef: React.MutableRefObject<ImperativePanelHandle | null>;
+  resizablePanelRef: React.RefObject<PanelImperativeHandle | null>;
   theme: ThemeType;
   setTheme: (theme: ThemeType) => void;
   rtl: boolean;
@@ -76,7 +76,7 @@ function PreviewPanelProvider({
   children: React.ReactNode;
 }) {
   const [view, setView] = useState<PreviewPanelContextType["view"]>("preview");
-  const resizablePanelRef = useRef<ImperativePanelHandle | null>(null);
+  const resizablePanelRef = useRef<PanelImperativeHandle | null>(null);
 
   const [theme, setTheme] = useState<ThemeType>("");
   const [rtl, setRtl] = useState(false);
@@ -469,7 +469,7 @@ function PreviewPanelView() {
         <div className="absolute inset-0 rounded-xl bg-background [background-image:radial-gradient(#d4d4d4_1px,transparent_1px)] [background-size:16px_16px] dark:[background-image:radial-gradient(#404040_1px,transparent_1px)]"></div>
       </div>
       <ResizablePanelGroup
-        direction="horizontal"
+        orientation="horizontal"
         className="relative z-10 h-full"
       >
         <ResizablePanel

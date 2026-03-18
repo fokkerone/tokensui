@@ -13,7 +13,6 @@ import {
 } from "@/registry/default/ui/resizeable/base";
 
 import NavBar from "@/registry/default/blocks/application/navigation/navbar03";
-import { Separator } from "@/registry/default/ui/separator/base";
 import { Card, CardContent } from "@/registry/default/ui/card/base";
 
 import {
@@ -44,7 +43,7 @@ const ApplicationShellInner = () => {
       <div className="flex flex-1 flex-col ml-16 bg-neutral-800 h-full">
         <header className="bg-muted sticky top-0 z-50 flex items-center justify-between gap-6 px-4 py-1 sm:px-6 dark:border-neutral-900/70 border-b">
           <div className="flex items-center gap-4 h-12">
-            {open && <SidebarTrigger className="[&_svg]:!size-5" />}
+            {open && <SidebarTrigger className="[&_svg]:size-5!" />}
 
             <Card className="h-8 w-32 group-data-[size=sm]/card:px-1 px-0 py-1 rounded-sm bg-[repeating-linear-gradient(45deg,var(--muted),var(--muted)_1px,var(--card)_2px,var(--card)_15px)]"></Card>
           </div>
@@ -53,7 +52,7 @@ const ApplicationShellInner = () => {
           </div>
         </header>
         <main className="flex-1">
-          <ResizablePanelGroup direction="horizontal" className="min-h-dvh">
+          <ResizablePanelGroup orientation="horizontal" className="min-h-dvh">
             <ResizablePanel defaultSize={75}>
               <div className="p-4">
                 <Card className="h-250">

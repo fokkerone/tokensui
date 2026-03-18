@@ -20,11 +20,11 @@ export default meta;
 export const Base: StoryObj = {
   render: () => (
     <BaseResizablePanelGroup
-      direction="horizontal"
+      orientation="horizontal"
       className="max-w-md rounded-lg border"
     >
       <BaseResizablePanel defaultSize={50}>
-        <div className="flex h-[200px] items-center justify-center p-6 text-sm">
+        <div className="flex h-50 items-center justify-center p-6 text-sm">
           Base Panel 1
         </div>
       </BaseResizablePanel>
@@ -41,7 +41,7 @@ export const Base: StoryObj = {
 export const Radix: StoryObj = {
   render: () => (
     <RadixResizablePanelGroup
-      direction="horizontal"
+      orientation="horizontal"
       className="max-w-md rounded-lg border"
     >
       <RadixResizablePanel defaultSize={50}>
