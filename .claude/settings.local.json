@@ -14,7 +14,12 @@
       "Bash(git add:*)",
       "Bash(git commit:*)",
       "Bash(npx tsc:*)",
-      "Bash(npx storybook build:*)"
+      "Bash(npx storybook build:*)",
+      "Bash(pnpm add:*)",
+      "Bash(node sd.config.mjs)",
+      "Bash(node tokens/test.mjs)",
+      "Bash(ls /Users/chartier/Documents/Projekte/toui.dev/app/\\\\\\(app\\\\\\)/)",
+      "Bash(cat /Users/chartier/Documents/Projekte/toui.dev/app/\\\\\\(app\\\\\\)/\\\\\\(home\\\\\\)/page.tsx)"
     ],
     "deny": [],
     "ask": []
