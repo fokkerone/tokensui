@@ -7,7 +7,7 @@ import {
 const ResizableDemo = () => {
   return (
     <ResizablePanelGroup
-      direction="horizontal"
+      orientation="horizontal"
       className="max-w-sm rounded-lg border"
     >
       <ResizablePanel defaultSize={50}>
@@ -17,7 +17,7 @@ const ResizableDemo = () => {
       </ResizablePanel>
       <ResizableHandle withHandle aria-orientation="vertical" />
       <ResizablePanel defaultSize={50}>
-        <ResizablePanelGroup direction="vertical">
+        <ResizablePanelGroup orientation="vertical">
           <ResizablePanel defaultSize={25}>
             <div className="flex h-full items-center justify-center p-6">
               <span className="font-semibold">Two</span>

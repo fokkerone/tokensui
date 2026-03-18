@@ -373,7 +373,7 @@ const ApplicationShellInner = () => {
         <main className="size bg-muted flex-1">
           <div className="min-h-dvh dark:bg-neutral-400 ">
             <ResizablePanelGroup
-              direction="horizontal"
+              orientation="horizontal"
               className="min-h-dvh border"
             >
               <ResizablePanel defaultSize={25}>
