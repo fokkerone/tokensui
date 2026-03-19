@@ -60,11 +60,23 @@ function traverse(node: DtcgNode, pathParts: string[], out: TokenEntry[]) {
 
 // ─── Block assignment (mirrors sd.config.mjs getBlock()) ─────────────────────
 
-type Block = "color" | "root" | "theme-inline" | "theme" | "both";
+type Block = "color" | "palette" | "root" | "theme-inline" | "theme" | "both";
+
+function isPaletteToken(token: TokenEntry): boolean {
+  // Palette tokens are colors with a numeric step (e.g. red.50) or bare name (black, white)
+  const lastSegment = token.path[token.path.length - 1];
+  return (
+    token.type === "color" &&
+    (token.path.length >= 2
+      ? /^\d+$/.test(lastSegment)
+      : ["black", "white"].includes(lastSegment))
+  );
+}
 
 function getBlock(token: TokenEntry): Block {
   const { path, type } = token;
 
+  if (isPaletteToken(token)) return "palette";
   if (type === "color") return "color";
   if (path[0] === "spacing") return "theme-inline";
   if (path[0] === "size") return "root";
@@ -91,11 +103,19 @@ export function generateTokensCSS(
   const darkVars: string[] = [];
   const themeInlineVars: string[] = [];
   const themeVars: string[] = [];
+  const paletteVars: string[] = [];
   const colorNames: string[] = [];
 
   for (const token of entries) {
-    const cssName = `--${token.name}`;
     const block = getBlock(token);
+
+    if (block === "palette") {
+      // Tailwind palette: output as --color-{scale}-{step}
+      paletteVars.push(`  --color-${token.name}: ${token.value};`);
+      continue;
+    }
+
+    const cssName = `--${token.name}`;
 
     switch (block) {
       case "color":
@@ -142,6 +162,11 @@ export function generateTokensCSS(
     "",
     "@theme {",
     ...themeVars,
+    "}",
+    "",
+    "/* Tailwind v4 color palette */",
+    ":root {",
+    ...paletteVars,
     "}",
     "",
   ].join("\n");

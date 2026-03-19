@@ -14,10 +14,18 @@ import colors from "@/tokens/colors.json";
 import spacing from "@/tokens/spacing.json";
 import sizes from "@/tokens/sizes.json";
 import breakpoints from "@/tokens/breakpoints.json";
+import palette from "@/tokens/palette.json";
+import typography from "@/tokens/typography.json";
+import shadows from "@/tokens/shadows.json";
+import motion from "@/tokens/motion.json";
+import effects from "@/tokens/effects.json";
 
 export async function GET() {
   try {
-    const css = generateTokensCSS([colors, spacing, sizes, breakpoints]);
+    const css = generateTokensCSS([
+      colors, spacing, sizes, breakpoints,
+      palette, typography, shadows, motion, effects,
+    ]);
 
     return new NextResponse(css, {
       status: 200,
