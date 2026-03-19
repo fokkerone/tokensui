@@ -1,0 +1,44 @@
+{
+  "easing": {
+    "in": {
+      "$type": "cubicBezier",
+      "$value": "cubic-bezier(0.4, 0, 1, 1)"
+    },
+    "out": {
+      "$type": "cubicBezier",
+      "$value": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    "in-out": {
+      "$type": "cubicBezier",
+      "$value": "cubic-bezier(0.4, 0, 0.2, 1)"
+    }
+  },
+  "animation": {
+    "spin": {
+      "$type": "string",
+      "$value": "spin 1s linear infinite"
+    },
+    "ping": {
+      "$type": "string",
+      "$value": "ping 1s cubic-bezier(0, 0, 0.2, 1) infinite"
+    },
+    "pulse": {
+      "$type": "string",
+      "$value": "pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite"
+    },
+    "bounce": {
+      "$type": "string",
+      "$value": "bounce 1s infinite"
+    }
+  },
+  "transition": {
+    "duration": {
+      "$type": "duration",
+      "$value": "150ms"
+    },
+    "timingFunction": {
+      "$type": "cubicBezier",
+      "$value": "cubic-bezier(0.4, 0, 0.2, 1)"
+    }
+  }
+}
