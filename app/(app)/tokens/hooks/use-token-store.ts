@@ -56,17 +56,20 @@ export function useTokenStore(initialTokens: TokenEntry[]) {
     }
   }, []);
 
-  // Tokens with overrides applied
-  const tokens: TokenEntry[] = initialTokens.map((t) => {
-    const ov = overrides[t.cssVar];
-    if (!ov) return t;
-    return {
-      ...t,
-      value: ov.value ?? t.value,
-      darkValue: ov.darkValue !== undefined ? ov.darkValue : t.darkValue,
-      isModified: true,
-    };
-  });
+  // Tokens with overrides applied (deleted tokens excluded)
+  const tokens: TokenEntry[] = initialTokens
+    .filter((t) => !overrides[t.cssVar]?.deleted)
+    .map((t) => {
+      const ov = overrides[t.cssVar];
+      if (!ov) return t;
+      return {
+        ...t,
+        value: ov.value ?? t.value,
+        darkValue: ov.darkValue !== undefined ? ov.darkValue : t.darkValue,
+        displayName: ov.newCssVar ?? undefined,
+        isModified: true,
+      };
+    });
 
   const filteredTokens = applyFilters(tokens, filters);
 
@@ -94,6 +97,16 @@ export function useTokenStore(initialTokens: TokenEntry[]) {
     });
   }, []);
 
+  const deleteToken = useCallback((cssVar: string) => {
+    setOverrides((prev) => {
+      const next = { ...prev, [cssVar]: { ...prev[cssVar], deleted: true } };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  }, []);
+
   function openEdit(token: TokenEntry) {
     setEditToken(token);
     setSheetOpen(true);
@@ -111,5 +124,6 @@ export function useTokenStore(initialTokens: TokenEntry[]) {
     openEdit,
     saveOverride,
     resetOverride,
+    deleteToken,
   };
 }

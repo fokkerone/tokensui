@@ -1,10 +1,12 @@
 "use client";
 
+import { Trash2 } from "lucide-react";
 import type { TokenEntry } from "../types";
 
 interface TokensTableProps {
   tokens: TokenEntry[];
   onEdit: (token: TokenEntry) => void;
+  onDelete: (cssVar: string) => void;
 }
 
 function ColorSwatch({ value }: { value: string }) {
@@ -21,15 +23,21 @@ function ColorSwatch({ value }: { value: string }) {
 }
 
 function ValueCell({ value }: { value: string }) {
+  const str = String(value);
+  const isAlias = /^\{.+\}$/.test(str);
   return (
     <span className="flex items-center gap-1.5">
-      <ColorSwatch value={value} />
-      <span className="truncate max-w-[200px]">{value}</span>
+      {!isAlias && <ColorSwatch value={str} />}
+      {isAlias ? (
+        <span className="text-blue-500/80 font-mono">{str}</span>
+      ) : (
+        <span className="truncate max-w-50">{str}</span>
+      )}
     </span>
   );
 }
 
-export function TokensTable({ tokens, onEdit }: TokensTableProps) {
+export function TokensTable({ tokens, onEdit, onDelete }: TokensTableProps) {
   if (tokens.length === 0) {
     return (
       <div className="flex items-center justify-center py-16 text-sm text-muted-foreground">
@@ -48,14 +56,14 @@ export function TokensTable({ tokens, onEdit }: TokensTableProps) {
             <th className="px-4 py-2.5 font-medium w-20">Typ</th>
             <th className="px-4 py-2.5 font-medium">Light</th>
             <th className="px-4 py-2.5 font-medium">Dark</th>
-            <th className="px-4 py-2.5 font-medium w-16" />
+            <th className="px-4 py-2.5 font-medium w-20" />
           </tr>
         </thead>
         <tbody className="divide-y divide-border">
           {tokens.map((token) => (
             <tr
               key={token.cssVar}
-              className="hover:bg-muted/20 transition-colors cursor-pointer"
+              className="hover:bg-muted/20 transition-colors cursor-pointer group"
               onClick={() => onEdit(token)}
             >
               <td className="px-4 py-2.5 font-mono text-xs">
@@ -66,7 +74,7 @@ export function TokensTable({ tokens, onEdit }: TokensTableProps) {
                       title="Geändert"
                     />
                   )}
-                  --{token.cssVar}
+                  --{token.displayName ?? token.cssVar}
                 </span>
               </td>
               <td className="px-4 py-2.5">
@@ -89,17 +97,29 @@ export function TokensTable({ tokens, onEdit }: TokensTableProps) {
                   <span className="text-muted-foreground/30">—</span>
                 )}
               </td>
-              <td className="px-4 py-2.5 text-right">
-                <button
-                  className="text-xs text-muted-foreground hover:text-foreground transition-colors px-1"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onEdit(token);
-                  }}
-                  aria-label={`Token ${token.cssVar} bearbeiten`}
-                >
-                  Bearbeiten
-                </button>
+              <td className="px-4 py-2.5">
+                <span className="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <button
+                    className="text-xs text-muted-foreground hover:text-foreground transition-colors px-1 py-0.5"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onEdit(token);
+                    }}
+                    aria-label={`Token ${token.cssVar} bearbeiten`}
+                  >
+                    Bearbeiten
+                  </button>
+                  <button
+                    className="p-0.5 text-muted-foreground hover:text-destructive transition-colors"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onDelete(token.cssVar);
+                    }}
+                    aria-label={`Token ${token.cssVar} löschen`}
+                  >
+                    <Trash2 className="size-3.5" />
+                  </button>
+                </span>
               </td>
             </tr>
           ))}
