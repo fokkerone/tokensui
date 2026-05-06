@@ -847,6 +847,16 @@ export const patternConfig: PatternConfig = {
       tags: ["Data Display"],
     },
     {
+      slug: "meshball",
+      title: "Meshball",
+      description:
+        "3D network globe visualization with depth-aware nodes, glassmorphic overlays, and continuous rotation.",
+      cache: { base: ["meshball"] },
+      published: true,
+      new: true,
+      tags: ["Animation", "Data Display"],
+    },
+    {
       slug: "gradient-background",
       title: "Gradient Background",
       description:

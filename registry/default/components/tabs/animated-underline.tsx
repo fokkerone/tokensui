@@ -66,7 +66,7 @@ const AnimatedUnderlineTabsPattern = () => {
   }, [activeTab]);
 
   return (
-    <div className="w-full max-w-md p-12">
+    <div className="w-full p-12">
       <Tabs value={activeTab} onValueChange={setActiveTab} className="gap-4">
         <TabsList className="bg-transparent! relative rounded-none border-b p-0">
           {tabs.map((tab, index) => (

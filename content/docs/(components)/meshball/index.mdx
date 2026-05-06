@@ -1,0 +1,88 @@
+---
+title: Meshball
+description: 3D network globe rendered on Canvas with depth-aware nodes, Fibonacci sphere distribution, and glassmorphic overlay primitives.
+component: true
+---
+
+<ExamplePreview path="meshball/default" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+  <CliCommands name="meshball" />
+</TabsContent>
+
+<TabsContent value="manual">
+<Steps>
+<Step>
+Install the following dependencies:
+
+```bash
+npm i motion
+```
+</Step>
+<Step>
+Copy and paste the following code into your project's `components/ui/meshball.tsx` file.
+
+<ComponentPreview name="meshball/base" />
+</Step>
+</Steps>
+</TabsContent>
+</Tabs>
+
+## Examples
+
+### Network Monitor
+
+<ExamplePreview path="meshball/network" />
+
+### Minimal
+
+<ExamplePreview path="meshball/minimal" />
+
+## API Reference
+
+### Meshball
+
+| **Prop** | **Type** | **Default** |
+| --- | --- | --- |
+| `size` | ~number~ | ~480~ |
+| `nodeCount` | ~number~ | ~120~ |
+| `radius` | ~number~ | ~175~ |
+| `rotationSpeed` | ~number~ | ~0.0004~ |
+| `connectionThreshold` | ~number~ | ~0.38~ |
+| `children` | ~React.ReactNode~ | <Na/> |
+
+### MeshballChip
+
+| **Prop** | **Type** | **Default** |
+| --- | --- | --- |
+| `label` | ~string~ | <Na/> |
+| `value` | ~string~ | <Na/> |
+| `active` | ~boolean~ | ~false~ |
+
+### MeshballCallout
+
+| **Prop** | **Type** | **Default** |
+| --- | --- | --- |
+| `metric` | ~string~ | <Na/> |
+| `title` | ~string~ | <Na/> |
+| `subtitle` | ~string~ | <Na/> |
+
+### MeshballStatus
+
+| **Prop** | **Type** | **Default** |
+| --- | --- | --- |
+| `label` | ~string~ | <Na/> |
+| `online` | ~boolean~ | ~true~ |
+
+## Credits
+
+- Sphere distribution via Fibonacci sphere algorithm.
+- Built with Canvas 2D API and [Motion](https://motion.dev/).

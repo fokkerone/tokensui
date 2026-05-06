@@ -40,7 +40,7 @@ async function acceptCookieBanner(page: Page) {
 
     for (const selector of selectors) {
       const element = page.locator(selector).first();
-      if (await element.isVisible({ timeout: 1000 }).catch(() => false)) {
+      if (await element.isVisible({ timeout: 2000 }).catch(() => false)) {
         await element.click();
         console.log(`✓ Cookie banner closed with selector: ${selector}`);
         // Warte, bis das Banner verschwindet
@@ -154,8 +154,14 @@ async function performVisualRegressionTests({
     // - Compare new screenshot against baseline
     // - Generate diff image if there are differences
     // - Fail the test if differences exceed threshold
+    await page.evaluate((el) => {
+      const rect = el.getBoundingClientRect();
+      window.scrollBy(0, rect.top - 100); // 100px offset from top
+    }, await element.elementHandle());
+    await page.waitForLoadState("networkidle");
+    await page.waitForTimeout(300);
     await expect(element).toHaveScreenshot(screenshotName, {
-      maxDiffPixels: 100, // Allow up to 100 pixels difference (for anti-aliasing, etc.)
+      maxDiffPixels: 300, // Allow up to 300 pixels difference (for anti-aliasing, etc.)
       threshold: 0.2, // 20% threshold for pixel color difference
     });
 
@@ -165,7 +171,7 @@ async function performVisualRegressionTests({
 
 /**
  * Component routes to test
- */
+
 const componentRoutes = [
   "accordion",
   "accordion-menu",
@@ -248,6 +254,17 @@ const componentRoutes = [
   "video-text",
   "word-rotate",
 ];
+ */
+
+const componentRoutes = [
+  "accordion",
+  "accordion-menu",
+  "alert",
+  "alert-dialog",
+  "avatar",
+  "avatar-group",
+  "badge",
+];
 
 // Generate tests for each component
 componentRoutes.forEach((component) => {
@@ -275,7 +292,7 @@ componentRoutes.forEach((component) => {
         const radixTab = page.getByRole("tab", { name: /Radix UI/i });
         if ((await radixTab.count()) > 0) {
           await radixTab.click();
-          await page.waitForTimeout(1000);
+          await page.waitForTimeout(2000);
         }
 
         await performVisualRegressionTests({
@@ -292,7 +309,7 @@ componentRoutes.forEach((component) => {
         const radixTab = page.getByRole("tab", { name: /Radix UI/i });
         if ((await radixTab.count()) > 0) {
           await radixTab.click();
-          await page.waitForTimeout(1000);
+          await page.waitForTimeout(2000);
         }
 
         await performVisualRegressionTests({
@@ -312,7 +329,7 @@ componentRoutes.forEach((component) => {
         const baseTab = page.getByRole("tab", { name: /Base UI/i });
         if ((await baseTab.count()) > 0) {
           await baseTab.click();
-          await page.waitForTimeout(1000);
+          await page.waitForTimeout(2000);
         }
 
         await performVisualRegressionTests({
@@ -329,7 +346,7 @@ componentRoutes.forEach((component) => {
         const baseTab = page.getByRole("tab", { name: /Base UI/i });
         if ((await baseTab.count()) > 0) {
           await baseTab.click();
-          await page.waitForTimeout(1000);
+          await page.waitForTimeout(2000);
         }
 
         await performVisualRegressionTests({

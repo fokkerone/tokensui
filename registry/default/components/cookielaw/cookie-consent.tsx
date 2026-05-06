@@ -86,7 +86,7 @@ export function CookieConsent({
         hide && "hidden",
       )}
     >
-      <div className="dark:bg-card bg-neutral-100 rounded-xl sm:rounded-[1rem] border border-border shadow-lg">
+      <div className="dark:bg-card bg-neutral-100 min-w-64 md:min-w-95 rounded-xl sm:rounded-[1rem] border border-border shadow-lg">
         <div className="grid gap-2">
           <div className="border-b border-border h-12 sm:h-14 flex items-center justify-between p-3 sm:p-4">
             <h1 className="text-base sm:text-lg font-medium">We use cookies</h1>

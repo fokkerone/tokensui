@@ -68,7 +68,7 @@ const ExpandableTabsPattern = () => {
   const [activeTab, setActiveTab] = useState("explore");
 
   return (
-    <div className="w-full max-w-md p-12">
+    <div className="w-full  p-12">
       <Tabs value={activeTab} onValueChange={setActiveTab} className="">
         <TabsList size="lg" className="h-auto gap-2 rounded-full p-1 ">
           {tabs.map(({ icon: Icon, name, value }) => {
