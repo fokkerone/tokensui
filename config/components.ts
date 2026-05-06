@@ -587,6 +587,10 @@ export const componentsConfig: DocsConfig = {
       title: "Animated Components",
       items: [
         {
+          title: "Meshball",
+          href: "/docs/meshball",
+        },
+        {
           title: "MMarquee",
           href: "/docs/marquee",
         },

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-reveal-base-masked-reveal",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/text-reveal/masked-reveal.tsx",
+      "content": "\"use client\";\n\nimport { useRef } from \"react\";\nimport { motion, useInView } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\ninterface MaskedRevealProps {\n  children: string;\n  className?: string;\n  staggerDelay?: number;\n  duration?: number;\n  delay?: number;\n  once?: boolean;\n}\n\nfunction MaskedReveal({\n  children,\n  className,\n  staggerDelay = 0.1,\n  duration = 0.9,\n  delay = 0,\n  once = true,\n}: MaskedRevealProps) {\n  const ref = useRef<HTMLDivElement>(null);\n  const isInView = useInView(ref, { once, margin: \"-10%\" });\n\n  const words = children.split(\" \");\n\n  return (\n    <div ref={ref} className={cn(\"flex flex-wrap\", className)}>\n      {words.map((word, i) => (\n        <span key={i} className=\"overflow-hidden pb-[0.1em]\">\n          <motion.span\n            className=\"inline-block\"\n            initial={{ y: \"110%\" }}\n            animate={isInView ? { y: \"0%\" } : { y: \"110%\" }}\n            transition={{\n              duration,\n              delay: delay + i * staggerDelay,\n              ease: [0.22, 1, 0.36, 1],\n            }}\n          >\n            {word}\n            {i < words.length - 1 ? \" \" : \"\"}\n          </motion.span>\n        </span>\n      ))}\n    </div>\n  );\n}\n\nexport default function MaskedRevealDemo() {\n  return (\n    <div className=\"flex min-h-105 flex-col items-start justify-center gap-1 px-8 py-16\">\n      <MaskedReveal\n        className=\"text-[90px] font-bold leading-none tracking-tight text-foreground\"\n        staggerDelay={0.12}\n        duration={0.9}\n        delay={0}\n      >\n        Design that\n      </MaskedReveal>\n      <MaskedReveal\n        className=\"text-[90px] font-bold leading-none tracking-tight text-foreground\"\n        staggerDelay={0.12}\n        duration={0.9}\n        delay={0.3}\n      >\n        speaks for\n      </MaskedReveal>\n      <MaskedReveal\n        className=\"text-[90px] font-bold leading-none tracking-tight text-muted-foreground\"\n        staggerDelay={0.12}\n        duration={0.9}\n        delay={0.55}\n      >\n        itself.\n      </MaskedReveal>\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": ""
+    }
+  ],
+  "type": "registry:component"
+}

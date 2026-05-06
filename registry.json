@@ -192,7 +192,6 @@
       "registryDependencies": [
         "@toui/sidebar-radix",
         "@toui/resizeable-base",
-        "@toui/separator-base",
         "@toui/card-base",
         "@toui/sidebar-radix-sidebar-pattern01",
         "@toui/button-radix",
@@ -205,6 +204,7 @@
         "@toui/scroll-area-radix",
         "@toui/collapsible-radix",
         "@toui/button-base",
+        "@toui/separator-base",
         "@toui/avatar-base"
       ]
     },
@@ -7033,6 +7033,48 @@
       ]
     },
     {
+      "name": "meshball-base-default",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/meshball/default.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/meshball"
+      ]
+    },
+    {
+      "name": "meshball-base-minimal",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/meshball/minimal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/meshball"
+      ]
+    },
+    {
+      "name": "meshball-base-network",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/meshball/network.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/meshball"
+      ]
+    },
+    {
       "name": "meter-base-default",
       "type": "registry:component",
       "dependencies": [],
@@ -9885,6 +9927,20 @@
       ]
     },
     {
+      "name": "text-reveal-base-masked-reveal",
+      "type": "registry:component",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/text-reveal/masked-reveal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": []
+    },
+    {
       "name": "text-reveal-base-neon-glow",
       "type": "registry:component",
       "dependencies": [],
@@ -12399,6 +12455,18 @@
           "path": "registry/default/ui/menubar/radix.tsx",
           "type": "registry:ui",
           "target": "components/ui/menubar/radix.tsx"
+        }
+      ]
+    },
+    {
+      "name": "meshball",
+      "type": "registry:ui",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/ui/meshball.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/meshball.tsx"
         }
       ]
     },

@@ -69,6 +69,12 @@
 
     --container-8xl: 96rem;
     --container-9xl: 128rem;
+
+
+
+    /*  Design Tokens */
+    --semantic-size-md: calc(var(--spacing)* 9);
+    
 }
 
 .dark {
@@ -179,9 +185,13 @@
     /*  Design Tokens */
     --spacing-s-xs: calc(var(--spacing)* 6);  
     --spacing-s-sm: calc(var(--spacing)* 7.5);  
-    --spacing-s-md: calc(var(--spacing)* 9);
+
+    --spacing-md: var(--semantic-size-md);
+
     --spacing-s-lg: calc(var(--spacing)* 12);
     --spacing-s-xl: calc(var(--spacing)* 16);
+
+
 }
 
 @layer base {
@@ -198,12 +208,15 @@
 
 /* Height Utilities */
 @theme {
+  
  --semantic-size-xs: calc(var(--spacing)* 6.5);
  --semantic-size-sm: calc(var(--spacing)* 7.5);
  --semantic-size-md: calc(var(--spacing)* 9); 
  --semantic-size-lg: calc(var(--spacing)* 11);
  --semantic-size-xl: calc(var(--spacing)* 14);
  --semantic-size-xxl: calc(var(--spacing)* 18);
+
+
 
  --semantic-padding-xs: calc(var(--spacing)* 2);
  --semantic-padding-sm: calc(var(--spacing)*4);
@@ -219,7 +232,7 @@
 
 }
 
-@utility sem-h-* {
+@utility h-* {
   height: --value(--semantic-size-*);
 }
 
