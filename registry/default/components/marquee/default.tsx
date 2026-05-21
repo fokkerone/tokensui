@@ -85,7 +85,7 @@ function TestimonialCard({
       <CardContent>
         <div className="flex items-center gap-2.5">
           <Avatar className="size-9">
-            <AvatarImage src={img} alt="@reui_io" />
+            <AvatarImage src={img} alt="@toui_io" />
             <AvatarFallback>{name[0]}</AvatarFallback>
           </Avatar>
           <div className="flex flex-col">

@@ -70,13 +70,13 @@ export default function SelectForm() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="m@example.com">
-                      hello@reui.com
+                      hello@toui.com
                     </SelectItem>
                     <SelectItem value="m@google.com">
-                      support@reui.com
+                      support@toui.com
                     </SelectItem>
                     <SelectItem value="m@support.com">
-                      finance@reui.com
+                      finance@toui.com
                     </SelectItem>
                   </SelectContent>
                 </Select>

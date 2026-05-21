@@ -8,7 +8,7 @@
   "files": [
     {
       "path": "registry/default/components/video-text/default.tsx",
-      "content": "import { VideoText } from '@/registry/default/ui/video-text';\nimport { toAbsoluteUrl } from '@/lib/helpers';\n\nexport default function Component() {\n  return (\n    <div className=\"flex items-center justify-center\">\n      {/* Basic example */}\n      <VideoText src={toAbsoluteUrl('/media/videos/1.mp4')} className=\"tracking-tight font-bold\" fontSize=\"12rem\">\n        REUI\n      </VideoText>\n    </div>\n  );\n}\n",
+      "content": "import { VideoText } from '@/registry/default/ui/video-text';\nimport { toAbsoluteUrl } from '@/lib/helpers';\n\nexport default function Component() {\n  return (\n    <div className=\"flex items-center justify-center\">\n      {/* Basic example */}\n      <VideoText src={toAbsoluteUrl('/media/videos/1.mp4')} className=\"tracking-tight font-bold\" fontSize=\"12rem\">\n        TOUI\n      </VideoText>\n    </div>\n  );\n}\n",
       "type": "registry:component",
       "target": ""
     },

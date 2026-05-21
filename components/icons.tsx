@@ -272,7 +272,7 @@ export const Icons = {
       />
     </svg>
   ),
-  reui: (props: IconProps) => (
+  toui: (props: IconProps) => (
     <svg viewBox="0 0 101 101" {...props}>
       <path
         opacity="0.2"

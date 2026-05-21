@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import React, { useRef, useEffect } from 'react';
-import { cn } from '@/lib/utils';
+import React, { useRef, useEffect } from "react";
+import { cn } from "@/lib/utils";
 
 interface MeshNode {
   x: number;
@@ -53,7 +53,7 @@ export function Meshball({
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     const render = (ts: number) => {
@@ -66,9 +66,9 @@ export function Meshball({
 
       // Ambient aura
       const aura = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius * 1.15);
-      aura.addColorStop(0, 'rgba(255,255,255,0.045)');
-      aura.addColorStop(0.6, 'rgba(255,255,255,0.01)');
-      aura.addColorStop(1, 'rgba(0,0,0,0)');
+      aura.addColorStop(0, "rgba(255,255,255,0.045)");
+      aura.addColorStop(0.6, "rgba(255,255,255,0.01)");
+      aura.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = aura;
       ctx.fillRect(0, 0, W, H);
 
@@ -79,15 +79,24 @@ export function Meshball({
         const xr = n.x * Math.cos(angleY) + n.z * Math.sin(angleY);
         const zr = -n.x * Math.sin(angleY) + n.z * Math.cos(angleY);
         const pulse = 0.5 + 0.5 * Math.sin(ts * 0.002 + i * 0.7);
-        return { sx: cx + xr * radius, sy: cy + n.y * radius, zr, zNorm: (zr + 1) / 2, pulse };
+        return {
+          sx: cx + xr * radius,
+          sy: cy + n.y * radius,
+          zr,
+          zNorm: (zr + 1) / 2,
+          pulse,
+        };
       });
 
       // Connections
       ctx.lineWidth = 0.5;
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
-          const ni = nodes[i], nj = nodes[j];
-          const dx = ni.x - nj.x, dy = ni.y - nj.y, dz = ni.z - nj.z;
+          const ni = nodes[i],
+            nj = nodes[j];
+          const dx = ni.x - nj.x,
+            dy = ni.y - nj.y,
+            dz = ni.z - nj.z;
           const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
           if (dist > connectionThreshold) continue;
 
@@ -116,11 +125,16 @@ export function Meshball({
     };
 
     rafRef.current = requestAnimationFrame(render);
-    return () => { if (rafRef.current) cancelAnimationFrame(rafRef.current); };
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
   }, [radius, rotationSpeed, connectionThreshold]);
 
   return (
-    <div className={cn('relative shrink-0', className)} style={{ width: size, height: size }}>
+    <div
+      className={cn("relative shrink-0", className)}
+      style={{ width: size, height: size }}
+    >
       <canvas
         ref={canvasRef}
         width={size}
@@ -128,9 +142,7 @@ export function Meshball({
         className="pointer-events-none absolute inset-0"
       />
       {children && (
-        <div className="pointer-events-none absolute inset-0">
-          {children}
-        </div>
+        <div className="pointer-events-none absolute inset-0">{children}</div>
       )}
     </div>
   );
@@ -145,12 +157,17 @@ export interface MeshballChipProps {
   active?: boolean;
 }
 
-export function MeshballChip({ className, label, value, active = false }: MeshballChipProps) {
+export function MeshballChip({
+  className,
+  label,
+  value,
+  active = false,
+}: MeshballChipProps) {
   return (
     <div
       className={cn(
-        'pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/10',
-        'bg-black/40 px-3 py-1.5 backdrop-blur-md',
+        "pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/10",
+        "bg-black/40 px-3 py-1.5 backdrop-blur-md",
         className,
       )}
     >
@@ -160,8 +177,12 @@ export function MeshballChip({ className, label, value, active = false }: Meshba
           <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
         </span>
       )}
-      <span className="text-[11px] font-light tracking-tight text-white/50">{label}</span>
-      <span className="text-[11px] font-medium tracking-tight text-white">{value}</span>
+      <span className="text-[11px] font-light tracking-tight text-white/50">
+        {label}
+      </span>
+      <span className="text-[11px] font-medium tracking-tight text-white">
+        {value}
+      </span>
     </div>
   );
 }
@@ -173,20 +194,31 @@ export interface MeshballCalloutProps {
   subtitle?: string;
 }
 
-export function MeshballCallout({ className, metric, title, subtitle }: MeshballCalloutProps) {
+export function MeshballCallout({
+  className,
+  metric,
+  title,
+  subtitle,
+}: MeshballCalloutProps) {
   return (
     <div
       className={cn(
-        'pointer-events-auto min-w-36 rounded-2xl border border-white/10',
-        'bg-black/40 px-4 py-3 backdrop-blur-md',
+        "pointer-events-auto min-w-36 rounded-2xl border border-white/10",
+        "bg-black/40 px-4 py-3 backdrop-blur-md",
         className,
       )}
-      style={{ boxShadow: '0 0 20px rgba(255,255,255,0.04)' }}
+      style={{ boxShadow: "0 0 20px rgba(255,255,255,0.04)" }}
     >
-      <p className="text-lg font-light leading-none tracking-tight text-white">{metric}</p>
-      <p className="mt-1 text-[11px] font-light tracking-tight text-white/60">{title}</p>
+      <p className="text-lg font-light leading-none tracking-tight text-white">
+        {metric}
+      </p>
+      <p className="mt-1 text-[11px] font-light tracking-tight text-white/60">
+        {title}
+      </p>
       {subtitle && (
-        <p className="mt-0.5 text-[10px] font-light tracking-tight text-white/35">{subtitle}</p>
+        <p className="mt-0.5 text-[10px] font-light tracking-tight text-white/35">
+          {subtitle}
+        </p>
       )}
     </div>
   );
@@ -198,20 +230,33 @@ export interface MeshballStatusProps {
   online?: boolean;
 }
 
-export function MeshballStatus({ className, label, online = true }: MeshballStatusProps) {
+export function MeshballStatus({
+  className,
+  label,
+  online = true,
+}: MeshballStatusProps) {
   return (
     <div
       className={cn(
-        'pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/10',
-        'bg-black/40 px-3 py-1.5 backdrop-blur-md',
+        "pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/10",
+        "bg-black/40 px-3 py-1.5 backdrop-blur-md",
         className,
       )}
     >
       <span className="relative flex h-1.5 w-1.5 shrink-0">
-        {online && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/40" />}
-        <span className={cn('relative inline-flex h-1.5 w-1.5 rounded-full', online ? 'bg-white' : 'bg-white/30')} />
+        {online && (
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/40" />
+        )}
+        <span
+          className={cn(
+            "relative inline-flex h-1.5 w-1.5 rounded-full",
+            online ? "bg-white" : "bg-white/30",
+          )}
+        />
       </span>
-      <span className="text-[11px] font-light tracking-tight text-white/60">{label}</span>
+      <span className="text-[11px] font-light tracking-tight text-white/60">
+        {label}
+      </span>
     </div>
   );
 }

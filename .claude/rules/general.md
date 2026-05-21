@@ -66,3 +66,16 @@ After completing work on any feature, you MUST update tracking files. Follow thi
 - After completing a skill, suggest the next skill to the user
 - Format: "Next step: Run `/skillname` to [action]"
 - Handoffs are always user-initiated, never automatic
+
+## Superpowers Skills (MANDATORY)
+- For EVERY new feature, invoke relevant superpowers skills BEFORE any other action
+- Minimum required sequence: `superpowers:brainstorming` → `superpowers:writing-plans` → `superpowers:test-driven-development` → implement → `superpowers:verification-before-completion`
+- Never skip skills to save time — the workflow IS the quality gate
+
+## Development Pattern (MANDATORY)
+- Always follow strict TDD: write tests FIRST, then implement, then verify
+- Never ship a feature without tests
+- Testing stack:
+  - Unit/Integration: React Testing Library (`@testing-library/react`)
+  - E2E: Playwright
+- See `.claude/rules/testing.md` for full testing conventions

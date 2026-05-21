@@ -4,7 +4,7 @@ export default function AvatarDemo() {
   return (
     <div className="flex flex-wrap gap-6">
       <Avatar className="size-14">
-        <AvatarImage src="/media/avatars/14.png" alt="@reui" />
+        <AvatarImage src="/media/avatars/14.png" alt="@toui" />
         <AvatarFallback>CH</AvatarFallback>
         <AvatarBadge className="-end-1 -top-1">
           <svg viewBox="0 0 15 16" className="h-4 fill-primary">
@@ -13,7 +13,7 @@ export default function AvatarDemo() {
         </AvatarBadge>
       </Avatar>
       <Avatar className="size-14">
-        <AvatarImage src="/media/avatars/14.png" alt="@reui" />
+        <AvatarImage src="/media/avatars/14.png" alt="@toui" />
         <AvatarFallback>CH</AvatarFallback>
         <AvatarBadge className="-end-1 -bottom-1">
           <svg viewBox="0 0 15 16" className="h-4 fill-primary">

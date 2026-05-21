@@ -26,7 +26,7 @@ export default function InputDemo() {
         <Input
           type="email"
           placeholder="Copy to clipboard"
-          defaultValue="pnpm install @keenthemes/reui"
+          defaultValue="pnpm install @keenthemes/toui"
           ref={inputRef}
         />
         <TooltipProvider delayDuration={0}>

@@ -5,15 +5,15 @@ description: Customize theme colors through global CSS variables and apply a uni
 
 ## Contextual Colors
 
-Preview ReUI's contextual colors fully compatible with Shadcn UI, globally applied across all components to maintain a uniform design system.
+Preview ToUI's contextual colors fully compatible with Shadcn UI, globally applied across all components to maintain a uniform design system.
 
 ## Base Colors
 
-Preview ReUI's base colors, fully compatible with Shadcn UI, globally applied across base components to maintain a uniform design system.
+Preview ToUI's base colors, fully compatible with Shadcn UI, globally applied across base components to maintain a uniform design system.
 
 ## Base Styles
 
-Preview ReUI's base styles, fully compatible with Shadcn UI, globally applied across base components to maintain a uniform design system.
+Preview ToUI's base styles, fully compatible with Shadcn UI, globally applied across base components to maintain a uniform design system.
 
 ## Customization
 

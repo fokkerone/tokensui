@@ -1,11 +1,14 @@
 .root{
-    --btn-bg: var(--color-bg-default);
+    --btn-bg: var(--color-red-700);
     --btn-text: var(--color-text-default);
     --btn-border: var(--color-border-default);  
     
+    --size-md: 2rem;
+    --size-lg: 5rem;
+    --size-xl: 9rem;
 
-    /* 
-    --semantic-size-md: calc(var(--spacing)* 90);
-    */ 
+    --semantic-size-xl: ;
+    --semantic-size-lg: 18rem; 
+
 
     }

@@ -9,7 +9,7 @@
 
 **General:**
 
-- Fixed [Issue #29](https://github.com/keenthemes/reui/issues/29).
+- Fixed [Issue #29](https://github.com/keenthemes/toui/issues/29).
 
 ## v1.0.24 - 4 September, 2025.
 
@@ -27,8 +27,8 @@
 
 **UI Components:**
 
-- Fixed [Issue #15](https://github.com/keenthemes/reui/issues/15).
-- Improve File Upload Hook Error Handling & Performance [PR #28](https://github.com/keenthemes/reui/pull/28).
+- Fixed [Issue #15](https://github.com/keenthemes/toui/issues/15).
+- Improve File Upload Hook Error Handling & Performance [PR #28](https://github.com/keenthemes/toui/pull/28).
 
 ## v1.0.22 - 24 August, 2025.
 
@@ -39,7 +39,7 @@
 
 **General:**
 
-- Fixed [Issue #19](https://github.com/keenthemes/reui/issues/19).
+- Fixed [Issue #19](https://github.com/keenthemes/toui/issues/19).
 
 ## v1.0.21 - 21 August, 2025.
 
@@ -50,8 +50,8 @@
 
 **General:**
 
-- Fixed [Issue #15](https://github.com/keenthemes/reui/issues/15).
-- Fixed [Issue #16](https://github.com/keenthemes/reui/issues/16).
+- Fixed [Issue #15](https://github.com/keenthemes/toui/issues/15).
+- Fixed [Issue #16](https://github.com/keenthemes/toui/issues/16).
 
 ## v1.0.20 - 24 July, 2025.
 

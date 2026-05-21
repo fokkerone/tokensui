@@ -20,7 +20,7 @@ Add the following code to your `mcp_config.json` file:
       "command": "npx",
       "args": ["-y", "shadcn@canary", "registry:mcp"],
       "env": {
-        "REGISTRY_URL": "https://reui.io/r/registry.json"
+        "REGISTRY_URL": "https://toui.io/r/registry.json"
       }
     }
   }
@@ -36,7 +36,7 @@ Add the following code to your `mcp.json` file:
       "command": "npx",
       "args": ["-y", "shadcn@canary", "registry:mcp"],
       "env": {
-        "REGISTRY_URL": "https://reui.io/r/registry.json"
+        "REGISTRY_URL": "https://toui.io/r/registry.json"
       }
     }
   }
@@ -52,7 +52,7 @@ Add the following code to your MCP config file:
       "command": "npx",
       "args": ["-y", "shadcn@canary", "registry:mcp"],
       "env": {
-        "REGISTRY_URL": "https://reui.io/r/registry.json"
+        "REGISTRY_URL": "https://toui.io/r/registry.json"
       }
     }
   }
@@ -68,7 +68,7 @@ Add the following code to your MCP config file:
       "command": "npx",
       "args": ["-y", "shadcn@canary", "registry:mcp"],
       "env": {
-        "REGISTRY_URL": "https://reui.io/r/registry.json"
+        "REGISTRY_URL": "https://toui.io/r/registry.json"
       }
     }
   }

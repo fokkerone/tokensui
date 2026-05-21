@@ -12,7 +12,7 @@
   "files": [
     {
       "path": "registry/default/components/github-button/separator.tsx",
-      "content": "import { GithubButton } from '@/registry/default/ui/github-button';\n\nexport default function Component() {\n  return (\n    <div className=\"flex gap-4 flex-wrap\">\n      <GithubButton\n        initialStars={8889}\n        targetStars={80890}\n        separator={true}\n        label=\"\"\n        roundStars={true}\n        repoUrl=\"https://github.com/keenthemes/reui\"\n        variant=\"outline\"\n      />\n    </div>\n  );\n}\n",
+      "content": "import { GithubButton } from '@/registry/default/ui/github-button';\n\nexport default function Component() {\n  return (\n    <div className=\"flex gap-4 flex-wrap\">\n      <GithubButton\n        initialStars={8889}\n        targetStars={80890}\n        separator={true}\n        label=\"\"\n        roundStars={true}\n        repoUrl=\"https://github.com/keenthemes/toui\"\n        variant=\"outline\"\n      />\n    </div>\n  );\n}\n",
       "type": "registry:component",
       "target": ""
     },

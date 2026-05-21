@@ -15,6 +15,7 @@ export interface NavItem {
   changelog?: boolean;
   popular?: boolean;
   highlight?: NavItemHighlight;
+  tags?: string[];
 }
 
 export type NavItemHighlight = {
