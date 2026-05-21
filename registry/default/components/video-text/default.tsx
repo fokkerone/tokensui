@@ -6,7 +6,7 @@ export default function Component() {
     <div className="flex items-center justify-center">
       {/* Basic example */}
       <VideoText src={toAbsoluteUrl('/media/videos/1.mp4')} className="tracking-tight font-bold" fontSize="12rem">
-        REUI
+        TOUI
       </VideoText>
     </div>
   );

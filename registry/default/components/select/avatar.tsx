@@ -50,7 +50,7 @@ export default function BaseSelectDemo() {
     return item ? (
       <span className="flex items-center gap-2">
         <Avatar className="size-5">
-          <AvatarImage src={item.avatar} alt="@reui" />
+          <AvatarImage src={item.avatar} alt="@toui" />
           <AvatarFallback>{item.label.charAt(0)}</AvatarFallback>
         </Avatar>
         <span>{item.label}</span>

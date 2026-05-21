@@ -14,7 +14,7 @@
   "files": [
     {
       "path": "registry/default/components/code/copy-button.tsx",
-      "content": "import { Code } from '@/registry/default/ui/code';\n\nexport default function Component() {\n  return <Code showCopyButton>npm install @reui/ui</Code>;\n}\n",
+      "content": "import { Code } from '@/registry/default/ui/code';\n\nexport default function Component() {\n  return <Code showCopyButton>npm install @toui/ui</Code>;\n}\n",
       "type": "registry:component",
       "target": ""
     },

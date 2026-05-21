@@ -5,9 +5,9 @@ Manual
 
 ### 1.
 
-### 2. Install ReUI
+### 2. Install ToUI
 
-Refer to the [Installation Guide](/docs/installation) for detailed instructions on setting up ReUI dependencies in your project.
+Refer to the [Installation Guide](/docs/installation) for detailed instructions on setting up ToUI dependencies in your project.
 
 ### 3. Install dependencies
 

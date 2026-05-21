@@ -32,7 +32,7 @@ export default function AvatarDemo() {
         <AvatarImage
           className="rounded-lg"
           src="/media/avatars/14.png"
-          alt="@reui"
+          alt="@toui"
         />
         <AvatarFallback>CH</AvatarFallback>
         <AvatarBadge className="-end-2 -bottom-2">

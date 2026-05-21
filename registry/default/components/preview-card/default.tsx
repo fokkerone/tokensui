@@ -5,7 +5,7 @@ export default function BasePreviewCardDefault() {
   return (
     <PreviewCard>
       <PreviewCardTrigger className="text-sm">
-        Learn more about <span className="text-primary underline underline-offset-4 cursor-help">@reui_io</span>.
+        Learn more about <span className="text-primary underline underline-offset-4 cursor-help">@toui_io</span>.
       </PreviewCardTrigger>
       <PreviewCardContent className="w-80">
         <div className="flex justify-between gap-4">

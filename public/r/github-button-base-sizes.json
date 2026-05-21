@@ -12,7 +12,7 @@
   "files": [
     {
       "path": "registry/default/components/github-button/sizes.tsx",
-      "content": "import { GithubButton } from '@/registry/default/ui/github-button';\n\nexport default function Component() {\n  return (\n    <div className=\"flex items-center flex-wrap gap-4\">\n      <GithubButton targetStars={1501} label=\"Small\" size=\"sm\" repoUrl=\"https://github.com/keenthemes/reui\" />\n      <GithubButton targetStars={1501} label=\"Medium\" repoUrl=\"https://github.com/keenthemes/reui\" />\n      <GithubButton targetStars={1501} label=\"Large\" size=\"lg\" repoUrl=\"https://github.com/keenthemes/reui\" />\n    </div>\n  );\n}\n",
+      "content": "import { GithubButton } from '@/registry/default/ui/github-button';\n\nexport default function Component() {\n  return (\n    <div className=\"flex items-center flex-wrap gap-4\">\n      <GithubButton targetStars={1501} label=\"Small\" size=\"sm\" repoUrl=\"https://github.com/keenthemes/toui\" />\n      <GithubButton targetStars={1501} label=\"Medium\" repoUrl=\"https://github.com/keenthemes/toui\" />\n      <GithubButton targetStars={1501} label=\"Large\" size=\"lg\" repoUrl=\"https://github.com/keenthemes/toui\" />\n    </div>\n  );\n}\n",
       "type": "registry:component",
       "target": ""
     },

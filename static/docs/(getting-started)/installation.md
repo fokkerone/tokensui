@@ -1,6 +1,6 @@
 ## Prerequisites
 
-Before you can install and use ReUI, make sure your project meets the following requirements:
+Before you can install and use ToUI, make sure your project meets the following requirements:
 
 - **React**: Version 19 or higher.
 - **TypeScript**: Version 5.7 or higher.
@@ -15,7 +15,7 @@ Before you can install and use ReUI, make sure your project meets the following 
 
 ### 2. Initialize a React Project
 
-ReUI is fully compatible with Shadcn and extends it with advanced component options.
+ToUI is fully compatible with Shadcn and extends it with advanced component options.
 To get started, set up your React project following the [Shadcn Installation Guide](https://ui.shadcn.com/docs/installation).
 
 > ✅ If you already have a project compatible with Shadcn, you can skip this guide.
@@ -44,7 +44,7 @@ To use animated effects, follow [Motion Installation Guide](https://motion.dev/)
 npm i motion
 ```
 
-### 6. Integrate ReUI Styles
+### 6. Integrate ToUI Styles
 
 Add below code into your entry css file `globals.css`:
 
@@ -230,7 +230,7 @@ export default function RootLayout({ children }) {
 
 > ✅ For a modern and visually appealing design, we recommend using [Inter](https://fonts.google.com/specimen/Inter) as
 
-    the default font in your ReUI project.
+    the default font in your ToUI project.
 
 ### 8. Add Lucide Icon Library
 
@@ -246,4 +246,4 @@ npm i @remixicon/react
 
 ### 10. Add Components
 
-Explore the [ReUI Components](/docs/accordion) and add the ones you need into your project.
+Explore the [ToUI Components](/docs/accordion) and add the ones you need into your project.

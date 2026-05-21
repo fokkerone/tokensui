@@ -1,11 +1,11 @@
 ---
 title: Introduction
-description: Supercharge your app development with ReUI's copy-and-paste components and layouts, powered by React, Radix UI, Base UI, Motion and styled with Tailwind CSS.
+description: Supercharge your app development with ToUI's copy-and-paste components and layouts, powered by React, Radix UI, Base UI, Motion and styled with Tailwind CSS.
 ---
 
-## What is ReUI ?
+## What is ToUI ?
 
-ReUI is a collection of open-source, copy-and-paste components built with React, Motion, Tailwind CSS.
+ToUI is a collection of open-source, copy-and-paste components built with React, Motion, Tailwind CSS.
 
 ## Why Copy-and-Paste ?
 
@@ -25,7 +25,7 @@ ReUI is a collection of open-source, copy-and-paste components built with React,
 
 ## Built for Production
 
-ReUI's components and apps are built on proven foundations:
+ToUI's components and apps are built on proven foundations:
 
 - **React**: The leading framework for building reactive component-driven user interfaces.
 - **Tailwind CSS**: Modern and utility-first styling with fully customizable design system.
@@ -41,4 +41,4 @@ ReUI's components and apps are built on proven foundations:
 ## Next Steps
 
 Ready to get started ? Head over to our [Installation Guide](/docs/installation) to begin using
-ReUI in your project and accelerate your development.
+ToUI in your project and accelerate your development.

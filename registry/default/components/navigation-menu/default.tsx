@@ -67,7 +67,7 @@ export default function NavigationMenuDemo() {
                     />
                   }
                 >
-                  <div className="mt-4 mb-2 text-lg font-medium">ReUI</div>
+                  <div className="mt-4 mb-2 text-lg font-medium">ToUI</div>
                   <p className="text-muted-foreground text-sm leading-tight">
                     Beautifully designed components built with Tailwind CSS.
                   </p>

@@ -8,7 +8,7 @@ Manual
 Install the following dependencies:
 
 ```bash
-npm i @reui/ui
+npm i @toui/ui
 ```
 
 Copy and paste the following code into your project’s `components/ui/kbd.tsx` file.
