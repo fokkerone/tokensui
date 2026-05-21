@@ -107,126 +107,6 @@ export const sitemapConfig: SitemapConfig = {
         },
       ],
     },
-    {
-      title: "UI Components",
-      items: [
-        {
-          title: "Alert",
-          href: "/docs/alert",
-          description:
-            "Display contextual feedback messages with multiple variants including success, warning, error, and info states.",
-        },
-        {
-          title: "Calendar",
-          href: "/docs/calendar",
-          description:
-            "Interactive date picker with month navigation, date selection, and customizable date ranges for scheduling interfaces.",
-        },
-        {
-          title: "Card",
-          href: "/docs/card",
-          description:
-            "Flexible container component for displaying content with headers, footers, and customizable layouts.",
-        },
-        {
-          title: "Chart",
-          href: "/docs/chart",
-          description:
-            "Data visualization component built on Recharts with support for line, bar, pie, and area charts.",
-        },
-        {
-          title: "Data Grid",
-          href: "/docs/data-grid",
-          update: true,
-          description:
-            "Advanced managed table component build with TanStack Table with sorting, filtering, pagination, and row selection for complex data management.",
-        },
-        {
-          title: "Drawer",
-          href: "/docs/drawer",
-          description:
-            "Slide-out panel component that appears from the side with overlay and customizable positioning.",
-        },
-        {
-          title: "File Upload",
-          href: "/docs/file-upload",
-          description:
-            "Drag-and-drop file upload component with progress indicators, file validation, and multiple file support.",
-        },
-        {
-          title: "Kanban",
-          href: "/docs/kanban",
-          description:
-            "Project management board with draggable cards, customizable columns, and real-time updates.",
-        },
-        {
-          title: "Kbd",
-          href: "/docs/kbd",
-          description:
-            "Keyboard key indicator component for displaying keyboard shortcuts and key combinations.",
-        },
-        {
-          title: "Pagination",
-          href: "/docs/pagination",
-          description:
-            "Navigate through large datasets with page numbers, previous/next buttons, and customizable page sizes.",
-        },
-        {
-          title: "Resizable",
-          href: "/docs/resizable",
-          description:
-            "Create resizable panels and layouts with drag handles and customizable resize constraints.",
-        },
-        {
-          title: "Rating",
-          href: "/docs/rating",
-          description:
-            "Interactive star rating component for collecting user feedback with half-star support and custom icons.",
-        },
-        {
-          title: "Stepper",
-          href: "/docs/stepper",
-          description:
-            "Multi-step process component with progress indicators, step validation, and customizable navigation.",
-        },
-        {
-          title: "Scrollspy",
-          href: "/docs/scrollspy",
-          description:
-            "Navigation component that highlights menu items based on scroll position for long-form content.",
-        },
-        {
-          title: "Skeleton",
-          href: "/docs/skeleton",
-          description:
-            "Loading placeholder component that mimics content structure while data is being fetched.",
-        },
-        {
-          title: "Sortable",
-          href: "/docs/sortable",
-          description:
-            "Drag-and-drop list component for reordering items with visual feedback and accessibility support.",
-        },
-        {
-          title: "Sonner",
-          href: "/docs/sonner",
-          description:
-            "Toast notification system with multiple positions, types, and customizable animations.",
-        },
-        {
-          title: "Table",
-          href: "/docs/table",
-          description:
-            "Structured data display component with sorting, filtering, and responsive design for tabular information.",
-        },
-        {
-          title: "Textarea",
-          href: "/docs/textarea",
-          description:
-            "Multi-line text input component with auto-resize, character counting, and validation support.",
-        },
-      ],
-    },
     // {
     //   title: "Base UI",
     //   items: [
@@ -450,140 +330,267 @@ export const sitemapConfig: SitemapConfig = {
     //   ],
     // },
     {
-      title: "Radix UI Components",
+      title: "Components",
       items: [
         {
           title: "Accordion",
           href: "/docs/accordion",
+          tags: [],
           description:
             "Displays collapsible content sections with smooth animations and keyboard navigation support.",
         },
-
         {
           title: "Accordion Menu",
           href: "/docs/accordion-menu",
+          tags: [],
           description:
             "Navigation component with expandable sections, perfect for sidebar menus and hierarchical navigation.",
         },
         {
+          title: "Alert",
+          href: "/docs/alert",
+          tags: [],
+          description:
+            "Display contextual feedback messages with multiple variants including success, warning, error, and info states.",
+        },
+        {
           title: "Alert Dialog",
           href: "/docs/alert-dialog",
+          tags: [],
           description:
             "Modal dialog that interrupts user workflow to deliver important messages requiring immediate attention.",
         },
         {
           title: "Aspect Ratio",
           href: "/docs/aspect-ratio",
+          tags: [],
           description:
             "A component that maintains a consistent aspect ratio for its content, useful for responsive designs and media elements.",
         },
         {
           title: "Avatar",
           href: "/docs/avatar",
+          tags: [],
           description:
             "User image component with fallback initials, status indicators, and customizable sizing.",
         },
         {
+          title: "Avatar Group",
+          href: "/docs/avatar-group",
+          tags: ["animated"],
+          description:
+            "Multiple user avatar display with overlap animations, hover effects, and customizable stacking patterns.",
+        },
+        {
           title: "Badge",
           href: "/docs/badge",
+          tags: [],
           description:
             "Small status indicator for notifications, counts, and labels with multiple color variants and sizes.",
         },
         {
           title: "Breadcrumb",
           href: "/docs/breadcrumb",
+          tags: [],
           description:
             "Navigation trail showing current page location with customizable separators and responsive design.",
         },
         {
           title: "Button",
           href: "/docs/button",
+          tags: [],
           description:
             "Interactive element with multiple variants, sizes, and states for user actions and form submissions.",
         },
         {
+          title: "Calendar",
+          href: "/docs/calendar",
+          tags: [],
+          description:
+            "Interactive date picker with month navigation, date selection, and customizable date ranges for scheduling interfaces.",
+        },
+        {
+          title: "Card",
+          href: "/docs/card",
+          tags: [],
+          description:
+            "Flexible container component for displaying content with headers, footers, and customizable layouts.",
+        },
+        {
           title: "Carousel",
           href: "/docs/carousel",
+          tags: [],
           description:
             "Image gallery and content slider with touch gestures, autoplay, and customizable navigation controls.",
         },
         {
+          title: "Chart",
+          href: "/docs/chart",
+          tags: [],
+          description:
+            "Data visualization component built on Recharts with support for line, bar, pie, and area charts.",
+        },
+        {
           title: "Checkbox",
           href: "/docs/checkbox",
+          tags: [],
           description:
             "Form input for multiple selections with indeterminate state, custom styling, and accessibility features.",
         },
         {
+          title: "Clock Widget",
+          href: "/docs/clock-widget",
+          tags: ["animated"],
+          description:
+            "Animated clock widget with smooth hand movements, customizable styles, and real-time display.",
+        },
+        {
           title: "Collapsible",
           href: "/docs/collapsible",
+          tags: [],
           description:
             "Content that can be shown or hidden with smooth animations and keyboard accessibility.",
         },
         {
-          title: "Command",
-          href: "/docs/command",
-          description:
-            "Command palette interface with search, keyboard navigation, and customizable command execution.",
-        },
-        {
           title: "Combobox",
           href: "/docs/combobox",
+          tags: [],
           description:
             "Searchable select input combining text input with dropdown list for enhanced user selection experience.",
         },
         {
+          title: "Command",
+          href: "/docs/command",
+          tags: [],
+          description:
+            "Command palette interface with search, keyboard navigation, and customizable command execution.",
+        },
+        {
           title: "Context Menu",
           href: "/docs/context-menu",
+          tags: [],
           description:
             "Right-click menu that appears at cursor position with customizable actions and keyboard shortcuts.",
         },
         {
+          title: "Counting Number",
+          href: "/docs/counting-number",
+          tags: ["animated"],
+          description:
+            "Animated number counter with easing functions, duration control, and smooth incremental transitions.",
+        },
+        {
+          title: "Data Grid",
+          href: "/docs/data-grid",
+          update: true,
+          tags: [],
+          description:
+            "Advanced managed table component build with TanStack Table with sorting, filtering, pagination, and row selection for complex data management.",
+        },
+        {
           title: "Date Picker",
           href: "/docs/date-picker",
+          tags: [],
           description:
             "Calendar interface for date selection with range picking, keyboard navigation, and localization support.",
         },
         {
           title: "Dialog",
           href: "/docs/dialog",
+          tags: [],
           description:
             "Modal overlay that captures focus and requires user interaction before dismissing or continuing.",
         },
         {
+          title: "Drawer",
+          href: "/docs/drawer",
+          tags: [],
+          description:
+            "Slide-out panel component that appears from the side with overlay and customizable positioning.",
+        },
+        {
           title: "Dropdown Menu",
           href: "/docs/dropdown-menu",
+          tags: [],
           description:
             "Action menu that appears below a trigger with keyboard navigation and submenu support.",
         },
         {
           title: "Field",
           href: "/docs/field",
+          tags: [],
           description:
-            "A form field component that provides a consistent layout for labels, inputs, and error messages.  ",
+            "A form field component that provides a consistent layout for labels, inputs, and error messages.",
         },
         {
-          title: "Form",
-          href: "/docs/form",
+          title: "File Upload",
+          href: "/docs/file-upload",
+          tags: [],
           description:
-            "Form container with built-in validation, error handling, and integration with popular form libraries.",
+            "Drag-and-drop file upload component with progress indicators, file validation, and multiple file support.",
         },
         {
           title: "Filters",
           href: "/docs/filters",
           new: true,
+          tags: [],
           description:
             "Filters component with multiple filter types, operators, and visual indicators for data filtering.",
         },
         {
+          title: "Form",
+          href: "/docs/form",
+          tags: [],
+          description:
+            "Form container with built-in validation, error handling, and integration with popular form libraries.",
+        },
+        {
+          title: "GitHub Button",
+          href: "/docs/github-button",
+          tags: ["animated"],
+          description:
+            "Interactive GitHub repository button with hover animations, star counts, and social integration features.",
+        },
+        {
+          title: "Gradient Background",
+          href: "/docs/gradient-background",
+          tags: ["animated"],
+          description:
+            "Animated gradient backgrounds with color transitions, movement effects, and customizable gradient patterns.",
+        },
+        {
+          title: "Grid Background",
+          href: "/docs/grid-background",
+          tags: ["animated"],
+          description:
+            "Animated grid patterns with customizable spacing, movement effects, and dynamic grid line animations.",
+        },
+        {
+          title: "Hover Background",
+          href: "/docs/hover-background",
+          tags: ["animated"],
+          description:
+            "Interactive backgrounds that respond to mouse movement, hover states, and cursor position with dynamic effects.",
+        },
+        {
           title: "Hover Card",
           href: "/docs/hover-card",
+          tags: [],
           description:
             "Contextual information panel that appears on hover with customizable delay and positioning.",
+        },
+        {
+          title: "Infinite Side Carousel",
+          href: "/docs/infinitesidecarousel",
+          tags: ["animated"],
+          description:
+            "Infinite side-scrolling carousel with smooth animations, responsive design, and customizable item spacing.",
         },
         {
           title: "Input",
           href: "/docs/input",
           update: true,
+          tags: [],
           description:
             "Text input field with validation states, error messages, and customizable styling options.",
         },
@@ -591,270 +598,289 @@ export const sitemapConfig: SitemapConfig = {
           title: "Input Group",
           href: "/docs/input-group",
           update: true,
+          tags: [],
           description: "Add addons, buttons, and helper content to inputs.",
         },
-
         {
           title: "Item",
           href: "/docs/item",
           update: true,
+          tags: [],
           description:
             "A versatile component for displaying content with media, title, description, and actions.",
         },
         {
+          title: "Kanban",
+          href: "/docs/kanban",
+          tags: [],
+          description:
+            "Project management board with draggable cards, customizable columns, and real-time updates.",
+        },
+        {
+          title: "Kbd",
+          href: "/docs/kbd",
+          tags: [],
+          description:
+            "Keyboard key indicator component for displaying keyboard shortcuts and key combinations.",
+        },
+        {
           title: "Label",
           href: "/docs/label",
+          tags: [],
           description:
             "Form field label with automatic association to inputs and screen reader accessibility.",
         },
         {
+          title: "Marquee",
+          href: "/docs/marquee",
+          tags: ["animated"],
+          description:
+            "Scrolling text and content display with customizable speed, direction, and seamless loop animations.",
+        },
+        {
           title: "Menubar",
           href: "/docs/menubar",
+          tags: [],
           description:
             "Application menu bar with nested menus, keyboard shortcuts, and cross-platform behavior.",
         },
-
         {
           title: "Navbar",
           href: "/docs/navbar",
+          tags: [],
           description:
-            "Fixed navigation bar with support for branding, links, usermenu",
+            "Fixed navigation bar with support for branding, links, and user menu.",
         },
         {
           title: "Navigation Menu",
           href: "/docs/navigation-menu",
+          tags: [],
           description:
             "Website navigation with dropdown menus, keyboard navigation, and responsive mobile behavior.",
         },
         {
+          title: "Pagination",
+          href: "/docs/pagination",
+          tags: [],
+          description:
+            "Navigate through large datasets with page numbers, previous/next buttons, and customizable page sizes.",
+        },
+        {
           title: "Popover",
           href: "/docs/popover",
+          tags: [],
           description:
             "Floating content panel anchored to a trigger with customizable positioning and collision detection.",
         },
         {
           title: "Progress",
           href: "/docs/progress",
+          tags: [],
           description:
             "Visual indicator showing task completion status with customizable appearance and animation.",
         },
         {
           title: "Radio Group",
           href: "/docs/radio-group",
+          tags: [],
           description:
             "Single-choice selection group with keyboard navigation and proper form association.",
         },
         {
+          title: "Rating",
+          href: "/docs/rating",
+          tags: [],
+          description:
+            "Interactive star rating component for collecting user feedback with half-star support and custom icons.",
+        },
+        {
           title: "Resizable",
           href: "/docs/resizable",
+          tags: [],
           description:
             "Component that allows resizing of elements with mouse, keyboard or touch interactions.",
         },
         {
           title: "Scroll Area",
           href: "/docs/scroll-area",
+          tags: [],
           description:
             "Custom scrollable container with styled scrollbars and smooth scrolling behavior.",
         },
         {
+          title: "Scrollspy",
+          href: "/docs/scrollspy",
+          tags: [],
+          description:
+            "Navigation component that highlights menu items based on scroll position for long-form content.",
+        },
+        {
           title: "Select",
           href: "/docs/select",
+          tags: [],
           description:
             "Dropdown selection component with search, keyboard navigation, and customizable options.",
         },
         {
-          title: "Sidebar",
-          href: "/docs/sidebar",
-          description:
-            "Sidebar component for displaying navigation and other content, built with Base UI components.",
-        },
-        {
           title: "Separator",
           href: "/docs/separator",
+          tags: [],
           description:
             "Visual divider element with screen reader accessibility and customizable orientation.",
         },
         {
-          title: "Skeleton",
-          href: "/docs/skeleton",
-          description:
-            "Placeholder loading component with customizable appearance and animation.",
-        },
-        {
           title: "Sheet",
           href: "/docs/sheet",
+          tags: [],
           description:
             "Slide-out panel component with customizable positioning, animations, and overlay behavior.",
         },
         {
+          title: "Shimmering Text",
+          href: "/docs/shimmering-text",
+          tags: ["animated"],
+          description:
+            "Shimmer effect animation with customizable gradient colors, animation speed, and shimmer direction.",
+        },
+        {
+          title: "Sidebar",
+          href: "/docs/sidebar",
+          tags: [],
+          description:
+            "Sidebar component for displaying navigation and other content.",
+        },
+        {
+          title: "Skeleton",
+          href: "/docs/skeleton",
+          tags: [],
+          description:
+            "Placeholder loading component with customizable appearance and animation.",
+        },
+        {
           title: "Slider",
           href: "/docs/slider",
+          tags: [],
           description:
             "Range input control with customizable steps, marks, and keyboard accessibility.",
         },
         {
+          title: "Sliding Number",
+          href: "/docs/sliding-number",
+          tags: ["animated"],
+          description:
+            "Smooth number transitions with vertical sliding animations and customizable slide direction effects.",
+        },
+        {
+          title: "Sonner",
+          href: "/docs/sonner",
+          tags: [],
+          description:
+            "Toast notification system with multiple positions, types, and customizable animations.",
+        },
+        {
           title: "Sortable",
           href: "/docs/sortable",
+          tags: [],
           description:
             "Drag-and-drop list reordering with visual feedback and keyboard accessibility support.",
         },
         {
           title: "Spinner",
           href: "/docs/spinner",
+          tags: [],
           description:
             "Loading indicator with customizable size, color, and animation speed.",
         },
         {
+          title: "SVG Text",
+          href: "/docs/svg-text",
+          tags: ["animated"],
+          description:
+            "Animated SVG text with path drawing effects, morphing transitions, and vector-based animations.",
+        },
+        {
           title: "Switch",
           href: "/docs/switch",
+          tags: [],
           description:
             "Toggle control for on/off states with smooth animations and keyboard accessibility.",
         },
         {
           title: "Table",
           href: "/docs/table",
+          tags: [],
           description:
             "Data table with sorting, filtering, and responsive design for structured information display.",
         },
         {
           title: "Tabs",
           href: "/docs/tabs",
+          tags: [],
           description:
             "Tabbed interface for organizing content with keyboard navigation and customizable styling.",
         },
         {
-          title: "Tooltip",
-          href: "/docs/tooltip",
+          title: "Text Reveal",
+          href: "/docs/text-reveal",
+          tags: ["animated"],
           description:
-            "Contextual hint that appears on hover or focus with customizable positioning and delay.",
+            "Text reveal animations triggered by scroll position with intersection observer and customizable reveal effects.",
+        },
+        {
+          title: "Textarea",
+          href: "/docs/textarea",
+          tags: [],
+          description:
+            "Multi-line text input component with auto-resize, character counting, and validation support.",
         },
         {
           title: "Toggle",
           href: "/docs/toggle",
+          tags: [],
           description:
             "Two-state button control for toggling features with customizable pressed and unpressed states.",
         },
         {
           title: "Toggle Group",
           href: "/docs/toggle-group",
+          tags: [],
           description:
             "Group of toggle buttons with shared state management and single or multiple selection modes.",
         },
         {
+          title: "Tooltip",
+          href: "/docs/tooltip",
+          tags: [],
+          description:
+            "Contextual hint that appears on hover or focus with customizable positioning and delay.",
+        },
+        {
           title: "Tree",
           href: "/docs/tree",
+          tags: [],
           description:
             "Hierarchical data display with expandable nodes, keyboard navigation, and customizable icons.",
-        },
-      ],
-    },
-
-    {
-      title: "Animated Components",
-      items: [
-        {
-          title: "Marquee",
-          href: "/docs/marquee",
-          description:
-            "Scrolling text and content display with customizable speed, direction, and seamless loop animations.",
-        },
-
-        {
-          title: "Tabs",
-          href: "/pattern/tabs",
-          description:
-            "Tabbed interface for organizing content with keyboard navigation and customizable styling.",
-        },
-        {
-          title: "infinitesidecarousel",
-          href: "/docs/infinitesidecarousel",
-          description:
-            "infinite side-scrolling carousel with smooth animations, responsive design, and customizable item spacing.",
-        },
-        {
-          title: "GitHub Button",
-          href: "/docs/github-button",
-          description:
-            "Interactive GitHub repository button with hover animations, star counts, and social integration features.",
-        },
-        {
-          title: "Avatar Group",
-          href: "/docs/avatar-group",
-          description:
-            "Multiple user avatar display with overlap animations, hover effects, and customizable stacking patterns.",
         },
         {
           title: "Typing Text",
           href: "/docs/typing-text",
+          tags: ["animated"],
           description:
             "Typewriter animation effect with customizable typing speed, cursor blinking, and character-by-character reveal.",
         },
         {
-          title: "Word Rotate",
-          href: "/docs/word-rotate",
-          description:
-            "Rotating text animation that cycles through multiple words with smooth transitions and customizable timing.",
-        },
-        {
           title: "Video Text",
           href: "/docs/video-text",
+          tags: ["animated"],
           description:
             "Video-based text effects using mask overlays and dynamic animations for immersive visual experiences.",
         },
         {
-          title: "SVG Text",
-          href: "/docs/svg-text",
+          title: "Word Rotate",
+          href: "/docs/word-rotate",
+          tags: ["animated"],
           description:
-            "Animated SVG text with path drawing effects, morphing transitions, and vector-based animations.",
-        },
-        {
-          title: "Counting Number",
-          href: "/docs/counting-number",
-          description:
-            "Animated number counter with easing functions, duration control, and smooth incremental transitions.",
-        },
-        {
-          title: "Sliding Number",
-          href: "/docs/sliding-number",
-          description:
-            "Smooth number transitions with vertical sliding animations and customizable slide direction effects.",
-        },
-        {
-          title: "Shimmering Text",
-          href: "/docs/shimmering-text",
-          description:
-            "Shimmer effect animation with customizable gradient colors, animation speed, and shimmer direction.",
-        },
-        {
-          title: "Text Reveal",
-          href: "/docs/text-reveal",
-          description:
-            "Text reveal animations triggered by scroll position with intersection observer and customizable reveal effects.",
-        },
-        {
-          title: "Gradient Background",
-          href: "/docs/gradient-background",
-          description:
-            "Animated gradient backgrounds with color transitions, movement effects, and customizable gradient patterns.",
-        },
-        {
-          title: "Grid Background",
-          href: "/docs/grid-background",
-          description:
-            "Animated grid patterns with customizable spacing, movement effects, and dynamic grid line animations.",
-        },
-        {
-          title: "Hover Background",
-          href: "/docs/hover-background",
-          description:
-            "Interactive backgrounds that respond to mouse movement, hover states, and cursor position with dynamic effects.",
-        },
-
-        {
-          title: "Clock Widget",
-          href: "/docs/clock-widget",
-          description:
-            "Interactive backgrounds that respond to mouse movement, hover states, and cursor position with dynamic effects.",
+            "Rotating text animation that cycles through multiple words with smooth transitions and customizable timing.",
         },
       ],
     },

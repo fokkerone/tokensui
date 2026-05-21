@@ -11,10 +11,9 @@ interface FullscreenMegaMenuProps {
   onClose?: () => void;
 }
 
-// Get Radix UI Components from sitemap
 const radixComponents =
   sitemapConfig.docsNav.find(
-    (section) => section.title === "Radix UI Components",
+    (section) => section.title === "Components",
   )?.items || [];
 
 const quickLinks = [
