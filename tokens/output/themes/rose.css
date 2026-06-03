@@ -1,0 +1,34 @@
+/* ── Rose Theme — soft · friendly · rounded ─────────────────────────────────
+   Colors: rose primary
+   Shape:  radius +2px (rounder), heights +4px (slightly taller), normal padding
+   ────────────────────────────────────────────────────────────────────────── */
+
+[data-theme='rose'] {
+  /* Color */
+  --primary: oklch(0.645 0.246 16.439);
+  --primary-foreground: oklch(0.985 0.016 12.422);
+  --ring: oklch(0.645 0.246 16.439);
+  --sidebar-primary: oklch(0.645 0.246 16.439);
+  --sidebar-primary-foreground: oklch(0.985 0.016 12.422);
+  --sidebar-ring: oklch(0.645 0.246 16.439);
+
+  /* Shape — rounder corners */
+  --radius: 0.75rem;
+
+  /* Size — slightly taller components */
+  --component-height-2xs: calc(var(--spacing) * 5.5);
+  --component-height-xs:  calc(var(--spacing) * 6.5);
+  --component-height-sm:  calc(var(--spacing) * 8.5);
+  --component-height-md:  calc(var(--spacing) * 9.5);
+  --component-height-lg:  calc(var(--spacing) * 10.5);
+  --component-height-xl:  calc(var(--spacing) * 11.5);
+}
+
+[data-theme='rose'].dark {
+  --primary: oklch(0.708 0.265 16.439);
+  --primary-foreground: oklch(0.145 0 0);
+  --ring: oklch(0.708 0.265 16.439);
+  --sidebar-primary: oklch(0.708 0.265 16.439);
+  --sidebar-primary-foreground: oklch(0.145 0 0);
+  --sidebar-ring: oklch(0.708 0.265 16.439);
+}

@@ -8,6 +8,7 @@ import { useTheme } from "next-themes";
 import { CommandMenu } from "@/components/command-menu";
 import { FullscreenMegaMenu } from "./megamenu";
 import { ThemeToggleButton, useThemeTransition } from "./theme-toggle";
+import { ThemeSwitcher } from "./theme-switcher";
 import { Navigation, useNavigation } from "./nav";
 
 const navItems = [
@@ -72,6 +73,8 @@ function HeaderContent() {
                   : "text-background/80 hover:text-background"
               }`}
             />
+
+            <ThemeSwitcher />
 
             <ThemeToggleButton
               theme={theme as "light" | "dark"}

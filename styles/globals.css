@@ -16,6 +16,15 @@
    ───────────────────────────────────────────────────────────────────────────── */
 @import "../tokens/output/tokens.css";
 
+/* ── Color Theme Overrides ([data-theme="X"]) ────────────────────────────────
+   Each file scopes only primary/ring/sidebar-primary overrides to a theme.
+   Applied via data-theme attribute on <html>. Dark variant: [data-theme].dark
+   ───────────────────────────────────────────────────────────────────────────── */
+@import "../tokens/output/themes/rose.css";
+@import "../tokens/output/themes/blue.css";
+@import "../tokens/output/themes/green.css";
+@import "../tokens/output/themes/orange.css";
+
 /* ── Dark mode variant ───────────────────────────────────────────────────────
    Targets any element that is a descendant of .dark                          */
 @custom-variant dark (&:is(.dark *));

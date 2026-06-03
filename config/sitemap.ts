@@ -74,6 +74,24 @@ export const sitemapConfig: SitemapConfig = {
             "Customize Token UI components with CSS variables, Tailwind CSS, or your preferred styling solution.",
         },
         {
+          title: "AI-Assisted Theming",
+          href: "/docs/design-ai",
+          description:
+            "Use a design.md file as a natural-language brand spec. An AI reads it and writes every token file and theme override for you.",
+        },
+        {
+          title: "design.md Reference",
+          href: "/docs/design-md",
+          description:
+            "Complete specification of the design.md format — every section, field, and example value explained with a full production example.",
+        },
+        {
+          title: "AI Theme Generation",
+          href: "/docs/ai-theme-generation",
+          description:
+            "End-to-end walkthrough: write a design.md for a real brand, run the AI prompt, review every generated file, and see the result.",
+        },
+        {
           title: "Dark mode",
           href: "/docs/dark-mode",
           description:
