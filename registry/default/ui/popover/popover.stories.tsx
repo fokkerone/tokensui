@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Button } from "../button/base";
 import {
   Popover as BasePopover,
@@ -13,13 +13,32 @@ import {
 
 const meta = {
   title: "UI/Popover",
+  component: RadixPopover,
   tags: ["autodocs"],
   parameters: { layout: "centered" },
-} satisfies Meta;
+} satisfies Meta<typeof RadixPopover>;
 
 export default meta;
 
-export const Base: StoryObj = {
+type Story = StoryObj<typeof RadixPopover>;
+
+export const Playground: Story = {
+  render: () => (
+    <RadixPopover>
+      <RadixPopoverTrigger asChild>
+        <Button variant="outline">Open Popover</Button>
+      </RadixPopoverTrigger>
+      <RadixPopoverContent className="w-64">
+        <div className="space-y-2">
+          <h4 className="text-sm font-semibold">Popover Title</h4>
+          <p className="text-sm text-muted-foreground">Popover content with more details here.</p>
+        </div>
+      </RadixPopoverContent>
+    </RadixPopover>
+  ),
+};
+
+export const Base: Story = {
   render: () => (
     <BasePopover>
       <BasePopoverTrigger render={<Button variant="outline">Open Base Popover</Button>} />
@@ -30,7 +49,7 @@ export const Base: StoryObj = {
   ),
 };
 
-export const Radix: StoryObj = {
+export const Radix: Story = {
   render: () => (
     <RadixPopover>
       <RadixPopoverTrigger asChild>

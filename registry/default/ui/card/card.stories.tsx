@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import {
   Card as BaseCard,
   CardHeader as BaseCardHeader,
@@ -18,13 +18,33 @@ import {
 
 const meta = {
   title: "UI/Card",
+  component: RadixCard,
   tags: ["autodocs"],
   parameters: { layout: "centered" },
-} satisfies Meta;
+} satisfies Meta<typeof RadixCard>;
 
 export default meta;
 
-export const Base: StoryObj = {
+type Story = StoryObj<typeof RadixCard>;
+
+export const Playground: Story = {
+  render: () => (
+    <RadixCard className="w-[350px]">
+      <RadixCardHeader>
+        <RadixCardTitle>Card Title</RadixCardTitle>
+        <RadixCardDescription>Card description with a short summary.</RadixCardDescription>
+      </RadixCardHeader>
+      <RadixCardContent>
+        <p className="text-sm text-muted-foreground">Card content goes here.</p>
+      </RadixCardContent>
+      <RadixCardFooter>
+        <p className="text-xs text-muted-foreground">Card footer</p>
+      </RadixCardFooter>
+    </RadixCard>
+  ),
+};
+
+export const Base: Story = {
   render: () => (
     <BaseCard className="w-[350px]">
       <BaseCardHeader>
@@ -41,7 +61,7 @@ export const Base: StoryObj = {
   ),
 };
 
-export const Radix: StoryObj = {
+export const Radix: Story = {
   render: () => (
     <RadixCard className="w-[350px]">
       <RadixCardHeader>

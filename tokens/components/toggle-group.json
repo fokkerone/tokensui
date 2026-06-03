@@ -1,0 +1,9 @@
+{
+  "toggle-group": {
+    "gap": {
+      "sm": { "$type": "dimension", "$value": "0.125rem", "$description": "2px" },
+      "md": { "$type": "dimension", "$value": "0.25rem",  "$description": "4px" },
+      "lg": { "$type": "dimension", "$value": "0.25rem" }
+    }
+  }
+}

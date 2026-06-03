@@ -1,0 +1,11 @@
+{
+  "toast": {
+    "padding":    { "$type": "dimension", "$value": "1rem",    "$description": "Inner padding" },
+    "gap":        { "$type": "dimension", "$value": "0.625rem","$description": "Gap between icon and text" },
+    "radius":     { "$type": "dimension", "$value": "var(--component-radius-md)" },
+    "width-sm":   { "$type": "dimension", "$value": "24rem",   "$description": "sm:w-sm" },
+    "text-title": { "$type": "dimension", "$value": "var(--component-text-sm)" },
+    "text-desc":  { "$type": "dimension", "$value": "var(--component-text-xs)" },
+    "close-size": { "$type": "dimension", "$value": "0.875rem","$description": "Close icon size" }
+  }
+}

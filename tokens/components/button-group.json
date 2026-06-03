@@ -1,0 +1,5 @@
+{
+  "button-group": {
+    "gap": { "$type": "dimension", "$value": "var(--component-gap-xs)", "$description": "Gap between buttons when not attached" }
+  }
+}

@@ -1,0 +1,81 @@
+---
+title: Button Group
+description: Groups multiple buttons together with shared borders and consistent sizing.
+component: true
+---
+
+<ExamplePreview path="button-group/default" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+  <CliCommands name="button-group" />
+</TabsContent>
+
+<TabsContent value="manual">
+<Steps>
+<Step>
+Install the following dependencies:
+
+```bash
+npm i class-variance-authority
+```
+
+</Step>
+
+<Step>
+Copy and paste the following code into your project's `components/ui/button-group/radix.tsx` file.
+
+<ComponentPreview name="button-group/base" />
+
+</Step>
+</Steps>
+</TabsContent>
+
+</Tabs>
+
+## Examples
+
+### Default (Attached)
+
+<ExamplePreview path="button-group/default" />
+
+### Spaced
+
+<ExamplePreview path="button-group/spaced" />
+
+### Vertical
+
+<ExamplePreview path="button-group/vertical" />
+
+### With Icons
+
+<ExamplePreview path="button-group/with-icon" />
+
+### Sizes
+
+<ExamplePreview path="button-group/sizes" />
+
+## Pattern
+
+## Tokens
+
+## API Reference
+
+### ButtonGroup
+
+| **Prop** | **Type** | **Default** |
+| --- | --- | --- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+| `attached` | `boolean` | `true` |
+
+## Credits
+
+- Built with [Radix UI Slot](https://www.radix-ui.com/primitives/docs/utilities/slot).

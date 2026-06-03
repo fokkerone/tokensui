@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Button } from "../button/base";
 import {
   AlertDialog as BaseAlertDialog,
@@ -25,13 +25,38 @@ import {
 
 const meta = {
   title: "UI/Alert Dialog",
+  component: RadixAlertDialog,
   tags: ["autodocs"],
   parameters: { layout: "centered" },
-} satisfies Meta;
+} satisfies Meta<typeof RadixAlertDialog>;
 
 export default meta;
 
-export const Base: StoryObj = {
+type Story = StoryObj<typeof RadixAlertDialog>;
+
+export const Playground: Story = {
+  render: () => (
+    <RadixAlertDialog>
+      <RadixAlertDialogTrigger asChild>
+        <Button variant="outline">Open Alert Dialog</Button>
+      </RadixAlertDialogTrigger>
+      <RadixAlertDialogContent>
+        <RadixAlertDialogHeader>
+          <RadixAlertDialogTitle>Are you absolutely sure?</RadixAlertDialogTitle>
+          <RadixAlertDialogDescription>
+            This action cannot be undone. This will permanently delete your account and remove your data from our servers.
+          </RadixAlertDialogDescription>
+        </RadixAlertDialogHeader>
+        <RadixAlertDialogFooter>
+          <RadixAlertDialogCancel>Cancel</RadixAlertDialogCancel>
+          <RadixAlertDialogAction>Continue</RadixAlertDialogAction>
+        </RadixAlertDialogFooter>
+      </RadixAlertDialogContent>
+    </RadixAlertDialog>
+  ),
+};
+
+export const Base: Story = {
   render: () => (
     <BaseAlertDialog>
       <BaseAlertDialogTrigger render={<Button variant="outline">Open Base Alert</Button>} />
@@ -49,7 +74,7 @@ export const Base: StoryObj = {
   ),
 };
 
-export const Radix: StoryObj = {
+export const Radix: Story = {
   render: () => (
     <RadixAlertDialog>
       <RadixAlertDialogTrigger asChild>

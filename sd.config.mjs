@@ -1,137 +1,230 @@
 /**
- * Style Dictionary v5 config for toui.dev
+ * Style Dictionary v5 — Design Token Pipeline
  *
- * DTCG-compliant tokens in tokens/*.json are transformed into
- * CSS that mirrors the custom property blocks in styles/globals.css.
+ * 3-Tier Architecture:
+ *   Tier 1  tokens/base/**       → :root  (palette vars, brand vars, motion)
+ *   Tier 2  tokens/semantic/**   → :root + .dark + @theme inline + @theme
+ *   Tier 3  tokens/components/** → :root  (component defaults, theme-overrideable)
+ *   Meta    tokens/themes/**     → placeholder (dark via $extensions.mode.dark)
  *
- * Output: tokens/output/tokens.css
- *   - :root { }          — light semantic tokens
- *   - .dark { }          — dark mode overrides (from $extensions.mode.dark)
- *   - @theme inline { }  — Tailwind v4 theme mappings + radius variants + spacing
- *   - @theme { }         — semantic component sizes + container tokens
+ * Output:
+ *   tokens/output/tokens.css      → imported by styles/globals.css
+ *   tokens/output/figma.json      → import via Token Studio plugin into Figma
+ *
+ * CSS Block routing by filePath:
+ *   base/palette      → :root palette vars  + @theme inline --color-X: var(--X)
+ *   base/brand        → :root brand vars    + @theme inline (font.sans → --font-sans)
+ *   base/motion       → :root
+ *   semantic/colors   → :root + .dark + @theme inline color mappings
+ *   semantic/scale    → component.* → @theme  |  section.* → @theme inline  |  container.* → @theme
+ *   semantic/radii    → base → :root as --radius  |  scale.* → @theme inline as --radius-*
+ *   semantic/typography → @theme
+ *   semantic/shadows  → :root
+ *   semantic/spacing  → @theme inline
+ *   semantic/effects  → @theme
+ *   components/**     → :root
+ *   themes/**         → skip (dark handled via $extensions)
  */
 
-import StyleDictionary from 'style-dictionary';
+import StyleDictionary from 'style-dictionary'
 
-// ─── Transform: pass all values through as raw CSS strings ─────────────────
-// Needed because oklch(), calc(), and var() references can't be processed
-// by Style Dictionary's built-in color/size transforms.
+// ─── Transform: passthrough — preserves var(), oklch(), calc(), --alpha() ───
+
 StyleDictionary.registerTransform({
   name: 'value/passthrough',
   type: 'value',
   filter: () => true,
   transform: (token) => token.$value ?? token.value,
-});
+})
 
 StyleDictionary.registerTransformGroup({
   name: 'css/semantic',
   transforms: ['name/kebab', 'value/passthrough'],
-});
+})
 
-// ─── Helpers ────────────────────────────────────────────────────────────────
+// ─── CSS Block Router ─────────────────────────────────────────────────────────
 
 /**
- * Determine which CSS block(s) a token belongs to based on its path and type.
- * Returns one of: 'color' | 'root' | 'theme-inline' | 'theme' | 'both'
+ * Returns the CSS block(s) a token belongs to.
  *
- * 'color'       → :root (light) + .dark (dark value) + @theme inline (--color-X mapping)
- * 'root'        → :root only
- * 'theme-inline'→ @theme inline only
- * 'theme'       → @theme only
- * 'both'        → :root + @theme
+ * 'root'         → :root { }
+ * 'root-dark'    → :root { } + .dark { } (from $extensions.mode.dark)
+ * 'color'        → :root + .dark + @theme inline (--color-X: var(--X) mapping)
+ * 'palette'      → :root + @theme inline (--color-X: var(--X), stripping no prefix since palette is flat)
+ * 'theme-inline' → @theme inline { }
+ * 'theme'        → @theme { }
+ * 'both'         → :root + @theme { } (identical value in both)
+ * 'skip'         → omit from output
  */
 function getBlock(token) {
-  const path = token.path; // e.g. ['background'] or ['size', 'xl']
-  const type = token.$type ?? token.type;
+  const fp = token.filePath ?? ''
+  const path = token.path
 
-  if (type === 'color') return 'color';
+  // ── Tier 1: Base ───────────────────────────────────────────────────────────
 
-  // spacing.s-* → @theme inline
-  if (path[0] === 'spacing') return 'theme-inline';
+  if (fp.includes('base/palette')) return 'palette'
 
-  // size.xl / size.lg / size.md → :root
-  if (path[0] === 'size') return 'root';
+  if (fp.includes('base/brand')) {
+    // font.* → @theme inline (--font-sans etc.)
+    if (path[0] === 'font') return 'theme-inline'
+    // brand.* → :root only (themes override these)
+    return 'root'
+  }
 
-  // --radius (base) → :root
-  if (path[0] === 'radius' && path.length === 1) return 'root';
+  if (fp.includes('base/motion')) return 'root'
 
-  // --radius-sm / radius-md / … → @theme inline
-  if (path.length === 1 && path[0].startsWith('radius-')) return 'theme-inline';
+  // ── Tier 2: Semantic ───────────────────────────────────────────────────────
 
-  // font.sans → @theme inline  (--font-sans)
-  if (path[0] === 'font') return 'theme-inline';
+  if (fp.includes('semantic/colors')) return 'color'
 
-  // semantic.size.* / semantic.padding.* → @theme
-  if (path[0] === 'semantic') return 'theme';
+  if (fp.includes('semantic/scale')) {
+    if (path[0] === 'component') return 'root-and-theme'  // → :root + @theme
+    if (path[0] === 'section')   return 'theme-inline'    // → @theme inline
+    if (path[0] === 'container') return 'both'            // → :root + @theme
+    return 'theme'
+  }
 
-  // container.8xl / container.9xl → :root + @theme
-  if (path[0] === 'container') return 'both';
+  if (fp.includes('semantic/radii')) {
+    // 'radius' base token → :root only
+    if (path.length === 1 && path[0] === 'radius') return 'root'
+    // 'radius-sm', 'radius-md', … → :root (for var() chains) + @theme inline (for utilities)
+    return 'root-and-theme-inline'
+  }
 
-  return 'root';
+  if (fp.includes('semantic/typography')) return 'theme'
+  if (fp.includes('semantic/shadows'))    return 'root'
+  if (fp.includes('semantic/spacing'))    return 'theme-inline'
+  if (fp.includes('semantic/effects'))    return 'theme'
+
+  // ── Tier 3: Components ─────────────────────────────────────────────────────
+
+  if (fp.includes('/components/')) return 'root'
+
+  // ── Meta: Themes ───────────────────────────────────────────────────────────
+
+  if (fp.includes('/themes/')) return 'skip'
+
+  return 'root'
 }
 
-// ─── Format: generates the four CSS blocks ──────────────────────────────────
+// ─── CSS Format ───────────────────────────────────────────────────────────────
+// Split into two output files:
+//   tokens.css       → :root {} + .dark {}  (pure CSS custom properties)
+//   tokens.theme.css → @theme inline {} + @theme {} (Tailwind v4 theme layer)
+//
+// This separation ensures Tailwind's @reference and utility generation work
+// correctly regardless of import order in globals.css.
 
 StyleDictionary.registerFormat({
-  name: 'css/semantic-tokens',
+  name: 'css/token-system/vars',
   format: ({ dictionary }) => {
-    const rootVars = [];
-    const darkVars = [];
-    const themeInlineVars = [];
-    const themeVars = [];
-    const colorNames = []; // tracks color token names for auto --color-X mappings
+    const rootVars = []
+    const darkVars = []
 
     for (const token of dictionary.allTokens) {
-      const cssName = `--${token.name}`;
-      // SD v5 keeps DTCG tokens in $value; non-DTCG tokens use value
-      const value = token.$value ?? token.value;
-      const darkValue = token.original?.$extensions?.mode?.dark;
-      const block = getBlock(token);
+      const cssName   = `--${token.name}`
+      const value     = token.$value ?? token.value
+      const darkValue = token.original?.$extensions?.mode?.dark
+      const block     = getBlock(token)
 
       switch (block) {
-        case 'color':
-          rootVars.push(`  ${cssName}: ${value};`);
-          if (darkValue) darkVars.push(`  ${cssName}: ${darkValue};`);
-          colorNames.push(token.name);
-          break;
-
+        case 'palette':
         case 'root':
-          rootVars.push(`  ${cssName}: ${value};`);
-          break;
-
-        case 'theme-inline':
-          themeInlineVars.push(`  ${cssName}: ${value};`);
-          break;
-
-        case 'theme':
-          themeVars.push(`  ${cssName}: ${value};`);
-          break;
-
+          rootVars.push(`  ${cssName}: ${value};`)
+          break
+        case 'color':
+        case 'root-dark':
+          rootVars.push(`  ${cssName}: ${value};`)
+          if (darkValue) darkVars.push(`  ${cssName}: ${darkValue};`)
+          break
         case 'both':
-          rootVars.push(`  ${cssName}: ${value};`);
-          themeVars.push(`  ${cssName}: ${value};`);
-          break;
+        case 'root-and-theme':
+        case 'root-and-theme-inline':
+          rootVars.push(`  ${cssName}: ${value};`)
+          break
+        default:
+          break
       }
     }
 
-    // Auto-generate --color-X: var(--X) for every color token
-    // (these power Tailwind's color utilities like bg-background, text-foreground, …)
-    const colorMappings = colorNames.map(
-      (name) => `  --color-${name}: var(--${name});`,
-    );
-
     return [
+      '/* ============================================================',
+      '   Design Token System — AUTO-GENERATED, DO NOT EDIT',
+      '   Source: tokens/base, tokens/semantic, tokens/components',
+      '   Run:    npm run tokens:build',
+      '   ============================================================ */',
+      '',
+      '/* Tier 1 + 2 + 3: CSS Custom Properties (light mode defaults) */',
       ':root {',
       ...rootVars,
       '}',
       '',
+      '/* Tier 2: Dark mode overrides */',
       '.dark {',
       ...darkVars,
       '}',
       '',
+    ].join('\n')
+  },
+})
+
+StyleDictionary.registerFormat({
+  name: 'css/token-system/theme',
+  format: ({ dictionary }) => {
+    const themeInlineVars = []
+    const themeVars       = []
+    const semanticColorNames = []
+    const paletteColorNames  = []
+
+    for (const token of dictionary.allTokens) {
+      const cssName = `--${token.name}`
+      const value   = token.$value ?? token.value
+      const block   = getBlock(token)
+
+      switch (block) {
+        case 'palette':
+          paletteColorNames.push(token.name)
+          break
+        case 'color':
+          semanticColorNames.push(token.name)
+          break
+        case 'both':
+        case 'root-and-theme':
+          themeVars.push(`  ${cssName}: ${value};`)
+          break
+        case 'root-and-theme-inline':
+          themeInlineVars.push(`  ${cssName}: ${value};`)
+          break
+        case 'theme-inline':
+          themeInlineVars.push(`  ${cssName}: ${value};`)
+          break
+        case 'theme':
+          themeVars.push(`  ${cssName}: ${value};`)
+          break
+        default:
+          break
+      }
+    }
+
+    const paletteMappings = paletteColorNames.map(
+      (name) => `  --color-${name}: var(--${name});`
+    )
+    const semanticMappings = semanticColorNames.map(
+      (name) => `  --color-${name}: var(--${name});`
+    )
+
+    return [
+      '/* ============================================================',
+      '   Tailwind v4 Theme Layer — AUTO-GENERATED, DO NOT EDIT',
+      '   Import this file BEFORE @import "tailwindcss" in globals.css',
+      '   ============================================================ */',
+      '',
       '@theme inline {',
-      "  --font-sans: 'Inter Variable', sans-serif;",
-      ...colorMappings,
+      '  /* Palette -> Tailwind color utilities (bg-red-500, text-blue-300) */',
+      ...paletteMappings,
+      '  /* Semantic -> Tailwind color utilities (bg-primary, text-foreground) */',
+      ...semanticMappings,
+      '  /* Font families */',
       ...themeInlineVars,
       '}',
       '',
@@ -139,14 +232,62 @@ StyleDictionary.registerFormat({
       ...themeVars,
       '}',
       '',
-    ].join('\n');
+    ].join('\n')
   },
-});
+})
 
-// ─── Style Dictionary instance ───────────────────────────────────────────────
+// ─── Figma Variables JSON Format ─────────────────────────────────────────────
+// Outputs a Token Studio-compatible JSON for Figma Variables import.
+// Converts OKLCH → HEX (Figma doesn't support OKLCH).
+// Import into Figma via: Token Studio plugin → Load from File.
+
+StyleDictionary.registerFormat({
+  name: 'json/figma-variables',
+  format: ({ dictionary }) => {
+    const output = {
+      $schema: 'https://schemas.tokens.studio/2024-11/tokens.json',
+      $metadata: {
+        tokenSetOrder: ['base/palette', 'base/brand', 'semantic/colors', 'semantic/scale', 'semantic/radii', 'components/badge'],
+      },
+      global: {},
+    }
+
+    for (const token of dictionary.allTokens) {
+      const fp    = token.filePath ?? ''
+      const value = token.$value ?? token.value
+      const type  = token.$type ?? token.type
+      const block = getBlock(token)
+
+      if (block === 'skip') continue
+
+      // Build a clean name: strip leading path segments that match the file dir
+      const name = token.name
+
+      output.global[name] = {
+        $type:  type ?? 'other',
+        $value: value,
+        ...(token.original?.$extensions?.mode?.dark
+          ? { $extensions: { mode: { dark: token.original.$extensions.mode.dark } } }
+          : {}),
+        ...(token.$description ? { $description: token.$description } : {}),
+      }
+    }
+
+    return JSON.stringify(output, null, 2)
+  },
+})
+
+// ─── Style Dictionary Instance ────────────────────────────────────────────────
 
 const sd = new StyleDictionary({
-  source: ['tokens/*.json'],
+  // Source ONLY from new 3-tier structure.
+  // Old flat tokens/*.json are kept as backup but excluded.
+  source: [
+    'tokens/base/**/*.json',
+    'tokens/semantic/**/*.json',
+    'tokens/components/**/*.json',
+    'tokens/themes/**/*.json',
+  ],
   platforms: {
     css: {
       transformGroup: 'css/semantic',
@@ -154,11 +295,25 @@ const sd = new StyleDictionary({
       files: [
         {
           destination: 'tokens.css',
-          format: 'css/semantic-tokens',
+          format: 'css/token-system/vars',
+        },
+        {
+          destination: 'tokens.theme.css',
+          format: 'css/token-system/theme',
+        },
+      ],
+    },
+    figma: {
+      transformGroup: 'css/semantic',
+      buildPath: 'tokens/output/',
+      files: [
+        {
+          destination: 'figma.json',
+          format: 'json/figma-variables',
         },
       ],
     },
   },
-});
+})
 
-await sd.buildAllPlatforms();
+await sd.buildAllPlatforms()

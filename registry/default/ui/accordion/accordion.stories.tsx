@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import {
   Accordion as BaseAccordion,
   AccordionItem as BaseAccordionItem,
@@ -20,12 +20,49 @@ const items = [
 
 const meta = {
   title: "UI/Accordion",
+  component: RadixAccordion,
   tags: ["autodocs"],
-} satisfies Meta;
+  argTypes: {
+    variant: {
+      control: "select",
+      options: ["default", "outline", "solid"],
+    },
+    indicator: {
+      control: "select",
+      options: ["arrow", "plus", "none"],
+    },
+    type: {
+      control: "select",
+      options: ["single", "multiple"],
+    },
+  },
+  args: {
+    variant: "default",
+    indicator: "arrow",
+    type: "single",
+  },
+} satisfies Meta<typeof RadixAccordion>;
 
 export default meta;
 
-export const Base: StoryObj = {
+type Story = StoryObj<typeof RadixAccordion>;
+
+export const Playground: Story = {
+  render: (args) => (
+    <div className="w-full max-w-md">
+      <RadixAccordion {...args as any} collapsible={args.type === "single" ? true : undefined}>
+        {items.map((item) => (
+          <RadixAccordionItem key={item.value} value={item.value}>
+            <RadixAccordionTrigger>{item.title}</RadixAccordionTrigger>
+            <RadixAccordionContent>{item.content}</RadixAccordionContent>
+          </RadixAccordionItem>
+        ))}
+      </RadixAccordion>
+    </div>
+  ),
+};
+
+export const Base: Story = {
   render: () => (
     <div className="w-full max-w-md">
       <BaseAccordion>
@@ -40,7 +77,7 @@ export const Base: StoryObj = {
   ),
 };
 
-export const Radix: StoryObj = {
+export const Radix: Story = {
   render: () => (
     <div className="w-full max-w-md">
       <RadixAccordion type="single" collapsible>
@@ -55,7 +92,7 @@ export const Radix: StoryObj = {
   ),
 };
 
-export const Variants: StoryObj = {
+export const Variants: Story = {
   render: () => (
     <div className="flex flex-col gap-8 w-full max-w-md">
       {(["default", "outline", "solid"] as const).map((variant) => (

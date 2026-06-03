@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import {
   Select as BaseSelect,
   SelectTrigger as BaseSelectTrigger,
@@ -16,13 +16,32 @@ import {
 
 const meta = {
   title: "UI/Select",
+  component: RadixSelect,
   tags: ["autodocs"],
   parameters: { layout: "centered" },
-} satisfies Meta;
+} satisfies Meta<typeof RadixSelect>;
 
 export default meta;
 
-export const Base: StoryObj = {
+type Story = StoryObj<typeof RadixSelect>;
+
+export const Playground: Story = {
+  render: () => (
+    <RadixSelect>
+      <RadixSelectTrigger className="w-[200px]">
+        <RadixSelectValue placeholder="Select a fruit..." />
+      </RadixSelectTrigger>
+      <RadixSelectContent>
+        <RadixSelectItem value="apple">Apple</RadixSelectItem>
+        <RadixSelectItem value="banana">Banana</RadixSelectItem>
+        <RadixSelectItem value="cherry">Cherry</RadixSelectItem>
+        <RadixSelectItem value="grape">Grape</RadixSelectItem>
+      </RadixSelectContent>
+    </RadixSelect>
+  ),
+};
+
+export const Base: Story = {
   render: () => (
     <BaseSelect>
       <BaseSelectTrigger className="w-[200px]">
@@ -37,7 +56,7 @@ export const Base: StoryObj = {
   ),
 };
 
-export const Radix: StoryObj = {
+export const Radix: Story = {
   render: () => (
     <RadixSelect>
       <RadixSelectTrigger className="w-[200px]">

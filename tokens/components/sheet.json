@@ -1,0 +1,14 @@
+{
+  "sheet": {
+    "width": {
+      "sm":  { "$type": "dimension", "$value": "20rem",  "$description": "320px — narrow sheet" },
+      "md":  { "$type": "dimension", "$value": "24rem",  "$description": "384px — default sheet" },
+      "lg":  { "$type": "dimension", "$value": "32rem",  "$description": "512px — wide sheet" },
+      "xl":  { "$type": "dimension", "$value": "40rem",  "$description": "640px — extra wide" },
+      "full":{ "$type": "dimension", "$value": "100vw",  "$description": "Full-width sheet" }
+    },
+    "px": { "$type": "dimension", "$value": "var(--component-px-xl)" },
+    "py": { "$type": "dimension", "$value": "var(--component-px-xl)" },
+    "gap": { "$type": "dimension", "$value": "var(--component-gap-lg)" }
+  }
+}

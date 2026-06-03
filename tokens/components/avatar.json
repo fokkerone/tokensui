@@ -1,0 +1,16 @@
+{
+  "avatar": {
+    "size": {
+      "xs": { "$type": "dimension", "$value": "calc(var(--spacing) * 6)",  "$description": "1.5rem  — 24px" },
+      "sm": { "$type": "dimension", "$value": "calc(var(--spacing) * 8)",  "$description": "2rem    — 32px" },
+      "md": { "$type": "dimension", "$value": "calc(var(--spacing) * 10)", "$description": "2.5rem  — 40px" },
+      "lg": { "$type": "dimension", "$value": "calc(var(--spacing) * 12)", "$description": "3rem    — 48px" },
+      "xl": { "$type": "dimension", "$value": "calc(var(--spacing) * 18)", "$description": "4.5rem  — 72px" }
+    },
+    "radius": {
+      "circle":  { "$type": "dimension", "$value": "9999px" },
+      "square":  { "$type": "dimension", "$value": "0px" },
+      "rounded": { "$type": "dimension", "$value": "var(--component-radius-sm)" }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "switch": {
+    "height": {
+      "sm": { "$type": "dimension", "$value": "1.25rem", "$description": "20px" },
+      "md": { "$type": "dimension", "$value": "1.5rem",  "$description": "24px" },
+      "lg": { "$type": "dimension", "$value": "2rem",    "$description": "32px" },
+      "xl": { "$type": "dimension", "$value": "2.25rem", "$description": "36px" }
+    },
+    "width": {
+      "sm": { "$type": "dimension", "$value": "2rem",    "$description": "32px" },
+      "md": { "$type": "dimension", "$value": "2.5rem",  "$description": "40px" },
+      "lg": { "$type": "dimension", "$value": "3.5rem",  "$description": "56px" },
+      "xl": { "$type": "dimension", "$value": "4rem",    "$description": "64px" }
+    }
+  }
+}

@@ -1,16 +1,23 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Skeleton as BaseSkeleton } from "./base";
 import { Skeleton as RadixSkeleton } from "./radix";
 
 const meta = {
   title: "UI/Skeleton",
+  component: RadixSkeleton,
   tags: ["autodocs"],
   parameters: { layout: "centered" },
-} satisfies Meta;
+} satisfies Meta<typeof RadixSkeleton>;
 
 export default meta;
 
-export const Base: StoryObj = {
+type Story = StoryObj<typeof RadixSkeleton>;
+
+export const Playground: Story = {
+  render: () => <RadixSkeleton className="h-4 w-48" />,
+};
+
+export const Base: Story = {
   render: () => (
     <div className="flex flex-col gap-3 w-64">
       <BaseSkeleton className="h-4 w-full" />
@@ -20,7 +27,7 @@ export const Base: StoryObj = {
   ),
 };
 
-export const Radix: StoryObj = {
+export const Radix: Story = {
   render: () => (
     <div className="flex flex-col gap-3 w-64">
       <RadixSkeleton className="h-4 w-full" />
@@ -30,7 +37,7 @@ export const Radix: StoryObj = {
   ),
 };
 
-export const CardSkeleton: StoryObj = {
+export const CardSkeleton: Story = {
   render: () => (
     <div className="flex items-center gap-4">
       <RadixSkeleton className="h-12 w-12 rounded-full" />

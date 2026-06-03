@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import {
   Breadcrumb as BaseBreadcrumb,
   BreadcrumbList as BaseBreadcrumbList,
@@ -18,12 +18,29 @@ import {
 
 const meta = {
   title: "UI/Breadcrumb",
+  component: RadixBreadcrumb,
   tags: ["autodocs"],
-} satisfies Meta;
+} satisfies Meta<typeof RadixBreadcrumb>;
 
 export default meta;
 
-export const Base: StoryObj = {
+type Story = StoryObj<typeof RadixBreadcrumb>;
+
+export const Playground: Story = {
+  render: () => (
+    <RadixBreadcrumb>
+      <RadixBreadcrumbList>
+        <RadixBreadcrumbItem><RadixBreadcrumbLink href="#">Home</RadixBreadcrumbLink></RadixBreadcrumbItem>
+        <RadixBreadcrumbSeparator />
+        <RadixBreadcrumbItem><RadixBreadcrumbLink href="#">Components</RadixBreadcrumbLink></RadixBreadcrumbItem>
+        <RadixBreadcrumbSeparator />
+        <RadixBreadcrumbItem><RadixBreadcrumbPage>Breadcrumb</RadixBreadcrumbPage></RadixBreadcrumbItem>
+      </RadixBreadcrumbList>
+    </RadixBreadcrumb>
+  ),
+};
+
+export const Base: Story = {
   render: () => (
     <BaseBreadcrumb>
       <BaseBreadcrumbList>
@@ -37,7 +54,7 @@ export const Base: StoryObj = {
   ),
 };
 
-export const Radix: StoryObj = {
+export const Radix: Story = {
   render: () => (
     <RadixBreadcrumb>
       <RadixBreadcrumbList>

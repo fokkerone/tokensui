@@ -1,4 +1,4 @@
-import { cva } from 'class-variance-authority';
+import { cva } from 'class-variance-authority'
 
 // Variants
 const accordionRootVariants = cva('', {
@@ -6,51 +6,51 @@ const accordionRootVariants = cva('', {
     variant: {
       default: '',
       outline: 'space-y-2',
-      solid: 'space-y-2',
+      solid:   'space-y-2',
     },
   },
   defaultVariants: {
     variant: 'default',
   },
-});
+})
 
 const accordionItemVariants = cva('', {
   variants: {
     variant: {
       default: 'border-b border-border',
-      outline: 'border border-border rounded-lg px-4',
-      solid: 'rounded-lg bg-accent/70 px-4',
+      outline: 'border border-border rounded-(--accordion-radius) px-(--accordion-px)',
+      solid:   'rounded-(--accordion-radius) bg-accent/70 px-(--accordion-px)',
     },
   },
   defaultVariants: {
     variant: 'default',
   },
-});
+})
 
 const accordionTriggerVariants = cva(
-  `flex flex-1 items-center justify-between py-4 gap-2.5 text-foreground font-medium transition-all 
+  `flex flex-1 items-center justify-between py-(--accordion-py) gap-(--accordion-gap) text-foreground font-medium transition-all
   [&[data-state=open]>svg]:rotate-180
-  [&[data-panel-open]>svg]:rotate-180 
+  [&[data-panel-open]>svg]:rotate-180
   cursor-pointer`,
   {
     variants: {
       variant: {
         default: '',
         outline: '',
-        solid: '',
+        solid:   '',
       },
       indicator: {
         arrow: '',
-        plus: '[&>svg>path:last-child]:origin-center [&>svg>path:last-child]:transition-all [&>svg>path:last-child]:duration-200 [&[data-state=open]>svg>path:last-child]:rotate-90 [&[data-state=open]>svg>path:last-child]:opacity-0 [&[data-state=open]>svg]:rotate-180',
-        none: '',
+        plus:  '[&>svg>path:last-child]:origin-center [&>svg>path:last-child]:transition-all [&>svg>path:last-child]:duration-200 [&[data-state=open]>svg>path:last-child]:rotate-90 [&[data-state=open]>svg>path:last-child]:opacity-0 [&[data-state=open]>svg]:rotate-180',
+        none:  '',
       },
     },
     defaultVariants: {
-      variant: 'default',
+      variant:   'default',
       indicator: 'arrow',
     },
   },
-);
+)
 
 const accordionContentVariants = cva(
   `overflow-hidden text-sm text-accent-foreground h-[var(--accordion-panel-height)]
@@ -61,13 +61,13 @@ const accordionContentVariants = cva(
       variant: {
         default: '',
         outline: '',
-        solid: '',
+        solid:   '',
       },
     },
     defaultVariants: {
       variant: 'default',
     },
   },
-);
+)
 
-export { accordionRootVariants, accordionItemVariants, accordionTriggerVariants, accordionContentVariants };
+export { accordionRootVariants, accordionItemVariants, accordionTriggerVariants, accordionContentVariants }

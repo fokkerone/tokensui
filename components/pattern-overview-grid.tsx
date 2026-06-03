@@ -72,7 +72,8 @@ export function PatternOverviewGrid({
                   {comp.tags?.map((tag) => (
                     <Badge
                       key={tag}
-                      variant="outline"
+                      variant="secondary"
+                      appearance="outline"
                       className={cn(
                         "text-xs",
                         activeTag === tag && "border-primary/50 bg-primary/5",

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Calculator, Calendar, CreditCard, Settings, User } from "lucide-react";
 import {
   Command as BaseCommand,
@@ -21,12 +21,36 @@ import {
 
 const meta = {
   title: "UI/Command",
+  component: RadixCommand,
   tags: ["autodocs"],
-} satisfies Meta;
+} satisfies Meta<typeof RadixCommand>;
 
 export default meta;
 
-export const Base: StoryObj = {
+type Story = StoryObj<typeof RadixCommand>;
+
+export const Playground: Story = {
+  render: () => (
+    <RadixCommand className="rounded-lg border shadow-md w-full max-w-md">
+      <RadixCommandInput placeholder="Type a command or search..." />
+      <RadixCommandList>
+        <RadixCommandEmpty>No results found.</RadixCommandEmpty>
+        <RadixCommandGroup heading="Suggestions">
+          <RadixCommandItem><Calendar className="mr-2 size-4" /> Calendar</RadixCommandItem>
+          <RadixCommandItem><User className="mr-2 size-4" /> Profile</RadixCommandItem>
+          <RadixCommandItem><CreditCard className="mr-2 size-4" /> Billing</RadixCommandItem>
+        </RadixCommandGroup>
+        <RadixCommandSeparator />
+        <RadixCommandGroup heading="Settings">
+          <RadixCommandItem><Settings className="mr-2 size-4" /> Settings</RadixCommandItem>
+          <RadixCommandItem><Calculator className="mr-2 size-4" /> Calculator</RadixCommandItem>
+        </RadixCommandGroup>
+      </RadixCommandList>
+    </RadixCommand>
+  ),
+};
+
+export const Base: Story = {
   render: () => (
     <BaseCommand className="rounded-lg border shadow-md w-full max-w-md">
       <BaseCommandInput placeholder="Type a command... (Base)" />
@@ -47,7 +71,7 @@ export const Base: StoryObj = {
   ),
 };
 
-export const Radix: StoryObj = {
+export const Radix: Story = {
   render: () => (
     <RadixCommand className="rounded-lg border shadow-md w-full max-w-md">
       <RadixCommandInput placeholder="Type a command... (Radix)" />

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import {
   NavigationMenu as BaseNavigationMenu,
   NavigationMenuList as BaseNavigationMenuList,
@@ -14,12 +14,33 @@ import {
 
 const meta = {
   title: "UI/Navigation Menu",
+  component: RadixNavigationMenu,
   tags: ["autodocs"],
-} satisfies Meta;
+} satisfies Meta<typeof RadixNavigationMenu>;
 
 export default meta;
 
-export const Base: StoryObj = {
+type Story = StoryObj<typeof RadixNavigationMenu>;
+
+export const Playground: Story = {
+  render: () => (
+    <RadixNavigationMenu>
+      <RadixNavigationMenuList>
+        <RadixNavigationMenuItem>
+          <RadixNavigationMenuLink href="#">Home</RadixNavigationMenuLink>
+        </RadixNavigationMenuItem>
+        <RadixNavigationMenuItem>
+          <RadixNavigationMenuLink href="#">About</RadixNavigationMenuLink>
+        </RadixNavigationMenuItem>
+        <RadixNavigationMenuItem>
+          <RadixNavigationMenuLink href="#">Contact</RadixNavigationMenuLink>
+        </RadixNavigationMenuItem>
+      </RadixNavigationMenuList>
+    </RadixNavigationMenu>
+  ),
+};
+
+export const Base: Story = {
   render: () => (
     <BaseNavigationMenu>
       <BaseNavigationMenuList>
@@ -37,7 +58,7 @@ export const Base: StoryObj = {
   ),
 };
 
-export const Radix: StoryObj = {
+export const Radix: Story = {
   render: () => (
     <RadixNavigationMenu>
       <RadixNavigationMenuList>

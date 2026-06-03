@@ -9,6 +9,7 @@ import { CommandMenu } from "@/components/command-menu";
 import { MainNav } from "@/components/main-nav";
 import { MobileNav } from "@/components/mobile-nav";
 import { ThemeToggleButton, useThemeTransition } from "./layout/theme-toggle";
+import { ThemeSwitcher } from "./layout/theme-switcher";
 
 // Custom hook to fetch GitHub stars
 
@@ -54,6 +55,7 @@ export function SiteHeader() {
           </div>
 
           <nav className="flex items-center gap-1">
+            <ThemeSwitcher />
             <ThemeToggleButton
               theme={theme as "light" | "dark"}
               onClick={handleThemeToggle}

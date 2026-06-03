@@ -1,5 +1,7 @@
 import { cva } from "class-variance-authority";
 import styles from "./autocomplete.module.css";
+import { tokens } from '@/lib/utils'
+import { avatarSizes } from '@/registry/default/ui/avatar/tokens'
 
 const AvatarRootVariants = cva(`relative flex shrink-0 ${styles.root}`, {
   variants: {
@@ -13,11 +15,11 @@ const AvatarRootVariants = cva(`relative flex shrink-0 ${styles.root}`, {
       true: "opacity-50 pointer-events-none",
     },
     size: {
-      xs: "sem-size-xs",
-      sm: "sem-size-sm",
-      md: "sem-size-md",
-      lg: "sem-size-lg",
-      xl: "sem-size-xl",
+      xs: tokens(avatarSizes, 'xs'),
+      sm: tokens(avatarSizes, 'sm'),
+      md: tokens(avatarSizes, 'md'),
+      lg: tokens(avatarSizes, 'lg'),
+      xl: tokens(avatarSizes, 'xl'),
     },
   },
   compoundVariants: [],

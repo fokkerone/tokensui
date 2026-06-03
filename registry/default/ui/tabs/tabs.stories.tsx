@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import {
   Tabs as BaseTabs,
   TabsList as BaseTabsList,
@@ -14,12 +14,36 @@ import {
 
 const meta = {
   title: "UI/Tabs",
+  component: RadixTabs,
   tags: ["autodocs"],
-} satisfies Meta;
+  argTypes: {
+    defaultValue: { control: "text" },
+  },
+  args: {
+    defaultValue: "tab1",
+  },
+} satisfies Meta<typeof RadixTabs>;
 
 export default meta;
 
-export const Base: StoryObj = {
+type Story = StoryObj<typeof RadixTabs>;
+
+export const Playground: Story = {
+  render: (args) => (
+    <RadixTabs {...args} className="w-full max-w-md">
+      <RadixTabsList>
+        <RadixTabsTrigger value="tab1">Account</RadixTabsTrigger>
+        <RadixTabsTrigger value="tab2">Password</RadixTabsTrigger>
+        <RadixTabsTrigger value="tab3">Settings</RadixTabsTrigger>
+      </RadixTabsList>
+      <RadixTabsContent value="tab1"><p className="text-sm p-4">Account settings</p></RadixTabsContent>
+      <RadixTabsContent value="tab2"><p className="text-sm p-4">Password settings</p></RadixTabsContent>
+      <RadixTabsContent value="tab3"><p className="text-sm p-4">General settings</p></RadixTabsContent>
+    </RadixTabs>
+  ),
+};
+
+export const Base: Story = {
   render: () => (
     <BaseTabs defaultValue="tab1" className="w-full max-w-md">
       <BaseTabsList>
@@ -34,7 +58,7 @@ export const Base: StoryObj = {
   ),
 };
 
-export const Radix: StoryObj = {
+export const Radix: Story = {
   render: () => (
     <RadixTabs defaultValue="tab1" className="w-full max-w-md">
       <RadixTabsList>
@@ -49,7 +73,7 @@ export const Radix: StoryObj = {
   ),
 };
 
-export const Variants: StoryObj = {
+export const Variants: Story = {
   render: () => (
     <div className="flex flex-col gap-8 w-full max-w-md">
       {(["default", "button", "line"] as const).map((variant) => (

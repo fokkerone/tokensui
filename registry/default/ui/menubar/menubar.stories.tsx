@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import {
   Menubar as BaseMenubar,
   MenubarMenu as BaseMenubarMenu,
@@ -18,12 +18,45 @@ import {
 
 const meta = {
   title: "UI/Menubar",
+  component: RadixMenubar,
   tags: ["autodocs"],
-} satisfies Meta;
+} satisfies Meta<typeof RadixMenubar>;
 
 export default meta;
 
-export const Base: StoryObj = {
+type Story = StoryObj<typeof RadixMenubar>;
+
+export const Playground: Story = {
+  render: () => (
+    <RadixMenubar>
+      <RadixMenubarMenu>
+        <RadixMenubarTrigger>File</RadixMenubarTrigger>
+        <RadixMenubarContent>
+          <RadixMenubarItem>New Tab</RadixMenubarItem>
+          <RadixMenubarItem>New Window</RadixMenubarItem>
+          <RadixMenubarSeparator />
+          <RadixMenubarItem>Print</RadixMenubarItem>
+        </RadixMenubarContent>
+      </RadixMenubarMenu>
+      <RadixMenubarMenu>
+        <RadixMenubarTrigger>Edit</RadixMenubarTrigger>
+        <RadixMenubarContent>
+          <RadixMenubarItem>Undo</RadixMenubarItem>
+          <RadixMenubarItem>Redo</RadixMenubarItem>
+        </RadixMenubarContent>
+      </RadixMenubarMenu>
+      <RadixMenubarMenu>
+        <RadixMenubarTrigger>View</RadixMenubarTrigger>
+        <RadixMenubarContent>
+          <RadixMenubarItem>Zoom In</RadixMenubarItem>
+          <RadixMenubarItem>Zoom Out</RadixMenubarItem>
+        </RadixMenubarContent>
+      </RadixMenubarMenu>
+    </RadixMenubar>
+  ),
+};
+
+export const Base: Story = {
   render: () => (
     <BaseMenubar>
       <BaseMenubarMenu>
@@ -46,7 +79,7 @@ export const Base: StoryObj = {
   ),
 };
 
-export const Radix: StoryObj = {
+export const Radix: Story = {
   render: () => (
     <RadixMenubar>
       <RadixMenubarMenu>

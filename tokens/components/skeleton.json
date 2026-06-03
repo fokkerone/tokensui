@@ -1,0 +1,5 @@
+{
+  "skeleton": {
+    "radius": { "$type": "dimension", "$value": "var(--component-radius-sm)", "$description": "Skeleton block corner radius" }
+  }
+}

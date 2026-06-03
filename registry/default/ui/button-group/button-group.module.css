@@ -1,0 +1,48 @@
+.root {
+  /* Horizontal attached: collapse duplicate borders */
+}
+
+/* Horizontal: inner buttons */
+.root[data-orientation="horizontal"][data-attached="true"] > [data-slot="button"]:not(:first-child):not(:last-child) {
+  border-radius: 0;
+}
+
+.root[data-orientation="horizontal"][data-attached="true"] > [data-slot="button"]:first-child {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.root[data-orientation="horizontal"][data-attached="true"] > [data-slot="button"]:last-child {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.root[data-orientation="horizontal"][data-attached="true"] > [data-slot="button"]:not(:first-child) {
+  margin-inline-start: -1px;
+}
+
+/* Vertical attached */
+.root[data-orientation="vertical"][data-attached="true"] > [data-slot="button"]:not(:first-child):not(:last-child) {
+  border-radius: 0;
+}
+
+.root[data-orientation="vertical"][data-attached="true"] > [data-slot="button"]:first-child {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.root[data-orientation="vertical"][data-attached="true"] > [data-slot="button"]:last-child {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+
+.root[data-orientation="vertical"][data-attached="true"] > [data-slot="button"]:not(:first-child) {
+  margin-block-start: -1px;
+}
+
+/* Z-index fix: active button border shows on top */
+.root[data-attached="true"] > [data-slot="button"]:hover,
+.root[data-attached="true"] > [data-slot="button"]:focus-visible {
+  position: relative;
+  z-index: 1;
+}

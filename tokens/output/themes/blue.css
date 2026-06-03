@@ -1,0 +1,41 @@
+/* ── Blue Theme — sharp · minimal · precise ─────────────────────────────────
+   Colors: blue primary
+   Shape:  radius 0.25rem (very sharp), compact padding, standard heights
+   ────────────────────────────────────────────────────────────────────────── */
+
+[data-theme='blue'] {
+  /* Color */
+  --primary: oklch(0.546 0.245 262.881);
+  --primary-foreground: oklch(0.985 0 0);
+  --ring: oklch(0.546 0.245 262.881);
+  --sidebar-primary: oklch(0.546 0.245 262.881);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-ring: oklch(0.546 0.245 262.881);
+
+  /* Shape — sharp corners */
+  --radius: 0.25rem;
+
+  /* Size — tighter horizontal padding */
+  --component-px-2xs: calc(var(--spacing) * 1);
+  --component-px-xs:  calc(var(--spacing) * 1.5);
+  --component-px-sm:  calc(var(--spacing) * 2.5);
+  --component-px-md:  calc(var(--spacing) * 3);
+  --component-px-lg:  calc(var(--spacing) * 4);
+  --component-px-xl:  calc(var(--spacing) * 5);
+
+  /* Gap — tighter internal spacing */
+  --component-gap-xs: calc(var(--spacing) * 0.75);
+  --component-gap-sm: calc(var(--spacing) * 1);
+  --component-gap-md: calc(var(--spacing) * 1.5);
+  --component-gap-lg: calc(var(--spacing) * 2);
+  --component-gap-xl: calc(var(--spacing) * 3);
+}
+
+[data-theme='blue'].dark {
+  --primary: oklch(0.623 0.214 259.815);
+  --primary-foreground: oklch(0.985 0 0);
+  --ring: oklch(0.623 0.214 259.815);
+  --sidebar-primary: oklch(0.623 0.214 259.815);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-ring: oklch(0.623 0.214 259.815);
+}

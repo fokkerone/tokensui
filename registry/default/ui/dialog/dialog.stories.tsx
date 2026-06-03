@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Button } from "../button/base";
 import {
   Dialog as BaseDialog,
@@ -21,13 +21,37 @@ import {
 
 const meta = {
   title: "UI/Dialog",
+  component: RadixDialog,
   tags: ["autodocs"],
   parameters: { layout: "centered" },
-} satisfies Meta;
+} satisfies Meta<typeof RadixDialog>;
 
 export default meta;
 
-export const Base: StoryObj = {
+type Story = StoryObj<typeof RadixDialog>;
+
+export const Playground: Story = {
+  render: () => (
+    <RadixDialog>
+      <RadixDialogTrigger asChild>
+        <Button>Open Dialog</Button>
+      </RadixDialogTrigger>
+      <RadixDialogContent>
+        <RadixDialogHeader>
+          <RadixDialogTitle>Dialog Title</RadixDialogTitle>
+          <RadixDialogDescription>This dialog is built with Radix UI primitives.</RadixDialogDescription>
+        </RadixDialogHeader>
+        <p className="text-sm text-muted-foreground">Dialog content goes here.</p>
+        <RadixDialogFooter>
+          <Button variant="outline">Cancel</Button>
+          <Button>Confirm</Button>
+        </RadixDialogFooter>
+      </RadixDialogContent>
+    </RadixDialog>
+  ),
+};
+
+export const Base: Story = {
   render: () => (
     <BaseDialog>
       <BaseDialogTrigger render={<Button>Open Base Dialog</Button>} />
@@ -46,7 +70,7 @@ export const Base: StoryObj = {
   ),
 };
 
-export const Radix: StoryObj = {
+export const Radix: Story = {
   render: () => (
     <RadixDialog>
       <RadixDialogTrigger asChild>

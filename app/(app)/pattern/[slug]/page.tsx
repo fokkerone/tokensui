@@ -102,7 +102,7 @@ export default async function PatternDetailPage({ params }: PageProps) {
         {comp.tags && comp.tags.length > 0 && (
           <div className="flex items-center gap-1.5 flex-wrap">
             {comp.tags.map((tag) => (
-              <Badge key={tag} variant="outline" className="text-xs">
+              <Badge key={tag} variant="secondary" appearance="outline" className="text-xs">
                 {tag}
               </Badge>
             ))}

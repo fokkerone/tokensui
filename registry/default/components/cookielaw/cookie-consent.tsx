@@ -117,7 +117,7 @@ export function CookieConsent({
               onClick={accept}
               variant="default"
               className="w-full"
-              rounded="md"
+              
             >
               Accept
             </Button>
@@ -125,7 +125,7 @@ export function CookieConsent({
               onClick={decline}
               variant="outline"
               className="w-full"
-              rounded="md"
+              
             >
               Decline
             </Button>

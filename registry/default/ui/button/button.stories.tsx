@@ -1,6 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Button as BaseButton } from "./base";
 import { Button as RadixButton } from "./radix";
+
+import { Activity, Mail, Tag } from "lucide-react";
 
 const meta = {
   title: "UI/Button",
@@ -35,10 +37,12 @@ const meta = {
         "icon-xl",
       ],
     },
-    rounded: {
+
+    shape: {
       control: "select",
-      options: ["xl", "md", "none"],
+      options: ["squared", "rounded", "round"],
     },
+
     disabled: { control: "boolean" },
   },
   args: {
@@ -50,6 +54,23 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {
+  render: (args) => {
+    const { className, ...radixArgs } = args;
+    return (
+      <div className="flex flex-wrap items-center gap-0.5">
+        <BaseButton {...args} />
+        <RadixButton {...radixArgs} />
+
+        <BaseButton {...args} data-icon="inline-end">
+          {args.children} <Activity />
+        </BaseButton>
+        <RadixButton {...radixArgs} />
+      </div>
+    );
+  },
+};
 
 export const Base: Story = {};
 
@@ -96,18 +117,28 @@ export const AllVariants: Story = {
 };
 
 export const AllSizes: Story = {
-  render: () => (
+  render: (args) => (
     <div className="space-y-6">
       <div>
         <p className="text-sm font-medium text-muted-foreground mb-2">
           Base UI
         </p>
         <div className="flex flex-wrap items-center gap-3">
-          <BaseButton size="xs">Extra Small</BaseButton>
-          <BaseButton size="sm">Small</BaseButton>
-          <BaseButton size="md">Medium</BaseButton>
-          <BaseButton size="lg">Large</BaseButton>
-          <BaseButton size="xl">Extra Large</BaseButton>
+          <BaseButton {...args} size="xs">
+            Extra Small
+          </BaseButton>
+          <BaseButton {...args} size="sm">
+            Small
+          </BaseButton>
+          <BaseButton {...args} size="md">
+            Medium
+          </BaseButton>
+          <BaseButton {...args} size="lg">
+            Large
+          </BaseButton>
+          <BaseButton {...args} size="xl">
+            Extra Large
+          </BaseButton>
         </div>
       </div>
       <div>

@@ -1,0 +1,9 @@
+{
+  "dialog": {
+    "px": { "$type": "dimension", "$value": "var(--component-px-xl)", "$description": "22px" },
+    "py": { "$type": "dimension", "$value": "var(--component-px-xl)" },
+    "gap": { "$type": "dimension", "$value": "var(--component-gap-lg)", "$description": "12px — section gap" },
+    "radius": { "$type": "dimension", "$value": "var(--component-radius-lg)" },
+    "max-width": { "$type": "dimension", "$value": "32rem", "$description": "512px — sm breakpoint" }
+  }
+}

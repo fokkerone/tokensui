@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Button } from "../button/base";
 import {
   Sheet as BaseSheet,
@@ -19,13 +19,33 @@ import {
 
 const meta = {
   title: "UI/Sheet",
+  component: RadixSheet,
   tags: ["autodocs"],
   parameters: { layout: "centered" },
-} satisfies Meta;
+} satisfies Meta<typeof RadixSheet>;
 
 export default meta;
 
-export const Base: StoryObj = {
+type Story = StoryObj<typeof RadixSheet>;
+
+export const Playground: Story = {
+  render: () => (
+    <RadixSheet>
+      <RadixSheetTrigger asChild>
+        <Button variant="outline">Open Sheet</Button>
+      </RadixSheetTrigger>
+      <RadixSheetContent side="right">
+        <RadixSheetHeader>
+          <RadixSheetTitle>Sheet Title</RadixSheetTitle>
+          <RadixSheetDescription>Sheet content slides in from the right.</RadixSheetDescription>
+        </RadixSheetHeader>
+        <p className="text-sm text-muted-foreground p-4">Sheet content here.</p>
+      </RadixSheetContent>
+    </RadixSheet>
+  ),
+};
+
+export const Base: Story = {
   render: () => (
     <BaseSheet>
       <BaseSheetTrigger render={<Button variant="outline">Open Base Sheet</Button>} />
@@ -40,7 +60,7 @@ export const Base: StoryObj = {
   ),
 };
 
-export const Radix: StoryObj = {
+export const Radix: Story = {
   render: () => (
     <RadixSheet>
       <RadixSheetTrigger asChild>

@@ -161,6 +161,10 @@ export default function RootLayout({ children }: RootLayoutProps) {
               if (isDark) {
                 document.querySelector('meta[name="theme-color"]').setAttribute('content', '${META_THEME_COLORS.dark}')
               }
+              var colorTheme = localStorage.getItem('color-theme');
+              if (colorTheme && colorTheme !== 'default') {
+                d.setAttribute('data-theme', colorTheme);
+              }
             } catch (_) {}
           `,
           }}

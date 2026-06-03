@@ -1,0 +1,15 @@
+{
+  "checkbox": {
+    "size": {
+      "sm": { "$type": "dimension", "$value": "calc(var(--spacing) * 4)",   "$description": "1rem   — 16px" },
+      "md": { "$type": "dimension", "$value": "calc(var(--spacing) * 4.5)", "$description": "1.125rem — 18px — shadcn default" },
+      "lg": { "$type": "dimension", "$value": "calc(var(--spacing) * 5)",   "$description": "1.25rem — 20px" }
+    },
+    "icon-size": {
+      "sm": { "$type": "dimension", "$value": "calc(var(--spacing) * 3)",   "$description": "0.75rem — 12px" },
+      "md": { "$type": "dimension", "$value": "calc(var(--spacing) * 3.5)", "$description": "0.875rem — 14px" },
+      "lg": { "$type": "dimension", "$value": "calc(var(--spacing) * 4)",   "$description": "1rem — 16px" }
+    },
+    "radius": { "$type": "dimension", "$value": "var(--component-radius-xs)", "$description": "var(--radius-sm)" }
+  }
+}

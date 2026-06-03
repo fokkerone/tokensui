@@ -1,0 +1,24 @@
+{
+  "accordion": {
+    "px": {
+      "$type": "dimension",
+      "$value": "var(--component-px-lg)",
+      "$description": "Horizontal padding for outline/solid variants"
+    },
+    "py": {
+      "$type": "dimension",
+      "$value": "1rem",
+      "$description": "Vertical padding for trigger (top/bottom)"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "var(--component-gap-md)",
+      "$description": "Gap between trigger and icon"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "var(--component-radius-md)",
+      "$description": "Outline/solid item border radius"
+    }
+  }
+}

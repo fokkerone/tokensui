@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import {
   Carousel as BaseCarousel,
   CarouselContent as BaseCarouselContent,
@@ -16,15 +16,34 @@ import {
 
 const meta = {
   title: "UI/Carousel",
+  component: RadixCarousel,
   tags: ["autodocs"],
   parameters: { layout: "centered" },
-} satisfies Meta;
+} satisfies Meta<typeof RadixCarousel>;
 
 export default meta;
 
+type Story = StoryObj<typeof RadixCarousel>;
+
 const slides = [1, 2, 3, 4, 5];
 
-export const Base: StoryObj = {
+export const Playground: Story = {
+  render: () => (
+    <RadixCarousel className="w-full max-w-xs">
+      <RadixCarouselContent>
+        {slides.map((n) => (
+          <RadixCarouselItem key={n}>
+            <div className="flex aspect-square items-center justify-center rounded-md border bg-muted text-2xl font-semibold">{n}</div>
+          </RadixCarouselItem>
+        ))}
+      </RadixCarouselContent>
+      <RadixCarouselPrevious />
+      <RadixCarouselNext />
+    </RadixCarousel>
+  ),
+};
+
+export const Base: Story = {
   render: () => (
     <BaseCarousel className="w-full max-w-xs">
       <BaseCarouselContent>
@@ -40,7 +59,7 @@ export const Base: StoryObj = {
   ),
 };
 
-export const Radix: StoryObj = {
+export const Radix: Story = {
   render: () => (
     <RadixCarousel className="w-full max-w-xs">
       <RadixCarouselContent>

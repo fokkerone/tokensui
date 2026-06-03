@@ -1,17 +1,21 @@
-import * as React from 'react';
-import { cn } from '@/registry/default/lib/utils';
-import { mergeProps } from '@base-ui/react/merge-props';
-import { useRender } from '@base-ui/react/use-render';
-import type { VariantProps } from 'class-variance-authority';
-import { badgeButtonVariants, badgeVariants } from './variants';
+import * as React from "react";
+import { cn } from "@/registry/default/lib/utils";
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
+import type { VariantProps } from "class-variance-authority";
+import { badgeButtonVariants, badgeVariants } from "./variants";
 
-export interface BadgeProps extends useRender.ComponentProps<'span'>, VariantProps<typeof badgeVariants> {
+export interface BadgeProps
+  extends useRender.ComponentProps<"span">, VariantProps<typeof badgeVariants> {
   asChild?: boolean;
   dotClassName?: string;
-  disabled?: boolean;
+  disabled?: boolean | null;
 }
 
-export interface BadgeButtonProps extends useRender.ComponentProps<'button'>, VariantProps<typeof badgeButtonVariants> {
+export interface BadgeButtonProps
+  extends
+    useRender.ComponentProps<"button">,
+    VariantProps<typeof badgeButtonVariants> {
   asChild?: boolean;
 }
 
@@ -30,14 +34,20 @@ function Badge({
   ...props
 }: BadgeProps) {
   const defaultProps = {
-    className: cn(badgeVariants({ variant, size, appearance, shape, disabled }), className),
-    'data-slot': 'badge',
+    className: cn(
+      badgeVariants({ variant, size, appearance, shape, disabled }),
+      className,
+    ),
+    "data-slot": "badge",
   };
 
   // Determine render element based on asChild prop
   const renderElement =
     asChild && React.isValidElement(children)
-      ? (children as React.ReactElement<Record<string, unknown>, string | React.JSXElementConstructor<unknown>>)
+      ? (children as React.ReactElement<
+          Record<string, unknown>,
+          string | React.JSXElementConstructor<unknown>
+        >)
       : render || <span />;
 
   // When using asChild, children becomes the element props, otherwise use children normally
@@ -54,17 +64,28 @@ function Badge({
   return element;
 }
 
-function BadgeButton({ render, asChild = false, children, className, variant, size, ...props }: BadgeButtonProps) {
+function BadgeButton({
+  render,
+  asChild = false,
+  children,
+  className,
+  variant,
+  size,
+  ...props
+}: BadgeButtonProps) {
   const defaultProps = {
     className: cn(badgeButtonVariants({ variant, size, className })),
-    role: 'button' as const,
-    'data-slot': 'badge-button',
+    role: "button" as const,
+    "data-slot": "badge-button",
   };
 
   // Determine render element based on asChild prop
   const renderElement =
     asChild && React.isValidElement(children)
-      ? (children as React.ReactElement<Record<string, unknown>, string | React.JSXElementConstructor<unknown>>)
+      ? (children as React.ReactElement<
+          Record<string, unknown>,
+          string | React.JSXElementConstructor<unknown>
+        >)
       : render || <button />;
 
   // When using asChild, children becomes the element props, otherwise use children normally
@@ -85,7 +106,10 @@ function BadgeDot({ className, ...props }: BadgeDotProps) {
   return (
     <span
       data-slot="badge-dot"
-      className={cn('size-1.5 rounded-full bg-[currentColor] opacity-75', className)}
+      className={cn(
+        "size-1.5 rounded-full bg-[currentColor] opacity-75",
+        className,
+      )}
       {...props}
     />
   );

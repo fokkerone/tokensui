@@ -1,0 +1,39 @@
+{
+  "brand": {
+    "primary": {
+      "$type": "color",
+      "$value": "oklch(68.02% 0.09992 165.947)",
+      "$description": "Primary brand colour (light mode)"
+    },
+    "primary-dark": {
+      "$type": "color",
+      "$value": "oklch(91.67% 0.1329 160.61)",
+      "$description": "Primary brand colour (dark mode)"
+    },
+    "primary-foreground": {
+      "$type": "color",
+      "$value": "oklch(98% 0.02 166)",
+      "$description": "Text on primary brand colour (light mode)"
+    },
+    "primary-foreground-dark": {
+      "$type": "color",
+      "$value": "oklch(37.1% 0 0)",
+      "$description": "Text on primary brand colour (dark mode)"
+    }
+  },
+  "font": {
+    "sans": {
+      "$type": "fontFamily",
+      "$value": "'Inter Variable', sans-serif",
+      "$description": "Primary sans-serif font — goes into @theme inline as --font-sans"
+    },
+    "serif": {
+      "$type": "fontFamily",
+      "$value": "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif"
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace"
+    }
+  }
+}

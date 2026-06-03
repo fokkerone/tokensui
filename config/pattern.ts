@@ -71,6 +71,16 @@ export const patternConfig: PatternConfig = {
       tags: ["Action"],
     },
     {
+      slug: "button-group",
+      title: "Button Group",
+      description:
+        "Button group patterns: attached, spaced, vertical, icon combos, pagination, and segmented controls.",
+      cache: { base: ["button-group"], radix: ["button-group-radix"] },
+      published: true,
+      new: true,
+      tags: ["Action"],
+    },
+    {
       slug: "card",
       title: "Card",
       description:
