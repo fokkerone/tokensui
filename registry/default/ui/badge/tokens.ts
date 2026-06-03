@@ -8,7 +8,7 @@
  * Usage pattern in variants.ts:
  *   - Size tokens  → arbitrary Tailwind values: h-(--badge-height-sm)
  *   - Colour slots → set via inline CSS var overrides: [--badge-bg:var(--color-primary)]
- *   - Appearance   → consume the colour slots: bg-[--badge-bg] text-[--badge-text]
+ *   - Appearance   → consume the colour slots: bg-(--badge-bg) text-(--badge-text)
  *
  * To add a new size or slot, add it to tokens/components/badge.json,
  * rebuild tokens, then reference the new var name here.
@@ -65,37 +65,37 @@ export const badgeSizes = {
 
 // ── Colour slot setters for CVA ───────────────────────────────────────────────
 // Sets --badge-bg and --badge-text CSS vars for the current variant.
-// Appearance classes then consume them (bg-[--badge-bg], text-[--badge-text]).
+// Appearance classes then consume them (bg-(--badge-bg), text-(--badge-text)).
 
 export const badgeColors = {
   primary: {
     bg:   `[--badge-bg:var(--color-primary)]`,
     text: `[--badge-text:var(--color-primary-foreground)]`,
-    ring: `focus:ring-[--badge-bg]/50`,
+    ring: `focus:ring-(--badge-bg)/50`,
   },
   secondary: {
     bg:   `[--badge-bg:var(--color-secondary)]`,
     text: `[--badge-text:var(--color-secondary-foreground)]`,
-    ring: `focus:ring-[--badge-bg]/50`,
+    ring: `focus:ring-(--badge-bg)/50`,
   },
   success: {
     bg:   `[--badge-bg:var(--color-success)]`,
     text: `[--badge-text:var(--color-success-foreground)]`,
-    ring: `focus:ring-[--badge-bg]/50`,
+    ring: `focus:ring-(--badge-bg)/50`,
   },
   warning: {
     bg:   `[--badge-bg:var(--color-warning)]`,
     text: `[--badge-text:var(--color-warning-foreground)]`,
-    ring: `focus:ring-[--badge-bg]/50`,
+    ring: `focus:ring-(--badge-bg)/50`,
   },
   info: {
     bg:   `[--badge-bg:var(--color-info)]`,
     text: `[--badge-text:var(--color-info-foreground)]`,
-    ring: `focus:ring-[--badge-bg]/50`,
+    ring: `focus:ring-(--badge-bg)/50`,
   },
   destructive: {
     bg:   `[--badge-bg:var(--color-destructive)]`,
     text: `[--badge-text:var(--color-destructive-foreground)]`,
-    ring: `focus:ring-[--badge-bg]/80`,
+    ring: `focus:ring-(--badge-bg)/80`,
   },
 } satisfies Record<string, Record<string, string>>

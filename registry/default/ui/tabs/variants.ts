@@ -24,10 +24,10 @@ export const tabsListVariants = cva('flex items-center shrink-0', {
   },
   compoundVariants: [
     // Default variant — add container padding
-    { variant: 'default', size: 'xs', className: 'p-[--tabs-list-p-xs]' },
-    { variant: 'default', size: 'sm', className: 'p-[--tabs-list-p-sm]' },
-    { variant: 'default', size: 'md', className: 'p-[--tabs-list-p-md]' },
-    { variant: 'default', size: 'lg', className: 'p-[--tabs-list-p-lg]' },
+    { variant: 'default', size: 'xs', className: 'p-(--tabs-list-p-xs)' },
+    { variant: 'default', size: 'sm', className: 'p-(--tabs-list-p-sm)' },
+    { variant: 'default', size: 'md', className: 'p-(--tabs-list-p-md)' },
+    { variant: 'default', size: 'lg', className: 'p-(--tabs-list-p-lg)' },
     // Rounded container
     { variant: 'default', shape: 'default', size: 'xs', className: 'rounded-(--tabs-radius)' },
     { variant: 'default', shape: 'default', size: 'sm', className: 'rounded-(--tabs-radius)' },
