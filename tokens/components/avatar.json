@@ -1,16 +1,16 @@
 {
   "avatar": {
     "size": {
-      "xs": { "$type": "dimension", "$value": "1.5rem",  "$description": "24px — 6×spacing" },
-      "sm": { "$type": "dimension", "$value": "2rem",    "$description": "32px — 8×spacing" },
-      "md": { "$type": "dimension", "$value": "2.5rem",  "$description": "40px — 10×spacing" },
-      "lg": { "$type": "dimension", "$value": "3rem",    "$description": "48px — 12×spacing" },
-      "xl": { "$type": "dimension", "$value": "4.5rem",  "$description": "72px — 18×spacing" }
+      "xs": { "$type": "dimension", "$value": "calc(var(--spacing) * 6)",  "$description": "1.5rem  — 24px" },
+      "sm": { "$type": "dimension", "$value": "calc(var(--spacing) * 8)",  "$description": "2rem    — 32px" },
+      "md": { "$type": "dimension", "$value": "calc(var(--spacing) * 10)", "$description": "2.5rem  — 40px" },
+      "lg": { "$type": "dimension", "$value": "calc(var(--spacing) * 12)", "$description": "3rem    — 48px" },
+      "xl": { "$type": "dimension", "$value": "calc(var(--spacing) * 18)", "$description": "4.5rem  — 72px" }
     },
     "radius": {
       "circle":  { "$type": "dimension", "$value": "9999px" },
       "square":  { "$type": "dimension", "$value": "0px" },
-      "rounded": { "$type": "dimension", "$value": "var(--component-radius-md)" }
+      "rounded": { "$type": "dimension", "$value": "var(--component-radius-sm)" }
     }
   }
 }

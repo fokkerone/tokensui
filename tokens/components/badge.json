@@ -1,105 +1,35 @@
 {
   "badge": {
     "height": {
-      "$description": "Badge height per size",
-      "sm": {
-        "$type": "dimension",
-        "$value": "var(--component-height-xs)",
-        "$description": "1.625rem"
-      },
-      "md": {
-        "$type": "dimension",
-        "$value": "var(--component-height-sm)",
-        "$description": "1.875rem"
-      },
-      "lg": {
-        "$type": "dimension",
-        "$value": "var(--component-height-md)",
-        "$description": "2.25rem"
-      }
+      "sm": { "$type": "dimension", "$value": "var(--component-height-xs)", "$description": "1.5rem — h-6" },
+      "md": { "$type": "dimension", "$value": "var(--component-height-sm)", "$description": "2rem — h-8" },
+      "lg": { "$type": "dimension", "$value": "var(--component-height-md)", "$description": "2.25rem — h-9" }
     },
-    "radius": {
-      "$type": "dimension",
-      "$value": "var(--component-radius-md)",
-      "$description": "Default badge radius — references component scale"
-    },
+    "radius": { "$type": "dimension", "$value": "var(--component-radius-sm)", "$description": "calc(var(--radius) - 2px)" },
     "px": {
-      "$description": "Horizontal padding per size",
-      "sm": {
-        "$type": "dimension",
-        "$value": "var(--component-px-xs)"
-      },
-      "md": {
-        "$type": "dimension",
-        "$value": "var(--component-px-sm)"
-      },
-      "lg": {
-        "$type": "dimension",
-        "$value": "var(--component-px-md)"
-      }
+      "sm": { "$type": "dimension", "$value": "var(--component-px-xs)", "$description": "0.5rem — px-2" },
+      "md": { "$type": "dimension", "$value": "var(--component-px-sm)", "$description": "0.75rem — px-3" },
+      "lg": { "$type": "dimension", "$value": "var(--component-px-md)", "$description": "1rem — px-4" }
     },
     "gap": {
-      "$description": "Gap between icon and label",
-      "sm": {
-        "$type": "dimension",
-        "$value": "var(--component-gap-xs)"
-      },
-      "md": {
-        "$type": "dimension",
-        "$value": "var(--component-gap-xs)"
-      },
-      "lg": {
-        "$type": "dimension",
-        "$value": "var(--component-gap-sm)"
-      }
+      "sm": { "$type": "dimension", "$value": "var(--component-gap-xs)" },
+      "md": { "$type": "dimension", "$value": "var(--component-gap-xs)" },
+      "lg": { "$type": "dimension", "$value": "var(--component-gap-sm)" }
     },
     "text": {
-      "$description": "Font size per size",
-      "sm": {
-        "$type": "dimension",
-        "$value": "var(--component-text-xs)"
-      },
-      "md": {
-        "$type": "dimension",
-        "$value": "var(--component-text-sm)"
-      },
-      "lg": {
-        "$type": "dimension",
-        "$value": "var(--component-text-sm)"
-      }
+      "sm": { "$type": "dimension", "$value": "var(--component-text-2xs)", "$description": "0.625rem — 10px" },
+      "md": { "$type": "dimension", "$value": "var(--component-text-sm)",  "$description": "0.75rem — text-xs" },
+      "lg": { "$type": "dimension", "$value": "var(--component-text-md)",  "$description": "0.875rem — text-sm" }
     },
     "icon": {
-      "$description": "SVG icon size per badge size",
-      "sm": {
-        "$type": "dimension",
-        "$value": "0.75rem",
-        "$description": "12px"
-      },
-      "md": {
-        "$type": "dimension",
-        "$value": "0.875rem",
-        "$description": "14px"
-      },
-      "lg": {
-        "$type": "dimension",
-        "$value": "0.875rem",
-        "$description": "14px"
-      }
+      "sm": { "$type": "dimension", "$value": "calc(var(--spacing) * 3)",   "$description": "0.75rem — 12px" },
+      "md": { "$type": "dimension", "$value": "calc(var(--spacing) * 3.5)", "$description": "0.875rem — 14px" },
+      "lg": { "$type": "dimension", "$value": "calc(var(--spacing) * 3.5)", "$description": "0.875rem — 14px" }
     },
     "min-width": {
-      "$description": "Minimum width (for pill/dot badges)",
-      "sm": {
-        "$type": "dimension",
-        "$value": "1.25rem"
-      },
-      "md": {
-        "$type": "dimension",
-        "$value": "1.5rem"
-      },
-      "lg": {
-        "$type": "dimension",
-        "$value": "1.75rem"
-      }
+      "sm": { "$type": "dimension", "$value": "calc(var(--spacing) * 5)",   "$description": "1.25rem" },
+      "md": { "$type": "dimension", "$value": "calc(var(--spacing) * 6)",   "$description": "1.5rem" },
+      "lg": { "$type": "dimension", "$value": "calc(var(--spacing) * 7)",   "$description": "1.75rem" }
     }
   }
 }

@@ -1,237 +1,68 @@
 {
   "component": {
     "height": {
-      "$description": "Interactive element heights (buttons, inputs, badges, selects, …)",
-      "2xs": {
-        "$type": "dimension",
-        "$value": "1.25rem",
-        "$description": "5 × 0.25rem — dot, indicator"
-      },
-      "xs": {
-        "$type": "dimension",
-        "$value": "1.625rem",
-        "$description": "6.5 × 0.25rem — tiny badge/tag"
-      },
-      "sm": {
-        "$type": "dimension",
-        "$value": "1.875rem",
-        "$description": "7.5 × 0.25rem — small button/input"
-      },
-      "md": {
-        "$type": "dimension",
-        "$value": "2.25rem",
-        "$description": "9 × 0.25rem — default button/input"
-      },
-      "lg": {
-        "$type": "dimension",
-        "$value": "2.75rem",
-        "$description": "11 × 0.25rem — large button/input"
-      },
-      "xl": {
-        "$type": "dimension",
-        "$value": "3rem",
-        "$description": "12 × 0.25rem — extra large"
-      },
-      "2xl": {
-        "$type": "dimension",
-        "$value": "3.25rem",
-        "$description": "13 × 0.25rem — xxl"
-      }
+      "$description": "Interactive element heights — shadows Tailwind spacing scale. Change --spacing to retheme all.",
+      "2xs": { "$type": "dimension", "$value": "calc(var(--spacing) * 5)",  "$description": "1.25rem — dot, indicator" },
+      "xs":  { "$type": "dimension", "$value": "calc(var(--spacing) * 6)",  "$description": "1.5rem  — tiny badge/tag" },
+      "sm":  { "$type": "dimension", "$value": "calc(var(--spacing) * 8)",  "$description": "2rem    — shadcn h-8 (button sm)" },
+      "md":  { "$type": "dimension", "$value": "calc(var(--spacing) * 9)",  "$description": "2.25rem — shadcn h-9 (button/input default)" },
+      "lg":  { "$type": "dimension", "$value": "calc(var(--spacing) * 10)", "$description": "2.5rem  — shadcn h-10 (button lg)" },
+      "xl":  { "$type": "dimension", "$value": "calc(var(--spacing) * 11)", "$description": "2.75rem — extra large" },
+      "2xl": { "$type": "dimension", "$value": "calc(var(--spacing) * 12)", "$description": "3rem    — xxl" }
     },
     "radius": {
-      "$description": "Component border radii — relative to --radius base token",
-      "xs": {
-        "$type": "dimension",
-        "$value": "calc(var(--radius) * 0.5)",
-        "$description": "Subtle rounding"
-      },
-      "sm": {
-        "$type": "dimension",
-        "$value": "calc(var(--radius) * 0.75)"
-      },
-      "md": {
-        "$type": "dimension",
-        "$value": "calc(var(--radius) * 1.25)",
-        "$description": "Default component radius"
-      },
-      "lg": {
-        "$type": "dimension",
-        "$value": "calc(var(--radius) * 1.5)"
-      },
-      "xl": {
-        "$type": "dimension",
-        "$value": "calc(var(--radius) * 2)"
-      },
-      "full": {
-        "$type": "dimension",
-        "$value": "22rem",
-        "$description": "Pill / capsule shape"
-      }
+      "$description": "Component radii — uplink to --radius-* alias vars which calc from --radius base.",
+      "xs":   { "$type": "dimension", "$value": "var(--radius-sm)",  "$description": "calc(var(--radius) - 4px) — tight rounding" },
+      "sm":   { "$type": "dimension", "$value": "var(--radius-md)",  "$description": "calc(var(--radius) - 2px)" },
+      "md":   { "$type": "dimension", "$value": "var(--radius-lg)",  "$description": "var(--radius) — base = 0.625rem" },
+      "lg":   { "$type": "dimension", "$value": "var(--radius-xl)",  "$description": "calc(var(--radius) + 4px)" },
+      "xl":   { "$type": "dimension", "$value": "var(--radius-2xl)", "$description": "calc(var(--radius) + 8px)" },
+      "full": { "$type": "dimension", "$value": "9999px",             "$description": "Pill / capsule" }
     },
     "px": {
-      "$description": "Horizontal (inline) padding inside components",
-      "2xs": {
-        "$type": "dimension",
-        "$value": "0.1875rem",
-        "$description": "0.75 × 0.25rem"
-      },
-      "xs": {
-        "$type": "dimension",
-        "$value": "0.25rem",
-        "$description": "1 × 0.25rem"
-      },
-      "sm": {
-        "$type": "dimension",
-        "$value": "0.5rem",
-        "$description": "2 × 0.25rem"
-      },
-      "md": {
-        "$type": "dimension",
-        "$value": "0.75rem",
-        "$description": "3 × 0.25rem — default"
-      },
-      "lg": {
-        "$type": "dimension",
-        "$value": "1rem",
-        "$description": "4 × 0.25rem"
-      },
-      "xl": {
-        "$type": "dimension",
-        "$value": "1.375rem",
-        "$description": "5.5 × 0.25rem"
-      },
-      "2xl": {
-        "$type": "dimension",
-        "$value": "1.5rem",
-        "$description": "6 × 0.25rem"
-      }
+      "$description": "Horizontal (inline) padding — shadows Tailwind spacing scale.",
+      "2xs": { "$type": "dimension", "$value": "calc(var(--spacing) * 1.5)", "$description": "0.375rem — icon-button inset" },
+      "xs":  { "$type": "dimension", "$value": "calc(var(--spacing) * 2)",   "$description": "0.5rem   — compact" },
+      "sm":  { "$type": "dimension", "$value": "calc(var(--spacing) * 3)",   "$description": "0.75rem  — shadcn px-3 (button sm)" },
+      "md":  { "$type": "dimension", "$value": "calc(var(--spacing) * 4)",   "$description": "1rem     — shadcn px-4 (button default)" },
+      "lg":  { "$type": "dimension", "$value": "calc(var(--spacing) * 5)",   "$description": "1.25rem  — wider" },
+      "xl":  { "$type": "dimension", "$value": "calc(var(--spacing) * 6)",   "$description": "1.5rem   — shadcn px-6 (button lg)" },
+      "2xl": { "$type": "dimension", "$value": "calc(var(--spacing) * 8)",   "$description": "2rem     — extra wide" }
     },
     "gap": {
-      "$description": "Internal gap between elements within a component (icon + label, etc.)",
-      "xs": {
-        "$type": "dimension",
-        "$value": "0.25rem",
-        "$description": "1 × 0.25rem"
-      },
-      "sm": {
-        "$type": "dimension",
-        "$value": "0.375rem",
-        "$description": "1.5 × 0.25rem"
-      },
-      "md": {
-        "$type": "dimension",
-        "$value": "0.5rem",
-        "$description": "2 × 0.25rem — default"
-      },
-      "lg": {
-        "$type": "dimension",
-        "$value": "0.75rem",
-        "$description": "3 × 0.25rem"
-      },
-      "xl": {
-        "$type": "dimension",
-        "$value": "1rem",
-        "$description": "4 × 0.25rem"
-      }
+      "$description": "Internal element gap — shadows Tailwind spacing scale.",
+      "xs": { "$type": "dimension", "$value": "calc(var(--spacing) * 1)",   "$description": "0.25rem — tightest" },
+      "sm": { "$type": "dimension", "$value": "calc(var(--spacing) * 1.5)", "$description": "0.375rem" },
+      "md": { "$type": "dimension", "$value": "calc(var(--spacing) * 2)",   "$description": "0.5rem  — default icon+label gap" },
+      "lg": { "$type": "dimension", "$value": "calc(var(--spacing) * 3)",   "$description": "0.75rem" },
+      "xl": { "$type": "dimension", "$value": "calc(var(--spacing) * 4)",   "$description": "1rem" }
     },
     "text": {
-      "$description": "Font sizes for UI components (not body copy)",
-      "2xs": {
-        "$type": "dimension",
-        "$value": "0.5625rem",
-        "$description": "9px"
-      },
-      "xs": {
-        "$type": "dimension",
-        "$value": "0.625rem",
-        "$description": "10px"
-      },
-      "sm": {
-        "$type": "dimension",
-        "$value": "0.75rem",
-        "$description": "12px"
-      },
-      "md": {
-        "$type": "dimension",
-        "$value": "0.825rem",
-        "$description": "13.2px — slightly smaller than base"
-      },
-      "lg": {
-        "$type": "dimension",
-        "$value": "1rem",
-        "$description": "16px"
-      },
-      "xl": {
-        "$type": "dimension",
-        "$value": "1.125rem",
-        "$description": "18px"
-      }
+      "$description": "Font sizes — uplink to Tailwind --text-* alias vars.",
+      "2xs": { "$type": "dimension", "$value": "calc(var(--spacing) * 2.5)",  "$description": "0.625rem — 10px" },
+      "xs":  { "$type": "dimension", "$value": "calc(var(--spacing) * 2.75)", "$description": "0.6875rem — 11px" },
+      "sm":  { "$type": "dimension", "$value": "var(--text-xs)",              "$description": "0.75rem — Tailwind text-xs, labels" },
+      "md":  { "$type": "dimension", "$value": "var(--text-sm)",              "$description": "0.875rem — Tailwind text-sm, shadcn default component text" },
+      "lg":  { "$type": "dimension", "$value": "var(--text-base)",            "$description": "1rem — Tailwind text-base" },
+      "xl":  { "$type": "dimension", "$value": "var(--text-lg)",              "$description": "1.125rem — Tailwind text-lg" }
     }
   },
   "section": {
-    "$description": "Vertical spacing between page sections / layout blocks",
-    "2xs": {
-      "$type": "dimension",
-      "$value": "1rem",
-      "$description": "4 × 0.25rem"
-    },
-    "xs": {
-      "$type": "dimension",
-      "$value": "1.5rem",
-      "$description": "6 × 0.25rem"
-    },
-    "sm": {
-      "$type": "dimension",
-      "$value": "1.875rem",
-      "$description": "7.5 × 0.25rem"
-    },
-    "md": {
-      "$type": "dimension",
-      "$value": "2.25rem",
-      "$description": "9 × 0.25rem"
-    },
-    "lg": {
-      "$type": "dimension",
-      "$value": "3rem",
-      "$description": "12 × 0.25rem"
-    },
-    "xl": {
-      "$type": "dimension",
-      "$value": "4rem",
-      "$description": "16 × 0.25rem"
-    },
-    "2xl": {
-      "$type": "dimension",
-      "$value": "6rem",
-      "$description": "24 × 0.25rem"
-    }
+    "$description": "Vertical spacing between page sections — shadows Tailwind spacing scale.",
+    "2xs": { "$type": "dimension", "$value": "calc(var(--spacing) * 4)",  "$description": "1rem" },
+    "xs":  { "$type": "dimension", "$value": "calc(var(--spacing) * 6)",  "$description": "1.5rem" },
+    "sm":  { "$type": "dimension", "$value": "calc(var(--spacing) * 8)",  "$description": "2rem" },
+    "md":  { "$type": "dimension", "$value": "calc(var(--spacing) * 12)", "$description": "3rem" },
+    "lg":  { "$type": "dimension", "$value": "calc(var(--spacing) * 16)", "$description": "4rem" },
+    "xl":  { "$type": "dimension", "$value": "calc(var(--spacing) * 20)", "$description": "5rem" },
+    "2xl": { "$type": "dimension", "$value": "calc(var(--spacing) * 24)", "$description": "6rem" }
   },
   "container": {
-    "$description": "Max-width container sizes",
-    "sm": {
-      "$type": "dimension",
-      "$value": "24rem",
-      "$description": "384px"
-    },
-    "md": {
-      "$type": "dimension",
-      "$value": "32rem",
-      "$description": "512px"
-    },
-    "lg": {
-      "$type": "dimension",
-      "$value": "48rem",
-      "$description": "768px"
-    },
-    "8xl": {
-      "$type": "dimension",
-      "$value": "96rem",
-      "$description": "1536px"
-    },
-    "9xl": {
-      "$type": "dimension",
-      "$value": "128rem",
-      "$description": "2048px"
-    }
+    "$description": "Max-width container sizes.",
+    "sm":  { "$type": "dimension", "$value": "calc(var(--spacing) * 96)",  "$description": "24rem  — 384px" },
+    "md":  { "$type": "dimension", "$value": "calc(var(--spacing) * 128)", "$description": "32rem  — 512px" },
+    "lg":  { "$type": "dimension", "$value": "calc(var(--spacing) * 192)", "$description": "48rem  — 768px" },
+    "8xl": { "$type": "dimension", "$value": "calc(var(--spacing) * 384)", "$description": "96rem  — 1536px" },
+    "9xl": { "$type": "dimension", "$value": "calc(var(--spacing) * 512)", "$description": "128rem — 2048px" }
   }
 }
