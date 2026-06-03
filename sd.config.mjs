@@ -78,18 +78,17 @@ function getBlock(token) {
   if (fp.includes('semantic/colors')) return 'color'
 
   if (fp.includes('semantic/scale')) {
-    if (path[0] === 'component') return 'theme'      // → @theme (custom utilities)
-    if (path[0] === 'section')   return 'theme-inline' // → @theme inline (spacing utilities)
-    if (path[0] === 'container') return 'both'       // → :root + @theme
+    if (path[0] === 'component') return 'root-and-theme'  // → :root + @theme
+    if (path[0] === 'section')   return 'theme-inline'    // → @theme inline
+    if (path[0] === 'container') return 'both'            // → :root + @theme
     return 'theme'
   }
 
   if (fp.includes('semantic/radii')) {
-    // 'radius' token (flat, no sub-path) → :root as --radius
+    // 'radius' base token → :root only
     if (path.length === 1 && path[0] === 'radius') return 'root'
-    // 'radius-xs', 'radius-sm', … (flat keys with hyphens) → @theme inline
-    if (path.length === 1 && path[0].startsWith('radius-')) return 'theme-inline'
-    return 'theme-inline'
+    // 'radius-sm', 'radius-md', … → :root (for var() chains) + @theme inline (for utilities)
+    return 'root-and-theme-inline'
   }
 
   if (fp.includes('semantic/typography')) return 'theme'
@@ -139,6 +138,8 @@ StyleDictionary.registerFormat({
           if (darkValue) darkVars.push(`  ${cssName}: ${darkValue};`)
           break
         case 'both':
+        case 'root-and-theme':
+        case 'root-and-theme-inline':
           rootVars.push(`  ${cssName}: ${value};`)
           break
         default:
@@ -188,7 +189,11 @@ StyleDictionary.registerFormat({
           semanticColorNames.push(token.name)
           break
         case 'both':
+        case 'root-and-theme':
           themeVars.push(`  ${cssName}: ${value};`)
+          break
+        case 'root-and-theme-inline':
+          themeInlineVars.push(`  ${cssName}: ${value};`)
           break
         case 'theme-inline':
           themeInlineVars.push(`  ${cssName}: ${value};`)
