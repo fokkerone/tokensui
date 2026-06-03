@@ -1234,19 +1234,20 @@
     },
     "background": {
       "$type": "color",
-      "$value": "var(--color-neutral-50)",
+      "$value": "oklch(1 0 0)",
       "$extensions": {
         "mode": {
-          "dark": "var(--color-neutral-950)"
+          "dark": "oklch(0.145 0 0)"
         }
-      }
+      },
+      "$description": "Page background — pure white (light) / near-black (dark)"
     },
     "foreground": {
       "$type": "color",
-      "$value": "var(--color-neutral-800)",
+      "$value": "oklch(0.145 0 0)",
       "$extensions": {
         "mode": {
-          "dark": "var(--color-neutral-100)"
+          "dark": "oklch(0.985 0 0)"
         }
       }
     },
@@ -1288,119 +1289,39 @@
     },
     "primary": {
       "$type": "color",
-      "$value": "var(--brand-primary)",
+      "$value": "oklch(0.205 0 0)",
       "$extensions": {
         "mode": {
-          "dark": "var(--brand-primary-dark)"
+          "dark": "oklch(0.985 0 0)"
         }
       },
-      "$description": "References brand token at runtime → theme-safe"
+      "$description": "shadcn default: near-black primary"
     },
     "primary-foreground": {
       "$type": "color",
-      "$value": "var(--brand-primary-foreground)",
+      "$value": "oklch(0.985 0 0)",
       "$extensions": {
         "mode": {
-          "dark": "var(--brand-primary-foreground-dark)"
+          "dark": "oklch(0.205 0 0)"
         }
       }
     },
     "secondary": {
       "$type": "color",
-      "$value": "var(--color-zinc-600)",
+      "$value": "oklch(0.97 0 0)",
       "$extensions": {
         "mode": {
-          "dark": "--alpha(var(--color-neutral-700) / 60%)"
+          "dark": "oklch(0.269 0 0)"
         }
-      }
+      },
+      "$description": "shadcn default: very light gray"
     },
     "secondary-foreground": {
       "$type": "color",
-      "$value": "var(--background)",
+      "$value": "oklch(0.205 0 0)",
       "$extensions": {
         "mode": {
-          "dark": "var(--color-neutral-400)"
-        }
-      }
-    },
-    "info": {
-      "$type": "color",
-      "$value": "var(--color-blue-500)",
-      "$extensions": {
-        "mode": {
-          "dark": "--alpha(var(--color-blue-700) / 40%)"
-        }
-      }
-    },
-    "info-foreground": {
-      "$type": "color",
-      "$value": "var(--background)",
-      "$extensions": {
-        "mode": {
-          "dark": "var(--color-blue-400)"
-        }
-      }
-    },
-    "success": {
-      "$type": "color",
-      "$value": "var(--color-emerald-500)",
-      "$extensions": {
-        "mode": {
-          "dark": "--alpha(var(--color-emerald-700) / 40%)"
-        }
-      }
-    },
-    "success-foreground": {
-      "$type": "color",
-      "$value": "var(--background)",
-      "$extensions": {
-        "mode": {
-          "dark": "var(--color-emerald-400)"
-        }
-      }
-    },
-    "success-foreground-inverse": {
-      "$type": "color",
-      "$value": "var(--color-emerald-800)",
-      "$extensions": {
-        "mode": {
-          "dark": "var(--color-emerald-500)"
-        }
-      }
-    },
-    "warning": {
-      "$type": "color",
-      "$value": "var(--color-amber-500)",
-      "$extensions": {
-        "mode": {
-          "dark": "--alpha(var(--color-amber-600) / 40%)"
-        }
-      }
-    },
-    "warning-foreground": {
-      "$type": "color",
-      "$value": "var(--background)",
-      "$extensions": {
-        "mode": {
-          "dark": "var(--color-amber-500)"
-        }
-      }
-    },
-    "destructive": {
-      "$type": "color",
-      "$value": "var(--color-rose-500)",
-      "$extensions": {
-        "mode": {
-          "dark": "--alpha(var(--color-rose-700) / 40%)"
-        }
-      }
-    },
-    "destructive-foreground": {
-      "$type": "color",
-      "$value": "var(--background)",
-      "$extensions": {
-        "mode": {
-          "dark": "var(--color-rose-500)"
+          "dark": "oklch(0.985 0 0)"
         }
       }
     },
@@ -1424,19 +1345,39 @@
     },
     "accent": {
       "$type": "color",
-      "$value": "var(--color-neutral-400)",
+      "$value": "oklch(0.97 0 0)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.371 0 0)"
+          "dark": "oklch(0.269 0 0)"
         }
-      }
+      },
+      "$description": "shadcn default: same as muted for hover states"
     },
     "accent-foreground": {
       "$type": "color",
-      "$value": "var(--background)",
+      "$value": "oklch(0.205 0 0)",
       "$extensions": {
         "mode": {
           "dark": "oklch(0.985 0 0)"
+        }
+      }
+    },
+    "destructive": {
+      "$type": "color",
+      "$value": "oklch(0.577 0.245 27.325)",
+      "$extensions": {
+        "mode": {
+          "dark": "oklch(0.396 0.141 25.723)"
+        }
+      },
+      "$description": "shadcn default red"
+    },
+    "destructive-foreground": {
+      "$type": "color",
+      "$value": "oklch(0.985 0 0)",
+      "$extensions": {
+        "mode": {
+          "dark": "oklch(0.637 0.237 25.331)"
         }
       }
     },
@@ -1467,48 +1408,114 @@
         }
       }
     },
-    "chart-1": {
+    "info": {
       "$type": "color",
-      "$value": "oklch(0.85 0.13 165)",
+      "$value": "oklch(0.623 0.214 259.815)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.85 0.13 165)"
+          "dark": "oklch(0.488 0.243 264.376)"
+        }
+      },
+      "$description": "Blue-600"
+    },
+    "info-foreground": {
+      "$type": "color",
+      "$value": "oklch(0.985 0 0)",
+      "$extensions": {
+        "mode": {
+          "dark": "oklch(0.808 0.151 261.188)"
+        }
+      }
+    },
+    "success": {
+      "$type": "color",
+      "$value": "oklch(0.627 0.194 149.214)",
+      "$extensions": {
+        "mode": {
+          "dark": "oklch(0.448 0.119 151.328)"
+        }
+      },
+      "$description": "Green-600"
+    },
+    "success-foreground": {
+      "$type": "color",
+      "$value": "oklch(0.985 0 0)",
+      "$extensions": {
+        "mode": {
+          "dark": "oklch(0.792 0.209 151.711)"
+        }
+      }
+    },
+    "success-foreground-inverse": {
+      "$type": "color",
+      "$value": "oklch(0.448 0.119 151.328)",
+      "$extensions": {
+        "mode": {
+          "dark": "oklch(0.723 0.219 149.579)"
+        }
+      }
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "oklch(0.769 0.188 70.08)",
+      "$extensions": {
+        "mode": {
+          "dark": "oklch(0.666 0.179 58.318)"
+        }
+      },
+      "$description": "Amber-500"
+    },
+    "warning-foreground": {
+      "$type": "color",
+      "$value": "oklch(0.205 0 0)",
+      "$extensions": {
+        "mode": {
+          "dark": "oklch(0.985 0 0)"
+        }
+      }
+    },
+    "chart-1": {
+      "$type": "color",
+      "$value": "oklch(0.646 0.222 41.116)",
+      "$extensions": {
+        "mode": {
+          "dark": "oklch(0.488 0.243 264.376)"
         }
       }
     },
     "chart-2": {
       "$type": "color",
-      "$value": "oklch(0.77 0.15 163)",
+      "$value": "oklch(0.6 0.118 184.704)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.77 0.15 163)"
+          "dark": "oklch(0.696 0.17 162.48)"
         }
       }
     },
     "chart-3": {
       "$type": "color",
-      "$value": "oklch(0.70 0.15 162)",
+      "$value": "oklch(0.398 0.07 227.392)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.70 0.15 162)"
+          "dark": "oklch(0.769 0.188 70.08)"
         }
       }
     },
     "chart-4": {
       "$type": "color",
-      "$value": "oklch(0.60 0.13 163)",
+      "$value": "oklch(0.828 0.189 84.429)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.60 0.13 163)"
+          "dark": "oklch(0.627 0.265 303.9)"
         }
       }
     },
     "chart-5": {
       "$type": "color",
-      "$value": "oklch(0.51 0.10 166)",
+      "$value": "oklch(0.769 0.188 70.08)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.51 0.10 166)"
+          "dark": "oklch(0.645 0.246 16.439)"
         }
       }
     },
@@ -1532,19 +1539,19 @@
     },
     "sidebar-primary": {
       "$type": "color",
-      "$value": "oklch(0.60 0.13 163)",
+      "$value": "oklch(0.205 0 0)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.77 0.15 163)"
+          "dark": "oklch(0.985 0 0)"
         }
       }
     },
     "sidebar-primary-foreground": {
       "$type": "color",
-      "$value": "oklch(0.98 0.02 166)",
+      "$value": "oklch(0.985 0 0)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.26 0.05 173)"
+          "dark": "oklch(0.205 0 0)"
         }
       }
     },
@@ -1638,8 +1645,8 @@
     },
     "radius": {
       "$type": "dimension",
-      "$value": "0.25rem",
-      "$description": "Base radius unit → :root as --radius. Change here to retheme all component radii."
+      "$value": "0.625rem",
+      "$description": "Base radius unit → :root as --radius. shadcn default = 0.625rem. Change here to retheme all component radii."
     },
     "radius-xs": {
       "$type": "dimension",
@@ -2706,6 +2713,62 @@
       "$value": "var(--component-gap-xs)",
       "$description": "Gap between label and required indicator"
     },
+    "menu-content-min-width": {
+      "$type": "dimension",
+      "$value": "8rem"
+    },
+    "menu-content-padding": {
+      "$type": "dimension",
+      "$value": "0.5rem"
+    },
+    "menu-item-px": {
+      "$type": "dimension",
+      "$value": "0.5rem"
+    },
+    "menu-item-py": {
+      "$type": "dimension",
+      "$value": "0.375rem"
+    },
+    "menu-item-radius": {
+      "$type": "dimension",
+      "$value": "var(--component-radius-xs)"
+    },
+    "menu-item-text": {
+      "$type": "dimension",
+      "$value": "var(--component-text-sm)"
+    },
+    "menu-label-text": {
+      "$type": "dimension",
+      "$value": "var(--component-text-xs)"
+    },
+    "menu-separator-my": {
+      "$type": "dimension",
+      "$value": "0.375rem"
+    },
+    "menu-icon-size": {
+      "$type": "dimension",
+      "$value": "1rem"
+    },
+    "menubar-height": {
+      "$type": "dimension",
+      "$value": "2.25rem"
+    },
+    "menubar-item-px": {
+      "$type": "dimension",
+      "$value": "0.5rem"
+    },
+    "menubar-item-py": {
+      "$type": "dimension",
+      "$value": "0.25rem"
+    },
+    "menubar-item-radius": {
+      "$type": "dimension",
+      "$value": "var(--component-radius-xs)"
+    },
+    "menubar-item-text": {
+      "$type": "dimension",
+      "$value": "var(--component-text-sm)"
+    },
     "meter-height": {
       "$type": "dimension",
       "$value": "0.5rem",
@@ -2729,6 +2792,38 @@
     "navbar-gap": {
       "$type": "dimension",
       "$value": "var(--component-gap-md)"
+    },
+    "navigation-menu-trigger-height": {
+      "$type": "dimension",
+      "$value": "2.25rem"
+    },
+    "navigation-menu-trigger-px": {
+      "$type": "dimension",
+      "$value": "1rem"
+    },
+    "navigation-menu-trigger-py": {
+      "$type": "dimension",
+      "$value": "0.5rem"
+    },
+    "navigation-menu-trigger-radius": {
+      "$type": "dimension",
+      "$value": "var(--component-radius-xs)"
+    },
+    "navigation-menu-trigger-text": {
+      "$type": "dimension",
+      "$value": "var(--component-text-sm)"
+    },
+    "navigation-menu-popup-radius": {
+      "$type": "dimension",
+      "$value": "var(--component-radius-md)"
+    },
+    "navigation-menu-link-radius": {
+      "$type": "dimension",
+      "$value": "var(--component-radius-xs)"
+    },
+    "navigation-menu-link-padding": {
+      "$type": "dimension",
+      "$value": "0.5rem"
     },
     "number-field-height-sm": {
       "$type": "dimension",
@@ -3172,6 +3267,38 @@
     "textarea-radius": {
       "$type": "dimension",
       "$value": "var(--component-radius-md)"
+    },
+    "toast-padding": {
+      "$type": "dimension",
+      "$value": "1rem",
+      "$description": "Inner padding"
+    },
+    "toast-gap": {
+      "$type": "dimension",
+      "$value": "0.625rem",
+      "$description": "Gap between icon and text"
+    },
+    "toast-radius": {
+      "$type": "dimension",
+      "$value": "var(--component-radius-md)"
+    },
+    "toast-width-sm": {
+      "$type": "dimension",
+      "$value": "24rem",
+      "$description": "sm:w-sm"
+    },
+    "toast-text-title": {
+      "$type": "dimension",
+      "$value": "var(--component-text-sm)"
+    },
+    "toast-text-desc": {
+      "$type": "dimension",
+      "$value": "var(--component-text-xs)"
+    },
+    "toast-close-size": {
+      "$type": "dimension",
+      "$value": "0.875rem",
+      "$description": "Close icon size"
     },
     "toggle-group-gap-sm": {
       "$type": "dimension",

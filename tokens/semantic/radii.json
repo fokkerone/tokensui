@@ -1,8 +1,8 @@
 {
   "radius": {
     "$type": "dimension",
-    "$value": "0.25rem",
-    "$description": "Base radius unit → :root as --radius. Change here to retheme all component radii."
+    "$value": "0.625rem",
+    "$description": "Base radius unit → :root as --radius. shadcn default = 0.625rem. Change here to retheme all component radii."
   },
   "radius-xs": {
     "$type": "dimension",

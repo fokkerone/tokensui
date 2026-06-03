@@ -1,0 +1,9 @@
+{
+  "menubar": {
+    "height":       { "$type": "dimension", "$value": "2.25rem" },
+    "item-px":      { "$type": "dimension", "$value": "0.5rem" },
+    "item-py":      { "$type": "dimension", "$value": "0.25rem" },
+    "item-radius":  { "$type": "dimension", "$value": "var(--component-radius-xs)" },
+    "item-text":    { "$type": "dimension", "$value": "var(--component-text-sm)" }
+  }
+}
