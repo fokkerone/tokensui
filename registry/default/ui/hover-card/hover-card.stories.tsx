@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import {
   HoverCard as BaseHoverCard,
   HoverCardTrigger as BaseHoverCardTrigger,
@@ -12,13 +12,32 @@ import {
 
 const meta = {
   title: "UI/Hover Card",
+  component: RadixHoverCard,
   tags: ["autodocs"],
   parameters: { layout: "centered" },
-} satisfies Meta;
+} satisfies Meta<typeof RadixHoverCard>;
 
 export default meta;
 
-export const Base: StoryObj = {
+type Story = StoryObj<typeof RadixHoverCard>;
+
+export const Playground: Story = {
+  render: () => (
+    <RadixHoverCard>
+      <RadixHoverCardTrigger asChild>
+        <a href="#" className="text-sm underline">Hover over this link</a>
+      </RadixHoverCardTrigger>
+      <RadixHoverCardContent className="w-64">
+        <div className="space-y-1">
+          <h4 className="text-sm font-semibold">Hover Card Title</h4>
+          <p className="text-sm text-muted-foreground">Additional information shown on hover.</p>
+        </div>
+      </RadixHoverCardContent>
+    </RadixHoverCard>
+  ),
+};
+
+export const Base: Story = {
   render: () => (
     <BaseHoverCard>
       <BaseHoverCardTrigger render={<a href="#" className="text-sm underline">Hover me (Base)</a>} />
@@ -29,7 +48,7 @@ export const Base: StoryObj = {
   ),
 };
 
-export const Radix: StoryObj = {
+export const Radix: Story = {
   render: () => (
     <RadixHoverCard>
       <RadixHoverCardTrigger asChild>

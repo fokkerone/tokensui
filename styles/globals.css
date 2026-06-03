@@ -1,287 +1,85 @@
+/* ── Tailwind v4 Theme Layer (must be imported before tailwindcss) ────────────
+   Contains @theme inline and @theme blocks generated from DTCG tokens.
+   All --color-*, --component-*, --radius-*, --font-* definitions live here.
+   Source: tokens/base, tokens/semantic, tokens/components
+   Rebuild: npm run tokens:build
+   ───────────────────────────────────────────────────────────────────────────── */
+@import "../tokens/output/tokens.theme.css";
+
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "@fontsource-variable/inter";
 @import "./mdx.css";
 
+/* ── CSS Custom Properties (:root + .dark) ───────────────────────────────────
+   Brand, palette, semantic colour, component sizing tokens.
+   ───────────────────────────────────────────────────────────────────────────── */
+@import "../tokens/output/tokens.css";
+
+/* ── Dark mode variant ───────────────────────────────────────────────────────
+   Targets any element that is a descendant of .dark                          */
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Fix für React Suspense Streaming bei SSG
- * React verpackt gestreamten Content in <div hidden id="S:X">
- * Ohne JavaScript bleibt hidden aktiv → leere Seite
- * Diese Regel macht den Inhalt sichtbar auch ohne JS
- */
+/* ── React Suspense Streaming / SSG fix ──────────────────────────────────────
+   React wraps streamed content in <div hidden id="S:X">.
+   Without JS the hidden attribute stays → blank page.                       */
 [hidden][id^="S:"] {
   display: contents !important;
 }
 
-:root {
+/* ── Tailwind v4 Custom Utilities ────────────────────────────────────────────
+   Map component-scale token vars to shorthand utility classes.
+   All --component-* vars are defined in @theme inside tokens.theme.css
+   ───────────────────────────────────────────────────────────────────────────── */
 
-    --background: var(--color-neutral-50);
-    --foreground: var(--color-neutral-800);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(68.02% 0.09992 165.947);
-    --primary-foreground: oklch(0.98 0.02 166);
-    --secondary: var(--color-zinc-600);
-    --secondary-foreground: var(--background);
-
-    --info: var(--color-blue-500);
-    --info-foreground: var(--background);
-
-    --success: var(--color-emerald-500);
-    --success-foreground: var(--background);
-
-    --warning: var(--color-amber-500);
-    --warning-foreground: var(--background);
-
-     --destructive: var(--color-rose-500);
-    --destructive-foreground: var(--background);
-
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: var(--color-neutral-400);
-    --accent-foreground: var(--background);
-
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.85 0.13 165);
-    --chart-2: oklch(0.77 0.15 163);
-    --chart-3: oklch(0.70 0.15 162);
-    --chart-4: oklch(0.60 0.13 163);
-    --chart-5: oklch(0.51 0.10 166);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.60 0.13 163);
-    --sidebar-primary-foreground: oklch(0.98 0.02 166);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
-
-    --size-xl : 48rem;
-    --size-lg : 32rem;
-    --size-md : 24rem;   
-
-    --container-8xl: 96rem;
-    --container-9xl: 128rem;
-
-
-
-    /*  Design Tokens */
-    --semantic-size-md: calc(var(--spacing)* 9);
-    
+/* hc-{xs|sm|md|lg|xl|2xl} → component height */
+@utility hc-* {
+  height: --value(--component-height-*);
 }
 
-.dark {
-    --background: var(--color-neutral-950);
-    --foreground: var(--color-neutral-100);
-
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-
-    --primary: oklch(0.9167 0.1329 160.61);
-    --primary-foreground: var(--color-neutral-700);
-
-    --secondary: --alpha(var(--color-neutral-700) / 60%);
-    --secondary-foreground: var(--color-neutral-400) ;
-
-    --info : --alpha(var(--color-blue-700) / 40%);
-    --info-foreground : var(--color-blue-400);
-
-    --destructive: --alpha(var(--color-rose-700) / 40%);
-    --destructive-foreground: var(--color-rose-500);
-
-    --success: --alpha(var(--color-emerald-700) / 40%);
-    --success-foreground: var(--color-emerald-400);
-
-    --warning: --alpha(var(--color-amber-600) / 40%);
-    --warning-foreground: var(--color-amber-500);
-
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-
-    --accent: oklch(0.371 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.85 0.13 165);
-    --chart-2: oklch(0.77 0.15 163);
-    --chart-3: oklch(0.70 0.15 162);
-    --chart-4: oklch(0.60 0.13 163);
-    --chart-5: oklch(0.51 0.10 166);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.77 0.15 163);
-    --sidebar-primary-foreground: oklch(0.26 0.05 173);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+/* p-comp-{xs|sm|md|lg|xl|2xl} → component horizontal padding */
+@utility p-comp-* {
+  padding-left:  --value(--component-px-*);
+  padding-right: --value(--component-px-*);
 }
 
-@theme inline {
-   --font-sans: 'Inter Variable', sans-serif;
-    --color-sidebar-ring: var(--sidebar-ring);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar: var(--sidebar);
-    --color-chart-5: var(--chart-5);
-    --color-chart-4: var(--chart-4);
-    --color-chart-3: var(--chart-3);
-    --color-chart-2: var(--chart-2);
-    --color-chart-1: var(--chart-1);
-    --color-ring: var(--ring);
-    --color-input: var(--input);
-    --color-border: var(--border);
-
-    --color-info: var(--info);
-    --color-info-foreground: var(--info-foreground);
-
-    --color-success-foreground: var(--success-foreground);
-    --color-success: var(--success);
-
-    --color-warning-foreground: var(--warning-foreground);
-    --color-warning: var(--warning);
-
-    --color-destructive: var(--destructive);
-    --color-destructive-foreground: var(--destructive-foreground);
-
-    --color-accent-foreground: var(--accent-foreground);
-    --color-accent: var(--accent);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-muted: var(--muted);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --color-secondary: var(--secondary);
-    --color-primary-foreground: var(--primary-foreground);
-    --color-primary: var(--primary);
-    --color-popover-foreground: var(--popover-foreground);
-    --color-popover: var(--popover);
-    --color-card-foreground: var(--card-foreground);
-    --color-card: var(--card);
-    --color-foreground: var(--foreground);
-    --color-background: var(--background);
-    --radius-sm: calc(var(--radius) - 4px);
-    --radius-md: calc(var(--radius) - 2px);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) + 4px);
-    --radius-2xl: calc(var(--radius) + 8px);
-    --radius-3xl: calc(var(--radius) + 12px);
-    --radius-4xl: calc(var(--radius) + 16px);
-
-    /*  Design Tokens */
-    --spacing-s-xs: calc(var(--spacing)* 6);  
-    --spacing-s-sm: calc(var(--spacing)* 7.5);  
-
-    --spacing-md: var(--semantic-size-md);
-
-    --spacing-s-lg: calc(var(--spacing)* 12);
-    --spacing-s-xl: calc(var(--spacing)* 16);
-
-
+/* rc-{xs|sm|md|lg|xl|full} → component border radius */
+@utility rc-* {
+  border-radius: --value(--component-radius-*);
 }
+
+/* gap-comp-{xs|sm|md|lg|xl} → component internal gap */
+@utility gap-comp-* {
+  gap: --value(--component-gap-*);
+}
+
+/* text-comp-{2xs|xs|sm|md|lg|xl} → component text size */
+@utility text-comp-* {
+  font-size: --value(--component-text-*);
+}
+
+/* py-section-{xs|sm|md|lg|xl|2xl} → section vertical padding */
+@utility py-section-* {
+  padding-top:    --value(--section-*);
+  padding-bottom: --value(--section-*);
+}
+
+/* my-section-{xs|sm|md|lg|xl|2xl} → section vertical margin */
+@utility my-section-* {
+  margin-top:    --value(--section-*);
+  margin-bottom: --value(--section-*);
+}
+
+/* ── Base Layer ───────────────────────────────────────────────────────────── */
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
+  }
   body {
     @apply font-sans bg-background text-foreground;
-    }
+  }
   html {
     @apply font-sans;
-    }
-}
-
-/* Height Utilities */
-@theme {
-  
- --semantic-size-xs: calc(var(--spacing)* 6.5);
- --semantic-size-sm: calc(var(--spacing)* 7.5);
- --semantic-size-md: calc(var(--spacing)* 9); 
- --semantic-size-lg: calc(var(--spacing)* 11);
- --semantic-size-xl: calc(var(--spacing)* 14);
- --semantic-size-xxl: calc(var(--spacing)* 18);
-
- --semantic-padding-xs: calc(var(--spacing)* 2);
- --semantic-padding-sm: calc(var(--spacing)*4);
- --semantic-padding-md: calc(var(--spacing)* 4);
- --semantic-padding-lg: calc(var(--spacing)* 5);
- --semantic-padding-xl: calc(var(--spacing)* 8);
- --semantic-padding-xxl: calc(var(--spacing)* 2);
-
- --container-8xl: 96rem;
- --container-9xl: 128rem;
-
-}
-
-@utility h-* {
-  height: --value(--semantic-size-*);
-}
-
-@utility sem-size-* {
-  width: --value(--semantic-size-*);
-  height: --value(--semantic-size-*);
-}
-
-@utility sem-p-* {
-  padding: --value(--semantic-size-*);
-}
-
-@utility sem-px-* {
-  padding-left: --value(--semantic-padding-*);
-  padding-right: --value(--semantic-padding-*);
-}
-
-@utility sem-py-* {
-  padding-top: --value(--semantic-padding-*);
-  padding-bottom: --value(--semantic-padding-*);
-}
-
-@utility margin-* {
-  margin: --value(--semantic-size-*);
-}
-@utility gap-* {
-  gap: --value(--semantic-size-*);
-}
-
-@custom-variant dark (&:is(.dark *));
-
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-    }
-  body {
-    @apply font-sans bg-background text-foreground;
-    }
-  html {
-    @apply font-sans;
-    }
-}
-
-/*  ---break--- */
-
-@layer base {
-  * {
-    @apply border-border outline-ring/50;   
-
-    }
-  body {
-    @apply bg-background text-foreground;   
-
-    }   
-
+  }
 }

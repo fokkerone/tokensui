@@ -1,5 +1,5 @@
 .root{
-    --btn-bg: var(--color-red-700);
+    /* --btn-bg: var(--color-red-700);
     --btn-text: var(--color-text-default);
     --btn-border: var(--color-border-default);  
     
@@ -8,7 +8,17 @@
     --size-xl: 9rem;
 
     --semantic-size-xl: ;
-    --semantic-size-lg: 18rem; 
+    --semantic-size-lg: 18rem;  */
+
+
+    @theme inline{
+    --color-button-brand: var(--color-pink-800);
+    
+}
 
 
     }
+
+
+
+

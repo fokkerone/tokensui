@@ -6,6 +6,13 @@ const preview: Preview = {
   parameters: {
     nextjs: { appDirectory: true },
     backgrounds: { disable: true },
+    controls: {
+      expanded: true,
+      matchers: {
+        color: /(background|color)$/i,
+        date: /date$/i,
+      },
+    },
   },
   decorators: [
     withThemeByClassName({

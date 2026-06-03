@@ -5,7 +5,6 @@ import { allDocs } from "@/.contentlayer/generated";
 import { cn } from "@/registry/default/lib/utils";
 import { Badge } from "@/registry/default/ui/badge/base";
 import { ExternalLink } from "lucide-react";
-import Balancer from "react-wrap-balancer";
 import { siteConfig } from "@/config/site";
 import { resolveCode, resolveComponent } from "@/lib/docs";
 import { absoluteUrl } from "@/lib/helpers";
@@ -259,7 +258,6 @@ export default async function DocPage({ params }: DocPageProps) {
             {doc.description && (
               <p className="text-base text-secondary-foreground/60">
                 <span dangerouslySetInnerHTML={{ __html: doc.description }} />
-                <Balancer></Balancer>
               </p>
             )}
           </div>

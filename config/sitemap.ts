@@ -403,6 +403,13 @@ export const sitemapConfig: SitemapConfig = {
             "Interactive element with multiple variants, sizes, and states for user actions and form submissions.",
         },
         {
+          title: "Button Group",
+          href: "/docs/button-group",
+          tags: [],
+          description:
+            "Groups multiple buttons together with shared borders, consistent sizing, and horizontal or vertical orientation.",
+        },
+        {
           title: "Calendar",
           href: "/docs/calendar",
           tags: [],

@@ -1,8 +1,11 @@
-.root {
-    
-    /*more to come soon*/
-    --semantic-size-md: calc(var(--spacing)*6);
-    --semantic-size-lg: calc(var(--spacing)*8);
-    --semantic-size-xl: calc(var(--spacing)*10);
-    
+@reference "../../../../styles/globals.css";
+
+.badge {
+    /* @apply inline-flex items-center whitespace-nowrap;
+    @apply justify-center border border-transparent font-medium ;
+    @apply  focus:outline-hidden focus:ring-2 focus:ring-ring;
+    @apply focus:ring-offset-2 ring-offset-background [&_svg]:-ms-px [&_svg]:shrink-0; */
+
+    /* height: var(--badge-height, 1.25rem); */
+
 }

@@ -1,0 +1,47 @@
+{
+  "radius": {
+    "$type": "dimension",
+    "$value": "0.25rem",
+    "$description": "Base radius unit → :root as --radius. Change here to retheme all component radii."
+  },
+  "radius-xs": {
+    "$type": "dimension",
+    "$value": "0.125rem",
+    "$description": "rounded-xs — 2px"
+  },
+  "radius-sm": {
+    "$type": "dimension",
+    "$value": "calc(var(--radius) - 4px)",
+    "$description": "rounded-sm"
+  },
+  "radius-md": {
+    "$type": "dimension",
+    "$value": "calc(var(--radius) - 2px)",
+    "$description": "rounded-md"
+  },
+  "radius-lg": {
+    "$type": "dimension",
+    "$value": "var(--radius)",
+    "$description": "rounded-lg = base"
+  },
+  "radius-xl": {
+    "$type": "dimension",
+    "$value": "calc(var(--radius) + 4px)",
+    "$description": "rounded-xl"
+  },
+  "radius-2xl": {
+    "$type": "dimension",
+    "$value": "calc(var(--radius) + 8px)",
+    "$description": "rounded-2xl"
+  },
+  "radius-3xl": {
+    "$type": "dimension",
+    "$value": "calc(var(--radius) + 12px)",
+    "$description": "rounded-3xl"
+  },
+  "radius-4xl": {
+    "$type": "dimension",
+    "$value": "calc(var(--radius) + 16px)",
+    "$description": "rounded-4xl"
+  }
+}

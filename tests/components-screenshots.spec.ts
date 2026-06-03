@@ -155,6 +155,7 @@ async function performVisualRegressionTests({
     // - Generate diff image if there are differences
     // - Fail the test if differences exceed threshold
     await page.evaluate((el) => {
+      if (!el) return
       const rect = el.getBoundingClientRect();
       window.scrollBy(0, rect.top - 100); // 100px offset from top
     }, await element.elementHandle());

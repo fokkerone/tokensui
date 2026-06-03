@@ -1,15 +1,34 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Progress as BaseProgress } from "./base";
 import { Progress as RadixProgress } from "./radix";
 
 const meta = {
   title: "UI/Progress",
+  component: RadixProgress,
   tags: ["autodocs"],
-} satisfies Meta;
+  argTypes: {
+    value: {
+      control: { type: "range", min: 0, max: 100, step: 1 },
+    },
+  },
+  args: {
+    value: 50,
+  },
+} satisfies Meta<typeof RadixProgress>;
 
 export default meta;
 
-export const Base: StoryObj = {
+type Story = StoryObj<typeof RadixProgress>;
+
+export const Playground: Story = {
+  render: (args) => (
+    <div className="w-full max-w-md">
+      <RadixProgress {...args} />
+    </div>
+  ),
+};
+
+export const Base: Story = {
   render: () => (
     <div className="flex flex-col gap-4 w-full max-w-md">
       <BaseProgress value={25} />
@@ -19,7 +38,7 @@ export const Base: StoryObj = {
   ),
 };
 
-export const Radix: StoryObj = {
+export const Radix: Story = {
   render: () => (
     <div className="flex flex-col gap-4 w-full max-w-md">
       <RadixProgress value={25} />

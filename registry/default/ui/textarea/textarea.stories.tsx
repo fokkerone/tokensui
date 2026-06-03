@@ -1,15 +1,39 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Textarea as BaseTextarea } from "./base";
 import { Textarea as RadixTextarea } from "./radix";
 
 const meta = {
   title: "UI/Textarea",
+  component: RadixTextarea,
   tags: ["autodocs"],
-} satisfies Meta;
+  argTypes: {
+    variant: {
+      control: "select",
+      options: ["sm", "md", "lg"],
+    },
+    placeholder: { control: "text" },
+    disabled: { control: "boolean" },
+  },
+  args: {
+    variant: "md",
+    placeholder: "Type something...",
+    disabled: false,
+  },
+} satisfies Meta<typeof RadixTextarea>;
 
 export default meta;
 
-export const Base: StoryObj = {
+type Story = StoryObj<typeof RadixTextarea>;
+
+export const Playground: Story = {
+  render: (args) => (
+    <div className="w-full max-w-sm">
+      <RadixTextarea {...args} />
+    </div>
+  ),
+};
+
+export const Base: Story = {
   render: () => (
     <div className="w-full max-w-sm">
       <BaseTextarea placeholder="Base UI Textarea..." />
@@ -17,7 +41,7 @@ export const Base: StoryObj = {
   ),
 };
 
-export const Radix: StoryObj = {
+export const Radix: Story = {
   render: () => (
     <div className="w-full max-w-sm">
       <RadixTextarea placeholder="Radix UI Textarea..." />

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import {
   ContextMenu as BaseContextMenu,
   ContextMenuTrigger as BaseContextMenuTrigger,
@@ -16,13 +16,33 @@ import {
 
 const meta = {
   title: "UI/Context Menu",
+  component: RadixContextMenu,
   tags: ["autodocs"],
   parameters: { layout: "centered" },
-} satisfies Meta;
+} satisfies Meta<typeof RadixContextMenu>;
 
 export default meta;
 
-export const Base: StoryObj = {
+type Story = StoryObj<typeof RadixContextMenu>;
+
+export const Playground: Story = {
+  render: () => (
+    <RadixContextMenu>
+      <RadixContextMenuTrigger className="flex h-[150px] w-[300px] items-center justify-center rounded-md border border-dashed text-sm">
+        Right click here
+      </RadixContextMenuTrigger>
+      <RadixContextMenuContent className="w-48">
+        <RadixContextMenuItem>Back</RadixContextMenuItem>
+        <RadixContextMenuItem>Forward</RadixContextMenuItem>
+        <RadixContextMenuItem>Reload</RadixContextMenuItem>
+        <RadixContextMenuSeparator />
+        <RadixContextMenuItem>View Source</RadixContextMenuItem>
+      </RadixContextMenuContent>
+    </RadixContextMenu>
+  ),
+};
+
+export const Base: Story = {
   render: () => (
     <BaseContextMenu>
       <BaseContextMenuTrigger className="flex h-[150px] w-[300px] items-center justify-center rounded-md border border-dashed text-sm">
@@ -39,7 +59,7 @@ export const Base: StoryObj = {
   ),
 };
 
-export const Radix: StoryObj = {
+export const Radix: Story = {
   render: () => (
     <RadixContextMenu>
       <RadixContextMenuTrigger className="flex h-[150px] w-[300px] items-center justify-center rounded-md border border-dashed text-sm">

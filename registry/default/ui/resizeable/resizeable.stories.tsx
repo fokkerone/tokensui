@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import {
   ResizablePanelGroup as BaseResizablePanelGroup,
   ResizablePanel as BaseResizablePanel,
@@ -12,12 +12,42 @@ import {
 
 const meta = {
   title: "UI/Resizable",
+  component: RadixResizablePanelGroup,
   tags: ["autodocs"],
-} satisfies Meta;
+  argTypes: {
+    orientation: {
+      control: "select",
+      options: ["horizontal", "vertical"],
+    },
+  },
+  args: {
+    orientation: "horizontal",
+  },
+} satisfies Meta<typeof RadixResizablePanelGroup>;
 
 export default meta;
 
-export const Base: StoryObj = {
+type Story = StoryObj<typeof RadixResizablePanelGroup>;
+
+export const Playground: Story = {
+  render: (args) => (
+    <RadixResizablePanelGroup {...args} className="max-w-md rounded-lg border">
+      <RadixResizablePanel defaultSize={50}>
+        <div className="flex h-[200px] items-center justify-center p-6 text-sm">
+          Panel 1
+        </div>
+      </RadixResizablePanel>
+      <RadixResizableHandle aria-orientation={args.orientation ?? "horizontal"} />
+      <RadixResizablePanel defaultSize={50}>
+        <div className="flex h-[200px] items-center justify-center p-6 text-sm">
+          Panel 2
+        </div>
+      </RadixResizablePanel>
+    </RadixResizablePanelGroup>
+  ),
+};
+
+export const Base: Story = {
   render: () => (
     <BaseResizablePanelGroup
       orientation="horizontal"
@@ -38,7 +68,7 @@ export const Base: StoryObj = {
   ),
 };
 
-export const Radix: StoryObj = {
+export const Radix: Story = {
   render: () => (
     <RadixResizablePanelGroup
       orientation="horizontal"

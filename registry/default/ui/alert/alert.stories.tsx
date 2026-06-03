@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { AlertCircle, CheckCircle, Info, TriangleAlert } from "lucide-react";
 import {
   Alert as BaseAlert,
@@ -13,12 +13,45 @@ import {
 
 const meta = {
   title: "UI/Alert",
+  component: RadixAlert,
   tags: ["autodocs"],
-} satisfies Meta;
+  argTypes: {
+    variant: {
+      control: "select",
+      options: ["secondary", "primary", "destructive", "success", "info", "warning", "mono"],
+    },
+    appearance: {
+      control: "select",
+      options: ["solid", "outline", "light", "stroke"],
+    },
+    size: {
+      control: "select",
+      options: ["sm", "md", "lg"],
+    },
+  },
+  args: {
+    variant: "primary",
+    appearance: "solid",
+    size: "md",
+  },
+} satisfies Meta<typeof RadixAlert>;
 
 export default meta;
 
-export const Base: StoryObj = {
+type Story = StoryObj<typeof RadixAlert>;
+
+export const Playground: Story = {
+  render: (args) => (
+    <div className="w-full max-w-lg">
+      <RadixAlert {...args}>
+        <RadixAlertTitle>Alert Title</RadixAlertTitle>
+        <RadixAlertDescription>This is the alert description with more detail.</RadixAlertDescription>
+      </RadixAlert>
+    </div>
+  ),
+};
+
+export const Base: Story = {
   render: () => (
     <div className="flex flex-col gap-4 w-full max-w-lg">
       <BaseAlert>
@@ -37,7 +70,7 @@ export const Base: StoryObj = {
   ),
 };
 
-export const Radix: StoryObj = {
+export const Radix: Story = {
   render: () => (
     <div className="flex flex-col gap-4 w-full max-w-lg">
       <RadixAlert>
@@ -56,7 +89,7 @@ export const Radix: StoryObj = {
   ),
 };
 
-export const AllVariants: StoryObj = {
+export const AllVariants: Story = {
   render: () => (
     <div className="flex flex-col gap-3 w-full max-w-lg">
       {(["secondary", "primary", "destructive", "success", "info", "warning"] as const).map((variant) => (
@@ -69,7 +102,7 @@ export const AllVariants: StoryObj = {
   ),
 };
 
-export const AllAppearances: StoryObj = {
+export const AllAppearances: Story = {
   render: () => (
     <div className="flex flex-col gap-3 w-full max-w-lg">
       {(["solid", "outline", "light", "stroke"] as const).map((appearance) => (

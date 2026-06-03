@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import {
   Avatar as BaseAvatar,
   AvatarImage as BaseAvatarImage,
@@ -12,13 +12,30 @@ import {
 
 const meta = {
   title: "UI/Avatar",
+  component: RadixAvatar,
   tags: ["autodocs"],
   parameters: { layout: "centered" },
-} satisfies Meta;
+} satisfies Meta<typeof RadixAvatar>;
 
 export default meta;
 
-export const Base: StoryObj = {
+type Story = StoryObj<typeof RadixAvatar>;
+
+export const Playground: Story = {
+  render: () => (
+    <div className="flex gap-4">
+      <RadixAvatar>
+        <RadixAvatarImage src="https://github.com/shadcn.png" alt="Avatar" />
+        <RadixAvatarFallback>CN</RadixAvatarFallback>
+      </RadixAvatar>
+      <RadixAvatar>
+        <RadixAvatarFallback>JD</RadixAvatarFallback>
+      </RadixAvatar>
+    </div>
+  ),
+};
+
+export const Base: Story = {
   render: () => (
     <div className="flex gap-4">
       <BaseAvatar>
@@ -32,7 +49,7 @@ export const Base: StoryObj = {
   ),
 };
 
-export const Radix: StoryObj = {
+export const Radix: Story = {
   render: () => (
     <div className="flex gap-4">
       <RadixAvatar>

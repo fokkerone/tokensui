@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Input } from "../input/base";
 import {
   Field as BaseField,
@@ -15,12 +15,27 @@ import {
 
 const meta = {
   title: "UI/Field",
+  component: RadixField,
   tags: ["autodocs"],
-} satisfies Meta;
+} satisfies Meta<typeof RadixField>;
 
 export default meta;
 
-export const Base: StoryObj = {
+type Story = StoryObj<typeof RadixField>;
+
+export const Playground: Story = {
+  render: () => (
+    <div className="w-full max-w-sm">
+      <RadixField>
+        <RadixFieldLabel>Email address</RadixFieldLabel>
+        <Input placeholder="you@example.com" />
+        <RadixFieldDescription>We'll never share your email with anyone.</RadixFieldDescription>
+      </RadixField>
+    </div>
+  ),
+};
+
+export const Base: Story = {
   render: () => (
     <div className="w-full max-w-sm space-y-4">
       <BaseField>
@@ -37,7 +52,7 @@ export const Base: StoryObj = {
   ),
 };
 
-export const Radix: StoryObj = {
+export const Radix: Story = {
   render: () => (
     <div className="w-full max-w-sm space-y-4">
       <RadixField>

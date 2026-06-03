@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import {
   Combobox as BaseCombobox,
   ComboboxInput as BaseComboboxInput,
@@ -18,11 +18,14 @@ import {
 
 const meta = {
   title: "UI/Combobox",
+  component: RadixCombobox,
   tags: ["autodocs"],
   parameters: { layout: "centered" },
-} satisfies Meta;
+} satisfies Meta<typeof RadixCombobox>;
 
 export default meta;
+
+type Story = StoryObj<typeof RadixCombobox>;
 
 const fruits = [
   "Apple",
@@ -34,7 +37,25 @@ const fruits = [
   "Grape",
 ];
 
-export const Base: StoryObj = {
+export const Playground: Story = {
+  render: () => (
+    <RadixCombobox>
+      <RadixComboboxInput placeholder="Search fruits..." />
+      <RadixComboboxContent>
+        <RadixComboboxEmpty>No fruit found.</RadixComboboxEmpty>
+        <RadixComboboxList>
+          {fruits.map((fruit) => (
+            <RadixComboboxItem key={fruit} value={fruit}>
+              {fruit}
+            </RadixComboboxItem>
+          ))}
+        </RadixComboboxList>
+      </RadixComboboxContent>
+    </RadixCombobox>
+  ),
+};
+
+export const Base: Story = {
   render: () => (
     <BaseCombobox>
       <BaseComboboxInput placeholder="Search fruits... (Base)" />
@@ -52,7 +73,7 @@ export const Base: StoryObj = {
   ),
 };
 
-export const Radix: StoryObj = {
+export const Radix: Story = {
   render: () => (
     <RadixCombobox>
       <RadixComboboxInput placeholder="Search fruits... (Radix)" />
