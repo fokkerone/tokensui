@@ -1,0 +1,8 @@
+{
+  "separator": {
+    "thickness": {
+      "md": { "$type": "dimension", "$value": "1px",    "$description": "Default hairline separator" },
+      "lg": { "$type": "dimension", "$value": "0.25rem","$description": "4px — thick separator" }
+    }
+  }
+}

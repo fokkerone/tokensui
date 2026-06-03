@@ -1,0 +1,7 @@
+{
+  "navbar": {
+    "height": { "$type": "dimension", "$value": "3.5rem",  "$description": "56px — default navbar height" },
+    "px":     { "$type": "dimension", "$value": "var(--component-px-xl)", "$description": "22px" },
+    "gap":    { "$type": "dimension", "$value": "var(--component-gap-md)" }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "input": {
+    "height": {
+      "sm": { "$type": "dimension", "$value": "var(--component-height-sm)", "$description": "1.875rem — small input" },
+      "md": { "$type": "dimension", "$value": "var(--component-height-md)", "$description": "2.25rem — default input" },
+      "lg": { "$type": "dimension", "$value": "var(--component-height-lg)", "$description": "2.75rem — large input" }
+    },
+    "px": {
+      "sm": { "$type": "dimension", "$value": "var(--component-px-sm)" },
+      "md": { "$type": "dimension", "$value": "var(--component-px-md)" },
+      "lg": { "$type": "dimension", "$value": "var(--component-px-lg)" }
+    },
+    "text": {
+      "sm": { "$type": "dimension", "$value": "var(--component-text-sm)", "$description": "12px" },
+      "md": { "$type": "dimension", "$value": "var(--component-text-sm)", "$description": "12px" },
+      "lg": { "$type": "dimension", "$value": "var(--component-text-md)", "$description": "13.2px" }
+    },
+    "radius": { "$type": "dimension", "$value": "var(--component-radius-md)" }
+  }
+}

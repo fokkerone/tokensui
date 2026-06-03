@@ -1,0 +1,15 @@
+{
+  "number-field": {
+    "height": {
+      "sm": { "$type": "dimension", "$value": "var(--component-height-sm)" },
+      "md": { "$type": "dimension", "$value": "var(--component-height-md)" },
+      "lg": { "$type": "dimension", "$value": "var(--component-height-lg)" }
+    },
+    "px": {
+      "sm": { "$type": "dimension", "$value": "var(--component-px-sm)" },
+      "md": { "$type": "dimension", "$value": "var(--component-px-md)" },
+      "lg": { "$type": "dimension", "$value": "var(--component-px-lg)" }
+    },
+    "radius": { "$type": "dimension", "$value": "var(--component-radius-md)" }
+  }
+}

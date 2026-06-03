@@ -1,0 +1,29 @@
+{
+  "select": {
+    "height": {
+      "xs": { "$type": "dimension", "$value": "var(--component-height-xs)", "$description": "1.625rem" },
+      "sm": { "$type": "dimension", "$value": "var(--component-height-sm)", "$description": "1.875rem" },
+      "md": { "$type": "dimension", "$value": "var(--component-height-md)", "$description": "2.25rem" },
+      "lg": { "$type": "dimension", "$value": "var(--component-height-lg)", "$description": "2.75rem" }
+    },
+    "px": {
+      "xs": { "$type": "dimension", "$value": "var(--component-px-xs)" },
+      "sm": { "$type": "dimension", "$value": "var(--component-px-sm)" },
+      "md": { "$type": "dimension", "$value": "var(--component-px-md)" },
+      "lg": { "$type": "dimension", "$value": "var(--component-px-lg)" }
+    },
+    "gap": {
+      "xs": { "$type": "dimension", "$value": "var(--component-gap-xs)" },
+      "sm": { "$type": "dimension", "$value": "var(--component-gap-xs)" },
+      "md": { "$type": "dimension", "$value": "var(--component-gap-xs)" },
+      "lg": { "$type": "dimension", "$value": "var(--component-gap-sm)" }
+    },
+    "text": {
+      "xs": { "$type": "dimension", "$value": "var(--component-text-xs)" },
+      "sm": { "$type": "dimension", "$value": "var(--component-text-xs)" },
+      "md": { "$type": "dimension", "$value": "var(--component-text-sm)" },
+      "lg": { "$type": "dimension", "$value": "var(--component-text-sm)" }
+    },
+    "radius": { "$type": "dimension", "$value": "var(--component-radius-md)" }
+  }
+}

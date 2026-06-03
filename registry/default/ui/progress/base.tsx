@@ -12,7 +12,7 @@ function Progress({
       <BaseProgress.Track
         data-slot="progress-track"
         className={cn(
-          "bg-secondary block h-1.5 w-full overflow-hidden rounded-full",
+          "bg-secondary block h-[--progress-height-md] w-full overflow-hidden rounded-[--progress-radius]",
           className,
         )}
       >

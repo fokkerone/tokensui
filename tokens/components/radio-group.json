@@ -1,0 +1,14 @@
+{
+  "radio": {
+    "size": {
+      "sm": { "$type": "dimension", "$value": "1.125rem", "$description": "18px" },
+      "md": { "$type": "dimension", "$value": "1.25rem",  "$description": "20px" },
+      "lg": { "$type": "dimension", "$value": "1.375rem", "$description": "22px" }
+    },
+    "icon-size": {
+      "sm": { "$type": "dimension", "$value": "0.5rem",   "$description": "8px" },
+      "md": { "$type": "dimension", "$value": "0.625rem", "$description": "10px" },
+      "lg": { "$type": "dimension", "$value": "0.75rem",  "$description": "12px" }
+    }
+  }
+}

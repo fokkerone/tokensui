@@ -1,0 +1,8 @@
+{
+  "popover": {
+    "px": { "$type": "dimension", "$value": "var(--component-px-lg)", "$description": "16px" },
+    "py": { "$type": "dimension", "$value": "var(--component-px-md)", "$description": "12px" },
+    "radius": { "$type": "dimension", "$value": "var(--component-radius-lg)" },
+    "max-width": { "$type": "dimension", "$value": "24rem", "$description": "384px" }
+  }
+}

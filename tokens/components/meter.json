@@ -1,0 +1,6 @@
+{
+  "meter": {
+    "height": { "$type": "dimension", "$value": "0.5rem",  "$description": "8px — track height" },
+    "radius": { "$type": "dimension", "$value": "9999px",  "$description": "Pill" }
+  }
+}

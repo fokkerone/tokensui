@@ -1,0 +1,13 @@
+{
+  "sidebar": {
+    "width": {
+      "collapsed": { "$type": "dimension", "$value": "3.5rem",  "$description": "56px — icon-only" },
+      "default":   { "$type": "dimension", "$value": "16rem",   "$description": "256px — default" },
+      "wide":      { "$type": "dimension", "$value": "20rem",   "$description": "320px — wide" }
+    },
+    "header-height": { "$type": "dimension", "$value": "3.5rem" },
+    "footer-height": { "$type": "dimension", "$value": "3.5rem" },
+    "px": { "$type": "dimension", "$value": "var(--component-px-md)" },
+    "gap": { "$type": "dimension", "$value": "var(--component-gap-sm)" }
+  }
+}
