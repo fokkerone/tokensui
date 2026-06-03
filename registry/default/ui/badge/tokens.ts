@@ -6,7 +6,7 @@
  * and compiled into tokens/output/tokens.css by `npm run tokens:build`.
  *
  * Usage pattern in variants.ts:
- *   - Size tokens  → arbitrary Tailwind values: h-[--badge-height-sm]
+ *   - Size tokens  → arbitrary Tailwind values: h-(--badge-height-sm)
  *   - Colour slots → set via inline CSS var overrides: [--badge-bg:var(--color-primary)]
  *   - Appearance   → consume the colour slots: bg-[--badge-bg] text-[--badge-text]
  *
@@ -36,30 +36,30 @@ export const BADGE_VARS = {
 
 export const badgeSizes = {
   sm: {
-    height:   `h-[--badge-height-sm]`,
-    px:       `px-[--badge-px-sm]`,
-    gap:      `gap-[--badge-gap-sm]`,
-    text:     `text-[length:--badge-text-sm]`,
-    minW:     `min-w-[--badge-min-width-sm]`,
-    icon:     `[&_svg]:size-[--badge-icon-sm]`,
+    height:   `h-(--badge-height-sm)`,
+    px:       `px-(--badge-px-sm)`,
+    gap:      `gap-(--badge-gap-sm)`,
+    text:     `text-(length:--badge-text-sm)`,
+    minW:     `min-w-(--badge-min-width-sm)`,
+    icon:     `[&_svg]:size-(--badge-icon-sm)`,
   },
   md: {
-    height:   `h-[--badge-height-md]`,
-    px:       `px-[--badge-px-md]`,
-    gap:      `gap-[--badge-gap-md]`,
-    text:     `text-[length:--badge-text-md]`,
-    minW:     `min-w-[--badge-min-width-md]`,
-    icon:     `[&_svg]:size-[--badge-icon-md]`,
-    iconStart: `has-data-[icon=inline-start]:pl-[--badge-px-sm]`,
-    iconEnd:   `has-data-[icon=inline-end]:pr-[--badge-px-sm]`,
+    height:   `h-(--badge-height-md)`,
+    px:       `px-(--badge-px-md)`,
+    gap:      `gap-(--badge-gap-md)`,
+    text:     `text-(length:--badge-text-md)`,
+    minW:     `min-w-(--badge-min-width-md)`,
+    icon:     `[&_svg]:size-(--badge-icon-md)`,
+    iconStart: `has-data-[icon=inline-start]:pl-(--badge-px-sm)`,
+    iconEnd:   `has-data-[icon=inline-end]:pr-(--badge-px-sm)`,
   },
   lg: {
-    height:   `h-[--badge-height-lg]`,
-    px:       `px-[--badge-px-lg]`,
-    gap:      `gap-[--badge-gap-lg]`,
-    text:     `text-[length:--badge-text-lg]`,
-    minW:     `min-w-[--badge-min-width-lg]`,
-    icon:     `[&_svg]:size-[--badge-icon-lg]`,
+    height:   `h-(--badge-height-lg)`,
+    px:       `px-(--badge-px-lg)`,
+    gap:      `gap-(--badge-gap-lg)`,
+    text:     `text-(length:--badge-text-lg)`,
+    minW:     `min-w-(--badge-min-width-lg)`,
+    icon:     `[&_svg]:size-(--badge-icon-lg)`,
   },
 } satisfies Record<string, Record<string, string>>
 

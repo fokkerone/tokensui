@@ -33,9 +33,9 @@ const inputAddonVariants = cva(
   {
     variants: {
       variant: {
-        sm: 'h-[--input-height-sm] rounded-[--input-radius] min-w-7  px-[--input-px-sm] text-[length:--input-text-sm] [&_svg:not([class*=size-])]:size-3.5',
-        md: 'h-[--input-height-md] rounded-[--input-radius] min-w-9  px-[--input-px-md] text-[length:--input-text-md] [&_svg:not([class*=size-])]:size-4.5',
-        lg: 'h-[--input-height-lg] rounded-[--input-radius] min-w-10 px-[--input-px-lg] text-[length:--input-text-lg] [&_svg:not([class*=size-])]:size-4.5',
+        sm: 'h-(--input-height-sm) rounded-(--input-radius) min-w-7  px-(--input-px-sm) text-(length:--input-text-sm) [&_svg:not([class*=size-])]:size-3.5',
+        md: 'h-(--input-height-md) rounded-(--input-radius) min-w-9  px-(--input-px-md) text-(length:--input-text-md) [&_svg:not([class*=size-])]:size-4.5',
+        lg: 'h-(--input-height-lg) rounded-(--input-radius) min-w-10 px-(--input-px-lg) text-(length:--input-text-lg) [&_svg:not([class*=size-])]:size-4.5',
       },
       mode: {
         default: '',

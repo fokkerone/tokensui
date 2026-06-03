@@ -18,9 +18,9 @@ export const AVATAR_VARS = {
 } as const
 
 export const avatarSizes = {
-  xs: { size: 'size-[--avatar-size-xs]' },
-  sm: { size: 'size-[--avatar-size-sm]' },
-  md: { size: 'size-[--avatar-size-md]' },
-  lg: { size: 'size-[--avatar-size-lg]' },
-  xl: { size: 'size-[--avatar-size-xl]' },
+  xs: { size: 'size-(--avatar-size-xs)' },
+  sm: { size: 'size-(--avatar-size-sm)' },
+  md: { size: 'size-(--avatar-size-md)' },
+  lg: { size: 'size-(--avatar-size-lg)' },
+  xl: { size: 'size-(--avatar-size-xl)' },
 } satisfies Record<string, Record<string, string>>

@@ -16,10 +16,10 @@ export const tabsListVariants = cva('flex items-center shrink-0', {
       pill:    '',
     },
     size: {
-      xs: 'gap-[--tabs-gap-xs]',
-      sm: 'gap-[--tabs-gap-sm]',
-      md: 'gap-[--tabs-gap-md]',
-      lg: 'gap-[--tabs-gap-lg]',
+      xs: 'gap-(--tabs-gap-xs)',
+      sm: 'gap-(--tabs-gap-sm)',
+      md: 'gap-(--tabs-gap-md)',
+      lg: 'gap-(--tabs-gap-lg)',
     },
   },
   compoundVariants: [
@@ -29,10 +29,10 @@ export const tabsListVariants = cva('flex items-center shrink-0', {
     { variant: 'default', size: 'md', className: 'p-[--tabs-list-p-md]' },
     { variant: 'default', size: 'lg', className: 'p-[--tabs-list-p-lg]' },
     // Rounded container
-    { variant: 'default', shape: 'default', size: 'xs', className: 'rounded-[--tabs-radius]' },
-    { variant: 'default', shape: 'default', size: 'sm', className: 'rounded-[--tabs-radius]' },
-    { variant: 'default', shape: 'default', size: 'md', className: 'rounded-[--tabs-radius]' },
-    { variant: 'default', shape: 'default', size: 'lg', className: 'rounded-[--tabs-radius]' },
+    { variant: 'default', shape: 'default', size: 'xs', className: 'rounded-(--tabs-radius)' },
+    { variant: 'default', shape: 'default', size: 'sm', className: 'rounded-(--tabs-radius)' },
+    { variant: 'default', shape: 'default', size: 'md', className: 'rounded-(--tabs-radius)' },
+    { variant: 'default', shape: 'default', size: 'lg', className: 'rounded-(--tabs-radius)' },
     // Line — wider gaps
     { variant: 'line', size: 'xs', className: 'gap-4' },
     { variant: 'line', size: 'sm', className: 'gap-4' },
@@ -72,15 +72,15 @@ export const tabsTriggerVariants = cva(
     },
     compoundVariants: [
       // Default — add px/py/radius
-      { variant: 'default', size: 'xs', className: 'rounded-[--tabs-radius]' },
-      { variant: 'default', size: 'sm', className: 'rounded-[--tabs-radius]' },
-      { variant: 'default', size: 'md', className: 'rounded-[--tabs-radius]' },
-      { variant: 'default', size: 'lg', className: 'rounded-[--tabs-radius]' },
+      { variant: 'default', size: 'xs', className: 'rounded-(--tabs-radius)' },
+      { variant: 'default', size: 'sm', className: 'rounded-(--tabs-radius)' },
+      { variant: 'default', size: 'md', className: 'rounded-(--tabs-radius)' },
+      { variant: 'default', size: 'lg', className: 'rounded-(--tabs-radius)' },
       // Button — add radius
-      { variant: 'button', size: 'xs', className: 'rounded-[--tabs-radius]' },
-      { variant: 'button', size: 'sm', className: 'rounded-[--tabs-radius]' },
-      { variant: 'button', size: 'md', className: 'rounded-[--tabs-radius]' },
-      { variant: 'button', size: 'lg', className: 'rounded-[--tabs-radius]' },
+      { variant: 'button', size: 'xs', className: 'rounded-(--tabs-radius)' },
+      { variant: 'button', size: 'sm', className: 'rounded-(--tabs-radius)' },
+      { variant: 'button', size: 'md', className: 'rounded-(--tabs-radius)' },
+      { variant: 'button', size: 'lg', className: 'rounded-(--tabs-radius)' },
     ],
     defaultVariants: {
       variant: 'default',

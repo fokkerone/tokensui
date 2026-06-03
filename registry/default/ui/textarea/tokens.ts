@@ -11,21 +11,21 @@ export const TEXTAREA_VARS = {
 
 export const textareaSizes = {
   sm: {
-    px:     'px-[--textarea-px-sm]',
-    py:     'py-[--textarea-py-sm]',
-    text:   'text-[length:--textarea-text-sm]',
-    radius: 'rounded-[--textarea-radius]',
+    px:     'px-(--textarea-px-sm)',
+    py:     'py-(--textarea-py-sm)',
+    text:   'text-(length:--textarea-text-sm)',
+    radius: 'rounded-(--textarea-radius)',
   },
   md: {
-    px:     'px-[--textarea-px-md]',
-    py:     'py-[--textarea-py-md]',
-    text:   'text-[length:--textarea-text-md]',
-    radius: 'rounded-[--textarea-radius]',
+    px:     'px-(--textarea-px-md)',
+    py:     'py-(--textarea-py-md)',
+    text:   'text-(length:--textarea-text-md)',
+    radius: 'rounded-(--textarea-radius)',
   },
   lg: {
-    px:     'px-[--textarea-px-lg]',
-    py:     'py-[--textarea-py-lg]',
-    text:   'text-[length:--textarea-text-lg]',
-    radius: 'rounded-[--textarea-radius]',
+    px:     'px-(--textarea-px-lg)',
+    py:     'py-(--textarea-py-lg)',
+    text:   'text-(length:--textarea-text-lg)',
+    radius: 'rounded-(--textarea-radius)',
   },
 } satisfies Record<string, Record<string, string>>

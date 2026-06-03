@@ -10,18 +10,18 @@ export const CHECKBOX_VARS = {
 
 export const checkboxSizes = {
   sm: {
-    size:   'size-[--checkbox-size-sm]',
-    icon:   '[&_svg]:size-[--checkbox-icon-size-sm]',
-    radius: 'rounded-[--checkbox-radius]',
+    size:   'size-(--checkbox-size-sm)',
+    icon:   '[&_svg]:size-(--checkbox-icon-size-sm)',
+    radius: 'rounded-(--checkbox-radius)',
   },
   md: {
-    size:   'size-[--checkbox-size-md]',
-    icon:   '[&_svg]:size-[--checkbox-icon-size-md]',
-    radius: 'rounded-[--checkbox-radius]',
+    size:   'size-(--checkbox-size-md)',
+    icon:   '[&_svg]:size-(--checkbox-icon-size-md)',
+    radius: 'rounded-(--checkbox-radius)',
   },
   lg: {
-    size:   'size-[--checkbox-size-lg]',
-    icon:   '[&_svg]:size-[--checkbox-icon-size-lg]',
-    radius: 'rounded-[--checkbox-radius]',
+    size:   'size-(--checkbox-size-lg)',
+    icon:   '[&_svg]:size-(--checkbox-icon-size-lg)',
+    radius: 'rounded-(--checkbox-radius)',
   },
 } satisfies Record<string, Record<string, string>>

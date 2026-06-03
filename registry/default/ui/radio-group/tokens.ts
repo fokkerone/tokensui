@@ -8,7 +8,7 @@ export const RADIO_VARS = {
 } as const
 
 export const radioSizes = {
-  sm: { size: 'size-[--radio-size-sm]', icon: '[&_svg]:size-[--radio-icon-size-sm]' },
-  md: { size: 'size-[--radio-size-md]', icon: '[&_svg]:size-[--radio-icon-size-md]' },
-  lg: { size: 'size-[--radio-size-lg]', icon: '[&_svg]:size-[--radio-icon-size-lg]' },
+  sm: { size: 'size-(--radio-size-sm)', icon: '[&_svg]:size-(--radio-icon-size-sm)' },
+  md: { size: 'size-(--radio-size-md)', icon: '[&_svg]:size-(--radio-icon-size-md)' },
+  lg: { size: 'size-(--radio-size-lg)', icon: '[&_svg]:size-(--radio-icon-size-lg)' },
 } satisfies Record<string, Record<string, string>>

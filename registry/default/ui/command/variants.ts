@@ -2,15 +2,15 @@ import { cva } from 'class-variance-authority'
 
 export const commandVariants = cva(
   `bg-popover text-popover-foreground
-  border border-border shadow-md rounded-[--command-radius]
+  border border-border shadow-md rounded-(--command-radius)
   focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2
   dark:focus:ring-ring/40`,
   {
     variants: {
       size: {
-        sm: 'w-[--command-width-sm]',
-        md: 'w-[--command-width-md]',
-        lg: 'w-[--command-width-lg]',
+        sm: 'w-(--command-width-sm)',
+        md: 'w-(--command-width-md)',
+        lg: 'w-(--command-width-lg)',
       },
     },
     defaultVariants: {
@@ -22,7 +22,7 @@ export const commandVariants = cva(
 const commandItemVariants = cva(
   `data-selected:bg-muted data-selected:text-foreground data-selected:*:[svg]:text-foreground
   relative flex cursor-default items-center gap-2 rounded-sm
-  px-[--command-item-px] py-[--command-item-py] text-sm outline-hidden
+  px-(--command-item-px) py-(--command-item-py) text-sm outline-hidden
   select-none in-data-[slot=dialog-content]:rounded-lg! [&_svg:not([class*='size-'])]:size-4
   group/command-item data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50
   [&_svg]:pointer-events-none [&_svg]:shrink-0`,

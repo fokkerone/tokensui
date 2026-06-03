@@ -18,8 +18,8 @@ const accordionItemVariants = cva('', {
   variants: {
     variant: {
       default: 'border-b border-border',
-      outline: 'border border-border rounded-[--accordion-radius] px-[--accordion-px]',
-      solid:   'rounded-[--accordion-radius] bg-accent/70 px-[--accordion-px]',
+      outline: 'border border-border rounded-(--accordion-radius) px-(--accordion-px)',
+      solid:   'rounded-(--accordion-radius) bg-accent/70 px-(--accordion-px)',
     },
   },
   defaultVariants: {
@@ -28,7 +28,7 @@ const accordionItemVariants = cva('', {
 })
 
 const accordionTriggerVariants = cva(
-  `flex flex-1 items-center justify-between py-[--accordion-py] gap-[--accordion-gap] text-foreground font-medium transition-all
+  `flex flex-1 items-center justify-between py-(--accordion-py) gap-(--accordion-gap) text-foreground font-medium transition-all
   [&[data-state=open]>svg]:rotate-180
   [&[data-panel-open]>svg]:rotate-180
   cursor-pointer`,

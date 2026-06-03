@@ -8,16 +8,16 @@ import { badgeColors, badgeSizes } from './tokens'
  *
  * How it works:
  *  1. `variant` sets colour slot vars: --badge-bg, --badge-text
- *  2. `appearance` consumes those slots: bg-[--badge-bg], text-[--badge-text]
+ *  2. `appearance` consumes those slots: bg-(--badge-bg), text-(--badge-text)
  *  3. `size` applies sizing vars from :root (compiled from tokens/components/badge.json):
- *     h-[--badge-height-sm], px-[--badge-px-sm], etc.
+ *     h-(--badge-height-sm), px-(--badge-px-sm), etc.
  *  4. Themes can override --badge-* or --brand-primary in .theme-X { }
  *     without touching this file.
  */
 export const badgeVariants = cva(
   `inline-flex items-center whitespace-nowrap justify-center
    border border-transparent font-medium
-   rounded-[--badge-radius]
+   rounded-(--badge-radius)
    focus:ring-offset-2 ring-offset-background
    [&_svg]:-ms-px [&_svg]:shrink-0 ${styles.badge}`,
   {
@@ -40,7 +40,7 @@ export const badgeVariants = cva(
       // ── Appearance (consumes colour slots) ────────────────────────────
       appearance: {
         // Solid fill: directly use the slot vars
-        default: 'bg-[--badge-bg] text-[--badge-text]',
+        default: 'bg-(--badge-bg) text-(--badge-text)',
 
         // Tinted fill: 20% tint of bg, fg = the bg colour itself
         light: [
@@ -73,7 +73,7 @@ export const badgeVariants = cva(
       // ── Shape ─────────────────────────────────────────────────────────
       shape: {
         square:  'rounded-none',
-        rounded: 'rounded-[--badge-radius]',
+        rounded: 'rounded-(--badge-radius)',
         circle:  'rounded-full',
       },
 
