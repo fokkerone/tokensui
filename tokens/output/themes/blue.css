@@ -29,6 +29,14 @@
   --component-gap-md: calc(var(--spacing) * 1.5);
   --component-gap-lg: calc(var(--spacing) * 2);
   --component-gap-xl: calc(var(--spacing) * 3);
+
+  /* Typography */
+  --font-sans: var(--font-google-sans);
+}
+
+[data-theme='blue'] body {
+  --font-sans: var(--font-google-sans);
+  font-family: "Google Sans", sans-serif;
 }
 
 [data-theme='blue'].dark {

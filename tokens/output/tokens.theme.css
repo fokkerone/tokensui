@@ -333,30 +333,6 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  /* Font families */
-  --font-sans: 'Inter Variable', sans-serif;
-  --font-serif: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
-  --radius-xs: 0.125rem;
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
-  --section-2xs: calc(var(--spacing) * 4);
-  --section-xs: calc(var(--spacing) * 6);
-  --section-sm: calc(var(--spacing) * 8);
-  --section-md: calc(var(--spacing) * 12);
-  --section-lg: calc(var(--spacing) * 16);
-  --section-xl: calc(var(--spacing) * 20);
-  --section-2xl: calc(var(--spacing) * 24);
-  --spacing-s-xs: calc(var(--spacing) * 6);
-  --spacing-s-sm: calc(var(--spacing) * 7.5);
-  --spacing-s-md: calc(var(--spacing) * 9);
-  --spacing-s-lg: calc(var(--spacing) * 12);
-  --spacing-s-xl: calc(var(--spacing) * 16);
 }
 
 @theme {

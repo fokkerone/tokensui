@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { Container } from '@/registry/default/components/container/container';
 
 export const metadata: Metadata = {
   title: 'Token UI Components - All the Components You Need',
@@ -20,5 +21,10 @@ export const metadata: Metadata = {
 };
 
 export default function UILayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <main>
+      <Container>{children}</Container>
+    </main>
+  );
 }
+

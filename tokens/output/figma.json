@@ -2363,18 +2363,18 @@
     },
     "badge-height-sm": {
       "$type": "dimension",
-      "$value": "var(--component-height-xs)",
-      "$description": "1.5rem — h-6"
+      "$value": "calc(var(--spacing) * 4.5)",
+      "$description": "1.125rem — 18px"
     },
     "badge-height-md": {
       "$type": "dimension",
-      "$value": "var(--component-height-sm)",
-      "$description": "2rem — h-8"
+      "$value": "calc(var(--spacing) * 5)",
+      "$description": "1.25rem  — 20px"
     },
     "badge-height-lg": {
       "$type": "dimension",
-      "$value": "var(--component-height-md)",
-      "$description": "2.25rem — h-9"
+      "$value": "calc(var(--spacing) * 6)",
+      "$description": "1.5rem   — 24px"
     },
     "badge-radius": {
       "$type": "dimension",
@@ -2410,18 +2410,18 @@
     },
     "badge-text-sm": {
       "$type": "dimension",
-      "$value": "var(--component-text-2xs)",
-      "$description": "0.625rem — 10px"
+      "$value": "calc(var(--spacing) * 3)",
+      "$description": "0.75rem — 12px — für 18px Badge"
     },
     "badge-text-md": {
       "$type": "dimension",
-      "$value": "var(--component-text-sm)",
-      "$description": "0.75rem — text-xs"
+      "$value": "calc(var(--spacing) * 3)",
+      "$description": "0.75rem — 12px — für 20px Badge"
     },
     "badge-text-lg": {
       "$type": "dimension",
-      "$value": "var(--component-text-md)",
-      "$description": "0.875rem — text-sm"
+      "$value": "calc(var(--spacing) * 3.5)",
+      "$description": "0.875rem — 14px — für 24px Badge"
     },
     "badge-icon-sm": {
       "$type": "dimension",

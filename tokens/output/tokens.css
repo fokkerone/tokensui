@@ -10,6 +10,9 @@
   --brand-primary-dark: oklch(91.67% 0.1329 160.61);
   --brand-primary-foreground: oklch(98% 0.02 166);
   --brand-primary-foreground-dark: oklch(37.1% 0 0);
+  --font-sans: 'Inter Variable', sans-serif;
+  --font-serif: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
   --easing-in: cubic-bezier(0.4, 0, 1, 1);
   --easing-out: cubic-bezier(0, 0, 0.2, 1);
   --easing-in-out: cubic-bezier(0.4, 0, 0.2, 1);
@@ -445,9 +448,9 @@
   --avatar-radius-circle: 9999px;
   --avatar-radius-square: 0px;
   --avatar-radius-rounded: var(--component-radius-sm);
-  --badge-height-sm: var(--component-height-xs);
-  --badge-height-md: var(--component-height-sm);
-  --badge-height-lg: var(--component-height-md);
+  --badge-height-sm: calc(var(--spacing) * 4.5);
+  --badge-height-md: calc(var(--spacing) * 5);
+  --badge-height-lg: calc(var(--spacing) * 6);
   --badge-radius: var(--component-radius-sm);
   --badge-px-sm: var(--component-px-xs);
   --badge-px-md: var(--component-px-sm);
@@ -455,9 +458,9 @@
   --badge-gap-sm: var(--component-gap-xs);
   --badge-gap-md: var(--component-gap-xs);
   --badge-gap-lg: var(--component-gap-sm);
-  --badge-text-sm: var(--component-text-2xs);
-  --badge-text-md: var(--component-text-sm);
-  --badge-text-lg: var(--component-text-md);
+  --badge-text-sm: calc(var(--spacing) * 3);
+  --badge-text-md: calc(var(--spacing) * 3);
+  --badge-text-lg: calc(var(--spacing) * 3.5);
   --badge-icon-sm: calc(var(--spacing) * 3);
   --badge-icon-md: calc(var(--spacing) * 3.5);
   --badge-icon-lg: calc(var(--spacing) * 3.5);

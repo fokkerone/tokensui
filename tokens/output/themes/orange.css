@@ -12,6 +12,31 @@
   --sidebar-primary-foreground: oklch(0.145 0 0);
   --sidebar-ring: oklch(0.769 0.188 70.08);
 
+  /* Typography */
+  --font-sans: var(--font-geist);
+}
+
+[data-theme='orange'] body {
+  --font-sans: var(--font-geist);
+  font-family: "Geist", "Geist Fallback", sans-serif;
+}
+
+[data-theme='orange'] body {
+  --font-sans: var(--font-geist);
+
+  /* Background — warm off-white with yellow tint */
+  --background:          oklch(0.97 0.012 85);
+  --foreground:          oklch(0.18 0.02  85);
+  --card:                oklch(0.95 0.014 85);
+  --card-foreground:     oklch(0.18 0.02  85);
+  --popover:             oklch(0.95 0.014 85);
+  --popover-foreground:  oklch(0.18 0.02  85);
+  --muted:               oklch(0.92 0.016 85);
+  --muted-foreground:    oklch(0.45 0.03  85);
+  --border:              oklch(0.87 0.02  85);
+  --input:               oklch(0.87 0.02  85);
+  --sidebar-background:  oklch(0.94 0.015 85);
+
   /* Shape — pill-like */
   --radius: 1.5rem;
 
@@ -28,6 +53,10 @@
   --component-gap-md: calc(var(--spacing) * 2.5);
   --component-gap-lg: calc(var(--spacing) * 3.5);
   --component-gap-xl: calc(var(--spacing) * 5);
+
+  --badge-height-sm: calc(var(--spacing) * 5);
+  --badge-height-md: calc(var(--spacing) * 6);
+  --badge-height-lg: calc(var(--spacing) * 7.5);
 }
 
 [data-theme='orange'].dark {
@@ -37,4 +66,17 @@
   --sidebar-primary: oklch(0.828 0.189 84.429);
   --sidebar-primary-foreground: oklch(0.145 0 0);
   --sidebar-ring: oklch(0.828 0.189 84.429);
+
+  /* Background — deep anthracite with yellow tint */
+  --background:          oklch(0.18 0.018 85);
+  --foreground:          oklch(0.93 0.012 85);
+  --card:                oklch(0.22 0.02  85);
+  --card-foreground:     oklch(0.93 0.012 85);
+  --popover:             oklch(0.22 0.02  85);
+  --popover-foreground:  oklch(0.93 0.012 85);
+  --muted:               oklch(0.28 0.022 85);
+  --muted-foreground:    oklch(0.62 0.025 85);
+  --border:              oklch(0.30 0.022 85);
+  --input:               oklch(0.30 0.022 85);
+  --sidebar-background:  oklch(0.20 0.019 85);
 }

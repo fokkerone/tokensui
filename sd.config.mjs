@@ -65,8 +65,8 @@ function getBlock(token) {
   if (fp.includes('base/palette')) return 'palette'
 
   if (fp.includes('base/brand')) {
-    // font.* → @theme inline (--font-sans etc.)
-    if (path[0] === 'font') return 'theme-inline'
+    // font.* → :root (cascadeable, so themes can override --font-sans)
+    if (path[0] === 'font') return 'root'
     // brand.* → :root only (themes override these)
     return 'root'
   }
@@ -224,8 +224,6 @@ StyleDictionary.registerFormat({
       ...paletteMappings,
       '  /* Semantic -> Tailwind color utilities (bg-primary, text-foreground) */',
       ...semanticMappings,
-      '  /* Font families */',
-      ...themeInlineVars,
       '}',
       '',
       '@theme {',

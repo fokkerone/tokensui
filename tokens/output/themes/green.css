@@ -29,6 +29,14 @@
   --component-px-md:  calc(var(--spacing) * 5);
   --component-px-lg:  calc(var(--spacing) * 6);
   --component-px-xl:  calc(var(--spacing) * 7);
+
+  /* Typography */
+  --font-sans: Times, "Times New Roman", serif;
+}
+
+[data-theme='green'] body {
+  --font-sans: Times, "Times New Roman", serif;
+  font-family: Times, "Times New Roman", serif;
 }
 
 [data-theme='green'].dark {
