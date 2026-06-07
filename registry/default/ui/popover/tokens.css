@@ -1,0 +1,10 @@
+/* popover tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/popover.json
+   Run: npm run tokens:build */
+
+[data-slot='popover'] {
+  --popover-px: var(--component-px-lg);
+  --popover-py: var(--component-px-md);
+  --popover-radius: var(--component-radius-lg);
+  --popover-max-width: 24rem;
+}

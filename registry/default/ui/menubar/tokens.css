@@ -1,0 +1,11 @@
+/* menubar tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/menubar.json
+   Run: npm run tokens:build */
+
+[data-slot='menubar'] {
+  --menubar-height: 2.25rem;
+  --menubar-item-px: 0.5rem;
+  --menubar-item-py: 0.25rem;
+  --menubar-item-radius: var(--component-radius-xs);
+  --menubar-item-text: var(--component-text-sm);
+}

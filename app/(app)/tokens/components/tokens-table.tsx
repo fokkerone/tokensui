@@ -71,7 +71,7 @@ export function TokensTable({ tokens, onEdit, onDelete }: TokensTableProps) {
                   {token.isModified && (
                     <span
                       className="inline-block size-1.5 rounded-full bg-blue-500 shrink-0"
-                      title="Geändert"
+                    title="Modified"
                     />
                   )}
                   --{token.displayName ?? token.cssVar}
@@ -107,7 +107,7 @@ export function TokensTable({ tokens, onEdit, onDelete }: TokensTableProps) {
                     }}
                     aria-label={`Token ${token.cssVar} bearbeiten`}
                   >
-                    Bearbeiten
+                    Edit
                   </button>
                   <button
                     className="p-0.5 text-muted-foreground hover:text-destructive transition-colors"
@@ -115,7 +115,7 @@ export function TokensTable({ tokens, onEdit, onDelete }: TokensTableProps) {
                       e.stopPropagation();
                       onDelete(token.cssVar);
                     }}
-                    aria-label={`Token ${token.cssVar} löschen`}
+                    aria-label={`Delete token ${token.cssVar}`}
                   >
                     <Trash2 className="size-3.5" />
                   </button>

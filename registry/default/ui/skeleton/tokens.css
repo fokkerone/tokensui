@@ -1,0 +1,7 @@
+/* skeleton tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/skeleton.json
+   Run: npm run tokens:build */
+
+[data-slot='skeleton'] {
+  --skeleton-radius: var(--component-radius-sm);
+}

@@ -90,7 +90,7 @@ function ValueField({
           />
           <Select value={aliasValue} onValueChange={setAliasValue}>
             <SelectTrigger id={id} className="font-mono text-xs h-8 w-full">
-              <SelectValue placeholder="Token auswählen…" />
+              <SelectValue placeholder="Select token…" />
             </SelectTrigger>
             <SelectContent className="max-h-72 font-mono text-xs">
               {sameTypeTokens.map((t) => (
@@ -268,7 +268,7 @@ export function TokenEditSheet({
                     onOpenChange(false);
                   }}
                 >
-                  Zurücksetzen
+                  Reset
                 </Button>
               )}
             </div>
@@ -279,10 +279,10 @@ export function TokenEditSheet({
                 size="sm"
                 onClick={() => onOpenChange(false)}
               >
-                Abbrechen
+                Cancel
               </Button>
               <Button type="submit" form="token-edit-form" size="sm">
-                Speichern
+                Save
               </Button>
             </div>
           </div>
@@ -291,7 +291,7 @@ export function TokenEditSheet({
           <div className="w-full border-t border-border pt-3">
             {confirmDelete ? (
               <div className="flex items-center justify-between gap-2">
-                <p className="text-xs text-destructive">Wirklich löschen?</p>
+                <p className="text-xs text-destructive">Really delete?</p>
                 <div className="flex gap-2">
                   <Button
                     type="button"
@@ -307,7 +307,7 @@ export function TokenEditSheet({
                     size="sm"
                     onClick={handleDelete}
                   >
-                    Ja, löschen
+                    Yes, delete
                   </Button>
                 </div>
               </div>
@@ -319,7 +319,7 @@ export function TokenEditSheet({
                 className="w-full"
                 onClick={() => setConfirmDelete(true)}
               >
-                Token löschen
+                Delete token
               </Button>
             )}
           </div>

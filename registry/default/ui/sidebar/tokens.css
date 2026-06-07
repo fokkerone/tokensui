@@ -1,0 +1,13 @@
+/* sidebar tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/sidebar.json
+   Run: npm run tokens:build */
+
+[data-slot='sidebar'] {
+  --sidebar-width-collapsed: 3.5rem;
+  --sidebar-width-default: 16rem;
+  --sidebar-width-wide: 20rem;
+  --sidebar-header-height: 3.5rem;
+  --sidebar-footer-height: 3.5rem;
+  --sidebar-px: var(--component-px-md);
+  --sidebar-gap: var(--component-gap-sm);
+}

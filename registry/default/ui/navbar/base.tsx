@@ -1,3 +1,4 @@
+import "./tokens.css"
 import type { ReactNode } from "react";
 import { cn } from "@/registry/default/lib/utils";
 import { Button } from "@/registry/default/ui/button/base";

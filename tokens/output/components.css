@@ -1,0 +1,40 @@
+/* Component Token Index — AUTO-GENERATED, do not edit
+   Run: npm run tokens:build */
+
+@import "../../registry/default/ui/accordion/tokens.css";
+@import "../../registry/default/ui/alert/tokens.css";
+@import "../../registry/default/ui/avatar/tokens.css";
+@import "../../registry/default/ui/badge/tokens.css";
+@import "../../registry/default/ui/breadcrumb/tokens.css";
+@import "../../registry/default/ui/button-group/tokens.css";
+@import "../../registry/default/ui/button/tokens.css";
+@import "../../registry/default/ui/card/tokens.css";
+@import "../../registry/default/ui/checkbox/tokens.css";
+@import "../../registry/default/ui/combobox/tokens.css";
+@import "../../registry/default/ui/command/tokens.css";
+@import "../../registry/default/ui/dialog/tokens.css";
+@import "../../registry/default/ui/input/tokens.css";
+@import "../../registry/default/ui/label/tokens.css";
+@import "../../registry/default/ui/menu/tokens.css";
+@import "../../registry/default/ui/menubar/tokens.css";
+@import "../../registry/default/ui/meter/tokens.css";
+@import "../../registry/default/ui/navbar/tokens.css";
+@import "../../registry/default/ui/navigation-menu/tokens.css";
+@import "../../registry/default/ui/number-field/tokens.css";
+@import "../../registry/default/ui/popover/tokens.css";
+@import "../../registry/default/ui/progress/tokens.css";
+@import "../../registry/default/ui/radio-group/tokens.css";
+@import "../../registry/default/ui/select/tokens.css";
+@import "../../registry/default/ui/separator/tokens.css";
+@import "../../registry/default/ui/sheet/tokens.css";
+@import "../../registry/default/ui/sidebar/tokens.css";
+@import "../../registry/default/ui/skeleton/tokens.css";
+@import "../../registry/default/ui/slider/tokens.css";
+@import "../../registry/default/ui/spinner/tokens.css";
+@import "../../registry/default/ui/switch/tokens.css";
+@import "../../registry/default/ui/tabs/tokens.css";
+@import "../../registry/default/ui/textarea/tokens.css";
+@import "../../registry/default/ui/toast/tokens.css";
+@import "../../registry/default/ui/toggle-group/tokens.css";
+@import "../../registry/default/ui/toggle/tokens.css";
+@import "../../registry/default/ui/tooltip/tokens.css";

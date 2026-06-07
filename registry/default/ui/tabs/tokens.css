@@ -1,0 +1,31 @@
+/* tabs tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/tabs.json
+   Run: npm run tokens:build */
+
+[data-slot='tabs'] {
+  --tabs-px-xs: 0.5rem;
+  --tabs-px-sm: 0.625rem;
+  --tabs-px-md: 0.75rem;
+  --tabs-px-lg: 1rem;
+  --tabs-py-xs: 0.375rem;
+  --tabs-py-sm: 0.5rem;
+  --tabs-py-md: 0.625rem;
+  --tabs-py-lg: 0.625rem;
+  --tabs-gap-xs: var(--component-gap-xs);
+  --tabs-gap-sm: var(--component-gap-sm);
+  --tabs-gap-md: var(--component-gap-sm);
+  --tabs-gap-lg: var(--component-gap-md);
+  --tabs-text-xs: var(--component-text-xs);
+  --tabs-text-sm: var(--component-text-xs);
+  --tabs-text-md: var(--component-text-sm);
+  --tabs-text-lg: var(--component-text-sm);
+  --tabs-icon-size-xs: 0.875rem;
+  --tabs-icon-size-sm: 0.875rem;
+  --tabs-icon-size-md: 1rem;
+  --tabs-icon-size-lg: 1.25rem;
+  --tabs-list-p-xs: 0.25rem;
+  --tabs-list-p-sm: 0.25rem;
+  --tabs-list-p-md: 0.25rem;
+  --tabs-list-p-lg: 0.375rem;
+  --tabs-radius: var(--component-radius-md);
+}

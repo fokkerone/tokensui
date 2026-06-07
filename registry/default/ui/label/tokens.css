@@ -1,0 +1,9 @@
+/* label tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/label.json
+   Run: npm run tokens:build */
+
+[data-slot='label'] {
+  --label-text: var(--component-text-sm);
+  --label-helper-text: var(--component-text-xs);
+  --label-gap: var(--component-gap-xs);
+}

@@ -1,0 +1,8 @@
+/* meter tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/meter.json
+   Run: npm run tokens:build */
+
+[data-slot='meter'] {
+  --meter-height: 0.5rem;
+  --meter-radius: 9999px;
+}

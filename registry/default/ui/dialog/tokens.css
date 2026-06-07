@@ -1,0 +1,11 @@
+/* dialog tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/dialog.json
+   Run: npm run tokens:build */
+
+[data-slot='dialog'] {
+  --dialog-px: var(--component-px-xl);
+  --dialog-py: var(--component-px-xl);
+  --dialog-gap: var(--component-gap-lg);
+  --dialog-radius: var(--component-radius-lg);
+  --dialog-max-width: 32rem;
+}

@@ -1,3 +1,4 @@
+import "./tokens.css"
 import * as React from 'react';
 import { Menubar as MenubarPrimitive, Menu as MenuPrimitive } from '@base-ui/react';
 import { CheckIcon, ChevronRightIcon, CircleIcon } from 'lucide-react';
