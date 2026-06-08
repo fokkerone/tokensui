@@ -40,7 +40,7 @@ const FIELDS: FilterFieldConfig[] = [
   },
   {
     key: "type",
-    label: "Typ",
+    label: "Type",
     type: "multiselect",
     options: TOKEN_TYPES.map((t) => ({ label: t, value: t })),
   },
@@ -78,7 +78,7 @@ export function TokensFilterBar({ filters, onChange }: TokensFilterBarProps) {
         addFilter: "Add filter",
         searchFields: "Search fields...",
         noFieldsFound: "Kein Feld gefunden.",
-        noResultsFound: "Keine Ergebnisse.",
+        noResultsFound: "No results.",
         select: "Select...",
         true: "Ja",
         false: "Nein",

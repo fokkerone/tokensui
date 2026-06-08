@@ -7,6 +7,7 @@ interface TokensTableProps {
   tokens: TokenEntry[];
   onEdit: (token: TokenEntry) => void;
   onDelete: (cssVar: string) => void;
+  className?: string;
 }
 
 function ColorSwatch({ value }: { value: string }) {
@@ -37,23 +38,23 @@ function ValueCell({ value }: { value: string }) {
   );
 }
 
-export function TokensTable({ tokens, onEdit, onDelete }: TokensTableProps) {
+export function TokensTable({ tokens, onEdit, onDelete, className }: TokensTableProps) {
   if (tokens.length === 0) {
     return (
       <div className="flex items-center justify-center py-16 text-sm text-muted-foreground">
-        Keine Tokens gefunden.
+        No tokens found.
       </div>
     );
   }
 
   return (
-    <div className="rounded-xl border border-border overflow-hidden">
+    <div className={`rounded-xl border border-border overflow-auto${className ? ` ${className}` : ''}`}>
       <table className="w-full text-sm">
-        <thead>
+        <thead className="sticky top-0 z-10">
           <tr className="border-b border-border bg-muted/40 text-left text-xs text-muted-foreground">
             <th className="px-4 py-2.5 font-medium w-52">CSS Variable</th>
-            <th className="px-4 py-2.5 font-medium w-24">Gruppe</th>
-            <th className="px-4 py-2.5 font-medium w-20">Typ</th>
+            <th className="px-4 py-2.5 font-medium w-24">Group</th>
+            <th className="px-4 py-2.5 font-medium w-20">Type</th>
             <th className="px-4 py-2.5 font-medium">Light</th>
             <th className="px-4 py-2.5 font-medium">Dark</th>
             <th className="px-4 py-2.5 font-medium w-20" />
@@ -105,7 +106,7 @@ export function TokensTable({ tokens, onEdit, onDelete }: TokensTableProps) {
                       e.stopPropagation();
                       onEdit(token);
                     }}
-                    aria-label={`Token ${token.cssVar} bearbeiten`}
+                    aria-label={`Edit token ${token.cssVar}`}
                   >
                     Edit
                   </button>

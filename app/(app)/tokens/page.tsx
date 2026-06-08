@@ -79,15 +79,15 @@ export default function TokensPage() {
   const tokenGraph = buildTokenGraph();
 
   return (
-    <div className="mx-auto max-w-8xl sm:px-6 lg:px-12 xl:px-16 px-2">
+    <div className="flex flex-col h-[calc(100svh-6rem)] px-4 sm:px-6 lg:px-8 pt-6 pb-4 overflow-hidden">
       {/* Header */}
-      <div className="mb-8 flex items-start justify-between gap-4">
+      <div className="mb-4 flex items-center justify-between gap-4 shrink-0">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">
             Design Tokens
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            {tokens.length} DTCG-konforme Tokens aus{" "}
+            {tokens.length} tokens from{" "}
             <code className="font-mono text-xs">tokens/*.json</code>
           </p>
         </div>

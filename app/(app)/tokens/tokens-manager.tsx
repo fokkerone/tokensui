@@ -49,9 +49,9 @@ export function TokensManager({ initialTokens, tokenGraph }: TokensManagerProps)
   }
 
   return (
-    <div className="space-y-4">
+    <div className="flex flex-col flex-1 min-h-0 gap-3">
       {/* View toggle */}
-      <div className="flex items-center justify-between gap-4 flex-wrap">
+      <div className="flex items-center justify-between gap-4 flex-wrap shrink-0">
         <div className="flex items-center rounded-lg border border-border bg-muted/40 p-0.5 gap-0.5">
           <button
             onClick={() => setView("table")}
@@ -102,7 +102,7 @@ export function TokensManager({ initialTokens, tokenGraph }: TokensManagerProps)
 
         {view === "diagram" && (
           <p className="text-xs text-muted-foreground">
-            {tokenGraph.nodes.length} Tokens · {tokenGraph.edges.length} Verbindungen
+            {tokenGraph.nodes.length} tokens · {tokenGraph.edges.length} connections
           </p>
         )}
       </div>
@@ -113,6 +113,7 @@ export function TokensManager({ initialTokens, tokenGraph }: TokensManagerProps)
             tokens={filteredTokens}
             onEdit={openEdit}
             onDelete={deleteToken}
+            className="flex-1 min-h-0"
           />
           <TokenEditSheet
             token={editToken}
@@ -125,7 +126,9 @@ export function TokensManager({ initialTokens, tokenGraph }: TokensManagerProps)
           />
         </>
       ) : (
-        <TokenDiagram nodes={tokenGraph.nodes} edges={tokenGraph.edges} tokenTypes={tokenGraph.tokenTypes} />
+        <div className="flex-1 min-h-0">
+          <TokenDiagram nodes={tokenGraph.nodes} edges={tokenGraph.edges} tokenTypes={tokenGraph.tokenTypes} />
+        </div>
       )}
     </div>
   );

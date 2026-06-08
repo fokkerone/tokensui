@@ -210,11 +210,11 @@ export function TokenEditSheet({
             {/* Meta */}
             <div className="flex gap-4">
               <div className="space-y-1">
-                <p className="text-[10px] text-muted-foreground uppercase tracking-wide">Gruppe</p>
+                <p className="text-[10px] text-muted-foreground uppercase tracking-wide">Group</p>
                 <p className="text-sm font-mono">{token.group}</p>
               </div>
               <div className="space-y-1">
-                <p className="text-[10px] text-muted-foreground uppercase tracking-wide">Typ</p>
+                <p className="text-[10px] text-muted-foreground uppercase tracking-wide">Type</p>
                 <p className="text-sm font-mono">{token.type}</p>
               </div>
             </div>
