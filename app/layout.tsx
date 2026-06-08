@@ -1,5 +1,5 @@
 import { Metadata, Viewport } from "next";
-import { DM_Serif_Display, Inter } from "next/font/google";
+import { DM_Serif_Display, Geist, Google_Sans, Inter } from "next/font/google";
 import { cn } from "@/registry/default/lib/utils";
 import { Toaster } from "@/registry/default/ui/sonner";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
@@ -14,6 +14,8 @@ import { TwicInstall } from "@twicpics/components/react";
 import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
+const googleSans = Google_Sans({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-google-sans" });
 const dmSerif = DM_Serif_Display({
   subsets: ["latin"],
   weight: ["400"],
@@ -147,7 +149,7 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en" className="light" suppressHydrationWarning>
+    <html lang="en" className={cn("light", geist.variable, googleSans.variable)} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -174,6 +176,8 @@ export default function RootLayout({ children }: RootLayoutProps) {
         className={cn(
           "min-h-screen text-base text-foreground bg-background antialiased font-sans",
           inter.variable,
+          googleSans.variable,
+          geist.variable,
           dmSerif.variable,
         )}
       >

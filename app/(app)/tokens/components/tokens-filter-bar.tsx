@@ -51,7 +51,7 @@ const FIELDS: FilterFieldConfig[] = [
   },
   {
     key: "value",
-    label: "Wert",
+    label: "Value",
     type: "text",
   },
   {
@@ -73,16 +73,16 @@ export function TokensFilterBar({ filters, onChange }: TokensFilterBarProps) {
       fields={FIELDS}
       onChange={onChange}
       size="sm"
-      addButtonText="Filter hinzufügen"
+      addButtonText="Add filter"
       i18n={{
-        addFilter: "Filter hinzufügen",
-        searchFields: "Feld suchen...",
+        addFilter: "Add filter",
+        searchFields: "Search fields...",
         noFieldsFound: "Kein Feld gefunden.",
         noResultsFound: "Keine Ergebnisse.",
-        select: "Auswählen...",
+        select: "Select...",
         true: "Ja",
         false: "Nein",
-        addFilterTitle: "Filter hinzufügen",
+        addFilterTitle: "Add filter",
       }}
     />
   );

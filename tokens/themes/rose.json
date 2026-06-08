@@ -1,0 +1,43 @@
+{
+  "$description": "Rose — soft · friendly · rounded",
+  "primary": {
+    "$type": "color",
+    "$value": "oklch(0.645 0.246 16.439)",
+    "$extensions": { "mode": { "dark": "oklch(0.708 0.265 16.439)" } }
+  },
+  "primary-foreground": {
+    "$type": "color",
+    "$value": "oklch(0.985 0.016 12.422)",
+    "$extensions": { "mode": { "dark": "oklch(0.145 0 0)" } }
+  },
+  "ring": {
+    "$type": "color",
+    "$value": "oklch(0.645 0.246 16.439)",
+    "$extensions": { "mode": { "dark": "oklch(0.708 0.265 16.439)" } }
+  },
+  "sidebar-primary": {
+    "$type": "color",
+    "$value": "oklch(0.645 0.246 16.439)",
+    "$extensions": { "mode": { "dark": "oklch(0.708 0.265 16.439)" } }
+  },
+  "sidebar-primary-foreground": {
+    "$type": "color",
+    "$value": "oklch(0.985 0.016 12.422)",
+    "$extensions": { "mode": { "dark": "oklch(0.145 0 0)" } }
+  },
+  "sidebar-ring": {
+    "$type": "color",
+    "$value": "oklch(0.645 0.246 16.439)",
+    "$extensions": { "mode": { "dark": "oklch(0.708 0.265 16.439)" } }
+  },
+  "radius": {
+    "$type": "dimension",
+    "$value": "0.75rem"
+  },
+  "component-height-2xs": { "$type": "dimension", "$value": "calc(var(--spacing) * 5.5)" },
+  "component-height-xs":  { "$type": "dimension", "$value": "calc(var(--spacing) * 6.5)" },
+  "component-height-sm":  { "$type": "dimension", "$value": "calc(var(--spacing) * 8.5)" },
+  "component-height-md":  { "$type": "dimension", "$value": "calc(var(--spacing) * 9.5)" },
+  "component-height-lg":  { "$type": "dimension", "$value": "calc(var(--spacing) * 10.5)" },
+  "component-height-xl":  { "$type": "dimension", "$value": "calc(var(--spacing) * 11.5)" }
+}

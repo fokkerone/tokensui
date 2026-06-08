@@ -1,0 +1,16 @@
+/* input tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/input.json
+   Run: npm run tokens:build */
+
+[data-slot='input'] {
+  --input-height-sm: var(--component-height-sm);
+  --input-height-md: var(--component-height-md);
+  --input-height-lg: var(--component-height-lg);
+  --input-px-sm: var(--component-px-sm);
+  --input-px-md: var(--component-px-md);
+  --input-px-lg: var(--component-px-md);
+  --input-text-sm: var(--component-text-sm);
+  --input-text-md: var(--component-text-md);
+  --input-text-lg: var(--component-text-md);
+  --input-radius: var(--component-radius-sm);
+}

@@ -72,10 +72,10 @@ export function PatternOverviewGrid({
                   {comp.tags?.map((tag) => (
                     <Badge
                       key={tag}
+                      size="sm"
                       variant="secondary"
                       appearance="outline"
                       className={cn(
-                        "text-xs",
                         activeTag === tag && "border-primary/50 bg-primary/5",
                       )}
                     >
@@ -83,7 +83,7 @@ export function PatternOverviewGrid({
                     </Badge>
                   ))}
                 </div>
-                {comp.isNew && <Badge variant="success">New</Badge>}
+                {comp.isNew && <Badge size="sm" variant="success">New</Badge>}
               </div>
 
               <h3 className="font-semibold text-lg mb-1 group-hover:text-primary transition-colors">

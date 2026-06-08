@@ -1,0 +1,53 @@
+{
+  "$description": "Green — spacious · open · natural",
+  "primary": {
+    "$type": "color",
+    "$value": "oklch(0.627 0.194 149.214)",
+    "$extensions": { "mode": { "dark": "oklch(0.723 0.219 149.579)" } }
+  },
+  "primary-foreground": {
+    "$type": "color",
+    "$value": "oklch(0.985 0 0)",
+    "$extensions": { "mode": { "dark": "oklch(0.145 0 0)" } }
+  },
+  "ring": {
+    "$type": "color",
+    "$value": "oklch(0.627 0.194 149.214)",
+    "$extensions": { "mode": { "dark": "oklch(0.723 0.219 149.579)" } }
+  },
+  "sidebar-primary": {
+    "$type": "color",
+    "$value": "oklch(0.627 0.194 149.214)",
+    "$extensions": { "mode": { "dark": "oklch(0.723 0.219 149.579)" } }
+  },
+  "sidebar-primary-foreground": {
+    "$type": "color",
+    "$value": "oklch(0.985 0 0)",
+    "$extensions": { "mode": { "dark": "oklch(0.145 0 0)" } }
+  },
+  "sidebar-ring": {
+    "$type": "color",
+    "$value": "oklch(0.627 0.194 149.214)",
+    "$extensions": { "mode": { "dark": "oklch(0.723 0.219 149.579)" } }
+  },
+  "radius": {
+    "$type": "dimension",
+    "$value": "1rem"
+  },
+  "component-height-2xs": { "$type": "dimension", "$value": "calc(var(--spacing) * 6)" },
+  "component-height-xs":  { "$type": "dimension", "$value": "calc(var(--spacing) * 7)" },
+  "component-height-sm":  { "$type": "dimension", "$value": "calc(var(--spacing) * 9)" },
+  "component-height-md":  { "$type": "dimension", "$value": "calc(var(--spacing) * 10)" },
+  "component-height-lg":  { "$type": "dimension", "$value": "calc(var(--spacing) * 11)" },
+  "component-height-xl":  { "$type": "dimension", "$value": "calc(var(--spacing) * 12)" },
+  "component-px-2xs": { "$type": "dimension", "$value": "calc(var(--spacing) * 2)" },
+  "component-px-xs":  { "$type": "dimension", "$value": "calc(var(--spacing) * 2.5)" },
+  "component-px-sm":  { "$type": "dimension", "$value": "calc(var(--spacing) * 3.5)" },
+  "component-px-md":  { "$type": "dimension", "$value": "calc(var(--spacing) * 5)" },
+  "component-px-lg":  { "$type": "dimension", "$value": "calc(var(--spacing) * 6)" },
+  "component-px-xl":  { "$type": "dimension", "$value": "calc(var(--spacing) * 7)" },
+  "font-sans": {
+    "$type": "fontFamily",
+    "$value": "Times, \"Times New Roman\", serif"
+  }
+}

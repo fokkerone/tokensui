@@ -1,0 +1,52 @@
+{
+  "$description": "Blue — sharp · minimal · precise",
+  "primary": {
+    "$type": "color",
+    "$value": "oklch(0.546 0.245 262.881)",
+    "$extensions": { "mode": { "dark": "oklch(0.623 0.214 259.815)" } }
+  },
+  "primary-foreground": {
+    "$type": "color",
+    "$value": "oklch(0.985 0 0)",
+    "$extensions": { "mode": { "dark": "oklch(0.985 0 0)" } }
+  },
+  "ring": {
+    "$type": "color",
+    "$value": "oklch(0.546 0.245 262.881)",
+    "$extensions": { "mode": { "dark": "oklch(0.623 0.214 259.815)" } }
+  },
+  "sidebar-primary": {
+    "$type": "color",
+    "$value": "oklch(0.546 0.245 262.881)",
+    "$extensions": { "mode": { "dark": "oklch(0.623 0.214 259.815)" } }
+  },
+  "sidebar-primary-foreground": {
+    "$type": "color",
+    "$value": "oklch(0.985 0 0)",
+    "$extensions": { "mode": { "dark": "oklch(0.985 0 0)" } }
+  },
+  "sidebar-ring": {
+    "$type": "color",
+    "$value": "oklch(0.546 0.245 262.881)",
+    "$extensions": { "mode": { "dark": "oklch(0.623 0.214 259.815)" } }
+  },
+  "radius": {
+    "$type": "dimension",
+    "$value": "0.25rem"
+  },
+  "component-px-2xs": { "$type": "dimension", "$value": "calc(var(--spacing) * 1)" },
+  "component-px-xs":  { "$type": "dimension", "$value": "calc(var(--spacing) * 1.5)" },
+  "component-px-sm":  { "$type": "dimension", "$value": "calc(var(--spacing) * 2.5)" },
+  "component-px-md":  { "$type": "dimension", "$value": "calc(var(--spacing) * 3)" },
+  "component-px-lg":  { "$type": "dimension", "$value": "calc(var(--spacing) * 4)" },
+  "component-px-xl":  { "$type": "dimension", "$value": "calc(var(--spacing) * 5)" },
+  "component-gap-xs": { "$type": "dimension", "$value": "calc(var(--spacing) * 0.75)" },
+  "component-gap-sm": { "$type": "dimension", "$value": "calc(var(--spacing) * 1)" },
+  "component-gap-md": { "$type": "dimension", "$value": "calc(var(--spacing) * 1.5)" },
+  "component-gap-lg": { "$type": "dimension", "$value": "calc(var(--spacing) * 2)" },
+  "component-gap-xl": { "$type": "dimension", "$value": "calc(var(--spacing) * 3)" },
+  "font-sans": {
+    "$type": "fontFamily",
+    "$value": "var(--font-google-sans)"
+  }
+}

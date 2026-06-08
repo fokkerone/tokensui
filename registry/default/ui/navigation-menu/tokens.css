@@ -1,0 +1,14 @@
+/* navigation-menu tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/navigation-menu.json
+   Run: npm run tokens:build */
+
+[data-slot='navigation-menu'] {
+  --navigation-menu-trigger-height: 2.25rem;
+  --navigation-menu-trigger-px: 1rem;
+  --navigation-menu-trigger-py: 0.5rem;
+  --navigation-menu-trigger-radius: var(--component-radius-xs);
+  --navigation-menu-trigger-text: var(--component-text-sm);
+  --navigation-menu-popup-radius: var(--component-radius-md);
+  --navigation-menu-link-radius: var(--component-radius-xs);
+  --navigation-menu-link-padding: 0.5rem;
+}

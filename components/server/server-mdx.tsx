@@ -35,6 +35,7 @@ import { ComponentPreviewIsland } from "@/components/islands/component-preview-i
 import { ComponentSourceIsland } from "@/components/islands/component-source-island";
 import { PopoverInfoIsland } from "@/components/islands/popover-info-island";
 import CliCommands from "@/components/cli-commands";
+import { ComponentTokens } from "@/components/component-tokens";
 
 // Static MDX components that work without client-side JS
 const createComponents = (
@@ -344,6 +345,7 @@ const createComponents = (
       {...props}
     />
   ),
+  ComponentTokens,
 });
 
 interface ServerMdxProps {

@@ -1,9 +1,9 @@
 {
   "badge": {
     "height": {
-      "sm": { "$type": "dimension", "$value": "var(--component-height-xs)", "$description": "1.5rem — h-6" },
-      "md": { "$type": "dimension", "$value": "var(--component-height-sm)", "$description": "2rem — h-8" },
-      "lg": { "$type": "dimension", "$value": "var(--component-height-md)", "$description": "2.25rem — h-9" }
+      "sm": { "$type": "dimension", "$value": "calc(var(--spacing) * 4.5)", "$description": "1.125rem — 18px" },
+      "md": { "$type": "dimension", "$value": "calc(var(--spacing) * 5)",   "$description": "1.25rem  — 20px" },
+      "lg": { "$type": "dimension", "$value": "calc(var(--spacing) * 6)",   "$description": "1.5rem   — 24px" }
     },
     "radius": { "$type": "dimension", "$value": "var(--component-radius-sm)", "$description": "calc(var(--radius) - 2px)" },
     "px": {
@@ -17,9 +17,9 @@
       "lg": { "$type": "dimension", "$value": "var(--component-gap-sm)" }
     },
     "text": {
-      "sm": { "$type": "dimension", "$value": "var(--component-text-2xs)", "$description": "0.625rem — 10px" },
-      "md": { "$type": "dimension", "$value": "var(--component-text-sm)",  "$description": "0.75rem — text-xs" },
-      "lg": { "$type": "dimension", "$value": "var(--component-text-md)",  "$description": "0.875rem — text-sm" }
+      "sm": { "$type": "dimension", "$value": "calc(var(--spacing) * 3)",    "$description": "0.75rem — 12px — für 18px Badge" },
+      "md": { "$type": "dimension", "$value": "calc(var(--spacing) * 3)",    "$description": "0.75rem — 12px — für 20px Badge" },
+      "lg": { "$type": "dimension", "$value": "calc(var(--spacing) * 3.5)",  "$description": "0.875rem — 14px — für 24px Badge" }
     },
     "icon": {
       "sm": { "$type": "dimension", "$value": "calc(var(--spacing) * 3)",   "$description": "0.75rem — 12px" },

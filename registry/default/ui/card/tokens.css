@@ -1,0 +1,13 @@
+/* card tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/card.json
+   Run: npm run tokens:build */
+
+[data-slot='card'] {
+  --card-px-sm: 0.75rem;
+  --card-px-default: 1rem;
+  --card-py-sm: 0.75rem;
+  --card-py-default: 1rem;
+  --card-gap-sm: 0.75rem;
+  --card-gap-default: 1rem;
+  --card-radius: var(--radius-xl);
+}

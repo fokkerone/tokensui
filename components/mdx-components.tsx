@@ -42,6 +42,7 @@ import { FrameworkDocs } from "@/components/framework-docs";
 import CliCommands from "./cli-commands";
 import { ComponentPreview } from "./component-preview";
 import { ComponentSource } from "./component-source";
+import { ComponentTokens } from "./component-tokens";
 
 export { isType } from "contentlayer2/client";
 
@@ -431,6 +432,7 @@ const components = (
       {...props}
     />
   ),
+  ComponentTokens,
 });
 
 interface MdxProps {

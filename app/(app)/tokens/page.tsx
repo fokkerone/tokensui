@@ -3,6 +3,7 @@ import path from "path";
 import { TokensPageClient } from "./tokens-page-client";
 import { TokensManager } from "./tokens-manager";
 import type { TokenEntry } from "./types";
+import { buildTokenGraph } from "@/lib/token-graph";
 
 // ─── DTCG token traversal ────────────────────────────────────────────────────
 
@@ -75,6 +76,7 @@ export const metadata = { title: "Design Tokens" };
 
 export default function TokensPage() {
   const tokens = loadTokens();
+  const tokenGraph = buildTokenGraph();
 
   return (
     <div className="mx-auto max-w-8xl sm:px-6 lg:px-12 xl:px-16 px-2">
@@ -92,7 +94,7 @@ export default function TokensPage() {
         <TokensPageClient />
       </div>
 
-      <TokensManager initialTokens={tokens} />
+      <TokensManager initialTokens={tokens} tokenGraph={tokenGraph} />
     </div>
   );
 }

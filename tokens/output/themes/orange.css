@@ -1,33 +1,48 @@
-/* ── Orange Theme — playful · pill · energetic ──────────────────────────────
-   Colors: orange/amber primary
-   Shape:  radius 1.5rem (pill-like), wide padding, generous gaps
-   ────────────────────────────────────────────────────────────────────────── */
+/* ── Orange Theme — playful · pill · energetic ───────────────────*/
+
 
 [data-theme='orange'] {
-  /* Color */
   --primary: oklch(0.769 0.188 70.08);
   --primary-foreground: oklch(0.145 0 0);
   --ring: oklch(0.769 0.188 70.08);
   --sidebar-primary: oklch(0.769 0.188 70.08);
   --sidebar-primary-foreground: oklch(0.145 0 0);
   --sidebar-ring: oklch(0.769 0.188 70.08);
-
-  /* Shape — pill-like */
   --radius: 1.5rem;
-
-  /* Size — wide padding, generous gaps */
+  --background: oklch(0.97 0.012 85);
+  --foreground: oklch(0.18 0.02 85);
+  --card: oklch(0.95 0.014 85);
+  --card-foreground: oklch(0.18 0.02 85);
+  --popover: oklch(0.95 0.014 85);
+  --popover-foreground: oklch(0.18 0.02 85);
+  --muted: oklch(0.92 0.016 85);
+  --muted-foreground: oklch(0.45 0.03 85);
+  --border: oklch(0.87 0.02 85);
+  --input: oklch(0.87 0.02 85);
+  --sidebar-background: oklch(0.94 0.015 85);
   --component-px-2xs: calc(var(--spacing) * 2);
-  --component-px-xs:  calc(var(--spacing) * 2.5);
-  --component-px-sm:  calc(var(--spacing) * 3.5);
-  --component-px-md:  calc(var(--spacing) * 5);
-  --component-px-lg:  calc(var(--spacing) * 6.5);
-  --component-px-xl:  calc(var(--spacing) * 8);
-
+  --component-px-xs: calc(var(--spacing) * 2.5);
+  --component-px-sm: calc(var(--spacing) * 3.5);
+  --component-px-md: calc(var(--spacing) * 5);
+  --component-px-lg: calc(var(--spacing) * 6.5);
+  --component-px-xl: calc(var(--spacing) * 8);
   --component-gap-xs: calc(var(--spacing) * 1.5);
   --component-gap-sm: calc(var(--spacing) * 2);
   --component-gap-md: calc(var(--spacing) * 2.5);
   --component-gap-lg: calc(var(--spacing) * 3.5);
   --component-gap-xl: calc(var(--spacing) * 5);
+  --font-sans: var(--font-geist);
+}
+
+[data-theme='orange'] body {
+  --font-sans: var(--font-geist);
+  font-family: var(--font-geist);
+}
+
+[data-theme='orange'] [data-slot='badge'] {
+  --badge-height-sm: calc(var(--spacing) * 15);
+  --badge-height-md: calc(var(--spacing) * 7);
+  --badge-height-lg: calc(var(--spacing) * 7.5);
 }
 
 [data-theme='orange'].dark {
@@ -37,4 +52,15 @@
   --sidebar-primary: oklch(0.828 0.189 84.429);
   --sidebar-primary-foreground: oklch(0.145 0 0);
   --sidebar-ring: oklch(0.828 0.189 84.429);
+  --background: oklch(0.18 0.018 85);
+  --foreground: oklch(0.93 0.012 85);
+  --card: oklch(0.22 0.02 85);
+  --card-foreground: oklch(0.93 0.012 85);
+  --popover: oklch(0.22 0.02 85);
+  --popover-foreground: oklch(0.93 0.012 85);
+  --muted: oklch(0.28 0.022 85);
+  --muted-foreground: oklch(0.62 0.025 85);
+  --border: oklch(0.30 0.022 85);
+  --input: oklch(0.30 0.022 85);
+  --sidebar-background: oklch(0.20 0.019 85);
 }

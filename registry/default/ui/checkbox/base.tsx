@@ -1,3 +1,4 @@
+import "./tokens.css"
 import * as React from "react";
 import { cn } from "@/registry/default/lib/utils";
 import { Checkbox as BaseCheckbox } from "@base-ui/react";

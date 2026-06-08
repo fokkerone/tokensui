@@ -1,1 +1,30 @@
-.root {}
+.root {
+  /* [tokens:start] */
+  --button-height-xs: var(--component-height-xs);
+  --button-height-sm: var(--component-height-sm);
+  --button-height-md: var(--component-height-md);
+  --button-height-lg: var(--component-height-lg);
+  --button-height-xl: var(--component-height-xl);
+  --button-px-xs: var(--component-px-xs);
+  --button-px-sm: var(--component-px-sm);
+  --button-px-md: var(--component-px-md);
+  --button-px-lg: var(--component-px-xl);
+  --button-px-xl: var(--component-px-2xl);
+  --button-gap-xs: var(--component-gap-xs);
+  --button-gap-sm: var(--component-gap-xs);
+  --button-gap-md: var(--component-gap-sm);
+  --button-gap-lg: var(--component-gap-sm);
+  --button-gap-xl: var(--component-gap-md);
+  --button-text-xs: var(--component-text-sm);
+  --button-text-sm: var(--component-text-md);
+  --button-text-md: var(--component-text-md);
+  --button-text-lg: var(--component-text-md);
+  --button-text-xl: var(--component-text-lg);
+  --button-icon-size-xs: calc(var(--spacing) * 3);
+  --button-icon-size-sm: calc(var(--spacing) * 3.5);
+  --button-icon-size-md: calc(var(--spacing) * 4);
+  --button-icon-size-lg: calc(var(--spacing) * 4);
+  --button-icon-size-xl: calc(var(--spacing) * 4.5);
+  --button-radius: var(--component-radius-sm);
+  /* [tokens:end] */
+}

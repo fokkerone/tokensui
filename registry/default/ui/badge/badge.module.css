@@ -1,11 +1,27 @@
 @reference "../../../../styles/globals.css";
 
 .badge {
-    /* @apply inline-flex items-center whitespace-nowrap;
-    @apply justify-center border border-transparent font-medium ;
-    @apply  focus:outline-hidden focus:ring-2 focus:ring-ring;
-    @apply focus:ring-offset-2 ring-offset-background [&_svg]:-ms-px [&_svg]:shrink-0; */
+  /* [tokens:start] */
+  --badge-height-sm: calc(var(--spacing) * 4.5);
+  --badge-height-md: calc(var(--spacing) * 5);
+  --badge-height-lg: calc(var(--spacing) * 6);
+  --badge-radius: var(--component-radius-sm);
+  --badge-px-sm: var(--component-px-xs);
+  --badge-px-md: var(--component-px-sm);
+  --badge-px-lg: var(--component-px-md);
+  --badge-gap-sm: var(--component-gap-xs);
+  --badge-gap-md: var(--component-gap-xs);
+  --badge-gap-lg: var(--component-gap-sm);
+  --badge-text-sm: calc(var(--spacing) * 3);
+  --badge-text-md: calc(var(--spacing) * 3);
+  --badge-text-lg: calc(var(--spacing) * 3.5);
+  --badge-icon-sm: calc(var(--spacing) * 3);
+  --badge-icon-md: calc(var(--spacing) * 3.5);
+  --badge-icon-lg: calc(var(--spacing) * 3.5);
+  --badge-min-width-sm: calc(var(--spacing) * 5);
+  --badge-min-width-md: calc(var(--spacing) * 6);
+  --badge-min-width-lg: calc(var(--spacing) * 7);
+  /* [tokens:end] */
 
-    /* height: var(--badge-height, 1.25rem); */
 
 }
