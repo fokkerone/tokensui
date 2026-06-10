@@ -1,6 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { ColorPicker } from "chromakit-react";
+import type { ColorValue } from "chromakit-react";
+import "chromakit-react/chromakit.css";
 import {
   Sheet,
   SheetContent,
@@ -14,11 +17,18 @@ import { Button } from "@/registry/default/ui/button/radix";
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
+  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from "@/registry/default/ui/select/radix";
-import type { TokenEntry, TokenOverride } from "../types";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/registry/default/ui/popover/radix";
+import type { TokenEntry, TokenOverride, TokenSet } from "../types";
 
 // A DTCG alias looks like {some-token-name}
 const ALIAS_RE = /^\{(.+)\}$/;
@@ -27,13 +37,60 @@ function isAlias(value: string) {
   return ALIAS_RE.test(String(value));
 }
 
+/** True if the string is a directly renderable color (not a var() reference) */
+function isRawColor(v: string) {
+  return (
+    v.startsWith("oklch") ||
+    v.startsWith("#") ||
+    v.startsWith("rgb") ||
+    v.startsWith("hsl")
+  );
+}
+
+/** Format chromakit's OKLCH object into a CSS oklch() string */
+function toOklchString(oklch: ColorValue["oklch"]): string {
+  const L = parseFloat(oklch.L.toFixed(4));
+  const C = parseFloat(oklch.C.toFixed(4));
+  const h = Number.isNaN(oklch.h) ? 0 : parseFloat(oklch.h.toFixed(2));
+  return `oklch(${L} ${C} ${h})`;
+}
+
+// ─── Tier hierarchy for alias resolution ─────────────────────────────────────
+
+const TIER_LEVEL: Record<TokenSet, number> = {
+  base: 1,
+  semantic: 2,
+  component: 3,
+  theme: 4,
+};
+
+const SET_DISPLAY_LABEL: Record<TokenSet, string> = {
+  base: "Base",
+  semantic: "Semantic",
+  component: "Component",
+  theme: "Theme",
+};
+
+const SET_ORDER: TokenSet[] = ["base", "semantic", "component", "theme"];
+
+function getAllowedAliasSets(tokenSet: TokenSet): TokenSet[] {
+  const level = TIER_LEVEL[tokenSet];
+  return (Object.keys(TIER_LEVEL) as TokenSet[]).filter(
+    (s) => TIER_LEVEL[s] === level || TIER_LEVEL[s] === level - 1,
+  );
+}
+
+// ─── ValueField ───────────────────────────────────────────────────────────────
+
 interface ValueFieldProps {
   id: string;
   name: string;
   defaultValue: string;
   placeholder?: string;
-  /** All tokens of the same type for alias selection */
-  sameTypeTokens: TokenEntry[];
+  /** Token type — used to show the color picker for 'color' tokens */
+  tokenType?: string;
+  /** Alias candidates filtered by type, tier, and deduplicated by cssVar */
+  aliasCandidates: TokenEntry[];
 }
 
 function ValueField({
@@ -41,35 +98,82 @@ function ValueField({
   name,
   defaultValue,
   placeholder,
-  sameTypeTokens,
+  tokenType,
+  aliasCandidates,
 }: ValueFieldProps) {
+  const isColorToken = tokenType === "color";
+
   const [mode, setMode] = useState<"text" | "alias">(
-    isAlias(defaultValue) ? "alias" : "text"
+    isAlias(defaultValue) ? "alias" : "text",
   );
   const [aliasValue, setAliasValue] = useState(
-    isAlias(defaultValue) ? ALIAS_RE.exec(defaultValue)?.[1] ?? "" : ""
+    isAlias(defaultValue) ? ALIAS_RE.exec(defaultValue)?.[1] ?? "" : "",
   );
+  // Controlled value — only used (and kept in sync) for color tokens in text mode
+  const [textValue, setTextValue] = useState(defaultValue);
+  const [pickerOpen, setPickerOpen] = useState(false);
 
-  const currentColor =
-    mode === "text"
-      ? defaultValue
-      : aliasValue
-      ? sameTypeTokens.find((t) => t.cssVar === aliasValue)?.value ?? ""
-      : "";
+  // The color to preview in the swatch
+  const previewColor =
+    mode === "alias"
+      ? (aliasCandidates.find((t) => t.cssVar === aliasValue)?.value ?? "")
+      : (isColorToken ? textValue : defaultValue);
+
+  const showSwatch = isRawColor(previewColor);
+  // Only make the swatch clickable when in text mode and we have a real color
+  const pickerEnabled = isColorToken && mode === "text" && showSwatch;
+
+  // Group alias candidates by set for the dropdown
+  const grouped = SET_ORDER.flatMap((set) => {
+    const items = aliasCandidates.filter((t) => t.set === set);
+    if (!items.length) return [];
+    return [{ set, label: SET_DISPLAY_LABEL[set], items }];
+  });
+
+  function handlePickerChange(cv: ColorValue) {
+    setTextValue(toOklchString(cv.oklch));
+  }
 
   return (
     <div className="space-y-1.5">
-      <div className="flex items-center justify-between">
+      {/* Swatch + mode toggle */}
+      <div className="flex items-center justify-between min-h-4">
         <div className="flex items-center gap-1.5">
-          {currentColor &&
-            (currentColor.startsWith("oklch") ||
-              currentColor.startsWith("#") ||
-              currentColor.startsWith("rgb")) && (
+          {showSwatch && (
+            pickerEnabled ? (
+              <Popover open={pickerOpen} onOpenChange={setPickerOpen}>
+                <PopoverTrigger asChild>
+                  <button
+                    type="button"
+                    aria-label="Open color picker"
+                    className="inline-block size-4 shrink-0 rounded border border-black/10 dark:border-white/10 cursor-pointer ring-offset-background transition-shadow hover:ring-2 hover:ring-ring hover:ring-offset-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    style={{ backgroundColor: previewColor }}
+                  />
+                </PopoverTrigger>
+                <PopoverContent
+                  side="left"
+                  align="start"
+                  sideOffset={12}
+                  className="w-auto p-0 border-none shadow-xl bg-transparent"
+                >
+                  <ColorPicker
+                    value={textValue}
+                    onChange={handlePickerChange}
+                    formats={["oklch", "hex", "hsl", "rgb"]}
+                    showAlpha={false}
+                    enableHistory
+                    width={280}
+                    height={160}
+                  />
+                </PopoverContent>
+              </Popover>
+            ) : (
               <span
                 className="inline-block size-4 shrink-0 rounded border border-black/10 dark:border-white/10"
-                style={{ backgroundColor: currentColor }}
+                style={{ backgroundColor: previewColor }}
               />
-            )}
+            )
+          )}
         </div>
         <button
           type="button"
@@ -80,9 +184,9 @@ function ValueField({
         </button>
       </div>
 
+      {/* Input area */}
       {mode === "alias" ? (
         <>
-          {/* hidden input carries the {ref} value for form submission */}
           <input
             type="hidden"
             name={name}
@@ -93,25 +197,47 @@ function ValueField({
               <SelectValue placeholder="Select token…" />
             </SelectTrigger>
             <SelectContent className="max-h-72 font-mono text-xs">
-              {sameTypeTokens.map((t) => (
-                <SelectItem key={t.cssVar} value={t.cssVar}>
-                  <span className="flex items-center gap-2">
-                    {(t.value.startsWith("oklch") ||
-                      t.value.startsWith("#") ||
-                      t.value.startsWith("rgb")) && (
-                      <span
-                        className="inline-block size-3 shrink-0 rounded-sm border border-black/10 dark:border-white/10"
-                        style={{ backgroundColor: t.value }}
-                      />
-                    )}
-                    {t.displayName ?? t.cssVar}
-                  </span>
-                </SelectItem>
-              ))}
+              {grouped.length === 0 ? (
+                <div className="py-6 text-center text-xs text-muted-foreground">
+                  No alias candidates available
+                </div>
+              ) : (
+                grouped.map(({ set, label, items }) => (
+                  <SelectGroup key={set}>
+                    <SelectLabel className="ps-2 py-1 text-[10px] uppercase tracking-widest text-muted-foreground/60">
+                      {label}
+                    </SelectLabel>
+                    {items.map((t) => (
+                      <SelectItem key={t.cssVar} value={t.cssVar}>
+                        <span className="flex items-center gap-2">
+                          {isRawColor(t.value) && (
+                            <span
+                              className="inline-block size-3 shrink-0 rounded-sm border border-black/10 dark:border-white/10"
+                              style={{ backgroundColor: t.value }}
+                            />
+                          )}
+                          {t.displayName ?? t.cssVar}
+                        </span>
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                ))
+              )}
             </SelectContent>
           </Select>
         </>
+      ) : isColorToken ? (
+        // Controlled input for color tokens — stays in sync with the picker
+        <Input
+          id={id}
+          name={name}
+          value={textValue}
+          onChange={(e) => setTextValue(e.target.value)}
+          placeholder={placeholder}
+          className="font-mono text-xs h-8"
+        />
       ) : (
+        // Uncontrolled for non-color tokens
         <Input
           id={id}
           name={name}
@@ -123,6 +249,8 @@ function ValueField({
     </div>
   );
 }
+
+// ─── TokenEditSheet ───────────────────────────────────────────────────────────
 
 interface TokenEditSheetProps {
   token: TokenEntry | null;
@@ -147,9 +275,16 @@ export function TokenEditSheet({
 
   if (!token) return null;
 
-  const sameTypeTokens = allTokens.filter(
-    (t) => t.type === token.type && t.cssVar !== token.cssVar
-  );
+  const allowedSets = getAllowedAliasSets(token.set);
+
+  const aliasCandidates = allTokens
+    .filter(
+      (t) =>
+        t.type === token.type &&
+        t.cssVar !== token.cssVar &&
+        allowedSets.includes(t.set),
+    )
+    .filter((t, i, arr) => arr.findIndex((x) => x.cssVar === t.cssVar) === i);
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -190,7 +325,11 @@ export function TokenEditSheet({
         </SheetHeader>
 
         <SheetBody>
-          <form id="token-edit-form" onSubmit={handleSubmit} className="space-y-5">
+          <form
+            id="token-edit-form"
+            onSubmit={handleSubmit}
+            className="space-y-5"
+          >
             {/* Name */}
             <div className="space-y-1.5">
               <label
@@ -210,12 +349,22 @@ export function TokenEditSheet({
             {/* Meta */}
             <div className="flex gap-4">
               <div className="space-y-1">
-                <p className="text-[10px] text-muted-foreground uppercase tracking-wide">Group</p>
-                <p className="text-sm font-mono">{token.group}</p>
+                <p className="text-[10px] text-muted-foreground uppercase tracking-wide">
+                  Set
+                </p>
+                <p className="text-sm font-mono">{token.set}</p>
               </div>
               <div className="space-y-1">
-                <p className="text-[10px] text-muted-foreground uppercase tracking-wide">Type</p>
+                <p className="text-[10px] text-muted-foreground uppercase tracking-wide">
+                  Type
+                </p>
                 <p className="text-sm font-mono">{token.type}</p>
+              </div>
+              <div className="space-y-1">
+                <p className="text-[10px] text-muted-foreground uppercase tracking-wide">
+                  Group
+                </p>
+                <p className="text-sm font-mono">{token.group}</p>
               </div>
             </div>
 
@@ -232,7 +381,8 @@ export function TokenEditSheet({
                 name="value"
                 defaultValue={token.value}
                 placeholder={token.value}
-                sameTypeTokens={sameTypeTokens}
+                tokenType={token.type}
+                aliasCandidates={aliasCandidates}
               />
             </div>
 
@@ -249,7 +399,8 @@ export function TokenEditSheet({
                 name="darkValue"
                 defaultValue={token.darkValue ?? ""}
                 placeholder="Dark mode value (optional)"
-                sameTypeTokens={sameTypeTokens}
+                tokenType={token.type}
+                aliasCandidates={aliasCandidates}
               />
             </div>
           </form>

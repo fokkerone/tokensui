@@ -116,7 +116,7 @@ const SiteFooter = ({
                 .map((primary) => (
                   <div key={primary.slug}>
                     <h4 className="mb-3 font-semibold">
-                      <Link href={`/blocks/${primary.slug}g`}>
+                      <Link href={`/blocks/${primary.slug}`}>
                         {primary.title}
                       </Link>
                     </h4>

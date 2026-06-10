@@ -8,6 +8,8 @@ interface TokensTableProps {
   onEdit: (token: TokenEntry) => void;
   onDelete: (cssVar: string) => void;
   className?: string;
+  /** Removes outer border/rounded so the table sits flush inside a parent container */
+  flat?: boolean;
 }
 
 function ColorSwatch({ value }: { value: string }) {
@@ -21,6 +23,21 @@ function ColorSwatch({ value }: { value: string }) {
       style={{ backgroundColor: str }}
     />
   );
+}
+
+function SourceFileCell({ path: filePath }: { path: string }) {
+  const slash = filePath.lastIndexOf('/')
+  const dir = slash >= 0 ? filePath.slice(0, slash + 1) : ''
+  const file = slash >= 0 ? filePath.slice(slash + 1) : filePath
+  return (
+    <span
+      className="inline-flex items-center gap-0 rounded-md bg-muted px-1.5 py-0.5 text-muted-foreground max-w-44 truncate"
+      title={`tokens/${filePath}`}
+    >
+      {dir && <span className="opacity-50">{dir}</span>}
+      <span>{file}</span>
+    </span>
+  )
 }
 
 function ValueCell({ value }: { value: string }) {
@@ -38,7 +55,7 @@ function ValueCell({ value }: { value: string }) {
   );
 }
 
-export function TokensTable({ tokens, onEdit, onDelete, className }: TokensTableProps) {
+export function TokensTable({ tokens, onEdit, onDelete, className, flat }: TokensTableProps) {
   if (tokens.length === 0) {
     return (
       <div className="flex items-center justify-center py-16 text-sm text-muted-foreground">
@@ -48,7 +65,7 @@ export function TokensTable({ tokens, onEdit, onDelete, className }: TokensTable
   }
 
   return (
-    <div className={`rounded-xl border border-border overflow-auto${className ? ` ${className}` : ''}`}>
+    <div className={[flat ? 'overflow-auto' : 'rounded-xl border border-border overflow-auto', className].filter(Boolean).join(' ')}>
       <table className="w-full text-sm">
         <thead className="sticky top-0 z-10">
           <tr className="border-b border-border bg-muted/40 text-left text-xs text-muted-foreground">
@@ -57,13 +74,14 @@ export function TokensTable({ tokens, onEdit, onDelete, className }: TokensTable
             <th className="px-4 py-2.5 font-medium w-20">Type</th>
             <th className="px-4 py-2.5 font-medium">Light</th>
             <th className="px-4 py-2.5 font-medium">Dark</th>
+            <th className="px-4 py-2.5 font-medium w-48">File</th>
             <th className="px-4 py-2.5 font-medium w-20" />
           </tr>
         </thead>
         <tbody className="divide-y divide-border">
           {tokens.map((token) => (
             <tr
-              key={token.cssVar}
+              key={`${token.sourceFile}:${token.cssVar}`}
               className="hover:bg-muted/20 transition-colors cursor-pointer group"
               onClick={() => onEdit(token)}
             >
@@ -97,6 +115,9 @@ export function TokensTable({ tokens, onEdit, onDelete, className }: TokensTable
                 ) : (
                   <span className="text-muted-foreground/30">—</span>
                 )}
+              </td>
+              <td className="px-4 py-2.5 font-mono text-[11px]">
+                <SourceFileCell path={token.sourceFile} />
               </td>
               <td className="px-4 py-2.5">
                 <span className="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">

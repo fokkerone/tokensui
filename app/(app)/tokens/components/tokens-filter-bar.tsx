@@ -6,18 +6,6 @@ import {
   type FilterFieldConfig,
 } from "@/registry/default/ui/filters";
 
-const TOKEN_GROUPS = [
-  "colors",
-  "spacing",
-  "sizes",
-  "breakpoints",
-  "typography",
-  "shadows",
-  "motion",
-  "effects",
-  "palette",
-];
-
 const TOKEN_TYPES = [
   "color",
   "dimension",
@@ -32,12 +20,6 @@ const TOKEN_TYPES = [
 ];
 
 const FIELDS: FilterFieldConfig[] = [
-  {
-    key: "group",
-    label: "Kategorie",
-    type: "multiselect",
-    options: TOKEN_GROUPS.map((g) => ({ label: g, value: g })),
-  },
   {
     key: "type",
     label: "Type",

@@ -100,7 +100,7 @@ export default function SiteHero() {
           <MovingLabel
             borderRadius="1.75rem"
             duration={3500}
-            className="bg-card px-4 border border-mono/15 text-foreground inline-flex items-center gap-2.5 cursor-pointer"
+            className="bg-card px-4 text-sm border border-mono/15 text-foreground inline-flex items-center gap-2.5 cursor-pointer"
             containerClassName="min-w-[245px]"
             onClick={handleMovingLabelClick}
           >

@@ -155,6 +155,7 @@ export const patternConfig: PatternConfig = {
       published: true,
       tags: ["Data Display", "Layout"],
     },
+
     {
       slug: "checkbox",
       title: "Checkbox",

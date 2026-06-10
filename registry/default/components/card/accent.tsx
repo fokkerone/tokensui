@@ -22,7 +22,7 @@ import { Settings } from "lucide-react";
 const users = [
   {
     id: "1",
-    name: "Kathryn Campbell",
+    name: "Kathy Blum",
     availability: "online",
     avatar: "1.png",
     status: "active",

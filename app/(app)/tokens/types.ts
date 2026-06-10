@@ -1,25 +1,31 @@
+export type TokenSet = 'base' | 'semantic' | 'component' | 'theme'
+
 export interface TokenEntry {
-  cssVar: string;
-  type: string;
-  value: string;
-  darkValue?: string;
-  group: string;
+  cssVar: string
+  type: string
+  value: string
+  darkValue?: string
+  group: string
+  set: TokenSet
+  subset: string
+  /** Relative path to the source JSON file, e.g. "semantic/colors.json" */
+  sourceFile: string
   // palette-specific
-  scale?: string;
-  step?: string;
+  scale?: string
+  step?: string
   // runtime
-  isModified?: boolean;
-  isDeleted?: boolean;
+  isModified?: boolean
+  isDeleted?: boolean
   /** Overridden display name (stored cssVar key stays unchanged) */
-  displayName?: string;
+  displayName?: string
 }
 
 export interface TokenOverride {
-  value?: string;
-  darkValue?: string;
+  value?: string
+  darkValue?: string
   /** Renamed cssVar label */
-  newCssVar?: string;
-  deleted?: boolean;
+  newCssVar?: string
+  deleted?: boolean
 }
 
-export type TokenOverrides = Record<string, TokenOverride>;
+export type TokenOverrides = Record<string, TokenOverride>

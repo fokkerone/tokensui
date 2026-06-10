@@ -140,6 +140,9 @@ importers:
       change-case:
         specifier: ^5.4.4
         version: 5.4.4
+      chromakit-react:
+        specifier: ^0.1.16
+        version: 0.1.16(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -4957,6 +4960,13 @@ packages:
   chokidar@4.0.3:
     resolution: {integrity: sha512-Qgzu8kfBvo+cA4962jnP1KkS6Dop5NS6g7R5LFYJr4b8Ub94PPQXUksCw9PvXoeXPRRddRNC5C1JQUR2SMGtnA==}
     engines: {node: '>= 14.16.0'}
+
+  chromakit-react@0.1.16:
+    resolution: {integrity: sha512-ra6198Ltqs11oXbZe+MHDZ0TVOGgf26vQ2h/jB2fIRP5ggXyM+nCzYSDkdQQrKungVKcVcIXISOiHwW+CyI6OA==}
+    engines: {node: '>=20.0.0', npm: '>=9.0.0'}
+    peerDependencies:
+      react: ^18.0.0 || ^19.0.0
+      react-dom: ^18.0.0 || ^19.0.0
 
   chrome-trace-event@1.0.4:
     resolution: {integrity: sha512-rNjApaLzuwaOTjCiT8lSDdGN1APCiqkChLMJxJPWLunPAt5fy8xgU9/jNOchV84wfIxrA0lRQB7oCT8jrn/wrQ==}
@@ -14319,6 +14329,11 @@ snapshots:
   chokidar@4.0.3:
     dependencies:
       readdirp: 4.1.2
+
+  chromakit-react@0.1.16(react-dom@19.2.6(react@19.2.6))(react@19.2.6):
+    dependencies:
+      react: 19.2.6
+      react-dom: 19.2.6(react@19.2.6)
 
   chrome-trace-event@1.0.4: {}
 
