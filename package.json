@@ -87,6 +87,7 @@
     "@xyflow/react": "^12.11.0",
     "bcrypt": "^6.0.0",
     "change-case": "^5.4.4",
+    "chromakit-react": "^0.1.16",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",

@@ -40,7 +40,7 @@
 }
 
 [data-theme='orange'] [data-slot='badge'] {
-  --badge-height-sm: calc(var(--spacing) * 15);
+  --badge-height-sm: calc(var(--spacing) * 4);
   --badge-height-md: calc(var(--spacing) * 7);
   --badge-height-lg: calc(var(--spacing) * 7.5);
 }

@@ -204,10 +204,10 @@ export function TokenDiagram({
   const edgeCount    = flowEdges.length
 
   return (
-    <div className="space-y-3">
+    <div className="flex flex-col h-full gap-3">
       {/* Filter bar */}
-      <div className="flex items-center gap-2 flex-wrap">
-        <span className="text-xs text-muted-foreground shrink-0">Token-Typ:</span>
+      <div className="flex items-center gap-2 flex-wrap shrink-0">
+        <span className="text-xs text-muted-foreground shrink-0">Token type:</span>
         {allTypes.map(type => {
           const active = activeTypes.has(type)
           return (
@@ -225,19 +225,18 @@ export function TokenDiagram({
           )
         })}
         <div className="ml-auto flex gap-1.5 text-[11px] text-muted-foreground">
-          <button onClick={selectAll}  className="hover:text-foreground transition-colors">Alle</button>
+          <button onClick={selectAll}  className="hover:text-foreground transition-colors">All</button>
           <span>·</span>
-          <button onClick={selectNone} className="hover:text-foreground transition-colors">Keine</button>
+          <button onClick={selectNone} className="hover:text-foreground transition-colors">None</button>
         </div>
         <span className="text-[11px] text-muted-foreground">
-          {visibleCount} Nodes · {edgeCount} Kanten
+          {visibleCount} nodes · {edgeCount} edges
         </span>
       </div>
 
       {/* Canvas */}
       <div
-        style={{ height: 'calc(100vh - 310px)', minHeight: 560 }}
-        className="relative rounded-xl border border-border overflow-hidden bg-background"
+        className="relative flex-1 min-h-0 rounded-xl border border-border overflow-hidden bg-background"
       >
         {visibleCount === 0 ? (
           <div className="flex h-full items-center justify-center text-sm text-muted-foreground">

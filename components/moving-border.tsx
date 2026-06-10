@@ -33,7 +33,7 @@ export function MovingLabel({
   return (
     <Component
       className={cn(
-        "bg-transparent relative text-xl h-9 p-[1px] overflow-hidden",
+        "bg-transparent relative text-md h-9 px overflow-hidden",
         containerClassName,
       )}
       style={{

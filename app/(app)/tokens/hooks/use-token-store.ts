@@ -5,6 +5,41 @@ import type { Filter } from "@/registry/default/ui/filters";
 import type { TokenEntry, TokenOverride, TokenOverrides } from "../types";
 
 const STORAGE_KEY = "toui:token-overrides";
+const LIVE_STYLE_ID = "toui-token-live-overrides";
+
+// ─── Live DOM sync ────────────────────────────────────────────────────────────
+//
+// Injects a single <style> tag that overrides :root and .dark CSS variables
+// in-browser. Changes are visible immediately without a page reload or any
+// server/file writes. The tag is removed when the page unloads.
+
+function syncOverridesToDOM(overrides: TokenOverrides) {
+  if (typeof document === "undefined") return;
+
+  const active = Object.entries(overrides).filter(([, ov]) => !ov.deleted);
+
+  const lightLines = active
+    .filter(([, ov]) => ov.value !== undefined)
+    .map(([cssVar, ov]) => `  --${ov.newCssVar ?? cssVar}: ${ov.value};`)
+    .join("\n");
+
+  const darkLines = active
+    .filter(([, ov]) => ov.darkValue !== undefined)
+    .map(([cssVar, ov]) => `  --${ov.newCssVar ?? cssVar}: ${ov.darkValue};`)
+    .join("\n");
+
+  let css = "";
+  if (lightLines) css += `:root {\n${lightLines}\n}\n`;
+  if (darkLines) css += `.dark {\n${darkLines}\n}`;
+
+  let el = document.getElementById(LIVE_STYLE_ID) as HTMLStyleElement | null;
+  if (!el) {
+    el = document.createElement("style");
+    el.id = LIVE_STYLE_ID;
+    document.head.appendChild(el);
+  }
+  el.textContent = css;
+}
 
 // ─── Filter application ───────────────────────────────────────────────────────
 
@@ -27,7 +62,6 @@ function applyFilters(tokens: TokenEntry[], filters: Filter[]): TokenEntry[] {
           return String(token.value).toLowerCase().includes(v0);
         case "hasDark": {
           const hasDark = !!token.darkValue;
-          // boolean filter: values[0] is true/false
           const want = values[0] === true || values[0] === "true";
           return operator === "is_not" ? hasDark !== want : hasDark === want;
         }
@@ -46,7 +80,7 @@ export function useTokenStore(initialTokens: TokenEntry[]) {
   const [editToken, setEditToken] = useState<TokenEntry | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
 
-  // Hydrate from localStorage once on mount
+  // Hydrate from localStorage on mount
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -55,6 +89,11 @@ export function useTokenStore(initialTokens: TokenEntry[]) {
       // ignore
     }
   }, []);
+
+  // Sync overrides → live <style> tag on every change
+  useEffect(() => {
+    syncOverridesToDOM(overrides);
+  }, [overrides]);
 
   // Tokens with overrides applied (deleted tokens excluded)
   const tokens: TokenEntry[] = initialTokens
