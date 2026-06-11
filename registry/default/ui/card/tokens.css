@@ -2,7 +2,7 @@
    Source: tokens/components/card.json
    Run: npm run tokens:build */
 
-[data-slot='card'] {
+:root {
   --card-px-sm: 0.75rem;
   --card-px-default: 1rem;
   --card-py-sm: 0.75rem;

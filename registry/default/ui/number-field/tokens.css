@@ -2,7 +2,7 @@
    Source: tokens/components/number-field.json
    Run: npm run tokens:build */
 
-[data-slot='number-field'] {
+:root {
   --number-field-height-sm: var(--component-height-sm);
   --number-field-height-md: var(--component-height-md);
   --number-field-height-lg: var(--component-height-lg);

@@ -2,7 +2,7 @@
    Source: tokens/components/navbar.json
    Run: npm run tokens:build */
 
-[data-slot='navbar'] {
+:root {
   --navbar-height: 3.5rem;
   --navbar-px: var(--component-px-xl);
   --navbar-gap: var(--component-gap-md);

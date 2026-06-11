@@ -2,7 +2,7 @@
    Source: tokens/components/badge.json
    Run: npm run tokens:build */
 
-[data-slot='badge'] {
+:root {
   --badge-height-sm: calc(var(--spacing) * 4.5);
   --badge-height-md: calc(var(--spacing) * 5);
   --badge-height-lg: calc(var(--spacing) * 6);

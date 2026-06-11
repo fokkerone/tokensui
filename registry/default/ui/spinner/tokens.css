@@ -2,7 +2,7 @@
    Source: tokens/components/spinner.json
    Run: npm run tokens:build */
 
-[data-slot='spinner'] {
+:root {
   --spinner-size-xs: 0.75rem;
   --spinner-size-sm: 1rem;
   --spinner-size-md: 1.25rem;

@@ -4,18 +4,17 @@ import { useState, useMemo } from 'react'
 import { useTokenStore } from './hooks/use-token-store'
 import { TokensFilterBar } from './components/tokens-filter-bar'
 import { TokensTable } from './components/tokens-table'
-import { TokenEditSheet } from './components/token-edit-sheet'
+import { TokenDetailPanel } from './components/token-detail-panel'
 import { TokenDiagram } from './components/token-diagram'
 import { TokenSetsSidebar, SET_CONFIG, type SetSelection } from './components/token-sets-sidebar'
+import {
+  Sheet,
+  SheetContent,
+} from '@/registry/default/ui/sheet/radix'
 import type { TokenEntry, TokenOverride, TokenSet } from './types'
 import type { TokenGraph } from '@/lib/token-graph'
 
 // ─── Tier deduplication ───────────────────────────────────────────────────────
-//
-// When showing "All Tokens" (no set filter), the same CSS variable can be
-// defined at multiple tiers (e.g. `--background` exists in both base and
-// semantic). We show only the highest-tier version so the view reflects
-// the effective CSS output.
 
 const TIER_PRIORITY: Record<TokenSet, number> = {
   base: 1,
@@ -53,15 +52,13 @@ export function TokensManager({ initialTokens, tokenGraph }: TokensManagerProps)
     sheetOpen,
     setSheetOpen,
     openEdit,
+    closeEdit,
     saveOverride,
     resetOverride,
     deleteToken,
     overrides,
   } = useTokenStore(initialTokens)
 
-  // Apply set/subset selection on top of filter-bar filters.
-  // When no set is selected, deduplicate by cssVar so each CSS variable
-  // appears only once (highest tier wins — semantic overrides base, etc.)
   const displayTokens = useMemo(() => {
     if (!selection.set) return deduplicateByHighestTier(filteredTokens)
     if (!selection.subset) return filteredTokens.filter(t => t.set === selection.set)
@@ -75,6 +72,7 @@ export function TokensManager({ initialTokens, tokenGraph }: TokensManagerProps)
 
   async function handleSave(cssVar: string, updates: TokenOverride) {
     saveOverride(cssVar, updates)
+    closeEdit()
     try {
       await fetch('/api/tokens', {
         method: 'POST',
@@ -86,7 +84,6 @@ export function TokensManager({ initialTokens, tokenGraph }: TokensManagerProps)
     }
   }
 
-  // Breadcrumb label for current selection
   const currentLabel = useMemo(() => {
     if (!selection.set) return null
     const setLabel = SET_CONFIG.find(s => s.id === selection.set)?.label ?? selection.set
@@ -138,22 +135,18 @@ export function TokensManager({ initialTokens, tokenGraph }: TokensManagerProps)
             </button>
           </div>
 
-          {/* Current set breadcrumb */}
           {currentLabel && (
             <span className="text-xs text-muted-foreground font-mono hidden sm:inline">
               {currentLabel}
             </span>
           )}
 
-          {/* Spacer */}
           <div className="flex-1" />
 
-          {/* Filter bar (table view only) */}
           {view === 'table' && (
             <TokensFilterBar filters={filters} onChange={setFilters} />
           )}
 
-          {/* Stats */}
           <div className="flex items-center gap-3 text-xs text-muted-foreground shrink-0">
             <span className="tabular-nums">
               {displayTokens.length}
@@ -184,17 +177,30 @@ export function TokensManager({ initialTokens, tokenGraph }: TokensManagerProps)
               tokens={displayTokens}
               onEdit={openEdit}
               onDelete={deleteToken}
+              selectedCssVar={editToken?.cssVar}
               className="flex-1 min-h-0"
             />
-            <TokenEditSheet
-              token={editToken}
+
+            {/* Detail panel as Sheet overlay */}
+            <Sheet
               open={sheetOpen}
-              onOpenChange={setSheetOpen}
-              onSave={handleSave}
-              onReset={resetOverride}
-              onDelete={deleteToken}
-              allTokens={tokens}
-            />
+              onOpenChange={(open) => { if (!open) closeEdit() }}
+            >
+              <SheetContent
+                side="right"
+                className="p-0 sm:max-w-[440px] w-full overflow-hidden flex flex-col"
+                close={false}
+              >
+                <TokenDetailPanel
+                  token={editToken}
+                  onClose={closeEdit}
+                  onSave={handleSave}
+                  onReset={resetOverride}
+                  onDelete={deleteToken}
+                  allTokens={tokens}
+                />
+              </SheetContent>
+            </Sheet>
           </>
         ) : (
           <div className="flex-1 min-h-0">

@@ -2,7 +2,7 @@
    Source: tokens/components/menubar.json
    Run: npm run tokens:build */
 
-[data-slot='menubar'] {
+:root {
   --menubar-height: 2.25rem;
   --menubar-item-px: 0.5rem;
   --menubar-item-py: 0.25rem;

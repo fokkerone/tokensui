@@ -9,7 +9,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/registry/default/ui/tooltip";
+} from "@/registry/default/ui/tooltip/base";
 import { ChevronRight, ExternalLink } from "lucide-react";
 import { templates } from "@/config/templates";
 import { Icons } from "@/components/icons";

@@ -7,7 +7,7 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "@/registry/default/ui/tooltip";
+} from "@/registry/default/ui/tooltip/radix";
 import { CheckIcon, CopyIcon } from "lucide-react";
 
 export default function InputDemo() {

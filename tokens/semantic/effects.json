@@ -2,59 +2,73 @@
   "blur": {
     "xs": {
       "$type": "dimension",
-      "$value": "4px"
+      "$value": "var(--spacing)"
     },
     "sm": {
       "$type": "dimension",
-      "$value": "8px"
+      "$value": "calc(var(--spacing) * 2)"
     },
     "md": {
       "$type": "dimension",
-      "$value": "12px"
+      "$value": "calc(var(--spacing) * 3)"
     },
     "lg": {
       "$type": "dimension",
-      "$value": "16px"
+      "$value": "calc(var(--spacing) * 4)"
     },
     "xl": {
       "$type": "dimension",
-      "$value": "24px"
+      "$value": "calc(var(--spacing) * 6)"
     },
     "2xl": {
       "$type": "dimension",
-      "$value": "40px"
+      "$value": "calc(var(--spacing) * 10)"
     },
     "3xl": {
       "$type": "dimension",
-      "$value": "64px"
+      "$value": "calc(var(--spacing) * 16)"
     }
   },
+
   "perspective": {
     "dramatic": {
       "$type": "dimension",
-      "$value": "100px"
+      "$value": "calc(var(--spacing) * 25)"
     },
     "near": {
       "$type": "dimension",
-      "$value": "300px"
+      "$value": "calc(var(--spacing) * 75)"
     },
     "normal": {
       "$type": "dimension",
-      "$value": "500px"
+      "$value": "calc(var(--spacing) * 125)"
     },
     "midrange": {
       "$type": "dimension",
-      "$value": "800px"
+      "$value": "calc(var(--spacing) * 200)"
     },
     "distant": {
       "$type": "dimension",
-      "$value": "1200px"
+      "$value": "calc(var(--spacing) * 300)"
     }
   },
+
   "aspect": {
     "video": {
       "$type": "string",
       "$value": "16 / 9"
+    },
+    "square": {
+      "$type": "string",
+      "$value": "1 / 1"
+    },
+    "portrait": {
+      "$type": "string",
+      "$value": "3 / 4"
+    },
+    "ultrawide": {
+      "$type": "string",
+      "$value": "21 / 9"
     }
   }
 }

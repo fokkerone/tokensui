@@ -9,6 +9,11 @@ function toAbsolute(urlPath: string): string {
   return urlPath.startsWith('http') ? urlPath : `https://toui.dev${urlPath}`;
 }
 
+/** Returns true for hrefs that represent real pages (not fragment-only links like #github) */
+function isRealHref(href: string): boolean {
+  return href.startsWith('/') || href.startsWith('https://')
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
 
@@ -18,13 +23,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Static pages
   const main: MainNavItem[] = sitemapConfig.mainNav ?? [];
   for (const item of main) {
-    if (item?.href) entries.push({ url: toAbsolute(item.href) });
+    if (item?.href && isRealHref(item.href)) entries.push({ url: toAbsolute(item.href) });
   }
   entries.push({ url: toAbsolute('/examples') });
 
   // All docs pages (including radix variants) from contentlayer
   for (const doc of allDocs) {
-    if (doc.slug) {
+    if (doc.slug && doc.slug.startsWith('/')) {
       entries.push({ url: toAbsolute(doc.slug) });
     }
   }
@@ -57,10 +62,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entries.push({ url: toAbsolute(`/pattern/${comp.slug}`) });
   }
 
-  // Footer nav links
+  // Footer nav links — skip fragment-only anchors like #github / #twitter
   const footer: FooterNavItem[] = sitemapConfig.footerNav ?? [];
   for (const item of footer) {
-    if (item?.href) entries.push({ url: toAbsolute(item.href) });
+    if (item?.href && isRealHref(item.href)) entries.push({ url: toAbsolute(item.href) });
   }
 
   // De-duplicate by url

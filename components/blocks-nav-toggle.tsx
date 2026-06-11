@@ -6,7 +6,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/registry/default/ui/tooltip";
+} from "@/registry/default/ui/tooltip/radix";
 import { PanelRightOpen } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 

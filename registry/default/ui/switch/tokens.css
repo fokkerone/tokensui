@@ -2,7 +2,7 @@
    Source: tokens/components/switch.json
    Run: npm run tokens:build */
 
-[data-slot='switch'] {
+:root {
   --switch-height-sm: 1.25rem;
   --switch-height-md: 1.5rem;
   --switch-height-lg: 2rem;

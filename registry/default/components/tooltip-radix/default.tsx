@@ -1,4 +1,6 @@
-import { Button } from "@/registry/default/ui/button/base";
+import { Button } from "@/registry/default/ui/button/radix";
+import "@/registry/default/ui/button/tokens.css";
+
 import {
   Tooltip,
   TooltipContent,
@@ -12,13 +14,13 @@ export default function TooltipDemo() {
     <TooltipProvider>
       <Tooltip>
         <TooltipTrigger asChild>
-          <Button variant="outline">
+          <Button variant="outline" data-slot="button">
             <Info className="h-4 w-4" />
-            Default tooltip
+            Radix-Tooltip
           </Button>
         </TooltipTrigger>
         <TooltipContent>
-          <p>Get detailed information about this feature.</p>
+          <p>Get more information about this feature.</p>
         </TooltipContent>
       </Tooltip>
     </TooltipProvider>

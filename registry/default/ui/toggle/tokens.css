@@ -2,7 +2,7 @@
    Source: tokens/components/toggle.json
    Run: npm run tokens:build */
 
-[data-slot='toggle'] {
+:root {
   --toggle-height-sm: 1.75rem;
   --toggle-height-md: 2.125rem;
   --toggle-height-lg: 2.5rem;

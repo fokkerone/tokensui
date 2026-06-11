@@ -2,7 +2,7 @@
    Source: tokens/components/command.json
    Run: npm run tokens:build */
 
-[data-slot='command'] {
+:root {
   --command-width-sm: 16rem;
   --command-width-md: 20rem;
   --command-width-lg: 24rem;

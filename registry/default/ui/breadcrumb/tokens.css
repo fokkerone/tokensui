@@ -2,7 +2,7 @@
    Source: tokens/components/breadcrumb.json
    Run: npm run tokens:build */
 
-[data-slot='breadcrumb'] {
+:root {
   --breadcrumb-text: var(--component-text-sm);
   --breadcrumb-separator-size: 0.875rem;
   --breadcrumb-gap: var(--component-gap-sm);

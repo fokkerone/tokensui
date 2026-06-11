@@ -1593,55 +1593,67 @@
     },
     "blur-xs": {
       "$type": "dimension",
-      "$value": "4px"
+      "$value": "var(--spacing)"
     },
     "blur-sm": {
       "$type": "dimension",
-      "$value": "8px"
+      "$value": "calc(var(--spacing) * 2)"
     },
     "blur-md": {
       "$type": "dimension",
-      "$value": "12px"
+      "$value": "calc(var(--spacing) * 3)"
     },
     "blur-lg": {
       "$type": "dimension",
-      "$value": "16px"
+      "$value": "calc(var(--spacing) * 4)"
     },
     "blur-xl": {
       "$type": "dimension",
-      "$value": "24px"
+      "$value": "calc(var(--spacing) * 6)"
     },
     "blur-2xl": {
       "$type": "dimension",
-      "$value": "40px"
+      "$value": "calc(var(--spacing) * 10)"
     },
     "blur-3xl": {
       "$type": "dimension",
-      "$value": "64px"
+      "$value": "calc(var(--spacing) * 16)"
     },
     "perspective-dramatic": {
       "$type": "dimension",
-      "$value": "100px"
+      "$value": "calc(var(--spacing) * 25)"
     },
     "perspective-near": {
       "$type": "dimension",
-      "$value": "300px"
+      "$value": "calc(var(--spacing) * 75)"
     },
     "perspective-normal": {
       "$type": "dimension",
-      "$value": "500px"
+      "$value": "calc(var(--spacing) * 125)"
     },
     "perspective-midrange": {
       "$type": "dimension",
-      "$value": "800px"
+      "$value": "calc(var(--spacing) * 200)"
     },
     "perspective-distant": {
       "$type": "dimension",
-      "$value": "1200px"
+      "$value": "calc(var(--spacing) * 300)"
     },
     "aspect-video": {
       "$type": "string",
       "$value": "16 / 9"
+    },
+    "aspect-square": {
+      "$type": "string",
+      "$value": "1 / 1"
+    },
+    "aspect-portrait": {
+      "$type": "string",
+      "$value": "3 / 4"
+    },
+    "aspect-ultrawide": {
+      "$type": "string",
+      "$value": "21 / 9"
     },
     "radius": {
       "$type": "dimension",
@@ -1903,99 +1915,99 @@
       "$value": "calc(var(--spacing) * 512)",
       "$description": "128rem — 2048px"
     },
-    "box-2xs": {
+    "shadows-box-2xs": {
       "$type": "shadow",
       "$value": "0 1px rgb(0 0 0 / 0.05)"
     },
-    "box-xs": {
+    "shadows-box-xs": {
       "$type": "shadow",
       "$value": "0 1px 2px 0 rgb(0 0 0 / 0.05)"
     },
-    "box-sm": {
+    "shadows-box-sm": {
       "$type": "shadow",
       "$value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)"
     },
-    "box-md": {
+    "shadows-box-md": {
       "$type": "shadow",
       "$value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)"
     },
-    "box-lg": {
+    "shadows-box-lg": {
       "$type": "shadow",
       "$value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)"
     },
-    "box-xl": {
+    "shadows-box-xl": {
       "$type": "shadow",
       "$value": "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)"
     },
-    "box-2xl": {
+    "shadows-box-2xl": {
       "$type": "shadow",
       "$value": "0 25px 50px -12px rgb(0 0 0 / 0.25)"
     },
-    "box-shadow": {
+    "shadows-box-shadow": {
       "$type": "shadow",
       "$value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)"
     },
-    "box-inner": {
+    "shadows-box-inner": {
       "$type": "shadow",
       "$value": "inset 0 2px 4px 0 rgb(0 0 0 / 0.05)"
     },
-    "box-drop-shadow": {
+    "shadows-box-drop-shadow": {
       "$type": "shadow",
       "$value": "0 1px 2px rgb(0 0 0 / 0.1), 0 1px 1px rgb(0 0 0 / 0.06)"
     },
-    "inset-2xs": {
+    "shadows-inset-2xs": {
       "$type": "shadow",
       "$value": "inset 0 1px rgb(0 0 0 / 0.05)"
     },
-    "inset-xs": {
+    "shadows-inset-xs": {
       "$type": "shadow",
       "$value": "inset 0 1px 1px rgb(0 0 0 / 0.05)"
     },
-    "inset-sm": {
+    "shadows-inset-sm": {
       "$type": "shadow",
       "$value": "inset 0 2px 4px rgb(0 0 0 / 0.05)"
     },
-    "drop-xs": {
+    "shadows-drop-xs": {
       "$type": "shadow",
       "$value": "0 1px 1px rgb(0 0 0 / 0.05)"
     },
-    "drop-sm": {
+    "shadows-drop-sm": {
       "$type": "shadow",
       "$value": "0 1px 2px rgb(0 0 0 / 0.15)"
     },
-    "drop-md": {
+    "shadows-drop-md": {
       "$type": "shadow",
       "$value": "0 3px 3px rgb(0 0 0 / 0.12)"
     },
-    "drop-lg": {
+    "shadows-drop-lg": {
       "$type": "shadow",
       "$value": "0 4px 4px rgb(0 0 0 / 0.15)"
     },
-    "drop-xl": {
+    "shadows-drop-xl": {
       "$type": "shadow",
       "$value": "0 9px 7px rgb(0 0 0 / 0.1)"
     },
-    "drop-2xl": {
+    "shadows-drop-2xl": {
       "$type": "shadow",
       "$value": "0 25px 25px rgb(0 0 0 / 0.15)"
     },
-    "text-2xs": {
+    "shadows-text-2xs": {
       "$type": "shadow",
       "$value": "0px 1px 0px rgb(0 0 0 / 0.15)"
     },
-    "text-xs": {
+    "shadows-text-xs": {
       "$type": "shadow",
       "$value": "0px 1px 1px rgb(0 0 0 / 0.2)"
     },
-    "text-sm": {
+    "shadows-text-sm": {
       "$type": "shadow",
       "$value": "0px 1px 0px rgb(0 0 0 / 0.075), 0px 1px 1px rgb(0 0 0 / 0.075), 0px 2px 2px rgb(0 0 0 / 0.075)"
     },
-    "text-md": {
+    "shadows-text-md": {
       "$type": "shadow",
       "$value": "0px 1px 1px rgb(0 0 0 / 0.1), 0px 1px 2px rgb(0 0 0 / 0.1), 0px 2px 4px rgb(0 0 0 / 0.1)"
     },
-    "text-lg": {
+    "shadows-text-lg": {
       "$type": "shadow",
       "$value": "0px 1px 2px rgb(0 0 0 / 0.1), 0px 3px 2px rgb(0 0 0 / 0.1), 0px 4px 8px rgb(0 0 0 / 0.1)"
     },
@@ -2041,9 +2053,13 @@
     },
     "font-size-xs": {
       "$type": "dimension",
-      "$value": "0.75rem"
+      "$value": "0.625rem"
     },
     "font-size-sm": {
+      "$type": "dimension",
+      "$value": "0.75rem"
+    },
+    "font-size-md": {
       "$type": "dimension",
       "$value": "0.875rem"
     },
@@ -3442,6 +3458,24 @@
       "$type": "dimension",
       "$value": "18rem",
       "$description": "288px"
+    },
+    "tooltip-bg": {
+      "$type": "color",
+      "$value": "var(--popover)",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--popover)"
+        }
+      }
+    },
+    "tooltip-text-color": {
+      "$type": "color",
+      "$value": "var(--popover-foreground)",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--popover-foreground)"
+        }
+      }
     }
   }
 }

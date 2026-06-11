@@ -2,7 +2,7 @@
    Source: tokens/components/accordion.json
    Run: npm run tokens:build */
 
-[data-slot='accordion'] {
+:root {
   --accordion-px: var(--component-px-lg);
   --accordion-py: 1rem;
   --accordion-gap: var(--component-gap-md);

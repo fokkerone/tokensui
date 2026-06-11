@@ -2,7 +2,7 @@
    Source: tokens/components/sheet.json
    Run: npm run tokens:build */
 
-[data-slot='sheet'] {
+:root {
   --sheet-width-sm: 20rem;
   --sheet-width-md: 24rem;
   --sheet-width-lg: 32rem;

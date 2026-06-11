@@ -2,7 +2,7 @@
    Source: tokens/components/button.json
    Run: npm run tokens:build */
 
-[data-slot='button'] {
+:root {
   --button-height-xs: var(--component-height-xs);
   --button-height-sm: var(--component-height-sm);
   --button-height-md: var(--component-height-md);

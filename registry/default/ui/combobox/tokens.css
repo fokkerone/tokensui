@@ -2,7 +2,7 @@
    Source: tokens/components/combobox.json
    Run: npm run tokens:build */
 
-[data-slot='combobox'] {
+:root {
   --combobox-height-sm: var(--component-height-sm);
   --combobox-height-md: var(--component-height-md);
   --combobox-height-lg: var(--component-height-lg);

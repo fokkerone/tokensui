@@ -38,7 +38,7 @@ export default function Page() {
   return (
     <>
       {/* Hero + AntigravityScene — full viewport */}
-      <div className="relative h-[99vh] -mt-24 w-full overflow-hidden">
+      <div className="relative h-[99vh] max-h-[900px] -mt-24 w-full overflow-hidden">
         <AntigravityScene />
         <div className="relative -z-10 h-[95vh] flex items-center">
           <SiteHero />
