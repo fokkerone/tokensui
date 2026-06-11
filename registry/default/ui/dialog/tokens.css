@@ -2,7 +2,7 @@
    Source: tokens/components/dialog.json
    Run: npm run tokens:build */
 
-[data-slot='dialog'] {
+:root {
   --dialog-px: var(--component-px-xl);
   --dialog-py: var(--component-px-xl);
   --dialog-gap: var(--component-gap-lg);

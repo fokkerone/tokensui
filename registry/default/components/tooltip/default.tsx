@@ -1,17 +1,21 @@
-import { Button } from '@/registry/default/ui/button/base';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/registry/default/ui/tooltip/base';
-import { Info } from 'lucide-react';
-
+import { Button } from "@/registry/default/ui/button/base";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/registry/default/ui/tooltip/base";
+import { Info } from "lucide-react";
+import "@/registry/default/ui/tooltip/tokens.css";
 export default function BaseTooltipDemo() {
   return (
     <TooltipProvider>
       <Tooltip>
-        <TooltipTrigger render={<Button variant="outline" />}>
-          <Info className="h-4 w-4" />
-          Default tooltip
-        </TooltipTrigger>
+        <TooltipTrigger
+          render={<Button>Base Tooltip-Trigger</Button>}
+        ></TooltipTrigger>
         <TooltipContent>
-          <p>Get detailed information about this feature.</p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
         </TooltipContent>
       </Tooltip>
     </TooltipProvider>

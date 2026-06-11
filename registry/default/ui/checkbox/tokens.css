@@ -2,7 +2,7 @@
    Source: tokens/components/checkbox.json
    Run: npm run tokens:build */
 
-[data-slot='checkbox'] {
+:root {
   --checkbox-size-sm: calc(var(--spacing) * 4);
   --checkbox-size-md: calc(var(--spacing) * 4.5);
   --checkbox-size-lg: calc(var(--spacing) * 5);

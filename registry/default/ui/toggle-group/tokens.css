@@ -2,7 +2,7 @@
    Source: tokens/components/toggle-group.json
    Run: npm run tokens:build */
 
-[data-slot='toggle-group'] {
+:root {
   --toggle-group-gap-sm: 0.125rem;
   --toggle-group-gap-md: 0.25rem;
   --toggle-group-gap-lg: 0.25rem;

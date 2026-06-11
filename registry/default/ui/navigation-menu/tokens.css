@@ -2,7 +2,7 @@
    Source: tokens/components/navigation-menu.json
    Run: npm run tokens:build */
 
-[data-slot='navigation-menu'] {
+:root {
   --navigation-menu-trigger-height: 2.25rem;
   --navigation-menu-trigger-px: 1rem;
   --navigation-menu-trigger-py: 0.5rem;

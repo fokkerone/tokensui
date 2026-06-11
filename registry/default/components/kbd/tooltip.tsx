@@ -4,7 +4,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/registry/default/ui/tooltip";
+} from "@/registry/default/ui/tooltip/base";
 
 export default function KbdTooltip() {
   return (

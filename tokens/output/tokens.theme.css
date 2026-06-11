@@ -336,19 +336,22 @@
 }
 
 @theme {
-  --blur-xs: 4px;
-  --blur-sm: 8px;
-  --blur-md: 12px;
-  --blur-lg: 16px;
-  --blur-xl: 24px;
-  --blur-2xl: 40px;
-  --blur-3xl: 64px;
-  --perspective-dramatic: 100px;
-  --perspective-near: 300px;
-  --perspective-normal: 500px;
-  --perspective-midrange: 800px;
-  --perspective-distant: 1200px;
+  --blur-xs: var(--spacing);
+  --blur-sm: calc(var(--spacing) * 2);
+  --blur-md: calc(var(--spacing) * 3);
+  --blur-lg: calc(var(--spacing) * 4);
+  --blur-xl: calc(var(--spacing) * 6);
+  --blur-2xl: calc(var(--spacing) * 10);
+  --blur-3xl: calc(var(--spacing) * 16);
+  --perspective-dramatic: calc(var(--spacing) * 25);
+  --perspective-near: calc(var(--spacing) * 75);
+  --perspective-normal: calc(var(--spacing) * 125);
+  --perspective-midrange: calc(var(--spacing) * 200);
+  --perspective-distant: calc(var(--spacing) * 300);
   --aspect-video: 16 / 9;
+  --aspect-square: 1 / 1;
+  --aspect-portrait: 3 / 4;
+  --aspect-ultrawide: 21 / 9;
   --component-height-2xs: calc(var(--spacing) * 5);
   --component-height-xs: calc(var(--spacing) * 6);
   --component-height-sm: calc(var(--spacing) * 8);
@@ -388,8 +391,9 @@
   --font-family-serif: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
   --font-family-sans: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
-  --font-size-xs: 0.75rem;
-  --font-size-sm: 0.875rem;
+  --font-size-xs: 0.625rem;
+  --font-size-sm: 0.75rem;
+  --font-size-md: 0.875rem;
   --font-size-base: 1rem;
   --font-size-lg: 1.125rem;
   --font-size-xl: 1.25rem;

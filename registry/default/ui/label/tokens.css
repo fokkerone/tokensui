@@ -2,7 +2,7 @@
    Source: tokens/components/label.json
    Run: npm run tokens:build */
 
-[data-slot='label'] {
+:root {
   --label-text: var(--component-text-sm);
   --label-helper-text: var(--component-text-xs);
   --label-gap: var(--component-gap-xs);

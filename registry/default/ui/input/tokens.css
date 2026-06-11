@@ -2,7 +2,7 @@
    Source: tokens/components/input.json
    Run: npm run tokens:build */
 
-[data-slot='input'] {
+:root {
   --input-height-sm: var(--component-height-sm);
   --input-height-md: var(--component-height-md);
   --input-height-lg: var(--component-height-lg);

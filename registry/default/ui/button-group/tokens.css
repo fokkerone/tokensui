@@ -2,6 +2,6 @@
    Source: tokens/components/button-group.json
    Run: npm run tokens:build */
 
-[data-slot='button-group'] {
+:root {
   --button-group-gap: var(--component-gap-xs);
 }

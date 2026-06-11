@@ -4,8 +4,6 @@ import { Slot } from "radix-ui";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "./variants";
 
-import "./button.css";
-
 interface ButtonProps
   extends React.ComponentProps<"button">, VariantProps<typeof buttonVariants> {
   asChild?: boolean;

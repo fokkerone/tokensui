@@ -10,7 +10,7 @@
 import { NextResponse } from "next/server";
 import { generateTokensCSS } from "@/lib/generate-tokens-css";
 
-import colors from "@/tokens/colors.json";
+import colors from "@/tokens/semantic/colors.json";
 import spacing from "@/tokens/spacing.json";
 import sizes from "@/tokens/sizes.json";
 import breakpoints from "@/tokens/breakpoints.json";

@@ -1,9 +1,31 @@
 {
   "tooltip": {
-    "px": { "$type": "dimension", "$value": "var(--component-px-sm)", "$description": "8px" },
+    "px": {
+      "$type": "dimension",
+      "$value": "var(--component-px-sm)",
+      "$description": "8px"
+    },
     "py": { "$type": "dimension", "$value": "0.25rem", "$description": "4px" },
-    "text": { "$type": "dimension", "$value": "var(--component-text-xs)", "$description": "10px" },
+    "text": {
+      "$type": "dimension",
+      "$value": "var(--component-text-xs)",
+      "$description": "10px"
+    },
     "radius": { "$type": "dimension", "$value": "var(--component-radius-sm)" },
-    "max-width": { "$type": "dimension", "$value": "18rem", "$description": "288px" }
+    "max-width": {
+      "$type": "dimension",
+      "$value": "18rem",
+      "$description": "288px"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "var(--popover)",
+      "$extensions": { "mode": { "dark": "var(--popover)" } }
+    },
+    "text-color": {
+      "$type": "color",
+      "$value": "var(--popover-foreground)",
+      "$extensions": { "mode": { "dark": "var(--popover-foreground)" } }
+    }
   }
 }

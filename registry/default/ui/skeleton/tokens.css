@@ -2,6 +2,6 @@
    Source: tokens/components/skeleton.json
    Run: npm run tokens:build */
 
-[data-slot='skeleton'] {
+:root {
   --skeleton-radius: var(--component-radius-sm);
 }

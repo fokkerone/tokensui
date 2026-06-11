@@ -2,7 +2,7 @@
    Source: tokens/components/textarea.json
    Run: npm run tokens:build */
 
-[data-slot='textarea'] {
+:root {
   --textarea-px-sm: var(--component-px-sm);
   --textarea-px-md: var(--component-px-md);
   --textarea-px-lg: var(--component-px-lg);

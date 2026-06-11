@@ -1593,55 +1593,67 @@
     },
     "blur-xs": {
       "$type": "dimension",
-      "$value": "4px"
+      "$value": "var(--spacing)"
     },
     "blur-sm": {
       "$type": "dimension",
-      "$value": "8px"
+      "$value": "calc(var(--spacing) * 2)"
     },
     "blur-md": {
       "$type": "dimension",
-      "$value": "12px"
+      "$value": "calc(var(--spacing) * 3)"
     },
     "blur-lg": {
       "$type": "dimension",
-      "$value": "16px"
+      "$value": "calc(var(--spacing) * 4)"
     },
     "blur-xl": {
       "$type": "dimension",
-      "$value": "24px"
+      "$value": "calc(var(--spacing) * 6)"
     },
     "blur-2xl": {
       "$type": "dimension",
-      "$value": "40px"
+      "$value": "calc(var(--spacing) * 10)"
     },
     "blur-3xl": {
       "$type": "dimension",
-      "$value": "64px"
+      "$value": "calc(var(--spacing) * 16)"
     },
     "perspective-dramatic": {
       "$type": "dimension",
-      "$value": "100px"
+      "$value": "calc(var(--spacing) * 25)"
     },
     "perspective-near": {
       "$type": "dimension",
-      "$value": "300px"
+      "$value": "calc(var(--spacing) * 75)"
     },
     "perspective-normal": {
       "$type": "dimension",
-      "$value": "500px"
+      "$value": "calc(var(--spacing) * 125)"
     },
     "perspective-midrange": {
       "$type": "dimension",
-      "$value": "800px"
+      "$value": "calc(var(--spacing) * 200)"
     },
     "perspective-distant": {
       "$type": "dimension",
-      "$value": "1200px"
+      "$value": "calc(var(--spacing) * 300)"
     },
     "aspect-video": {
       "$type": "string",
       "$value": "16 / 9"
+    },
+    "aspect-square": {
+      "$type": "string",
+      "$value": "1 / 1"
+    },
+    "aspect-portrait": {
+      "$type": "string",
+      "$value": "3 / 4"
+    },
+    "aspect-ultrawide": {
+      "$type": "string",
+      "$value": "21 / 9"
     },
     "radius": {
       "$type": "dimension",
@@ -2041,9 +2053,13 @@
     },
     "font-size-xs": {
       "$type": "dimension",
-      "$value": "0.75rem"
+      "$value": "0.625rem"
     },
     "font-size-sm": {
+      "$type": "dimension",
+      "$value": "0.75rem"
+    },
+    "font-size-md": {
       "$type": "dimension",
       "$value": "0.875rem"
     },
@@ -3442,6 +3458,24 @@
       "$type": "dimension",
       "$value": "18rem",
       "$description": "288px"
+    },
+    "tooltip-bg": {
+      "$type": "color",
+      "$value": "var(--popover)",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--popover)"
+        }
+      }
+    },
+    "tooltip-text-color": {
+      "$type": "color",
+      "$value": "var(--popover-foreground)",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--popover-foreground)"
+        }
+      }
     }
   }
 }

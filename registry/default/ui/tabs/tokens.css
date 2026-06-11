@@ -2,7 +2,7 @@
    Source: tokens/components/tabs.json
    Run: npm run tokens:build */
 
-[data-slot='tabs'] {
+:root {
   --tabs-px-xs: 0.5rem;
   --tabs-px-sm: 0.625rem;
   --tabs-px-md: 0.75rem;

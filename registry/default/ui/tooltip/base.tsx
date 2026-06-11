@@ -1,8 +1,14 @@
-import "./tokens.css"
 import * as React from "react";
 import { Tooltip as TooltipPrimitive } from "@base-ui/react";
-import { cva, type VariantProps } from "class-variance-authority";
+
 import { cn } from "@/lib/utils";
+import {
+  TooltipVariants,
+  tooltipArrowBackgroundVariants,
+  tooltipArrowStrokeVariants,
+} from "./variants";
+import type { VariantProps } from "class-variance-authority";
+import "./tokens.css";
 
 function TooltipProvider({
   delay = 0,
@@ -29,27 +35,10 @@ function TooltipTrigger({
   return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />;
 }
 
-const tooltipVariants = cva(
-  "z-55 animate-in fade-in-0 zoom-in-95 data-[closed]:animate-out data-[closed]:fade-out-0 data-[closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 w-fit max-w-(--tooltip-max-width) origin-(--radix-tooltip-content-transform-origin) rounded-(--tooltip-radius) px-(--tooltip-px) py-(--tooltip-py) text-(length:--tooltip-text) text-balance",
-  {
-    variants: {
-      variant: {
-        default:
-          "dark:border dark:border-border bg-zinc-950 text-white dark:bg-zinc-300 dark:text-black shadow-md shadow-black/5",
-        light:
-          "border border-border bg-background text-foreground shadow-md shadow-black/5",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-    },
-  },
-);
-
 export interface TooltipContentProps
   extends
     React.ComponentProps<typeof TooltipPrimitive.Popup>,
-    VariantProps<typeof tooltipVariants> {
+    VariantProps<typeof TooltipVariants> {
   sideOffset?: TooltipPrimitive.Positioner.Props["sideOffset"];
   side?: TooltipPrimitive.Positioner.Props["side"];
   align?: TooltipPrimitive.Positioner.Props["align"];
@@ -80,7 +69,7 @@ function TooltipContent({
       >
         <TooltipPrimitive.Popup
           data-slot="tooltip-content"
-          className={cn(tooltipVariants({ variant }), className)}
+          className={cn(TooltipVariants({ variant }), className)}
           {...props}
         >
           {children}
@@ -90,30 +79,6 @@ function TooltipContent({
     </TooltipPrimitive.Portal>
   );
 }
-
-const tooltipArrowBackgroundVariants = cva("", {
-  variants: {
-    variant: {
-      default: "fill-zinc-950 dark:fill-zinc-300",
-      light: "fill-background",
-    },
-  },
-  defaultVariants: {
-    variant: "default",
-  },
-});
-
-const tooltipArrowStrokeVariants = cva("", {
-  variants: {
-    variant: {
-      default: "",
-      light: "stroke-background stroke-border",
-    },
-  },
-  defaultVariants: {
-    variant: "default",
-  },
-});
 
 export interface TooltipArrowProps
   extends
@@ -150,5 +115,5 @@ export {
   TooltipContent,
   TooltipProvider,
   TooltipArrow,
-  tooltipVariants,
+  TooltipVariants,
 };

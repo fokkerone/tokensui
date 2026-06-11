@@ -2,7 +2,7 @@
    Source: tokens/components/avatar.json
    Run: npm run tokens:build */
 
-[data-slot='avatar'] {
+:root {
   --avatar-size-xs: calc(var(--spacing) * 6);
   --avatar-size-sm: calc(var(--spacing) * 8);
   --avatar-size-md: calc(var(--spacing) * 10);

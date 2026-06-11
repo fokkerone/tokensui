@@ -2,7 +2,7 @@
    Source: tokens/components/progress.json
    Run: npm run tokens:build */
 
-[data-slot='progress'] {
+:root {
   --progress-height-sm: 0.25rem;
   --progress-height-md: 0.375rem;
   --progress-height-lg: 0.5rem;
