@@ -108,11 +108,13 @@ export default function SiteHero() {
             <Zap className="size-4 text-muted-foreground" />
           </MovingLabel>
 
-          <h1 className="text-2xl lg:text-[5rem] font-bold text-center">
-            UI/DX Quantum Leap
+          <h1 className="text-2xl lg:text-[7rem] font-bold text-center">
+            Design Tokenized Component Library
           </h1>
-          <h2 className="text-center text-3xl max-w-3xl">
-            with nextgen DesignToken React UI library
+          <h2 className="text-center text-2xl max-w-3xl">
+            For Tailwind CSS, React, and Next.js — Theming on Component level,
+            not just colors. <br />
+            Ready for Design.md
           </h2>
 
           <div className="flex items-center gap-3.5 mb-4">
