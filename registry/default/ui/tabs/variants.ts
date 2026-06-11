@@ -16,43 +16,38 @@ export const tabsListVariants = cva("flex items-center shrink-0", {
       pill: "rounded-full",
     },
     size: {
-      xs: "gap-(--tabs-gap-xs)",
-      sm: "gap-(--tabs-gap-sm)",
-      md: "gap-(--tabs-gap-md)",
-      lg: "gap-(--tabs-gap-lg)",
+      xs: tokens(tabsTriggerSizes, "xs"),
+      sm: tokens(tabsTriggerSizes, "sm"),
+      md: tokens(tabsTriggerSizes, "md"),
+      lg: tokens(tabsTriggerSizes, "lg"),
     },
   },
   compoundVariants: [
-    // Default variant — add container padding
-    { variant: "default", size: "xs", className: "p-2" },
-    { variant: "default", size: "sm", className: "p-2" },
-    { variant: "default", size: "md", className: "p-1" },
-    { variant: "default", size: "lg", className: "p-2" },
     // Rounded container
 
     {
       variant: "default",
       shape: "default",
       size: "xs",
-      className: "rounded-(--tabs-radius)",
+      className: "rounded-(--trulla)",
     },
     {
       variant: "default",
       shape: "default",
       size: "sm",
-      className: "rounded-(--tabs-radius)",
+      className: "rounded-(--trulla)",
     },
     {
       variant: "default",
       shape: "default",
       size: "md",
-      className: "rounded-(--tabs-radius)",
+      className: "rounded-(--trulla)",
     },
     {
       variant: "default",
       shape: "default",
       size: "lg",
-      className: "rounded-(--tabs-radius)",
+      className: "rounded-xl",
     },
     // Line — wider gaps
     { variant: "line", size: "xs", className: "gap-4" },
@@ -74,6 +69,7 @@ export const tabsListVariants = cva("flex items-center shrink-0", {
   defaultVariants: {
     variant: "default",
     size: "sm",
+    shape: "default",
   },
 });
 

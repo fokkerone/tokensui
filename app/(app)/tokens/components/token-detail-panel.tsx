@@ -362,7 +362,7 @@ export function TokenDetailPanel({
   }
 
   return (
-    <div className="flex flex-col w-[420px] min-h-0 border-l border-border bg-background">
+    <div className="flex flex-col h-full bg-background overflow-hidden">
       {/* ── Color preview banner ── */}
       <div className="relative shrink-0">
         <ColorPreviewBanner value={previewValue} />
