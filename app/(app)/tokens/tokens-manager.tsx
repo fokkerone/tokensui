@@ -4,7 +4,7 @@ import { useState, useMemo } from 'react'
 import { useTokenStore } from './hooks/use-token-store'
 import { TokensFilterBar } from './components/tokens-filter-bar'
 import { TokensTable } from './components/tokens-table'
-import { TokenEditSheet } from './components/token-edit-sheet'
+import { TokenDetailPanel } from './components/token-detail-panel'
 import { TokenDiagram } from './components/token-diagram'
 import { TokenSetsSidebar, SET_CONFIG, type SetSelection } from './components/token-sets-sidebar'
 import type { TokenEntry, TokenOverride, TokenSet } from './types'
@@ -50,9 +50,8 @@ export function TokensManager({ initialTokens, tokenGraph }: TokensManagerProps)
     filters,
     setFilters,
     editToken,
-    sheetOpen,
-    setSheetOpen,
     openEdit,
+    closeEdit,
     saveOverride,
     resetOverride,
     deleteToken,
@@ -75,6 +74,7 @@ export function TokensManager({ initialTokens, tokenGraph }: TokensManagerProps)
 
   async function handleSave(cssVar: string, updates: TokenOverride) {
     saveOverride(cssVar, updates)
+    closeEdit()
     try {
       await fetch('/api/tokens', {
         method: 'POST',
@@ -178,24 +178,26 @@ export function TokensManager({ initialTokens, tokenGraph }: TokensManagerProps)
 
         {/* Content */}
         {view === 'table' ? (
-          <>
+          <div className="flex flex-1 min-h-0 overflow-hidden">
             <TokensTable
               flat
               tokens={displayTokens}
               onEdit={openEdit}
               onDelete={deleteToken}
+              selectedCssVar={editToken?.cssVar}
               className="flex-1 min-h-0"
             />
-            <TokenEditSheet
-              token={editToken}
-              open={sheetOpen}
-              onOpenChange={setSheetOpen}
-              onSave={handleSave}
-              onReset={resetOverride}
-              onDelete={deleteToken}
-              allTokens={tokens}
-            />
-          </>
+            {editToken && (
+              <TokenDetailPanel
+                token={editToken}
+                onClose={closeEdit}
+                onSave={handleSave}
+                onReset={resetOverride}
+                onDelete={deleteToken}
+                allTokens={tokens}
+              />
+            )}
+          </div>
         ) : (
           <div className="flex-1 min-h-0">
             <TokenDiagram

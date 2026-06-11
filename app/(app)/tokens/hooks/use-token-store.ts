@@ -151,6 +151,11 @@ export function useTokenStore(initialTokens: TokenEntry[]) {
     setSheetOpen(true);
   }
 
+  function closeEdit() {
+    setEditToken(null);
+    setSheetOpen(false);
+  }
+
   return {
     tokens,
     filteredTokens,
@@ -161,6 +166,7 @@ export function useTokenStore(initialTokens: TokenEntry[]) {
     sheetOpen,
     setSheetOpen,
     openEdit,
+    closeEdit,
     saveOverride,
     resetOverride,
     deleteToken,
