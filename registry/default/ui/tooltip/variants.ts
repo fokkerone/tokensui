@@ -32,18 +32,21 @@ import { tokens } from "@/lib/utils";
 // );
 export const TooltipVariants = cva(
   `z-55 animate-in fade-in-0 zoom-in-95 data-closed:animate-out data-[closed]:fade-out-0
-   data-closed:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 
-   data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 w-fit 
-   max-w-(--tooltip-max-width) 
-   origin-(--radix-tooltip-content-transform-origin) 
-   rounded-(--tooltip-radius) 
-   px-(--tooltip-px) 
-   py-(--tooltip-py) 
-   text-pink-200 
-   text-sm
-  bg-(--tooltip-bg) 
-
-   text-balance`,
+   data-closed:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2
+   data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 w-fit
+   max-w-(--tooltip-max-width) rounded-(--tooltip-radius)
+   px-(--tooltip-px) py-(--tooltip-py) text-sm text-balance`,
+  {
+    variants: {
+      variant: {
+        default: "bg-zinc-950 text-white dark:bg-zinc-300 dark:text-black shadow-md",
+        light: "border border-border bg-background text-foreground shadow-md",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+    },
+  },
 );
 
 export const tooltipArrowBackgroundVariants = cva("", {

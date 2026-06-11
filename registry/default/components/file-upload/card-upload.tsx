@@ -19,7 +19,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/registry/default/ui/tooltip/base";
+} from "@/registry/default/ui/tooltip/radix";
 import {
   CloudUpload,
   FileArchiveIcon,
