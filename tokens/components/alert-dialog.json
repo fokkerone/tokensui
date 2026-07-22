@@ -1,0 +1,13 @@
+{
+  "alert-dialog": {
+    "px": { "$type": "dimension", "$value": "var(--component-px-md)", "$description": "1rem — Base UI content & footer inline padding (p-4)" },
+    "py": { "$type": "dimension", "$value": "var(--component-px-md)", "$description": "1rem — Base UI content & footer block padding (p-4)" },
+    "gap": { "$type": "dimension", "$value": "var(--component-gap-xl)", "$description": "1rem — content section gap (gap-4), shared by both designs" },
+    "radius": { "$type": "dimension", "$value": "var(--component-radius-lg)", "$description": "rounded-xl — Base UI content corner radius" },
+    "radix": {
+      "py": { "$type": "dimension", "$value": "var(--component-px-xl)", "$description": "1.5rem — Radix (legacy) content padding (p-6)" },
+      "radius": { "$type": "dimension", "$value": "var(--component-radius-md)", "$description": "rounded-lg — Radix (legacy) content corner radius" },
+      "max-width": { "$type": "dimension", "$value": "32rem", "$description": "512px — Radix (legacy) content max width (max-w-lg)" }
+    }
+  }
+}

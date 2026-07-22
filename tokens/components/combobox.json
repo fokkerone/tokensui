@@ -1,15 +1,15 @@
 {
   "combobox": {
     "height": {
-      "sm": { "$type": "dimension", "$value": "var(--component-height-sm)" },
-      "md": { "$type": "dimension", "$value": "var(--component-height-md)" },
-      "lg": { "$type": "dimension", "$value": "var(--component-height-lg)" }
+      "sm": { "$type": "dimension", "$value": "var(--components-height-sm)" },
+      "md": { "$type": "dimension", "$value": "var(--components-height-md)" },
+      "lg": { "$type": "dimension", "$value": "var(--components-height-lg)" }
     },
     "px": {
-      "sm": { "$type": "dimension", "$value": "var(--component-px-sm)" },
-      "md": { "$type": "dimension", "$value": "var(--component-px-md)" },
-      "lg": { "$type": "dimension", "$value": "var(--component-px-lg)" }
+      "sm": { "$type": "dimension", "$value": "var(--components-px-sm)" },
+      "md": { "$type": "dimension", "$value": "var(--components-px-md)" },
+      "lg": { "$type": "dimension", "$value": "var(--components-px-lg)" }
     },
-    "radius": { "$type": "dimension", "$value": "var(--component-radius-md)" }
+    "radius": { "$type": "dimension", "$value": "var(--components-radius-md)" }
   }
 }

@@ -8,6 +8,6 @@
   --sidebar-width-wide: 20rem;
   --sidebar-header-height: 3.5rem;
   --sidebar-footer-height: 3.5rem;
-  --sidebar-px: var(--component-px-md);
-  --sidebar-gap: var(--component-gap-sm);
+  --sidebar-px: var(--components-px-md);
+  --sidebar-gap: var(--components-gap-sm);
 }

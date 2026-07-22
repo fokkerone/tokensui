@@ -1,0 +1,13 @@
+/* hover-card tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/hover-card.json
+   Run: npm run tokens:build */
+
+:root {
+  --hover-card-width: 16rem;
+  --hover-card-radius: var(--component-radius-md);
+  --hover-card-padding: 0.625rem;
+  --hover-card-radius-bordered: var(--component-radius-sm);
+  --hover-card-padding-bordered: var(--component-px-md);
+  --hover-card-bg: var(--popover);
+  --hover-card-text-color: var(--popover-foreground);
+}

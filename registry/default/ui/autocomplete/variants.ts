@@ -1,132 +1,109 @@
-import { cva } from "class-variance-authority";
-import styles from "./autocomplete.module.css";
+import { cva } from 'class-variance-authority'
 import { tokens } from '@/lib/utils'
-import { avatarSizes } from '@/registry/default/ui/avatar/tokens'
+import { autocompleteInputSizes } from './tokens'
 
-const AvatarRootVariants = cva(`relative flex shrink-0 ${styles.root}`, {
-  variants: {
-    appearance: {
-      default: "",
-      light: "",
-      outline: "",
-      ghost: "border-transparent bg-transparent",
-    },
-    disabled: {
-      true: "opacity-50 pointer-events-none",
-    },
-    size: {
-      xs: tokens(avatarSizes, 'xs'),
-      sm: tokens(avatarSizes, 'sm'),
-      md: tokens(avatarSizes, 'md'),
-      lg: tokens(avatarSizes, 'lg'),
-      xl: tokens(avatarSizes, 'xl'),
-    },
-  },
-  compoundVariants: [],
-  defaultVariants: {
-    appearance: "default",
-    size: "md",
-  },
-});
+/**
+ * Autocomplete Variants — Tier 3
+ *
+ * Every spacing / size / radius value resolves to an `--autocomplete-*` CSS
+ * variable (see ./tokens.ts + ./tokens.css). Shared by base.tsx + radix.tsx.
+ */
 
-const AvatarImageVariants = cva(`relative overflow-hidden`, {
-  variants: {
-    shape: {
-      circle: "rounded-full",
-      square: "rounded-none",
-      rounded: "rounded-md",
+// Input — the text field, sized by variant
+const autocompleteInputVariants = cva(
+  `flex w-full bg-background border border-input shadow-xs shadow-black/5 transition-[color,box-shadow]
+  text-foreground placeholder:text-muted-foreground/80
+  focus-visible:ring-ring/30 focus-visible:border-ring focus-visible:outline-none focus-visible:ring-[3px]
+  disabled:cursor-not-allowed disabled:opacity-60
+  [&[readonly]]:bg-muted/80 [&[readonly]]:cursor-not-allowed
+  aria-invalid:border-destructive/60 aria-invalid:ring-destructive/10
+  dark:aria-invalid:border-destructive dark:aria-invalid:ring-destructive/20`,
+  {
+    variants: {
+      variant: {
+        lg: tokens(autocompleteInputSizes, 'lg'),
+        md: tokens(autocompleteInputSizes, 'md'),
+        sm: tokens(autocompleteInputSizes, 'sm'),
+      },
+    },
+    defaultVariants: {
+      variant: 'md',
     },
   },
-  compoundVariants: [{ shape: "circle", className: "" }],
-  defaultVariants: {
-    shape: "circle",
-  },
-});
+)
 
-const AvatarFallbackVariants = cva(`relative overflow-hidden`, {
-  variants: {
-    shape: {
-      circle: "rounded-full",
-      square: "rounded-none",
-      rounded: "rounded-md",
-    },
-    size: {
-      xs: "",
-      sm: "",
-      md: "",
-      lg: "",
-      xl: "",
-    },
-  },
-  compoundVariants: [],
-  defaultVariants: {
-    shape: "circle",
-  },
-});
+// Control — relative wrapper around input + clear
+const autocompleteControlVariants = cva('relative')
 
-const AvatarBadgeVariants = cva(`absolute flex items-center justify-center`, {
-  variants: {
-    size: {
-      xs: "size-5",
-      sm: "size-5",
-      md: "size-3",
-      lg: "auto",
-      xl: "size-5",
-    },
+// Icon — decorative icon inside the control
+const autocompleteIconVariants = cva('h-4 w-4 opacity-50')
 
-    shape: {
-      circle: "",
-      square: "",
-      rounded: "",
-    },
+// Positioner — floating container placed against the anchor
+const autocompletePositionerVariants = cva('z-50 outline-none')
 
-    position: {
-      bottomRight: "-bottom-0.5 -right-0.5",
-      bottomLeft: "bottom-0 left-0 ",
-      topRight: "top-0 right-1 ",
-      topLeft: "top-0 left-0 ",
-    },
-  },
-  compoundVariants: [
-    {
-      shape: "circle",
-      position: "bottomRight",
-      className: "-right-1 bottom-1",
-    },
-  ],
-  defaultVariants: {
-    size: "md",
-    position: "bottomRight",
-  },
-});
+// Popup — the dropdown surface
+const autocompletePopupVariants = cva(
+  `py-(--autocomplete-popup-py) w-[var(--anchor-width)]
+  max-h-[min(var(--available-height),var(--autocomplete-popup-max-height))] max-w-[var(--available-width)]
+  overflow-y-auto scroll-pt-2 scroll-pb-2 overscroll-contain bg-[canvas]
+  rounded-(--autocomplete-radius) border border-border bg-popover text-popover-foreground shadow-md shadow-black/5
+  origin-[var(--transform-origin)] transition-[transform,scale,opacity] data-[ending-style]:scale-90
+  data-[ending-style]:opacity-0 data-[starting-style]:scale-90 data-[starting-style]:opacity-0`,
+)
 
-const AvatarStatusVariants = cva(`rounded-full ring-background`, {
-  variants: {
-    size: {
-      sm: "size-1.5",
-      md: "size-2",
-      lg: "size-2.5",
-      xl: "size-3.5",
-    },
-    variant: {
-      online: "bg-green-500 ring-2",
-      offline: "bg-gray-400 ring-2",
-      busy: "bg-red-500 ring-2",
-      unkown: "bg-gray-200 ring-2",
-      away: "bg-yellow-500 ring-2",
-    },
-  },
-  compoundVariants: [],
-  defaultVariants: {
-    size: "md",
-    variant: "unkown",
-  },
-});
+// List — vertical stack of items
+const autocompleteListVariants = cva('space-y-(--autocomplete-list-gap)')
+
+// Row — horizontal grouping of items
+const autocompleteRowVariants = cva('flex items-center gap-(--autocomplete-item-gap)')
+
+// Item — an individual selectable option
+const autocompleteItemVariants = cva(
+  `text-foreground relative flex cursor-default select-none items-center gap-(--autocomplete-item-gap)
+  rounded-(--autocomplete-radius) px-(--autocomplete-item-px) py-(--autocomplete-item-py) text-sm outline-hidden transition-colors
+  data-disabled:pointer-events-none data-disabled:opacity-50
+  [&_svg]:pointer-events-none [&_svg:not([role=img]):not([class*=text-])]:opacity-60 [&_svg:not([class*=size-])]:size-4 [&_svg]:shrink-0
+  data-[highlighted]:relative data-[highlighted]:z-0 data-[highlighted]:text-foreground data-[highlighted]:before:absolute
+  data-[highlighted]:before:inset-x-1 data-[highlighted]:before:inset-y-0 data-[highlighted]:before:z-[-1] data-[highlighted]:before:rounded-sm data-[highlighted]:before:bg-accent`,
+)
+
+// Status — inline status message (loading / count)
+const autocompleteStatusVariants = cva(
+  `px-(--autocomplete-section-px) py-(--autocomplete-section-py) text-sm text-muted-foreground empty:m-0 empty:p-0`,
+)
+
+// GroupLabel — heading for a group of items
+const autocompleteGroupLabelVariants = cva(
+  `px-(--autocomplete-section-px) py-(--autocomplete-section-py) text-xs text-muted-foreground font-medium`,
+)
+
+// Empty — shown when there are no matching options
+const autocompleteEmptyVariants = cva(
+  `px-(--autocomplete-section-px) py-(--autocomplete-section-py) text-sm text-muted-foreground empty:m-0 empty:p-0`,
+)
+
+// Clear — button that clears the input value
+const autocompleteClearVariants = cva(
+  `absolute cursor-pointer top-1/2 -translate-y-1/2 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100
+  focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none
+  data-[disabled]:pointer-events-none`,
+)
+
+// Separator — visual divider between groups
+const autocompleteSeparatorVariants = cva('my-1.5 h-px bg-muted')
 
 export {
-  AvatarRootVariants,
-  AvatarBadgeVariants,
-  AvatarImageVariants,
-  AvatarFallbackVariants,
-  AvatarStatusVariants,
-};
+  autocompleteInputVariants,
+  autocompleteControlVariants,
+  autocompleteIconVariants,
+  autocompletePositionerVariants,
+  autocompletePopupVariants,
+  autocompleteListVariants,
+  autocompleteRowVariants,
+  autocompleteItemVariants,
+  autocompleteStatusVariants,
+  autocompleteGroupLabelVariants,
+  autocompleteEmptyVariants,
+  autocompleteClearVariants,
+  autocompleteSeparatorVariants,
+}

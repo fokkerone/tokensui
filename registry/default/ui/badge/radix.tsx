@@ -3,6 +3,7 @@ import { cn } from "@/registry/default/lib/utils";
 import { type VariantProps } from "class-variance-authority";
 import { Slot as SlotPrimitive } from "radix-ui";
 import { badgeButtonVariants, badgeVariants } from "./variants";
+import "./tokens.css";
 
 export interface BadgeProps
   extends

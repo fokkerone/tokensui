@@ -1,0 +1,29 @@
+{
+  "resizeable": {
+    "thickness": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$description": "Separator line thickness (w-px / h-px)"
+    },
+    "hit-area": {
+      "$type": "dimension",
+      "$value": "var(--component-gap-xs)",
+      "$description": "0.25rem — invisible pointer hit region around the separator (after:w-1 / after:h-1)"
+    },
+    "handle-length": {
+      "$type": "dimension",
+      "$value": "var(--component-height-xs)",
+      "$description": "1.5rem — grip length along the separator (h-6)"
+    },
+    "handle-thickness": {
+      "$type": "dimension",
+      "$value": "var(--component-gap-xs)",
+      "$description": "0.25rem — grip thickness across the separator (w-1)"
+    },
+    "handle-radius": {
+      "$type": "dimension",
+      "$value": "var(--component-radius-md)",
+      "$description": "Grip corner radius (rounded-lg)"
+    }
+  }
+}

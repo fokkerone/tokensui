@@ -21,37 +21,7 @@
     "$value": "0.625rem",
     "$description": "Base border radius"
   },
-  "radius-sm": {
-    "$type": "dimension",
-    "$value": "calc(var(--radius) - 4px)",
-    "$description": "Small border radius variant"
-  },
-  "radius-md": {
-    "$type": "dimension",
-    "$value": "calc(var(--radius) - 2px)",
-    "$description": "Medium border radius variant"
-  },
-  "radius-lg": {
-    "$type": "dimension",
-    "$value": "var(--radius)",
-    "$description": "Large border radius variant (= base)"
-  },
-  "radius-xl": {
-    "$type": "dimension",
-    "$value": "calc(var(--radius) + 4px)"
-  },
-  "radius-2xl": {
-    "$type": "dimension",
-    "$value": "calc(var(--radius) + 8px)"
-  },
-  "radius-3xl": {
-    "$type": "dimension",
-    "$value": "calc(var(--radius) + 12px)"
-  },
-  "radius-4xl": {
-    "$type": "dimension",
-    "$value": "calc(var(--radius) + 16px)"
-  },
+
   "font": {
     "sans": {
       "$type": "fontFamily",

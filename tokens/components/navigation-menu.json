@@ -3,10 +3,10 @@
     "trigger-height": { "$type": "dimension", "$value": "2.25rem" },
     "trigger-px":     { "$type": "dimension", "$value": "1rem" },
     "trigger-py":     { "$type": "dimension", "$value": "0.5rem" },
-    "trigger-radius": { "$type": "dimension", "$value": "var(--component-radius-xs)" },
-    "trigger-text":   { "$type": "dimension", "$value": "var(--component-text-sm)" },
-    "popup-radius":   { "$type": "dimension", "$value": "var(--component-radius-md)" },
-    "link-radius":    { "$type": "dimension", "$value": "var(--component-radius-xs)" },
+    "trigger-radius": { "$type": "dimension", "$value": "var(--components-radius-xs)" },
+    "trigger-text":   { "$type": "dimension", "$value": "var(--components-text-sm)" },
+    "popup-radius":   { "$type": "dimension", "$value": "var(--components-radius-md)" },
+    "link-radius":    { "$type": "dimension", "$value": "var(--components-radius-xs)" },
     "link-padding":   { "$type": "dimension", "$value": "0.5rem" }
   }
 }

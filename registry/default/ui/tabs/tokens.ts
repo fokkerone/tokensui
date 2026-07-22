@@ -42,28 +42,59 @@ export const tabsTriggerSizes = {
     px: "px-(--tabs-px-xs)",
     py: "py-(--tabs-py-xs)",
     gap: "gap-(--tabs-gap-xs)",
-    text: "text-(--tabs-text-xs)",
+    text: `text-(length:--tabs-text-xs)`,
     icon: "[&_svg]:size-(--tabs-icon-size-xs)",
   },
   sm: {
     px: "px-(--tabs-px-sm)",
     py: "py-(--tabs-py-sm)",
     gap: "gap-(--tabs-gap-sm)",
-    text: "text-(--tabs-text-sm)",
+    text: `text-(length:--tabs-text-sm)`,
     icon: "[&_svg]:size-(--tabs-icon-size-sm)",
   },
   md: {
     px: "px-(--tabs-px-md)",
     py: "py-(--tabs-py-md)",
     gap: "gap-(--tabs-gap-md)",
-    text: "text-(--tabs-text-md)",
+    text: `text-(length:--tabs-text-md)`,
     icon: "[&_svg]:size-(--tabs-icon-size-md)",
   },
   lg: {
     px: "px-(--tabs-px-lg)",
     py: "py-(--tabs-py-lg)",
     gap: "gap-(--tabs-gap-lg)",
-    text: "text-(--tabs-text-lg)",
+    text: `text-(length:--tabs-text-lg)`,
+    icon: "[&_svg]:size-(--tabs-icon-size-lg)",
+  },
+} satisfies Record<string, Record<string, string>>;
+
+export const tabsListVariants = {
+  xs: {
+    px: "px-(--tabs-px-xs)",
+    py: "py-(--tabs-py-xs)",
+    gap: "gap-(--tabs-gap-xs)",
+    text: `text-(length:--tabs-text-xs)`,
+    icon: "[&_svg]:size-(--tabs-icon-size-xs)",
+  },
+  sm: {
+    px: "px-(--tabs-px-sm)",
+    py: "py-(--tabs-py-sm)",
+    gap: "gap-(--tabs-gap-sm)",
+    text: `text-(length:--tabs-text-sm)`,
+    icon: "[&_svg]:size-(--tabs-icon-size-sm)",
+  },
+  md: {
+    px: "px-(--tabs-px-md)",
+    py: "py-(--tabs-py-md)",
+    gap: "gap-(--tabs-gap-md)",
+    text: `text-(length:--tabs-text-md)`,
+    icon: "[&_svg]:size-(--tabs-icon-size-md)",
+  },
+  lg: {
+    px: "px-(--tabs-px-lg)",
+    py: "py-(--tabs-py-lg)",
+    gap: "gap-(--tabs-gap-lg)",
+    text: `text-(length:--tabs-text-lg)`,
     icon: "[&_svg]:size-(--tabs-icon-size-lg)",
   },
 } satisfies Record<string, Record<string, string>>;

@@ -1,35 +1,99 @@
 {
   "badge": {
     "height": {
-      "sm": { "$type": "dimension", "$value": "calc(var(--spacing) * 4.5)", "$description": "1.125rem — 18px" },
-      "md": { "$type": "dimension", "$value": "calc(var(--spacing) * 5)",   "$description": "1.25rem  — 20px" },
-      "lg": { "$type": "dimension", "$value": "calc(var(--spacing) * 6)",   "$description": "1.5rem   — 24px" }
+      "sm": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 4.5)",
+        "$description": "1.125rem — 18px"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 5)",
+        "$description": "1.25rem  — 20px"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 6)",
+        "$description": "1.5rem   — 24px"
+      }
     },
-    "radius": { "$type": "dimension", "$value": "var(--component-radius-sm)", "$description": "calc(var(--radius) - 2px)" },
+    "radius": {
+      "$type": "dimension",
+      "$value": "var(--components-radius-sm)",
+      "$description": "calc(var(--radius) - 2px)"
+    },
     "px": {
-      "sm": { "$type": "dimension", "$value": "var(--component-px-xs)", "$description": "0.5rem — px-2" },
-      "md": { "$type": "dimension", "$value": "var(--component-px-sm)", "$description": "0.75rem — px-3" },
-      "lg": { "$type": "dimension", "$value": "var(--component-px-md)", "$description": "1rem — px-4" }
+      "sm": {
+        "$type": "dimension",
+        "$value": "var(--components-px-xs)",
+        "$description": "0.5rem — px-2"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "var(--components-px-sm)",
+        "$description": "0.75rem — px-3"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "var(--components-px-md)",
+        "$description": "1rem — px-4"
+      }
     },
     "gap": {
-      "sm": { "$type": "dimension", "$value": "var(--component-gap-xs)" },
-      "md": { "$type": "dimension", "$value": "var(--component-gap-xs)" },
-      "lg": { "$type": "dimension", "$value": "var(--component-gap-sm)" }
+      "sm": { "$type": "dimension", "$value": "var(--components-gap-xs)" },
+      "md": { "$type": "dimension", "$value": "var(--components-gap-xs)" },
+      "lg": { "$type": "dimension", "$value": "var(--components-gap-sm)" }
     },
     "text": {
-      "sm": { "$type": "dimension", "$value": "calc(var(--spacing) * 3)",    "$description": "0.75rem — 12px — für 18px Badge" },
-      "md": { "$type": "dimension", "$value": "calc(var(--spacing) * 3)",    "$description": "0.75rem — 12px — für 20px Badge" },
-      "lg": { "$type": "dimension", "$value": "calc(var(--spacing) * 3.5)",  "$description": "0.875rem — 14px — für 24px Badge" }
+      "sm": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 3)",
+        "$description": "0.75rem — 12px — für 18px Badge"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 3)",
+        "$description": "0.75rem — 12px — für 20px Badge"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 3.5)",
+        "$description": "0.875rem — 14px — für 24px Badge"
+      }
     },
     "icon": {
-      "sm": { "$type": "dimension", "$value": "calc(var(--spacing) * 3)",   "$description": "0.75rem — 12px" },
-      "md": { "$type": "dimension", "$value": "calc(var(--spacing) * 3.5)", "$description": "0.875rem — 14px" },
-      "lg": { "$type": "dimension", "$value": "calc(var(--spacing) * 3.5)", "$description": "0.875rem — 14px" }
+      "sm": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 3)",
+        "$description": "0.75rem — 12px"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 3.5)",
+        "$description": "0.875rem — 14px"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 3.5)",
+        "$description": "0.875rem — 14px"
+      }
     },
     "min-width": {
-      "sm": { "$type": "dimension", "$value": "calc(var(--spacing) * 5)",   "$description": "1.25rem" },
-      "md": { "$type": "dimension", "$value": "calc(var(--spacing) * 6)",   "$description": "1.5rem" },
-      "lg": { "$type": "dimension", "$value": "calc(var(--spacing) * 7)",   "$description": "1.75rem" }
+      "sm": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 5)",
+        "$description": "1.25rem"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 6)",
+        "$description": "1.5rem"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 7)",
+        "$description": "1.75rem"
+      }
     }
   }
 }

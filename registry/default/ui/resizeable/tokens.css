@@ -1,0 +1,11 @@
+/* resizeable tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/resizeable.json
+   Run: npm run tokens:build */
+
+:root {
+  --resizeable-thickness: 1px;
+  --resizeable-hit-area: var(--component-gap-xs);
+  --resizeable-handle-length: var(--component-height-xs);
+  --resizeable-handle-thickness: var(--component-gap-xs);
+  --resizeable-handle-radius: var(--component-radius-md);
+}

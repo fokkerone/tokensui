@@ -18,7 +18,7 @@ import {
 import {
   RadioGroup,
   RadioGroupItem,
-} from "@/registry/default/ui/radio-group/radix";
+} from "@/registry/default/ui/radio-group/____radix";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { RiCheckboxCircleFill } from "@remixicon/react";
 import { useForm } from "react-hook-form";

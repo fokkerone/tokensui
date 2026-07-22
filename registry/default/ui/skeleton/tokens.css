@@ -3,5 +3,5 @@
    Run: npm run tokens:build */
 
 :root {
-  --skeleton-radius: var(--component-radius-sm);
+  --skeleton-radius: var(--components-radius-sm);
 }

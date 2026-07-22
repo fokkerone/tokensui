@@ -69,11 +69,19 @@
     "$value": "oklch(0.884 0.01 85)",
     "$extensions": { "mode": { "dark": "oklch(0.28 0.022 85)" } }
   },
+
   "muted-foreground": {
     "$type": "color",
     "$value": "oklch(0.45 0.03 85)",
     "$extensions": { "mode": { "dark": "oklch(0.62 0.025 85)" } }
   },
+
+  "accent": {
+    "$type": "color",
+    "$value": "oklch(0.45 0.03 85)",
+    "$extensions": { "mode": { "dark": "oklch(0.62 0.025 85)" } }
+  },
+
   "border": {
     "$type": "color",
     "$value": "oklch(0.87 0.02 85)",

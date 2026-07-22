@@ -2,18 +2,25 @@
    Run: npm run tokens:build */
 
 @import "../../registry/default/ui/accordion/tokens.css";
+@import "../../registry/default/ui/alert-dialog/tokens.css";
 @import "../../registry/default/ui/alert/tokens.css";
+@import "../../registry/default/ui/aspect-ratio/tokens.css";
+@import "../../registry/default/ui/autocomplete/tokens.css";
 @import "../../registry/default/ui/avatar/tokens.css";
 @import "../../registry/default/ui/badge/tokens.css";
 @import "../../registry/default/ui/breadcrumb/tokens.css";
 @import "../../registry/default/ui/button-group/tokens.css";
 @import "../../registry/default/ui/button/tokens.css";
 @import "../../registry/default/ui/card/tokens.css";
+@import "../../registry/default/ui/carousel/tokens.css";
 @import "../../registry/default/ui/checkbox/tokens.css";
+@import "../../registry/default/ui/collapsible/tokens.css";
 @import "../../registry/default/ui/combobox/tokens.css";
 @import "../../registry/default/ui/command/tokens.css";
 @import "../../registry/default/ui/dialog/tokens.css";
+@import "../../registry/default/ui/hover-card/tokens.css";
 @import "../../registry/default/ui/input/tokens.css";
+@import "../../registry/default/ui/item/tokens.css";
 @import "../../registry/default/ui/label/tokens.css";
 @import "../../registry/default/ui/menu/tokens.css";
 @import "../../registry/default/ui/menubar/tokens.css";
@@ -24,6 +31,8 @@
 @import "../../registry/default/ui/popover/tokens.css";
 @import "../../registry/default/ui/progress/tokens.css";
 @import "../../registry/default/ui/radio-group/tokens.css";
+@import "../../registry/default/ui/resizeable/tokens.css";
+@import "../../registry/default/ui/scroll-area/tokens.css";
 @import "../../registry/default/ui/select/tokens.css";
 @import "../../registry/default/ui/separator/tokens.css";
 @import "../../registry/default/ui/sheet/tokens.css";
@@ -38,3 +47,4 @@
 @import "../../registry/default/ui/toggle-group/tokens.css";
 @import "../../registry/default/ui/toggle/tokens.css";
 @import "../../registry/default/ui/tooltip/tokens.css";
+@import "../../registry/default/ui/tree/tokens.css";

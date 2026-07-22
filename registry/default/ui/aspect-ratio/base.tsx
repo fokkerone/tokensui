@@ -1,4 +1,6 @@
+import "./tokens.css";
 import { cn } from "@/lib/utils";
+import { aspectRatioVariants } from "./variants";
 
 function AspectRatio({
   ratio,
@@ -13,7 +15,7 @@ function AspectRatio({
           "--ratio": ratio,
         } as React.CSSProperties
       }
-      className={cn("relative aspect-(--ratio)", className)}
+      className={cn(aspectRatioVariants(), className)}
       {...props}
     />
   );

@@ -1,7 +1,7 @@
-import { cva } from 'class-variance-authority'
-import styles from './badge.module.css'
-import { tokens } from '@/lib/utils'
-import { badgeColors, badgeSizes } from './tokens'
+import { cva } from "class-variance-authority";
+
+import { tokens } from "@/lib/utils";
+import { badgeColors, badgeSizes } from "./tokens";
 
 /**
  * Badge variants — uses the CSS-var token pattern.
@@ -19,67 +19,68 @@ export const badgeVariants = cva(
    border border-transparent font-medium
    rounded-(--badge-radius)
    focus:ring-offset-2 ring-offset-background
-   [&_svg]:-ms-px [&_svg]:shrink-0 ${styles.badge}`,
+   [&_svg]:-ms-px [&_svg]:shrink-0`,
   {
     variants: {
       // ── Colour slots (set --badge-bg + --badge-text) ──────────────────
       variant: {
-        primary:     tokens(badgeColors, 'primary'),
-        secondary:   tokens(badgeColors, 'secondary'),
-        success:     tokens(badgeColors, 'success'),
-        warning:     tokens(badgeColors, 'warning'),
-        info:        tokens(badgeColors, 'info'),
-        destructive: tokens(badgeColors, 'destructive'),
+        primary: tokens(badgeColors, "primary"),
+        secondary: tokens(badgeColors, "secondary"),
+        success: tokens(badgeColors, "success"),
+        warning: tokens(badgeColors, "warning"),
+        info: tokens(badgeColors, "info"),
+        destructive: tokens(badgeColors, "destructive"),
         // Legacy alias: outline = secondary colour + outline appearance
         outline: [
-          tokens(badgeColors, 'secondary'),
-          'bg-transparent border-[color-mix(in_oklch,var(--badge-bg)_60%,transparent)] text-[--badge-text-light,var(--badge-bg)]',
-        ].join(' '),
+          tokens(badgeColors, "secondary"),
+          "bg-transparent border-[color-mix(in_oklch,var(--badge-bg)_60%,transparent)] text-[--badge-text-light,var(--badge-bg)]",
+        ].join(" "),
       },
 
       // ── Appearance (consumes colour slots) ────────────────────────────
       appearance: {
         // Solid fill: directly use the slot vars
-        default: 'bg-(--badge-bg) text-(--badge-text)',
+        default: "bg-(--badge-bg) text-(--badge-text)",
 
         // Tinted fill: 20% tint of bg, fg = the bg colour itself
         light: [
-          'bg-[color-mix(in_oklch,var(--badge-bg)_20%,transparent)]',
-          'border-[color-mix(in_oklch,var(--badge-bg)_30%,transparent)]',
-          'text-[--badge-text-light,var(--badge-bg)]',
-        ].join(' '),
+          "bg-[color-mix(in_oklch,var(--badge-bg)_20%,transparent)]",
+          "border-[color-mix(in_oklch,var(--badge-bg)_30%,transparent)]",
+          "text-[--badge-text-light,var(--badge-bg)]",
+        ].join(" "),
 
         // Transparent with coloured border + text
         outline: [
-          'bg-transparent',
-          'border-[color-mix(in_oklch,var(--badge-bg)_60%,transparent)]',
-          'text-[--badge-text-light,var(--badge-bg)]',
-        ].join(' '),
+          "bg-transparent",
+          "border-[color-mix(in_oklch,var(--badge-bg)_60%,transparent)]",
+          "text-[--badge-text-light,var(--badge-bg)]",
+        ].join(" "),
 
         // Fully transparent, just coloured text
-        ghost: 'bg-transparent border-transparent text-[--badge-text-light,var(--badge-bg)]',
+        ghost:
+          "bg-transparent border-transparent text-[--badge-text-light,var(--badge-bg)]",
       },
 
       // ── Size (consumes --badge-* sizing tokens from :root) ────────────
       size: {
-        xs: tokens(badgeSizes, 'sm'),
-        sm: tokens(badgeSizes, 'sm'),
-        md: tokens(badgeSizes, 'md'),
-        lg: tokens(badgeSizes, 'lg'),
+        xs: tokens(badgeSizes, "sm"),
+        sm: tokens(badgeSizes, "sm"),
+        md: tokens(badgeSizes, "md"),
+        lg: tokens(badgeSizes, "lg"),
         // Legacy alias
-        xl: tokens(badgeSizes, 'lg'),
+        xl: tokens(badgeSizes, "lg"),
       },
 
       // ── Shape ─────────────────────────────────────────────────────────
       shape: {
-        square:  'rounded-none',
-        rounded: 'rounded-(--badge-radius)',
-        circle:  'rounded-full',
+        square: "rounded-none",
+        rounded: "rounded-(--badge-radius)",
+        circle: "rounded-full",
       },
 
       // ── States ────────────────────────────────────────────────────────
       disabled: {
-        true: 'opacity-50 pointer-events-none',
+        true: "opacity-50 pointer-events-none",
       },
     },
 
@@ -89,38 +90,42 @@ export const badgeVariants = cva(
     compoundVariants: [
       // Success light / outline need a darker green text for contrast
       {
-        variant: 'success',
-        appearance: ['light', 'outline'],
-        className: '[--badge-text-light:var(--color-success-foreground-inverse)]',
+        variant: "success",
+        appearance: ["light", "outline"],
+        className:
+          "[--badge-text-light:var(--color-success-foreground-inverse)]",
       },
       // Warning needs explicit yellow text
       {
-        variant: 'warning',
-        appearance: ['light', 'outline', 'ghost'],
-        className: 'dark:[--badge-text-light:var(--color-amber-400)] [--badge-text-light:var(--color-amber-700)]',
+        variant: "warning",
+        appearance: ["light", "outline", "ghost"],
+        className:
+          "dark:[--badge-text-light:var(--color-amber-400)] [--badge-text-light:var(--color-amber-700)]",
       },
       // Info needs explicit blue text
       {
-        variant: 'info',
-        appearance: ['light', 'outline', 'ghost'],
-        className: 'dark:[--badge-text-light:var(--color-blue-400)] [--badge-text-light:var(--color-blue-800)]',
+        variant: "info",
+        appearance: ["light", "outline", "ghost"],
+        className:
+          "dark:[--badge-text-light:var(--color-blue-400)] [--badge-text-light:var(--color-blue-800)]",
       },
       // Destructive needs explicit red text
       {
-        variant: 'destructive',
-        appearance: ['light', 'outline', 'ghost'],
-        className: 'dark:[--badge-text-light:var(--color-rose-400)] [--badge-text-light:var(--color-red-700)]',
+        variant: "destructive",
+        appearance: ["light", "outline", "ghost"],
+        className:
+          "dark:[--badge-text-light:var(--color-rose-400)] [--badge-text-light:var(--color-red-700)]",
       },
     ],
 
     defaultVariants: {
-      variant:    'primary',
-      appearance: 'default',
-      size:       'md',
-      shape:      'rounded',
+      variant: "primary",
+      appearance: "default",
+      size: "md",
+      shape: "rounded",
     },
   },
-)
+);
 
 export const badgeButtonVariants = cva(
   `cursor-pointer transition-all inline-flex items-center justify-center leading-none
@@ -128,18 +133,18 @@ export const badgeButtonVariants = cva(
   {
     variants: {
       variant: {
-        default:     '',
-        destructive: 'bg-destructive text-destructive-foreground',
+        default: "",
+        destructive: "bg-destructive text-destructive-foreground",
       },
       size: {
-        sm: 'size-4 [&>svg]:size-3',
-        md: 'size-4 [&>svg]:size-3.5',
-        lg: 'size-5 [&>svg]:size-4',
+        sm: "size-4 [&>svg]:size-3",
+        md: "size-4 [&>svg]:size-3.5",
+        lg: "size-5 [&>svg]:size-4",
       },
     },
     defaultVariants: {
-      variant: 'default',
-      size:    'md',
+      variant: "default",
+      size: "md",
     },
   },
-)
+);

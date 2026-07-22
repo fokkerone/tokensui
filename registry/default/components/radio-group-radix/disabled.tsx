@@ -5,7 +5,7 @@ import { Label } from "@/registry/default/ui/label/radix";
 import {
   RadioGroup,
   RadioGroupItem,
-} from "@/registry/default/ui/radio-group/radix";
+} from "@/registry/default/ui/radio-group/____radix";
 
 export default function RadioGroupDemo() {
   const id1 = useId();

@@ -3,6 +3,8 @@
 import React from 'react';
 import { cn } from '@/registry/default/lib/utils';
 import { Collapsible as BaseCollapsible } from '@base-ui/react';
+import { collapsiblePanelVariants, collapsibleTriggerVariants } from './variants';
+import './tokens.css';
 
 function Collapsible({ ...props }: React.ComponentProps<typeof BaseCollapsible.Root>) {
   return <BaseCollapsible.Root data-slot="collapsible" {...props} />;
@@ -16,7 +18,7 @@ function CollapsibleTrigger({
 }: React.ComponentProps<typeof BaseCollapsible.Trigger> & { asChild?: boolean }) {
   const triggerProps = {
     'data-slot': 'alert-dialog-trigger' as const,
-    className,
+    className: cn(collapsibleTriggerVariants(), className),
     ...props,
     ...(asChild && {
       render: children as React.ReactElement<Record<string, unknown>, string | React.JSXElementConstructor<unknown>>,
@@ -34,10 +36,7 @@ function CollapsiblePanel({ className, children, ...props }: React.ComponentProp
   return (
     <BaseCollapsible.Panel
       data-slot="collapsible-panel"
-      className={cn(
-        'overflow-hidden h-[var(--collapsible-panel-height)] transition-all ease-out data-[ending-style]:h-0 data-[starting-style]:h-0',
-        className,
-      )}
+      className={cn(collapsiblePanelVariants(), className)}
       {...props}
     >
       {children}

@@ -1,0 +1,7 @@
+{
+  "carousel": {
+    "gap": { "$type": "dimension", "$value": "var(--component-gap-xl)", "$description": "1rem — slide gap (-ml-4 offset / pl-4 inset)" },
+    "nav-offset": { "$type": "dimension", "$value": "3rem", "$description": "48px — prev/next button offset from the viewport edge (-left-12 etc.)" },
+    "nav-radius": { "$type": "dimension", "$value": "var(--component-radius-full)", "$description": "pill — prev/next button radius (rounded-full)" }
+  }
+}

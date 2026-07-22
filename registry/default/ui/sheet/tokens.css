@@ -8,7 +8,7 @@
   --sheet-width-lg: 32rem;
   --sheet-width-xl: 40rem;
   --sheet-width-full: 100vw;
-  --sheet-px: var(--component-px-xl);
-  --sheet-py: var(--component-px-xl);
-  --sheet-gap: var(--component-gap-lg);
+  --sheet-px: var(--components-px-xl);
+  --sheet-py: var(--components-px-xl);
+  --sheet-gap: var(--components-gap-lg);
 }

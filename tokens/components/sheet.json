@@ -7,8 +7,8 @@
       "xl":  { "$type": "dimension", "$value": "40rem",  "$description": "640px — extra wide" },
       "full":{ "$type": "dimension", "$value": "100vw",  "$description": "Full-width sheet" }
     },
-    "px": { "$type": "dimension", "$value": "var(--component-px-xl)" },
-    "py": { "$type": "dimension", "$value": "var(--component-px-xl)" },
-    "gap": { "$type": "dimension", "$value": "var(--component-gap-lg)" }
+    "px": { "$type": "dimension", "$value": "var(--components-px-xl)" },
+    "py": { "$type": "dimension", "$value": "var(--components-px-xl)" },
+    "gap": { "$type": "dimension", "$value": "var(--components-gap-lg)" }
   }
 }

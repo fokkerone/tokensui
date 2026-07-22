@@ -1,25 +1,32 @@
-import "./tokens.css"
+import "./tokens.css";
 import * as React from "react";
 import { cn } from "@/registry/default/lib/utils";
 import { Progress as BaseProgress } from "@base-ui/react";
-import { CircularProgress } from "./circular";
+import { ProgressCircle } from "./circular";
+import { progressTrackVariants, progressIndicatorVariants } from "./variants";
+import type { VariantProps } from "class-variance-authority";
+
 function Progress({
   className,
   children,
+  variant,
+  appearance,
+  size,
   ...props
-}: React.ComponentProps<typeof BaseProgress.Root>) {
+}: React.ComponentProps<typeof BaseProgress.Root> &
+  VariantProps<typeof progressTrackVariants>) {
   return (
     <BaseProgress.Root data-slot="progress" className="relative" {...props}>
       <BaseProgress.Track
         data-slot="progress-track"
         className={cn(
-          "bg-secondary block h-(--progress-height-md) w-full overflow-hidden rounded-(--progress-radius)",
+          progressTrackVariants({ variant, appearance, size }),
           className,
         )}
       >
         <BaseProgress.Indicator
           data-slot="progress-indicator"
-          className="bg-primary block h-full w-full transition-all"
+          className={progressIndicatorVariants()}
         />
       </BaseProgress.Track>
       {children}
@@ -43,4 +50,4 @@ function ProgressValue({
   );
 }
 
-export { Progress, ProgressValue, CircularProgress };
+export { Progress, ProgressValue, ProgressCircle };

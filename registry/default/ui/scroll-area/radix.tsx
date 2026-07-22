@@ -1,8 +1,11 @@
 'use client';
 
+import './tokens.css';
+
 import * as React from 'react';
 import { cn } from '@/registry/default/lib/utils';
 import { ScrollArea as ScrollAreaPrimitive } from 'radix-ui';
+import { scrollAreaScrollbarVariants, scrollAreaThumbVariants } from './variants';
 
 function ScrollArea({
   className,
@@ -38,14 +41,13 @@ function ScrollBar({
       data-slot="scroll-area-scrollbar"
       orientation={orientation}
       className={cn(
-        'flex touch-none select-none transition-colors',
-        orientation === 'vertical' && 'h-full w-2 border-l border-l-transparent p-[1px]',
-        orientation === 'horizontal' && 'h-2 flex-col border-t border-t-transparent p-[1px]',
+        scrollAreaScrollbarVariants({ orientation }),
+        'transition-colors',
         className,
       )}
       {...props}
     >
-      <ScrollAreaPrimitive.ScrollAreaThumb className="relative flex-1 rounded-full bg-border" />
+      <ScrollAreaPrimitive.ScrollAreaThumb className={scrollAreaThumbVariants()} />
     </ScrollAreaPrimitive.ScrollAreaScrollbar>
   );
 }

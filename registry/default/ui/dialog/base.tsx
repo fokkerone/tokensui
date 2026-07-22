@@ -4,6 +4,7 @@ import { cn } from '@/registry/default/lib/utils';
 import { buttonVariants } from '@/registry/default/ui/button/base';
 import { Dialog as DialogPrimitive } from '@base-ui/react';
 import { X } from 'lucide-react';
+import { dialogBackdropVariants, dialogPopupVariants } from './variants';
 
 function Dialog({ ...props }: React.ComponentProps<typeof DialogPrimitive.Root>) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />;
@@ -42,10 +43,7 @@ function DialogBackdrop({ className, ...props }: React.ComponentProps<typeof Dia
   return (
     <DialogPrimitive.Backdrop
       data-slot="dialog-backdrop"
-      className={cn(
-        'fixed inset-0 z-50 bg-black/30 [backdrop-filter:blur(4px)] transition-all duration-150 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0',
-        className,
-      )}
+      className={cn(dialogBackdropVariants(), className)}
       {...props}
     />
   );
@@ -60,17 +58,7 @@ function DialogPopup({
     <DialogPrimitive.Popup
       data-slot="dialog-popup"
       className={cn(
-        `
-          fixed z-50 grid
-          gap-(--dialog-gap) border bg-background p-(--dialog-py) shadow-lg shadow-black/5 
-          transition-all duration-150 
-          data-[ending-style]:scale-90 data-[ending-style]:opacity-0 
-          data-[starting-style]:scale-90 data-[starting-style]:opacity-0 
-          rounded-(--dialog-radius)
-        `,
-        fullscreen
-          ? 'inset-5'
-          : 'left-[50%] top-[50%] w-full max-w-[calc(100%-2rem)] sm:max-w-(--dialog-max-width) translate-x-[-50%] translate-y-[-50%]',
+        dialogPopupVariants({ variant: fullscreen ? 'fullscreen' : 'default' }),
         className,
       )}
       {...props}
