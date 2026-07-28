@@ -2,7 +2,14 @@
 
 import * as React from "react";
 import { cn } from "@/registry/default/lib/utils";
-import { cva, type VariantProps } from "class-variance-authority";
+import { type VariantProps } from "class-variance-authority";
+import {
+  cardVariantsRadix,
+  cardHeaderVariantsRadix,
+  cardContentVariantsRadix,
+  cardTableVariantsRadix,
+  cardFooterVariantsRadix,
+} from "./variants";
 
 // Define CardContext
 type CardContextType = {
@@ -22,84 +29,18 @@ const useCardContext = () => {
   return context;
 };
 
-// Variants
-const cardVariants = cva(
-  "flex flex-col items-stretch text-card-foreground rounded-xl",
-  {
-    variants: {
-      variant: {
-        default: "bg-card border border-border shadow-xs black/5",
-        accent: "bg-muted shadow-xs p-1",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-    },
-  },
-);
-
-const cardHeaderVariants = cva(
-  "flex items-center justify-between flex-wrap px-5 min-h-14 gap-2.5",
-  {
-    variants: {
-      variant: {
-        default: "border-b border-border",
-        accent: "",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-    },
-  },
-);
-
-const cardContentVariants = cva("grow p-5", {
-  variants: {
-    variant: {
-      default: "",
-      accent: "bg-card rounded-t-xl [&:last-child]:rounded-b-xl",
-    },
-  },
-  defaultVariants: {
-    variant: "default",
-  },
-});
-
-const cardTableVariants = cva("grid grow", {
-  variants: {
-    variant: {
-      default: "",
-      accent: "bg-card rounded-xl",
-    },
-  },
-  defaultVariants: {
-    variant: "default",
-  },
-});
-
-const cardFooterVariants = cva("flex items-center px-5 min-h-14", {
-  variants: {
-    variant: {
-      default: "border-t border-border",
-      accent: "bg-card rounded-b-xl mt-[2px]",
-    },
-  },
-  defaultVariants: {
-    variant: "default",
-  },
-});
-
 // Card Component
 function Card({
   className,
   variant = "default",
   ...props
-}: React.HTMLAttributes<HTMLDivElement> & VariantProps<typeof cardVariants>) {
+}: React.HTMLAttributes<HTMLDivElement> &
+  VariantProps<typeof cardVariantsRadix>) {
   return (
     <CardContext.Provider value={{ variant: variant || "default" }}>
       <div
         data-slot="card"
-        className={cn(cardVariants({ variant }), className)}
+        className={cn(cardVariantsRadix({ variant }), className)}
         {...props}
       />
     </CardContext.Provider>
@@ -115,7 +56,7 @@ function CardHeader({
   return (
     <div
       data-slot="card-header"
-      className={cn(cardHeaderVariants({ variant }), className)}
+      className={cn(cardHeaderVariantsRadix({ variant }), className)}
       {...props}
     />
   );
@@ -130,7 +71,7 @@ function CardContent({
   return (
     <div
       data-slot="card-content"
-      className={cn(cardContentVariants({ variant }), className)}
+      className={cn(cardContentVariantsRadix({ variant }), className)}
       {...props}
     />
   );
@@ -145,7 +86,7 @@ function CardTable({
   return (
     <div
       data-slot="card-table"
-      className={cn(cardTableVariants({ variant }), className)}
+      className={cn(cardTableVariantsRadix({ variant }), className)}
       {...props}
     />
   );
@@ -160,7 +101,7 @@ function CardFooter({
   return (
     <div
       data-slot="card-footer"
-      className={cn(cardFooterVariants({ variant }), className)}
+      className={cn(cardFooterVariantsRadix({ variant }), className)}
       {...props}
     />
   );

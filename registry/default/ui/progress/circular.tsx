@@ -3,6 +3,155 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
+interface ProgressCircleProps extends React.ComponentProps<"div"> {
+  /**
+   * Progress value from 0 to 100
+   */
+  value?: number;
+  /**
+   * Size of the circle in pixels
+   */
+  size?: number;
+  /**
+   * Width of the progress stroke
+   */
+  strokeWidth?: number;
+  /**
+   * How the track is rendered relative to the indicator:
+   * - `"full"` (default): track is a complete circle underneath the indicator
+   * - `"complement"`: track covers only the remaining arc; track and indicator
+   *   together form one ring, separated by a small gap at each junction
+   */
+  trackMode?: "full" | "complement";
+  /**
+   * Arc-length gap (in SVG user units) between indicator and track at each
+   * junction when `trackMode="complement"`. Defaults to `strokeWidth`.
+   */
+  trackGap?: number;
+  /**
+   * Additional className for the indicator stroke
+   */
+  indicatorClassName?: string;
+  /**
+   * Additional className for the track stroke
+   */
+  trackClassName?: string;
+  /**
+   * Content to display in the center of the circle
+   */
+  children?: React.ReactNode;
+}
+
+function ProgressCircle({
+  className,
+  indicatorClassName,
+  trackClassName,
+  value = 0,
+  size = 48,
+  strokeWidth = 4,
+  trackMode = "full",
+  trackGap,
+  children,
+  ...props
+}: ProgressCircleProps) {
+  const radius = (size - strokeWidth) / 2;
+  const circumference = radius * 2 * Math.PI;
+  // progressLen / trackLen split
+  const progressLen = (value / 100) * circumference;
+  const trackLen = circumference - progressLen;
+
+  // gap (arc-length pixels) at each of the two junction points
+  const g = trackMode === "complement" ? (trackGap ?? strokeWidth) : 0;
+
+  // ── Indicator ────────────────────────────────────────────────────────────
+  // Full mode:       use classic single-dash trick (dasharray = C) so offset
+  //                  always stays within the dash – no wrap-around split.
+  // Complement mode: shrink both ends by g; shift offset so arc starts at +g.
+  const indicatorDashArray =
+    trackMode === "complement"
+      ? `${Math.max(0, progressLen - 2 * g)} ${circumference - Math.max(0, progressLen - 2 * g)}`
+      : `${circumference}`;
+  // Full:        dashoffset = trackLen  → visible [0, progressLen]
+  // Complement:  dashoffset = C - g    → visible [g, progressLen - g]
+  const indicatorDashOffset =
+    trackMode === "complement" ? circumference - g : trackLen;
+
+  // ── Track ────────────────────────────────────────────────────────────────
+  // Full mode:       undefined → plain full circle
+  // Complement mode: shrink both ends; shift offset so arc starts at progressLen + g
+  //                  Use modulo to guard against negative offset (high values).
+  const trackArcLen = Math.max(0, trackLen - 2 * g);
+  const trackDashArray =
+    trackMode === "complement"
+      ? `${trackArcLen} ${circumference - trackArcLen}`
+      : undefined;
+  const trackDashOffset =
+    trackMode === "complement"
+      ? (((trackLen - g) % circumference) + circumference) % circumference
+      : undefined;
+
+  return (
+    <div
+      data-slot="progress-circle"
+      className={cn(
+        "relative inline-flex items-center justify-center",
+        className,
+      )}
+      style={{ width: size, height: size }}
+      {...props}
+    >
+      <svg
+        className="absolute inset-0 -rotate-90"
+        width={size}
+        height={size}
+        viewBox={`0 0 ${size} ${size}`}
+      >
+        <circle
+          data-slot="progress-circle-track"
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          stroke="currentColor"
+          strokeWidth={strokeWidth}
+          fill="none"
+          strokeLinecap={trackMode === "complement" ? "round" : undefined}
+          strokeDasharray={trackDashArray}
+          strokeDashoffset={trackDashOffset}
+          className={cn("text-secondary", trackClassName)}
+        />
+        <circle
+          data-slot="progress-circle-indicator"
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          stroke="currentColor"
+          strokeWidth={strokeWidth}
+          fill="none"
+          strokeDasharray={indicatorDashArray}
+          strokeDashoffset={indicatorDashOffset}
+          strokeLinecap="round"
+          className={cn(
+            "text-primary transition-all duration-300 ease-in-out",
+            indicatorClassName,
+          )}
+        />
+      </svg>
+      {children && (
+        <div
+          data-slot="progress-circle-content"
+          className="relative z-10 flex items-center justify-center"
+        >
+          {children}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Legacy component – kept for backward compatibility
+// ---------------------------------------------------------------------------
+
 interface CircularProgressProps {
   value: number;
   renderLabel?: (progress: number) => number | string;
@@ -15,6 +164,18 @@ interface CircularProgressProps {
   progressClassName?: string;
   labelClassName?: string;
   showLabel?: boolean;
+  /**
+   * How the track is rendered relative to the indicator:
+   * - `"full"` (default): full-circle track underneath the indicator
+   * - `"complement"`: track and indicator form one ring with a gap at each junction
+   */
+  trackMode?: "full" | "complement";
+  /**
+   * Arc-length gap (SVG user units) at each junction when `trackMode="complement"`.
+   * Defaults to `strokeWidth`.
+   */
+  trackGap?: number;
+  children?: React.ReactNode;
 }
 
 const CircularProgress = ({
@@ -23,69 +184,85 @@ const CircularProgress = ({
   className,
   progressClassName,
   labelClassName,
-  showLabel,
+  showLabel = true,
   shape = "round",
-  size = 400,
-  strokeWidth,
-  circleStrokeWidth = 10,
-  progressStrokeWidth = 10,
+  size = 48,
+  strokeWidth = 4,
+  trackMode = "full",
+  trackGap,
+  children,
 }: CircularProgressProps) => {
-  const radius = size / 2 - 10;
-  const circumference = Math.ceil(3.14 * radius * 2);
-  const percentage = Math.ceil(circumference * ((100 - value) / 100));
+  const radius = (size - strokeWidth) / 2;
+  const circumference = radius * 2 * Math.PI;
+  const progressLen = (value / 100) * circumference;
+  const trackLen = circumference - progressLen;
+  const g = trackMode === "complement" ? (trackGap ?? strokeWidth) : 0;
 
-  const viewBox = `-${size * 0.125} -${size * 0.125} ${size * 1.25} ${
-    size * 1.25
-  }`;
+  const indicatorDashArray =
+    trackMode === "complement"
+      ? `${Math.max(0, progressLen - 2 * g)} ${circumference - Math.max(0, progressLen - 2 * g)}`
+      : `${circumference}`;
+  const indicatorDashOffset =
+    trackMode === "complement" ? circumference - g : trackLen;
+
+  const trackArcLen = Math.max(0, trackLen - 2 * g);
+  const trackDashArray =
+    trackMode === "complement"
+      ? `${trackArcLen} ${circumference - trackArcLen}`
+      : undefined;
+  const trackDashOffset =
+    trackMode === "complement"
+      ? (((trackLen - g) % circumference) + circumference) % circumference
+      : undefined;
 
   return (
-    <div className="relative">
+    <div
+      className="relative inline-flex items-center justify-center"
+      style={{ width: size, height: size }}
+    >
       <svg
-        className="relative"
-        height={size}
-        style={{ transform: "rotate(-90deg)" }}
-        version="1.1"
-        viewBox={viewBox}
+        className="absolute inset-0 -rotate-90"
         width={size}
-        xmlns="http://www.w3.org/2000/svg"
+        height={size}
+        viewBox={`0 0 ${size} ${size}`}
       >
-        {/* Base Circle */}
+        {/* Track */}
         <circle
           className={cn("stroke-primary/25", className)}
           cx={size / 2}
           cy={size / 2}
           fill="transparent"
           r={radius}
-          strokeDasharray={circumference}
-          strokeDashoffset="0"
-          strokeWidth={strokeWidth ?? circleStrokeWidth}
+          strokeLinecap={trackMode === "complement" ? shape : undefined}
+          strokeDasharray={trackDashArray}
+          strokeDashoffset={trackDashOffset}
+          strokeWidth={strokeWidth}
         />
-
-        {/* Progress */}
+        {/* Indicator */}
         <circle
           className={cn("stroke-primary", progressClassName)}
           cx={size / 2}
           cy={size / 2}
           fill="transparent"
           r={radius}
-          strokeDasharray={circumference}
-          strokeDashoffset={percentage}
+          strokeDasharray={indicatorDashArray}
+          strokeDashoffset={indicatorDashOffset}
           strokeLinecap={shape}
-          strokeWidth={strokeWidth ?? progressStrokeWidth}
+          strokeWidth={strokeWidth}
         />
       </svg>
-      {showLabel && (
+      {(showLabel || children) && (
         <div
           className={cn(
-            "absolute inset-0 flex items-center justify-center text-4xl",
+            "relative z-10 flex items-center justify-center",
             labelClassName,
           )}
         >
-          {renderLabel ? renderLabel(value) : value}
+          {children ?? (renderLabel ? renderLabel(value) : value)}
         </div>
       )}
     </div>
   );
 };
 
-export { CircularProgress };
+export { ProgressCircle };

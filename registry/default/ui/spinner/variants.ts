@@ -1,0 +1,17 @@
+import { cva } from 'class-variance-authority'
+
+// Spinner — size scale from tokens; default `sm` preserves current output
+export const spinnerVariants = cva('animate-spin', {
+  variants: {
+    size: {
+      xs: 'size-(--spinner-size-xs)',
+      sm: 'size-(--spinner-size-sm)',
+      md: 'size-(--spinner-size-md)',
+      lg: 'size-(--spinner-size-lg)',
+      xl: 'size-(--spinner-size-xl)',
+    },
+  },
+  defaultVariants: {
+    size: 'sm',
+  },
+})

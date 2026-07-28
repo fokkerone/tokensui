@@ -1306,6 +1306,69 @@
         }
       }
     },
+    "primary-container": {
+      "$type": "color",
+      "$value": "oklch(0.985 0 0)",
+      "$extensions": {
+        "mode": {
+          "dark": "oklch(0.205 0 0)"
+        }
+      }
+    },
+    "primary-container-foreground": {
+      "$type": "color",
+      "$value": "oklch(0.985 0 0)",
+      "$extensions": {
+        "mode": {
+          "dark": "oklch(0.205 0 0)"
+        }
+      }
+    },
+    "primary-pop": {
+      "$type": "color",
+      "$value": "oklch(0.985 0 0)",
+      "$extensions": {
+        "mode": {
+          "dark": "oklch(0.205 0 0)"
+        }
+      }
+    },
+    "primary-pop-foreground": {
+      "$type": "color",
+      "$value": "oklch(0.985 0 0)",
+      "$extensions": {
+        "mode": {
+          "dark": "oklch(0.205 0 0)"
+        }
+      }
+    },
+    "primary-muted": {
+      "$type": "color",
+      "$value": "oklch(0.985 0 0)",
+      "$extensions": {
+        "mode": {
+          "dark": "oklch(0.205 0 0)"
+        }
+      }
+    },
+    "primary-muted-foreground": {
+      "$type": "color",
+      "$value": "oklch(0.985 0 0)",
+      "$extensions": {
+        "mode": {
+          "dark": "oklch(0.205 0 0)"
+        }
+      }
+    },
+    "primary-border": {
+      "$type": "color",
+      "$value": "oklch(0.985 0 0)",
+      "$extensions": {
+        "mode": {
+          "dark": "oklch(0.205 0 0)"
+        }
+      }
+    },
     "secondary": {
       "$type": "color",
       "$value": "oklch(0.97 0 0)",
@@ -1591,6 +1654,49 @@
         }
       }
     },
+    "container-primary": {
+      "$type": "color",
+      "$value": "var(--primary)",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--primary-dark)"
+        }
+      }
+    },
+    "container-secondary": {
+      "$type": "color",
+      "$value": "var(--stone-200)",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--stone-700)"
+        }
+      }
+    },
+    "container-sm": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 96)",
+      "$description": "24rem  — 384px"
+    },
+    "container-md": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 128)",
+      "$description": "32rem  — 512px"
+    },
+    "container-lg": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 192)",
+      "$description": "48rem  — 768px"
+    },
+    "container-8xl": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 384)",
+      "$description": "96rem  — 1536px"
+    },
+    "container-9xl": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 512)",
+      "$description": "128rem — 2048px"
+    },
     "blur-xs": {
       "$type": "dimension",
       "$value": "var(--spacing)"
@@ -1655,6 +1761,161 @@
       "$type": "string",
       "$value": "21 / 9"
     },
+    "components-radius-xs": {
+      "$type": "dimension",
+      "$value": "var(--radius-sm)",
+      "$description": "calc(var(--radius) - 4px) — tight rounding"
+    },
+    "components-radius-sm": {
+      "$type": "dimension",
+      "$value": "var(--radius-md)",
+      "$description": "calc(var(--radius) - 2px)"
+    },
+    "components-radius-md": {
+      "$type": "dimension",
+      "$value": "var(--radius-lg)",
+      "$description": "var(--radius) — base = 0.625rem"
+    },
+    "components-radius-lg": {
+      "$type": "dimension",
+      "$value": "var(--radius-xl)",
+      "$description": "calc(var(--radius) + 4px)"
+    },
+    "components-radius-xl": {
+      "$type": "dimension",
+      "$value": "var(--radius-2xl)",
+      "$description": "calc(var(--radius) + 8px)"
+    },
+    "components-radius-full": {
+      "$type": "dimension",
+      "$value": "9999px",
+      "$description": "Pill / capsule"
+    },
+    "components-height-2xs": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 5)",
+      "$description": "1.25rem — dot, indicator"
+    },
+    "components-height-xs": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 6)",
+      "$description": "1.5rem  — tiny badge/tag"
+    },
+    "components-height-sm": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 8)",
+      "$description": "2rem    — shadcn h-8 (button sm)"
+    },
+    "components-height-md": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 9)",
+      "$description": "2.25rem — shadcn h-9 (button/input default)"
+    },
+    "components-height-lg": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 10)",
+      "$description": "2.5rem  — shadcn h-10 (button lg)"
+    },
+    "components-height-xl": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 11)",
+      "$description": "2.75rem — extra large"
+    },
+    "components-height-2xl": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 12)",
+      "$description": "3rem    — xxl"
+    },
+    "components-px-2xs": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 1.5)",
+      "$description": "0.375rem — icon-button inset"
+    },
+    "components-px-xs": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 2)",
+      "$description": "0.5rem   — compact"
+    },
+    "components-px-sm": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 3)",
+      "$description": "0.75rem  — shadcn px-3 (button sm)"
+    },
+    "components-px-md": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 4)",
+      "$description": "1rem     — shadcn px-4 (button default)"
+    },
+    "components-px-lg": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 5)",
+      "$description": "1.25rem  — wider"
+    },
+    "components-px-xl": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 6)",
+      "$description": "1.5rem   — shadcn px-6 (button lg)"
+    },
+    "components-px-2xl": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 8)",
+      "$description": "2rem     — extra wide"
+    },
+    "components-gap-xs": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 1)",
+      "$description": "0.25rem — tightest"
+    },
+    "components-gap-sm": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 1.5)",
+      "$description": "0.375rem"
+    },
+    "components-gap-md": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 2)",
+      "$description": "0.5rem  — default icon+label gap"
+    },
+    "components-gap-lg": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 3)",
+      "$description": "0.75rem"
+    },
+    "components-gap-xl": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 4)",
+      "$description": "1rem"
+    },
+    "components-text-2xs": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 2.5)",
+      "$description": "0.625rem — 10px"
+    },
+    "components-text-xs": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 2.75)",
+      "$description": "0.6875rem — 11px"
+    },
+    "components-text-sm": {
+      "$type": "dimension",
+      "$value": "var(--text-xs)",
+      "$description": "0.75rem — Tailwind text-xs, labels"
+    },
+    "components-text-md": {
+      "$type": "dimension",
+      "$value": "var(--text-sm)",
+      "$description": "0.875rem — Tailwind text-sm, shadcn default component text"
+    },
+    "components-text-lg": {
+      "$type": "dimension",
+      "$value": "var(--text-base)",
+      "$description": "1rem — Tailwind text-base"
+    },
+    "components-text-xl": {
+      "$type": "dimension",
+      "$value": "var(--text-lg)",
+      "$description": "1.125rem — Tailwind text-lg"
+    },
     "radius": {
       "$type": "dimension",
       "$value": "0.625rem",
@@ -1700,161 +1961,6 @@
       "$value": "calc(var(--radius) + 16px)",
       "$description": "rounded-4xl"
     },
-    "component-height-2xs": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 5)",
-      "$description": "1.25rem — dot, indicator"
-    },
-    "component-height-xs": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 6)",
-      "$description": "1.5rem  — tiny badge/tag"
-    },
-    "component-height-sm": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 8)",
-      "$description": "2rem    — shadcn h-8 (button sm)"
-    },
-    "component-height-md": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 9)",
-      "$description": "2.25rem — shadcn h-9 (button/input default)"
-    },
-    "component-height-lg": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 10)",
-      "$description": "2.5rem  — shadcn h-10 (button lg)"
-    },
-    "component-height-xl": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 11)",
-      "$description": "2.75rem — extra large"
-    },
-    "component-height-2xl": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 12)",
-      "$description": "3rem    — xxl"
-    },
-    "component-radius-xs": {
-      "$type": "dimension",
-      "$value": "var(--radius-sm)",
-      "$description": "calc(var(--radius) - 4px) — tight rounding"
-    },
-    "component-radius-sm": {
-      "$type": "dimension",
-      "$value": "var(--radius-md)",
-      "$description": "calc(var(--radius) - 2px)"
-    },
-    "component-radius-md": {
-      "$type": "dimension",
-      "$value": "var(--radius-lg)",
-      "$description": "var(--radius) — base = 0.625rem"
-    },
-    "component-radius-lg": {
-      "$type": "dimension",
-      "$value": "var(--radius-xl)",
-      "$description": "calc(var(--radius) + 4px)"
-    },
-    "component-radius-xl": {
-      "$type": "dimension",
-      "$value": "var(--radius-2xl)",
-      "$description": "calc(var(--radius) + 8px)"
-    },
-    "component-radius-full": {
-      "$type": "dimension",
-      "$value": "9999px",
-      "$description": "Pill / capsule"
-    },
-    "component-px-2xs": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 1.5)",
-      "$description": "0.375rem — icon-button inset"
-    },
-    "component-px-xs": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 2)",
-      "$description": "0.5rem   — compact"
-    },
-    "component-px-sm": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 3)",
-      "$description": "0.75rem  — shadcn px-3 (button sm)"
-    },
-    "component-px-md": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 4)",
-      "$description": "1rem     — shadcn px-4 (button default)"
-    },
-    "component-px-lg": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 5)",
-      "$description": "1.25rem  — wider"
-    },
-    "component-px-xl": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 6)",
-      "$description": "1.5rem   — shadcn px-6 (button lg)"
-    },
-    "component-px-2xl": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 8)",
-      "$description": "2rem     — extra wide"
-    },
-    "component-gap-xs": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 1)",
-      "$description": "0.25rem — tightest"
-    },
-    "component-gap-sm": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 1.5)",
-      "$description": "0.375rem"
-    },
-    "component-gap-md": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 2)",
-      "$description": "0.5rem  — default icon+label gap"
-    },
-    "component-gap-lg": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 3)",
-      "$description": "0.75rem"
-    },
-    "component-gap-xl": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 4)",
-      "$description": "1rem"
-    },
-    "component-text-2xs": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 2.5)",
-      "$description": "0.625rem — 10px"
-    },
-    "component-text-xs": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 2.75)",
-      "$description": "0.6875rem — 11px"
-    },
-    "component-text-sm": {
-      "$type": "dimension",
-      "$value": "var(--text-xs)",
-      "$description": "0.75rem — Tailwind text-xs, labels"
-    },
-    "component-text-md": {
-      "$type": "dimension",
-      "$value": "var(--text-sm)",
-      "$description": "0.875rem — Tailwind text-sm, shadcn default component text"
-    },
-    "component-text-lg": {
-      "$type": "dimension",
-      "$value": "var(--text-base)",
-      "$description": "1rem — Tailwind text-base"
-    },
-    "component-text-xl": {
-      "$type": "dimension",
-      "$value": "var(--text-lg)",
-      "$description": "1.125rem — Tailwind text-lg"
-    },
     "section-2xs": {
       "$type": "dimension",
       "$value": "calc(var(--spacing) * 4)",
@@ -1889,31 +1995,6 @@
       "$type": "dimension",
       "$value": "calc(var(--spacing) * 24)",
       "$description": "6rem"
-    },
-    "container-sm": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 96)",
-      "$description": "24rem  — 384px"
-    },
-    "container-md": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 128)",
-      "$description": "32rem  — 512px"
-    },
-    "container-lg": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 192)",
-      "$description": "48rem  — 768px"
-    },
-    "container-8xl": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 384)",
-      "$description": "96rem  — 1536px"
-    },
-    "container-9xl": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 512)",
-      "$description": "128rem — 2048px"
     },
     "shadows-box-2xs": {
       "$type": "shadow",
@@ -2259,6 +2340,41 @@
       "$value": "var(--component-radius-md)",
       "$description": "Outline/solid item border radius"
     },
+    "alert-dialog-px": {
+      "$type": "dimension",
+      "$value": "var(--component-px-md)",
+      "$description": "1rem — Base UI content & footer inline padding (p-4)"
+    },
+    "alert-dialog-py": {
+      "$type": "dimension",
+      "$value": "var(--component-px-md)",
+      "$description": "1rem — Base UI content & footer block padding (p-4)"
+    },
+    "alert-dialog-gap": {
+      "$type": "dimension",
+      "$value": "var(--component-gap-xl)",
+      "$description": "1rem — content section gap (gap-4), shared by both designs"
+    },
+    "alert-dialog-radius": {
+      "$type": "dimension",
+      "$value": "var(--component-radius-lg)",
+      "$description": "rounded-xl — Base UI content corner radius"
+    },
+    "alert-dialog-radix-py": {
+      "$type": "dimension",
+      "$value": "var(--component-px-xl)",
+      "$description": "1.5rem — Radix (legacy) content padding (p-6)"
+    },
+    "alert-dialog-radix-radius": {
+      "$type": "dimension",
+      "$value": "var(--component-radius-md)",
+      "$description": "rounded-lg — Radix (legacy) content corner radius"
+    },
+    "alert-dialog-radix-max-width": {
+      "$type": "dimension",
+      "$value": "32rem",
+      "$description": "512px — Radix (legacy) content max width (max-w-lg)"
+    },
     "alert-px-sm": {
       "$type": "dimension",
       "$value": "var(--component-px-md)"
@@ -2340,6 +2456,101 @@
       "$value": "transparent",
       "$description": "Colour slot — set by variant"
     },
+    "aspect-ratio-default": {
+      "$type": "number",
+      "$value": "16 / 9",
+      "$description": "Fallback aspect ratio when the --ratio custom property is not set"
+    },
+    "autocomplete-input-height-sm": {
+      "$type": "dimension",
+      "$value": "var(--component-height-sm)",
+      "$description": "2rem — h-8"
+    },
+    "autocomplete-input-height-md": {
+      "$type": "dimension",
+      "$value": "var(--component-height-md)",
+      "$description": "2.25rem — h-9 (default)"
+    },
+    "autocomplete-input-height-lg": {
+      "$type": "dimension",
+      "$value": "var(--component-height-lg)",
+      "$description": "2.5rem — h-10"
+    },
+    "autocomplete-input-px-sm": {
+      "$type": "dimension",
+      "$value": "0.625rem",
+      "$description": "px-2.5"
+    },
+    "autocomplete-input-px-md": {
+      "$type": "dimension",
+      "$value": "var(--component-px-sm)",
+      "$description": "0.75rem — px-3 (default)"
+    },
+    "autocomplete-input-px-lg": {
+      "$type": "dimension",
+      "$value": "var(--component-px-md)",
+      "$description": "1rem — px-4"
+    },
+    "autocomplete-input-text-sm": {
+      "$type": "dimension",
+      "$value": "var(--component-text-sm)",
+      "$description": "0.75rem — text-xs"
+    },
+    "autocomplete-input-text-md": {
+      "$type": "dimension",
+      "$value": "var(--component-text-md)",
+      "$description": "0.875rem — text-sm (default)"
+    },
+    "autocomplete-input-text-lg": {
+      "$type": "dimension",
+      "$value": "var(--component-text-md)",
+      "$description": "0.875rem — text-sm"
+    },
+    "autocomplete-radius": {
+      "$type": "dimension",
+      "$value": "var(--component-radius-sm)",
+      "$description": "rounded-md — input + popup + item"
+    },
+    "autocomplete-popup-py": {
+      "$type": "dimension",
+      "$value": "0.25rem",
+      "$description": "py-1 — popup vertical padding"
+    },
+    "autocomplete-popup-max-height": {
+      "$type": "dimension",
+      "$value": "23rem",
+      "$description": "dropdown max height cap"
+    },
+    "autocomplete-list-gap": {
+      "$type": "dimension",
+      "$value": "0.125rem",
+      "$description": "space-y-0.5 — gap between items"
+    },
+    "autocomplete-item-px": {
+      "$type": "dimension",
+      "$value": "var(--component-px-md)",
+      "$description": "1rem — px-4"
+    },
+    "autocomplete-item-py": {
+      "$type": "dimension",
+      "$value": "0.5rem",
+      "$description": "py-2"
+    },
+    "autocomplete-item-gap": {
+      "$type": "dimension",
+      "$value": "var(--component-gap-md)",
+      "$description": "0.5rem — gap-2 (item + row)"
+    },
+    "autocomplete-section-px": {
+      "$type": "dimension",
+      "$value": "var(--component-px-xs)",
+      "$description": "0.5rem — px-2 (status/empty/group-label)"
+    },
+    "autocomplete-section-py": {
+      "$type": "dimension",
+      "$value": "0.375rem",
+      "$description": "py-1.5 (status/empty/group-label)"
+    },
     "avatar-size-xs": {
       "$type": "dimension",
       "$value": "calc(var(--spacing) * 6)",
@@ -2394,35 +2605,35 @@
     },
     "badge-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-sm)",
+      "$value": "var(--components-radius-sm)",
       "$description": "calc(var(--radius) - 2px)"
     },
     "badge-px-sm": {
       "$type": "dimension",
-      "$value": "var(--component-px-xs)",
+      "$value": "var(--components-px-xs)",
       "$description": "0.5rem — px-2"
     },
     "badge-px-md": {
       "$type": "dimension",
-      "$value": "var(--component-px-sm)",
+      "$value": "var(--components-px-sm)",
       "$description": "0.75rem — px-3"
     },
     "badge-px-lg": {
       "$type": "dimension",
-      "$value": "var(--component-px-md)",
+      "$value": "var(--components-px-md)",
       "$description": "1rem — px-4"
     },
     "badge-gap-sm": {
       "$type": "dimension",
-      "$value": "var(--component-gap-xs)"
+      "$value": "var(--components-gap-xs)"
     },
     "badge-gap-md": {
       "$type": "dimension",
-      "$value": "var(--component-gap-xs)"
+      "$value": "var(--components-gap-xs)"
     },
     "badge-gap-lg": {
       "$type": "dimension",
-      "$value": "var(--component-gap-sm)"
+      "$value": "var(--components-gap-sm)"
     },
     "badge-text-sm": {
       "$type": "dimension",
@@ -2489,97 +2700,97 @@
     },
     "button-height-xs": {
       "$type": "dimension",
-      "$value": "var(--component-height-xs)",
+      "$value": "var(--components-height-xs)",
       "$description": "1.5rem  — h-6"
     },
     "button-height-sm": {
       "$type": "dimension",
-      "$value": "var(--component-height-sm)",
+      "$value": "var(--components-height-sm)",
       "$description": "2rem    — shadcn h-8"
     },
     "button-height-md": {
       "$type": "dimension",
-      "$value": "var(--component-height-md)",
+      "$value": "var(--components-height-md)",
       "$description": "2.25rem — shadcn h-9 default"
     },
     "button-height-lg": {
       "$type": "dimension",
-      "$value": "var(--component-height-lg)",
+      "$value": "var(--components-height-lg)",
       "$description": "2.5rem  — shadcn h-10"
     },
     "button-height-xl": {
       "$type": "dimension",
-      "$value": "var(--component-height-xl)",
+      "$value": "var(--components-height-xl)",
       "$description": "2.75rem — xl"
     },
     "button-px-xs": {
       "$type": "dimension",
-      "$value": "var(--component-px-xs)",
+      "$value": "var(--components-px-xs)",
       "$description": "0.5rem — compact"
     },
     "button-px-sm": {
       "$type": "dimension",
-      "$value": "var(--component-px-sm)",
+      "$value": "var(--components-px-sm)",
       "$description": "0.75rem — shadcn px-3"
     },
     "button-px-md": {
       "$type": "dimension",
-      "$value": "var(--component-px-md)",
+      "$value": "var(--components-px-md)",
       "$description": "1rem    — shadcn px-4"
     },
     "button-px-lg": {
       "$type": "dimension",
-      "$value": "var(--component-px-xl)",
+      "$value": "var(--components-px-xl)",
       "$description": "1.5rem  — shadcn px-6"
     },
     "button-px-xl": {
       "$type": "dimension",
-      "$value": "var(--component-px-2xl)",
+      "$value": "var(--components-px-2xl)",
       "$description": "2rem    — xl"
     },
     "button-gap-xs": {
       "$type": "dimension",
-      "$value": "var(--component-gap-xs)"
+      "$value": "var(--components-gap-xs)"
     },
     "button-gap-sm": {
       "$type": "dimension",
-      "$value": "var(--component-gap-xs)"
+      "$value": "var(--components-gap-xs)"
     },
     "button-gap-md": {
       "$type": "dimension",
-      "$value": "var(--component-gap-sm)"
+      "$value": "var(--components-gap-sm)"
     },
     "button-gap-lg": {
       "$type": "dimension",
-      "$value": "var(--component-gap-sm)"
+      "$value": "var(--components-gap-sm)"
     },
     "button-gap-xl": {
       "$type": "dimension",
-      "$value": "var(--component-gap-md)"
+      "$value": "var(--components-gap-md)"
     },
     "button-text-xs": {
       "$type": "dimension",
-      "$value": "var(--component-text-sm)",
+      "$value": "var(--components-text-sm)",
       "$description": "0.75rem  — Tailwind text-xs"
     },
     "button-text-sm": {
       "$type": "dimension",
-      "$value": "var(--component-text-md)",
+      "$value": "var(--components-text-md)",
       "$description": "0.875rem — Tailwind text-sm"
     },
     "button-text-md": {
       "$type": "dimension",
-      "$value": "var(--component-text-md)",
+      "$value": "var(--components-text-md)",
       "$description": "0.875rem — shadcn text-sm default"
     },
     "button-text-lg": {
       "$type": "dimension",
-      "$value": "var(--component-text-md)",
+      "$value": "var(--components-text-md)",
       "$description": "0.875rem — shadcn text-sm"
     },
     "button-text-xl": {
       "$type": "dimension",
-      "$value": "var(--component-text-lg)",
+      "$value": "var(--components-text-lg)",
       "$description": "1rem     — text-base"
     },
     "button-icon-size-xs": {
@@ -2609,8 +2820,23 @@
     },
     "button-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-sm)",
+      "$value": "var(--components-radius-sm)",
       "$description": "var(--radius-md) = calc(var(--radius) - 2px)"
+    },
+    "carousel-gap": {
+      "$type": "dimension",
+      "$value": "var(--component-gap-xl)",
+      "$description": "1rem — slide gap (-ml-4 offset / pl-4 inset)"
+    },
+    "carousel-nav-offset": {
+      "$type": "dimension",
+      "$value": "3rem",
+      "$description": "48px — prev/next button offset from the viewport edge (-left-12 etc.)"
+    },
+    "carousel-nav-radius": {
+      "$type": "dimension",
+      "$value": "var(--component-radius-full)",
+      "$description": "pill — prev/next button radius (rounded-full)"
     },
     "checkbox-size-sm": {
       "$type": "dimension",
@@ -2647,33 +2873,43 @@
       "$value": "var(--component-radius-xs)",
       "$description": "var(--radius-sm)"
     },
+    "collapsible-radius": {
+      "$type": "dimension",
+      "$value": "var(--component-radius-md)",
+      "$description": "Optional corner radius for consumers wrapping the panel — headless by default"
+    },
+    "collapsible-gap": {
+      "$type": "dimension",
+      "$value": "var(--component-gap-md)",
+      "$description": "Optional gap between trigger and panel for consumers — headless by default"
+    },
     "combobox-height-sm": {
       "$type": "dimension",
-      "$value": "var(--component-height-sm)"
+      "$value": "var(--components-height-sm)"
     },
     "combobox-height-md": {
       "$type": "dimension",
-      "$value": "var(--component-height-md)"
+      "$value": "var(--components-height-md)"
     },
     "combobox-height-lg": {
       "$type": "dimension",
-      "$value": "var(--component-height-lg)"
+      "$value": "var(--components-height-lg)"
     },
     "combobox-px-sm": {
       "$type": "dimension",
-      "$value": "var(--component-px-sm)"
+      "$value": "var(--components-px-sm)"
     },
     "combobox-px-md": {
       "$type": "dimension",
-      "$value": "var(--component-px-md)"
+      "$value": "var(--components-px-md)"
     },
     "combobox-px-lg": {
       "$type": "dimension",
-      "$value": "var(--component-px-lg)"
+      "$value": "var(--components-px-lg)"
     },
     "combobox-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-md)"
+      "$value": "var(--components-radius-md)"
     },
     "command-width-sm": {
       "$type": "dimension",
@@ -2711,26 +2947,104 @@
     },
     "dialog-px": {
       "$type": "dimension",
-      "$value": "var(--component-px-xl)",
+      "$value": "var(--components-px-xl)",
       "$description": "22px"
     },
     "dialog-py": {
       "$type": "dimension",
-      "$value": "var(--component-px-xl)"
+      "$value": "var(--components-px-xl)"
     },
     "dialog-gap": {
       "$type": "dimension",
-      "$value": "var(--component-gap-lg)",
+      "$value": "var(--components-gap-lg)",
       "$description": "12px — section gap"
     },
     "dialog-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-lg)"
+      "$value": "var(--components-radius-lg)"
     },
     "dialog-max-width": {
       "$type": "dimension",
       "$value": "32rem",
       "$description": "512px — sm breakpoint"
+    },
+    "hover-card-width": {
+      "$type": "dimension",
+      "$value": "16rem",
+      "$description": "256px — w-64 floating panel width"
+    },
+    "hover-card-radius": {
+      "$type": "dimension",
+      "$value": "var(--component-radius-md)",
+      "$description": "rounded-lg — Base UI ring popup"
+    },
+    "hover-card-padding": {
+      "$type": "dimension",
+      "$value": "0.625rem",
+      "$description": "10px — p-2.5, Base UI ring popup"
+    },
+    "hover-card-radius-bordered": {
+      "$type": "dimension",
+      "$value": "var(--component-radius-sm)",
+      "$description": "rounded-md — Radix bordered content"
+    },
+    "hover-card-padding-bordered": {
+      "$type": "dimension",
+      "$value": "var(--component-px-md)",
+      "$description": "16px — p-4, Radix bordered content"
+    },
+    "hover-card-bg": {
+      "$type": "color",
+      "$value": "var(--popover)",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--popover)"
+        }
+      }
+    },
+    "hover-card-text-color": {
+      "$type": "color",
+      "$value": "var(--popover-foreground)",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--popover-foreground)"
+        }
+      }
+    },
+    "item-radius": {
+      "$type": "dimension",
+      "$value": "var(--component-radius-md)",
+      "$description": "rounded-lg — item shell corner radius"
+    },
+    "item-px-default": {
+      "$type": "dimension",
+      "$value": "var(--component-px-sm)",
+      "$description": "12px — px-3 (default/sm)"
+    },
+    "item-px-xs": {
+      "$type": "dimension",
+      "$value": "0.625rem",
+      "$description": "10px — px-2.5 (xs)"
+    },
+    "item-py-default": {
+      "$type": "dimension",
+      "$value": "0.625rem",
+      "$description": "10px — py-2.5 (default/sm)"
+    },
+    "item-py-xs": {
+      "$type": "dimension",
+      "$value": "var(--component-px-xs)",
+      "$description": "8px — py-2 (xs)"
+    },
+    "item-gap-default": {
+      "$type": "dimension",
+      "$value": "0.625rem",
+      "$description": "10px — gap-2.5 (default/sm)"
+    },
+    "item-gap-xs": {
+      "$type": "dimension",
+      "$value": "var(--component-gap-md)",
+      "$description": "8px — gap-2 (xs)"
     },
     "label-text": {
       "$type": "dimension",
@@ -2797,11 +3111,11 @@
     },
     "menubar-item-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-xs)"
+      "$value": "var(--components-radius-xs)"
     },
     "menubar-item-text": {
       "$type": "dimension",
-      "$value": "var(--component-text-sm)"
+      "$value": "var(--components-text-sm)"
     },
     "meter-height": {
       "$type": "dimension",
@@ -2820,12 +3134,12 @@
     },
     "navbar-px": {
       "$type": "dimension",
-      "$value": "var(--component-px-xl)",
+      "$value": "var(--components-px-xl)",
       "$description": "22px"
     },
     "navbar-gap": {
       "$type": "dimension",
-      "$value": "var(--component-gap-md)"
+      "$value": "var(--components-gap-md)"
     },
     "navigation-menu-trigger-height": {
       "$type": "dimension",
@@ -2841,19 +3155,19 @@
     },
     "navigation-menu-trigger-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-xs)"
+      "$value": "var(--components-radius-xs)"
     },
     "navigation-menu-trigger-text": {
       "$type": "dimension",
-      "$value": "var(--component-text-sm)"
+      "$value": "var(--components-text-sm)"
     },
     "navigation-menu-popup-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-md)"
+      "$value": "var(--components-radius-md)"
     },
     "navigation-menu-link-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-xs)"
+      "$value": "var(--components-radius-xs)"
     },
     "navigation-menu-link-padding": {
       "$type": "dimension",
@@ -2887,10 +3201,20 @@
       "$type": "dimension",
       "$value": "var(--component-radius-md)"
     },
+    "progress-color-main": {
+      "$type": "color",
+      "$value": "var(--primary)",
+      "$description": "Primary color for the progress bar"
+    },
+    "progress-color-secondary": {
+      "$type": "color",
+      "$value": "var(--secondary)",
+      "$description": "Muted background color for the progress track"
+    },
     "progress-height-sm": {
       "$type": "dimension",
-      "$value": "0.25rem",
-      "$description": "4px"
+      "$value": "1px",
+      "$description": "1px"
     },
     "progress-height-md": {
       "$type": "dimension",
@@ -2936,6 +3260,46 @@
       "$type": "dimension",
       "$value": "0.75rem",
       "$description": "12px"
+    },
+    "resizeable-thickness": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$description": "Separator line thickness (w-px / h-px)"
+    },
+    "resizeable-hit-area": {
+      "$type": "dimension",
+      "$value": "var(--component-gap-xs)",
+      "$description": "0.25rem — invisible pointer hit region around the separator (after:w-1 / after:h-1)"
+    },
+    "resizeable-handle-length": {
+      "$type": "dimension",
+      "$value": "var(--component-height-xs)",
+      "$description": "1.5rem — grip length along the separator (h-6)"
+    },
+    "resizeable-handle-thickness": {
+      "$type": "dimension",
+      "$value": "var(--component-gap-xs)",
+      "$description": "0.25rem — grip thickness across the separator (w-1)"
+    },
+    "resizeable-handle-radius": {
+      "$type": "dimension",
+      "$value": "var(--component-radius-md)",
+      "$description": "Grip corner radius (rounded-lg)"
+    },
+    "scroll-area-size": {
+      "$type": "dimension",
+      "$value": "var(--component-gap-md)",
+      "$description": "0.5rem — scrollbar track thickness (w-2 / h-2)"
+    },
+    "scroll-area-padding": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$description": "Inner padding between scrollbar track and thumb (p-px)"
+    },
+    "scroll-area-thumb-radius": {
+      "$type": "dimension",
+      "$value": "var(--component-radius-full)",
+      "$description": "Thumb corner radius (rounded-full)"
     },
     "select-height-xs": {
       "$type": "dimension",
@@ -3047,19 +3411,19 @@
     },
     "sheet-px": {
       "$type": "dimension",
-      "$value": "var(--component-px-xl)"
+      "$value": "var(--components-px-xl)"
     },
     "sheet-py": {
       "$type": "dimension",
-      "$value": "var(--component-px-xl)"
+      "$value": "var(--components-px-xl)"
     },
     "sheet-gap": {
       "$type": "dimension",
-      "$value": "var(--component-gap-lg)"
+      "$value": "var(--components-gap-lg)"
     },
     "skeleton-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-sm)",
+      "$value": "var(--components-radius-sm)",
       "$description": "Skeleton block corner radius"
     },
     "slider-track-height": {
@@ -3146,6 +3510,26 @@
       "$type": "dimension",
       "$value": "4rem",
       "$description": "64px"
+    },
+    "tabs-line-xs": {
+      "$type": "dimension",
+      "$value": "0.25rem",
+      "$description": "4px"
+    },
+    "tabs-line-sm": {
+      "$type": "dimension",
+      "$value": "0.25rem",
+      "$description": "4px"
+    },
+    "tabs-line-md": {
+      "$type": "dimension",
+      "$value": "0.5rem",
+      "$description": "8px"
+    },
+    "tabs-line-lg": {
+      "$type": "dimension",
+      "$value": "0.625rem",
+      "$description": "10px"
     },
     "tabs-px-xs": {
       "$type": "dimension",
@@ -3476,6 +3860,41 @@
           "dark": "var(--popover-foreground)"
         }
       }
+    },
+    "tree-indent": {
+      "$type": "dimension",
+      "$value": "20px",
+      "$description": "Default indent step per depth level — overridable via the indent prop (set inline as --tree-indent)"
+    },
+    "tree-gap": {
+      "$type": "dimension",
+      "$value": "var(--component-gap-xs)",
+      "$description": "0.25rem — gap between toggle icon and label (gap-1)"
+    },
+    "tree-px": {
+      "$type": "dimension",
+      "$value": "var(--component-px-xs)",
+      "$description": "0.5rem — label horizontal padding (px-2)"
+    },
+    "tree-py": {
+      "$type": "dimension",
+      "$value": "var(--component-px-2xs)",
+      "$description": "0.375rem — label vertical padding (py-1.5)"
+    },
+    "tree-radius": {
+      "$type": "dimension",
+      "$value": "var(--component-radius-xs)",
+      "$description": "Label corner radius (rounded-sm)"
+    },
+    "tree-item-gap": {
+      "$type": "dimension",
+      "$value": "0.125rem",
+      "$description": "Vertical gap between sibling items (pb-0.5)"
+    },
+    "tree-label-indent": {
+      "$type": "dimension",
+      "$value": "1.75rem",
+      "$description": "Left inset for non-folder labels to align under the folder toggle icon (ps-7)"
     }
   }
 }

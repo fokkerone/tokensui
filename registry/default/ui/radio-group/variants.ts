@@ -1,46 +1,47 @@
-import { cva } from 'class-variance-authority'
-import { tokens } from '@/lib/utils'
-import { radioSizes } from './tokens'
+import { cva } from "class-variance-authority";
+import { tokens } from "@/lib/utils";
+import { radioSizes } from "./tokens";
 
-const radioGroupVariants = cva('grid gap-2.5', {
+const radioGroupVariants = cva("grid w-full gap-2", {
   variants: {
     variant: {
-      primary: '',
-      mono:    '',
+      primary: "",
+      mono: "",
     },
     size: {
-      sm: '',
-      md: '',
-      lg: '',
+      sm: "",
+      md: "",
+      lg: "",
     },
   },
   defaultVariants: {
-    variant: 'primary',
-    size:    'md',
+    variant: "primary",
+    size: "md",
   },
-})
+});
 
 const radioItemVariants = cva(
-  `peer aspect-square rounded-full border outline-hidden ring-offset-background
-  focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
-  disabled:cursor-not-allowed disabled:opacity-50
-  aria-invalid:border-destructive/60 aria-invalid:ring-destructive/10
-  dark:aria-invalid:border-destructive dark:aria-invalid:ring-destructive/20
-  [[data-invalid=true]_&]:border-destructive/60 [[data-invalid=true]_&]:ring-destructive/10
-  dark:[[data-invalid=true]_&]:border-destructive dark:[[data-invalid=true]_&]:ring-destructive/20
-  border-input text-primary data-[state=checked]:bg-primary data-[state=checked]:border-primary data-[state=checked]:text-primary-foreground`,
+  `group/radio-group-item peer relative flex aspect-square size-4 shrink-0 rounded-full border border-input outline-none after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:aria-checked:border-primary dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground dark:data-[state=checked]:bg-primary`,
   {
     variants: {
       size: {
-        sm: tokens(radioSizes, 'sm'),
-        md: tokens(radioSizes, 'md'),
-        lg: tokens(radioSizes, 'lg'),
+        sm: tokens(radioSizes, "sm"),
+        md: tokens(radioSizes, "md"),
+        lg: tokens(radioSizes, "lg"),
       },
     },
     defaultVariants: {
-      size: 'md',
+      size: "md",
     },
   },
-)
+);
 
-export { radioGroupVariants, radioItemVariants }
+const radioGroupItemIndicatorVariants = cva(
+  "flex size-4 items-center justify-center",
+);
+
+export {
+  radioGroupVariants,
+  radioItemVariants,
+  radioGroupItemIndicatorVariants,
+};

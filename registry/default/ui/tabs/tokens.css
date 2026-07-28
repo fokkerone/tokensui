@@ -3,6 +3,10 @@
    Run: npm run tokens:build */
 
 :root {
+  --tabs-line-xs: 0.25rem;
+  --tabs-line-sm: 0.25rem;
+  --tabs-line-md: 0.5rem;
+  --tabs-line-lg: 0.625rem;
   --tabs-px-xs: 0.5rem;
   --tabs-px-sm: 0.625rem;
   --tabs-px-md: 0.75rem;

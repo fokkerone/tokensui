@@ -1,6 +1,6 @@
 "use client";
 
-import { CircularProgress } from "@/registry/default/ui/progress/base";
+import { ProgressCircle } from "@/registry/default/ui/progress/base";
 import { Slider, SliderThumb } from "@/registry/default/ui/slider/base";
 import { useState } from "react";
 
@@ -10,13 +10,7 @@ const CircularDemo = () => {
 
   return (
     <div className="mx-auto flex w-full max-w-xs flex-col items-center">
-      <CircularProgress
-        labelClassName="text-xl font-bold"
-        showLabel
-        size={120}
-        strokeWidth={3}
-        value={progress}
-      />
+      <ProgressCircle size={120} strokeWidth={3} value={progress} />
 
       <Slider
         defaultValue={defaultValue}

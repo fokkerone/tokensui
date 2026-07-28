@@ -10,6 +10,7 @@
     "$value": "oklch(0.145 0 0)",
     "$extensions": { "mode": { "dark": "oklch(0.985 0 0)" } }
   },
+
   "card": {
     "$type": "color",
     "$value": "oklch(1 0 0)",
@@ -30,6 +31,7 @@
     "$value": "oklch(0.145 0 0)",
     "$extensions": { "mode": { "dark": "oklch(0.985 0 0)" } }
   },
+
   "primary": {
     "$type": "color",
     "$value": "oklch(0.205 0 0)",
@@ -41,6 +43,49 @@
     "$value": "oklch(0.985 0 0)",
     "$extensions": { "mode": { "dark": "oklch(0.205 0 0)" } }
   },
+
+  "primary-container": {
+    "$type": "color",
+    "$value": "oklch(0.985 0 0)",
+    "$extensions": { "mode": { "dark": "oklch(0.205 0 0)" } }
+  },
+
+  "primary-container-foreground": {
+    "$type": "color",
+    "$value": "oklch(0.985 0 0)",
+    "$extensions": { "mode": { "dark": "oklch(0.205 0 0)" } }
+  },
+
+  "primary-pop": {
+    "$type": "color",
+    "$value": "oklch(0.985 0 0)",
+    "$extensions": { "mode": { "dark": "oklch(0.205 0 0)" } }
+  },
+
+  "primary-pop-foreground": {
+    "$type": "color",
+    "$value": "oklch(0.985 0 0)",
+    "$extensions": { "mode": { "dark": "oklch(0.205 0 0)" } }
+  },
+
+  "primary-muted": {
+    "$type": "color",
+    "$value": "oklch(0.985 0 0)",
+    "$extensions": { "mode": { "dark": "oklch(0.205 0 0)" } }
+  },
+
+  "primary-muted-foreground": {
+    "$type": "color",
+    "$value": "oklch(0.985 0 0)",
+    "$extensions": { "mode": { "dark": "oklch(0.205 0 0)" } }
+  },
+
+  "primary-border": {
+    "$type": "color",
+    "$value": "oklch(0.985 0 0)",
+    "$extensions": { "mode": { "dark": "oklch(0.205 0 0)" } }
+  },
+
   "secondary": {
     "$type": "color",
     "$value": "oklch(0.97 0 0)",
@@ -52,6 +97,7 @@
     "$value": "oklch(0.205 0 0)",
     "$extensions": { "mode": { "dark": "oklch(0.985 0 0)" } }
   },
+
   "muted": {
     "$type": "color",
     "$value": "oklch(0.97 0 0)",
@@ -201,5 +247,18 @@
     "$type": "color",
     "$value": "oklch(0.708 0 0)",
     "$extensions": { "mode": { "dark": "oklch(0.556 0 0)" } }
+  },
+
+  "container": {
+    "primary": {
+      "$type": "color",
+      "$value": "var(--primary)",
+      "$extensions": { "mode": { "dark": "var(--primary-dark)" } }
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "var(--stone-200)",
+      "$extensions": { "mode": { "dark": "var(--stone-700)" } }
+    }
   }
 }

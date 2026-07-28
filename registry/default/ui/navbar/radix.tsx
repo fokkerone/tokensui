@@ -8,6 +8,15 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/registry/default/ui/tooltip/radix";
+import {
+  navbarVariants,
+  appLogoVariants,
+  appLogoInnerVariants,
+  navbarContentVariants,
+  bottomNavItemsVariants,
+  navbarMainItemsRadixVariants,
+  navbarItemActiveRadixVariants,
+} from "./variants";
 
 interface NavbarItemProps {
   children: React.ReactNode;
@@ -21,7 +30,7 @@ const NavbarItem = ({ children, label, active }: NavbarItemProps) => {
     <Tooltip>
       <TooltipTrigger asChild>
         {active ? (
-          <div className="dark:bg-primary/30  dark:text-energy-green-400 rounded-full inline-flex box-content items-center justify-center gap-2 whitespace-nowrap text-sm  [&_svg:not([class*='size-'])]:size-4 p-4">
+          <div className={navbarItemActiveRadixVariants()}>
             {children}
             <span className="sr-only">{label}</span>
           </div>
@@ -45,8 +54,8 @@ interface AppLogoProps {
 }
 const AppLogo = ({ children, className, ...props }: AppLogoProps) => {
   return (
-    <div className="flex h-12 items-center justify-center" {...props}>
-      <div className="flex pt-3 items-center justify-center text-primary-foreground size-7">
+    <div className={appLogoVariants()} {...props}>
+      <div className={appLogoInnerVariants()}>
         {children}
       </div>
     </div>
@@ -59,7 +68,7 @@ interface NavbarMainItemsProps {
 }
 const NavbarMainItems = ({ children, ...props }: NavbarMainItemsProps) => {
   return (
-    <div className="flex flex-col gap-2 px-2 py-4" {...props}>
+    <div className={navbarMainItemsRadixVariants()} {...props}>
       {children}
     </div>
   );
@@ -72,7 +81,7 @@ interface BottomNavItemsProps {
 
 const BottomNavItems = ({ children, ...props }: BottomNavItemsProps) => {
   return (
-    <div className="flex flex-col gap-2 px-2" {...props}>
+    <div className={bottomNavItemsVariants()} {...props}>
       {children}
     </div>
   );
@@ -85,7 +94,7 @@ interface NavbarContentProps {
 
 const NavbarContent = ({ children, ...props }: NavbarContentProps) => {
   return (
-    <div className="flex flex-1 flex-col justify-between py-4" {...props}>
+    <div className={navbarContentVariants()} {...props}>
       {children}
     </div>
   );
@@ -100,10 +109,7 @@ const Navbar = ({ children, className, ...props }: NavbarProps) => {
   return (
     <TooltipProvider delayDuration={220}>
       <div
-        className={cn(
-          "flex fixed top-0 left-0 h-screen w-16 flex-col border-r border-sand-600/40 dark:border-sand-700/20 bg-sand-400 dark:bg-black/40",
-          className,
-        )}
+        className={cn(navbarVariants(), className)}
         {...props}
       >
         {children}

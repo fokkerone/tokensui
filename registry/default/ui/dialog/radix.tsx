@@ -2,26 +2,11 @@
 
 import * as React from "react";
 import { cn } from "@/registry/default/lib/utils";
-import { cva, VariantProps } from "class-variance-authority";
+import { VariantProps } from "class-variance-authority";
 import { X } from "lucide-react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { Button } from "@/registry/default/ui/button/radix";
-
-const dialogContentVariants = cva(
-  "flex flex-col fixed outline-0 z-50 border border-border bg-background p-6 shadow-lg shadow-black/5 duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 sm:rounded-lg",
-  {
-    variants: {
-      variant: {
-        default:
-          "left-[50%] top-[50%] max-w-lg translate-x-[-50%] translate-y-[-50%] w-full",
-        fullscreen: "inset-5",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-    },
-  },
-);
+import { dialogContentVariantsRadix } from "./variants";
 
 function Dialog({
   ...props
@@ -71,7 +56,7 @@ function DialogContent({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   showCloseButton?: boolean;
-  variant?: VariantProps<typeof dialogContentVariants>["variant"];
+  variant?: VariantProps<typeof dialogContentVariantsRadix>["variant"];
   overlay?: boolean;
 }) {
   return (

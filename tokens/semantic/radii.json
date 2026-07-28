@@ -1,4 +1,39 @@
 {
+  "components": {
+    "radius": {
+      "$description": "Component radii — uplink to --radius-* alias vars which calc from --radius base.",
+      "xs": {
+        "$type": "dimension",
+        "$value": "var(--radius-sm)",
+        "$description": "calc(var(--radius) - 4px) — tight rounding"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "var(--radius-md)",
+        "$description": "calc(var(--radius) - 2px)"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "var(--radius-lg)",
+        "$description": "var(--radius) — base = 0.625rem"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "var(--radius-xl)",
+        "$description": "calc(var(--radius) + 4px)"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "var(--radius-2xl)",
+        "$description": "calc(var(--radius) + 8px)"
+      },
+      "full": {
+        "$type": "dimension",
+        "$value": "9999px",
+        "$description": "Pill / capsule"
+      }
+    }
+  },
   "radius": {
     "$type": "dimension",
     "$value": "0.625rem",

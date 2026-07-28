@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { ProgressRadial } from '@/registry/default/ui/progress/radix';
+import { useEffect, useState } from "react";
+import { ProgressCircle } from "@/registry/default/ui/progress/radix";
 
 export default function ProgressRadialDemo() {
   const [taskProgress, setTaskProgress] = useState(0);
@@ -24,11 +24,9 @@ export default function ProgressRadialDemo() {
 
   return (
     <div className="flex flex-col items-center gap-3">
-      <ProgressRadial
+      <ProgressCircle
         value={taskProgress}
         size={80}
-        startAngle={-90}
-        endAngle={180}
         strokeWidth={5}
         indicatorClassName="text-green-500"
         className="text-green-500"
@@ -37,7 +35,7 @@ export default function ProgressRadialDemo() {
           <div className="text-base font-bold">{Math.round(taskProgress)}%</div>
           <div className="text-xs text-muted-foreground">Upload</div>
         </div>
-      </ProgressRadial>
+      </ProgressCircle>
       <span className="text-xs text-muted-foreground">Upload Status</span>
     </div>
   );

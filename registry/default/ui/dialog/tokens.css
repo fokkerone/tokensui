@@ -3,9 +3,9 @@
    Run: npm run tokens:build */
 
 :root {
-  --dialog-px: var(--component-px-xl);
-  --dialog-py: var(--component-px-xl);
-  --dialog-gap: var(--component-gap-lg);
-  --dialog-radius: var(--component-radius-lg);
+  --dialog-px: var(--components-px-xl);
+  --dialog-py: var(--components-px-xl);
+  --dialog-gap: var(--components-gap-lg);
+  --dialog-radius: var(--components-radius-lg);
   --dialog-max-width: 32rem;
 }

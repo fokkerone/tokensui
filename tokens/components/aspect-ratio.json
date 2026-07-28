@@ -1,0 +1,5 @@
+{
+  "aspect-ratio": {
+    "default": { "$type": "number", "$value": "16 / 9", "$description": "Fallback aspect ratio when the --ratio custom property is not set" }
+  }
+}

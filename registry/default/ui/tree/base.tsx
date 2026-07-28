@@ -9,6 +9,14 @@ import { type ItemInstance } from "@headless-tree/core";
 import { cn } from "@/lib/utils";
 import { ChevronDownIcon, MinusIcon, PlusIcon } from "lucide-react";
 
+import "./tokens.css";
+import {
+  treeDragLineVariants,
+  treeItemLabelVariants,
+  treeItemVariants,
+  treeRootVariants,
+} from "./variants";
+
 type ToggleIconType = "chevron" | "plus-minus";
 
 interface TreeContextValue<T = any> {
@@ -62,7 +70,7 @@ function Tree({
       <div
         data-slot="tree"
         style={mergedStyle}
-        className={cn("flex flex-col", className)}
+        className={cn(treeRootVariants(), className)}
         {...otherProps}
       />
     </TreeContext.Provider>
@@ -102,10 +110,7 @@ function TreeItem<T = any>({
   const defaultProps = {
     "data-slot": "tree-item",
     style: mergedStyle,
-    className: cn(
-      "z-10 ps-(--tree-padding) outline-hidden select-none not-last:pb-0.5 focus:z-20 data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-      className,
-    ),
+    className: cn(treeItemVariants(), className),
     "data-focus":
       typeof item.isFocused === "function"
         ? item.isFocused() || false
@@ -163,14 +168,7 @@ function TreeItemLabel<T = any>({
   return (
     <span
       data-slot="tree-item-label"
-      className={cn(
-        "in-focus-visible:ring-ring/50 bg-background hover:bg-accent in-data-[selected=true]:bg-accent in-data-[selected=true]:text-accent-foreground in-data-[drag-target=true]:bg-accent flex items-center gap-1 transition-colors not-in-data-[folder=true]:ps-7 in-focus-visible:ring-[3px] in-data-[search-match=true]:bg-blue-50! [&_svg]:pointer-events-none [&_svg]:shrink-0",
-        "rounded-sm",
-        "py-1.5",
-        "px-2",
-        "text-sm",
-        className,
-      )}
+      className={cn(treeItemLabelVariants(), className)}
       {...props}
     >
       {item.isFolder() &&
@@ -214,11 +212,7 @@ function TreeDragLine({
   return (
     <div
       style={dragLine}
-      className={cn(
-        "bg-primary before:bg-background before:border-primary absolute z-30 -mt-px h-0.5 w-[unset] before:absolute before:-top-[3px] before:left-0 before:size-2 before:border-2",
-        "before:rounded-full",
-        className,
-      )}
+      className={cn(treeDragLineVariants(), className)}
       {...props}
     />
   );

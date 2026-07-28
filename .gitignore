@@ -46,3 +46,5 @@ storybook-static
 
 # Skip
 /scripts/sync-ui.mjs
+# Changelog cursor (local state, never commit)
+.changelog-cursor

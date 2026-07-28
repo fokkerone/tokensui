@@ -3,8 +3,8 @@
    Run: npm run tokens:build */
 
 :root {
-  --popover-px: var(--component-px-lg);
-  --popover-py: var(--component-px-md);
-  --popover-radius: var(--component-radius-lg);
+  --popover-px: var(--components-px-lg);
+  --popover-py: var(--components-px-md);
+  --popover-radius: var(--components-radius-lg);
   --popover-max-width: 24rem;
 }

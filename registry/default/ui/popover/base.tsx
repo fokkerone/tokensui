@@ -2,6 +2,7 @@ import "./tokens.css"
 import * as React from 'react';
 import { Popover as PopoverPrimitive } from '@base-ui/react';
 import { cn } from '@/lib/utils';
+import { popoverContentBaseVariants, popoverArrowVariants } from './variants';
 
 function Popover({ ...props }: React.ComponentProps<typeof PopoverPrimitive.Root>) {
   return <PopoverPrimitive.Root data-slot="popover" {...props} />;
@@ -48,16 +49,7 @@ function PopoverContent({
       >
         <PopoverPrimitive.Popup
           data-slot="popover-content"
-          className={cn(
-            `
-              max-w-(--popover-max-width) z-50 bg-popover text-popover-foreground rounded-(--popover-radius) border px-(--popover-px) py-(--popover-py) shadow-md shadow-black/5 outline-hidden
-              data-[open]:animate-in data-[closed]:animate-out data-[closed]:fade-out-0 data-[open]:fade-in-0 data-[closed]:zoom-out-95 
-              data-[open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 
-              data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 
-              origin-(--radix-popover-content-transform-origin)
-            `,
-            className,
-          )}
+          className={cn(popoverContentBaseVariants(), className)}
           {...props}
         >
           {children}
@@ -72,10 +64,7 @@ function PopoverArrow({ className, ...props }: React.ComponentProps<typeof Popov
   return (
     <PopoverPrimitive.Arrow
       data-slot="popover-arrow"
-      className={cn(
-        'z-50 data-[side=bottom]:top-[-8px] data-[side=left]:right-[-13px] data-[side=left]:rotate-90 data-[side=right]:left-[-13px] data-[side=right]:-rotate-90 data-[side=top]:bottom-[-8px] data-[side=top]:rotate-180',
-        className,
-      )}
+      className={cn(popoverArrowVariants(), className)}
       {...props}
     >
       <svg width="20" height="10" viewBox="0 0 20 10" fill="none">

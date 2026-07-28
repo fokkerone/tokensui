@@ -1,6 +1,9 @@
+import './tokens.css';
+
 import * as React from 'react';
 import { ScrollArea as ScrollAreaPrimitive } from '@base-ui/react';
 import { cn } from '@/lib/utils';
+import { scrollAreaScrollbarVariants, scrollAreaThumbVariants } from './variants';
 
 function ScrollArea({ className, children, ...props }: React.ComponentProps<typeof ScrollAreaPrimitive.Root>) {
   return (
@@ -27,14 +30,13 @@ function ScrollBar({
       data-slot="scroll-area-scrollbar"
       orientation={orientation}
       className={cn(
-        'flex touch-none p-px transition-[colors,opacity] select-none opacity-0 data-[hovering]:opacity-100 data-[scrolling]:opacity-100 duration-150 delay-300 data-[hovering]:duration-75 data-[scrolling]:duration-75 data-[hovering]:delay-0 data-[scrolling]:delay-0',
-        orientation === 'vertical' && 'h-full w-2 border-l border-l-transparent',
-        orientation === 'horizontal' && 'h-2 flex-col border-t border-t-transparent',
+        scrollAreaScrollbarVariants({ orientation }),
+        'transition-[colors,opacity] opacity-0 data-[hovering]:opacity-100 data-[scrolling]:opacity-100 duration-150 delay-300 data-[hovering]:duration-75 data-[scrolling]:duration-75 data-[hovering]:delay-0 data-[scrolling]:delay-0',
         className,
       )}
       {...props}
     >
-      <ScrollAreaPrimitive.Thumb data-slot="scroll-area-thumb" className="bg-border relative flex-1 rounded-full" />
+      <ScrollAreaPrimitive.Thumb data-slot="scroll-area-thumb" className={scrollAreaThumbVariants()} />
     </ScrollAreaPrimitive.Scrollbar>
   );
 }

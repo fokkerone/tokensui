@@ -52,7 +52,7 @@ export function UiLibraryToggle({
   return (
     <div className={cn("w-full", className)}>
       <Tabs value={activeValue}>
-        <TabsList variant="line" size="sm" className="w-full justify-start">
+        <TabsList variant="line" size="md" className="w-full justify-start">
           <TabsTrigger value="base" asChild>
             <Link href={baseHref} prefetch>
               Base UI

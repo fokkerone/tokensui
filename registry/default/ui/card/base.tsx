@@ -2,6 +2,12 @@ import "./tokens.css"
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
+import {
+  cardVariantsBase,
+  cardHeaderVariantsBase,
+  cardContentVariantsBase,
+  cardFooterVariantsBase,
+} from "./variants";
 
 function Card({
   className,
@@ -12,10 +18,7 @@ function Card({
     <div
       data-slot="card"
       data-size={size}
-      className={cn(
-        "ring-foreground/10 bg-card text-card-foreground overflow-hidden rounded-(--card-radius) py-(--card-py-default) text-sm ring-1 has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:gap-(--card-gap-sm) data-[size=sm]:py-(--card-py-sm) data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl group/card flex flex-col gap-(--card-gap-default)",
-        className,
-      )}
+      className={cn(cardVariantsBase(), className)}
       {...props}
     />
   );
@@ -25,10 +28,7 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-header"
-      className={cn(
-        "gap-1 rounded-t-xl px-(--card-px-default) group-data-[size=sm]/card:px-(--card-px-sm) [.border-b]:pb-4 group-data-[size=sm]/card:[.border-b]:pb-3 group/card-header @container/card-header grid auto-rows-min items-start has-data-[slot=card-action]:grid-cols-[1fr_auto] has-data-[slot=card-description]:grid-rows-[auto_auto]",
-        className,
-      )}
+      className={cn(cardHeaderVariantsBase(), className)}
       {...props}
     />
   );
@@ -74,7 +74,7 @@ function CardContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-content"
-      className={cn("px-(--card-px-default) group-data-[size=sm]/card:px-(--card-px-sm)", className)}
+      className={cn(cardContentVariantsBase(), className)}
       {...props}
     />
   );
@@ -84,10 +84,7 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-footer"
-      className={cn(
-        "bg-muted/50 rounded-b-xl border-t p-4 group-data-[size=sm]/card:p-3 flex items-center",
-        className,
-      )}
+      className={cn(cardFooterVariantsBase(), className)}
       {...props}
     />
   );

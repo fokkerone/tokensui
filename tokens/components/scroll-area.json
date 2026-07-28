@@ -1,0 +1,19 @@
+{
+  "scroll-area": {
+    "size": {
+      "$type": "dimension",
+      "$value": "var(--component-gap-md)",
+      "$description": "0.5rem — scrollbar track thickness (w-2 / h-2)"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$description": "Inner padding between scrollbar track and thumb (p-px)"
+    },
+    "thumb-radius": {
+      "$type": "dimension",
+      "$value": "var(--component-radius-full)",
+      "$description": "Thumb corner radius (rounded-full)"
+    }
+  }
+}

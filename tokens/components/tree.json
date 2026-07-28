@@ -1,0 +1,39 @@
+{
+  "tree": {
+    "indent": {
+      "$type": "dimension",
+      "$value": "20px",
+      "$description": "Default indent step per depth level — overridable via the indent prop (set inline as --tree-indent)"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "var(--component-gap-xs)",
+      "$description": "0.25rem — gap between toggle icon and label (gap-1)"
+    },
+    "px": {
+      "$type": "dimension",
+      "$value": "var(--component-px-xs)",
+      "$description": "0.5rem — label horizontal padding (px-2)"
+    },
+    "py": {
+      "$type": "dimension",
+      "$value": "var(--component-px-2xs)",
+      "$description": "0.375rem — label vertical padding (py-1.5)"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "var(--component-radius-xs)",
+      "$description": "Label corner radius (rounded-sm)"
+    },
+    "item-gap": {
+      "$type": "dimension",
+      "$value": "0.125rem",
+      "$description": "Vertical gap between sibling items (pb-0.5)"
+    },
+    "label-indent": {
+      "$type": "dimension",
+      "$value": "1.75rem",
+      "$description": "Left inset for non-folder labels to align under the folder toggle icon (ps-7)"
+    }
+  }
+}

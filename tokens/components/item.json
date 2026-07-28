@@ -1,0 +1,17 @@
+{
+  "item": {
+    "radius": { "$type": "dimension", "$value": "var(--component-radius-md)", "$description": "rounded-lg — item shell corner radius" },
+    "px": {
+      "default": { "$type": "dimension", "$value": "var(--component-px-sm)", "$description": "12px — px-3 (default/sm)" },
+      "xs":      { "$type": "dimension", "$value": "0.625rem",                "$description": "10px — px-2.5 (xs)" }
+    },
+    "py": {
+      "default": { "$type": "dimension", "$value": "0.625rem",               "$description": "10px — py-2.5 (default/sm)" },
+      "xs":      { "$type": "dimension", "$value": "var(--component-px-xs)",  "$description": "8px — py-2 (xs)" }
+    },
+    "gap": {
+      "default": { "$type": "dimension", "$value": "0.625rem",               "$description": "10px — gap-2.5 (default/sm)" },
+      "xs":      { "$type": "dimension", "$value": "var(--component-gap-md)", "$description": "8px — gap-2 (xs)" }
+    }
+  }
+}

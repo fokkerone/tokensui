@@ -4,6 +4,19 @@ import * as React from 'react';
 import { cn } from '@/registry/default/lib/utils';
 import { Check, ChevronRight, Circle } from 'lucide-react';
 import { Menubar as MenubarPrimitive } from 'radix-ui';
+import {
+  menubarVariantsRadix,
+  menubarTriggerVariantsRadix,
+  menubarSubTriggerVariantsRadix,
+  menubarSubContentVariantsRadix,
+  menubarContentVariantsRadix,
+  menubarItemVariantsRadix,
+  menubarCheckboxItemVariantsRadix,
+  menubarRadioItemVariantsRadix,
+  menubarLabelVariantsRadix,
+  menubarSeparatorVariantsRadix,
+  menubarShortcutVariantsRadix,
+} from './variants';
 
 function MenubarMenu({ ...props }: React.ComponentProps<typeof MenubarPrimitive.Menu>) {
   return <MenubarPrimitive.Menu data-slot="menubar-menu" {...props} />;
@@ -25,7 +38,7 @@ function Menubar({ className, ...props }: React.ComponentProps<typeof MenubarPri
   return (
     <MenubarPrimitive.Root
       data-slot="menubar"
-      className={cn('flex h-10 items-center space-x-1 rounded-md border bg-background p-1', className)}
+      className={cn(menubarVariantsRadix(), className)}
       {...props}
     />
   );
@@ -35,14 +48,7 @@ function MenubarTrigger({ className, ...props }: React.ComponentProps<typeof Men
   return (
     <MenubarPrimitive.Trigger
       data-slot="menubar-trigger"
-      className={cn(
-        'flex cursor-pointer select-none items-center rounded-md px-3 py-1.5 text-sm font-medium outline-hidden',
-        'focus:bg-accent focus:text-accent-foreground',
-        'data-[state=open]:bg-accent data-[state=open]:text-accent-foreground',
-        '[&>svg]:pointer-events-none [&_svg:not([role=img]):not([class*=text-])]:opacity-60 [&_svg:not([class*=size-])]:size-4 [&>svg]:shrink-0',
-        'data-[here=true]:bg-accent',
-        className,
-      )}
+      className={cn(menubarTriggerVariantsRadix(), className)}
       {...props}
     />
   );
@@ -59,15 +65,7 @@ function MenubarSubTrigger({
   return (
     <MenubarPrimitive.SubTrigger
       data-slot="menubar-sub-tirgger"
-      className={cn(
-        'flex cursor-pointer select-none items-center rounded-md px-2 py-1.5 text-sm outline-hidden',
-        'focus:bg-accent focus:text-accent-foreground',
-        'data-[state=open]:bg-accent data-[state=open]:text-accent-foreground',
-        '[&>svg]:pointer-events-none [&_svg:not([role=img]):not([class*=text-])]:opacity-60 [&_svg:not([class*=size-])]:size-4 [&>svg]:shrink-0',
-        'data-[here=true]:bg-accent data-[here=true]:text-accent-foreground',
-        inset && 'ps-8',
-        className,
-      )}
+      className={cn(menubarSubTriggerVariantsRadix(), inset && 'ps-8', className)}
       {...props}
     >
       {children}
@@ -80,10 +78,7 @@ function MenubarSubContent({ className, ...props }: React.ComponentProps<typeof 
   return (
     <MenubarPrimitive.SubContent
       data-slot="menubar-sub-content"
-      className={cn(
-        'space-y-0.5 overflow-hidden rounded-md border bg-popover p-2 text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
-        className,
-      )}
+      className={cn(menubarSubContentVariantsRadix(), className)}
       {...props}
     />
   );
@@ -103,10 +98,7 @@ function MenubarContent({
         align={align}
         alignOffset={alignOffset}
         sideOffset={sideOffset}
-        className={cn(
-          'space-y-0.5 z-50 min-w-[12rem] overflow-hidden rounded-md border border-border bg-popover p-2 text-popover-foreground shadow-md shadow-black/5 transition-shadow data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
-          className,
-        )}
+        className={cn(menubarContentVariantsRadix(), className)}
         {...props}
       />
     </MenubarPrimitive.Portal>
@@ -123,13 +115,7 @@ function MenubarItem({
   return (
     <MenubarPrimitive.Item
       data-slot="menubar-item"
-      className={cn(
-        'relative flex cursor-default select-none items-center rounded-md px-2 py-1.5 text-sm outline-hidden data-disabled:pointer-events-none data-disabled:opacity-50',
-        'focus:bg-accent focus:text-accent-foreground',
-        'data-[active=true]:bg-accent data-[active=true]:text-accent-foreground',
-        inset && 'ps-8',
-        className,
-      )}
+      className={cn(menubarItemVariantsRadix(), inset && 'ps-8', className)}
       {...props}
     />
   );
@@ -144,10 +130,7 @@ function MenubarCheckboxItem({
   return (
     <MenubarPrimitive.CheckboxItem
       data-slot="menubar-checkbox-item"
-      className={cn(
-        'relative flex cursor-default select-none items-center rounded-md py-1.5 ps-8 pe-2 text-sm outline-hidden focus:bg-accent focus:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50',
-        className,
-      )}
+      className={cn(menubarCheckboxItemVariantsRadix(), className)}
       checked={checked}
       {...props}
     >
@@ -165,10 +148,7 @@ function MenubarRadioItem({ className, children, ...props }: React.ComponentProp
   return (
     <MenubarPrimitive.RadioItem
       data-slot="menubar-radio-item"
-      className={cn(
-        'relative flex cursor-default select-none items-center rounded-md py-1.5 ps-8 pe-2 text-sm outline-hidden focus:bg-accent focus:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50',
-        className,
-      )}
+      className={cn(menubarRadioItemVariantsRadix(), className)}
       {...props}
     >
       <span className="absolute start-2 flex h-3.5 w-3.5 items-center justify-center">
@@ -191,7 +171,7 @@ function MenubarLabel({
   return (
     <MenubarPrimitive.Label
       data-slot="menubar-label"
-      className={cn('px-2 py-1.5 text-sm font-semibold', inset && 'ps-8', className)}
+      className={cn(menubarLabelVariantsRadix(), inset && 'ps-8', className)}
       {...props}
     />
   );
@@ -201,7 +181,7 @@ function MenubarSeparator({ className, ...props }: React.ComponentProps<typeof M
   return (
     <MenubarPrimitive.Separator
       data-slot="menubar-separator"
-      className={cn('-mx-2 my-1.5 h-px bg-muted', className)}
+      className={cn(menubarSeparatorVariantsRadix(), className)}
       {...props}
     />
   );
@@ -215,7 +195,7 @@ const MenubarShortcut = ({ className, ...props }: React.ComponentProps<'span'>) 
   return (
     <span
       data-slot="menubar-shortcut"
-      className={cn('ml-auto text-xs tracking-widest text-muted-foreground', className)}
+      className={cn(menubarShortcutVariantsRadix(), className)}
       {...props}
     />
   );

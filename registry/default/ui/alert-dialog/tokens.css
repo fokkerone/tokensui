@@ -1,0 +1,13 @@
+/* alert-dialog tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/alert-dialog.json
+   Run: npm run tokens:build */
+
+:root {
+  --alert-dialog-px: var(--component-px-md);
+  --alert-dialog-py: var(--component-px-md);
+  --alert-dialog-gap: var(--component-gap-xl);
+  --alert-dialog-radius: var(--component-radius-lg);
+  --alert-dialog-radix-py: var(--component-px-xl);
+  --alert-dialog-radix-radius: var(--component-radius-md);
+  --alert-dialog-radix-max-width: 32rem;
+}

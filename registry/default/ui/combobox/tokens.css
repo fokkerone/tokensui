@@ -3,11 +3,11 @@
    Run: npm run tokens:build */
 
 :root {
-  --combobox-height-sm: var(--component-height-sm);
-  --combobox-height-md: var(--component-height-md);
-  --combobox-height-lg: var(--component-height-lg);
-  --combobox-px-sm: var(--component-px-sm);
-  --combobox-px-md: var(--component-px-md);
-  --combobox-px-lg: var(--component-px-lg);
-  --combobox-radius: var(--component-radius-md);
+  --combobox-height-sm: var(--components-height-sm);
+  --combobox-height-md: var(--components-height-md);
+  --combobox-height-lg: var(--components-height-lg);
+  --combobox-px-sm: var(--components-px-sm);
+  --combobox-px-md: var(--components-px-md);
+  --combobox-px-lg: var(--components-px-lg);
+  --combobox-radius: var(--components-radius-md);
 }

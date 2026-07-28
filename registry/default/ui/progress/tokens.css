@@ -3,7 +3,9 @@
    Run: npm run tokens:build */
 
 :root {
-  --progress-height-sm: 0.25rem;
+  --progress-color-main: var(--primary);
+  --progress-color-secondary: var(--secondary);
+  --progress-height-sm: 1px;
   --progress-height-md: 0.375rem;
   --progress-height-lg: 0.5rem;
   --progress-radius: 9999px;

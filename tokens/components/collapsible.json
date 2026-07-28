@@ -1,0 +1,14 @@
+{
+  "collapsible": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "var(--component-radius-md)",
+      "$description": "Optional corner radius for consumers wrapping the panel — headless by default"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "var(--component-gap-md)",
+      "$description": "Optional gap between trigger and panel for consumers — headless by default"
+    }
+  }
+}

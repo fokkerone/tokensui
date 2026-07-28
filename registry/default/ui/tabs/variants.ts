@@ -16,10 +16,10 @@ export const tabsListVariants = cva("flex items-center shrink-0", {
       pill: "rounded-full",
     },
     size: {
-      xs: tokens(tabsTriggerSizes, "xs"),
-      sm: tokens(tabsTriggerSizes, "sm"),
-      md: tokens(tabsTriggerSizes, "md"),
-      lg: tokens(tabsTriggerSizes, "lg"),
+      xs: "p-1",
+      sm: "p-2",
+      md: "p-2",
+      lg: "p-2",
     },
   },
   compoundVariants: [
@@ -29,7 +29,7 @@ export const tabsListVariants = cva("flex items-center shrink-0", {
       variant: "default",
       shape: "default",
       size: "xs",
-      className: "rounded-(--trulla)",
+      className: "rounded-sm",
     },
     {
       variant: "default",
@@ -41,7 +41,7 @@ export const tabsListVariants = cva("flex items-center shrink-0", {
       variant: "default",
       shape: "default",
       size: "md",
-      className: "rounded-(--trulla)",
+      className: "rounded-sm p-0.5",
     },
     {
       variant: "default",
@@ -50,15 +50,15 @@ export const tabsListVariants = cva("flex items-center shrink-0", {
       className: "rounded-xl",
     },
     // Line — wider gaps
-    { variant: "line", size: "xs", className: "gap-4" },
-    { variant: "line", size: "sm", className: "gap-4" },
-    { variant: "line", size: "md", className: "gap-8" },
-    { variant: "line", size: "lg", className: "gap-9" },
+    { variant: "line", size: "xs", className: "gap-4 py-0" },
+    { variant: "line", size: "sm", className: "gap-4 py-0" },
+    { variant: "line", size: "md", className: "gap-8 py-0" },
+    { variant: "line", size: "lg", className: "gap-9 py-0" },
     // Pill shape
     {
       variant: "default",
       shape: "pill",
-      className: "rounded-full [&_[role=tab]]:rounded-full",
+      className: "rounded-full **:[[role=tab]]:rounded-full",
     },
     {
       variant: "button",
@@ -66,6 +66,7 @@ export const tabsListVariants = cva("flex items-center shrink-0", {
       className: "rounded-full **:[[role=tab]]:rounded-full",
     },
   ],
+
   defaultVariants: {
     variant: "default",
     size: "sm",
@@ -82,16 +83,16 @@ export const tabsTriggerVariants = cva(
     variants: {
       variant: {
         default:
-          "text-muted-foreground data-[state=active]:bg-background hover:text-foreground data-[state=active]:text-foreground data-[state=active]:shadow-xs data-[state=active]:shadow-black/5",
+          "text-muted-foreground data-active:bg-background data-active:text-foreground data-[state=active]:bg-background hover:text-foreground data-active:text-foreground data-[state=active]:text-foreground data-[state=active]:shadow-xs data-[state=active]:shadow-black/5",
         button:
-          "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-lg text-accent-foreground hover:text-foreground data-[state=active]:bg-accent data-[state=active]:text-foreground",
-        line: "border-b-2 text-muted-foreground border-transparent data-[state=active]:border-primary hover:text-primary data-[state=active]:text-primary data-[state=active]:border-primary data-[state=active]:text-primary",
+          "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-lg text-accent-foreground hover:text-foreground data-active:bg-accent data-[state=active]:bg-accent data-active:text-foreground data-[state=active]:text-foreground",
+        line: "text-muted-foreground border-transparent data-active:border-primary data-[state=active]:border-primary hover:text-primary data-[state=active]:text-primary data-[state=active]:border-primary data-[state=active]:text-primary",
       },
       size: {
-        lg: "gap-2.5 [&_svg]:size-5 text-sm",
-        md: "gap-2 [&_svg]:size-4 text-sm",
-        sm: "gap-1.5 [&_svg]:size-3.5 text-xs",
-        xs: "gap-1 [&_svg]:size-3.5 text-xs",
+        xs: tokens(tabsTriggerSizes, "xs"),
+        sm: tokens(tabsTriggerSizes, "sm"),
+        md: tokens(tabsTriggerSizes, "md"),
+        lg: tokens(tabsTriggerSizes, "lg"),
       },
     },
     compoundVariants: [
@@ -105,10 +106,26 @@ export const tabsTriggerVariants = cva(
       { variant: "button", size: "sm", className: "py-2 px-2.5 rounded-md" },
       { variant: "button", size: "xs", className: "py-1.5 px-2 rounded-md" },
 
-      { variant: "line", size: "lg", className: "py-3" },
-      { variant: "line", size: "md", className: "py-2.5" },
-      { variant: "line", size: "sm", className: "py-2" },
-      { variant: "line", size: "xs", className: "py-1.5" },
+      {
+        variant: "line",
+        size: "lg",
+        className: "py-3 border-b-2",
+      },
+      {
+        variant: "line",
+        size: "md",
+        className: "py-2.5 border-b-2",
+      },
+      {
+        variant: "line",
+        size: "sm",
+        className: "py-2 border-b",
+      },
+      {
+        variant: "line",
+        size: "xs",
+        className: "py-1.5 border-b",
+      },
     ],
     defaultVariants: {
       variant: "default",
