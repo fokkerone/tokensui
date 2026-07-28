@@ -8,7 +8,7 @@ import { Button } from "@/registry/default/ui/button/radix";
 import {
   RadioGroup,
   RadioGroupItem,
-} from "@/registry/default/ui/radio-group/____radix";
+} from "@/registry/default/ui/radio-group/radix";
 import {
   Select,
   SelectContent,

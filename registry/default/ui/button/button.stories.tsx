@@ -57,7 +57,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
   render: (args) => {
-    const { className, ...radixArgs } = args;
+    const { className, style, ...radixArgs } = args;
     return (
       <div className="flex flex-wrap items-center gap-0.5">
         <BaseButton {...args} />
@@ -76,7 +76,7 @@ export const Base: Story = {};
 
 export const Radix: Story = {
   render: (args) => {
-    const { className, ...radixArgs } = args;
+    const { className, style, ...radixArgs } = args;
     return <RadixButton {...radixArgs} />;
   },
 };

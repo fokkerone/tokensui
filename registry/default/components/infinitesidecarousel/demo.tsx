@@ -1,21 +1,38 @@
 import { Quote, BarChart3 } from "lucide-react";
-//import type { Testimonial } from "@/../product/sections/testimonials-and-partner/types";
+
+interface Testimonial {
+  id: string;
+  type: "quote" | "case-study";
+  quote: string;
+  metric: {
+    value: string;
+    label: string;
+  };
+  author: {
+    name: string;
+    role: string;
+    company: string;
+    initials: string;
+  };
+}
 
 export interface TestimonialCardProps {
-  testimonial: object;
+  testimonial: Testimonial;
   index: number;
+  className?: string;
   onClick?: (id: string) => void;
 }
 
 export function TestimonialCard({
   testimonial,
   index,
+  className,
   onClick,
 }: TestimonialCardProps) {
   const isCase = testimonial.type === "case-study";
 
   return (
-    <div className="group h-full min-h-300">
+    <div className={`group h-full min-h-300 ${className ?? ""}`}>
       <div
         className="relative h-full flex flex-col overflow-hidden transition-all duration-300 cursor-pointer"
         style={{
@@ -243,7 +260,7 @@ const data = {
   testimonials: [
     {
       id: "testimonial-001",
-      type: "quote",
+      type: "quote" as const,
       quote:
         "Sanitron transformed our approach to facility energy management. The turbines practically run themselves — we just watch the savings stack up.",
       metric: {
@@ -259,7 +276,7 @@ const data = {
     },
     {
       id: "testimonial-002",
-      type: "case-study",
+      type: "case-study" as const,
       quote:
         "After installing 120 micro turbines across our terminal restrooms, we saw measurable results within the first quarter. The ROI timeline exceeded our projections.",
       metric: {
@@ -275,7 +292,7 @@ const data = {
     },
     {
       id: "testimonial-003",
-      type: "quote",
+      type: "quote" as const,
       quote:
         "We were skeptical at first — energy from restroom water flow? But the numbers don't lie. Sanitron is now part of our long-term carbon strategy.",
       metric: {
@@ -291,7 +308,7 @@ const data = {
     },
     {
       id: "testimonial-004",
-      type: "case-study",
+      type: "case-study" as const,
       quote:
         "Across our 48 corporate office locations, Sanitron turbines generate enough energy to power all restroom lighting and ventilation — completely off-grid.",
       metric: {
@@ -307,7 +324,7 @@ const data = {
     },
     {
       id: "testimonial-005",
-      type: "quote",
+      type: "quote" as const,
       quote:
         "On match days, our stadium processes massive water volumes. Sanitron turns that flow into clean energy — it's the perfect fit for high-traffic venues.",
       metric: {
@@ -323,7 +340,7 @@ const data = {
     },
     {
       id: "testimonial-006",
-      type: "case-study",
+      type: "case-study" as const,
       quote:
         "We piloted 30 units in our municipal water treatment facility. Within 8 months, we expanded to 180 units across the entire district. The data from the monitoring platform made the decision easy.",
       metric: {

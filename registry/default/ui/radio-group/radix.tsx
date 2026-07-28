@@ -4,16 +4,23 @@ import * as React from "react";
 import { RadioGroup as RadioGroupPrimitive } from "radix-ui";
 
 import { cn } from "@/lib/utils";
-import { radioItemVariants, radioGroupItemIndicatorVariants } from "./variants";
+import {
+  radioGroupVariants,
+  radioItemVariants,
+  radioGroupItemIndicatorVariants,
+} from "./variants";
 
 function RadioGroup({
   className,
+  size,
   ...props
-}: React.ComponentProps<typeof RadioGroupPrimitive.Root>) {
+}: React.ComponentProps<typeof RadioGroupPrimitive.Root> & {
+  size?: "sm" | "md" | "lg";
+}) {
   return (
     <RadioGroupPrimitive.Root
       data-slot="radio-group"
-      className={cn("grid w-full gap-2", className)}
+      className={cn(radioGroupVariants({ size }), className)}
       {...props}
     />
   );
@@ -21,12 +28,15 @@ function RadioGroup({
 
 const RadioGroupItem = ({
   className,
+  size,
   ...props
-}: React.ComponentProps<typeof RadioGroupPrimitive.Item>) => {
+}: React.ComponentProps<typeof RadioGroupPrimitive.Item> & {
+  size?: "sm" | "md" | "lg";
+}) => {
   return (
     <RadioGroupPrimitive.Item
       data-slot="radio-group-item"
-      className={cn(radioItemVariants(), className)}
+      className={cn(radioItemVariants({ size }), className)}
       {...props}
     >
       <RadioGroupPrimitive.Indicator
