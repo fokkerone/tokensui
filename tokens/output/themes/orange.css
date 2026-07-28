@@ -32,12 +32,12 @@
   --component-gap-md: calc(var(--spacing) * 2.5);
   --component-gap-lg: calc(var(--spacing) * 3.5);
   --component-gap-xl: calc(var(--spacing) * 5);
-  --font-sans: var(--font-geist);
+  --font-sans: var(--font-google-sans);
 }
 
 [data-theme='orange'] body {
-  --font-sans: var(--font-geist);
-  font-family: var(--font-geist);
+  --font-sans: var(--font-google-sans);
+  font-family: var(--font-google-sans);
 }
 
 [data-theme='orange'] [data-slot='badge'] {

@@ -150,6 +150,6 @@
   },
   "font-sans": {
     "$type": "fontFamily",
-    "$value": "var(--font-geist)"
+    "$value": "var(--font-google-sans)"
   }
 }
