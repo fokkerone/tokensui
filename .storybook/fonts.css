@@ -1,0 +1,12 @@
+/* Google Sans — needed for the blue/orange color themes' font-sans override
+   (var(--font-google-sans)). The main app self-hosts it via next/font/google
+   in app/layout.tsx, but Storybook runs on Vite and can't use next/font, so
+   it's self-hosted here separately via @fontsource instead. Weights match
+   the ones loaded in app/layout.tsx (400/500/700). */
+@import "@fontsource/google-sans/400.css";
+@import "@fontsource/google-sans/500.css";
+@import "@fontsource/google-sans/700.css";
+
+:root {
+  --font-google-sans: "Google Sans", sans-serif;
+}

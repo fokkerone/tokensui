@@ -1,6 +1,5 @@
 "use client";
 
-import "./tokens.css";
 import * as React from "react";
 import { cn } from "@/registry/default/lib/utils";
 import { Button } from "@/registry/default/ui/button/base";

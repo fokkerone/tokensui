@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority'
+import styles from './tokens.module.css'
 
 /**
  * Item variants — shared between the Base UI (`base.tsx`) and Radix
@@ -9,7 +10,7 @@ import { cva } from 'class-variance-authority'
  */
 
 const itemVariants = cva(
-  '[a]:hover:bg-muted rounded-(--item-radius) border text-sm w-full group/item focus-visible:border-ring focus-visible:ring-ring/50 flex items-center flex-wrap outline-none transition-colors duration-100 focus-visible:ring-[3px] [a]:transition-colors',
+  `[a]:hover:bg-muted rounded-(--item-radius) border text-sm w-full group/item focus-visible:border-ring focus-visible:ring-ring/50 flex items-center flex-wrap outline-none transition-colors duration-100 focus-visible:ring-[3px] [a]:transition-colors ${styles.root}`,
   {
     variants: {
       variant: {

@@ -1,4 +1,3 @@
-import "./tokens.css";
 import { cn } from "@/lib/utils";
 import { aspectRatioVariants } from "./variants";
 

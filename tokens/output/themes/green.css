@@ -1,39 +1,42 @@
 /* ── Green Theme — spacious · open · natural ─────────────────────*/
 
 
-[data-theme='green'] {
-  --primary: oklch(0.627 0.194 149.214);
-  --primary-foreground: oklch(0.985 0 0);
-  --ring: oklch(0.627 0.194 149.214);
-  --sidebar-primary: oklch(0.627 0.194 149.214);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-ring: oklch(0.627 0.194 149.214);
-  --radius: 1rem;
-  --component-height-2xs: calc(var(--spacing) * 6);
-  --component-height-xs: calc(var(--spacing) * 7);
-  --component-height-sm: calc(var(--spacing) * 9);
-  --component-height-md: calc(var(--spacing) * 10);
-  --component-height-lg: calc(var(--spacing) * 11);
-  --component-height-xl: calc(var(--spacing) * 12);
-  --component-px-2xs: calc(var(--spacing) * 2);
-  --component-px-xs: calc(var(--spacing) * 2.5);
-  --component-px-sm: calc(var(--spacing) * 3.5);
-  --component-px-md: calc(var(--spacing) * 5);
-  --component-px-lg: calc(var(--spacing) * 6);
-  --component-px-xl: calc(var(--spacing) * 7);
-  --font-sans: Times, "Times New Roman", serif;
-}
+@layer theme-overrides {
+  [data-theme='green'] {
+    --primary: oklch(0.627 0.194 149.214);
+    --primary-foreground: oklch(0.985 0 0);
+    --ring: oklch(0.627 0.194 149.214);
+    --sidebar-primary: oklch(0.627 0.194 149.214);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-ring: oklch(0.627 0.194 149.214);
+    --radius: 1rem;
+    --component-height-2xs: calc(var(--spacing) * 6);
+    --component-height-xs: calc(var(--spacing) * 7);
+    --component-height-sm: calc(var(--spacing) * 9);
+    --component-height-md: calc(var(--spacing) * 10);
+    --component-height-lg: calc(var(--spacing) * 11);
+    --component-height-xl: calc(var(--spacing) * 12);
+    --component-px-2xs: calc(var(--spacing) * 2);
+    --component-px-xs: calc(var(--spacing) * 2.5);
+    --component-px-sm: calc(var(--spacing) * 3.5);
+    --component-px-md: calc(var(--spacing) * 5);
+    --component-px-lg: calc(var(--spacing) * 6);
+    --component-px-xl: calc(var(--spacing) * 7);
+    --font-sans: Times, "Times New Roman", serif;
+  }
 
-[data-theme='green'] body {
-  --font-sans: Times, "Times New Roman", serif;
-  font-family: Times, "Times New Roman", serif;
-}
+  [data-theme='green'] body {
+    --font-sans: Times, "Times New Roman", serif;
+    font-family: Times, "Times New Roman", serif;
+  }
 
-[data-theme='green'].dark {
-  --primary: oklch(0.723 0.219 149.579);
-  --primary-foreground: oklch(0.145 0 0);
-  --ring: oklch(0.723 0.219 149.579);
-  --sidebar-primary: oklch(0.723 0.219 149.579);
-  --sidebar-primary-foreground: oklch(0.145 0 0);
-  --sidebar-ring: oklch(0.723 0.219 149.579);
+  [data-theme='green'].dark {
+    --primary: oklch(0.723 0.219 149.579);
+    --primary-foreground: oklch(0.145 0 0);
+    --ring: oklch(0.723 0.219 149.579);
+    --sidebar-primary: oklch(0.723 0.219 149.579);
+    --sidebar-primary-foreground: oklch(0.145 0 0);
+    --sidebar-ring: oklch(0.723 0.219 149.579);
+  }
+
 }

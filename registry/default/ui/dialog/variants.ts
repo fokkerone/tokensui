@@ -1,8 +1,9 @@
 import { cva } from 'class-variance-authority'
+import styles from './tokens.module.css'
 
 /**
  * Dialog variants — Tier 3
- * Token vars come from ./tokens.css (see ./tokens.ts for the var name map).
+ * Token vars come from ./tokens.module.css (see ./tokens.ts for the var name map).
  */
 
 // ── Base UI (data-[starting-style] / data-[ending-style]) ──────────────────
@@ -17,7 +18,7 @@ export const dialogPopupVariants = cva(
    transition-all duration-150
    data-[ending-style]:scale-90 data-[ending-style]:opacity-0
    data-[starting-style]:scale-90 data-[starting-style]:opacity-0
-   rounded-(--dialog-radius)`,
+   rounded-(--dialog-radius) ${styles.root}`,
   {
     variants: {
       variant: {
@@ -35,7 +36,7 @@ export const dialogPopupVariants = cva(
 // ── Radix UI (data-[state=open] / data-[state=closed]) ─────────────────────
 
 export const dialogContentVariantsRadix = cva(
-  'flex flex-col fixed outline-0 z-50 border border-border bg-background p-(--dialog-py) shadow-lg shadow-black/5 duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 sm:rounded-(--dialog-radius)',
+  'flex flex-col fixed outline-0 z-50 border border-border bg-background p-(--dialog-py) shadow-lg shadow-black/5 duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 sm:rounded-(--dialog-radius) ' + styles.root,
   {
     variants: {
       variant: {

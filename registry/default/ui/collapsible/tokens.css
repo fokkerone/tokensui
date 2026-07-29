@@ -1,8 +1,0 @@
-/* collapsible tokens — AUTO-GENERATED, do not edit
-   Source: tokens/components/collapsible.json
-   Run: npm run tokens:build */
-
-:root {
-  --collapsible-radius: var(--component-radius-md);
-  --collapsible-gap: var(--component-gap-md);
-}

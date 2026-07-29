@@ -1,4 +1,3 @@
-import "./tokens.css"
 import * as React from "react";
 import { cn } from "@/registry/default/lib/utils";
 import { Input as BaseInput } from "@base-ui/react";
@@ -83,7 +82,7 @@ const inputWrapperVariants = cva(
 function Input({
   className,
   type,
-  variant,
+  size,
   ...props
 }: React.ComponentProps<typeof BaseInput> &
   VariantProps<typeof inputVariants>) {
@@ -91,7 +90,7 @@ function Input({
     <BaseInput
       data-slot="input"
       type={type}
-      className={cn(inputVariants({ variant }), className)}
+      className={cn(inputVariants({ size }), className)}
       {...props}
     />
   );

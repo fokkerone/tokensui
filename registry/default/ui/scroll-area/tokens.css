@@ -1,9 +1,0 @@
-/* scroll-area tokens — AUTO-GENERATED, do not edit
-   Source: tokens/components/scroll-area.json
-   Run: npm run tokens:build */
-
-:root {
-  --scroll-area-size: var(--component-gap-md);
-  --scroll-area-padding: 1px;
-  --scroll-area-thumb-radius: var(--component-radius-full);
-}

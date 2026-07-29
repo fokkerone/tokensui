@@ -6,6 +6,7 @@
     "dev": "next dev -p 3333",
     "build": "contentlayer2 build && next build",
     "tokens:build": "node sd.config.mjs",
+    "tokens:watch": "chokidar \"tokens/**/*.json\" -i \"tokens/output/**\" -c \"pnpm run tokens:build\" --initial",
     "tokens:inject": "node scripts/inject-component-tokens.mjs",
     "build:content": "contentlayer2 build",
     "start": "next start",
@@ -137,6 +138,7 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.5",
     "@eslint/js": "^9.39.2",
+    "@fontsource/google-sans": "^5.3.1",
     "@playwright/test": "^1.60.0",
     "@shikijs/compat": "^2.5.0",
     "@storybook/addon-themes": "^10.4.0",
@@ -157,6 +159,7 @@
     "@typescript-eslint/eslint-plugin": "^8.59.4",
     "@typescript-eslint/parser": "^8.59.4",
     "@vitejs/plugin-react": "^6.0.2",
+    "chokidar-cli": "^3.0.0",
     "esbuild": "^0.25.12",
     "eslint": "^9.39.1",
     "eslint-config-next": "16.0.7",

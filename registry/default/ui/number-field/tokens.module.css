@@ -1,0 +1,15 @@
+/* number-field tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/number-field.json
+   Run: npm run tokens:build */
+
+@layer component-tokens {
+  .root {
+    --number-field-height-sm: var(--component-height-sm);
+    --number-field-height-md: var(--component-height-md);
+    --number-field-height-lg: var(--component-height-lg);
+    --number-field-px-sm: var(--component-px-sm);
+    --number-field-px-md: var(--component-px-md);
+    --number-field-px-lg: var(--component-px-lg);
+    --number-field-radius: var(--component-radius-md);
+  }
+}

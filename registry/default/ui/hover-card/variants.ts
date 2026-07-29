@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority'
+import styles from './tokens.module.css'
 
 /**
  * Hover Card variants — shared between the Base UI (`base.tsx`) and Radix
@@ -22,7 +23,7 @@ const hoverCardPopupVariants = cva(
    data-[side=inline-end]:slide-in-from-left-2 ring-foreground/10 bg-(--hover-card-bg)
    text-(--hover-card-text-color) w-(--hover-card-width) rounded-(--hover-card-radius)
    p-(--hover-card-padding) text-sm shadow-md ring-1 duration-100 z-50
-   origin-(--transform-origin) outline-hidden`,
+   origin-(--transform-origin) outline-hidden ${styles.root}`,
 )
 
 // Radix HoverCard content — border-based, wide padding.
@@ -33,7 +34,7 @@ const hoverCardContentVariants = cva(
    data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2
    data-[side=top]:slide-in-from-bottom-2 z-50 w-(--hover-card-width)
    origin-(--radix-hover-card-content-transform-origin) rounded-(--hover-card-radius-bordered)
-   border p-(--hover-card-padding-bordered) shadow-md outline-hidden`,
+   border p-(--hover-card-padding-bordered) shadow-md outline-hidden ${styles.root}`,
 )
 
 export { hoverCardPopupVariants, hoverCardContentVariants }

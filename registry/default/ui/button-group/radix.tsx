@@ -3,6 +3,7 @@ import { cn } from "@/registry/default/lib/utils";
 import { type VariantProps } from "class-variance-authority";
 import { buttonGroupVariants } from "./variants";
 import styles from "./button-group.module.css";
+import tokenStyles from "./tokens.module.css";
 
 export interface ButtonGroupProps
   extends React.HTMLAttributes<HTMLDivElement>,
@@ -16,7 +17,7 @@ const ButtonGroup = React.forwardRef<HTMLDivElement, ButtonGroupProps>(
         data-slot="button-group"
         data-orientation={orientation}
         data-attached={attached ? "true" : "false"}
-        className={cn(styles.root, buttonGroupVariants({ orientation, attached }), className)}
+        className={cn(styles.root, tokenStyles.root, buttonGroupVariants({ orientation, attached }), className)}
         role="group"
         {...props}
       />

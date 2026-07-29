@@ -1,6 +1,7 @@
 import { cva } from 'class-variance-authority'
 import { tokens } from '@/lib/utils'
 import { toggleSizes } from './tokens'
+import styles from './tokens.module.css'
 
 const toggleVariants = cva(
   `cursor-pointer inline-flex items-center justify-center shrink-0 font-medium
@@ -9,7 +10,7 @@ const toggleVariants = cva(
   focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50
   data-[state=on]:bg-accent data-pressed:bg-accent
   data-[state=on]:text-accent-foreground data-pressed:text-accent-foreground
-  [&_svg]:pointer-events-none [&_svg]:shrink-0`,
+  [&_svg]:pointer-events-none [&_svg]:shrink-0 ${styles.root}`,
   {
     variants: {
       variant: {

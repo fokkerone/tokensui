@@ -6,7 +6,6 @@ import { type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import { Separator } from "@/registry/default/ui/separator/base";
 import { itemVariants, itemMediaVariants } from "./variants";
-import "./tokens.css";
 
 function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (

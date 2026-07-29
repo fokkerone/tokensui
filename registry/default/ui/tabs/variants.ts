@@ -1,6 +1,7 @@
 import { cva } from "class-variance-authority";
 import { tokens } from "@/lib/utils";
 import { tabsTriggerSizes } from "./tokens";
+import styles from "./tokens.module.css";
 
 // ── Tabs List ─────────────────────────────────────────────────────────────────
 
@@ -78,7 +79,7 @@ export const tabsListVariants = cva("flex items-center shrink-0", {
 
 // Variants for TabsTrigger
 export const tabsTriggerVariants = cva(
-  "shrink-0 cursor-pointer whitespace-nowrap inline-flex justify-center items-center font-medium ring-offset-background transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:shrink-0 [&_svg]:text-muted-foreground [&:hover_svg]:text-primary [&[data-state=active]_svg]:text-primary",
+  `shrink-0 cursor-pointer whitespace-nowrap inline-flex justify-center items-center font-medium ring-offset-background transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:shrink-0 [&_svg]:text-muted-foreground [&:hover_svg]:text-primary [&[data-state=active]_svg]:text-primary ${styles.root}`,
   {
     variants: {
       variant: {

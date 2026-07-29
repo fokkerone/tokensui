@@ -11,14 +11,14 @@ import {
 function Input({
   className,
   type,
-  variant,
+  size,
   ...props
 }: React.ComponentProps<"input"> & VariantProps<typeof inputVariants>) {
   return (
     <input
       data-slot="input"
       type={type}
-      className={cn(inputVariants({ variant }), className)}
+      className={cn(inputVariants({ size }), className)}
       {...props}
     />
   );

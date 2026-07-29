@@ -1,0 +1,12 @@
+/* slider tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/slider.json
+   Run: npm run tokens:build */
+
+@layer component-tokens {
+  .root {
+    --slider-track-height: 0.375rem;
+    --slider-track-width: 0.375rem;
+    --slider-thumb-size: 1rem;
+    --slider-thumb-border: 2px;
+  }
+}

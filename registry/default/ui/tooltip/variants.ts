@@ -1,5 +1,6 @@
 import { cva } from "class-variance-authority";
 import { tokens } from "@/lib/utils";
+import styles from "./tokens.module.css";
 //import {  } from "./tokens";
 
 /**
@@ -35,7 +36,7 @@ export const TooltipVariants = cva(
    data-closed:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2
    data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 w-fit
    max-w-(--tooltip-max-width) rounded-(--tooltip-radius)
-   px-(--tooltip-px) py-(--tooltip-py) text-sm text-balance`,
+   px-(--tooltip-px) py-(--tooltip-py) text-sm text-balance ${styles.root}`,
   {
     variants: {
       variant: {

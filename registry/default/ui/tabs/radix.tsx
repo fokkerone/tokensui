@@ -5,7 +5,6 @@ import { cn } from "@/registry/default/lib/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Tabs as TabsPrimitive } from "radix-ui";
 import { tabsListVariants, tabsTriggerVariants } from "./variants";
-import "./tokens.css";
 
 // Variants for TabsContent
 const tabsContentVariants = cva(

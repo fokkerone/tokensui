@@ -9,11 +9,11 @@ const meta = {
   argTypes: {
     placeholder: { control: "text" },
     disabled: { control: "boolean" },
-    variant: { control: "select", options: ["sm", "md", "lg"] },
+    size: { control: "select", options: ["sm", "md", "lg"] },
   },
   args: {
     placeholder: "Enter text...",
-    variant: "md",
+    size: "md",
     disabled: false,
   },
 } satisfies Meta<typeof RadixInput>;
@@ -26,19 +26,19 @@ type Story = StoryObj<typeof RadixInput>;
 export const Playground: Story = {};
 
 export const Base: Story = {
-  render: () => (
+  render: ({ size }) => (
     <div className="flex flex-col gap-4 w-full max-w-sm">
-      <BaseInput placeholder="Base UI Input" />
-      <BaseInput placeholder="Disabled" disabled />
+      <BaseInput placeholder="Base UI Input" size={size} />
+      <BaseInput placeholder="Disabled" size={size} disabled />
     </div>
   ),
 };
 
 export const Radix: Story = {
-  render: () => (
+  render: ({ size }) => (
     <div className="flex flex-col gap-4 w-full max-w-sm">
-      <RadixInput placeholder="Radix UI Input" />
-      <RadixInput placeholder="Disabled" disabled />
+      <RadixInput placeholder="Radix UI Input" size={size} />
+      <RadixInput placeholder="Disabled" size={size} disabled />
     </div>
   ),
 };

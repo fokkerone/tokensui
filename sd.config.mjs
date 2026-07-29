@@ -4,12 +4,14 @@
  * 3-Tier Architecture:
  *   Tier 1  tokens/base/**       → :root  (palette vars, brand vars, motion)
  *   Tier 2  tokens/semantic/**   → :root + .dark + @theme inline + @theme
- *   Tier 3  tokens/components/** → :root  (component defaults, theme-overrideable)
+ *   Tier 3  tokens/components/** → .root  (component defaults, per-component CSS Module,
+ *                                  theme-overrideable — see Cascade Layers below)
  *   Meta    tokens/themes/**     → placeholder (dark via $extensions.mode.dark)
  *
  * Output:
- *   tokens/output/tokens.css      → imported by styles/globals.css
- *   tokens/output/figma.json      → import via Token Studio plugin into Figma
+ *   tokens/output/tokens.css              → imported by styles/globals.css
+ *   tokens/output/figma.json              → import via Token Studio plugin into Figma
+ *   registry/default/ui/<name>/tokens.module.css → imported by <name>/variants.ts (styles.root)
  *
  * CSS Block routing by filePath:
  *   base/palette      → :root palette vars  + @theme inline --color-X: var(--X)
@@ -22,8 +24,22 @@
  *   semantic/shadows  → :root
  *   semantic/spacing  → @theme inline
  *   semantic/effects  → @theme
- *   components/**     → :root
+ *   components/**     → .root (scoped to a CSS Module, see css/token-system/component-module)
  *   themes/**         → skip (dark handled via $extensions)
+ *
+ * Cascade Layers ─────────────────────────────────────────────────────────────
+ * Component defaults live in `.root` (a locally-scoped CSS Module class per
+ * component, e.g. registry/default/ui/input/tokens.module.css). Theme overrides
+ * live in `[data-theme='x'] [data-slot='y']` (global selectors in
+ * tokens/output/themes/*.css). A plain specificity fight between a single class
+ * (0-1-0) and a two-attribute selector (0-2-0) is winnable on paper, but is
+ * fragile — bundler-controlled CSS Module injection order isn't guaranteed
+ * relative to globals.css, and it's easy for a future selector change to flip
+ * the outcome silently. Both are instead wrapped in named `@layer`s
+ * (`component-tokens` declared before `theme-overrides` once, in
+ * styles/globals.css) so theme overrides always win regardless of selector
+ * specificity or physical source order — that's the entire point of cascade
+ * layers. See the `component-module` and `theme-override` formats below.
  */
 
 import StyleDictionary from "style-dictionary";
@@ -107,16 +123,19 @@ function getBlock(token) {
   return "root";
 }
 
-// ─── Component Scope Format ───────────────────────────────────────────────────
-// Outputs one [data-slot='X'] { } block for a single component.
-// Used by the per-component build loop below.
+// ─── Component Module Format ───────────────────────────────────────────────────
+// Outputs a `.root { }` block for a single component, wrapped in the
+// `component-tokens` cascade layer, as a CSS Module (tokens.module.css).
+// Used by the per-component build loop below. Consumed via
+// `import styles from "./tokens.module.css"` in the component's variants.ts
+// (styles.root appended to the root cva's base class string).
 
 StyleDictionary.registerFormat({
-  name: "css/token-system/component-scope",
+  name: "css/token-system/component-module",
   format: ({ dictionary, options }) => {
     const compName = options.componentName;
     const vars = dictionary.allTokens.map(
-      (t) => `  --${t.name}: ${t.$value ?? t.value};`,
+      (t) => `    --${t.name}: ${t.$value ?? t.value};`,
     );
 
     return [
@@ -124,30 +143,11 @@ StyleDictionary.registerFormat({
       `   Source: tokens/components/${compName}.json`,
       `   Run: npm run tokens:build */`,
       "",
-      `:root {`,
+      `@layer component-tokens {`,
+      `  .root {`,
       ...vars,
-      "}",
-      "",
-    ].join("\n");
-  },
-});
-
-// ─── Component Index Format ───────────────────────────────────────────────────
-// Generates tokens/output/components.css as an @import index pointing to
-// each component's individual tokens.css in its UI folder.
-
-StyleDictionary.registerFormat({
-  name: "css/token-system/component-index",
-  format: ({ options }) => {
-    const components = options.components;
-    const imports = components.map(
-      (c) => `@import "../../registry/default/ui/${c}/tokens.css";`,
-    );
-    return [
-      "/* Component Token Index — AUTO-GENERATED, do not edit",
-      "   Run: npm run tokens:build */",
-      "",
-      ...imports,
+      `  }`,
+      `}`,
       "",
     ].join("\n");
   },
@@ -282,7 +282,10 @@ StyleDictionary.registerFormat({
 
 // ─── Theme Override Format ────────────────────────────────────────────────────
 // Outputs [data-theme='x'] { } + [data-theme='x'].dark { } + [data-theme='x'] body { }
-// for font tokens that need a direct font-family override on body.
+// for font tokens that need a direct font-family override on body, all wrapped
+// in the `theme-overrides` cascade layer (declared after `component-tokens` in
+// styles/globals.css) so these always win over a component's .root defaults —
+// see the Cascade Layers note at the top of this file.
 
 StyleDictionary.registerFormat({
   name: "css/token-system/theme-override",
@@ -290,48 +293,6 @@ StyleDictionary.registerFormat({
     const themeName = options.themeName;
     const selector = `[data-theme='${themeName}']`;
     const description = options.description ?? "";
-
-    // Known component names — token overrides starting with these
-    // are scoped to [data-slot='X'] instead of the theme root selector.
-    const COMPONENT_NAMES = [
-      "accordion",
-      "alert",
-      "avatar",
-      "badge",
-      "breadcrumb",
-      "button-group",
-      "button",
-      "card",
-      "checkbox",
-      "combobox",
-      "command",
-      "dialog",
-      "input",
-      "label",
-      "menu",
-      "menubar",
-      "meter",
-      "navbar",
-      "navigation-menu",
-      "number-field",
-      "popover",
-      "progress",
-      "radio-group",
-      "select",
-      "separator",
-      "sheet",
-      "sidebar",
-      "skeleton",
-      "slider",
-      "spinner",
-      "switch",
-      "tabs",
-      "textarea",
-      "toast",
-      "toggle-group",
-      "toggle",
-      "tooltip",
-    ];
 
     const lightVars = [];
     const darkVars = [];
@@ -345,26 +306,26 @@ StyleDictionary.registerFormat({
       const darkValue = token.original?.$extensions?.mode?.dark;
       const isFont = token.name.startsWith("font-");
 
-      // Detect component scope: path[0] must be a known component name
-      // AND path must have >1 segment (e.g. badge.height.sm → scoped)
-      // Flat semantic tokens like 'card', 'sidebar-background' have path.length === 1
-      const compName =
-        token.path.length > 1
-          ? COMPONENT_NAMES.find((c) => token.path[0] === c)
-          : undefined;
+      // Any nested token (path.length > 1) is scoped to [data-slot=path[0]] —
+      // e.g. badge.height.sm → [data-slot='badge']. No hardcoded allowlist:
+      // every component picks this up automatically as soon as its theme
+      // override JSON nests values under the component's own key. Flat
+      // semantic tokens like 'card', 'sidebar-background' (path.length === 1)
+      // stay global.
+      const compName = !isFont && token.path.length > 1 ? token.path[0] : undefined;
 
       if (isFont) {
-        fontVars.push(`  ${cssName}: ${value};`);
-        if (darkValue) darkVars.push(`  ${cssName}: ${darkValue};`);
+        fontVars.push(`    ${cssName}: ${value};`);
+        if (darkValue) darkVars.push(`    ${cssName}: ${darkValue};`);
       } else if (compName) {
         if (!compVars.has(compName))
           compVars.set(compName, { light: [], dark: [] });
-        compVars.get(compName).light.push(`  ${cssName}: ${value};`);
+        compVars.get(compName).light.push(`    ${cssName}: ${value};`);
         if (darkValue)
-          compVars.get(compName).dark.push(`  ${cssName}: ${darkValue};`);
+          compVars.get(compName).dark.push(`    ${cssName}: ${darkValue};`);
       } else {
-        lightVars.push(`  ${cssName}: ${value};`);
-        if (darkValue) darkVars.push(`  ${cssName}: ${darkValue};`);
+        lightVars.push(`    ${cssName}: ${value};`);
+        if (darkValue) darkVars.push(`    ${cssName}: ${darkValue};`);
       }
     }
 
@@ -372,53 +333,55 @@ StyleDictionary.registerFormat({
       ? `/* ── ${description} ${"─".repeat(Math.max(0, 60 - description.length))}*/\n\n`
       : "";
 
-    const lines = [header];
+    const lines = [header, `@layer theme-overrides {`];
 
     // Global theme vars
     if (lightVars.length || fontVars.length) {
-      lines.push(`${selector} {`);
+      lines.push(`  ${selector} {`);
       lines.push(...lightVars);
       if (fontVars.length) lines.push(...fontVars);
-      lines.push("}");
+      lines.push(`  }`);
       lines.push("");
     }
 
     // Font override on body
     if (fontVars.length) {
-      lines.push(`${selector} body {`);
+      lines.push(`  ${selector} body {`);
       lines.push(...fontVars);
       for (const token of dictionary.allTokens) {
         if (token.name.startsWith("font-")) {
-          lines.push(`  font-family: ${token.$value ?? token.value};`);
+          lines.push(`    font-family: ${token.$value ?? token.value};`);
         }
       }
-      lines.push("}");
+      lines.push(`  }`);
       lines.push("");
     }
 
     // Component-scoped overrides
     for (const [compName, { light, dark }] of compVars) {
       if (light.length) {
-        lines.push(`${selector} [data-slot='${compName}'] {`);
+        lines.push(`  ${selector} [data-slot='${compName}'] {`);
         lines.push(...light);
-        lines.push("}");
+        lines.push(`  }`);
         lines.push("");
       }
       if (dark.length) {
-        lines.push(`${selector}.dark [data-slot='${compName}'] {`);
+        lines.push(`  ${selector}.dark [data-slot='${compName}'] {`);
         lines.push(...dark);
-        lines.push("}");
+        lines.push(`  }`);
         lines.push("");
       }
     }
 
     // Global dark overrides
     if (darkVars.length) {
-      lines.push(`${selector}.dark {`);
+      lines.push(`  ${selector}.dark {`);
       lines.push(...darkVars);
-      lines.push("}");
+      lines.push(`  }`);
       lines.push("");
     }
+
+    lines.push(`}`, "");
 
     return lines.join("\n");
   },
@@ -547,10 +510,12 @@ for (const theme of THEMES) {
 }
 
 // ─── Per-Component Builds ─────────────────────────────────────────────────────
-// One SD instance per component — outputs tokens.css into each component folder.
-// tokens/output/components.css is an @import index pointing to these files.
+// One SD instance per component — outputs tokens.module.css (a `.root { }`
+// CSS Module, see css/token-system/component-module above) into each
+// component folder. Consumed directly via
+// `import styles from "./tokens.module.css"` in that component's variants.ts.
 
-import { readdirSync, readFileSync, existsSync } from "fs";
+import { readdirSync } from "fs";
 
 const COMPONENTS = readdirSync("tokens/components")
   .filter((f) => f.endsWith(".json"))
@@ -565,8 +530,8 @@ for (const comp of COMPONENTS) {
         buildPath: `registry/default/ui/${comp}/`,
         files: [
           {
-            destination: "tokens.css",
-            format: "css/token-system/component-scope",
+            destination: "tokens.module.css",
+            format: "css/token-system/component-module",
             options: { componentName: comp },
           },
         ],
@@ -575,81 +540,3 @@ for (const comp of COMPONENTS) {
   });
   await compSd.buildAllPlatforms();
 }
-
-// ─── Inject vars into module CSS ─────────────────────────────────────────────
-// Reads each generated tokens.css and writes the CSS vars directly into the
-// component's .module.css under the root class selector.
-//
-// Why: CSS Modules requires "pure" selectors (must contain a local class/id).
-// The [data-slot='X'] selector in tokens.css is global/impure, causing a build
-// error when @import-ed inside a .module.css. Injecting vars under .root fixes
-// this while keeping tokens.css for base.tsx users and global access.
-//
-// Themes still work: theme overrides use [data-theme='X'] [data-slot='comp']
-// (specificity 0-2-0) which beats the .root class (0-1-0) in the cascade.
-
-const TOKENS_START = "/* [tokens:start] */";
-const TOKENS_END = "/* [tokens:end] */";
-
-function escapeRegex(str) {
-  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
-for (const comp of COMPONENTS) {
-  const moduleCssPath = `registry/default/ui/${comp}/${comp}.module.css`;
-  const tokensCssPath = `registry/default/ui/${comp}/tokens.css`;
-
-  if (!existsSync(moduleCssPath) || !existsSync(tokensCssPath)) continue;
-
-  // Extract var declarations from [data-slot='comp'] { ... }
-  const tokensCss = readFileSync(tokensCssPath, "utf-8");
-  const match = tokensCss.match(/\[data-slot='[^']+'\]\s*\{([\s\S]*?)\}/);
-  if (!match) continue;
-
-  const varLines = match[1]
-    .split("\n")
-    .filter((l) => l.trim().startsWith("--"))
-    .map((l) => `  ${l.trim()}`)
-    .join("\n");
-
-  const injected = `  ${TOKENS_START}\n${varLines}\n  ${TOKENS_END}`;
-
-  let css = readFileSync(moduleCssPath, "utf-8");
-
-  // Remove any leftover @import "./tokens.css"
-  css = css.replace(/@import\s+['"]\.\/tokens\.css['"];\s*\n?/g, "");
-
-  if (css.includes(TOKENS_START)) {
-    // Replace the existing injected block (idempotent on re-runs)
-    const re = new RegExp(
-      `[ \t]*${escapeRegex(TOKENS_START)}[\\s\\S]*?${escapeRegex(TOKENS_END)}`,
-      "g",
-    );
-    css = css.replace(re, injected);
-  } else {
-    // First time: inject inside the first class selector opening brace
-    css = css.replace(/(\.[a-zA-Z][a-zA-Z0-9_-]*\s*\{)/, `$1\n${injected}\n`);
-  }
-
-  writeFileSync(moduleCssPath, css);
-  console.log(`css\n✔︎ Module CSS vars injected → ${moduleCssPath}`);
-}
-
-// ─── Component Index ──────────────────────────────────────────────────────────
-// Generate tokens/output/components.css as an @import index.
-
-import { writeFileSync } from "fs";
-
-const imports = COMPONENTS.map(
-  (c) => `@import "../../registry/default/ui/${c}/tokens.css";`,
-);
-const indexContent = [
-  "/* Component Token Index — AUTO-GENERATED, do not edit",
-  "   Run: npm run tokens:build */",
-  "",
-  ...imports,
-  "",
-].join("\n");
-
-writeFileSync("tokens/output/components.css", indexContent);
-console.log("css\n✔︎ tokens/output/components.css (index)");

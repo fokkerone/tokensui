@@ -1,7 +1,0 @@
-/* button-group tokens — AUTO-GENERATED, do not edit
-   Source: tokens/components/button-group.json
-   Run: npm run tokens:build */
-
-:root {
-  --button-group-gap: var(--component-gap-xs);
-}

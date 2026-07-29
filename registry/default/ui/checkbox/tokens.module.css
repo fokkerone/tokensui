@@ -1,0 +1,15 @@
+/* checkbox tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/checkbox.json
+   Run: npm run tokens:build */
+
+@layer component-tokens {
+  .root {
+    --checkbox-size-sm: calc(var(--spacing) * 4);
+    --checkbox-size-md: calc(var(--spacing) * 4.5);
+    --checkbox-size-lg: calc(var(--spacing) * 5);
+    --checkbox-icon-size-sm: calc(var(--spacing) * 3);
+    --checkbox-icon-size-md: calc(var(--spacing) * 3.5);
+    --checkbox-icon-size-lg: calc(var(--spacing) * 4);
+    --checkbox-radius: var(--component-radius-xs);
+  }
+}

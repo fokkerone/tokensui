@@ -1,0 +1,16 @@
+/* switch tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/switch.json
+   Run: npm run tokens:build */
+
+@layer component-tokens {
+  .root {
+    --switch-height-sm: 1.25rem;
+    --switch-height-md: 1.5rem;
+    --switch-height-lg: 2rem;
+    --switch-height-xl: 2.25rem;
+    --switch-width-sm: 2rem;
+    --switch-width-md: 2.5rem;
+    --switch-width-lg: 3.5rem;
+    --switch-width-xl: 4rem;
+  }
+}

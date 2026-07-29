@@ -1,5 +1,5 @@
 import { cva } from "class-variance-authority";
-import styles from "./avatar.module.css";
+import styles from "./tokens.module.css";
 import { tokens } from '@/lib/utils'
 import { avatarSizes } from './tokens'
 

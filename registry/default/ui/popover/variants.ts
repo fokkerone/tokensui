@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority'
+import styles from './tokens.module.css'
 
 /**
  * Popover variants — Tier 3 token wiring.
@@ -13,12 +14,12 @@ export const popoverContentBaseVariants = cva(
    data-[open]:animate-in data-[closed]:animate-out data-[closed]:fade-out-0 data-[open]:fade-in-0 data-[closed]:zoom-out-95
    data-[open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2
    data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2
-   origin-(--radix-popover-content-transform-origin)`,
+   origin-(--radix-popover-content-transform-origin) ${styles.root}`,
 )
 
 // Radix content (Popover.Content)
 export const popoverContentRadixVariants = cva(
-  `z-50 w-72 rounded-(--popover-radius) border border-border bg-popover px-(--popover-px) py-(--popover-py) text-popover-foreground shadow-md shadow-black/5 outline-hidden data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2`,
+  `z-50 w-72 rounded-(--popover-radius) border border-border bg-popover px-(--popover-px) py-(--popover-py) text-popover-foreground shadow-md shadow-black/5 outline-hidden data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ${styles.root}`,
 )
 
 // Base UI arrow (Popover.Arrow)

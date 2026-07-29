@@ -1,0 +1,11 @@
+/* navbar tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/navbar.json
+   Run: npm run tokens:build */
+
+@layer component-tokens {
+  .root {
+    --navbar-height: 3.5rem;
+    --navbar-px: var(--components-px-xl);
+    --navbar-gap: var(--components-gap-md);
+  }
+}

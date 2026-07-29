@@ -1,6 +1,7 @@
 import { cva } from 'class-variance-authority'
 import { tokens } from '@/lib/utils'
 import { checkboxSizes } from './tokens'
+import styles from './tokens.module.css'
 
 const checkboxVariants = cva(
   `group/checkbox peer bg-background shrink-0 border border-input ring-offset-background
@@ -18,7 +19,7 @@ const checkboxVariants = cva(
   data-[state=checked]:text-primary-foreground data-checked:text-primary-foreground
   data-[state=indeterminate]:bg-primary data-indeterminate:bg-primary
   data-[state=indeterminate]:border-primary data-indeterminate:border-primary
-  data-[state=indeterminate]:text-primary-foreground data-indeterminate:text-primary-foreground`,
+  data-[state=indeterminate]:text-primary-foreground data-indeterminate:text-primary-foreground ${styles.root}`,
   {
     variants: {
       size: {

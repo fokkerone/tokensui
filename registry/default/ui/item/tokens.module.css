@@ -1,0 +1,15 @@
+/* item tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/item.json
+   Run: npm run tokens:build */
+
+@layer component-tokens {
+  .root {
+    --item-radius: var(--component-radius-md);
+    --item-px-default: var(--component-px-sm);
+    --item-px-xs: 0.625rem;
+    --item-py-default: 0.625rem;
+    --item-py-xs: var(--component-px-xs);
+    --item-gap-default: 0.625rem;
+    --item-gap-xs: var(--component-gap-md);
+  }
+}

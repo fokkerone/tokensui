@@ -1,6 +1,5 @@
 "use client";
 
-import "./tokens.css";
 import * as React from "react";
 import useEmblaCarousel, {
   type UseEmblaCarouselType,
