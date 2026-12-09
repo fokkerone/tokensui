@@ -1,0 +1,15 @@
+/* tooltip tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/tooltip.json
+   Run: npm run tokens:build */
+
+@layer component-tokens {
+  .root {
+    --tooltip-px: var(--component-px-sm);
+    --tooltip-py: 0.25rem;
+    --tooltip-text: var(--component-text-xs);
+    --tooltip-radius: var(--component-radius-sm);
+    --tooltip-max-width: 18rem;
+    --tooltip-bg: var(--popover);
+    --tooltip-text-color: var(--popover-foreground);
+  }
+}

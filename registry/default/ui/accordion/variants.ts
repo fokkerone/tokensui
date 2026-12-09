@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority'
+import styles from './tokens.module.css'
 
 // Variants
 const accordionRootVariants = cva('', {
@@ -14,7 +15,7 @@ const accordionRootVariants = cva('', {
   },
 })
 
-const accordionItemVariants = cva('', {
+const accordionItemVariants = cva(styles.root, {
   variants: {
     variant: {
       default: 'border-b border-border',
@@ -31,7 +32,7 @@ const accordionTriggerVariants = cva(
   `flex flex-1 items-center justify-between py-(--accordion-py) gap-(--accordion-gap) text-foreground font-medium transition-all
   [&[data-state=open]>svg]:rotate-180
   [&[data-panel-open]>svg]:rotate-180
-  cursor-pointer`,
+  cursor-pointer ${styles.root}`,
   {
     variants: {
       variant: {

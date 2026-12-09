@@ -43,7 +43,7 @@
       "2xs": {
         "$type": "dimension",
         "$value": "calc(var(--spacing) * 1.5)",
-        "$description": "0.375rem — icon-button inset"
+        "$description": "mini vertical padding — 0.375rem"
       },
       "xs": {
         "$type": "dimension",
@@ -138,6 +138,7 @@
       }
     }
   },
+
   "section": {
     "$description": "Vertical spacing between page sections — shadows Tailwind spacing scale.",
     "2xs": {

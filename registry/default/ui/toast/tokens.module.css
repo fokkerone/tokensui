@@ -1,0 +1,15 @@
+/* toast tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/toast.json
+   Run: npm run tokens:build */
+
+@layer component-tokens {
+  .root {
+    --toast-padding: 1rem;
+    --toast-gap: 0.625rem;
+    --toast-radius: var(--component-radius-md);
+    --toast-width-sm: 24rem;
+    --toast-text-title: var(--component-text-sm);
+    --toast-text-desc: var(--component-text-xs);
+    --toast-close-size: 0.875rem;
+  }
+}

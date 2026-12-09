@@ -8,7 +8,6 @@ import {
   tooltipArrowStrokeVariants,
 } from "./variants";
 import type { VariantProps } from "class-variance-authority";
-import "./tokens.css";
 
 function TooltipProvider({
   delay = 0,

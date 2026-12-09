@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority'
+import styles from './tokens.module.css'
 
 /**
  * Navigation Menu variants — Tier 3 token wiring.
@@ -28,22 +29,22 @@ export const navigationMenuItemVariants = cva('relative')
 
 // Trigger — Base UI (data-[popup-open], ring-[3px])
 export const navigationMenuTriggerStyleBase = cva(
-  'group inline-flex h-(--navigation-menu-trigger-height) w-max items-center justify-center rounded-md bg-background px-(--navigation-menu-trigger-px) py-(--navigation-menu-trigger-py) text-sm font-medium hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground disabled:pointer-events-none disabled:opacity-50 data-[popup-open]:hover:bg-accent data-[popup-open]:text-accent-foreground data-[popup-open]:focus:bg-accent data-[popup-open]:bg-accent/50 focus-visible:ring-ring/50 outline-none transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1',
+  `group inline-flex h-(--navigation-menu-trigger-height) w-max items-center justify-center rounded-md bg-background px-(--navigation-menu-trigger-px) py-(--navigation-menu-trigger-py) text-sm font-medium hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground disabled:pointer-events-none disabled:opacity-50 data-[popup-open]:hover:bg-accent data-[popup-open]:text-accent-foreground data-[popup-open]:focus:bg-accent data-[popup-open]:bg-accent/50 focus-visible:ring-ring/50 outline-none transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1 ${styles.root}`,
 )
 
 // Trigger — Radix (data-[state=open], ring-4)
 export const navigationMenuTriggerStyleRadix = cva(
-  'cursor-pointer group inline-flex h-(--navigation-menu-trigger-height) w-max items-center justify-center rounded-md bg-background px-(--navigation-menu-trigger-px) py-(--navigation-menu-trigger-py) text-sm font-medium hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground disabled:pointer-events-none disabled:opacity-50 data-[active=true]:bg-accent/50 data-[state=open]:bg-accent/50 data-[active=true]:text-accent-foreground ring-ring/10 dark:ring-ring/20 dark:outline-ring/40 outline-ring/50 transition-[color,box-shadow] focus-visible:ring-4 focus-visible:outline-1',
+  `cursor-pointer group inline-flex h-(--navigation-menu-trigger-height) w-max items-center justify-center rounded-md bg-background px-(--navigation-menu-trigger-px) py-(--navigation-menu-trigger-py) text-sm font-medium hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground disabled:pointer-events-none disabled:opacity-50 data-[active=true]:bg-accent/50 data-[state=open]:bg-accent/50 data-[active=true]:text-accent-foreground ring-ring/10 dark:ring-ring/20 dark:outline-ring/40 outline-ring/50 transition-[color,box-shadow] focus-visible:ring-4 focus-visible:outline-1 ${styles.root}`,
 )
 
 // Link — Base UI
 export const navigationMenuLinkBaseVariants = cva(
-  "data-[active]:focus:bg-accent data-[active]:hover:bg-accent data-[active]:bg-accent/50 data-[active]:text-accent-foreground hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus-visible:ring-ring/50 [&_svg:not([class*='text-'])]:text-muted-foreground flex flex-col gap-1 rounded-(--navigation-menu-link-radius) p-(--navigation-menu-link-padding) text-sm transition-all outline-none focus-visible:ring-[3px] focus-visible:outline-1 [&_svg:not([class*='size-'])]:size-4",
+  `data-[active]:focus:bg-accent data-[active]:hover:bg-accent data-[active]:bg-accent/50 data-[active]:text-accent-foreground hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus-visible:ring-ring/50 [&_svg:not([class*='text-'])]:text-muted-foreground flex flex-col gap-1 rounded-(--navigation-menu-link-radius) p-(--navigation-menu-link-padding) text-sm transition-all outline-none focus-visible:ring-[3px] focus-visible:outline-1 [&_svg:not([class*='size-'])]:size-4 ${styles.root}`,
 )
 
 // Link — Radix (rounded-md kept literal: token link radius diverges)
 export const navigationMenuLinkRadixVariants = cva(
-  'hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground data-[active=true]:bg-accent/50 data-[active=true]:text-accent-foreground ring-ring/10 dark:ring-ring/20 dark:outline-ring/40 outline-ring/50 flex flex-col gap-1 rounded-md p-(--navigation-menu-link-padding) text-sm transition-[color,box-shadow] focus-visible:ring-4 focus-visible:outline-1',
+  `hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground data-[active=true]:bg-accent/50 data-[active=true]:text-accent-foreground ring-ring/10 dark:ring-ring/20 dark:outline-ring/40 outline-ring/50 flex flex-col gap-1 rounded-md p-(--navigation-menu-link-padding) text-sm transition-[color,box-shadow] focus-visible:ring-4 focus-visible:outline-1 ${styles.root}`,
 )
 
 // Content — Base UI
@@ -63,7 +64,7 @@ export const navigationMenuPositionerVariants = cva(
 
 // Popup — Base UI (rounded-lg -> popup-radius: values match)
 export const navigationMenuPopupBaseVariants = cva(
-  'data-[ending-style]:easing-[ease] relative h-[var(--popup-height)] origin-[var(--transform-origin)] rounded-(--navigation-menu-popup-radius) bg-popover shadow-lg outline-1 outline-border transition-[opacity,transform,width,height,scale,translate] duration-[var(--duration)] ease-[var(--easing)] data-[ending-style]:scale-90 data-[ending-style]:opacity-0 data-[ending-style]:duration-150 data-[starting-style]:scale-90 data-[starting-style]:opacity-0 w-[var(--popup-width)] xs:w-[var(--popup-width)] dark:shadow-none dark:-outline-offset-1',
+  `data-[ending-style]:easing-[ease] relative h-[var(--popup-height)] origin-[var(--transform-origin)] rounded-(--navigation-menu-popup-radius) bg-popover shadow-lg outline-1 outline-border transition-[opacity,transform,width,height,scale,translate] duration-[var(--duration)] ease-[var(--easing)] data-[ending-style]:scale-90 data-[ending-style]:opacity-0 data-[ending-style]:duration-150 data-[starting-style]:scale-90 data-[starting-style]:opacity-0 w-[var(--popup-width)] xs:w-[var(--popup-width)] dark:shadow-none dark:-outline-offset-1 ${styles.root}`,
 )
 
 // Viewport — Base UI

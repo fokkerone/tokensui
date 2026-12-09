@@ -1,0 +1,25 @@
+/* select tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/select.json
+   Run: npm run tokens:build */
+
+@layer component-tokens {
+  .root {
+    --select-height-xs: var(--component-height-xs);
+    --select-height-sm: var(--component-height-sm);
+    --select-height-md: var(--component-height-md);
+    --select-height-lg: var(--component-height-lg);
+    --select-px-xs: var(--component-px-xs);
+    --select-px-sm: var(--component-px-sm);
+    --select-px-md: var(--component-px-md);
+    --select-px-lg: var(--component-px-md);
+    --select-gap-xs: var(--component-gap-xs);
+    --select-gap-sm: var(--component-gap-xs);
+    --select-gap-md: var(--component-gap-xs);
+    --select-gap-lg: var(--component-gap-sm);
+    --select-text-xs: var(--component-text-sm);
+    --select-text-sm: var(--component-text-sm);
+    --select-text-md: var(--component-text-md);
+    --select-text-lg: var(--component-text-md);
+    --select-radius: var(--component-radius-sm);
+  }
+}

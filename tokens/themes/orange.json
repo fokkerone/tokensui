@@ -1,5 +1,5 @@
 {
-  "$description": "Orange — playful · pill · energetic",
+  "$description": "roundish warm theme with orange primary color",
   "primary": {
     "$type": "color",
     "$value": "oklch(0.769 0.188 70.08)",
@@ -81,17 +81,12 @@
     "$value": "oklch(0.45 0.03 85)",
     "$extensions": { "mode": { "dark": "oklch(0.62 0.025 85)" } }
   },
-
   "border": {
     "$type": "color",
     "$value": "oklch(0.87 0.02 85)",
     "$extensions": { "mode": { "dark": "oklch(0.30 0.022 85)" } }
   },
-  "input": {
-    "$type": "color",
-    "$value": "oklch(0.87 0.02 85)",
-    "$extensions": { "mode": { "dark": "oklch(0.30 0.022 85)" } }
-  },
+
   "sidebar-background": {
     "$type": "color",
     "$value": "oklch(0.94 0.015 85)",
@@ -141,6 +136,15 @@
     "$type": "dimension",
     "$value": "calc(var(--spacing) * 5)"
   },
+
+  "input": {
+    "px": {
+      "sm": { "$type": "dimension", "$value": "calc(var(--spacing) * 5)" },
+      "md": { "$type": "dimension", "$value": "calc(var(--spacing) * 6)" },
+      "lg": { "$type": "dimension", "$value": "calc(var(--spacing) * 7.5)" }
+    }
+  },
+
   "badge": {
     "height": {
       "sm": { "$type": "dimension", "$value": "calc(var(--spacing) * 5)" },

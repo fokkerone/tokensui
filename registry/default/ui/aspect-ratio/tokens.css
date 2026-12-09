@@ -1,7 +1,0 @@
-/* aspect-ratio tokens — AUTO-GENERATED, do not edit
-   Source: tokens/components/aspect-ratio.json
-   Run: npm run tokens:build */
-
-:root {
-  --aspect-ratio-default: 16 / 9;
-}

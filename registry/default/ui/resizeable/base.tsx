@@ -1,7 +1,5 @@
 "use client";
 
-import "./tokens.css";
-
 import { cn } from "@/lib/utils";
 import * as ResizablePrimitive from "react-resizable-panels";
 import {

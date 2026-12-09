@@ -1,9 +1,0 @@
-/* carousel tokens — AUTO-GENERATED, do not edit
-   Source: tokens/components/carousel.json
-   Run: npm run tokens:build */
-
-:root {
-  --carousel-gap: var(--component-gap-xl);
-  --carousel-nav-offset: 3rem;
-  --carousel-nav-radius: var(--component-radius-full);
-}

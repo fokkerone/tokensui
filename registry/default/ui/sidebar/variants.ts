@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority'
+import styles from './tokens.module.css'
 
 /**
  * Sidebar variants.
@@ -18,19 +19,19 @@ export const sidebarWrapperVariants = cva(
 
 // Sidebar — collapsible="none"
 export const sidebarNoneVariants = cva(
-  'bg-sidebar text-sidebar-foreground flex h-full w-(--sidebar-width) flex-col',
+  `bg-sidebar text-sidebar-foreground flex h-full w-(--sidebar-width) flex-col ${styles.root}`,
 )
 
 // Sidebar — mobile Sheet content
 export const sidebarMobileVariants = cva(
-  'bg-sidebar text-sidebar-foreground w-(--sidebar-width) p-0 [&>button]:hidden',
+  `bg-sidebar text-sidebar-foreground w-(--sidebar-width) p-0 [&>button]:hidden ${styles.root}`,
 )
 
 // Sidebar — desktop gap element
 export const sidebarGapVariants = cva(
   `transition-[width] duration-200 ease-linear relative w-(--sidebar-width) bg-transparent
    group-data-[collapsible=offcanvas]:w-0
-   group-data-[side=right]:rotate-180`,
+   group-data-[side=right]:rotate-180 ${styles.root}`,
   {
     variants: {
       floating: {
@@ -48,7 +49,7 @@ export const sidebarGapVariants = cva(
 export const sidebarContainerVariants = cva(
   `fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear
    data-[side=left]:left-0 data-[side=left]:group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]
-   data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)] md:flex`,
+   data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)] md:flex ${styles.root}`,
   {
     variants: {
       floating: {

@@ -9,27 +9,27 @@
       },
       "sm": {
         "$type": "dimension",
-        "$value": "var(--radius-md)",
-        "$description": "calc(var(--radius) - 2px)"
+        "$value": "var(--radius-sm)",
+        "$description": "calc(var(--radius) - 4px)"
       },
       "md": {
         "$type": "dimension",
-        "$value": "var(--radius-lg)",
+        "$value": "var(--radius-md)",
         "$description": "var(--radius) — base = 0.625rem"
       },
       "lg": {
         "$type": "dimension",
-        "$value": "var(--radius-xl)",
+        "$value": "var(--radius-lg)",
         "$description": "calc(var(--radius) + 4px)"
       },
       "xl": {
         "$type": "dimension",
-        "$value": "var(--radius-2xl)",
+        "$value": "var(--radius-xl)",
         "$description": "calc(var(--radius) + 8px)"
       },
       "full": {
         "$type": "dimension",
-        "$value": "9999px",
+        "$value": "99rem",
         "$description": "Pill / capsule"
       }
     }
@@ -41,12 +41,12 @@
   },
   "radius-xs": {
     "$type": "dimension",
-    "$value": "0.125rem",
+    "$value": "0.225rem",
     "$description": "rounded-xs — 2px"
   },
   "radius-sm": {
     "$type": "dimension",
-    "$value": "calc(var(--radius) - 4px)",
+    "$value": "calc(var(--radius) - 6px)",
     "$description": "rounded-sm"
   },
   "radius-md": {

@@ -5,7 +5,6 @@ import { Slot } from "radix-ui";
 import { cn } from "@/lib/utils";
 import { Separator } from "@/registry/default/ui/separator/radix";
 import { itemVariants, itemMediaVariants } from "./variants";
-import "./tokens.css";
 
 function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (

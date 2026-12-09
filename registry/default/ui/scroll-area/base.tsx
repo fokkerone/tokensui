@@ -1,5 +1,3 @@
-import './tokens.css';
-
 import * as React from 'react';
 import { ScrollArea as ScrollAreaPrimitive } from '@base-ui/react';
 import { cn } from '@/lib/utils';

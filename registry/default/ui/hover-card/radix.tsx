@@ -4,7 +4,6 @@ import * as React from "react";
 import { cn } from "@/registry/default/lib/utils";
 import { HoverCard as HoverCardPrimitive } from "radix-ui";
 import { hoverCardContentVariants } from "./variants";
-import "./tokens.css";
 
 function HoverCard({
   ...props

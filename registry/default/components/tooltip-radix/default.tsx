@@ -1,5 +1,4 @@
 import { Button } from "@/registry/default/ui/button/radix";
-import "@/registry/default/ui/button/tokens.css";
 
 import {
   Tooltip,

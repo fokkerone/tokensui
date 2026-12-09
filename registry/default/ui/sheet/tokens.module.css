@@ -1,0 +1,16 @@
+/* sheet tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/sheet.json
+   Run: npm run tokens:build */
+
+@layer component-tokens {
+  .root {
+    --sheet-width-sm: 20rem;
+    --sheet-width-md: 24rem;
+    --sheet-width-lg: 32rem;
+    --sheet-width-xl: 40rem;
+    --sheet-width-full: 100vw;
+    --sheet-px: var(--components-px-xl);
+    --sheet-py: var(--components-px-xl);
+    --sheet-gap: var(--components-gap-lg);
+  }
+}

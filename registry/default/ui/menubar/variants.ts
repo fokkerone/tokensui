@@ -1,8 +1,9 @@
 import { cva } from 'class-variance-authority'
+import styles from './tokens.module.css'
 
 /**
  * Menubar variants — Tier 3
- * Token vars come from ./tokens.css (see ./tokens.ts for the var name map).
+ * Token vars come from ./tokens.module.css (see ./tokens.ts for the var name map).
  *
  * Base UI uses data-[popup-open] / data-[open]; Radix uses data-[state=open].
  * The two implementations have divergent spacing, so they get separate cvas.
@@ -11,11 +12,11 @@ import { cva } from 'class-variance-authority'
 // ── Base UI implementation ─────────────────────────────────────────────────
 
 export const menubarVariantsBase = cva(
-  'bg-background flex h-(--menubar-height) items-center gap-1 rounded-md border p-1 shadow-xs',
+  `bg-background flex h-(--menubar-height) items-center gap-1 rounded-md border p-1 shadow-xs ${styles.root}`,
 )
 
 export const menubarTriggerVariantsBase = cva(
-  'cursor-pointer focus:bg-accent focus:text-accent-foreground data-[popup-open]:bg-accent data-[open]:text-accent-foreground flex items-center rounded-(--menubar-item-radius) px-(--menubar-item-px) py-(--menubar-item-py) text-sm font-medium outline-hidden select-none',
+  `cursor-pointer focus:bg-accent focus:text-accent-foreground data-[popup-open]:bg-accent data-[open]:text-accent-foreground flex items-center rounded-(--menubar-item-radius) px-(--menubar-item-px) py-(--menubar-item-py) text-sm font-medium outline-hidden select-none ${styles.root}`,
 )
 
 export const menubarPopupVariantsBase = cva(
@@ -23,7 +24,7 @@ export const menubarPopupVariantsBase = cva(
 )
 
 export const menubarItemVariantsBase = cva(
-  "focus:bg-accent focus:text-accent-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 dark:data-[variant=destructive]:focus:bg-destructive/20 data-[variant=destructive]:focus:text-destructive data-[variant=destructive]:*:[svg]:!text-destructive [&_svg:not([class*='text-'])]:text-muted-foreground relative flex cursor-default items-center gap-2 rounded-(--menubar-item-radius) px-(--menubar-item-px) py-1.5 text-sm outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[inset]:ps-7 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  `focus:bg-accent focus:text-accent-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 dark:data-[variant=destructive]:focus:bg-destructive/20 data-[variant=destructive]:focus:text-destructive data-[variant=destructive]:*:[svg]:!text-destructive [&_svg:not([class*='text-'])]:text-muted-foreground relative flex cursor-default items-center gap-2 rounded-(--menubar-item-radius) px-(--menubar-item-px) py-1.5 text-sm outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[inset]:ps-7 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 ${styles.root}`,
 )
 
 export const menubarCheckboxItemVariantsBase = cva(
@@ -35,7 +36,7 @@ export const menubarRadioItemVariantsBase = cva(
 )
 
 export const menubarLabelVariantsBase = cva(
-  'px-(--menubar-item-px) py-1.5 text-sm font-medium data-[inset]:ps-7',
+  `px-(--menubar-item-px) py-1.5 text-sm font-medium data-[inset]:ps-7 ${styles.root}`,
 )
 
 export const menubarSeparatorVariantsBase = cva('bg-border -mx-1 my-1 h-px')
@@ -45,7 +46,7 @@ export const menubarShortcutVariantsBase = cva(
 )
 
 export const menubarSubTriggerVariantsBase = cva(
-  'cursor-pointer focus:bg-accent focus:text-accent-foreground data-[open]:bg-accent data-[open]:text-accent-foreground flex cursor-default items-center rounded-(--menubar-item-radius) px-(--menubar-item-px) py-1.5 text-sm outline-none select-none data-[inset]:ps-7',
+  `cursor-pointer focus:bg-accent focus:text-accent-foreground data-[open]:bg-accent data-[open]:text-accent-foreground flex cursor-default items-center rounded-(--menubar-item-radius) px-(--menubar-item-px) py-1.5 text-sm outline-none select-none data-[inset]:ps-7 ${styles.root}`,
 )
 
 // ── Radix implementation ───────────────────────────────────────────────────

@@ -1,8 +1,4 @@
 .root {
-  /* [tokens:start] */
-  --button-group-gap: var(--component-gap-xs);
-  /* [tokens:end] */
-
   /* Horizontal attached: collapse duplicate borders */
 }
 

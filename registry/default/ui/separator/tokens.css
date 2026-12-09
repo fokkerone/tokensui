@@ -1,8 +1,0 @@
-/* separator tokens — AUTO-GENERATED, do not edit
-   Source: tokens/components/separator.json
-   Run: npm run tokens:build */
-
-:root {
-  --separator-thickness-md: 1px;
-  --separator-thickness-lg: 0.25rem;
-}

@@ -1,6 +1,7 @@
 import { cva } from "class-variance-authority";
 import { tokens } from "@/lib/utils";
 import { progressColors, progressSizes } from "./tokens";
+import styles from "./tokens.module.css";
 
 /**
  * Progress variants — uses the CSS-var token pattern (same as badge).
@@ -15,7 +16,7 @@ import { progressColors, progressSizes } from "./tokens";
  */
 
 export const progressTrackVariants = cva(
-  "relative w-full overflow-hidden rounded-(--progress-radius)",
+  `relative w-full overflow-hidden rounded-(--progress-radius) ${styles.root}`,
   {
     variants: {
       // ── Colour slot (sets --progress-color) ──────────────────────────
@@ -52,5 +53,5 @@ export const progressTrackVariants = cva(
 // The indicator always just fills with the colour slot.
 // Kept as a cva so it can be extended later (e.g. striped, animated).
 export const progressIndicatorVariants = cva(
-  "h-full w-full flex-1 bg-(--progress-color) transition-all",
+  `h-full w-full flex-1 bg-(--progress-color) transition-all ${styles.root}`,
 );

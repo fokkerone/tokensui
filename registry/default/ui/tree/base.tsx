@@ -9,7 +9,6 @@ import { type ItemInstance } from "@headless-tree/core";
 import { cn } from "@/lib/utils";
 import { ChevronDownIcon, MinusIcon, PlusIcon } from "lucide-react";
 
-import "./tokens.css";
 import {
   treeDragLineVariants,
   treeItemLabelVariants,

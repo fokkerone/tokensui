@@ -6,7 +6,6 @@ import {
   TooltipTrigger,
 } from "@/registry/default/ui/tooltip/base";
 import { Info } from "lucide-react";
-import "@/registry/default/ui/tooltip/tokens.css";
 export default function BaseTooltipDemo() {
   return (
     <TooltipProvider>

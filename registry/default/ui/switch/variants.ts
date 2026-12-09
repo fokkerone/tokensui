@@ -1,6 +1,7 @@
 import { cva } from "class-variance-authority";
 import { tokens } from '@/lib/utils'
 import { switchSizes } from './tokens'
+import styles from "./tokens.module.css";
 
 // Define classes for variants
 // const switchVariants = cva(
@@ -31,6 +32,7 @@ const switchVariants = cva(
     disabled:cursor-not-allowed disabled:opacity-50 data-[state=unchecked]:bg-input data-[unchecked]:bg-input
     aria-invalid:border aria-invalid:border-destructive/60 aria-invalid:ring-destructive/10 dark:aria-invalid:border-destructive dark:aria-invalid:ring-destructive/20
     in-data-[invalid=true]:border in-data-[invalid=true]:border-destructive/60 in-data-[invalid=true]:ring-destructive/10  dark:in-data-[invalid=true]:border-destructive dark:in-data-[invalid=true]:ring-destructive/20
+    ${styles.root}
   `,
   {
     variants: {

@@ -1,6 +1,7 @@
 import { cva } from 'class-variance-authority'
+import styles from './tokens.module.css'
 
-const carouselContentVariants = cva('flex', {
+const carouselContentVariants = cva(`flex ${styles.root}`, {
   variants: {
     orientation: {
       horizontal: '-ml-(--carousel-gap)',
@@ -12,7 +13,7 @@ const carouselContentVariants = cva('flex', {
   },
 })
 
-const carouselItemVariants = cva('min-w-0 shrink-0 grow-0 basis-full', {
+const carouselItemVariants = cva(`min-w-0 shrink-0 grow-0 basis-full ${styles.root}`, {
   variants: {
     orientation: {
       horizontal: 'pl-(--carousel-gap)',
@@ -25,7 +26,7 @@ const carouselItemVariants = cva('min-w-0 shrink-0 grow-0 basis-full', {
 })
 
 const carouselPreviousVariants = cva(
-  'rounded-(--carousel-nav-radius) absolute touch-manipulation',
+  `rounded-(--carousel-nav-radius) absolute touch-manipulation ${styles.root}`,
   {
     variants: {
       orientation: {
@@ -40,7 +41,7 @@ const carouselPreviousVariants = cva(
 )
 
 const carouselNextVariants = cva(
-  'rounded-(--carousel-nav-radius) absolute touch-manipulation',
+  `rounded-(--carousel-nav-radius) absolute touch-manipulation ${styles.root}`,
   {
     variants: {
       orientation: {

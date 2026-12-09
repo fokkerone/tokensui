@@ -1,3 +1,14 @@
+/* ── Cascade Layer order ──────────────────────────────────────────────────────
+   Declared once, up front, so relative priority is fixed regardless of where
+   the actual rules physically land in the bundle (component .root CSS Modules
+   are injected by the bundler, not by this file's import order).
+     component-tokens → a component's own .root { --x-var: default } defaults
+     theme-overrides  → [data-theme='x'] [data-slot='y'] { --x-var: themed }
+   theme-overrides is declared last, so it always wins — no specificity math
+   needed. See sd.config.mjs's Cascade Layers note for the full rationale.
+   ───────────────────────────────────────────────────────────────────────────── */
+@layer component-tokens, theme-overrides;
+
 /* ── Tailwind v4 Theme Layer (must be imported before tailwindcss) ────────────
    Contains @theme inline and @theme blocks generated from DTCG tokens.
    All --color-*, --component-*, --radius-*, --font-* definitions live here.
