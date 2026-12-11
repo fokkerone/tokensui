@@ -1,6 +1,6 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Button } from "@/registry/default/ui/button/radix";
-import { ButtonGroup } from "@/registry/default/ui/button-group/radix";
+import { Button } from "@/registry/default/ui/button/base";
+import { ButtonGroup } from "@/registry/default/ui/button-group/base";
 
 export default function Component() {
   return (

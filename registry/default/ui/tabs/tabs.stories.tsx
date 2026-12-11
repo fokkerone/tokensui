@@ -10,7 +10,7 @@ import {
   TabsList as RadixTabsList,
   TabsTrigger as RadixTabsTrigger,
   TabsContent as RadixTabsContent,
-} from "./radix";
+} from "./base";
 
 type PlaygroundArgs = React.ComponentProps<typeof RadixTabs> & {
   variant?: "default" | "button" | "line";

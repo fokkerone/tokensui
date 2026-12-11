@@ -13,7 +13,6 @@ import { DocsCopyPage } from "@/components/docs-copy-page";
 import { ServerMdx } from "@/components/server/server-mdx";
 import { DocsPager } from "@/components/pager";
 import { DashboardTableOfContents } from "@/components/toc";
-import { LibraryToggleIsland } from "@/components/islands/library-toggle-island";
 
 interface DocPageProps {
   params: Promise<{
@@ -86,7 +85,7 @@ export async function generateMetadata({
 function transformCodeImports(
   code: string,
   highlightedCode: string,
-  library: "base" | "radix",
+  library: "base",
 ): { code: string; highlightedCode: string } {
   // Match @/components/ui/{component}" patterns and add library suffix
   const importRegex = /(@\/components\/ui\/[a-z-]+)(")/g;
@@ -104,7 +103,7 @@ function normalizeExampleKeys(
     | Record<string, { code: string; highlightedCode: string }>
     | undefined,
   prefix: string,
-  library: "base" | "radix",
+  library: "base",
 ): Record<string, { code: string; highlightedCode: string }> {
   if (!examples) return {};
   const normalized: Record<string, { code: string; highlightedCode: string }> =
@@ -124,7 +123,7 @@ function normalizeExampleKeys(
 function normalizeCodeKeys(
   code: Record<string, { code: string; highlightedCode: string }> | undefined,
   prefix: string,
-  library: "base" | "radix",
+  library: "base",
 ): Record<string, { code: string; highlightedCode: string }> {
   if (!code) return {};
   const normalized: Record<string, { code: string; highlightedCode: string }> =
@@ -155,61 +154,28 @@ export default async function DocPage({ params }: DocPageProps) {
     redirect(doc.redirect);
   }
 
-  // Extract component name and library from slug
-  // slugAsParams examples: "(components)/breadcrumb" or "(components)/breadcrumb/radix"
   const slugParts = doc.slugAsParams.replace(/\(.*?\)\//g, "").split("/");
-  const lastPart = slugParts[slugParts.length - 1] || "";
-  const isRadixPage = lastPart === "radix";
+  const componentName = slugParts[slugParts.length - 1] || "";
+  const currentLibrary = "base" as const;
 
-  // Get the actual component name (e.g., "breadcrumb")
-  const componentName = isRadixPage
-    ? slugParts[slugParts.length - 2]
-    : lastPart;
-
-  // Build registry names: "breadcrumb" for Base UI, "breadcrumb-radix" for Radix
-  const baseComponentName = componentName;
-  const radixComponentName = `${componentName}-radix`;
-  const currentLibrary: "base" | "radix" = isRadixPage ? "radix" : "base";
-
-  // Load component examples based on which library page we're on
   let componentExamples, componentCode;
 
   if (doc.component) {
     try {
-      if (isRadixPage) {
-        // Load Radix examples for /docs/component/radix
-        const radixExamples = await resolveComponent(radixComponentName);
-        const radixCode = await resolveCode(radixComponentName);
-        componentExamples = normalizeExampleKeys(
-          radixExamples,
-          componentName,
-          currentLibrary,
-        );
-        componentCode = normalizeCodeKeys(
-          radixCode,
-          componentName,
-          currentLibrary,
-        );
-      } else {
-        // Load Base UI examples for /docs/component (default)
-        const baseExamples = await resolveComponent(baseComponentName);
-        const baseCode = await resolveCode(baseComponentName);
-        componentExamples = normalizeExampleKeys(
-          baseExamples,
-          componentName,
-          currentLibrary,
-        );
-        componentCode = normalizeCodeKeys(
-          baseCode,
-          componentName,
-          currentLibrary,
-        );
-      }
-    } catch (error) {
-      console.log(
-        `Examples not found for ${isRadixPage ? radixComponentName : baseComponentName}:`,
-        error,
+      const baseExamples = await resolveComponent(componentName);
+      const baseCode = await resolveCode(componentName);
+      componentExamples = normalizeExampleKeys(
+        baseExamples,
+        componentName,
+        currentLibrary,
       );
+      componentCode = normalizeCodeKeys(
+        baseCode,
+        componentName,
+        currentLibrary,
+      );
+    } catch (error) {
+      console.log(`Examples not found for ${componentName}:`, error);
     }
   } else {
     // For non-component docs, just load the default version
@@ -222,12 +188,6 @@ export default async function DocPage({ params }: DocPageProps) {
   return (
     <main className="relative py-6 lg:gap-10 lg:py-8 xl:grid xl:grid-cols-[1fr_250px]">
       <div className="w-full min-w-0">
-        {/* UI Library Toggle - positioned above content for component docs */}
-        {doc.component && (
-          <div className="mb-6">
-            <LibraryToggleIsland />
-          </div>
-        )}
         <div className="space-y-2.5">
           <div className="flex items-center justify-between gap-2.5 ">
             <div className="mb-2.5 flex flex-col items-start space-y-1">

@@ -1,17 +1,136 @@
 {
   "card": {
-    "px": {
-      "sm":      { "$type": "dimension", "$value": "0.75rem", "$description": "12px" },
-      "default": { "$type": "dimension", "$value": "1rem",    "$description": "16px" }
-    },
     "py": {
-      "sm":      { "$type": "dimension", "$value": "0.75rem" },
-      "default": { "$type": "dimension", "$value": "1rem" }
+      "sm": {
+        "$type": "dimension",
+        "$value": "0.75rem"
+      },
+      "default": {
+        "$type": "dimension",
+        "$value": "1rem"
+      }
     },
     "gap": {
-      "sm":      { "$type": "dimension", "$value": "0.75rem" },
-      "default": { "$type": "dimension", "$value": "1rem" }
+      "sm": {
+        "$type": "dimension",
+        "$value": "0.75rem"
+      },
+      "default": {
+        "$type": "dimension",
+        "$value": "1rem"
+      }
     },
-    "radius": { "$type": "dimension", "$value": "var(--radius-xl)", "$description": "Card corner radius" }
+    "radius": {
+      "$type": "dimension",
+      "$value": "var(--radius-xl)",
+      "$description": "Card corner radius"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "var(--card)",
+      "$description": "Card surface"
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "var(--card-foreground)",
+      "$description": "Card text"
+    },
+    "ring": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--foreground) 10%, transparent)",
+      "$description": "Outline ring"
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "none"
+    },
+    "header": {
+      "px": {
+        "sm": {
+          "$type": "dimension",
+          "$value": "0.75rem"
+        },
+        "default": {
+          "$type": "dimension",
+          "$value": "1rem"
+        }
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "0.25rem"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "var(--radius-xl)",
+        "$description": "Top corners"
+      }
+    },
+    "title": {
+      "size": {
+        "sm": {
+          "$type": "dimension",
+          "$value": "var(--text-sm)"
+        },
+        "default": {
+          "$type": "dimension",
+          "$value": "var(--text-base)"
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "500"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "var(--card-foreground)"
+      }
+    },
+    "description": {
+      "size": {
+        "$type": "dimension",
+        "$value": "var(--text-sm)"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "var(--muted-foreground)"
+      }
+    },
+    "content": {
+      "px": {
+        "sm": {
+          "$type": "dimension",
+          "$value": "0.75rem"
+        },
+        "default": {
+          "$type": "dimension",
+          "$value": "1rem"
+        }
+      }
+    },
+    "footer": {
+      "bg": {
+        "$type": "color",
+        "$value": "color-mix(in oklab, var(--muted) 50%, transparent)"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "var(--border)"
+      },
+      "p": {
+        "sm": {
+          "$type": "dimension",
+          "$value": "0.75rem"
+        },
+        "default": {
+          "$type": "dimension",
+          "$value": "1rem"
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "var(--radius-xl)",
+        "$description": "Bottom corners"
+      }
+    }
   }
 }

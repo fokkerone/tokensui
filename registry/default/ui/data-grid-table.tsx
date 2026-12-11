@@ -1,6 +1,6 @@
 import * as React from "react";
 import { CSSProperties, Fragment, ReactNode } from "react";
-import { Checkbox } from "@/registry/default/ui/checkbox/radix";
+import { Checkbox } from "@/registry/default/ui/checkbox/base";
 import { useDataGrid } from "@/registry/default/ui/data-grid";
 import {
   Cell,
@@ -470,9 +470,9 @@ function DataGridTableRowSelectAll({ size }: { size?: "sm" | "md" | "lg" }) {
 
   return (
     <Checkbox
-      checked={
-        table.getIsAllPageRowsSelected() ||
-        (table.getIsSomePageRowsSelected() && "indeterminate")
+      checked={table.getIsAllPageRowsSelected()}
+      indeterminate={
+        table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected()
       }
       disabled={isLoading || recordCount === 0}
       onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}

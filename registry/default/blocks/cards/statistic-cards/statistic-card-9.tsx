@@ -7,15 +7,15 @@ import {
   CardHeader,
   CardTitle,
   CardToolbar,
-} from "@/registry/default/ui/card/radix";
-import { Progress } from "@/registry/default/ui/progress/radix";
+} from "@/registry/default/ui/card/base";
+import { Progress } from "@/registry/default/ui/progress/base";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/registry/default/ui/select/radix";
+} from "@/registry/default/ui/select/base";
 
 export default function StatisticCard6() {
   const [progress, setProgress] = useState(13);

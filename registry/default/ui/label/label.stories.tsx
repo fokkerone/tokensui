@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Label as BaseLabel } from "./base";
-import { Label as RadixLabel } from "./radix";
+import { Label as RadixLabel } from "./base";
 
 const meta = {
   title: "UI/Label",

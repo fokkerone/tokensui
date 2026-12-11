@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { withAsChild, type AsChildProp } from "@/registry/default/lib/as-child";
 import { Popover as PopoverPrimitive } from '@base-ui/react';
 import { cn } from '@/lib/utils';
 import { popoverContentBaseVariants, popoverArrowVariants } from './variants';
@@ -7,8 +8,8 @@ function Popover({ ...props }: React.ComponentProps<typeof PopoverPrimitive.Root
   return <PopoverPrimitive.Root data-slot="popover" {...props} />;
 }
 
-function PopoverTrigger({ ...props }: React.ComponentProps<typeof PopoverPrimitive.Trigger>) {
-  return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />;
+function PopoverTrigger({ ...props }: React.ComponentProps<typeof PopoverPrimitive.Trigger> & AsChildProp) {
+  return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...withAsChild(props)} />;
 }
 
 function PopoverPositioner({ sideOffset = 4, ...props }: React.ComponentProps<typeof PopoverPrimitive.Positioner>) {
@@ -80,8 +81,8 @@ function PopoverArrow({ className, ...props }: React.ComponentProps<typeof Popov
   );
 }
 
-function PopoverAnchor({ ...props }: React.ComponentProps<typeof PopoverPrimitive.Arrow>) {
-  return <PopoverPrimitive.Arrow data-slot="popover-anchor" {...props} />;
+function PopoverAnchor({ ...props }: React.ComponentProps<'span'>) {
+  return <span data-slot="popover-anchor" {...props} />;
 }
 
 export { Popover, PopoverTrigger, PopoverContent, PopoverAnchor, PopoverPositioner };

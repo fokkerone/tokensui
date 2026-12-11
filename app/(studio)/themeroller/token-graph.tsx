@@ -17,7 +17,7 @@ import {
 } from '@xyflow/react'
 import Dagre from '@dagrejs/dagre'
 import '@xyflow/react/dist/style.css'
-import { PlusIcon, RotateCcwIcon, XIcon } from 'lucide-react'
+import { ArrowDownToLineIcon, PlusIcon, RotateCcwIcon, XIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { overrideOf, setEffective, useRoller } from '@/lib/themeroller/store'
 import type { CatalogIndex, CatalogToken } from './catalog'
@@ -117,6 +117,17 @@ const TokenNode = memo(function TokenNode({ data, selected }: NodeProps<Node<Tok
           )}
         />
         {token.set !== 'base' && <LinkPicker cssVar={token.cssVar} onLink={(v) => onChange(token.cssVar, v)} compact />}
+        {!modified && (
+          <button
+            type="button"
+            aria-label={`Use default value of ${token.cssVar}`}
+            title={`Use default: ${fallback}`}
+            onClick={() => onChange(token.cssVar, fallback)}
+            className="cursor-pointer text-muted-foreground hover:text-foreground"
+          >
+            <ArrowDownToLineIcon className="size-3" />
+          </button>
+        )}
         {modified && (
           <button
             type="button"

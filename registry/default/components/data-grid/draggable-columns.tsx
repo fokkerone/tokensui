@@ -4,8 +4,8 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/registry/default/ui/avatar/radix";
-import { Badge } from "@/registry/default/ui/badge/radix";
+} from "@/registry/default/ui/avatar/base";
+import { Badge } from "@/registry/default/ui/badge/base";
 import { DataGrid, DataGridContainer } from "@/registry/default/ui/data-grid";
 import { DataGridPagination } from "@/registry/default/ui/data-grid-pagination";
 import { DataGridTableDnd } from "@/registry/default/ui/data-grid-table-dnd";

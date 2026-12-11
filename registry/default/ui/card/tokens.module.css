@@ -4,12 +4,31 @@
 
 @layer component-tokens {
   .root {
-    --c-card-px-sm: var(--card-px-sm, 0.75rem);
-    --c-card-px-default: var(--card-px-default, 1rem);
     --c-card-py-sm: var(--card-py-sm, 0.75rem);
     --c-card-py-default: var(--card-py-default, 1rem);
     --c-card-gap-sm: var(--card-gap-sm, 0.75rem);
     --c-card-gap-default: var(--card-gap-default, 1rem);
     --c-card-radius: var(--card-radius, var(--radius-xl));
+    --c-card-bg: var(--card-bg, var(--card));
+    --c-card-fg: var(--card-fg, var(--card-foreground));
+    --c-card-ring: var(--card-ring, color-mix(in oklab, var(--foreground) 10%, transparent));
+    --c-card-shadow: var(--card-shadow, none);
+    --c-card-header-px-sm: var(--card-header-px-sm, 0.75rem);
+    --c-card-header-px-default: var(--card-header-px-default, 1rem);
+    --c-card-header-gap: var(--card-header-gap, 0.25rem);
+    --c-card-header-radius: var(--card-header-radius, var(--radius-xl));
+    --c-card-title-size-sm: var(--card-title-size-sm, var(--text-sm));
+    --c-card-title-size-default: var(--card-title-size-default, var(--text-base));
+    --c-card-title-weight: var(--card-title-weight, 500);
+    --c-card-title-fg: var(--card-title-fg, var(--card-foreground));
+    --c-card-description-size: var(--card-description-size, var(--text-sm));
+    --c-card-description-fg: var(--card-description-fg, var(--muted-foreground));
+    --c-card-content-px-sm: var(--card-content-px-sm, 0.75rem);
+    --c-card-content-px-default: var(--card-content-px-default, 1rem);
+    --c-card-footer-bg: var(--card-footer-bg, color-mix(in oklab, var(--muted) 50%, transparent));
+    --c-card-footer-border: var(--card-footer-border, var(--border));
+    --c-card-footer-p-sm: var(--card-footer-p-sm, 0.75rem);
+    --c-card-footer-p-default: var(--card-footer-p-default, 1rem);
+    --c-card-footer-radius: var(--card-footer-radius, var(--radius-xl));
   }
 }

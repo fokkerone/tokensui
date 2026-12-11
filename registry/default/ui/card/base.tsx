@@ -1,100 +1,191 @@
-import * as React from "react";
+"use client";
 
-import { cn } from "@/lib/utils";
+import * as React from "react";
+import { cn } from "@/registry/default/lib/utils";
+import { type VariantProps } from "class-variance-authority";
 import {
-  cardVariantsBase,
-  cardHeaderVariantsBase,
-  cardContentVariantsBase,
-  cardFooterVariantsBase,
+  cardVariantsRadix,
+  cardHeaderVariantsRadix,
+  cardContentVariantsRadix,
+  cardTableVariantsRadix,
+  cardFooterVariantsRadix,
 } from "./variants";
 
+// Define CardContext
+type CardContextType = {
+  variant: "default" | "accent";
+};
+
+const CardContext = React.createContext<CardContextType>({
+  variant: "default", // Default value
+});
+
+// Hook to use CardContext
+const useCardContext = () => {
+  const context = React.useContext(CardContext);
+  if (!context) {
+    throw new Error("useCardContext must be used within a Card component");
+  }
+  return context;
+};
+
+// Card Component
 function Card({
   className,
-  size = "default",
+  variant = "default",
   ...props
-}: React.ComponentProps<"div"> & { size?: "default" | "sm" }) {
+}: React.HTMLAttributes<HTMLDivElement> &
+  VariantProps<typeof cardVariantsRadix>) {
   return (
-    <div
-      data-slot="card"
-      data-size={size}
-      className={cn(cardVariantsBase(), className)}
-      {...props}
-    />
+    <CardContext.Provider value={{ variant: variant || "default" }}>
+      <div
+        data-slot="card"
+        className={cn(cardVariantsRadix({ variant }), className)}
+        {...props}
+      />
+    </CardContext.Provider>
   );
 }
 
-function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
+// CardHeader Component
+function CardHeader({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
+  const { variant } = useCardContext();
   return (
     <div
       data-slot="card-header"
-      className={cn(cardHeaderVariantsBase(), className)}
+      className={cn(cardHeaderVariantsRadix({ variant }), className)}
       {...props}
     />
   );
 }
 
-function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="card-title"
-      className={cn(
-        "text-base leading-snug font-medium group-data-[size=sm]/card:text-sm",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="card-description"
-      className={cn("text-muted-foreground text-sm", className)}
-      {...props}
-    />
-  );
-}
-
-function CardAction({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="card-action"
-      className={cn(
-        "col-start-2 row-span-2 row-start-1 self-start justify-self-end",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-function CardContent({ className, ...props }: React.ComponentProps<"div">) {
+// CardContent Component
+function CardContent({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
+  const { variant } = useCardContext();
   return (
     <div
       data-slot="card-content"
-      className={cn(cardContentVariantsBase(), className)}
+      className={cn(cardContentVariantsRadix({ variant }), className)}
       {...props}
     />
   );
 }
 
-function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
+// CardTable Component
+function CardTable({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
+  const { variant } = useCardContext();
+  return (
+    <div
+      data-slot="card-table"
+      className={cn(cardTableVariantsRadix({ variant }), className)}
+      {...props}
+    />
+  );
+}
+
+// CardFooter Component
+function CardFooter({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
+  const { variant } = useCardContext();
   return (
     <div
       data-slot="card-footer"
-      className={cn(cardFooterVariantsBase(), className)}
+      className={cn(cardFooterVariantsRadix({ variant }), className)}
+      {...props}
+    />
+  );
+}
+
+// Other Components
+function CardHeading({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      data-slot="card-heading"
+      className={cn("space-y-1", className)}
+      {...props}
+    />
+  );
+}
+
+function CardToolbar({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      data-slot="card-toolbar"
+      className={cn("flex items-center gap-2.5", className)}
+      {...props}
+    />
+  );
+}
+
+function CardTitle({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLHeadingElement>) {
+  return (
+    <h3
+      data-slot="card-title"
+      className={cn(
+        "text-base font-semibold leading-none tracking-tight",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function CardDescription({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      data-slot="card-description"
+      className={cn("text-sm text-muted-foreground", className)}
+      {...props}
+    />
+  );
+}
+
+// Exports
+function CardAction({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      data-slot="card-action"
+      className={cn("col-start-2 row-span-2 row-start-1 self-start justify-self-end", className)}
       {...props}
     />
   );
 }
 
 export {
-  Card,
-  CardHeader,
-  CardFooter,
-  CardTitle,
   CardAction,
-  CardDescription,
+  Card,
   CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardHeading,
+  CardTable,
+  CardTitle,
+  CardToolbar,
 };

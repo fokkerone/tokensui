@@ -1,6 +1,7 @@
 import { ThemeRollerRuntime } from "@/lib/themeroller/runtime";
 import { THEMEROLLER_BOOT_SCRIPT } from "@/lib/themeroller/boot-script";
 import { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { DM_Serif_Display, Geist, Google_Sans, Inter } from "next/font/google";
 import { cn } from "@/registry/default/lib/utils";
 import { Toaster } from "@/registry/default/ui/sonner";
@@ -43,7 +44,6 @@ export const metadata: Metadata = {
     "Design Systems",
     "Templates shadcn",
     "shadcn Blocks",
-    "Radix UI",
     "Animated Components",
     "ecommerce React",
     "Tanstack Table",
@@ -153,7 +153,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en" className={cn("light", geist.variable, googleSans.variable)} suppressHydrationWarning>
       <head>
-        <script
+        <Script
+          id="theme-init"
+          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
             __html: `
             try {
@@ -173,7 +175,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           `,
           }}
         />
-        <script dangerouslySetInnerHTML={{ __html: THEMEROLLER_BOOT_SCRIPT }} />
+        <Script id="themeroller-boot" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: THEMEROLLER_BOOT_SCRIPT }} />
       </head>
       <body
         className={cn(

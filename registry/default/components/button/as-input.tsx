@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { Button } from '@/registry/default/ui/button/base';
 import { Calendar } from '@/registry/default/ui/calendar';
-import { Popover, PopoverContent, PopoverTrigger } from '@/registry/default/ui/popover/radix';
+import { Popover, PopoverContent, PopoverTrigger } from '@/registry/default/ui/popover/base';
 import { format } from 'date-fns';
 import { Calendar as CalendarIcon, X } from 'lucide-react';
 

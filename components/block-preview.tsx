@@ -11,7 +11,7 @@ import {
   ResizablePanelGroup,
 } from "@/registry/default/ui/resizeable/base";
 import { Separator } from "@/registry/default/ui/separator";
-import { Tabs, TabsList, TabsTrigger } from "@/registry/default/ui/tabs/radix";
+import { Tabs, TabsList, TabsTrigger } from "@/registry/default/ui/tabs/base";
 import {
   ArrowUpRight,
   Check,

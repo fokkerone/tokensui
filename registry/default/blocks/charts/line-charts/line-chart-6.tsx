@@ -1,12 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
-import { Badge } from "@/registry/default/ui/badge/radix";
+import { Badge } from "@/registry/default/ui/badge/base";
 import {
   Card,
   CardContent,
   CardHeader,
-} from "@/registry/default/ui/card/radix";
+} from "@/registry/default/ui/card/base";
 import {
   ChartConfig,
   ChartContainer,

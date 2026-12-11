@@ -5,7 +5,7 @@ import { PatternExample } from "@/lib/pattern";
 import { UiLibrary } from "@/config/pattern";
 import { ComponentPreview } from "@/components/component-preview";
 import { Button } from "@/registry/default/ui/button/base";
-import { Tabs, TabsList, TabsTrigger } from "@/registry/default/ui/tabs/radix";
+import { Tabs, TabsList, TabsTrigger } from "@/registry/default/ui/tabs/base";
 import { cn } from "@/registry/default/lib/utils";
 import {
   RectangleVertical,
@@ -52,7 +52,7 @@ export function PatternExamplesGrid({
   const hasMultipleLibraries = availableLibraries.length > 1;
 
   // Select examples based on current library
-  const examples = library === "radix" ? radixExamples : baseExamples;
+  const examples = baseExamples;
 
   const totalPages = Math.ceil(examples.length / itemsPerPage);
   const needsPagination = examples.length > itemsPerPage;
@@ -141,7 +141,7 @@ export function PatternExamplesGrid({
       {examples.length === 0 && (
         <div className="text-center py-12">
           <p className="text-muted-foreground">
-            No {library === "radix" ? "Radix UI" : "Base UI"} examples
+            No Base UI examples
             available for this component.
           </p>
         </div>

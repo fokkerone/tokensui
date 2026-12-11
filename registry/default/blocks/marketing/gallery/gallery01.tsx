@@ -1,4 +1,4 @@
-import { Card } from "@/registry/default/ui/card/radix";
+import { Card } from "@/registry/default/ui/card/base";
 
 const Gallery = () => {
   return (

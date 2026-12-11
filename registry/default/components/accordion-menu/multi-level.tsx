@@ -15,8 +15,8 @@ import {
   Alert,
   AlertIcon,
   AlertTitle,
-} from "@/registry/default/ui/alert/radix";
-import { Badge } from "@/registry/default/ui/badge/radix";
+} from "@/registry/default/ui/alert/base";
+import { Badge } from "@/registry/default/ui/badge/base";
 import { RiCheckboxCircleFill } from "@remixicon/react";
 import {
   Activity,

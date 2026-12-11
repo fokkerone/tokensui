@@ -24,7 +24,7 @@ export default function SlidingNumberSliderDemo() {
         </div>
       </div>
       <div className="space-y-2">
-        <Slider defaultValue={[10]} min={0} max={100} step={1} onValueChange={handleSliderChange} className="w-full">
+        <Slider defaultValue={[10]} min={0} max={100} step={1} onValueChange={(v) => handleSliderChange(Array.isArray(v) ? [...v] : [v])} className="w-full">
           <SliderThumb />
         </Slider>
         <div className="flex justify-between text-xs text-muted-foreground">

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { SidebarProvider } from "@/registry/default/ui/sidebar/radix";
+import { SidebarProvider } from "@/registry/default/ui/sidebar/base";
 import Navbar01 from "./navbar01";
 import Navbar02 from "./navbar02";
 import Navbar03 from "./navbar03";

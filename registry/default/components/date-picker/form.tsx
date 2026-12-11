@@ -5,8 +5,8 @@ import {
   Alert,
   AlertIcon,
   AlertTitle,
-} from "@/registry/default/ui/alert/radix";
-import { Button } from "@/registry/default/ui/button/radix";
+} from "@/registry/default/ui/alert/base";
+import { Button } from "@/registry/default/ui/button/base";
 import { Calendar } from "@/registry/default/ui/calendar";
 import {
   Form,

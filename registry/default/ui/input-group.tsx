@@ -1,9 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { Button } from "@/registry/default/ui/button/radix";
-import { Input } from "@/registry/default/ui/input/radix";
-import { Textarea } from "@/registry/default/ui/textarea/radix";
+import { Button } from "@/registry/default/ui/button/base";
+import { Input } from "@/registry/default/ui/input/base";
+import { Textarea } from "@/registry/default/ui/textarea/base";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 

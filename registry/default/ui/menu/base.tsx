@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { withAsChild, type AsChildProp } from "@/registry/default/lib/as-child";
 import { cn } from "@/registry/default/lib/utils";
 import { Menu as MenuPrimitive } from "@base-ui/react";
 import { Check, ChevronRight, Circle } from "lucide-react";
@@ -14,8 +15,8 @@ function Menu({ ...props }: React.ComponentProps<typeof MenuPrimitive.Root>) {
 // Trigger - A button that opens the menu
 function MenuTrigger({
   ...props
-}: React.ComponentProps<typeof MenuPrimitive.Trigger>) {
-  return <MenuPrimitive.Trigger data-slot="menu-trigger" {...props} />;
+}: React.ComponentProps<typeof MenuPrimitive.Trigger> & AsChildProp) {
+  return <MenuPrimitive.Trigger data-slot="menu-trigger" {...withAsChild(props)} />;
 }
 
 // Portal - A portal element that moves the popup to a different part of the DOM

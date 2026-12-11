@@ -6,8 +6,8 @@ import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/registry/default/ui/popover/radix";
-import { PopoverContentProps } from "@radix-ui/react-popover";
+} from "@/registry/default/ui/popover/base";
+type PopoverContentProps = React.ComponentProps<typeof PopoverContent>;
 import { CircleAlert } from "lucide-react";
 
 interface PopoverInfoIslandProps {

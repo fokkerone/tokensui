@@ -13,8 +13,10 @@ export function LinkPicker({ cssVar, onLink, compact }: { cssVar: string; onLink
   const items = useMemo(() => {
     if (!index) return []
     const self = index.byVar.get(cssVar)
+    const seen = new Set<string>()
     return index.all
       .filter((t) => t.cssVar !== cssVar && (!self || t.type === self.type) && t.set !== 'theme')
+      .filter((t) => !seen.has(t.cssVar) && seen.add(t.cssVar))
       .map((t) => ({ id: t.cssVar, label: t.cssVar, hint: t.set }))
   }, [index, cssVar])
 

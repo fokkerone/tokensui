@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Button } from "@/registry/default/ui/button/radix";
+import { Button } from "@/registry/default/ui/button/base";
 import { Calendar } from "@/registry/default/ui/calendar";
 import {
   Command,
@@ -11,7 +11,7 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from "@/registry/default/ui/command/radix";
+} from "@/registry/default/ui/command/base";
 import {
   createFilter,
   Filters,
@@ -442,7 +442,7 @@ function CustomSliderRangeInput({ values, onChange }: CustomRendererProps) {
           <div className="space-y-2">
             <Slider
               value={range}
-              onValueChange={setRange}
+              onValueChange={(v) => setRange(Array.isArray(v) ? [...v] : [v])}
               max={100}
               min={0}
               step={1}

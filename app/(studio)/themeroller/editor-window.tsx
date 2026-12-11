@@ -161,26 +161,46 @@ function ColorBody({ cssVar, override, fallback, onChange }: EditorWindowProps) 
   const original = useRef(seed).current
   const [format, setFormat] = useState<ColorFormat>('oklch')
   const [text, setText] = useState(override ?? '')
+  const emitted = useRef(override)
+  const syncing = useRef(false)
 
   const { hsva, colorValue, updateColor, setFromString } = useColorState(seed, {
     onChange: (cv) => {
+      if (syncing.current) return
       const v = toOklchString(cv.oklch)
       setText(v)
+      emitted.current = v
       onChange(v)
     },
   })
+
+  // value changed from outside (token link, reset, use default): follow it
+  useEffect(() => {
+    if (override === emitted.current) return
+    emitted.current = override
+    setText(override ?? '')
+    const hex = cssColorToHex(override ?? fallback)
+    if (hex) {
+      syncing.current = true
+      setFromString(hex)
+      setTimeout(() => (syncing.current = false), 50)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [override])
 
   const applyString = (s: string) => {
     const cv = setFromString(s)
     if (!cv) return
     const v = toOklchString(cv.oklch)
     setText(v)
+    emitted.current = v
     onChange(v)
   }
   const Inputs = INPUTS[format as keyof typeof INPUTS] ?? OKLCHInputs
 
   const commitText = (v: string) => {
     setText(v)
+    emitted.current = v.trim() === '' ? undefined : v
     if (v.trim() === '') return onChange(undefined)
     onChange(v)
     if (parseable(v)) setFromString(v)
@@ -227,6 +247,7 @@ function ColorBody({ cssVar, override, fallback, onChange }: EditorWindowProps) 
             className="h-8 rounded border border-border bg-background px-2 font-mono text-xs text-foreground outline-none placeholder:text-muted-foreground/60 focus-visible:ring-2 focus-visible:ring-ring"
           />
         </label>
+        <DefaultRow fallback={fallback} active={override === undefined} onUse={() => onChange(fallback)} />
         <div className="mt-auto flex items-center gap-2">
           <LinkPicker cssVar={cssVar} onLink={onChange} />
           <ResetButton disabled={override === undefined} onClick={() => onChange(undefined)} />
@@ -276,10 +297,29 @@ function ValueBody({ cssVar, override, fallback, suggestions, onChange }: Editor
         </div>
       ) : null}
       <p className="text-[11px] text-muted-foreground">↑/↓ nudges numbers, Shift for larger steps.</p>
+      <DefaultRow fallback={fallback} active={override === undefined} onUse={() => onChange(fallback)} />
       <div className="mt-auto flex items-center gap-2">
         <LinkPicker cssVar={cssVar} onLink={onChange} />
         <ResetButton disabled={override === undefined} onClick={() => onChange(undefined)} />
       </div>
+    </div>
+  )
+}
+
+export function DefaultRow({ fallback, active, onUse }: { fallback: string; active: boolean; onUse: () => void }) {
+  return (
+    <div className="flex items-center gap-2 rounded border border-dashed border-border px-2 py-1.5 text-[11px]">
+      <span className="text-muted-foreground">Default</span>
+      <code className="min-w-0 flex-1 truncate font-mono text-foreground" title={fallback}>
+        {fallback}
+      </code>
+      <button
+        type="button"
+        onClick={onUse}
+        className="shrink-0 cursor-pointer rounded border border-border px-2 py-0.5 text-[11px] hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        {active ? 'Set explicitly' : 'Use default'}
+      </button>
     </div>
   )
 }

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Spinner as BaseSpinner } from "./base";
-import { Spinner as RadixSpinner } from "./radix";
+import { Spinner as RadixSpinner } from "./base";
 
 const meta = {
   title: "UI/Spinner",

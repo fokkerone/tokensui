@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Button as BaseButton } from "./base";
-import { Button as RadixButton } from "./radix";
+import { Button as RadixButton } from "./base";
 
 import { Activity, Mail, Tag } from "lucide-react";
 

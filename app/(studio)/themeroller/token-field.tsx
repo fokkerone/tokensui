@@ -1,7 +1,7 @@
 'use client'
 
 import { useId } from 'react'
-import { Maximize2Icon, RotateCcwIcon, XIcon } from 'lucide-react'
+import { ArrowDownToLineIcon, Maximize2Icon, RotateCcwIcon, XIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { stepValue } from './color'
 import { EditorWindow, editorWindow, useIsEditorOpen } from './editor-window'
@@ -91,13 +91,24 @@ export function TokenField({ token, override, fallback, onChange, onRemove, labe
             <Maximize2Icon className="size-3" />
           </button>
         )}
+        {!modified && (
+          <button
+            type="button"
+            aria-label={`Use default value of ${token.cssVar}`}
+            title={`Use default: ${fallback}`}
+            onClick={() => onChange(fallback)}
+            className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded text-muted-foreground opacity-0 transition-opacity hover:bg-muted hover:text-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring group-hover/field:opacity-100"
+          >
+            <ArrowDownToLineIcon className="size-3" />
+          </button>
+        )}
         <button
           type="button"
           aria-label={`Reset ${token.cssVar}`}
           title="Reset"
           disabled={!modified}
           onClick={() => onChange(undefined)}
-          className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded text-muted-foreground transition-opacity hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-0 focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded text-muted-foreground transition-opacity hover:bg-muted hover:text-foreground disabled:hidden focus-visible:ring-2 focus-visible:ring-ring"
         >
           <RotateCcwIcon className="size-3" />
         </button>

@@ -11,13 +11,13 @@ import {
   UsersIcon,
 } from "lucide-react";
 
-import { Button } from "@/registry/default/ui/button/radix";
-import { Card, CardContent } from "@/registry/default/ui/card/radix";
+import { Button } from "@/registry/default/ui/button/base";
+import { Card, CardContent } from "@/registry/default/ui/card/base";
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/registry/default/ui/avatar/radix";
+} from "@/registry/default/ui/avatar/base";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -34,7 +34,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/registry/default/ui/breadcrumb/radix";
+} from "@/registry/default/ui/breadcrumb/base";
 import { cn } from "@/lib/utils";
 
 // import LogoSvg from "@/assets/svg/logo";
@@ -256,7 +256,6 @@ const ApplicationShell = () => {
             </a>
           </div>
           <NavigationMenu
-            viewport={false}
             className="hidden max-w-full xl:block"
           >
             <NavigationMenuList className="flex-wrap justify-start">

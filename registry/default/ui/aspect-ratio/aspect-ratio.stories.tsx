@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { AspectRatio as BaseAspectRatio } from "./base";
-import { AspectRatio as RadixAspectRatio } from "./radix";
+import { AspectRatio as RadixAspectRatio } from "./base";
 
 const meta = {
   title: "UI/Aspect Ratio",

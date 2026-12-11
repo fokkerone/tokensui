@@ -11,7 +11,7 @@ import {
   Sheet,
   SheetContent,
   SheetTitle,
-} from '@/registry/default/ui/sheet/radix'
+} from '@/registry/default/ui/sheet/base'
 import type { TokenEntry, TokenOverride, TokenSet } from './types'
 import type { TokenGraph } from '@/lib/token-graph'
 
@@ -190,7 +190,7 @@ export function TokensManager({ initialTokens, tokenGraph }: TokensManagerProps)
               <SheetContent
                 side="right"
                 className="p-0 sm:max-w-[440px] w-full overflow-hidden flex flex-col"
-                close={false}
+                showCloseButton={false}
                 aria-describedby={undefined}
               >
                 <SheetTitle className="sr-only">

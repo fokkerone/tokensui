@@ -4,7 +4,7 @@ import {
   ItemMedia,
   ItemTitle,
 } from "@/registry/default/ui/item/base";
-import { Spinner } from "@/registry/default/ui/spinner/radix";
+import { Spinner } from "@/registry/default/ui/spinner/base";
 
 const SpinnerDemo = () => {
   return (

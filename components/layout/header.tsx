@@ -12,7 +12,7 @@ import { ThemeSwitcher } from "./theme-switcher";
 import { Navigation, useNavigation } from "./nav";
 
 const navItems = [
-  { label: "Components", href: "/ui", hasMegaMenu: true },
+  { label: "Components", href: "/components", hasMegaMenu: true },
   { label: "Pattern", href: "/pattern" },
   { label: "Blocks", href: "/blocks" },
   { label: "Examples", href: "/examples" },

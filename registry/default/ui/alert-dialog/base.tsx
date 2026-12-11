@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { withAsChild, type AsChildProp } from "@/registry/default/lib/as-child";
 import { cn } from "@/registry/default/lib/utils";
 import { Button } from "@/registry/default/ui/button/base";
 import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog";
@@ -13,9 +14,9 @@ function AlertDialog({ ...props }: AlertDialogPrimitive.Root.Props) {
   return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />;
 }
 
-function AlertDialogTrigger({ ...props }: AlertDialogPrimitive.Trigger.Props) {
+function AlertDialogTrigger({ ...props }: AlertDialogPrimitive.Trigger.Props & AsChildProp) {
   return (
-    <AlertDialogPrimitive.Trigger data-slot="alert-dialog-trigger" {...props} />
+    <AlertDialogPrimitive.Trigger data-slot="alert-dialog-trigger" {...withAsChild(props)} />
   );
 }
 

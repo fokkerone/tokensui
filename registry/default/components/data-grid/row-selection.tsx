@@ -5,7 +5,7 @@ import {
   AvatarFallback,
   AvatarImage,
   AvatarStatus,
-} from "@/registry/default/ui/avatar/radix";
+} from "@/registry/default/ui/avatar/base";
 import { DataGrid, DataGridContainer } from "@/registry/default/ui/data-grid";
 import { DataGridPagination } from "@/registry/default/ui/data-grid-pagination";
 import {

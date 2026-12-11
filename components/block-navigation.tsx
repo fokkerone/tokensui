@@ -3,14 +3,14 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Button } from "@/registry/default/ui/button/radix";
+import { Button } from "@/registry/default/ui/button/base";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/registry/default/ui/select/radix";
+} from "@/registry/default/ui/select/base";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { BlockItem } from "@/config/types";
 
@@ -96,7 +96,7 @@ export function BlockNavigation({
           <label className="text-xs font-medium text-muted-foreground">
             Category
           </label>
-          <Select value={selectedCategory} onValueChange={handleCategoryChange}>
+          <Select value={selectedCategory} onValueChange={(v) => v && handleCategoryChange(v)}>
             <SelectTrigger>
               <SelectValue />
             </SelectTrigger>
@@ -119,7 +119,7 @@ export function BlockNavigation({
               </label>
               <Select
                 value={selectedSubcategory}
-                onValueChange={handleSubcategoryChange}
+                onValueChange={(v) => v && handleSubcategoryChange(v)}
               >
                 <SelectTrigger>
                   <SelectValue />
@@ -141,7 +141,7 @@ export function BlockNavigation({
             <label className="text-xs font-medium text-muted-foreground">
               Block
             </label>
-            <Select value={selectedBlock} onValueChange={handleBlockChange}>
+            <Select value={selectedBlock} onValueChange={(v) => v && handleBlockChange(v)}>
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>

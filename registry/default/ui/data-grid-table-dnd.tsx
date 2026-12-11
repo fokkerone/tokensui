@@ -1,5 +1,5 @@
 import { CSSProperties, Fragment, useId } from "react";
-import { Button } from "@/registry/default/ui/button/radix";
+import { Button } from "@/registry/default/ui/button/base";
 import { useDataGrid } from "@/registry/default/ui/data-grid";
 import {
   DataGridTableBase,

@@ -9,7 +9,7 @@ import {
   Alert as RadixAlert,
   AlertTitle as RadixAlertTitle,
   AlertDescription as RadixAlertDescription,
-} from "./radix";
+} from "./base";
 
 const meta = {
   title: "UI/Alert",

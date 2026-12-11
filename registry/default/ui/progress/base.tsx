@@ -11,9 +11,10 @@ function Progress({
   variant,
   appearance,
   size,
+  indicatorClassName,
   ...props
 }: React.ComponentProps<typeof BaseProgress.Root> &
-  VariantProps<typeof progressTrackVariants>) {
+  VariantProps<typeof progressTrackVariants> & { indicatorClassName?: string }) {
   return (
     <BaseProgress.Root data-slot="progress" className="relative" {...props}>
       <BaseProgress.Track
@@ -25,7 +26,7 @@ function Progress({
       >
         <BaseProgress.Indicator
           data-slot="progress-indicator"
-          className={progressIndicatorVariants()}
+          className={cn(progressIndicatorVariants(), indicatorClassName)}
         />
       </BaseProgress.Track>
       {children}

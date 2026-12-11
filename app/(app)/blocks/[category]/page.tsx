@@ -42,7 +42,7 @@ export async function generateMetadata({
   const primaryCategory = getPrimaryCategory(`/blocks/${category}`);
 
   const title = primaryCategory
-    ? ` Token UI - shadcn, Radix & Base UI Blocks - ${primaryCategory.title} - toui.dev`
+    ? ` Token UI - shadcn & Base UI Blocks - ${primaryCategory.title} - toui.dev`
     : ` Blocks - toui.dev`;
 
   console.log("Generating metadata for category:", category, "Title:", title);

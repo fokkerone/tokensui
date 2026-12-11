@@ -6,7 +6,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/registry/default/ui/tooltip/radix";
+} from "@/registry/default/ui/tooltip/base";
 import { PanelRightOpen } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -30,7 +30,7 @@ export function BlocksNavToggle() {
 
   return (
     <div className="-ms-2 hidden lg:block 2xl:hidden">
-      <Tooltip delayDuration={1250}>
+      <Tooltip>
         <TooltipTrigger asChild>
           <Button
             variant="ghost"

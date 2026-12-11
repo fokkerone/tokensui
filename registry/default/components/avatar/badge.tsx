@@ -4,7 +4,7 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@/registry/default/ui/avatar/base";
-import { Badge } from "@/registry/default/ui/badge/radix";
+import { Badge } from "@/registry/default/ui/badge/base";
 
 export default function AvatarDemo() {
   return (

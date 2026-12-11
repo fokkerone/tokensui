@@ -33,8 +33,6 @@ const SiteFooter = ({
     {
       title: "Components",
       links: [
-        { text: "Unified", url: "/docs" },
-        { text: "Radix", url: "/docs" },
         { text: "Base", url: "/docs" },
         { text: "Animated", url: "/docs" },
       ],
@@ -86,7 +84,7 @@ const SiteFooter = ({
               </div>
               <p className="mt-2 text-sm">
                 Open-source, copy-and-paste components, Blocks and templates
-                built with Base UI and Radix UI, using design tokens and editor
+                built with Base UI, using design tokens and editor
                 for consistent, scalable design.
               </p>
             </div>

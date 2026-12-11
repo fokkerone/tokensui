@@ -7,20 +7,20 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/registry/default/ui/accordion/radix";
+} from "@/registry/default/ui/accordion/base";
 import {
   Alert,
   AlertContent,
   AlertDescription,
   AlertIcon,
   AlertTitle,
-} from "@/registry/default/ui/alert/radix";
+} from "@/registry/default/ui/alert/base";
 import {
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
-} from "@/registry/default/ui/tabs/radix";
+} from "@/registry/default/ui/tabs/base";
 import { BookOpenCheck, CircleAlert, Minus } from "lucide-react";
 import {
   ComponentCode,

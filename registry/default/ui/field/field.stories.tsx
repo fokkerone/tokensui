@@ -11,7 +11,7 @@ import {
   FieldLabel as RadixFieldLabel,
   FieldDescription as RadixFieldDescription,
   FieldError as RadixFieldError,
-} from "./radix";
+} from "./base";
 
 const meta = {
   title: "UI/Field",

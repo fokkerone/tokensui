@@ -7,7 +7,7 @@ import {
 import {
   ToggleGroup as RadixToggleGroup,
   ToggleGroupItem as RadixToggleGroupItem,
-} from "./radix";
+} from "./base";
 
 const meta = {
   title: "UI/Toggle Group",
@@ -15,13 +15,8 @@ const meta = {
   tags: ["autodocs"],
   parameters: { layout: "centered" },
   argTypes: {
-    type: {
-      control: "select",
-      options: ["single", "multiple"],
-    },
   },
   args: {
-    type: "single",
   },
 } satisfies Meta<typeof RadixToggleGroup>;
 
@@ -63,7 +58,7 @@ export const Base: Story = {
 
 export const Radix: Story = {
   render: () => (
-    <RadixToggleGroup type="single" defaultValue="left">
+    <RadixToggleGroup defaultValue={["left"]}>
       <RadixToggleGroupItem value="left" aria-label="Left">
         <AlignLeft className="size-4" />
       </RadixToggleGroupItem>

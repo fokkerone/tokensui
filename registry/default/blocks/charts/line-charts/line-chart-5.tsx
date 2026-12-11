@@ -1,14 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import { Badge } from "@/registry/default/ui/badge/radix";
+import { Badge } from "@/registry/default/ui/badge/base";
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle,
   CardToolbar,
-} from "@/registry/default/ui/card/radix";
+} from "@/registry/default/ui/card/base";
 import {
   ChartConfig,
   ChartContainer,
@@ -20,7 +20,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/registry/default/ui/select/radix";
+} from "@/registry/default/ui/select/base";
 import { TrendingDown, TrendingUp } from "lucide-react";
 import {
   Area,

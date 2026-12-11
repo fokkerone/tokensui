@@ -9,12 +9,12 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/registry/default/ui/collapsible/radix";
+} from "@/registry/default/ui/collapsible/base";
 import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-} from "@/registry/default/ui/hover-card/radix";
+} from "@/registry/default/ui/hover-card/base";
 import { LoaderCircleIcon, Minus, Plus } from "lucide-react";
 import { componentsConfig } from "@/config/components";
 import { getSlug } from "@/lib/helpers";
@@ -95,12 +95,8 @@ export default function Page() {
                       {component.highlight!.examples && (
                         <div className="flex flex-wrap gap-2 border-b border-border mb-2 pt-1 pb-3.5">
                           {component.highlight!.examples.map((example) => (
-                            <HoverCard
-                              key={example}
-                              openDelay={300}
-                              closeDelay={0}
-                            >
-                              <HoverCardTrigger asChild>
+                            <HoverCard key={example}>
+                              <HoverCardTrigger asChild delay={300} closeDelay={0}>
                                 <Button
                                   variant="outline"
                                   size="sm"

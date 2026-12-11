@@ -79,8 +79,7 @@ export function HomeBlocksShowcase() {
               Ready-made UI Blocks
             </h2>
             <p className="mt-3 text-lg text-muted-foreground max-w-2xl">
-              Copy-and-paste blocks for every use case. Built with Radix UI and
-              Base UI, styled with Tailwind CSS.
+              Copy-and-paste blocks for every use case. Built with Base UI, styled with Tailwind CSS.
             </p>
           </div>
           <Link

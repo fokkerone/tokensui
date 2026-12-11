@@ -1,4 +1,4 @@
-import { Textarea } from "@/registry/default/ui/textarea/radix";
+import { Textarea } from "@/registry/default/ui/textarea/base";
 
 export default function TextareaDemo() {
   return (

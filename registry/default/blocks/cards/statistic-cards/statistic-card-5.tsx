@@ -1,11 +1,11 @@
-import { Button } from "@/registry/default/ui/button/radix";
+import { Button } from "@/registry/default/ui/button/base";
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle,
   CardToolbar,
-} from "@/registry/default/ui/card/radix";
+} from "@/registry/default/ui/card/base";
 import { BanknoteArrowUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 

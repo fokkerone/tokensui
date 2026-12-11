@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { withAsChild, type AsChildProp } from "@/registry/default/lib/as-child";
 import { cn } from '@/registry/default/lib/utils';
 import { NavigationMenu as NavigationMenuPrimitive } from '@base-ui/react';
 import { ChevronDownIcon } from 'lucide-react';
@@ -129,12 +130,12 @@ function NavigationMenuViewport({
   );
 }
 
-function NavigationMenuLink({ className, ...props }: React.ComponentProps<typeof NavigationMenuPrimitive.Link>) {
+function NavigationMenuLink({ className, ...props }: React.ComponentProps<typeof NavigationMenuPrimitive.Link> & AsChildProp) {
   return (
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
       className={cn(navigationMenuLinkBaseVariants(), className)}
-      {...props}
+      {...withAsChild(props)}
     />
   );
 }

@@ -92,10 +92,20 @@ function SelectPositioner({
 function SelectContent({
   className,
   children,
+  side,
+  align,
+  sideOffset,
+  alignOffset,
   ...props
-}: SelectPrimitive.Popup.Props) {
+}: SelectPrimitive.Popup.Props &
+  Pick<SelectPrimitive.Positioner.Props, "side" | "align" | "sideOffset" | "alignOffset">) {
   return (
-    <SelectPositioner>
+    <SelectPositioner
+      side={side}
+      align={align}
+      sideOffset={sideOffset}
+      alignOffset={alignOffset}
+    >
       <SelectScrollUpButton />
       <SelectPrimitive.Popup
         data-slot="select-content"

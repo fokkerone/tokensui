@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Bold, Italic, Underline } from "lucide-react";
 import { Toggle as BaseToggle } from "./base";
-import { Toggle as RadixToggle } from "./radix";
+import { Toggle as RadixToggle } from "./base";
 
 const meta = {
   title: "UI/Toggle",

@@ -21,7 +21,7 @@ import {
   AlertDialogFooter as RadixAlertDialogFooter,
   AlertDialogAction as RadixAlertDialogAction,
   AlertDialogCancel as RadixAlertDialogCancel,
-} from "./radix";
+} from "./base";
 
 const meta = {
   title: "UI/Alert Dialog",

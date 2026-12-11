@@ -3,11 +3,11 @@
  * generate-roller-previews.mjs
  *
  * Builds lib/themeroller/previews.generated.ts: for every tokens/components/*.json
- * the list of example files (registry/default/components/<name>-radix|<name>/*.tsx)
+ * the list of example files (registry/default/components/<name>/*.tsx)
  * as lazy imports, so the themeroller canvas can show any component and its demos.
  * Runs as part of `npm run tokens:all`.
  */
-import { existsSync, readdirSync, writeFileSync } from 'fs'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
@@ -26,10 +26,11 @@ const entries = []
 for (const name of names) {
   if (SKIP.has(name)) continue
   const base = ALIAS[name] ?? name
-  const dir = [`${base}-radix`, base].find((d) => existsSync(path.join(ROOT, 'registry/default/components', d)))
+  const dir = [base].find((d) => existsSync(path.join(ROOT, 'registry/default/components', d)))
   if (!dir) continue
   const files = readdirSync(path.join(ROOT, 'registry/default/components', dir))
     .filter((f) => f.endsWith('.tsx') && !f.includes('.stories'))
+    .filter((f) => /export default/.test(readFileSync(path.join(ROOT, 'registry/default/components', dir, f), 'utf8')))
     .map((f) => f.replace('.tsx', ''))
     .sort((a, b) => (a === 'default' ? -1 : b === 'default' ? 1 : a.localeCompare(b)))
   if (!files.length) continue

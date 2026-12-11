@@ -17,7 +17,7 @@ import {
   DialogTitle as RadixDialogTitle,
   DialogDescription as RadixDialogDescription,
   DialogFooter as RadixDialogFooter,
-} from "./radix";
+} from "./base";
 
 const meta = {
   title: "UI/Dialog",

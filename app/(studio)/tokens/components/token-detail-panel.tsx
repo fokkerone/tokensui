@@ -5,8 +5,8 @@ import { X, ChevronDown } from "lucide-react";
 import { ColorPicker } from "chromakit-react";
 import type { ColorValue } from "chromakit-react";
 import "chromakit-react/chromakit.css";
-import { Button } from "@/registry/default/ui/button/radix";
-import { Input } from "@/registry/default/ui/input/radix";
+import { Button } from "@/registry/default/ui/button/base";
+import { Input } from "@/registry/default/ui/input/base";
 import {
   Select,
   SelectContent,
@@ -15,12 +15,12 @@ import {
   SelectLabel,
   SelectTrigger,
   SelectValue,
-} from "@/registry/default/ui/select/radix";
+} from "@/registry/default/ui/select/base";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/registry/default/ui/popover/radix";
+} from "@/registry/default/ui/popover/base";
 import type { TokenEntry, TokenOverride, TokenSet } from "../types";
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -211,7 +211,7 @@ function ValueEditField({
             name={name}
             value={aliasValue ? `{${aliasValue}}` : ""}
           />
-          <Select value={aliasValue} onValueChange={setAliasValue}>
+          <Select value={aliasValue} onValueChange={(v) => v !== null && setAliasValue(v)}>
             <SelectTrigger id={id} className="font-mono text-xs h-8 w-full">
               <SelectValue placeholder="Select token…" />
             </SelectTrigger>

@@ -10,7 +10,7 @@ import {
   Collapsible as RadixCollapsible,
   CollapsibleTrigger as RadixCollapsibleTrigger,
   CollapsibleContent as RadixCollapsibleContent,
-} from "./radix";
+} from "./base";
 
 const meta = {
   title: "UI/Collapsible",

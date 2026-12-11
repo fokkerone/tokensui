@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback, AvatarImage } from '@/registry/default/ui/avatar/radix';
+import { Avatar, AvatarFallback, AvatarImage } from '@/registry/default/ui/avatar/base';
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from '@/registry/default/ui/preview-card/base';
 
 export default function BasePreviewCardDefault() {

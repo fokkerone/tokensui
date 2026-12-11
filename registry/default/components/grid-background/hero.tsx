@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/registry/default/ui/button/radix";
+import { Button } from "@/registry/default/ui/button/base";
 import { GridBackground } from "@/registry/default/ui/grid-background";
 
 export default function Component() {

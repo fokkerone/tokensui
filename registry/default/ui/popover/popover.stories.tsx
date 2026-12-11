@@ -9,7 +9,7 @@ import {
   Popover as RadixPopover,
   PopoverTrigger as RadixPopoverTrigger,
   PopoverContent as RadixPopoverContent,
-} from "./radix";
+} from "./base";
 
 const meta = {
   title: "UI/Popover",

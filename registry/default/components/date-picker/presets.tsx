@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { cn } from "@/registry/default/lib/utils";
-import { Button } from "@/registry/default/ui/button/radix";
+import { Button } from "@/registry/default/ui/button/base";
 import { Calendar } from "@/registry/default/ui/calendar";
 import {
   Popover,

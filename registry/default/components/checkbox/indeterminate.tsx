@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { Checkbox } from "@/registry/default/ui/checkbox/base";
-import { Label } from "@/registry/default/ui/label/radix";
+import { Label } from "@/registry/default/ui/label/base";
 
 export default function Component() {
   const id = useId();

@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/registry/default/lib/utils";
-import { inputVariants } from "@/registry/default/ui/input/radix";
+import { inputVariants } from "@/registry/default/ui/input/base";
 import type { VariantProps } from "class-variance-authority";
 import {
   composeRenderProps,

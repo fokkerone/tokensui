@@ -6,27 +6,27 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/registry/default/ui/accordion/radix";
+} from "@/registry/default/ui/accordion/base";
 import {
   Alert,
   AlertContent,
   AlertDescription,
   AlertIcon,
   AlertTitle,
-} from "@/registry/default/ui/alert/radix";
-import { AspectRatio } from "@/registry/default/ui/aspect-ratio/radix";
+} from "@/registry/default/ui/alert/base";
+import { AspectRatio } from "@/registry/default/ui/aspect-ratio/base";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/registry/default/ui/popover/radix";
+} from "@/registry/default/ui/popover/base";
 import {
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
-} from "@/registry/default/ui/tabs/radix";
-import { PopoverContentProps } from "@radix-ui/react-popover";
+} from "@/registry/default/ui/tabs/base";
+type PopoverContentProps = React.ComponentProps<typeof PopoverContent>;
 import { BookOpenCheck, CircleAlert, ExternalLink, Minus } from "lucide-react";
 import { useMDXComponent } from "next-contentlayer2/hooks";
 import {

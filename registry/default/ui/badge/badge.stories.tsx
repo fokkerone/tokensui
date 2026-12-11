@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { Badge as RadixBadge } from "./radix";
+import { Badge as RadixBadge } from "./base";
 import { Badge as BaseBadge, BadgeDot as BaseBadgeDot } from "./base";
 import { Activity, Mail, Tag } from "lucide-react";
 

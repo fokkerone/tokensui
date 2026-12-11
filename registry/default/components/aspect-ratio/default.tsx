@@ -1,6 +1,6 @@
 "use client";
 
-import { AspectRatio } from "@/registry/default/ui/aspect-ratio/radix";
+import { AspectRatio } from "@/registry/default/ui/aspect-ratio/base";
 import Image from "next/image";
 
 const AspectRatioDemo = () => {

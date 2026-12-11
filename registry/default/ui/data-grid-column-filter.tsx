@@ -1,7 +1,7 @@
 import * as React from "react";
 import { cn } from "@/registry/default/lib/utils";
-import { Badge } from "@/registry/default/ui/badge/radix";
-import { Button } from "@/registry/default/ui/button/radix";
+import { Badge } from "@/registry/default/ui/badge/base";
+import { Button } from "@/registry/default/ui/button/base";
 import {
   Command,
   CommandEmpty,
@@ -10,7 +10,7 @@ import {
   CommandItem,
   CommandList,
   CommandSeparator,
-} from "@/registry/default/ui/command/radix";
+} from "@/registry/default/ui/command/base";
 import {
   Popover,
   PopoverContent,

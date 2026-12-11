@@ -5,7 +5,7 @@ import {
   Alert,
   AlertIcon,
   AlertTitle,
-} from "@/registry/default/ui/alert/radix";
+} from "@/registry/default/ui/alert/base";
 import { RiErrorWarningFill } from "@remixicon/react";
 import {
   QueryCache,

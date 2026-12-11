@@ -17,14 +17,14 @@ import {
   UserIcon,
 } from "lucide-react";
 
-import { Button } from "@/registry/default/ui/button/radix";
-import { Progress } from "@/registry/default/ui/progress/radix";
-import { Card, CardContent } from "@/registry/default/ui/card/radix";
+import { Button } from "@/registry/default/ui/button/base";
+import { Progress } from "@/registry/default/ui/progress/base";
+import { Card, CardContent } from "@/registry/default/ui/card/base";
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/registry/default/ui/avatar/radix";
+} from "@/registry/default/ui/avatar/base";
 import {
   Sidebar,
   SidebarContent,
@@ -36,7 +36,7 @@ import {
   SidebarMenuItem,
   SidebarProvider,
   SidebarTrigger,
-} from "@/registry/default/ui/sidebar/radix";
+} from "@/registry/default/ui/sidebar/base";
 
 import LogoSvg from "@/assets/svg/logo";
 // import SearchDialog from "@/components/shadcn-studio/blocks/dialog-search";

@@ -10,9 +10,9 @@ const features = [
   },
   {
     icon: GitFork,
-    title: "Unified Radix + Base UI",
+    title: "Built on Base UI",
     description:
-      "One library, two UI primitives. Mix and match Radix UI and Base UI components within the same project — same token system, same DX.",
+      "Accessible Base UI primitives with one token system, one theme, and one editor.",
   },
   {
     icon: Copy,

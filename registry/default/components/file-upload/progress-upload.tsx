@@ -14,10 +14,10 @@ import {
   AlertIcon,
   AlertTitle,
   AlertToolbar,
-} from "@/registry/default/ui/alert/radix";
-import { Badge } from "@/registry/default/ui/badge/radix";
-import { Button } from "@/registry/default/ui/button/radix";
-import { Progress } from "@/registry/default/ui/progress/radix";
+} from "@/registry/default/ui/alert/base";
+import { Badge } from "@/registry/default/ui/badge/base";
+import { Button } from "@/registry/default/ui/button/base";
+import { Progress } from "@/registry/default/ui/progress/base";
 import {
   FileArchiveIcon,
   FileSpreadsheetIcon,

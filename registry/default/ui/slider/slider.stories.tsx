@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Slider as BaseSlider, SliderThumb as BaseSliderThumb } from "./base";
-import { Slider as RadixSlider, SliderThumb as RadixSliderThumb } from "./radix";
+import { Slider as RadixSlider, SliderThumb as RadixSliderThumb } from "./base";
 
 const meta = {
   title: "UI/Slider",

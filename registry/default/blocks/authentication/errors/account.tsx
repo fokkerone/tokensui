@@ -11,24 +11,24 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/registry/default/ui/alert-dialog/radix";
-import { Button } from "@/registry/default/ui/button/radix";
+} from "@/registry/default/ui/alert-dialog/base";
+import { Button } from "@/registry/default/ui/button/base";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/registry/default/ui/card/radix";
-import { Checkbox } from "@/registry/default/ui/checkbox/radix";
+} from "@/registry/default/ui/card/base";
+import { Checkbox } from "@/registry/default/ui/checkbox/base";
 import {
   Field,
   FieldContent,
   FieldError,
   FieldLabel,
-} from "@/registry/default/ui/field/radix";
+} from "@/registry/default/ui/field/base";
 import { InputGroup, InputGroupInput } from "@/registry/default/ui/input-group";
-import { Label } from "@/registry/default/ui/label/radix";
+import { Label } from "@/registry/default/ui/label/base";
 import { AlertTriangle, Loader2, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 

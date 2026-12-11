@@ -15,11 +15,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/input-radix",
-        "@toui/navigation-menu-radix",
+        "@toui/button-base",
+        "@toui/input-base",
+        "@toui/navigation-menu-base",
         "@toui/navbar-base",
-        "@toui/sidebar-radix"
+        "@toui/sidebar-base"
       ]
     },
     {
@@ -34,11 +34,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/navigation-menu-radix",
-        "@toui/input-radix",
+        "@toui/button-base",
+        "@toui/navigation-menu-base",
+        "@toui/input-base",
         "@toui/navbar-base",
-        "@toui/sidebar-radix"
+        "@toui/sidebar-base"
       ]
     },
     {
@@ -56,10 +56,10 @@
       ],
       "registryDependencies": [
         "@toui/navbar-base",
-        "@toui/sidebar-radix",
-        "@toui/button-radix",
-        "@toui/input-radix",
-        "@toui/navigation-menu-radix"
+        "@toui/sidebar-base",
+        "@toui/button-base",
+        "@toui/input-base",
+        "@toui/navigation-menu-base"
       ]
     },
     {
@@ -74,21 +74,17 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/card-radix",
-        "@toui/avatar-radix",
-        "@toui/navigation-menu",
-        "@toui/breadcrumb-radix",
-        "@toui/progress-radix",
-        "@toui/sidebar-radix",
-        "@toui/separator-radix",
-        "@toui/scroll-area-radix",
-        "@toui/collapsible-radix",
-        "@toui/resizeable-base",
         "@toui/button-base",
-        "@toui/separator-base",
         "@toui/card-base",
-        "@toui/avatar-base"
+        "@toui/avatar-base",
+        "@toui/navigation-menu",
+        "@toui/breadcrumb-base",
+        "@toui/progress-base",
+        "@toui/sidebar-base",
+        "@toui/separator-base",
+        "@toui/scroll-area-base",
+        "@toui/collapsible-base",
+        "@toui/resizeable-base"
       ]
     },
     {
@@ -103,21 +99,17 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/progress-radix",
-        "@toui/card-radix",
-        "@toui/avatar-radix",
-        "@toui/sidebar-radix",
-        "@toui/navigation-menu",
-        "@toui/breadcrumb-radix",
-        "@toui/separator-radix",
-        "@toui/scroll-area-radix",
-        "@toui/collapsible-radix",
-        "@toui/resizeable-base",
         "@toui/button-base",
-        "@toui/separator-base",
+        "@toui/progress-base",
         "@toui/card-base",
-        "@toui/avatar-base"
+        "@toui/avatar-base",
+        "@toui/sidebar-base",
+        "@toui/navigation-menu",
+        "@toui/breadcrumb-base",
+        "@toui/separator-base",
+        "@toui/scroll-area-base",
+        "@toui/collapsible-base",
+        "@toui/resizeable-base"
       ]
     },
     {
@@ -132,21 +124,17 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/separator-radix",
-        "@toui/scroll-area-radix",
-        "@toui/card-radix",
-        "@toui/avatar-radix",
-        "@toui/collapsible-radix",
-        "@toui/breadcrumb-radix",
-        "@toui/navigation-menu",
-        "@toui/progress-radix",
-        "@toui/sidebar-radix",
-        "@toui/resizeable-base",
         "@toui/button-base",
         "@toui/separator-base",
+        "@toui/scroll-area-base",
         "@toui/card-base",
-        "@toui/avatar-base"
+        "@toui/avatar-base",
+        "@toui/collapsible-base",
+        "@toui/breadcrumb-base",
+        "@toui/navigation-menu",
+        "@toui/progress-base",
+        "@toui/sidebar-base",
+        "@toui/resizeable-base"
       ]
     },
     {
@@ -166,16 +154,12 @@
         "@toui/separator-base",
         "@toui/card-base",
         "@toui/avatar-base",
-        "@toui/collapsible-radix",
-        "@toui/sidebar-radix",
-        "@toui/button-radix",
-        "@toui/card-radix",
-        "@toui/avatar-radix",
+        "@toui/collapsible-base",
+        "@toui/sidebar-base",
         "@toui/navigation-menu",
-        "@toui/breadcrumb-radix",
-        "@toui/progress-radix",
-        "@toui/separator-radix",
-        "@toui/scroll-area-radix"
+        "@toui/breadcrumb-base",
+        "@toui/progress-base",
+        "@toui/scroll-area-base"
       ]
     },
     {
@@ -190,22 +174,18 @@
         }
       ],
       "registryDependencies": [
-        "@toui/sidebar-radix",
+        "@toui/sidebar-base",
         "@toui/resizeable-base",
         "@toui/card-base",
-        "@toui/sidebar-radix-sidebar-pattern01",
-        "@toui/button-radix",
-        "@toui/card-radix",
-        "@toui/avatar-radix",
-        "@toui/navigation-menu",
-        "@toui/breadcrumb-radix",
-        "@toui/progress-radix",
-        "@toui/separator-radix",
-        "@toui/scroll-area-radix",
-        "@toui/collapsible-radix",
+        "@toui/sidebar-sidebar-pattern01",
         "@toui/button-base",
+        "@toui/avatar-base",
+        "@toui/navigation-menu",
+        "@toui/breadcrumb-base",
+        "@toui/progress-base",
         "@toui/separator-base",
-        "@toui/avatar-base"
+        "@toui/scroll-area-base",
+        "@toui/collapsible-base"
       ]
     },
     {
@@ -220,22 +200,18 @@
         }
       ],
       "registryDependencies": [
-        "@toui/sidebar-radix",
+        "@toui/sidebar-base",
         "@toui/resizeable-base",
         "@toui/separator-base",
         "@toui/card-base",
-        "@toui/sidebar-radix-sidebar-pattern02",
-        "@toui/button-radix",
-        "@toui/card-radix",
-        "@toui/avatar-radix",
-        "@toui/navigation-menu",
-        "@toui/breadcrumb-radix",
-        "@toui/progress-radix",
-        "@toui/separator-radix",
-        "@toui/scroll-area-radix",
-        "@toui/collapsible-radix",
+        "@toui/sidebar-sidebar-pattern02",
         "@toui/button-base",
-        "@toui/avatar-base"
+        "@toui/avatar-base",
+        "@toui/navigation-menu",
+        "@toui/breadcrumb-base",
+        "@toui/progress-base",
+        "@toui/scroll-area-base",
+        "@toui/collapsible-base"
       ]
     },
     {
@@ -250,13 +226,13 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-dialog-radix",
-        "@toui/button-radix",
-        "@toui/card-radix",
-        "@toui/checkbox-radix",
-        "@toui/field-radix",
+        "@toui/alert-dialog-base",
+        "@toui/button-base",
+        "@toui/card-base",
+        "@toui/checkbox-base",
+        "@toui/field-base",
         "@toui/input-group",
-        "@toui/label-radix"
+        "@toui/label-base"
       ]
     },
     {
@@ -271,9 +247,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/button-radix",
-        "@toui/card-radix"
+        "@toui/badge-base",
+        "@toui/button-base",
+        "@toui/card-base"
       ]
     },
     {
@@ -288,15 +264,15 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/button-radix",
-        "@toui/card-radix",
+        "@toui/badge-base",
+        "@toui/button-base",
+        "@toui/card-base",
         "@toui/dropdown-menu",
-        "@toui/progress-radix",
-        "@toui/select-radix",
+        "@toui/progress-base",
+        "@toui/select-base",
         "@toui/separator",
-        "@toui/tooltip-radix",
-        "@toui/separator-radix"
+        "@toui/tooltip-base",
+        "@toui/separator-base"
       ]
     },
     {
@@ -311,15 +287,15 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/button-radix",
-        "@toui/card-radix",
+        "@toui/badge-base",
+        "@toui/button-base",
+        "@toui/card-base",
         "@toui/dropdown-menu",
-        "@toui/progress-radix",
-        "@toui/select-radix",
+        "@toui/progress-base",
+        "@toui/select-base",
         "@toui/separator",
-        "@toui/tooltip-radix",
-        "@toui/separator-radix"
+        "@toui/tooltip-base",
+        "@toui/separator-base"
       ]
     },
     {
@@ -334,15 +310,15 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/card-radix",
-        "@toui/progress-radix",
-        "@toui/badge-radix",
+        "@toui/button-base",
+        "@toui/card-base",
+        "@toui/progress-base",
+        "@toui/badge-base",
         "@toui/dropdown-menu",
-        "@toui/select-radix",
+        "@toui/select-base",
         "@toui/separator",
-        "@toui/tooltip-radix",
-        "@toui/separator-radix"
+        "@toui/tooltip-base",
+        "@toui/separator-base"
       ]
     },
     {
@@ -357,15 +333,15 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/card-radix",
-        "@toui/button-radix",
+        "@toui/badge-base",
+        "@toui/card-base",
+        "@toui/button-base",
         "@toui/dropdown-menu",
-        "@toui/progress-radix",
-        "@toui/select-radix",
+        "@toui/progress-base",
+        "@toui/select-base",
         "@toui/separator",
-        "@toui/tooltip-radix",
-        "@toui/separator-radix"
+        "@toui/tooltip-base",
+        "@toui/separator-base"
       ]
     },
     {
@@ -380,15 +356,15 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/card-radix",
+        "@toui/button-base",
+        "@toui/card-base",
         "@toui/dropdown-menu",
-        "@toui/badge-radix",
-        "@toui/progress-radix",
-        "@toui/select-radix",
+        "@toui/badge-base",
+        "@toui/progress-base",
+        "@toui/select-base",
         "@toui/separator",
-        "@toui/tooltip-radix",
-        "@toui/separator-radix"
+        "@toui/tooltip-base",
+        "@toui/separator-base"
       ]
     },
     {
@@ -403,15 +379,15 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/button-radix",
-        "@toui/card-radix",
+        "@toui/badge-base",
+        "@toui/button-base",
+        "@toui/card-base",
         "@toui/dropdown-menu",
-        "@toui/progress-radix",
-        "@toui/select-radix",
+        "@toui/progress-base",
+        "@toui/select-base",
         "@toui/separator",
-        "@toui/tooltip-radix",
-        "@toui/separator-radix"
+        "@toui/tooltip-base",
+        "@toui/separator-base"
       ]
     },
     {
@@ -426,15 +402,15 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix",
-        "@toui/badge-radix",
-        "@toui/button-radix",
+        "@toui/card-base",
+        "@toui/badge-base",
+        "@toui/button-base",
         "@toui/dropdown-menu",
-        "@toui/progress-radix",
-        "@toui/select-radix",
+        "@toui/progress-base",
+        "@toui/select-base",
         "@toui/separator",
-        "@toui/tooltip-radix",
-        "@toui/separator-radix"
+        "@toui/tooltip-base",
+        "@toui/separator-base"
       ]
     },
     {
@@ -449,15 +425,15 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/button-radix",
-        "@toui/card-radix",
+        "@toui/badge-base",
+        "@toui/button-base",
+        "@toui/card-base",
         "@toui/dropdown-menu",
-        "@toui/progress-radix",
-        "@toui/select-radix",
+        "@toui/progress-base",
+        "@toui/select-base",
         "@toui/separator",
-        "@toui/tooltip-radix",
-        "@toui/separator-radix"
+        "@toui/tooltip-base",
+        "@toui/separator-base"
       ]
     },
     {
@@ -472,15 +448,15 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/card-radix",
-        "@toui/select-radix",
+        "@toui/badge-base",
+        "@toui/card-base",
+        "@toui/select-base",
         "@toui/separator",
-        "@toui/tooltip-radix",
-        "@toui/button-radix",
+        "@toui/tooltip-base",
+        "@toui/button-base",
         "@toui/dropdown-menu",
-        "@toui/progress-radix",
-        "@toui/separator-radix"
+        "@toui/progress-base",
+        "@toui/separator-base"
       ]
     },
     {
@@ -495,15 +471,15 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/card-radix",
-        "@toui/select-radix",
-        "@toui/tooltip-radix",
-        "@toui/button-radix",
+        "@toui/badge-base",
+        "@toui/card-base",
+        "@toui/select-base",
+        "@toui/tooltip-base",
+        "@toui/button-base",
         "@toui/dropdown-menu",
-        "@toui/progress-radix",
+        "@toui/progress-base",
         "@toui/separator",
-        "@toui/separator-radix"
+        "@toui/separator-base"
       ]
     },
     {
@@ -518,15 +494,15 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/card-radix",
-        "@toui/badge-radix",
+        "@toui/button-base",
+        "@toui/card-base",
+        "@toui/badge-base",
         "@toui/dropdown-menu",
-        "@toui/progress-radix",
-        "@toui/select-radix",
+        "@toui/progress-base",
+        "@toui/select-base",
         "@toui/separator",
-        "@toui/tooltip-radix",
-        "@toui/separator-radix"
+        "@toui/tooltip-base",
+        "@toui/separator-base"
       ]
     },
     {
@@ -541,15 +517,15 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/button-radix",
-        "@toui/card-radix",
+        "@toui/badge-base",
+        "@toui/button-base",
+        "@toui/card-base",
         "@toui/dropdown-menu",
-        "@toui/progress-radix",
-        "@toui/separator-radix",
-        "@toui/select-radix",
+        "@toui/progress-base",
+        "@toui/separator-base",
+        "@toui/select-base",
         "@toui/separator",
-        "@toui/tooltip-radix"
+        "@toui/tooltip-base"
       ]
     },
     {
@@ -564,15 +540,15 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/card-radix",
-        "@toui/button-radix",
+        "@toui/badge-base",
+        "@toui/card-base",
+        "@toui/button-base",
         "@toui/dropdown-menu",
-        "@toui/progress-radix",
-        "@toui/select-radix",
+        "@toui/progress-base",
+        "@toui/select-base",
         "@toui/separator",
-        "@toui/tooltip-radix",
-        "@toui/separator-radix"
+        "@toui/tooltip-base",
+        "@toui/separator-base"
       ]
     },
     {
@@ -587,15 +563,15 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/card-radix",
-        "@toui/button-radix",
+        "@toui/badge-base",
+        "@toui/card-base",
+        "@toui/button-base",
         "@toui/dropdown-menu",
-        "@toui/progress-radix",
-        "@toui/select-radix",
+        "@toui/progress-base",
+        "@toui/select-base",
         "@toui/separator",
-        "@toui/tooltip-radix",
-        "@toui/separator-radix"
+        "@toui/tooltip-base",
+        "@toui/separator-base"
       ]
     },
     {
@@ -610,15 +586,15 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix",
-        "@toui/progress-radix",
-        "@toui/select-radix",
-        "@toui/badge-radix",
-        "@toui/button-radix",
+        "@toui/card-base",
+        "@toui/progress-base",
+        "@toui/select-base",
+        "@toui/badge-base",
+        "@toui/button-base",
         "@toui/dropdown-menu",
         "@toui/separator",
-        "@toui/tooltip-radix",
-        "@toui/separator-radix"
+        "@toui/tooltip-base",
+        "@toui/separator-base"
       ]
     },
     {
@@ -635,11 +611,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix",
+        "@toui/card-base",
         "@toui/chart",
-        "@toui/select-radix",
-        "@toui/toggle-group-radix",
-        "@toui/tooltip-radix",
+        "@toui/select-base",
+        "@toui/toggle-group-base",
+        "@toui/tooltip-base",
         "@toui/toggle-group"
       ]
     },
@@ -657,11 +633,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix",
+        "@toui/card-base",
         "@toui/chart",
-        "@toui/select-radix",
-        "@toui/toggle-group-radix",
-        "@toui/tooltip-radix",
+        "@toui/select-base",
+        "@toui/toggle-group-base",
+        "@toui/tooltip-base",
         "@toui/toggle-group"
       ]
     },
@@ -679,11 +655,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix",
+        "@toui/card-base",
         "@toui/chart",
-        "@toui/toggle-group-radix",
-        "@toui/tooltip-radix",
-        "@toui/select-radix",
+        "@toui/toggle-group-base",
+        "@toui/tooltip-base",
+        "@toui/select-base",
         "@toui/toggle-group"
       ]
     },
@@ -701,12 +677,12 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix",
+        "@toui/card-base",
         "@toui/chart",
         "@toui/toggle-group",
-        "@toui/select-radix",
-        "@toui/toggle-group-radix",
-        "@toui/tooltip-radix"
+        "@toui/select-base",
+        "@toui/toggle-group-base",
+        "@toui/tooltip-base"
       ]
     },
     {
@@ -723,12 +699,12 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix",
+        "@toui/card-base",
         "@toui/chart",
         "@toui/toggle-group",
-        "@toui/select-radix",
-        "@toui/toggle-group-radix",
-        "@toui/tooltip-radix"
+        "@toui/select-base",
+        "@toui/toggle-group-base",
+        "@toui/tooltip-base"
       ]
     },
     {
@@ -745,12 +721,12 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/button-radix",
-        "@toui/card-radix",
+        "@toui/badge-base",
+        "@toui/button-base",
+        "@toui/card-base",
         "@toui/chart",
         "@toui/dropdown-menu",
-        "@toui/select-radix",
+        "@toui/select-base",
         "@toui/toggle-group"
       ]
     },
@@ -768,11 +744,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/card-radix",
+        "@toui/badge-base",
+        "@toui/card-base",
         "@toui/chart",
-        "@toui/select-radix",
-        "@toui/button-radix",
+        "@toui/select-base",
+        "@toui/button-base",
         "@toui/dropdown-menu",
         "@toui/toggle-group"
       ]
@@ -791,13 +767,13 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/card-radix",
+        "@toui/button-base",
+        "@toui/card-base",
         "@toui/chart",
         "@toui/toggle-group",
-        "@toui/badge-radix",
+        "@toui/badge-base",
         "@toui/dropdown-menu",
-        "@toui/select-radix"
+        "@toui/select-base"
       ]
     },
     {
@@ -814,12 +790,12 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/card-radix",
+        "@toui/button-base",
+        "@toui/card-base",
         "@toui/chart",
         "@toui/dropdown-menu",
-        "@toui/badge-radix",
-        "@toui/select-radix",
+        "@toui/badge-base",
+        "@toui/select-base",
         "@toui/toggle-group"
       ]
     },
@@ -837,11 +813,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/card-radix",
+        "@toui/badge-base",
+        "@toui/card-base",
         "@toui/chart",
-        "@toui/select-radix",
-        "@toui/button-radix",
+        "@toui/select-base",
+        "@toui/button-base",
         "@toui/dropdown-menu",
         "@toui/toggle-group"
       ]
@@ -860,12 +836,12 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/card-radix",
+        "@toui/badge-base",
+        "@toui/card-base",
         "@toui/chart",
-        "@toui/button-radix",
+        "@toui/button-base",
         "@toui/dropdown-menu",
-        "@toui/select-radix",
+        "@toui/select-base",
         "@toui/toggle-group"
       ]
     },
@@ -883,13 +859,13 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/card-radix",
+        "@toui/button-base",
+        "@toui/card-base",
         "@toui/chart",
         "@toui/toggle-group",
-        "@toui/badge-radix",
+        "@toui/badge-base",
         "@toui/dropdown-menu",
-        "@toui/select-radix"
+        "@toui/select-base"
       ]
     },
     {
@@ -906,12 +882,12 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix",
-        "@toui/badge-radix",
-        "@toui/button-radix",
+        "@toui/card-base",
+        "@toui/badge-base",
+        "@toui/button-base",
         "@toui/chart",
         "@toui/dropdown-menu",
-        "@toui/select-radix",
+        "@toui/select-base",
         "@toui/toggle-group"
       ]
     },
@@ -929,12 +905,12 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix",
+        "@toui/card-base",
         "@toui/chart",
-        "@toui/badge-radix",
-        "@toui/button-radix",
+        "@toui/badge-base",
+        "@toui/button-base",
         "@toui/dropdown-menu",
-        "@toui/select-radix",
+        "@toui/select-base",
         "@toui/toggle-group"
       ]
     },
@@ -950,9 +926,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/button-radix",
-        "@toui/input-radix",
+        "@toui/badge-base",
+        "@toui/button-base",
+        "@toui/input-base",
         "@toui/separator"
       ]
     },
@@ -968,9 +944,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/button-radix",
-        "@toui/input-radix",
+        "@toui/badge-base",
+        "@toui/button-base",
+        "@toui/input-base",
         "@toui/separator"
       ]
     },
@@ -986,9 +962,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/button-radix",
-        "@toui/input-radix",
+        "@toui/badge-base",
+        "@toui/button-base",
+        "@toui/input-base",
         "@toui/separator"
       ]
     },
@@ -1004,9 +980,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/button-radix",
-        "@toui/input-radix",
+        "@toui/badge-base",
+        "@toui/button-base",
+        "@toui/input-base",
         "@toui/separator"
       ]
     },
@@ -1046,10 +1022,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/accordion-radix",
-        "@toui/radio-group-radix",
-        "@toui/select-radix",
+        "@toui/button-base",
+        "@toui/accordion-base",
+        "@toui/radio-group-base",
+        "@toui/select-base",
         "@toui/carousel-base"
       ]
     },
@@ -1065,10 +1041,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/accordion-radix",
-        "@toui/button-radix",
-        "@toui/radio-group-radix",
-        "@toui/select-radix",
+        "@toui/accordion-base",
+        "@toui/button-base",
+        "@toui/radio-group-base",
+        "@toui/select-base",
         "@toui/carousel-base"
       ]
     },
@@ -1085,10 +1061,10 @@
       ],
       "registryDependencies": [
         "@toui/carousel-base",
-        "@toui/button-radix",
-        "@toui/accordion-radix",
-        "@toui/radio-group-radix",
-        "@toui/select-radix"
+        "@toui/button-base",
+        "@toui/accordion-base",
+        "@toui/radio-group-base",
+        "@toui/select-base"
       ]
     },
     {
@@ -1104,10 +1080,10 @@
       ],
       "registryDependencies": [
         "@toui/carousel-base",
-        "@toui/button-radix",
-        "@toui/accordion-radix",
-        "@toui/radio-group-radix",
-        "@toui/select-radix"
+        "@toui/button-base",
+        "@toui/accordion-base",
+        "@toui/radio-group-base",
+        "@toui/select-base"
       ]
     },
     {
@@ -1122,10 +1098,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/accordion-radix",
-        "@toui/radio-group-radix",
-        "@toui/select-radix",
+        "@toui/button-base",
+        "@toui/accordion-base",
+        "@toui/radio-group-base",
+        "@toui/select-base",
         "@toui/carousel-base"
       ]
     },
@@ -1171,7 +1147,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/accordion-radix",
+        "@toui/accordion-base",
         "@toui/container-container"
       ]
     },
@@ -1263,7 +1239,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix"
+        "@toui/card-base"
       ]
     },
     {
@@ -1383,8 +1359,8 @@
       ],
       "registryDependencies": [
         "@toui/accordion-menu",
-        "@toui/alert-radix",
-        "@toui/badge-radix"
+        "@toui/alert-base",
+        "@toui/badge-base"
       ]
     },
     {
@@ -1402,8 +1378,8 @@
       ],
       "registryDependencies": [
         "@toui/accordion-menu",
-        "@toui/alert-radix",
-        "@toui/badge-radix"
+        "@toui/alert-base",
+        "@toui/badge-base"
       ]
     },
     {
@@ -1421,8 +1397,8 @@
       ],
       "registryDependencies": [
         "@toui/accordion-menu",
-        "@toui/alert-radix",
-        "@toui/badge-radix"
+        "@toui/alert-base",
+        "@toui/badge-base"
       ]
     },
     {
@@ -1454,8 +1430,8 @@
       ],
       "registryDependencies": [
         "@toui/accordion-menu",
-        "@toui/alert-radix",
-        "@toui/badge-radix"
+        "@toui/alert-base",
+        "@toui/badge-base"
       ]
     },
     {
@@ -1473,78 +1449,8 @@
       ],
       "registryDependencies": [
         "@toui/accordion-menu",
-        "@toui/alert-radix",
-        "@toui/badge-radix"
-      ]
-    },
-    {
-      "name": "accordion-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/accordion-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/accordion-radix"
-      ]
-    },
-    {
-      "name": "accordion-radix-indicator",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/accordion-radix/indicator.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/accordion-radix"
-      ]
-    },
-    {
-      "name": "accordion-radix-nested",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/accordion-radix/nested.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/accordion-radix"
-      ]
-    },
-    {
-      "name": "accordion-radix-outline",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/accordion-radix/outline.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/accordion-radix"
-      ]
-    },
-    {
-      "name": "accordion-radix-solid",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/accordion-radix/solid.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/accordion-radix"
+        "@toui/alert-base",
+        "@toui/badge-base"
       ]
     },
     {
@@ -1561,7 +1467,7 @@
       ],
       "registryDependencies": [
         "@toui/alert-base",
-        "@toui/button-radix"
+        "@toui/button-base"
       ]
     },
     {
@@ -1592,7 +1498,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix"
+        "@toui/alert-base"
       ]
     },
     {
@@ -1606,7 +1512,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix"
+        "@toui/alert-base"
       ]
     },
     {
@@ -1623,7 +1529,7 @@
       ],
       "registryDependencies": [
         "@toui/alert-base",
-        "@toui/button-radix"
+        "@toui/button-base"
       ]
     },
     {
@@ -1639,7 +1545,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix"
+        "@toui/alert-base"
       ]
     },
     {
@@ -1732,169 +1638,7 @@
       ],
       "registryDependencies": [
         "@toui/alert-dialog-base",
-        "@toui/button-radix"
-      ]
-    },
-    {
-      "name": "alert-dialog-radix-default",
-      "type": "registry:component",
-      "dependencies": [
-        "@radix-ui/react-direction"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/alert-dialog-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/alert-dialog-radix",
-        "@toui/button-radix"
-      ]
-    },
-    {
-      "name": "alert-dialog-radix-destructive",
-      "type": "registry:component",
-      "dependencies": [
-        "@radix-ui/react-direction"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/alert-dialog-radix/destructive.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/alert-dialog-radix",
-        "@toui/button-radix"
-      ]
-    },
-    {
-      "name": "alert-radix-actions",
-      "type": "registry:component",
-      "dependencies": [
-        "@remixicon/react"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/alert-radix/actions.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/alert-radix",
-        "@toui/button-radix"
-      ]
-    },
-    {
-      "name": "alert-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/alert-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/alert-base",
-        "@toui/button-radix"
-      ]
-    },
-    {
-      "name": "alert-radix-extended",
-      "type": "registry:component",
-      "dependencies": [
-        "@remixicon/react"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/alert-radix/extended.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/alert-radix"
-      ]
-    },
-    {
-      "name": "alert-radix-light",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/alert-radix/light.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/alert-radix"
-      ]
-    },
-    {
-      "name": "alert-radix-mono",
-      "type": "registry:component",
-      "dependencies": [
-        "@remixicon/react"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/alert-radix/mono.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/alert-radix",
-        "@toui/button-radix"
-      ]
-    },
-    {
-      "name": "alert-radix-outline",
-      "type": "registry:component",
-      "dependencies": [
-        "@remixicon/react"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/alert-radix/outline.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/alert-radix"
-      ]
-    },
-    {
-      "name": "alert-radix-size",
-      "type": "registry:component",
-      "dependencies": [
-        "@remixicon/react"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/alert-radix/size.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/alert-radix"
-      ]
-    },
-    {
-      "name": "alert-radix-solid",
-      "type": "registry:component",
-      "dependencies": [
-        "@remixicon/react"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/alert-radix/solid.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/alert-radix",
-        "@toui/button-radix"
+        "@toui/button-base"
       ]
     },
     {
@@ -1904,20 +1648,6 @@
       "files": [
         {
           "path": "registry/default/components/aspect-ratio/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/aspect-ratio-radix"
-      ]
-    },
-    {
-      "name": "aspect-ratio-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/aspect-ratio-radix/default.tsx",
           "type": "registry:component"
         }
       ],
@@ -2005,7 +1735,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix",
+        "@toui/alert-base",
         "@toui/autocomplete-base",
         "@toui/form-base",
         "@toui/button-base"
@@ -2045,125 +1775,6 @@
       ]
     },
     {
-      "name": "autocomplete-radix-async-search",
-      "type": "registry:component",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/autocomplete-radix/async-search.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/avatar-base",
-        "@toui/autocomplete-base",
-        "@toui/label-radix"
-      ]
-    },
-    {
-      "name": "autocomplete-radix-auto-highlight",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/autocomplete-radix/auto-highlight.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/autocomplete-base",
-        "@toui/label-radix"
-      ]
-    },
-    {
-      "name": "autocomplete-radix-clear-button",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/autocomplete-radix/clear-button.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/autocomplete-base",
-        "@toui/label-base"
-      ]
-    },
-    {
-      "name": "autocomplete-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/autocomplete-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/autocomplete-base",
-        "@toui/label-radix"
-      ]
-    },
-    {
-      "name": "autocomplete-radix-form",
-      "type": "registry:component",
-      "dependencies": [
-        "@hookform/resolvers",
-        "@remixicon/react",
-        "react-hook-form",
-        "sonner",
-        "zod"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/autocomplete-radix/form.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/alert-radix",
-        "@toui/autocomplete-base",
-        "@toui/form-base",
-        "@toui/button-base"
-      ]
-    },
-    {
-      "name": "autocomplete-radix-grouped",
-      "type": "registry:component",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/autocomplete-radix/grouped.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/avatar-base",
-        "@toui/autocomplete-base",
-        "@toui/label-radix"
-      ]
-    },
-    {
-      "name": "autocomplete-radix-size",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/autocomplete-radix/size.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/autocomplete-base",
-        "@toui/label-radix"
-      ]
-    },
-    {
       "name": "avatar-base-badge",
       "type": "registry:component",
       "dependencies": [],
@@ -2175,7 +1786,7 @@
       ],
       "registryDependencies": [
         "@toui/avatar-base",
-        "@toui/badge-radix"
+        "@toui/badge-base"
       ]
     },
     {
@@ -2218,7 +1829,7 @@
       ],
       "registryDependencies": [
         "@toui/avatar-base",
-        "@toui/button-radix"
+        "@toui/button-base"
       ]
     },
     {
@@ -2288,7 +1899,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
+        "@toui/avatar-base",
         "@toui/avatar-group"
       ]
     },
@@ -2303,135 +1914,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
+        "@toui/avatar-base",
         "@toui/avatar-group"
-      ]
-    },
-    {
-      "name": "avatar-radix-badge",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/avatar-radix/badge.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/badge-radix"
-      ]
-    },
-    {
-      "name": "avatar-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/avatar-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/avatar-radix"
-      ]
-    },
-    {
-      "name": "avatar-radix-fallback",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/avatar-radix/fallback.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/avatar-radix"
-      ]
-    },
-    {
-      "name": "avatar-radix-group",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/avatar-radix/group.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/avatar-radix"
-      ]
-    },
-    {
-      "name": "avatar-radix-indicator",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/avatar-radix/indicator.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/avatar-radix"
-      ]
-    },
-    {
-      "name": "avatar-radix-shape",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/avatar-radix/shape.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/avatar-radix"
-      ]
-    },
-    {
-      "name": "avatar-radix-size",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/avatar-radix/size.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/avatar-radix"
-      ]
-    },
-    {
-      "name": "avatar-radix-status",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/avatar-radix/status.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/avatar-radix"
-      ]
-    },
-    {
-      "name": "avatar-radix-users",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/avatar-radix/users.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/avatar-radix"
       ]
     },
     {
@@ -2445,7 +1929,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix"
+        "@toui/badge-base"
       ]
     },
     {
@@ -2501,7 +1985,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix"
+        "@toui/badge-base"
       ]
     },
     {
@@ -2631,202 +2115,6 @@
       ]
     },
     {
-      "name": "badge-radix-as-child",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/badge-radix/as-child.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/badge-radix"
-      ]
-    },
-    {
-      "name": "badge-radix-circle",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/badge-radix/circle.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/badge-radix"
-      ]
-    },
-    {
-      "name": "badge-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/badge-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/badge-radix"
-      ]
-    },
-    {
-      "name": "badge-radix-disabled",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/badge-radix/disabled.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/badge-radix"
-      ]
-    },
-    {
-      "name": "badge-radix-ghost",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/badge-radix/ghost.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/badge-radix"
-      ]
-    },
-    {
-      "name": "badge-radix-light",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/badge-radix/light.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/badge-radix"
-      ]
-    },
-    {
-      "name": "badge-radix-outline",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/badge-radix/outline.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/badge-radix"
-      ]
-    },
-    {
-      "name": "badge-radix-remove-button",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/badge-radix/remove-button.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/badge-radix"
-      ]
-    },
-    {
-      "name": "badge-radix-shapes",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/badge-radix/shapes.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/badge-radix"
-      ]
-    },
-    {
-      "name": "badge-radix-size",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/badge-radix/size.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/badge-radix"
-      ]
-    },
-    {
-      "name": "badge-radix-square",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/badge-radix/square.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/badge-radix"
-      ]
-    },
-    {
-      "name": "badge-radix-themes",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/badge-radix/themes.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/badge-radix"
-      ]
-    },
-    {
-      "name": "badge-radix-with-dot",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/badge-radix/with-dot.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/badge-radix"
-      ]
-    },
-    {
-      "name": "badge-radix-with-icon",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/badge-radix/with-icon.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/badge-radix"
-      ]
-    },
-    {
       "name": "breadcrumb-base-card",
       "type": "registry:component",
       "dependencies": [],
@@ -2867,7 +2155,7 @@
       ],
       "registryDependencies": [
         "@toui/breadcrumb-base",
-        "@toui/button-radix",
+        "@toui/button-base",
         "@toui/dropdown-menu"
       ]
     },
@@ -2900,79 +2188,6 @@
       ]
     },
     {
-      "name": "breadcrumb-radix-card",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/breadcrumb-radix/card.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/breadcrumb-radix",
-        "@toui/card-radix"
-      ]
-    },
-    {
-      "name": "breadcrumb-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/breadcrumb-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/breadcrumb-radix"
-      ]
-    },
-    {
-      "name": "breadcrumb-radix-dropdown",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/breadcrumb-radix/dropdown.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/breadcrumb-radix",
-        "@toui/button-radix",
-        "@toui/dropdown-menu"
-      ]
-    },
-    {
-      "name": "breadcrumb-radix-icon",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/breadcrumb-radix/icon.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/breadcrumb-radix"
-      ]
-    },
-    {
-      "name": "breadcrumb-radix-separator",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/breadcrumb-radix/separator.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/breadcrumb-radix"
-      ]
-    },
-    {
       "name": "button-base-as-input",
       "type": "registry:component",
       "dependencies": [
@@ -2987,7 +2202,7 @@
       "registryDependencies": [
         "@toui/button-base",
         "@toui/calendar",
-        "@toui/popover-radix"
+        "@toui/popover-base"
       ]
     },
     {
@@ -3226,8 +2441,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/button-group-radix"
+        "@toui/button-base",
+        "@toui/button-group-base"
       ]
     },
     {
@@ -3241,8 +2456,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/button-group-radix"
+        "@toui/button-base",
+        "@toui/button-group-base"
       ]
     },
     {
@@ -3256,8 +2471,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/button-group-radix"
+        "@toui/button-base",
+        "@toui/button-group-base"
       ]
     },
     {
@@ -3271,8 +2486,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/button-group-radix"
+        "@toui/button-base",
+        "@toui/button-group-base"
       ]
     },
     {
@@ -3286,252 +2501,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/button-group-radix"
-      ]
-    },
-    {
-      "name": "button-group-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/button-group-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/button-group-radix"
-      ]
-    },
-    {
-      "name": "button-radix-as-input",
-      "type": "registry:component",
-      "dependencies": [
-        "date-fns"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/button-radix/as-input.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/calendar",
-        "@toui/popover"
-      ]
-    },
-    {
-      "name": "button-radix-badge",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/button-radix/badge.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/button-radix"
-      ]
-    },
-    {
-      "name": "button-radix-dashed",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/button-radix/dashed.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix"
-      ]
-    },
-    {
-      "name": "button-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/button-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix"
-      ]
-    },
-    {
-      "name": "button-radix-destructive",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/button-radix/destructive.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix"
-      ]
-    },
-    {
-      "name": "button-radix-disabled",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/button-radix/disabled.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix"
-      ]
-    },
-    {
-      "name": "button-radix-full-width",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/button-radix/full-width.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix"
-      ]
-    },
-    {
-      "name": "button-radix-ghost",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/button-radix/ghost.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix"
-      ]
-    },
-    {
-      "name": "button-radix-icon",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/button-radix/icon.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix"
-      ]
-    },
-    {
-      "name": "button-radix-link",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/button-radix/link.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix"
-      ]
-    },
-    {
-      "name": "button-radix-loading",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/button-radix/loading.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix"
-      ]
-    },
-    {
-      "name": "button-radix-outline",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/button-radix/outline.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix"
-      ]
-    },
-    {
-      "name": "button-radix-radius-full",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/button-radix/radius-full.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix"
-      ]
-    },
-    {
-      "name": "button-radix-secondary",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/button-radix/secondary.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix"
-      ]
-    },
-    {
-      "name": "button-radix-size",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/button-radix/size.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix"
-      ]
-    },
-    {
-      "name": "button-radix-with-icon",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/button-radix/with-icon.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix"
+        "@toui/button-base",
+        "@toui/button-group-base"
       ]
     },
     {
@@ -3628,40 +2599,6 @@
       ]
     },
     {
-      "name": "card-radix-accent",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/card-radix/accent.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/badge-radix",
-        "@toui/button-radix",
-        "@toui/card-radix"
-      ]
-    },
-    {
-      "name": "card-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/card-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/badge-radix",
-        "@toui/button-radix",
-        "@toui/card-radix"
-      ]
-    },
-    {
       "name": "carousel-base-default",
       "type": "registry:component",
       "dependencies": [],
@@ -3672,7 +2609,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix",
+        "@toui/card-base",
         "@toui/carousel-base"
       ]
     },
@@ -3687,7 +2624,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix",
+        "@toui/card-base",
         "@toui/carousel-base"
       ]
     },
@@ -3702,7 +2639,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix",
+        "@toui/card-base",
         "@toui/carousel-base"
       ]
     },
@@ -3717,67 +2654,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix",
-        "@toui/carousel-base"
-      ]
-    },
-    {
-      "name": "carousel-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/carousel-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/card-radix",
-        "@toui/carousel-radix"
-      ]
-    },
-    {
-      "name": "carousel-radix-orientation",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/carousel-radix/orientation.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/card-radix",
-        "@toui/carousel-base"
-      ]
-    },
-    {
-      "name": "carousel-radix-sizes",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/carousel-radix/sizes.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/card-radix",
-        "@toui/carousel-base"
-      ]
-    },
-    {
-      "name": "carousel-radix-spacing",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/carousel-radix/spacing.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/card-radix",
+        "@toui/card-base",
         "@toui/carousel-base"
       ]
     },
@@ -3794,7 +2671,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix",
+        "@toui/card-base",
         "@toui/chart"
       ]
     },
@@ -3875,7 +2752,7 @@
       ],
       "registryDependencies": [
         "@toui/checkbox-base",
-        "@toui/label-radix"
+        "@toui/label-base"
       ]
     },
     {
@@ -3891,104 +2768,6 @@
       "registryDependencies": [
         "@toui/checkbox-base",
         "@toui/label-base"
-      ]
-    },
-    {
-      "name": "checkbox-radix-checked",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/checkbox-radix/checked.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/checkbox-radix",
-        "@toui/label-radix"
-      ]
-    },
-    {
-      "name": "checkbox-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/checkbox-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/checkbox-radix",
-        "@toui/label-radix"
-      ]
-    },
-    {
-      "name": "checkbox-radix-disabled",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/checkbox-radix/disabled.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/checkbox-radix",
-        "@toui/label-radix"
-      ]
-    },
-    {
-      "name": "checkbox-radix-form",
-      "type": "registry:component",
-      "dependencies": [
-        "@hookform/resolvers",
-        "@remixicon/react",
-        "react-hook-form",
-        "sonner",
-        "zod"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/checkbox-radix/form.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/alert-radix",
-        "@toui/button-radix",
-        "@toui/checkbox-radix",
-        "@toui/form"
-      ]
-    },
-    {
-      "name": "checkbox-radix-indeterminate",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/checkbox-radix/indeterminate.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/checkbox-radix",
-        "@toui/label-radix"
-      ]
-    },
-    {
-      "name": "checkbox-radix-size",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/checkbox-radix/size.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/checkbox-radix",
-        "@toui/label-radix"
       ]
     },
     {
@@ -4104,38 +2883,6 @@
       ]
     },
     {
-      "name": "collapsible-radix-card",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/collapsible-radix/card.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/button-radix",
-        "@toui/card-radix",
-        "@toui/collapsible-radix"
-      ]
-    },
-    {
-      "name": "collapsible-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/collapsible-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/collapsible-radix"
-      ]
-    },
-    {
       "name": "combobox-base-default",
       "type": "registry:component",
       "dependencies": [],
@@ -4197,319 +2944,6 @@
       ]
     },
     {
-      "name": "combobox-radix-add-option",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/combobox-radix/add-option.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/command-radix",
-        "@toui/popover",
-        "@toui/scroll-area"
-      ]
-    },
-    {
-      "name": "combobox-radix-badge",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/combobox-radix/badge.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/button-radix",
-        "@toui/command-radix",
-        "@toui/popover",
-        "@toui/scroll-area"
-      ]
-    },
-    {
-      "name": "combobox-radix-country",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/combobox-radix/country.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/command-radix",
-        "@toui/popover",
-        "@toui/scroll-area"
-      ]
-    },
-    {
-      "name": "combobox-radix-custom-indicator",
-      "type": "registry:component",
-      "dependencies": [
-        "@remixicon/react"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/combobox-radix/custom-indicator.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/command-radix",
-        "@toui/popover"
-      ]
-    },
-    {
-      "name": "combobox-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/combobox-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/combobox-radix"
-      ]
-    },
-    {
-      "name": "combobox-radix-disabled-option",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/combobox-radix/disabled-option.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/command-radix",
-        "@toui/popover"
-      ]
-    },
-    {
-      "name": "combobox-radix-form",
-      "type": "registry:component",
-      "dependencies": [
-        "@hookform/resolvers",
-        "@remixicon/react",
-        "react-hook-form",
-        "sonner",
-        "zod"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/combobox-radix/form.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/alert-radix",
-        "@toui/button-radix",
-        "@toui/command-radix",
-        "@toui/form",
-        "@toui/popover"
-      ]
-    },
-    {
-      "name": "combobox-radix-group",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/combobox-radix/group.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/command-radix",
-        "@toui/popover",
-        "@toui/scroll-area"
-      ]
-    },
-    {
-      "name": "combobox-radix-icon",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/combobox-radix/icon.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/command-radix",
-        "@toui/popover",
-        "@toui/scroll-area"
-      ]
-    },
-    {
-      "name": "combobox-radix-indicator-position",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/combobox-radix/indicator-position.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/command-radix",
-        "@toui/popover"
-      ]
-    },
-    {
-      "name": "combobox-radix-multiple-count-label",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/combobox-radix/multiple-count-label.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/button-radix",
-        "@toui/command-radix",
-        "@toui/popover"
-      ]
-    },
-    {
-      "name": "combobox-radix-multiple-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/combobox-radix/multiple-default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/button-radix",
-        "@toui/command-radix",
-        "@toui/popover"
-      ]
-    },
-    {
-      "name": "combobox-radix-multiple-expandable",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/combobox-radix/multiple-expandable.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/button-radix",
-        "@toui/command-radix",
-        "@toui/popover"
-      ]
-    },
-    {
-      "name": "combobox-radix-multiple-user",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/combobox-radix/multiple-user.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/badge-radix",
-        "@toui/button-radix",
-        "@toui/command-radix",
-        "@toui/popover",
-        "@toui/scroll-area"
-      ]
-    },
-    {
-      "name": "combobox-radix-phone-number",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/combobox-radix/phone-number.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/command-radix",
-        "@toui/input-radix",
-        "@toui/popover",
-        "@toui/scroll-area"
-      ]
-    },
-    {
-      "name": "combobox-radix-status",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/combobox-radix/status.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/command-radix",
-        "@toui/popover"
-      ]
-    },
-    {
-      "name": "combobox-radix-timezone",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/combobox-radix/timezone.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/command-radix",
-        "@toui/popover",
-        "@toui/scroll-area"
-      ]
-    },
-    {
-      "name": "combobox-radix-user",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/combobox-radix/user.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/button-radix",
-        "@toui/command-radix",
-        "@toui/popover",
-        "@toui/scroll-area"
-      ]
-    },
-    {
       "name": "command-base-default",
       "type": "registry:component",
       "dependencies": [],
@@ -4538,34 +2972,6 @@
       ]
     },
     {
-      "name": "command-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/command-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/command-radix"
-      ]
-    },
-    {
-      "name": "command-radix-dialog",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/command-radix/dialog.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/command-radix"
-      ]
-    },
-    {
       "name": "container-base-container",
       "type": "registry:component",
       "dependencies": [],
@@ -4589,20 +2995,6 @@
       ],
       "registryDependencies": [
         "@toui/context-menu-base"
-      ]
-    },
-    {
-      "name": "context-menu-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/context-menu-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/context-menu-radix"
       ]
     },
     {
@@ -4688,7 +3080,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
+        "@toui/avatar-base",
         "@toui/data-grid",
         "@toui/data-grid-pagination",
         "@toui/data-grid-table",
@@ -4708,10 +3100,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/badge-radix",
-        "@toui/button-radix",
-        "@toui/card-radix",
+        "@toui/avatar-base",
+        "@toui/badge-base",
+        "@toui/button-base",
+        "@toui/card-base",
         "@toui/data-grid",
         "@toui/data-grid-column-header",
         "@toui/data-grid-pagination",
@@ -4732,7 +3124,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
+        "@toui/avatar-base",
         "@toui/data-grid",
         "@toui/data-grid-pagination",
         "@toui/data-grid-table",
@@ -4752,8 +3144,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/badge-radix",
+        "@toui/avatar-base",
+        "@toui/badge-base",
         "@toui/data-grid",
         "@toui/data-grid-column-header",
         "@toui/data-grid-pagination",
@@ -4774,7 +3166,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
+        "@toui/avatar-base",
         "@toui/data-grid",
         "@toui/data-grid-column-header",
         "@toui/data-grid-pagination",
@@ -4795,10 +3187,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/badge-radix",
-        "@toui/button-radix",
-        "@toui/card-radix",
+        "@toui/avatar-base",
+        "@toui/badge-base",
+        "@toui/button-base",
+        "@toui/card-base",
         "@toui/data-grid",
         "@toui/data-grid-column-header",
         "@toui/data-grid-column-visibility",
@@ -4823,19 +3215,19 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix",
-        "@toui/avatar-radix",
-        "@toui/badge-radix",
-        "@toui/button-radix",
-        "@toui/card-radix",
-        "@toui/checkbox-radix",
+        "@toui/alert-base",
+        "@toui/avatar-base",
+        "@toui/badge-base",
+        "@toui/button-base",
+        "@toui/card-base",
+        "@toui/checkbox-base",
         "@toui/data-grid",
         "@toui/data-grid-column-header",
         "@toui/data-grid-pagination",
         "@toui/data-grid-table",
         "@toui/dropdown-menu",
-        "@toui/input-radix",
-        "@toui/label-radix",
+        "@toui/input-base",
+        "@toui/label-base",
         "@toui/popover",
         "@toui/scroll-area"
       ]
@@ -4872,7 +3264,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
+        "@toui/avatar-base",
         "@toui/data-grid",
         "@toui/data-grid-pagination",
         "@toui/data-grid-table",
@@ -4894,8 +3286,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/badge-radix",
+        "@toui/avatar-base",
+        "@toui/badge-base",
         "@toui/data-grid",
         "@toui/data-grid-pagination",
         "@toui/data-grid-table-dnd",
@@ -4917,7 +3309,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
+        "@toui/avatar-base",
         "@toui/data-grid",
         "@toui/data-grid-table-dnd-rows",
         "@toui/scroll-area"
@@ -4936,9 +3328,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/badge-radix",
-        "@toui/button-radix",
+        "@toui/avatar-base",
+        "@toui/badge-base",
+        "@toui/button-base",
         "@toui/data-grid",
         "@toui/data-grid-pagination",
         "@toui/data-grid-table",
@@ -4958,8 +3350,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/badge-radix",
+        "@toui/avatar-base",
+        "@toui/badge-base",
         "@toui/data-grid",
         "@toui/data-grid-pagination",
         "@toui/data-grid-table",
@@ -4979,8 +3371,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/badge-radix",
+        "@toui/avatar-base",
+        "@toui/badge-base",
         "@toui/data-grid",
         "@toui/data-grid-column-header",
         "@toui/data-grid-pagination",
@@ -5001,8 +3393,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/badge-radix",
+        "@toui/avatar-base",
+        "@toui/badge-base",
         "@toui/data-grid",
         "@toui/data-grid-column-header",
         "@toui/data-grid-pagination",
@@ -5023,8 +3415,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/badge-radix",
+        "@toui/avatar-base",
+        "@toui/badge-base",
         "@toui/data-grid",
         "@toui/data-grid-column-header",
         "@toui/data-grid-pagination",
@@ -5045,7 +3437,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
+        "@toui/avatar-base",
         "@toui/data-grid",
         "@toui/data-grid-pagination",
         "@toui/data-grid-table",
@@ -5065,10 +3457,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/badge-radix",
-        "@toui/button-radix",
-        "@toui/card-radix",
+        "@toui/avatar-base",
+        "@toui/badge-base",
+        "@toui/button-base",
+        "@toui/card-base",
         "@toui/data-grid",
         "@toui/data-grid-column-header",
         "@toui/data-grid-pagination",
@@ -5090,7 +3482,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
+        "@toui/avatar-base",
         "@toui/data-grid",
         "@toui/data-grid-column-header",
         "@toui/data-grid-pagination",
@@ -5111,8 +3503,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/badge-radix",
+        "@toui/avatar-base",
+        "@toui/badge-base",
         "@toui/data-grid",
         "@toui/data-grid-pagination",
         "@toui/data-grid-table",
@@ -5132,7 +3524,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
+        "@toui/avatar-base",
         "@toui/data-grid",
         "@toui/data-grid-pagination",
         "@toui/data-grid-table",
@@ -5152,9 +3544,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/badge-radix",
-        "@toui/button-radix",
+        "@toui/avatar-base",
+        "@toui/badge-base",
+        "@toui/button-base",
         "@toui/data-grid",
         "@toui/data-grid-column-header",
         "@toui/data-grid-pagination",
@@ -5176,7 +3568,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
+        "@toui/button-base",
         "@toui/calendar",
         "@toui/popover",
         "@toui/scroll-area"
@@ -5195,7 +3587,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
+        "@toui/button-base",
         "@toui/calendar",
         "@toui/popover"
       ]
@@ -5218,8 +3610,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix",
-        "@toui/button-radix",
+        "@toui/alert-base",
+        "@toui/button-base",
         "@toui/calendar",
         "@toui/form",
         "@toui/popover"
@@ -5239,7 +3631,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
+        "@toui/button-base",
         "@toui/calendar",
         "@toui/popover"
       ]
@@ -5258,7 +3650,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
+        "@toui/button-base",
         "@toui/calendar",
         "@toui/popover"
       ]
@@ -5280,7 +3672,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix",
+        "@toui/alert-base",
         "@toui/dialog-base",
         "@toui/form-base",
         "@toui/button-base",
@@ -5320,7 +3712,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix",
+        "@toui/alert-base",
         "@toui/dialog-base",
         "@toui/form-base",
         "@toui/button-base",
@@ -5340,93 +3732,7 @@
       "registryDependencies": [
         "@toui/dialog-base",
         "@toui/scroll-area-base",
-        "@toui/button-radix"
-      ]
-    },
-    {
-      "name": "dialog-radix-default",
-      "type": "registry:component",
-      "dependencies": [
-        "@hookform/resolvers",
-        "@radix-ui/react-direction",
-        "@remixicon/react",
-        "react-hook-form",
-        "sonner",
-        "zod"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/dialog-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/alert-radix",
-        "@toui/button-radix",
-        "@toui/dialog-radix",
-        "@toui/form",
-        "@toui/textarea-radix"
-      ]
-    },
-    {
-      "name": "dialog-radix-fullscreen",
-      "type": "registry:component",
-      "dependencies": [
-        "@radix-ui/react-direction"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/dialog-radix/fullscreen.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/dialog-radix",
-        "@toui/scroll-area"
-      ]
-    },
-    {
-      "name": "dialog-radix-no-overlay",
-      "type": "registry:component",
-      "dependencies": [
-        "@hookform/resolvers",
-        "@radix-ui/react-direction",
-        "@remixicon/react",
-        "react-hook-form",
-        "sonner",
-        "zod"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/dialog-radix/no-overlay.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/alert-radix",
-        "@toui/button-radix",
-        "@toui/dialog-radix",
-        "@toui/form",
-        "@toui/textarea-radix"
-      ]
-    },
-    {
-      "name": "dialog-radix-scrollable",
-      "type": "registry:component",
-      "dependencies": [
-        "@radix-ui/react-direction"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/dialog-radix/scrollable.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/dialog-radix",
-        "@toui/scroll-area"
+        "@toui/button-base"
       ]
     },
     {
@@ -5442,7 +3748,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
+        "@toui/button-base",
         "@toui/drawer"
       ]
     },
@@ -5459,7 +3765,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
+        "@toui/button-base",
         "@toui/dropdown-menu"
       ]
     },
@@ -5474,8 +3780,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/button-radix",
+        "@toui/badge-base",
+        "@toui/button-base",
         "@toui/dropdown-menu"
       ]
     },
@@ -5490,7 +3796,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
+        "@toui/button-base",
         "@toui/dropdown-menu"
       ]
     },
@@ -5505,31 +3811,12 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/checkbox-radix",
-        "@toui/field-radix",
+        "@toui/button-base",
+        "@toui/checkbox-base",
+        "@toui/field-base",
         "@toui/select-base",
         "@toui/textarea-base",
         "@toui/input-base"
-      ]
-    },
-    {
-      "name": "field-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/field-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/checkbox-radix",
-        "@toui/field-radix",
-        "@toui/select-radix",
-        "@toui/textarea-radix",
-        "@toui/input-radix"
       ]
     },
     {
@@ -5543,8 +3830,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix",
-        "@toui/button-radix"
+        "@toui/alert-base",
+        "@toui/button-base"
       ]
     },
     {
@@ -5558,9 +3845,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix",
-        "@toui/button-radix",
-        "@toui/tooltip-radix"
+        "@toui/alert-base",
+        "@toui/button-base",
+        "@toui/tooltip-base"
       ]
     },
     {
@@ -5574,8 +3861,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix",
-        "@toui/button-radix"
+        "@toui/alert-base",
+        "@toui/button-base"
       ]
     },
     {
@@ -5589,8 +3876,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix",
-        "@toui/button-radix"
+        "@toui/alert-base",
+        "@toui/button-base"
       ]
     },
     {
@@ -5604,7 +3891,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix"
+        "@toui/button-base"
       ]
     },
     {
@@ -5618,8 +3905,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix",
-        "@toui/button-radix"
+        "@toui/alert-base",
+        "@toui/button-base"
       ]
     },
     {
@@ -5633,8 +3920,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix",
-        "@toui/button-radix"
+        "@toui/alert-base",
+        "@toui/button-base"
       ]
     },
     {
@@ -5648,10 +3935,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix",
-        "@toui/button-radix",
-        "@toui/card-radix",
-        "@toui/progress-radix"
+        "@toui/alert-base",
+        "@toui/button-base",
+        "@toui/card-base",
+        "@toui/progress-base"
       ]
     },
     {
@@ -5665,10 +3952,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix",
-        "@toui/badge-radix",
-        "@toui/button-radix",
-        "@toui/progress-radix"
+        "@toui/alert-base",
+        "@toui/badge-base",
+        "@toui/button-base",
+        "@toui/progress-base"
       ]
     },
     {
@@ -5684,10 +3971,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix",
-        "@toui/button-radix",
-        "@toui/card-radix",
-        "@toui/progress-radix",
+        "@toui/alert-base",
+        "@toui/button-base",
+        "@toui/card-base",
+        "@toui/progress-base",
         "@toui/sortable"
       ]
     },
@@ -5702,9 +3989,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix",
-        "@toui/badge-radix",
-        "@toui/button-radix",
+        "@toui/alert-base",
+        "@toui/badge-base",
+        "@toui/button-base",
         "@toui/table"
       ]
     },
@@ -5719,8 +4006,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/button-radix",
+        "@toui/avatar-base",
+        "@toui/button-base",
         "@toui/filters"
       ]
     },
@@ -5737,10 +4024,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix",
-        "@toui/avatar-radix",
-        "@toui/badge-radix",
-        "@toui/button-radix",
+        "@toui/alert-base",
+        "@toui/avatar-base",
+        "@toui/badge-base",
+        "@toui/button-base",
         "@toui/data-grid",
         "@toui/data-grid-column-header",
         "@toui/data-grid-pagination",
@@ -5764,9 +4051,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
+        "@toui/button-base",
         "@toui/calendar",
-        "@toui/command-radix",
+        "@toui/command-base",
         "@toui/filters",
         "@toui/popover",
         "@toui/scroll-area",
@@ -5786,9 +4073,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/badge-radix",
-        "@toui/button-radix",
+        "@toui/avatar-base",
+        "@toui/badge-base",
+        "@toui/button-base",
         "@toui/data-grid",
         "@toui/data-grid-column-header",
         "@toui/data-grid-pagination",
@@ -5808,8 +4095,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/button-radix",
+        "@toui/avatar-base",
+        "@toui/button-base",
         "@toui/filters"
       ]
     },
@@ -5824,7 +4111,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
+        "@toui/button-base",
         "@toui/filters"
       ]
     },
@@ -5853,7 +4140,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
+        "@toui/button-base",
         "@toui/dropdown-menu",
         "@toui/filters"
       ]
@@ -5872,9 +4159,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/badge-radix",
-        "@toui/button-radix",
+        "@toui/avatar-base",
+        "@toui/badge-base",
+        "@toui/button-base",
         "@toui/data-grid",
         "@toui/data-grid-column-header",
         "@toui/data-grid-pagination",
@@ -5894,8 +4181,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/button-radix",
+        "@toui/avatar-base",
+        "@toui/button-base",
         "@toui/filters"
       ]
     },
@@ -5910,7 +4197,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
+        "@toui/button-base",
         "@toui/filters"
       ]
     },
@@ -5925,8 +4212,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/button-radix",
+        "@toui/avatar-base",
+        "@toui/button-base",
         "@toui/filters"
       ]
     },
@@ -5941,29 +4228,6 @@
         }
       ],
       "registryDependencies": []
-    },
-    {
-      "name": "form-radix-default",
-      "type": "registry:component",
-      "dependencies": [
-        "@hookform/resolvers",
-        "@remixicon/react",
-        "react-hook-form",
-        "sonner",
-        "zod"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/form-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/alert-radix",
-        "@toui/button-radix",
-        "@toui/form",
-        "@toui/input-radix"
-      ]
     },
     {
       "name": "github-button-base-default",
@@ -6074,7 +4338,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
+        "@toui/button-base",
         "@toui/grid-background"
       ]
     },
@@ -6117,25 +4381,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
+        "@toui/avatar-base",
         "@toui/button-base",
-        "@toui/hover-card-radix"
-      ]
-    },
-    {
-      "name": "hover-card-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/hover-card-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/button-radix",
-        "@toui/hover-card-radix"
+        "@toui/hover-card-base"
       ]
     },
     {
@@ -6208,7 +4456,7 @@
       "registryDependencies": [
         "@toui/input-base",
         "@toui/button-base",
-        "@toui/tooltip-radix"
+        "@toui/tooltip-base"
       ]
     },
     {
@@ -6372,7 +4620,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/field-radix",
+        "@toui/field-base",
         "@toui/input-group-base"
       ]
     },
@@ -6527,384 +4775,6 @@
       ]
     },
     {
-      "name": "input-group-radix-block-end",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/input-group-radix/block-end.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/field-radix",
-        "@toui/input-group-base"
-      ]
-    },
-    {
-      "name": "input-group-radix-block-start",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/input-group-radix/block-start.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/field-base",
-        "@toui/input-group-base"
-      ]
-    },
-    {
-      "name": "input-group-radix-button",
-      "type": "registry:component",
-      "dependencies": [
-        "@tabler/icons-react"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/input-group-radix/button.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/input-group-radix",
-        "@toui/popover"
-      ]
-    },
-    {
-      "name": "input-group-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/input-group-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/input-group-radix"
-      ]
-    },
-    {
-      "name": "input-group-radix-dropdown",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/input-group-radix/dropdown.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/dropdown-menu",
-        "@toui/input-group-radix"
-      ]
-    },
-    {
-      "name": "input-group-radix-icon",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/input-group-radix/icon.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/input-group-radix"
-      ]
-    },
-    {
-      "name": "input-group-radix-inline-end",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/input-group-radix/inline-end.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/field-radix",
-        "@toui/input-group-base"
-      ]
-    },
-    {
-      "name": "input-group-radix-inline-start",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/input-group-radix/inline-start.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/field-radix",
-        "@toui/input-group-radix"
-      ]
-    },
-    {
-      "name": "input-group-radix-kdb",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/input-group-radix/kdb.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/input-group-radix",
-        "@toui/kbd"
-      ]
-    },
-    {
-      "name": "input-group-radix-spinner",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/input-group-radix/spinner.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/input-group-radix",
-        "@toui/spinner"
-      ]
-    },
-    {
-      "name": "input-group-radix-text",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/input-group-radix/text.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/input-group-radix"
-      ]
-    },
-    {
-      "name": "input-group-radix-textarea",
-      "type": "registry:component",
-      "dependencies": [
-        "@tabler/icons-react"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/input-group-radix/textarea.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/input-group-radix"
-      ]
-    },
-    {
-      "name": "input-radix-addon",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/input-radix/addon.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/input-radix"
-      ]
-    },
-    {
-      "name": "input-radix-clear-button",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/input-radix/clear-button.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/input-radix"
-      ]
-    },
-    {
-      "name": "input-radix-copy-to-clipboard",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/input-radix/copy-to-clipboard.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/input-radix",
-        "@toui/tooltip-radix"
-      ]
-    },
-    {
-      "name": "input-radix-date-time",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/input-radix/date-time.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/datefield",
-        "@toui/input-radix"
-      ]
-    },
-    {
-      "name": "input-radix-date",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/input-radix/date.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/datefield",
-        "@toui/input-radix"
-      ]
-    },
-    {
-      "name": "input-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/input-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/input-radix"
-      ]
-    },
-    {
-      "name": "input-radix-disabled",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/input-radix/disabled.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/input-radix"
-      ]
-    },
-    {
-      "name": "input-radix-file",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/input-radix/file.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/input-radix"
-      ]
-    },
-    {
-      "name": "input-radix-form",
-      "type": "registry:component",
-      "dependencies": [
-        "@hookform/resolvers",
-        "@remixicon/react",
-        "react-hook-form",
-        "sonner",
-        "zod"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/input-radix/form.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/alert-radix",
-        "@toui/button-radix",
-        "@toui/form",
-        "@toui/input-radix"
-      ]
-    },
-    {
-      "name": "input-radix-icon",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/input-radix/icon.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/input-radix"
-      ]
-    },
-    {
-      "name": "input-radix-readonly",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/input-radix/readonly.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/input-radix"
-      ]
-    },
-    {
-      "name": "input-radix-size",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/input-radix/size.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/input-radix"
-      ]
-    },
-    {
-      "name": "input-radix-time",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/input-radix/time.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/datefield",
-        "@toui/input-radix"
-      ]
-    },
-    {
       "name": "item-base-default",
       "type": "registry:component",
       "dependencies": [],
@@ -6920,20 +4790,6 @@
       ]
     },
     {
-      "name": "item-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/item-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/item-radix"
-      ]
-    },
-    {
       "name": "kanban-base-default",
       "type": "registry:component",
       "dependencies": [],
@@ -6944,9 +4800,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/badge-radix",
-        "@toui/button-radix",
+        "@toui/avatar-base",
+        "@toui/badge-base",
+        "@toui/button-base",
         "@toui/kanban"
       ]
     },
@@ -6961,9 +4817,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/badge-radix",
-        "@toui/button-radix",
+        "@toui/avatar-base",
+        "@toui/badge-base",
+        "@toui/button-base",
         "@toui/kanban"
       ]
     },
@@ -6992,9 +4848,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
+        "@toui/button-base",
         "@toui/kbd",
-        "@toui/tooltip-radix"
+        "@toui/tooltip-base"
       ]
     },
     {
@@ -7013,21 +4869,6 @@
       ]
     },
     {
-      "name": "label-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/label-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/checkbox-radix",
-        "@toui/label-radix"
-      ]
-    },
-    {
       "name": "marquee-base-3d",
       "type": "registry:component",
       "dependencies": [],
@@ -7038,8 +4879,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/card-radix",
+        "@toui/avatar-base",
+        "@toui/card-base",
         "@toui/marquee"
       ]
     },
@@ -7054,8 +4895,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/card-radix",
+        "@toui/avatar-base",
+        "@toui/card-base",
         "@toui/marquee"
       ]
     },
@@ -7070,8 +4911,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/card-radix",
+        "@toui/avatar-base",
+        "@toui/card-base",
         "@toui/marquee"
       ]
     },
@@ -7086,8 +4927,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/card-radix",
+        "@toui/avatar-base",
+        "@toui/card-base",
         "@toui/marquee"
       ]
     },
@@ -7167,20 +5008,6 @@
       ]
     },
     {
-      "name": "menubar-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/menubar-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/menubar-radix"
-      ]
-    },
-    {
       "name": "meshball-base-default",
       "type": "registry:component",
       "dependencies": [],
@@ -7251,18 +5078,6 @@
       ]
     },
     {
-      "name": "navbar-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/navbar-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": []
-    },
-    {
       "name": "navigation-menu-base-default",
       "type": "registry:component",
       "dependencies": [],
@@ -7288,20 +5103,6 @@
       ],
       "registryDependencies": [
         "@toui/navigation-menu-base"
-      ]
-    },
-    {
-      "name": "navigation-menu-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/navigation-menu-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/navigation-menu-radix"
       ]
     },
     {
@@ -7343,8 +5144,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/card-radix",
+        "@toui/button-base",
+        "@toui/card-base",
         "@toui/pagination"
       ]
     },
@@ -7359,7 +5160,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
+        "@toui/button-base",
         "@toui/pagination"
       ]
     },
@@ -7374,7 +5175,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
+        "@toui/button-base",
         "@toui/pagination"
       ]
     },
@@ -7429,18 +5230,6 @@
       ]
     },
     {
-      "name": "phone-input-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/phone-input-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": []
-    },
-    {
       "name": "popover-base-default",
       "type": "registry:component",
       "dependencies": [],
@@ -7451,9 +5240,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix",
+        "@toui/badge-base",
         "@toui/popover-base",
-        "@toui/button-radix"
+        "@toui/button-base"
       ]
     },
     {
@@ -7468,7 +5257,7 @@
       ],
       "registryDependencies": [
         "@toui/popover-base",
-        "@toui/button-radix"
+        "@toui/button-base"
       ]
     },
     {
@@ -7482,25 +5271,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix",
+        "@toui/badge-base",
         "@toui/popover-base",
-        "@toui/button-radix"
-      ]
-    },
-    {
-      "name": "popover-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/popover-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/button-radix",
-        "@toui/popover-radix"
+        "@toui/button-base"
       ]
     },
     {
@@ -7514,7 +5287,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
+        "@toui/avatar-base",
         "@toui/preview-card-base"
       ]
     },
@@ -7604,77 +5377,6 @@
       ]
     },
     {
-      "name": "progress-radix-circle",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/progress-radix/circle.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/progress-radix",
-        "@toui/slider-radix"
-      ]
-    },
-    {
-      "name": "progress-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/progress-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/progress-radix"
-      ]
-    },
-    {
-      "name": "progress-radix-radial",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/progress-radix/radial.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/progress-radix"
-      ]
-    },
-    {
-      "name": "progress-radix-spinner",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/progress-radix/spinner.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/progress-radix"
-      ]
-    },
-    {
-      "name": "progress-radix-status",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/progress-radix/status.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/progress-radix"
-      ]
-    },
-    {
       "name": "radio-group-base-checked",
       "type": "registry:component",
       "dependencies": [],
@@ -7755,74 +5457,6 @@
       ]
     },
     {
-      "name": "radio-group-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/radio-group-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/label-radix",
-        "@toui/radio-group-radix"
-      ]
-    },
-    {
-      "name": "radio-group-radix-disabled",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/radio-group-radix/disabled.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/label-radix",
-        "@toui/radio-group-radix"
-      ]
-    },
-    {
-      "name": "radio-group-radix-form",
-      "type": "registry:component",
-      "dependencies": [
-        "@hookform/resolvers",
-        "@remixicon/react",
-        "react-hook-form",
-        "sonner",
-        "zod"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/radio-group-radix/form.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/alert-radix",
-        "@toui/button-radix",
-        "@toui/form",
-        "@toui/radio-group-radix"
-      ]
-    },
-    {
-      "name": "radio-group-radix-size",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/radio-group-radix/size.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/label-radix",
-        "@toui/radio-group-radix"
-      ]
-    },
-    {
       "name": "rating-base-decimal",
       "type": "registry:component",
       "dependencies": [],
@@ -7863,7 +5497,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix",
+        "@toui/alert-base",
         "@toui/rating"
       ]
     },
@@ -7906,7 +5540,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix",
+        "@toui/card-base",
         "@toui/rating"
       ]
     },
@@ -7953,48 +5587,6 @@
       ]
     },
     {
-      "name": "resizable-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/resizable-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/resizeable-radix"
-      ]
-    },
-    {
-      "name": "resizable-radix-handle",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/resizable-radix/handle.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/resizeable-base"
-      ]
-    },
-    {
-      "name": "resizable-radix-horizontal",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/resizable-radix/horizontal.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/resizeable-base"
-      ]
-    },
-    {
       "name": "scroll-area-base-default",
       "type": "registry:component",
       "dependencies": [],
@@ -8009,25 +5601,7 @@
         "@toui/badge-base",
         "@toui/scroll-area-base",
         "@toui/button-base",
-        "@toui/card-radix"
-      ]
-    },
-    {
-      "name": "scroll-area-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/scroll-area-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/badge-radix",
-        "@toui/button-radix",
-        "@toui/card-radix",
-        "@toui/scroll-area-radix"
+        "@toui/card-base"
       ]
     },
     {
@@ -8041,7 +5615,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
+        "@toui/button-base",
         "@toui/scroll-area",
         "@toui/scrollspy"
       ]
@@ -8057,7 +5631,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
+        "@toui/button-base",
         "@toui/scroll-area",
         "@toui/scrollspy"
       ]
@@ -8073,7 +5647,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/avatar-radix",
+        "@toui/avatar-base",
         "@toui/select-base"
       ]
     },
@@ -8088,7 +5662,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix",
+        "@toui/badge-base",
         "@toui/select-base",
         "@toui/badge-variants"
       ]
@@ -8214,206 +5788,6 @@
       ]
     },
     {
-      "name": "select-radix-avatar",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/select-radix/avatar.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/avatar-radix",
-        "@toui/select-radix"
-      ]
-    },
-    {
-      "name": "select-radix-badge",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/select-radix/badge.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/select-radix"
-      ]
-    },
-    {
-      "name": "select-radix-country",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/select-radix/country.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/command-radix",
-        "@toui/popover",
-        "@toui/scroll-area"
-      ]
-    },
-    {
-      "name": "select-radix-custom-indicator",
-      "type": "registry:component",
-      "dependencies": [
-        "@remixicon/react"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/select-radix/custom-indicator.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/select-radix"
-      ]
-    },
-    {
-      "name": "select-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/select-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/select-radix"
-      ]
-    },
-    {
-      "name": "select-radix-disabled-option",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/select-radix/disabled-option.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/select-radix"
-      ]
-    },
-    {
-      "name": "select-radix-disabled",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/select-radix/disabled.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/select-radix"
-      ]
-    },
-    {
-      "name": "select-radix-form",
-      "type": "registry:component",
-      "dependencies": [
-        "@hookform/resolvers",
-        "@remixicon/react",
-        "react-hook-form",
-        "sonner",
-        "zod"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/select-radix/form.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/alert-radix",
-        "@toui/button-radix",
-        "@toui/form",
-        "@toui/select-radix"
-      ]
-    },
-    {
-      "name": "select-radix-group",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/select-radix/group.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/select-radix"
-      ]
-    },
-    {
-      "name": "select-radix-icon",
-      "type": "registry:component",
-      "dependencies": [
-        "@remixicon/react"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/select-radix/icon.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/select-radix"
-      ]
-    },
-    {
-      "name": "select-radix-indicator-position",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/select-radix/indicator-position.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/select-radix"
-      ]
-    },
-    {
-      "name": "select-radix-size",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/select-radix/size.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/select-radix"
-      ]
-    },
-    {
-      "name": "select-radix-status",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/select-radix/status.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/select-radix"
-      ]
-    },
-    {
       "name": "separator-base-default",
       "type": "registry:component",
       "dependencies": [],
@@ -8425,20 +5799,6 @@
       ],
       "registryDependencies": [
         "@toui/separator-base"
-      ]
-    },
-    {
-      "name": "separator-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/separator-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/separator-radix"
       ]
     },
     {
@@ -8472,7 +5832,7 @@
       "registryDependencies": [
         "@toui/scroll-area-base",
         "@toui/sheet-base",
-        "@toui/button-radix"
+        "@toui/button-base"
       ]
     },
     {
@@ -8491,64 +5851,6 @@
         "@toui/input-base",
         "@toui/label-base",
         "@toui/textarea-base"
-      ]
-    },
-    {
-      "name": "sheet-radix-default",
-      "type": "registry:component",
-      "dependencies": [
-        "@radix-ui/react-direction"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/sheet-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/input-radix",
-        "@toui/label-radix",
-        "@toui/sheet-radix",
-        "@toui/textarea-radix"
-      ]
-    },
-    {
-      "name": "sheet-radix-scrollable",
-      "type": "registry:component",
-      "dependencies": [
-        "@radix-ui/react-direction"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/sheet-radix/scrollable.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/scroll-area",
-        "@toui/sheet-radix"
-      ]
-    },
-    {
-      "name": "sheet-radix-side",
-      "type": "registry:component",
-      "dependencies": [
-        "@radix-ui/react-direction"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/sheet-radix/side.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/input-radix",
-        "@toui/label-radix",
-        "@toui/sheet-radix",
-        "@toui/textarea-radix"
       ]
     },
     {
@@ -8594,47 +5896,33 @@
       ]
     },
     {
-      "name": "sidebar-radix-default",
+      "name": "sidebar-base-sidebar-pattern01",
       "type": "registry:component",
       "dependencies": [],
       "files": [
         {
-          "path": "registry/default/components/sidebar-radix/default.tsx",
+          "path": "registry/default/components/sidebar/sidebar-pattern01.tsx",
           "type": "registry:component"
         }
       ],
       "registryDependencies": [
-        "@toui/sidebar-radix"
+        "@toui/sidebar-base",
+        "@toui/collapsible-base"
       ]
     },
     {
-      "name": "sidebar-radix-sidebar-pattern01",
+      "name": "sidebar-base-sidebar-pattern02",
       "type": "registry:component",
       "dependencies": [],
       "files": [
         {
-          "path": "registry/default/components/sidebar-radix/sidebar-pattern01.tsx",
+          "path": "registry/default/components/sidebar/sidebar-pattern02.tsx",
           "type": "registry:component"
         }
       ],
       "registryDependencies": [
-        "@toui/sidebar-radix",
-        "@toui/collapsible-radix"
-      ]
-    },
-    {
-      "name": "sidebar-radix-sidebar-pattern02",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/sidebar-radix/sidebar-pattern02.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/sidebar-radix",
-        "@toui/collapsible-radix"
+        "@toui/sidebar-base",
+        "@toui/collapsible-base"
       ]
     },
     {
@@ -8649,20 +5937,6 @@
       ],
       "registryDependencies": [
         "@toui/skeleton-base"
-      ]
-    },
-    {
-      "name": "skeleton-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/skeleton-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/skeleton-radix"
       ]
     },
     {
@@ -8800,92 +6074,6 @@
       ]
     },
     {
-      "name": "slider-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/slider-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/slider-radix"
-      ]
-    },
-    {
-      "name": "slider-radix-form",
-      "type": "registry:component",
-      "dependencies": [
-        "@hookform/resolvers",
-        "@remixicon/react",
-        "react-hook-form",
-        "sonner",
-        "zod"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/slider-radix/form.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/alert-radix",
-        "@toui/button-radix",
-        "@toui/form",
-        "@toui/input-radix",
-        "@toui/label-radix",
-        "@toui/slider-radix"
-      ]
-    },
-    {
-      "name": "slider-radix-input",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/slider-radix/input.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/input-radix",
-        "@toui/label-radix",
-        "@toui/slider-radix"
-      ]
-    },
-    {
-      "name": "slider-radix-range",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/slider-radix/range.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/slider-radix"
-      ]
-    },
-    {
-      "name": "slider-radix-tooltip",
-      "type": "registry:component",
-      "dependencies": [
-        "date-fns"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/slider-radix/tooltip.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/slider-radix",
-        "@toui/tooltip-radix"
-      ]
-    },
-    {
       "name": "sliding-number-base-default",
       "type": "registry:component",
       "dependencies": [],
@@ -8927,7 +6115,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix"
+        "@toui/button-base"
       ]
     },
     {
@@ -8944,7 +6132,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix",
+        "@toui/alert-base",
         "@toui/button-base"
       ]
     },
@@ -8961,7 +6149,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix",
+        "@toui/badge-base",
         "@toui/sortable"
       ]
     },
@@ -8978,7 +6166,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix",
+        "@toui/badge-base",
         "@toui/sortable"
       ]
     },
@@ -8995,7 +6183,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/card-radix",
+        "@toui/card-base",
         "@toui/sortable"
       ]
     },
@@ -9011,7 +6199,7 @@
       ],
       "registryDependencies": [
         "@toui/item-base",
-        "@toui/spinner-radix"
+        "@toui/spinner-base"
       ]
     },
     {
@@ -9041,50 +6229,6 @@
       ],
       "registryDependencies": [
         "@toui/spinner-base"
-      ]
-    },
-    {
-      "name": "spinner-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/spinner-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/item-radix",
-        "@toui/spinner-radix"
-      ]
-    },
-    {
-      "name": "spinner-radix-input-group",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/spinner-radix/input-group.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/spinner-radix",
-        "@toui/input-group-radix"
-      ]
-    },
-    {
-      "name": "spinner-radix-sizes",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/spinner-radix/sizes.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/spinner-radix"
       ]
     },
     {
@@ -9183,7 +6327,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
+        "@toui/button-base",
         "@toui/stepper"
       ]
     },
@@ -9240,7 +6384,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix",
+        "@toui/badge-base",
         "@toui/button-base",
         "@toui/stepper"
       ]
@@ -9395,163 +6539,6 @@
       ]
     },
     {
-      "name": "switch-radix-advanced-label",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/switch-radix/advanced-label.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/label-radix",
-        "@toui/switch-radix"
-      ]
-    },
-    {
-      "name": "switch-radix-button",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/switch-radix/button.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/switch-radix"
-      ]
-    },
-    {
-      "name": "switch-radix-checked",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/switch-radix/checked.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/label-radix",
-        "@toui/switch-radix"
-      ]
-    },
-    {
-      "name": "switch-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/switch-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/label-radix",
-        "@toui/switch-radix"
-      ]
-    },
-    {
-      "name": "switch-radix-disabled",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/switch-radix/disabled.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/label-radix",
-        "@toui/switch-radix"
-      ]
-    },
-    {
-      "name": "switch-radix-form",
-      "type": "registry:component",
-      "dependencies": [
-        "@hookform/resolvers",
-        "@remixicon/react",
-        "react-hook-form",
-        "sonner",
-        "zod"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/switch-radix/form.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/alert-radix",
-        "@toui/button-base",
-        "@toui/form",
-        "@toui/switch-radix"
-      ]
-    },
-    {
-      "name": "switch-radix-icon",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/switch-radix/icon.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/label-radix",
-        "@toui/switch-radix"
-      ]
-    },
-    {
-      "name": "switch-radix-indicator",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/switch-radix/indicator.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/label-radix",
-        "@toui/switch-radix"
-      ]
-    },
-    {
-      "name": "switch-radix-size",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/switch-radix/size.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/label-radix",
-        "@toui/switch-radix"
-      ]
-    },
-    {
-      "name": "switch-radix-square",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/switch-radix/square.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/label-radix",
-        "@toui/switch-radix"
-      ]
-    },
-    {
       "name": "table-base-default",
       "type": "registry:component",
       "dependencies": [],
@@ -9576,7 +6563,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix",
+        "@toui/badge-base",
         "@toui/table"
       ]
     },
@@ -9795,227 +6782,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix",
+        "@toui/badge-base",
         "@toui/tabs-base"
-      ]
-    },
-    {
-      "name": "tabs-radix-animated-expand",
-      "type": "registry:component",
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/tabs-radix/animated-expand.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/tabs-radix"
-      ]
-    },
-    {
-      "name": "tabs-radix-animated-underline",
-      "type": "registry:component",
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/tabs-radix/animated-underline.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/tabs-radix"
-      ]
-    },
-    {
-      "name": "tabs-radix-badge",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/tabs-radix/badge.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/tabs-radix"
-      ]
-    },
-    {
-      "name": "tabs-radix-button",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/tabs-radix/button.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/tabs-radix"
-      ]
-    },
-    {
-      "name": "tabs-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/tabs-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/tabs-radix"
-      ]
-    },
-    {
-      "name": "tabs-radix-disabled",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/tabs-radix/disabled.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/tabs-radix"
-      ]
-    },
-    {
-      "name": "tabs-radix-icon-text",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/tabs-radix/icon-text.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/tabs-base"
-      ]
-    },
-    {
-      "name": "tabs-radix-icon",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/tabs-radix/icon.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/tabs-radix"
-      ]
-    },
-    {
-      "name": "tabs-radix-line",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/tabs-radix/line.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/tabs-radix"
-      ]
-    },
-    {
-      "name": "tabs-radix-pill",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/tabs-radix/pill.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/tabs-radix"
-      ]
-    },
-    {
-      "name": "tabs-radix-size-lg",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/tabs-radix/size-lg.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/tabs-radix"
-      ]
-    },
-    {
-      "name": "tabs-radix-size-md",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/tabs-radix/size-md.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/tabs-radix"
-      ]
-    },
-    {
-      "name": "tabs-radix-size-sm",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/tabs-radix/size-sm.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/tabs-radix"
-      ]
-    },
-    {
-      "name": "tabs-radix-size-xs",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/tabs-radix/size-xs.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/tabs-radix"
-      ]
-    },
-    {
-      "name": "tabs-radix-vertical",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/tabs-radix/vertical.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/tabs-radix"
       ]
     },
     {
@@ -10211,7 +6979,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/textarea-radix"
+        "@toui/textarea-base"
       ]
     },
     {
@@ -10225,7 +6993,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/textarea-radix"
+        "@toui/textarea-base"
       ]
     },
     {
@@ -10245,10 +7013,10 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix",
+        "@toui/alert-base",
         "@toui/button-base",
         "@toui/form",
-        "@toui/textarea-radix"
+        "@toui/textarea-base"
       ]
     },
     {
@@ -10262,7 +7030,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/textarea-radix"
+        "@toui/textarea-base"
       ]
     },
     {
@@ -10276,7 +7044,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/textarea-radix"
+        "@toui/textarea-base"
       ]
     },
     {
@@ -10417,7 +7185,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/alert-radix",
+        "@toui/alert-base",
         "@toui/button-base"
       ]
     },
@@ -10590,118 +7358,6 @@
       ]
     },
     {
-      "name": "toggle-group-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/toggle-group-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/toggle-group-radix"
-      ]
-    },
-    {
-      "name": "toggle-group-radix-outline",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/toggle-group-radix/outline.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/toggle-group-radix"
-      ]
-    },
-    {
-      "name": "toggle-group-radix-single",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/toggle-group-radix/single.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/toggle-group-radix"
-      ]
-    },
-    {
-      "name": "toggle-group-radix-size",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/toggle-group-radix/size.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/toggle-group-radix"
-      ]
-    },
-    {
-      "name": "toggle-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/toggle-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/toggle-radix"
-      ]
-    },
-    {
-      "name": "toggle-radix-outline",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/toggle-radix/outline.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/toggle-radix"
-      ]
-    },
-    {
-      "name": "toggle-radix-size",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/toggle-radix/size.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/toggle-radix"
-      ]
-    },
-    {
-      "name": "toggle-radix-text",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/toggle-radix/text.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/toggle-radix"
-      ]
-    },
-    {
       "name": "toolbar-base-default",
       "type": "registry:component",
       "dependencies": [],
@@ -10780,36 +7436,6 @@
       ]
     },
     {
-      "name": "tooltip-radix-default",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/tooltip-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/tooltip-radix"
-      ]
-    },
-    {
-      "name": "tooltip-radix-side",
-      "type": "registry:component",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/components/tooltip-radix/side.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-base",
-        "@toui/tooltip-radix"
-      ]
-    },
-    {
       "name": "tree-base-default",
       "type": "registry:component",
       "dependencies": [
@@ -10875,74 +7501,6 @@
       ],
       "registryDependencies": [
         "@toui/tree-base"
-      ]
-    },
-    {
-      "name": "tree-radix-default",
-      "type": "registry:component",
-      "dependencies": [
-        "@headless-tree/core",
-        "@headless-tree/react"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/tree-radix/default.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/tree-radix"
-      ]
-    },
-    {
-      "name": "tree-radix-icon",
-      "type": "registry:component",
-      "dependencies": [
-        "@headless-tree/core",
-        "@headless-tree/react"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/tree-radix/icon.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/tree-radix"
-      ]
-    },
-    {
-      "name": "tree-radix-line",
-      "type": "registry:component",
-      "dependencies": [
-        "@headless-tree/core",
-        "@headless-tree/react"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/tree-radix/line.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/tree-radix"
-      ]
-    },
-    {
-      "name": "tree-radix-plus-minus",
-      "type": "registry:component",
-      "dependencies": [
-        "@headless-tree/core",
-        "@headless-tree/react"
-      ],
-      "files": [
-        {
-          "path": "registry/default/components/tree-radix/plus-minus.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/tree-radix"
       ]
     },
     {
@@ -11165,6 +7723,17 @@
       ]
     },
     {
+      "name": "as-child",
+      "type": "registry:lib",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/lib/as-child.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "utils",
       "type": "registry:lib",
       "dependencies": [
@@ -11189,23 +7758,6 @@
           "path": "registry/default/ui/accordion/base.tsx",
           "type": "registry:ui",
           "target": "components/ui/accordion/base.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/accordion-variants"
-      ]
-    },
-    {
-      "name": "accordion-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/accordion/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/accordion/radix.tsx"
         }
       ],
       "registryDependencies": [
@@ -11271,21 +7823,6 @@
       ]
     },
     {
-      "name": "alert-radix",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/alert/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/alert/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/alert-variants"
-      ]
-    },
-    {
       "name": "alert-tokens",
       "type": "registry:ui",
       "dependencies": [],
@@ -11329,24 +7866,6 @@
       ],
       "registryDependencies": [
         "@toui/button-base",
-        "@toui/alert-dialog-variants"
-      ]
-    },
-    {
-      "name": "alert-dialog-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/alert-dialog/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/alert-dialog/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-variants",
         "@toui/alert-dialog-variants"
       ]
     },
@@ -11409,20 +7928,6 @@
       ]
     },
     {
-      "name": "aspect-ratio-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/aspect-ratio/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/aspect-ratio/radix.tsx"
-        }
-      ]
-    },
-    {
       "name": "aspect-ratio-tokens",
       "type": "registry:ui",
       "dependencies": [],
@@ -11480,24 +7985,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/autocomplete-radix"
-      ]
-    },
-    {
-      "name": "autocomplete-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/autocomplete/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/autocomplete/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/autocomplete-variants"
+        "@toui/autocomplete-base"
       ]
     },
     {
@@ -11547,23 +8035,6 @@
       ]
     },
     {
-      "name": "avatar-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/avatar/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/avatar/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/avatar-variants"
-      ]
-    },
-    {
       "name": "avatar-variants",
       "type": "registry:ui",
       "dependencies": [],
@@ -11605,23 +8076,6 @@
           "path": "registry/default/ui/badge/base.tsx",
           "type": "registry:ui",
           "target": "components/ui/badge/base.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/badge-variants"
-      ]
-    },
-    {
-      "name": "badge-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/badge/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/badge/radix.tsx"
         }
       ],
       "registryDependencies": [
@@ -11691,24 +8145,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/breadcrumb-radix"
-      ]
-    },
-    {
-      "name": "breadcrumb-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/breadcrumb/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/breadcrumb/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/breadcrumb-variants"
+        "@toui/breadcrumb-base"
       ]
     },
     {
@@ -11751,23 +8188,6 @@
           "path": "registry/default/ui/button/base.tsx",
           "type": "registry:ui",
           "target": "components/ui/button/base.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-variants"
-      ]
-    },
-    {
-      "name": "button-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/button/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/button/radix.tsx"
         }
       ],
       "registryDependencies": [
@@ -11834,31 +8254,6 @@
       ]
     },
     {
-      "name": "button-group-radix",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/button-group/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/button-group/radix.tsx"
-        },
-        {
-          "path": "registry/default/ui/button-group/button-group.module.css",
-          "type": "registry:ui",
-          "target": "components/ui/button-group/button-group.module.css"
-        },
-        {
-          "path": "registry/default/ui/button-group/tokens.module.css",
-          "type": "registry:ui",
-          "target": "components/ui/button-group/tokens.module.css"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-group-variants"
-      ]
-    },
-    {
       "name": "button-group-variants",
       "type": "registry:ui",
       "dependencies": [],
@@ -11896,21 +8291,6 @@
           "path": "registry/default/ui/card/base.tsx",
           "type": "registry:ui",
           "target": "components/ui/card/base.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/card-variants"
-      ]
-    },
-    {
-      "name": "card-radix",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/card/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/card/radix.tsx"
         }
       ],
       "registryDependencies": [
@@ -11957,23 +8337,6 @@
           "path": "registry/default/ui/carousel/base.tsx",
           "type": "registry:ui",
           "target": "components/ui/carousel/base.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/carousel-variants"
-      ]
-    },
-    {
-      "name": "carousel-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "embla-carousel-react"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/carousel/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/carousel/radix.tsx"
         }
       ],
       "registryDependencies": [
@@ -12041,23 +8404,6 @@
       ]
     },
     {
-      "name": "checkbox-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/checkbox/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/checkbox/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/checkbox-variants"
-      ]
-    },
-    {
       "name": "checkbox-tokens",
       "type": "registry:ui",
       "dependencies": [],
@@ -12114,7 +8460,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix"
+        "@toui/button-base"
       ]
     },
     {
@@ -12128,23 +8474,6 @@
           "path": "registry/default/ui/collapsible/base.tsx",
           "type": "registry:ui",
           "target": "components/ui/collapsible/base.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/collapsible-variants"
-      ]
-    },
-    {
-      "name": "collapsible-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/collapsible/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/collapsible/radix.tsx"
         }
       ],
       "registryDependencies": [
@@ -12200,25 +8529,6 @@
       ]
     },
     {
-      "name": "combobox-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/combobox/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/combobox/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/input-group-radix",
-        "@toui/combobox-variants"
-      ]
-    },
-    {
       "name": "combobox-tokens",
       "type": "registry:ui",
       "dependencies": [],
@@ -12262,25 +8572,6 @@
       ],
       "registryDependencies": [
         "@toui/dialog-base"
-      ]
-    },
-    {
-      "name": "command-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "@radix-ui/react-dialog",
-        "cmdk@1.1.1",
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/command/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/command/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/dialog-radix"
       ]
     },
     {
@@ -12341,24 +8632,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/context-menu-radix"
-      ]
-    },
-    {
-      "name": "context-menu-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "@radix-ui/react-context-menu"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/context-menu/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/context-menu/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/context-menu-variants"
+        "@toui/context-menu-base"
       ]
     },
     {
@@ -12413,9 +8687,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/badge-radix",
-        "@toui/button-radix",
-        "@toui/command-radix",
+        "@toui/badge-base",
+        "@toui/button-base",
+        "@toui/command-base",
         "@toui/popover",
         "@toui/separator"
       ]
@@ -12434,7 +8708,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
+        "@toui/button-base",
         "@toui/data-grid",
         "@toui/dropdown-menu"
       ]
@@ -12468,9 +8742,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
+        "@toui/button-base",
         "@toui/data-grid",
-        "@toui/select-radix",
+        "@toui/select-base",
         "@toui/skeleton"
       ]
     },
@@ -12515,7 +8789,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
+        "@toui/button-base",
         "@toui/data-grid",
         "@toui/data-grid-table"
       ]
@@ -12534,7 +8808,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/checkbox-radix",
+        "@toui/checkbox-base",
         "@toui/data-grid"
       ]
     },
@@ -12575,7 +8849,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/input-radix"
+        "@toui/input-base"
       ]
     },
     {
@@ -12593,24 +8867,6 @@
       ],
       "registryDependencies": [
         "@toui/button-base",
-        "@toui/dialog-variants"
-      ]
-    },
-    {
-      "name": "dialog-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/dialog/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/dialog/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix",
         "@toui/dialog-variants"
       ]
     },
@@ -12712,23 +8968,6 @@
       ]
     },
     {
-      "name": "field-radix",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/field/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/field/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/label-radix",
-        "@toui/separator",
-        "@toui/field-variants"
-      ]
-    },
-    {
       "name": "field-tokens",
       "type": "registry:ui",
       "dependencies": [],
@@ -12778,11 +9017,11 @@
         }
       ],
       "registryDependencies": [
-        "@toui/command-radix",
+        "@toui/command-base",
         "@toui/dropdown-menu",
         "@toui/popover",
         "@toui/switch",
-        "@toui/tooltip-radix"
+        "@toui/tooltip-base"
       ]
     },
     {
@@ -12837,7 +9076,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/label-radix"
+        "@toui/label-base"
       ]
     },
     {
@@ -12914,23 +9153,6 @@
       ]
     },
     {
-      "name": "hover-card-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/hover-card/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/hover-card/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/hover-card-variants"
-      ]
-    },
-    {
       "name": "hover-card-tokens",
       "type": "registry:ui",
       "dependencies": [],
@@ -12970,21 +9192,6 @@
           "path": "registry/default/ui/input/base.tsx",
           "type": "registry:ui",
           "target": "components/ui/input/base.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/input-variants"
-      ]
-    },
-    {
-      "name": "input-radix",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/input/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/input/radix.tsx"
         }
       ],
       "registryDependencies": [
@@ -13044,24 +9251,6 @@
       ]
     },
     {
-      "name": "input-group-radix",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/input-group/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/input-group/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/input-radix",
-        "@toui/textarea-radix",
-        "@toui/input-group-variants"
-      ]
-    },
-    {
       "name": "input-group-tokens",
       "type": "registry:ui",
       "dependencies": [],
@@ -13097,9 +9286,9 @@
         }
       ],
       "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/input-radix",
-        "@toui/textarea-radix"
+        "@toui/button-base",
+        "@toui/input-base",
+        "@toui/textarea-base"
       ]
     },
     {
@@ -13131,24 +9320,6 @@
       ],
       "registryDependencies": [
         "@toui/separator-base",
-        "@toui/item-variants"
-      ]
-    },
-    {
-      "name": "item-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/item/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/item/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/separator-radix",
         "@toui/item-variants"
       ]
     },
@@ -13219,23 +9390,6 @@
           "path": "registry/default/ui/label/base.tsx",
           "type": "registry:ui",
           "target": "components/ui/label/base.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/label-variants"
-      ]
-    },
-    {
-      "name": "label-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/label/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/label/radix.tsx"
         }
       ],
       "registryDependencies": [
@@ -13343,24 +9497,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/menubar-radix"
-      ]
-    },
-    {
-      "name": "menubar-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/menubar/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/menubar/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/menubar-variants"
+        "@toui/menubar-base"
       ]
     },
     {
@@ -13453,23 +9590,6 @@
       ]
     },
     {
-      "name": "navbar-radix",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/navbar/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/navbar/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/tooltip-radix",
-        "@toui/navbar-variants"
-      ]
-    },
-    {
       "name": "navbar-tokens",
       "type": "registry:ui",
       "dependencies": [],
@@ -13527,24 +9647,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/navigation-menu-radix"
-      ]
-    },
-    {
-      "name": "navigation-menu-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/navigation-menu/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/navigation-menu/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/navigation-menu-variants"
+        "@toui/navigation-menu-base"
       ]
     },
     {
@@ -13668,24 +9771,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/popover-radix"
-      ]
-    },
-    {
-      "name": "popover-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/popover/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/popover/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/popover-variants"
+        "@toui/popover-base"
       ]
     },
     {
@@ -13762,24 +9848,6 @@
       ]
     },
     {
-      "name": "progress-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/progress/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/progress/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/progress-circular",
-        "@toui/progress-variants"
-      ]
-    },
-    {
       "name": "progress-variants",
       "type": "registry:ui",
       "dependencies": [],
@@ -13807,23 +9875,6 @@
           "path": "registry/default/ui/radio-group/base.tsx",
           "type": "registry:ui",
           "target": "components/ui/radio-group/base.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/radio-group-variants"
-      ]
-    },
-    {
-      "name": "radio-group-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/radio-group/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/radio-group/radix.tsx"
         }
       ],
       "registryDependencies": [
@@ -13889,23 +9940,6 @@
       ]
     },
     {
-      "name": "resizeable-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "react-resizable-panels"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/resizeable/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/resizeable/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/resizeable-variants"
-      ]
-    },
-    {
       "name": "resizeable-tokens",
       "type": "registry:ui",
       "dependencies": [],
@@ -13963,24 +9997,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/scroll-area-radix"
-      ]
-    },
-    {
-      "name": "scroll-area-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/scroll-area/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/scroll-area/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/scroll-area-variants"
+        "@toui/scroll-area-base"
       ]
     },
     {
@@ -14058,24 +10075,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/select-radix"
-      ]
-    },
-    {
-      "name": "select-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/select/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/select/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/select-variants"
+        "@toui/select-base"
       ]
     },
     {
@@ -14136,25 +10136,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/separator-radix",
         "@toui/separator-base"
-      ]
-    },
-    {
-      "name": "separator-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/separator/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/separator/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/separator-variants"
       ]
     },
     {
@@ -14189,23 +10171,6 @@
       ],
       "registryDependencies": [
         "@toui/button-base",
-        "@toui/sheet-variants"
-      ]
-    },
-    {
-      "name": "sheet-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/sheet/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/sheet/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
         "@toui/sheet-variants"
       ]
     },
@@ -14271,29 +10236,6 @@
       ]
     },
     {
-      "name": "sidebar-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/sidebar/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/sidebar/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/button-radix",
-        "@toui/input-radix",
-        "@toui/separator-radix",
-        "@toui/sheet-radix",
-        "@toui/skeleton-radix",
-        "@toui/tooltip-radix",
-        "@toui/sidebar-variants"
-      ]
-    },
-    {
       "name": "sidebar-tokens",
       "type": "registry:ui",
       "dependencies": [],
@@ -14346,21 +10288,6 @@
           "path": "registry/default/ui/skeleton/base.tsx",
           "type": "registry:ui",
           "target": "components/ui/skeleton/base.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/skeleton-variants"
-      ]
-    },
-    {
-      "name": "skeleton-radix",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/skeleton/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/skeleton/radix.tsx"
         }
       ],
       "registryDependencies": [
@@ -14438,24 +10365,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/slider-radix"
-      ]
-    },
-    {
-      "name": "slider-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/slider/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/slider/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/slider-variants"
+        "@toui/slider-base"
       ]
     },
     {
@@ -14549,21 +10459,6 @@
       ]
     },
     {
-      "name": "spinner-radix",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/spinner/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/spinner/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/spinner-variants"
-      ]
-    },
-    {
       "name": "spinner-tokens",
       "type": "registry:ui",
       "dependencies": [],
@@ -14645,24 +10540,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/switch-radix"
-      ]
-    },
-    {
-      "name": "switch-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/switch/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/switch/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/switch-variants"
+        "@toui/switch-base"
       ]
     },
     {
@@ -14724,23 +10602,6 @@
       ]
     },
     {
-      "name": "tabs-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/tabs/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/tabs/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/tabs-variants"
-      ]
-    },
-    {
       "name": "tabs-variants",
       "type": "registry:ui",
       "dependencies": [],
@@ -14780,21 +10641,6 @@
           "path": "registry/default/ui/textarea/base.tsx",
           "type": "registry:ui",
           "target": "components/ui/textarea/base.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/textarea-variants"
-      ]
-    },
-    {
-      "name": "textarea-radix",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/textarea/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/textarea/radix.tsx"
         }
       ],
       "registryDependencies": [
@@ -14896,23 +10742,6 @@
       ]
     },
     {
-      "name": "toggle-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/toggle/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/toggle/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/toggle-variants"
-      ]
-    },
-    {
       "name": "toggle-tokens",
       "type": "registry:ui",
       "dependencies": [],
@@ -14971,25 +10800,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/toggle-group-radix"
-      ]
-    },
-    {
-      "name": "toggle-group-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/toggle-group/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/toggle-group/radix.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/toggle-radix",
-        "@toui/toggle-group-variants"
+        "@toui/toggle-group-base"
       ]
     },
     {
@@ -15067,26 +10878,7 @@
         }
       ],
       "registryDependencies": [
-        "@toui/tooltip-radix"
-      ]
-    },
-    {
-      "name": "tooltip-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/tooltip/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/tooltip/radix.tsx"
-        },
-        {
-          "path": "registry/default/ui/tooltip/tokens.module.css",
-          "type": "registry:ui",
-          "target": "components/ui/tooltip/tokens.module.css"
-        }
+        "@toui/tooltip-base"
       ]
     },
     {
@@ -15133,24 +10925,6 @@
           "path": "registry/default/ui/tree/base.tsx",
           "type": "registry:ui",
           "target": "components/ui/tree/base.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@toui/tree-variants"
-      ]
-    },
-    {
-      "name": "tree-radix",
-      "type": "registry:ui",
-      "dependencies": [
-        "@headless-tree/core",
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui/tree/radix.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/tree/radix.tsx"
         }
       ],
       "registryDependencies": [

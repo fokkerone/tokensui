@@ -6,7 +6,7 @@ import { useIsDark } from '@/lib/themeroller/use-dark'
 import { ToastProvider } from '@/registry/default/ui/toast/base'
 import { cn } from '@/lib/utils'
 import { CUSTOM_THEME_NAME } from '@/lib/themeroller/types'
-import { useRoller } from '@/lib/themeroller/store'
+import { addComponent, hydrate, setSolo, useRoller } from '@/lib/themeroller/store'
 import { indexCatalog, type CatalogToken } from './catalog'
 import { Inspector } from './inspector'
 import { LayersPanel } from './layers-panel'
@@ -35,6 +35,13 @@ export function Themeroller({ catalog }: { catalog: CatalogToken[] }) {
       if (prev) root.setAttribute('data-theme', prev)
       else root.removeAttribute('data-theme')
     }
+  }, [])
+  useEffect(() => {
+    const name = new URLSearchParams(window.location.search).get('component')
+    if (!name || !(name in PREVIEWS)) return
+    hydrate()
+    setSolo(null)
+    addComponent(name)
   }, [])
   const column = useRef<HTMLDivElement>(null)
   const [graphH, setGraphH] = useState(360)

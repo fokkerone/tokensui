@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/registry/default/ui/button/radix";
+import { Button } from "@/registry/default/ui/button/base";
 import { CheckIcon, DownloadIcon, Loader2Icon } from "lucide-react";
 
 type State = "idle" | "loading" | "success" | "error";

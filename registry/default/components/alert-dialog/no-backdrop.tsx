@@ -8,7 +8,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/registry/default/ui/alert-dialog/base";
-import { Button } from "@/registry/default/ui/button/radix";
+import { Button } from "@/registry/default/ui/button/base";
 
 export default function BaseAlertDialogNoBackdrop() {
   return (

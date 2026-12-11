@@ -3,7 +3,7 @@ import {
   FieldDescription,
   FieldLabel,
   FieldGroup,
-} from "@/registry/default/ui/field/radix";
+} from "@/registry/default/ui/field/base";
 import {
   InputGroup,
   InputGroupAddon,

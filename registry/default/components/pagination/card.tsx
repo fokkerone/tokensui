@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Button } from "@/registry/default/ui/button/radix";
-import { Card } from "@/registry/default/ui/card/radix";
+import { Button } from "@/registry/default/ui/button/base";
+import { Card } from "@/registry/default/ui/card/base";
 import {
   Pagination,
   PaginationContent,

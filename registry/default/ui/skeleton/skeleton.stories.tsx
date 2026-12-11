@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Skeleton as BaseSkeleton } from "./base";
-import { Skeleton as RadixSkeleton } from "./radix";
+import { Skeleton as RadixSkeleton } from "./base";
 
 const meta = {
   title: "UI/Skeleton",

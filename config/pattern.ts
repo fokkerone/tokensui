@@ -3,7 +3,7 @@
  * The examples for each component are loaded from registry/.cache/default/components/{cacheName}.json
  */
 
-export type UiLibrary = "base" | "radix";
+export type UiLibrary = "base";
 
 export interface PatternComponentItem {
   /** URL slug: /pattern/{slug} */
@@ -15,7 +15,6 @@ export interface PatternComponentItem {
   /** Cache file names per UI library (without .json). Omit a library if not available. */
   cache: {
     base: string[];
-    radix?: string[];
   };
   published: boolean;
   new?: boolean;
@@ -55,7 +54,7 @@ export const patternConfig: PatternConfig = {
       title: "Avatar",
       description:
         "Avatar patterns: profile pictures, fallbacks, badges, groups, indicators, and status displays.",
-      cache: { base: ["avatar", "avatar-group"], radix: ["avatar-radix"] },
+      cache: { base: ["avatar", "avatar-group"], },
       published: true,
       new: true,
       tags: ["Data Display"],
@@ -65,7 +64,7 @@ export const patternConfig: PatternConfig = {
       title: "Button",
       description:
         "Button patterns: variants, sizes, icons, loading states, groups, and interactive examples.",
-      cache: { base: ["button"], radix: ["button-radix"] },
+      cache: { base: ["button"], },
       published: true,
       new: true,
       tags: ["Action"],
@@ -75,7 +74,7 @@ export const patternConfig: PatternConfig = {
       title: "Button Group",
       description:
         "Button group patterns: attached, spaced, vertical, icon combos, pagination, and segmented controls.",
-      cache: { base: ["button-group"], radix: ["button-group-radix"] },
+      cache: { base: ["button-group"], },
       published: true,
       new: true,
       tags: ["Action"],
@@ -85,7 +84,7 @@ export const patternConfig: PatternConfig = {
       title: "Card",
       description:
         "Card patterns: content cards, media cards, interactive cards, and card layouts.",
-      cache: { base: ["card"], radix: ["card-radix"] },
+      cache: { base: ["card"], },
       published: true,
       tags: ["Data Display", "Layout"],
     },
@@ -96,7 +95,6 @@ export const patternConfig: PatternConfig = {
         "Input patterns: text fields, search inputs, input groups, and form input variants.",
       cache: {
         base: ["input", "input-group"],
-        radix: ["input-radix", "input-group-radix"],
       },
       published: true,
       tags: ["Form", "Input"],
@@ -106,7 +104,7 @@ export const patternConfig: PatternConfig = {
       title: "Badge",
       description:
         "Badge patterns: status badges, notification badges, and decorative badge styles.",
-      cache: { base: ["badge"], radix: ["badge-radix"] },
+      cache: { base: ["badge"], },
       published: true,
       tags: ["Data Display"],
     },
@@ -117,7 +115,6 @@ export const patternConfig: PatternConfig = {
         "Dialog patterns: modals, confirmation dialogs, form dialogs, and alert dialogs.",
       cache: {
         base: ["dialog", "alert-dialog"],
-        radix: ["dialog-radix", "alert-dialog-radix"],
       },
       published: true,
       tags: ["Overlay", "Feedback"],
@@ -127,7 +124,7 @@ export const patternConfig: PatternConfig = {
       title: "Tabs",
       description:
         "Tab patterns: navigation tabs, content tabs, vertical tabs, and icon tabs.",
-      cache: { base: ["tabs"], radix: ["tabs-radix"] },
+      cache: { base: ["tabs"], },
       published: true,
       tags: ["Navigation", "Layout"],
     },
@@ -138,7 +135,6 @@ export const patternConfig: PatternConfig = {
         "Select patterns: dropdowns, multi-select, searchable select, and combobox patterns.",
       cache: {
         base: ["select", "combobox"],
-        radix: ["select-radix", "combobox-radix"],
       },
       published: true,
       tags: ["Form", "Input"],
@@ -150,7 +146,6 @@ export const patternConfig: PatternConfig = {
         "Accordion patterns: FAQ sections, collapsible content, accordion menus, and expandable lists.",
       cache: {
         base: ["accordion", "accordion-menu"],
-        radix: ["accordion-radix"],
       },
       published: true,
       tags: ["Data Display", "Layout"],
@@ -161,7 +156,7 @@ export const patternConfig: PatternConfig = {
       title: "Checkbox",
       description:
         "Checkbox patterns: single checkboxes, checkbox groups, and form integration.",
-      cache: { base: ["checkbox"], radix: ["checkbox-radix"] },
+      cache: { base: ["checkbox"], },
       published: true,
       tags: ["Form", "Input"],
     },
@@ -170,7 +165,7 @@ export const patternConfig: PatternConfig = {
       title: "Tooltip",
       description:
         "Tooltip patterns: hover tips, informational tooltips, and interactive tooltips.",
-      cache: { base: ["tooltip"], radix: ["tooltip-radix"] },
+      cache: { base: ["tooltip"], },
       published: true,
       tags: ["Overlay", "Data Display"],
     },
@@ -179,7 +174,7 @@ export const patternConfig: PatternConfig = {
       title: "Progress",
       description:
         "Progress patterns: loading bars, circular progress, steps, and status indicators.",
-      cache: { base: ["progress"], radix: ["progress-radix"] },
+      cache: { base: ["progress"], },
       published: true,
       tags: ["Feedback"],
     },
@@ -189,7 +184,7 @@ export const patternConfig: PatternConfig = {
       title: "Alert",
       description:
         "Alert patterns: info banners, warning messages, error alerts, and success notifications.",
-      cache: { base: ["alert"], radix: ["alert-radix"] },
+      cache: { base: ["alert"], },
       published: true,
       new: true,
       tags: ["Feedback"],
@@ -199,7 +194,7 @@ export const patternConfig: PatternConfig = {
       title: "Autocomplete",
       description:
         "Autocomplete patterns: search suggestions, type-ahead inputs, and filtered result lists.",
-      cache: { base: ["autocomplete"], radix: ["autocomplete-radix"] },
+      cache: { base: ["autocomplete"], },
       published: true,
       new: true,
       tags: ["Form", "Input"],
@@ -209,7 +204,7 @@ export const patternConfig: PatternConfig = {
       title: "Field",
       description:
         "Field patterns: form fields with labels, descriptions, error messages, and validation states.",
-      cache: { base: ["field"], radix: ["field-radix"] },
+      cache: { base: ["field"], },
       published: true,
       new: true,
       tags: ["Form", "Input"],
@@ -229,7 +224,7 @@ export const patternConfig: PatternConfig = {
       title: "Form",
       description:
         "Form patterns: login forms, registration forms, multi-step forms, and form validation.",
-      cache: { base: ["form"], radix: ["form-radix"] },
+      cache: { base: ["form"], },
       published: true,
       new: true,
       tags: ["Form"],
@@ -239,7 +234,7 @@ export const patternConfig: PatternConfig = {
       title: "Label",
       description:
         "Label patterns: form labels, required indicators, and accessible label-input pairs.",
-      cache: { base: ["label"], radix: ["label-radix"] },
+      cache: { base: ["label"], },
       published: true,
       new: true,
       tags: ["Form"],
@@ -259,7 +254,7 @@ export const patternConfig: PatternConfig = {
       title: "Phone Input",
       description:
         "Phone input patterns: international phone fields, country code selectors, and formatted phone numbers.",
-      cache: { base: ["phone-input"], radix: ["phone-input-radix"] },
+      cache: { base: ["phone-input"], },
       published: true,
       new: true,
       tags: ["Form", "Input"],
@@ -269,7 +264,7 @@ export const patternConfig: PatternConfig = {
       title: "Radio Group",
       description:
         "Radio group patterns: option selectors, card radios, button groups, and segmented controls.",
-      cache: { base: ["radio-group"], radix: ["radio-group-radix"] },
+      cache: { base: ["radio-group"], },
       published: true,
       new: true,
       tags: ["Form", "Input"],
@@ -289,7 +284,7 @@ export const patternConfig: PatternConfig = {
       title: "Slider",
       description:
         "Slider patterns: range sliders, volume controls, price ranges, and stepped sliders.",
-      cache: { base: ["slider"], radix: ["slider-radix"] },
+      cache: { base: ["slider"], },
       published: true,
       new: true,
       tags: ["Form", "Input"],
@@ -299,7 +294,7 @@ export const patternConfig: PatternConfig = {
       title: "Switch",
       description:
         "Switch patterns: toggle switches, settings toggles, labeled switches, and on/off controls.",
-      cache: { base: ["switch"], radix: ["switch-radix"] },
+      cache: { base: ["switch"], },
       published: true,
       new: true,
       tags: ["Form", "Action"],
@@ -319,7 +314,7 @@ export const patternConfig: PatternConfig = {
       title: "Toggle",
       description:
         "Toggle patterns: toggle buttons, icon toggles, and pressed state controls.",
-      cache: { base: ["toggle"], radix: ["toggle-radix"] },
+      cache: { base: ["toggle"], },
       published: true,
       new: true,
       tags: ["Action"],
@@ -329,7 +324,7 @@ export const patternConfig: PatternConfig = {
       title: "Toggle Group",
       description:
         "Toggle group patterns: segmented controls, button groups, multi-select toggles, and option bars.",
-      cache: { base: ["toggle-group"], radix: ["toggle-group-radix"] },
+      cache: { base: ["toggle-group"], },
       published: true,
       new: true,
       tags: ["Action", "Form"],
@@ -340,7 +335,7 @@ export const patternConfig: PatternConfig = {
       title: "Breadcrumb",
       description:
         "Breadcrumb patterns: navigation trails, hierarchical paths, and page location indicators.",
-      cache: { base: ["breadcrumb"], radix: ["breadcrumb-radix"] },
+      cache: { base: ["breadcrumb"], },
       published: true,
       new: true,
       tags: ["Navigation"],
@@ -360,7 +355,7 @@ export const patternConfig: PatternConfig = {
       title: "Menubar",
       description:
         "Menubar patterns: application menubars, toolbar menus, and horizontal menu navigation.",
-      cache: { base: ["menubar"], radix: ["menubar-radix"] },
+      cache: { base: ["menubar"], },
       published: true,
       new: true,
       tags: ["Navigation"],
@@ -372,7 +367,6 @@ export const patternConfig: PatternConfig = {
         "Navigation menu patterns: mega menus, flyout menus, responsive nav, and multi-level navigation.",
       cache: {
         base: ["navigation-menu"],
-        radix: ["navigation-menu-radix"],
       },
       published: true,
       new: true,
@@ -393,7 +387,7 @@ export const patternConfig: PatternConfig = {
       title: "Sidebar",
       description:
         "Sidebar patterns: app sidebars, collapsible navigation, dashboard sidebars, and sidebar layouts.",
-      cache: { base: ["sidebar"], radix: ["sidebar-radix"] },
+      cache: { base: ["sidebar"], },
       published: true,
       new: true,
       iframe: true,
@@ -445,7 +439,7 @@ export const patternConfig: PatternConfig = {
       title: "Carousel",
       description:
         "Carousel patterns: image sliders, content carousels, testimonial rotators, and gallery views.",
-      cache: { base: ["carousel"], radix: ["carousel-radix"] },
+      cache: { base: ["carousel"], },
       published: true,
       new: true,
       tags: ["Data Display", "Media"],
@@ -506,7 +500,7 @@ export const patternConfig: PatternConfig = {
       title: "Separator",
       description:
         "Separator patterns: horizontal rules, vertical dividers, labeled separators, and section breaks.",
-      cache: { base: ["separator"], radix: ["separator-radix"] },
+      cache: { base: ["separator"], },
       published: true,
       new: true,
       tags: ["Layout"],
@@ -516,7 +510,7 @@ export const patternConfig: PatternConfig = {
       title: "Skeleton",
       description:
         "Skeleton patterns: loading placeholders, content skeletons, card skeletons, and shimmer effects.",
-      cache: { base: ["skeleton"], radix: ["skeleton-radix"] },
+      cache: { base: ["skeleton"], },
       published: true,
       new: true,
       tags: ["Feedback"],
@@ -536,7 +530,7 @@ export const patternConfig: PatternConfig = {
       title: "Tree",
       description:
         "Tree patterns: file explorers, nested lists, expandable trees, and hierarchical navigation.",
-      cache: { base: ["tree"], radix: ["tree-radix"] },
+      cache: { base: ["tree"], },
       published: true,
       new: true,
       tags: ["Data Display", "Navigation"],
@@ -556,7 +550,7 @@ export const patternConfig: PatternConfig = {
       title: "Aspect Ratio",
       description:
         "Aspect ratio patterns: responsive media containers, image wrappers, and video embeds with fixed ratios.",
-      cache: { base: ["aspect-ratio"], radix: ["aspect-ratio-radix"] },
+      cache: { base: ["aspect-ratio"], },
       published: true,
       new: true,
       tags: ["Layout", "Media"],
@@ -576,7 +570,7 @@ export const patternConfig: PatternConfig = {
       title: "Item",
       description:
         "Item patterns: list items, menu items, selectable items, and interactive list entries.",
-      cache: { base: ["item"], radix: ["item-radix"] },
+      cache: { base: ["item"], },
       published: true,
       new: true,
       tags: ["Data Display"],
@@ -597,7 +591,7 @@ export const patternConfig: PatternConfig = {
       title: "Collapsible",
       description:
         "Collapsible patterns: expandable sections, show/hide content, and toggle panels.",
-      cache: { base: ["collapsible"], radix: ["collapsible-radix"] },
+      cache: { base: ["collapsible"], },
       published: true,
       new: true,
       tags: ["Layout"],
@@ -607,7 +601,7 @@ export const patternConfig: PatternConfig = {
       title: "Command",
       description:
         "Command patterns: command palettes, keyboard-driven menus, and search-driven actions.",
-      cache: { base: ["command"], radix: ["command-radix"] },
+      cache: { base: ["command"], },
       published: true,
       new: true,
       tags: ["Overlay", "Navigation"],
@@ -617,7 +611,7 @@ export const patternConfig: PatternConfig = {
       title: "Navbar",
       description:
         "Navbar patterns: navigation bars, menu items, and responsive headers.",
-      cache: { base: ["navbar"], radix: ["navbar-radix"] },
+      cache: { base: ["navbar"], },
       published: true,
       iframe: true,
       new: true,
@@ -628,7 +622,7 @@ export const patternConfig: PatternConfig = {
       title: "Context Menu",
       description:
         "Context menu patterns: right-click menus, contextual actions, and nested submenus.",
-      cache: { base: ["context-menu"], radix: ["context-menu-radix"] },
+      cache: { base: ["context-menu"], },
       published: true,
       new: true,
       tags: ["Overlay", "Navigation"],
@@ -658,7 +652,7 @@ export const patternConfig: PatternConfig = {
       title: "Hover Card",
       description:
         "Hover card patterns: user profile previews, link previews, and rich hover popups.",
-      cache: { base: ["hover-card"], radix: ["hover-card-radix"] },
+      cache: { base: ["hover-card"], },
       published: true,
       new: true,
       tags: ["Overlay", "Data Display"],
@@ -668,7 +662,7 @@ export const patternConfig: PatternConfig = {
       title: "Popover",
       description:
         "Popover patterns: floating content, info popups, action popovers, and form popovers.",
-      cache: { base: ["popover"], radix: ["popover-radix"] },
+      cache: { base: ["popover"], },
       published: true,
       new: true,
       tags: ["Overlay"],
@@ -678,7 +672,7 @@ export const patternConfig: PatternConfig = {
       title: "Sheet",
       description:
         "Sheet patterns: side panels, bottom sheets, settings panels, and overlay sheets.",
-      cache: { base: ["sheet"], radix: ["sheet-radix"] },
+      cache: { base: ["sheet"], },
       published: true,
       new: true,
       tags: ["Overlay", "Layout"],
@@ -688,7 +682,7 @@ export const patternConfig: PatternConfig = {
       title: "Resizable",
       description:
         "Resizable patterns: resizable panels, split views, and adjustable layout sections.",
-      cache: { base: ["resizable"], radix: ["resizable-radix"] },
+      cache: { base: ["resizable"], },
       published: true,
       new: true,
       tags: ["Layout"],
@@ -698,7 +692,7 @@ export const patternConfig: PatternConfig = {
       title: "Scroll Area",
       description:
         "Scroll area patterns: custom scrollbars, horizontal scrolling, and scrollable content areas.",
-      cache: { base: ["scroll-area"], radix: ["scroll-area-radix"] },
+      cache: { base: ["scroll-area"], },
       published: true,
       new: true,
       tags: ["Layout"],
@@ -729,7 +723,7 @@ export const patternConfig: PatternConfig = {
       title: "Spinner",
       description:
         "Spinner patterns: loading spinners, button loaders, page spinners, and inline loading indicators.",
-      cache: { base: ["spinner"], radix: ["spinner-radix"] },
+      cache: { base: ["spinner"], },
       published: true,
       new: true,
       tags: ["Feedback"],
