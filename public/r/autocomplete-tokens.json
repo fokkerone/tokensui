@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "autocomplete-tokens",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/autocomplete/tokens.ts",
+      "content": "/**\n * Autocomplete Component Tokens — Tier 3\n *\n * CSS variable names compiled from tokens/components/autocomplete.json.\n * Tailwind v4 CSS variable shorthand: utility-(--var) → property: var(--var)\n */\n\nexport const AUTOCOMPLETE_VARS = {\n  inputHeight:    { sm: '--autocomplete-input-height-sm', md: '--autocomplete-input-height-md', lg: '--autocomplete-input-height-lg' },\n  inputPx:        { sm: '--autocomplete-input-px-sm',     md: '--autocomplete-input-px-md',     lg: '--autocomplete-input-px-lg' },\n  inputText:      { sm: '--autocomplete-input-text-sm',   md: '--autocomplete-input-text-md',   lg: '--autocomplete-input-text-lg' },\n  radius:         '--autocomplete-radius',\n  popupPy:        '--autocomplete-popup-py',\n  popupMaxHeight: '--autocomplete-popup-max-height',\n  listGap:        '--autocomplete-list-gap',\n  itemPx:         '--autocomplete-item-px',\n  itemPy:         '--autocomplete-item-py',\n  itemGap:        '--autocomplete-item-gap',\n  sectionPx:      '--autocomplete-section-px',\n  sectionPy:      '--autocomplete-section-py',\n} as const\n\n/**\n * Per-size input class fragments — consumed via `tokens(autocompleteInputSizes, size)`.\n * The `clear` fragment offsets the clear button to stay inset with the input padding.\n */\nexport const autocompleteInputSizes = {\n  sm: {\n    height: 'h-(--autocomplete-input-height-sm)',\n    px:     'px-(--autocomplete-input-px-sm)',\n    text:   'text-(length:--autocomplete-input-text-sm)',\n    radius: 'rounded-(--autocomplete-radius)',\n    clear:  '[&~[data-slot=autocomplete-clear]]:end-1.75',\n  },\n  md: {\n    height: 'h-(--autocomplete-input-height-md)',\n    px:     'px-(--autocomplete-input-px-md)',\n    text:   'text-(length:--autocomplete-input-text-md)',\n    radius: 'rounded-(--autocomplete-radius)',\n    clear:  '[&~[data-slot=autocomplete-clear]]:end-2',\n  },\n  lg: {\n    height: 'h-(--autocomplete-input-height-lg)',\n    px:     'px-(--autocomplete-input-px-lg)',\n    text:   'text-(length:--autocomplete-input-text-lg)',\n    radius: 'rounded-(--autocomplete-radius)',\n    clear:  '[&~[data-slot=autocomplete-clear]]:end-2.5',\n  },\n} satisfies Record<string, Record<string, string>>\n",
+      "type": "registry:ui",
+      "target": "components/ui/autocomplete/tokens.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

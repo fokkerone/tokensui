@@ -2,6 +2,9 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "tooltip",
   "dependencies": [],
+  "registryDependencies": [
+    "@toui/tooltip-radix"
+  ],
   "files": [
     {
       "path": "registry/default/ui/tooltip/index.tsx",

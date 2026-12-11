@@ -1,6 +1,4 @@
 import { cva } from "class-variance-authority";
-import { tokens } from "@/lib/utils";
-import { progressColors, progressSizes } from "./tokens";
 import styles from "./tokens.module.css";
 
 /**
@@ -16,19 +14,19 @@ import styles from "./tokens.module.css";
  */
 
 export const progressTrackVariants = cva(
-  `relative w-full overflow-hidden rounded-(--progress-radius) ${styles.root}`,
+  `relative w-full overflow-hidden rounded-(--c-progress-radius) ${styles.root}`,
   {
     variants: {
       // ── Colour slot (sets --progress-color) ──────────────────────────
       variant: {
-        primary: tokens(progressColors, "primary"),
-        secondary: tokens(progressColors, "secondary"),
+        primary: "[--progress-color:var(--c-progress-color-main)]",
+        secondary: "[--progress-color:var(--color-secondary-foreground)]",
       },
 
       // ── Appearance (controls track background) ────────────────────────
       appearance: {
         // Neutral track — solid muted background
-        default: "bg-secondary",
+        default: "bg-(--c-progress-color-secondary)",
 
         // Tinted track — 15% tint of the indicator colour
         light: "bg-[color-mix(in_oklch,var(--progress-color)_15%,transparent)]",
@@ -36,9 +34,9 @@ export const progressTrackVariants = cva(
 
       // ── Size (consumes --progress-height-* sizing tokens from :root) ──
       size: {
-        sm: tokens(progressSizes, "sm"),
-        md: tokens(progressSizes, "md"),
-        lg: tokens(progressSizes, "lg"),
+        sm: "h-(--c-progress-height-sm)",
+        md: "h-(--c-progress-height-md)",
+        lg: "h-(--c-progress-height-lg)",
       },
     },
 

@@ -2,16 +2,24 @@
   "tooltip": {
     "px": {
       "$type": "dimension",
-      "$value": "var(--component-px-sm)",
-      "$description": "8px"
+      "$value": "calc(var(--spacing) * 3)",
+      "$description": "Horizontal padding"
     },
-    "py": { "$type": "dimension", "$value": "0.25rem", "$description": "4px" },
+    "py": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 1.5)",
+      "$description": "Vertical padding"
+    },
     "text": {
       "$type": "dimension",
-      "$value": "var(--component-text-xs)",
-      "$description": "10px"
+      "$value": "var(--components-text-md)",
+      "$description": "Font size"
     },
-    "radius": { "$type": "dimension", "$value": "var(--component-radius-sm)" },
+    "radius": {
+      "$type": "dimension",
+      "$value": "var(--components-radius-md)",
+      "$description": "Corner radius"
+    },
     "max-width": {
       "$type": "dimension",
       "$value": "18rem",
@@ -19,13 +27,23 @@
     },
     "bg": {
       "$type": "color",
-      "$value": "var(--popover)",
-      "$extensions": { "mode": { "dark": "var(--popover)" } }
+      "$value": "oklch(0.141 0.005 285.823)",
+      "$description": "Default variant background and arrow fill (zinc-950)",
+      "$extensions": {
+        "mode": {
+          "dark": "oklch(0.871 0.006 286.286)"
+        }
+      }
     },
     "text-color": {
       "$type": "color",
-      "$value": "var(--popover-foreground)",
-      "$extensions": { "mode": { "dark": "var(--popover-foreground)" } }
+      "$value": "#fff",
+      "$description": "Default variant text color",
+      "$extensions": {
+        "mode": {
+          "dark": "#000"
+        }
+      }
     }
   }
 }

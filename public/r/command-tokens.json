@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-tokens",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/command/tokens.ts",
+      "content": "/**\n * Command Component Tokens — Tier 3\n */\n\nexport const COMMAND_VARS = {\n  width:   { sm: '--command-width-sm', md: '--command-width-md', lg: '--command-width-lg' },\n  itemPx:  '--command-item-px',\n  itemPy:  '--command-item-py',\n  groupP:  '--command-group-p',\n  radius:  '--command-radius',\n} as const\n",
+      "type": "registry:ui",
+      "target": "components/ui/command/tokens.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

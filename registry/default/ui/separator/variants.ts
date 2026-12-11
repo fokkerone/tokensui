@@ -1,10 +1,11 @@
 import { cva } from "class-variance-authority";
+import styles from "./tokens.module.css";
 
-const separatorVariants = cva(`shrink-0`, {
+const separatorVariants = cva(`shrink-0 ${styles.root}`, {
   variants: {
     orientation: {
-      horizontal: "h-px w-full",
-      vertical: "h-full w-px",
+      horizontal: "h-(--c-separator-thickness-md) w-full",
+      vertical: "h-full w-(--c-separator-thickness-md)",
     },
 
     size: {
@@ -29,13 +30,13 @@ const separatorVariants = cva(`shrink-0`, {
     {
       orientation: "horizontal",
       size: "lg",
-      className: "h-1",
+      className: "h-(--c-separator-thickness-lg)",
     },
 
     {
       orientation: "horizontal",
       size: "xl",
-      className: `h-2
+      className: `h-(--c-separator-thickness-xl)
           bg-[repeating-linear-gradient(40deg,var(--background)_0px,var(--background)_2px,transparent_2px,transparent_4px)]
           fffdark:bg-[linear-gradient(to_bottom_right,var(--background)_1px,transparent_1px),linear-gradient(to_bottom,var(--background)_1px,transparent_1px)]`,
     },

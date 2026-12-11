@@ -1,15 +1,15 @@
-import "./tokens.css"
 import * as React from 'react';
 import { cn } from '@/registry/default/lib/utils';
 import { Meter as BaseMeter } from '@base-ui/react';
+import styles from './tokens.module.css';
 
 function Meter({ className, children, ...props }: React.ComponentProps<typeof BaseMeter.Root>) {
   return (
-    <BaseMeter.Root data-slot="meter" className={cn('w-full space-y-1.5', className)} {...props}>
+    <BaseMeter.Root data-slot="meter" className={cn('w-full space-y-1.5', styles.root, className)} {...props}>
       {children}
       <BaseMeter.Track
         data-slot="meter-track"
-        className={cn('bg-primary/20 h-2 w-full overflow-hidden rounded-md', className)}
+        className={cn('bg-primary/20 h-(--c-meter-height) w-full overflow-hidden rounded-(--c-meter-radius)', className)}
         {...props}
       >
         <BaseMeter.Indicator data-slot="meter-indicator" className="bg-primary" />

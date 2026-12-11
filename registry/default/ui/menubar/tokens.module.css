@@ -4,10 +4,10 @@
 
 @layer component-tokens {
   .root {
-    --menubar-height: 2.25rem;
-    --menubar-item-px: 0.5rem;
-    --menubar-item-py: 0.25rem;
-    --menubar-item-radius: var(--components-radius-xs);
-    --menubar-item-text: var(--components-text-sm);
+    --c-menubar-height: var(--menubar-height, 2.25rem);
+    --c-menubar-item-px: var(--menubar-item-px, 0.5rem);
+    --c-menubar-item-py: var(--menubar-item-py, 0.25rem);
+    --c-menubar-item-radius: var(--menubar-item-radius, var(--components-radius-xs));
+    --c-menubar-item-text: var(--menubar-item-text, var(--components-text-sm));
   }
 }

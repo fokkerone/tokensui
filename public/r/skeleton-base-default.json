@@ -1,7 +1,9 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "skeleton-base-default",
-  "dependencies": [],
+  "dependencies": [
+    "class-variance-authority"
+  ],
   "registryDependencies": [
     "@toui/skeleton-base"
   ],
@@ -14,9 +16,21 @@
     },
     {
       "path": "registry/default/ui/skeleton/base.tsx",
-      "content": "import { cn } from \"@/lib/utils\";\n\nfunction Skeleton({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"skeleton\"\n      className={cn(\"bg-muted rounded-md animate-pulse\", className)}\n      {...props}\n    />\n  );\n}\n\nexport { Skeleton };\n",
+      "content": "import { cn } from \"@/lib/utils\";\nimport { skeletonVariants } from \"./variants\";\n\nfunction Skeleton({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"skeleton\"\n      className={cn(skeletonVariants(), className)}\n      {...props}\n    />\n  );\n}\n\nexport { Skeleton };\n",
       "type": "registry:ui",
       "target": "components/ui/skeleton/base.tsx"
+    },
+    {
+      "path": "registry/default/ui/skeleton/variants.ts",
+      "content": "import { cva } from 'class-variance-authority'\nimport styles from './tokens.module.css'\n\n// Skeleton — single part, radius token only\nexport const skeletonVariants = cva(`bg-muted rounded-(--skeleton-radius) animate-pulse ${styles.root}`)\n",
+      "type": "registry:component",
+      "target": "components/ui/skeleton/variants.ts"
+    },
+    {
+      "path": "registry/default/ui/skeleton/tokens.module.css",
+      "content": "/* skeleton tokens — AUTO-GENERATED, do not edit\n   Source: tokens/components/skeleton.json\n   Run: npm run tokens:build */\n\n@layer component-tokens {\n  .root {\n    --skeleton-radius: var(--components-radius-sm);\n  }\n}\n",
+      "type": "registry:component",
+      "target": "components/ui/skeleton/tokens.module.css"
     }
   ],
   "type": "registry:component"

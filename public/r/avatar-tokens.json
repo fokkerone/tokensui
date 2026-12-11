@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar-tokens",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/avatar/tokens.ts",
+      "content": "/**\n * Avatar Component Tokens — Tier 3\n */\n\nexport const AVATAR_VARS = {\n  size: {\n    xs: '--avatar-size-xs',\n    sm: '--avatar-size-sm',\n    md: '--avatar-size-md',\n    lg: '--avatar-size-lg',\n    xl: '--avatar-size-xl',\n  },\n  radius: {\n    circle:  '--avatar-radius-circle',\n    square:  '--avatar-radius-square',\n    rounded: '--avatar-radius-rounded',\n  },\n} as const\n\nexport const avatarSizes = {\n  xs: { size: 'size-(--avatar-size-xs)' },\n  sm: { size: 'size-(--avatar-size-sm)' },\n  md: { size: 'size-(--avatar-size-md)' },\n  lg: { size: 'size-(--avatar-size-lg)' },\n  xl: { size: 'size-(--avatar-size-xl)' },\n} satisfies Record<string, Record<string, string>>\n",
+      "type": "registry:ui",
+      "target": "components/ui/avatar/tokens.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

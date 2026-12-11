@@ -4,6 +4,6 @@
 
 @layer component-tokens {
   .root {
-    --button-group-gap: var(--component-gap-xs);
+    --c-button-group-gap: var(--button-group-gap, calc(var(--spacing) * 1));
   }
 }

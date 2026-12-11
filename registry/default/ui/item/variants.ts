@@ -10,7 +10,7 @@ import styles from './tokens.module.css'
  */
 
 const itemVariants = cva(
-  `[a]:hover:bg-muted rounded-(--item-radius) border text-sm w-full group/item focus-visible:border-ring focus-visible:ring-ring/50 flex items-center flex-wrap outline-none transition-colors duration-100 focus-visible:ring-[3px] [a]:transition-colors ${styles.root}`,
+  `[a]:hover:bg-muted rounded-(--c-item-radius) border text-sm w-full group/item focus-visible:border-ring focus-visible:ring-ring/50 flex items-center flex-wrap outline-none transition-colors duration-100 focus-visible:ring-[3px] [a]:transition-colors ${styles.root}`,
   {
     variants: {
       variant: {
@@ -19,9 +19,9 @@ const itemVariants = cva(
         muted: 'bg-muted/50 border-transparent',
       },
       size: {
-        default: 'gap-(--item-gap-default) px-(--item-px-default) py-(--item-py-default)',
-        sm: 'gap-(--item-gap-default) px-(--item-px-default) py-(--item-py-default)',
-        xs: 'gap-(--item-gap-xs) px-(--item-px-xs) py-(--item-py-xs) in-data-[slot=dropdown-menu-content]:p-0',
+        default: 'gap-(--c-item-gap-default) px-(--c-item-px-default) py-(--c-item-py-default)',
+        sm: 'gap-(--c-item-gap-default) px-(--c-item-px-default) py-(--c-item-py-default)',
+        xs: 'gap-(--c-item-gap-xs) px-(--c-item-px-xs) py-(--c-item-py-xs) in-data-[slot=dropdown-menu-content]:p-0',
       },
     },
     defaultVariants: {

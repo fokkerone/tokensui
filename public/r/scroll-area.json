@@ -2,6 +2,9 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "scroll-area",
   "dependencies": [],
+  "registryDependencies": [
+    "@toui/scroll-area-radix"
+  ],
   "files": [
     {
       "path": "registry/default/ui/scroll-area/index.tsx",

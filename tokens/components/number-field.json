@@ -1,15 +1,22 @@
 {
   "number-field": {
     "height": {
-      "sm": { "$type": "dimension", "$value": "var(--component-height-sm)" },
-      "md": { "$type": "dimension", "$value": "var(--component-height-md)" },
-      "lg": { "$type": "dimension", "$value": "var(--component-height-lg)" }
+      "sm": { "$type": "dimension", "$value": "var(--components-height-sm)", "$description": "2rem — h-8, also stepper button size" },
+      "md": { "$type": "dimension", "$value": "var(--components-height-md)", "$description": "2.25rem — h-9" },
+      "lg": { "$type": "dimension", "$value": "var(--components-height-lg)", "$description": "2.5rem — h-10" }
     },
-    "px": {
-      "sm": { "$type": "dimension", "$value": "var(--component-px-sm)" },
-      "md": { "$type": "dimension", "$value": "var(--component-px-md)" },
-      "lg": { "$type": "dimension", "$value": "var(--component-px-lg)" }
+    "text": {
+      "sm": { "$type": "dimension", "$value": "var(--components-text-md)", "$description": "text-sm" },
+      "md": { "$type": "dimension", "$value": "var(--components-text-md)", "$description": "text-sm" },
+      "lg": { "$type": "dimension", "$value": "var(--components-text-lg)", "$description": "text-base" }
     },
-    "radius": { "$type": "dimension", "$value": "var(--component-radius-md)" }
+    "icon-size": {
+      "sm": { "$type": "dimension", "$value": "calc(var(--spacing) * 3)",   "$description": "0.75rem — stepper icon" },
+      "md": { "$type": "dimension", "$value": "calc(var(--spacing) * 3.5)", "$description": "0.875rem" },
+      "lg": { "$type": "dimension", "$value": "calc(var(--spacing) * 4)",   "$description": "1rem" }
+    },
+    "radius": { "$type": "dimension", "$value": "var(--components-radius-md)", "$description": "rounded-md — group and stepper outer corners" },
+    "border-width": { "$type": "dimension", "$value": "1px", "$description": "Input and stepper border width" },
+    "gap": { "$type": "dimension", "$value": "var(--components-gap-xs)", "$description": "0.25rem — gap between label and group" }
   }
 }

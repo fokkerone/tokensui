@@ -4,8 +4,6 @@
 
 @layer component-tokens {
   .root {
-    --label-text: var(--component-text-sm);
-    --label-helper-text: var(--component-text-xs);
-    --label-gap: var(--component-gap-xs);
+    --c-label-text: var(--label-text, var(--components-text-md));
   }
 }

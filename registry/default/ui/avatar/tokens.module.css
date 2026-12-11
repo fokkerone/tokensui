@@ -4,13 +4,27 @@
 
 @layer component-tokens {
   .root {
-    --avatar-size-xs: calc(var(--spacing) * 6);
-    --avatar-size-sm: calc(var(--spacing) * 8);
-    --avatar-size-md: calc(var(--spacing) * 10);
-    --avatar-size-lg: calc(var(--spacing) * 12);
-    --avatar-size-xl: calc(var(--spacing) * 18);
-    --avatar-radius-circle: 9999px;
-    --avatar-radius-square: 0px;
-    --avatar-radius-rounded: var(--component-radius-sm);
+    --c-avatar-size-xs: var(--avatar-size-xs, calc(var(--spacing) * 6));
+    --c-avatar-size-sm: var(--avatar-size-sm, calc(var(--spacing) * 8));
+    --c-avatar-size-md: var(--avatar-size-md, calc(var(--spacing) * 10));
+    --c-avatar-size-lg: var(--avatar-size-lg, calc(var(--spacing) * 12));
+    --c-avatar-size-xl: var(--avatar-size-xl, calc(var(--spacing) * 18));
+    --c-avatar-radius-circle: var(--avatar-radius-circle, 9999px);
+    --c-avatar-radius-square: var(--avatar-radius-square, 0px);
+    --c-avatar-radius-rounded: var(--avatar-radius-rounded, var(--radius-md));
+    --c-avatar-text-xs: var(--avatar-text-xs, var(--text-xs));
+    --c-avatar-text-sm: var(--avatar-text-sm, var(--text-xs));
+    --c-avatar-text-md: var(--avatar-text-md, inherit);
+    --c-avatar-text-lg: var(--avatar-text-lg, var(--text-lg));
+    --c-avatar-text-xl: var(--avatar-text-xl, var(--text-lg));
+    --c-avatar-badge-size-xs: var(--avatar-badge-size-xs, calc(var(--spacing) * 5));
+    --c-avatar-badge-size-sm: var(--avatar-badge-size-sm, calc(var(--spacing) * 5));
+    --c-avatar-badge-size-md: var(--avatar-badge-size-md, calc(var(--spacing) * 3));
+    --c-avatar-badge-size-lg: var(--avatar-badge-size-lg, auto);
+    --c-avatar-badge-size-xl: var(--avatar-badge-size-xl, calc(var(--spacing) * 5));
+    --c-avatar-status-size-sm: var(--avatar-status-size-sm, calc(var(--spacing) * 1.5));
+    --c-avatar-status-size-md: var(--avatar-status-size-md, calc(var(--spacing) * 2));
+    --c-avatar-status-size-lg: var(--avatar-status-size-lg, calc(var(--spacing) * 2.5));
+    --c-avatar-status-size-xl: var(--avatar-status-size-xl, calc(var(--spacing) * 3.5));
   }
 }

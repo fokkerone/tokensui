@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tree-variants",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/tree/variants.ts",
+      "content": "import { cva } from 'class-variance-authority'\nimport styles from './tokens.module.css'\n\nconst treeRootVariants = cva('flex flex-col')\n\nconst treeItemVariants = cva(\n  `z-10 ps-(--tree-padding) outline-hidden select-none not-last:pb-(--tree-item-gap) focus:z-20\n  data-[disabled]:pointer-events-none data-[disabled]:opacity-50 ${styles.root}`,\n)\n\nconst treeItemLabelVariants = cva(\n  `in-focus-visible:ring-ring/50 bg-background hover:bg-accent in-data-[selected=true]:bg-accent\n  in-data-[selected=true]:text-accent-foreground in-data-[drag-target=true]:bg-accent flex items-center\n  gap-(--tree-gap) transition-colors not-in-data-[folder=true]:ps-(--tree-label-indent) in-focus-visible:ring-[3px]\n  in-data-[search-match=true]:bg-blue-50! [&_svg]:pointer-events-none [&_svg]:shrink-0\n  rounded-(--tree-radius) py-(--tree-py) px-(--tree-px) text-sm ${styles.root}`,\n)\n\nconst treeDragLineVariants = cva(\n  `bg-primary before:bg-background before:border-primary absolute z-30 -mt-px h-0.5 w-[unset]\n  before:absolute before:-top-[3px] before:left-0 before:size-2 before:border-2 before:rounded-full`,\n)\n\nexport { treeRootVariants, treeItemVariants, treeItemLabelVariants, treeDragLineVariants }\n",
+      "type": "registry:ui",
+      "target": "components/ui/tree/variants.ts"
+    },
+    {
+      "path": "registry/default/ui/tree/tokens.module.css",
+      "content": "/* tree tokens — AUTO-GENERATED, do not edit\n   Source: tokens/components/tree.json\n   Run: npm run tokens:build */\n\n@layer component-tokens {\n  .root {\n    --tree-indent: 20px;\n    --tree-gap: var(--component-gap-xs);\n    --tree-px: var(--component-px-xs);\n    --tree-py: var(--component-px-2xs);\n    --tree-radius: var(--component-radius-xs);\n    --tree-item-gap: 0.125rem;\n    --tree-label-indent: 1.75rem;\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/tree/tokens.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

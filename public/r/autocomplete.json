@@ -2,6 +2,9 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "autocomplete",
   "dependencies": [],
+  "registryDependencies": [
+    "@toui/autocomplete-radix"
+  ],
   "files": [
     {
       "path": "registry/default/ui/autocomplete/index.tsx",

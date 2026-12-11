@@ -1,20 +1,9 @@
 import { cva } from 'class-variance-authority'
 import styles from './tokens.module.css'
 
-/**
- * Sidebar variants.
- *
- * NOTE ON TOKENS: the sidebar's component-level scale tokens
- * (`--sidebar-px` → `var(--component-px-md)`, `--sidebar-gap` → `var(--component-gap-sm)`)
- * do NOT resolve to the same values as the sidebar's hardcoded spacing (`p-2`, `gap-2`).
- * Substituting them would change the visual output, so the spacing classes are kept
- * verbatim here. The width/height CSS vars (`--sidebar-width`, `--sidebar-width-icon`)
- * are injected via inline styles at runtime, not through these variants.
- */
-
 // Provider wrapper
 export const sidebarWrapperVariants = cva(
-  'group/sidebar-wrapper has-data-[variant=inset]:bg-sidebar flex min-h-svh w-full',
+  `group/sidebar-wrapper has-data-[variant=inset]:bg-sidebar flex min-h-svh w-full ${styles.root}`,
 )
 
 // Sidebar — collapsible="none"
@@ -85,14 +74,14 @@ export const sidebarInsetVariants = cva(
 )
 
 // Sidebar input
-export const sidebarInputVariants = cva('bg-background h-8 w-full shadow-none')
+export const sidebarInputVariants = cva('bg-background h-(--c-sidebar-button-height) w-full shadow-none')
 
 // Sidebar header / footer
-export const sidebarHeaderVariants = cva('gap-2 p-2 flex flex-col')
-export const sidebarFooterVariants = cva('gap-2 p-2 flex flex-col')
+export const sidebarHeaderVariants = cva('gap-(--c-sidebar-gap) px-(--c-sidebar-px) py-(--c-sidebar-py) flex flex-col')
+export const sidebarFooterVariants = cva('gap-(--c-sidebar-gap) px-(--c-sidebar-px) py-(--c-sidebar-py) flex flex-col')
 
 // Sidebar separator
-export const sidebarSeparatorVariants = cva('bg-sidebar-border mx-2 w-auto')
+export const sidebarSeparatorVariants = cva('bg-sidebar-border mx-(--c-sidebar-px) w-auto')
 
 // Sidebar content
 export const sidebarContentVariants = cva(
@@ -100,14 +89,14 @@ export const sidebarContentVariants = cva(
 )
 
 // Sidebar group
-export const sidebarGroupVariants = cva('p-2 relative flex w-full min-w-0 flex-col')
+export const sidebarGroupVariants = cva('px-(--c-sidebar-px) py-(--c-sidebar-py) relative flex w-full min-w-0 flex-col')
 
 export const sidebarGroupLabelVariants = cva(
-  'text-sidebar-foreground/70 ring-sidebar-ring h-8 rounded-md px-2 text-xs font-medium transition-[margin,opacity] duration-200 ease-linear group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:ring-2 [&>svg]:size-4 flex shrink-0 items-center outline-hidden [&>svg]:shrink-0',
+  'text-sidebar-foreground/70 ring-sidebar-ring h-(--c-sidebar-button-height) rounded-(--c-sidebar-radius) px-(--c-sidebar-px) text-xs font-medium transition-[margin,opacity] duration-200 ease-linear group-data-[collapsible=icon]:-mt-(--c-sidebar-button-height) group-data-[collapsible=icon]:opacity-0 focus-visible:ring-2 [&>svg]:size-(--c-sidebar-icon-size) flex shrink-0 items-center outline-hidden [&>svg]:shrink-0',
 )
 
 export const sidebarGroupActionVariants = cva(
-  'text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground absolute top-3.5 right-3 w-5 rounded-md p-0 focus-visible:ring-2 [&>svg]:size-4 flex aspect-square items-center justify-center outline-hidden transition-transform group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 md:after:hidden [&>svg]:shrink-0',
+  'text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground absolute top-3.5 right-3 w-5 rounded-md p-0 focus-visible:ring-2 [&>svg]:size-(--c-sidebar-icon-size) flex aspect-square items-center justify-center outline-hidden transition-transform group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 md:after:hidden [&>svg]:shrink-0',
 )
 
 export const sidebarGroupContentVariants = cva('text-sm w-full')
@@ -119,7 +108,7 @@ export const sidebarMenuItemVariants = cva('group/menu-item relative')
 // Sidebar menu button — Base UI implementation
 // (base string includes `data-active:bg-sidebar-accent`; outline includes `bg-background`)
 export const sidebarMenuButtonVariants = cva(
-  'ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground gap-2 rounded-md p-2 text-left text-sm transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 data-active:font-medium peer/menu-button flex w-full items-center overflow-hidden outline-hidden group/menu-button disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&>span:last-child]:truncate [&_svg]:size-4 [&_svg]:shrink-0',
+  'ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground gap-(--c-sidebar-gap) rounded-(--c-sidebar-radius) p-(--c-sidebar-px) text-left text-sm transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-(--c-sidebar-button-height)! group-data-[collapsible=icon]:p-(--c-sidebar-px)! focus-visible:ring-2 data-active:font-medium peer/menu-button flex w-full items-center overflow-hidden outline-hidden group/menu-button disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&>span:last-child]:truncate [&_svg]:size-(--c-sidebar-icon-size) [&_svg]:shrink-0',
   {
     variants: {
       variant: {
@@ -128,9 +117,9 @@ export const sidebarMenuButtonVariants = cva(
           'bg-background hover:bg-sidebar-accent hover:text-sidebar-accent-foreground shadow-[0_0_0_1px_hsl(var(--sidebar-border))] hover:shadow-[0_0_0_1px_hsl(var(--sidebar-accent))]',
       },
       size: {
-        default: 'h-8 text-sm',
-        sm: 'h-7 text-xs',
-        lg: 'h-12 text-sm group-data-[collapsible=icon]:p-0!',
+        default: 'h-(--c-sidebar-button-height) text-sm',
+        sm: 'h-(--c-sidebar-button-height-sm) text-xs',
+        lg: 'h-(--c-sidebar-button-height-lg) text-sm group-data-[collapsible=icon]:p-0!',
       },
     },
     defaultVariants: {
@@ -143,7 +132,7 @@ export const sidebarMenuButtonVariants = cva(
 // Sidebar menu button — Radix implementation
 // (base string omits `data-active:bg-sidebar-accent`; outline omits `bg-background`)
 export const sidebarMenuButtonVariantsRadix = cva(
-  'ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground data-active:text-sidebar-accent-foreground data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground gap-2 rounded-md p-2 text-left text-sm transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 data-active:font-medium peer/menu-button flex w-full items-center overflow-hidden outline-hidden group/menu-button disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&>span:last-child]:truncate [&_svg]:size-4 [&_svg]:shrink-0',
+  'ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground data-active:text-sidebar-accent-foreground data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground gap-(--c-sidebar-gap) rounded-(--c-sidebar-radius) p-(--c-sidebar-px) text-left text-sm transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-(--c-sidebar-button-height)! group-data-[collapsible=icon]:p-(--c-sidebar-px)! focus-visible:ring-2 data-active:font-medium peer/menu-button flex w-full items-center overflow-hidden outline-hidden group/menu-button disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&>span:last-child]:truncate [&_svg]:size-(--c-sidebar-icon-size) [&_svg]:shrink-0',
   {
     variants: {
       variant: {
@@ -152,9 +141,9 @@ export const sidebarMenuButtonVariantsRadix = cva(
           'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground shadow-[0_0_0_1px_hsl(var(--sidebar-border))] hover:shadow-[0_0_0_1px_hsl(var(--sidebar-accent))]',
       },
       size: {
-        default: 'h-8 text-sm',
-        sm: 'h-7 text-xs',
-        lg: 'h-12 text-sm group-data-[collapsible=icon]:p-0!',
+        default: 'h-(--c-sidebar-button-height) text-sm',
+        sm: 'h-(--c-sidebar-button-height-sm) text-xs',
+        lg: 'h-(--c-sidebar-button-height-lg) text-sm group-data-[collapsible=icon]:p-0!',
       },
     },
     defaultVariants: {
@@ -166,7 +155,7 @@ export const sidebarMenuButtonVariantsRadix = cva(
 
 // Sidebar menu action
 export const sidebarMenuActionVariants = cva(
-  'text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer-hover/menu-button:text-sidebar-accent-foreground absolute top-1.5 right-1 aspect-square w-5 rounded-md p-0 peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 focus-visible:ring-2 [&>svg]:size-4 flex items-center justify-center outline-hidden transition-transform group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 md:after:hidden [&>svg]:shrink-0',
+  'text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer-hover/menu-button:text-sidebar-accent-foreground absolute top-1.5 right-1 aspect-square w-5 rounded-md p-0 peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 focus-visible:ring-2 [&>svg]:size-(--c-sidebar-icon-size) flex items-center justify-center outline-hidden transition-transform group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 md:after:hidden [&>svg]:shrink-0',
   {
     variants: {
       showOnHover: {
@@ -186,7 +175,7 @@ export const sidebarMenuBadgeVariants = cva(
 )
 
 // Sidebar menu skeleton (wrapper)
-export const sidebarMenuSkeletonVariants = cva('h-8 gap-2 rounded-md px-2 flex items-center')
+export const sidebarMenuSkeletonVariants = cva('h-(--c-sidebar-button-height) gap-(--c-sidebar-gap) rounded-(--c-sidebar-radius) px-(--c-sidebar-px) flex items-center')
 
 // Sidebar menu sub
 export const sidebarMenuSubVariants = cva(
@@ -196,5 +185,5 @@ export const sidebarMenuSubVariants = cva(
 export const sidebarMenuSubItemVariants = cva('group/menu-sub-item relative')
 
 export const sidebarMenuSubButtonVariants = cva(
-  'text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground [&>svg]:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground h-7 gap-2 rounded-md px-2 focus-visible:ring-2 data-[size=md]:text-sm data-[size=sm]:text-xs [&>svg]:size-4 flex min-w-0 -translate-x-px items-center overflow-hidden outline-hidden group-data-[collapsible=icon]:hidden disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&>span:last-child]:truncate [&>svg]:shrink-0',
+  'text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground [&>svg]:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground h-(--c-sidebar-button-height-sm) gap-(--c-sidebar-gap) rounded-(--c-sidebar-radius) px-(--c-sidebar-px) focus-visible:ring-2 data-[size=md]:text-sm data-[size=sm]:text-xs [&>svg]:size-(--c-sidebar-icon-size) flex min-w-0 -translate-x-px items-center overflow-hidden outline-hidden group-data-[collapsible=icon]:hidden disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&>span:last-child]:truncate [&>svg]:shrink-0',
 )

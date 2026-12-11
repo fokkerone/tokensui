@@ -18,6 +18,7 @@ const navItems = [
   { label: "Examples", href: "/examples" },
   { label: "Docs", href: "/docs" },
   { label: "Tokens", href: "/tokens" },
+  { label: "LLM Wiki", href: "/wiki" },
 ];
 
 function HeaderContent() {

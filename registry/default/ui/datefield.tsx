@@ -79,19 +79,18 @@ const dateInputStyles = `
 interface DateInputProps
   extends DateInputPropsRa, VariantProps<typeof inputVariants> {
   className?: string;
-  variant?: VariantProps<typeof inputVariants>["variant"];
 }
 
 function DateInput({
   className,
-  variant = "md",
+  inputSize = "md",
   ...props
 }: Omit<DateInputProps, "children">) {
   return (
     <DateInputRa
       data-slot="input"
       className={composeRenderProps(className, (className) =>
-        cn(inputVariants({ variant }), dateInputStyles, className),
+        cn(inputVariants({ inputSize }), dateInputStyles, className),
       )}
       {...props}
     >

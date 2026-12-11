@@ -2,6 +2,9 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "switch",
   "dependencies": [],
+  "registryDependencies": [
+    "@toui/switch-radix"
+  ],
   "files": [
     {
       "path": "registry/default/ui/switch/index.tsx",

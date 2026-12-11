@@ -4,6 +4,6 @@
 
 @layer component-tokens {
   .root {
-    --skeleton-radius: var(--components-radius-sm);
+    --c-skeleton-radius: var(--skeleton-radius, var(--components-radius-sm));
   }
 }

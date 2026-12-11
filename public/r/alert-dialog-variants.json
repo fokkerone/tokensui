@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-dialog-variants",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/alert-dialog/variants.ts",
+      "content": "import { cva } from 'class-variance-authority'\nimport styles from './tokens.module.css'\n\n/* ── Base UI (base.tsx) — grid / media design ───────────────────────────── */\n\nconst alertDialogContentVariants = cva(\n  `data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0\n  data-closed:zoom-out-95 data-open:zoom-in-95 bg-background ring-foreground/10\n  group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2\n  gap-(--alert-dialog-gap) rounded-(--alert-dialog-radius) p-(--alert-dialog-py)\n  ring-1 duration-100 outline-none\n  data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-sm ${styles.root}`,\n)\n\nconst alertDialogFooterVariants = cva(\n  `bg-muted/50 -mx-(--alert-dialog-px) -mb-(--alert-dialog-py) flex flex-col-reverse gap-2\n  rounded-b-(--alert-dialog-radius) border-t p-(--alert-dialog-py)\n  group-data-[size=sm]/alert-dialog-content:grid group-data-[size=sm]/alert-dialog-content:grid-cols-2\n  sm:flex-row sm:justify-end ${styles.root}`,\n)\n\n/* ── Radix (radix.tsx) — legacy flex design ─────────────────────────────── */\n\nconst alertDialogContentRadixVariants = cva(\n  `fixed left-[50%] top-[50%] z-50 grid w-full max-w-(--alert-dialog-radix-max-width)\n  translate-x-[-50%] translate-y-[-50%] gap-(--alert-dialog-gap) border bg-background\n  p-(--alert-dialog-radix-py) shadow-lg shadow-black/5 duration-200\n  data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0\n  data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95\n  sm:rounded-(--alert-dialog-radix-radius) ${styles.root}`,\n)\n\nexport {\n  alertDialogContentVariants,\n  alertDialogFooterVariants,\n  alertDialogContentRadixVariants,\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/alert-dialog/variants.ts"
+    },
+    {
+      "path": "registry/default/ui/alert-dialog/tokens.module.css",
+      "content": "/* alert-dialog tokens — AUTO-GENERATED, do not edit\n   Source: tokens/components/alert-dialog.json\n   Run: npm run tokens:build */\n\n@layer component-tokens {\n  .root {\n    --alert-dialog-px: var(--component-px-md);\n    --alert-dialog-py: var(--component-px-md);\n    --alert-dialog-gap: var(--component-gap-xl);\n    --alert-dialog-radius: var(--component-radius-lg);\n    --alert-dialog-radix-py: var(--component-px-xl);\n    --alert-dialog-radix-radius: var(--component-radius-md);\n    --alert-dialog-radix-max-width: 32rem;\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/alert-dialog/tokens.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

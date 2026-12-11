@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner-tokens",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/spinner/tokens.ts",
+      "content": "/**\n * Spinner Component Tokens — Tier 3\n */\n\nexport const SPINNER_VARS = {\n  size: {\n    xs: '--spinner-size-xs',\n    sm: '--spinner-size-sm',\n    md: '--spinner-size-md',\n    lg: '--spinner-size-lg',\n    xl: '--spinner-size-xl',\n  },\n} as const\n",
+      "type": "registry:ui",
+      "target": "components/ui/spinner/tokens.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

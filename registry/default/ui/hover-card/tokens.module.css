@@ -4,12 +4,17 @@
 
 @layer component-tokens {
   .root {
-    --hover-card-width: 16rem;
-    --hover-card-radius: var(--component-radius-md);
-    --hover-card-padding: 0.625rem;
-    --hover-card-radius-bordered: var(--component-radius-sm);
-    --hover-card-padding-bordered: var(--component-px-md);
-    --hover-card-bg: var(--popover);
-    --hover-card-text-color: var(--popover-foreground);
+    --c-hover-card-width: var(--hover-card-width, 16rem);
+    --c-hover-card-radius: var(--hover-card-radius, var(--component-radius-md));
+    --c-hover-card-padding: var(--hover-card-padding, 0.625rem);
+    --c-hover-card-radius-bordered: var(--hover-card-radius-bordered, var(--component-radius-sm));
+    --c-hover-card-padding-bordered: var(--hover-card-padding-bordered, var(--component-px-md));
+    --c-hover-card-bg: var(--hover-card-bg, var(--popover));
+    --c-hover-card-text-color: var(--hover-card-text-color, var(--popover-foreground));
+  }
+
+  :global(.dark) .root {
+    --c-hover-card-bg: var(--hover-card-bg, var(--popover));
+    --c-hover-card-text-color: var(--hover-card-text-color, var(--popover-foreground));
   }
 }

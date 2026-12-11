@@ -4,8 +4,8 @@
 
 @layer component-tokens {
   .root {
-    --breadcrumb-text: var(--component-text-sm);
-    --breadcrumb-separator-size: 0.875rem;
-    --breadcrumb-gap: var(--component-gap-sm);
+    --c-breadcrumb-text: var(--breadcrumb-text, var(--components-text-md));
+    --c-breadcrumb-separator-size: var(--breadcrumb-separator-size, calc(var(--spacing) * 3.5));
+    --c-breadcrumb-gap: var(--breadcrumb-gap, calc(var(--spacing) * 1.5));
   }
 }

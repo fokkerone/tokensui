@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress-tokens",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/progress/tokens.ts",
+      "content": "/**\n * Progress Component Tokens — Tier 3\n *\n * Exports the CSS variable names used by the progress component.\n * These vars are defined at :root level by tokens/components/progress.json\n * and compiled into tokens/output/tokens.css by `npm run tokens:build`.\n *\n * Usage pattern in variants.ts:\n *   - Size tokens  → arbitrary Tailwind values: h-(--progress-height-md)\n *   - Colour slots → set via inline CSS var overrides: [--progress-color:var(--color-primary)]\n *   - Appearance   → consumes the colour slot: bg-(--progress-color)\n *\n * To add a new size or slot, add it to tokens/components/progress.json,\n * rebuild tokens, then reference the new var name here.\n */\n\n// ── CSS variable name constants ───────────────────────────────────────────────\n\nexport const PROGRESS_VARS = {\n  // Sizing\n  height: { sm: '--progress-height-sm', md: '--progress-height-md', lg: '--progress-height-lg' },\n  radius: '--progress-radius',\n  // Colour slot — set by variant, consumed by appearance\n  color: '--progress-color',\n} as const\n\n// ── Size token maps for CVA ───────────────────────────────────────────────────\n\nexport const progressSizes = {\n  sm: { height: `h-(--progress-height-sm)` },\n  md: { height: `h-(--progress-height-md)` },\n  lg: { height: `h-(--progress-height-lg)` },\n} satisfies Record<string, Record<string, string>>\n\n// ── Colour slot setters for CVA ───────────────────────────────────────────────\n// Sets --progress-color CSS var for the current variant.\n// Appearance classes then consume it (bg-(--progress-color)).\n\nexport const progressColors = {\n  primary: {\n    color: `[--progress-color:var(--color-primary)]`,\n  },\n  secondary: {\n    color: `[--progress-color:var(--color-secondary-foreground)]`,\n  },\n  success: {\n    color: `[--progress-color:var(--color-success)]`,\n  },\n  warning: {\n    color: `[--progress-color:var(--color-warning)]`,\n  },\n  info: {\n    color: `[--progress-color:var(--color-info)]`,\n  },\n  destructive: {\n    color: `[--progress-color:var(--color-destructive)]`,\n  },\n} satisfies Record<string, Record<string, string>>\n",
+      "type": "registry:ui",
+      "target": "components/ui/progress/tokens.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -10,7 +10,7 @@ export const buttonGroupVariants = cva(
       },
       attached: {
         true: "",
-        false: "gap-1",
+        false: "gap-(--c-button-group-gap)",
       },
     },
     defaultVariants: {

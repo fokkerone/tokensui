@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "item-tokens",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/item/tokens.ts",
+      "content": "/**\n * Item Component Tokens — Tier 3\n *\n * Item is a low-level list/menu-item building block. Only the shell spacing\n * (padding, gap) and corner radius are themeable; sub-part sizing (media, icon)\n * stays intrinsic to preserve the primitive's compact defaults.\n */\n\nexport const ITEM_VARS = {\n  radius: '--item-radius',\n  px: { default: '--item-px-default', xs: '--item-px-xs' },\n  py: { default: '--item-py-default', xs: '--item-py-xs' },\n  gap: { default: '--item-gap-default', xs: '--item-gap-xs' },\n} as const\n",
+      "type": "registry:ui",
+      "target": "components/ui/item/tokens.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox-tokens",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/checkbox/tokens.ts",
+      "content": "/**\n * Checkbox Component Tokens — Tier 3\n */\n\nexport const CHECKBOX_VARS = {\n  size:     { sm: '--checkbox-size-sm',     md: '--checkbox-size-md',     lg: '--checkbox-size-lg' },\n  iconSize: { sm: '--checkbox-icon-size-sm',md: '--checkbox-icon-size-md',lg: '--checkbox-icon-size-lg' },\n  radius: '--checkbox-radius',\n} as const\n\nexport const checkboxSizes = {\n  sm: {\n    size:   'size-(--checkbox-size-sm)',\n    icon:   '[&_svg]:size-(--checkbox-icon-size-sm)',\n    radius: 'rounded-(--checkbox-radius)',\n  },\n  md: {\n    size:   'size-(--checkbox-size-md)',\n    icon:   '[&_svg]:size-(--checkbox-icon-size-md)',\n    radius: 'rounded-(--checkbox-radius)',\n  },\n  lg: {\n    size:   'size-(--checkbox-size-lg)',\n    icon:   '[&_svg]:size-(--checkbox-icon-size-lg)',\n    radius: 'rounded-(--checkbox-radius)',\n  },\n} satisfies Record<string, Record<string, string>>\n",
+      "type": "registry:ui",
+      "target": "components/ui/checkbox/tokens.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

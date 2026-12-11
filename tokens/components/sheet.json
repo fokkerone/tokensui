@@ -1,14 +1,8 @@
 {
   "sheet": {
-    "width": {
-      "sm":  { "$type": "dimension", "$value": "20rem",  "$description": "320px — narrow sheet" },
-      "md":  { "$type": "dimension", "$value": "24rem",  "$description": "384px — default sheet" },
-      "lg":  { "$type": "dimension", "$value": "32rem",  "$description": "512px — wide sheet" },
-      "xl":  { "$type": "dimension", "$value": "40rem",  "$description": "640px — extra wide" },
-      "full":{ "$type": "dimension", "$value": "100vw",  "$description": "Full-width sheet" }
-    },
-    "px": { "$type": "dimension", "$value": "var(--components-px-xl)" },
-    "py": { "$type": "dimension", "$value": "var(--components-px-xl)" },
-    "gap": { "$type": "dimension", "$value": "var(--components-gap-lg)" }
+    "max-width":       { "$type": "dimension", "$value": "24rem", "$description": "384px — max width of left/right sheets from sm breakpoint" },
+    "px":              { "$type": "dimension", "$value": "calc(var(--spacing) * 4)", "$description": "Header/body/footer padding (Base UI)" },
+    "content-padding": { "$type": "dimension", "$value": "calc(var(--spacing) * 6)", "$description": "Content padding (Radix)" },
+    "gap":             { "$type": "dimension", "$value": "calc(var(--spacing) * 4)", "$description": "Gap between sections" }
   }
 }

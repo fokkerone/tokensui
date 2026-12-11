@@ -4,24 +4,25 @@
 
 @layer component-tokens {
   .root {
-    --toggle-height-sm: 1.75rem;
-    --toggle-height-md: 2.125rem;
-    --toggle-height-lg: 2.5rem;
-    --toggle-min-width-sm: 1.75rem;
-    --toggle-min-width-md: 2.125rem;
-    --toggle-min-width-lg: 2.5rem;
-    --toggle-px-sm: 0.3125rem;
-    --toggle-px-md: 0.5rem;
-    --toggle-px-lg: 0.625rem;
-    --toggle-gap-sm: var(--component-gap-xs);
-    --toggle-gap-md: var(--component-gap-xs);
-    --toggle-gap-lg: var(--component-gap-sm);
-    --toggle-text-sm: var(--component-text-xs);
-    --toggle-text-md: 0.8125rem;
-    --toggle-text-lg: var(--component-text-sm);
-    --toggle-icon-size-sm: 0.875rem;
-    --toggle-icon-size-md: 1rem;
-    --toggle-icon-size-lg: 1rem;
-    --toggle-radius: var(--component-radius-sm);
+    --c-toggle-height-sm: var(--toggle-height-sm, calc(var(--spacing) * 7));
+    --c-toggle-height-md: var(--toggle-height-md, calc(var(--spacing) * 8.5));
+    --c-toggle-height-lg: var(--toggle-height-lg, calc(var(--spacing) * 10));
+    --c-toggle-min-width-sm: var(--toggle-min-width-sm, calc(var(--spacing) * 7));
+    --c-toggle-min-width-md: var(--toggle-min-width-md, calc(var(--spacing) * 8.5));
+    --c-toggle-min-width-lg: var(--toggle-min-width-lg, calc(var(--spacing) * 10));
+    --c-toggle-px-sm: var(--toggle-px-sm, calc(var(--spacing) * 1.25));
+    --c-toggle-px-md: var(--toggle-px-md, var(--components-px-xs));
+    --c-toggle-px-lg: var(--toggle-px-lg, calc(var(--spacing) * 2.5));
+    --c-toggle-gap-sm: var(--toggle-gap-sm, var(--components-gap-xs));
+    --c-toggle-gap-md: var(--toggle-gap-md, var(--components-gap-xs));
+    --c-toggle-gap-lg: var(--toggle-gap-lg, var(--components-gap-sm));
+    --c-toggle-text-sm: var(--toggle-text-sm, var(--components-text-sm));
+    --c-toggle-text-md: var(--toggle-text-md, 0.8125rem);
+    --c-toggle-text-lg: var(--toggle-text-lg, var(--components-text-md));
+    --c-toggle-icon-size-sm: var(--toggle-icon-size-sm, calc(var(--spacing) * 3.5));
+    --c-toggle-icon-size-md: var(--toggle-icon-size-md, calc(var(--spacing) * 4));
+    --c-toggle-icon-size-lg: var(--toggle-icon-size-lg, calc(var(--spacing) * 4));
+    --c-toggle-radius: var(--toggle-radius, var(--components-radius-md));
+    --c-toggle-border-width: var(--toggle-border-width, 1px);
   }
 }

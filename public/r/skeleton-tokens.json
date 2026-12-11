@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton-tokens",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/skeleton/tokens.ts",
+      "content": "/**\n * Skeleton Component Tokens — Tier 3\n */\n\nexport const SKELETON_VARS = {\n  radius: '--skeleton-radius',\n} as const\n",
+      "type": "registry:ui",
+      "target": "components/ui/skeleton/tokens.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -4,7 +4,7 @@
 
 @layer component-tokens {
   .root {
-    --meter-height: 0.5rem;
-    --meter-radius: 9999px;
+    --c-meter-height: var(--meter-height, var(--components-gap-md));
+    --c-meter-radius: var(--meter-radius, var(--components-radius-md));
   }
 }

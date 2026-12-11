@@ -22,6 +22,37 @@
     --component-px-md: calc(var(--spacing) * 5);
     --component-px-lg: calc(var(--spacing) * 6);
     --component-px-xl: calc(var(--spacing) * 7);
+    --background: oklch(0.985 0.01 145);
+    --foreground: oklch(0.2 0.03 145);
+    --card: oklch(0.997 0.0060 145);
+    --card-foreground: oklch(0.2 0.03 145);
+    --popover: oklch(0.997 0.0060 145);
+    --popover-foreground: oklch(0.2 0.03 145);
+    --secondary: oklch(0.95 0.02 145);
+    --secondary-foreground: oklch(0.25 0.04 145);
+    --muted: oklch(0.95 0.015 145);
+    --muted-foreground: oklch(0.5 0.04 145);
+    --accent: oklch(0.94 0.03 145);
+    --accent-foreground: oklch(0.25 0.05 145);
+    --border: oklch(0.9 0.025 145);
+    --input: oklch(0.88 0.03 145);
+    --sidebar-background: oklch(0.997 0.0060 145);
+    --button-radius: 0.75rem;
+    --button-font-weight: 600;
+    --button-border-width-xs: 1px;
+    --button-border-width-sm: 1px;
+    --button-border-width-md: 1.5px;
+    --button-border-width-lg: 1.5px;
+    --button-border-width-xl: 1.5px;
+    --button-default-bg-hover: color-mix(in oklch, var(--primary) 85%, black);
+    --button-default-border: color-mix(in oklch, var(--primary) 80%, black);
+    --button-default-shadow: 0 1px 0 0 color-mix(in oklch, var(--primary) 60%, black);
+    --button-outline-border: color-mix(in oklch, var(--primary) 45%, transparent);
+    --button-height-xs: 2rem;
+    --button-height-sm: 2.5rem;
+    --button-height-md: 3rem;
+    --button-height-lg: 3.5rem;
+    --button-height-xl: 4rem;
     --font-sans: Times, "Times New Roman", serif;
   }
 
@@ -37,6 +68,21 @@
     --sidebar-primary: oklch(0.723 0.219 149.579);
     --sidebar-primary-foreground: oklch(0.145 0 0);
     --sidebar-ring: oklch(0.723 0.219 149.579);
+    --background: oklch(0.16 0.02 145);
+    --foreground: oklch(0.95 0.01 145);
+    --card: oklch(0.21 0.0240 145);
+    --card-foreground: oklch(0.95 0.01 145);
+    --popover: oklch(0.21 0.0240 145);
+    --popover-foreground: oklch(0.95 0.01 145);
+    --secondary: oklch(0.27 0.0280 145);
+    --secondary-foreground: oklch(0.95 0.01 145);
+    --muted: oklch(0.27 0.0280 145);
+    --muted-foreground: oklch(0.7 0.03 145);
+    --accent: oklch(0.3 0.045 145);
+    --accent-foreground: oklch(0.96 0.01 145);
+    --border: oklch(0.3 0.03 145);
+    --input: oklch(0.33 0.035 145);
+    --sidebar-background: oklch(0.21 0.0240 145);
   }
 
 }

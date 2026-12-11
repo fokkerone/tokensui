@@ -6,6 +6,9 @@
     "lucide-react",
     "class-variance-authority"
   ],
+  "registryDependencies": [
+    "@toui/context-menu-variants"
+  ],
   "files": [
     {
       "path": "registry/default/ui/context-menu/base.tsx",

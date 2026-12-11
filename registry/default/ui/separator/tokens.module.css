@@ -4,7 +4,8 @@
 
 @layer component-tokens {
   .root {
-    --separator-thickness-md: 1px;
-    --separator-thickness-lg: 0.25rem;
+    --c-separator-thickness-md: var(--separator-thickness-md, 1px);
+    --c-separator-thickness-lg: var(--separator-thickness-lg, 0.25rem);
+    --c-separator-thickness-xl: var(--separator-thickness-xl, 0.5rem);
   }
 }

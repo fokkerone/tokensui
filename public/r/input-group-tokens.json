@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-group-tokens",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/input-group/tokens.ts",
+      "content": "/**\n * Input Group Component Tokens — Tier 3\n * Derives sizing from input tokens.\n */\n\nexport const INPUT_GROUP_VARS = {\n  // Input group inherits --input-height-*, --input-px-*, --input-radius from input tokens\n  addonPx: '--input-px-md',\n} as const\n",
+      "type": "registry:ui",
+      "target": "components/ui/input-group/tokens.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

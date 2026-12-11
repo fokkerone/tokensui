@@ -4,12 +4,16 @@
   "dependencies": [
     "radix-ui",
     "clsx",
-    "tailwind-merge"
+    "tailwind-merge",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@toui/collapsible-variants"
   ],
   "files": [
     {
       "path": "registry/default/ui/collapsible/radix.tsx",
-      "content": "'use client';\n\nimport React from 'react';\nimport { cn } from '@/registry/default/lib/utils';\nimport { Collapsible as CollapsiblePrimitive } from 'radix-ui';\n\nfunction Collapsible({ ...props }: React.ComponentProps<typeof CollapsiblePrimitive.Root>) {\n  return <CollapsiblePrimitive.Root data-slot=\"collapsible\" {...props} />;\n}\n\nfunction CollapsibleTrigger({ ...props }: React.ComponentProps<typeof CollapsiblePrimitive.CollapsibleTrigger>) {\n  return <CollapsiblePrimitive.CollapsibleTrigger data-slot=\"collapsible-trigger\" {...props} />;\n}\n\nfunction CollapsibleContent({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<typeof CollapsiblePrimitive.CollapsibleContent>) {\n  return (\n    <CollapsiblePrimitive.CollapsibleContent\n      data-slot=\"collapsible-content\"\n      className={cn(\n        'overflow-hidden transition-all data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down',\n        className,\n      )}\n      {...props}\n    >\n      {children}\n    </CollapsiblePrimitive.CollapsibleContent>\n  );\n}\n\nexport { Collapsible, CollapsibleContent, CollapsibleTrigger };\n",
+      "content": "'use client';\n\nimport React from 'react';\nimport { cn } from '@/registry/default/lib/utils';\nimport { Collapsible as CollapsiblePrimitive } from 'radix-ui';\nimport { collapsibleContentVariants, collapsibleTriggerVariants } from './variants';\n\nfunction Collapsible({ ...props }: React.ComponentProps<typeof CollapsiblePrimitive.Root>) {\n  return <CollapsiblePrimitive.Root data-slot=\"collapsible\" {...props} />;\n}\n\nfunction CollapsibleTrigger({\n  className,\n  ...props\n}: React.ComponentProps<typeof CollapsiblePrimitive.CollapsibleTrigger>) {\n  return (\n    <CollapsiblePrimitive.CollapsibleTrigger\n      data-slot=\"collapsible-trigger\"\n      className={cn(collapsibleTriggerVariants(), className)}\n      {...props}\n    />\n  );\n}\n\nfunction CollapsibleContent({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<typeof CollapsiblePrimitive.CollapsibleContent>) {\n  return (\n    <CollapsiblePrimitive.CollapsibleContent\n      data-slot=\"collapsible-content\"\n      className={cn(collapsibleContentVariants(), className)}\n      {...props}\n    >\n      {children}\n    </CollapsiblePrimitive.CollapsibleContent>\n  );\n}\n\nexport { Collapsible, CollapsibleContent, CollapsibleTrigger };\n",
       "type": "registry:ui",
       "target": "components/ui/collapsible/radix.tsx"
     },
@@ -18,6 +22,12 @@
       "content": "import { clsx, type ClassValue } from 'clsx';\nimport { twMerge } from 'tailwind-merge';\n\n/**\n * Merges Tailwind class names, resolving any conflicts.\n *\n * @param inputs - An array of class names to merge.\n * @returns A string of merged and optimized class names.\n */\nexport function cn(...inputs: ClassValue[]): string {\n  return twMerge(clsx(inputs));\n}\n",
       "type": "registry:lib",
       "target": ""
+    },
+    {
+      "path": "registry/default/ui/collapsible/variants.ts",
+      "content": "import { cva } from 'class-variance-authority'\n\n/**\n * Collapsible variants — shared between the Base UI (`base.tsx`) and Radix\n * (`radix.tsx`) implementations.\n *\n * Collapsible is headless: the trigger has no intrinsic styling and the panel\n * only carries overflow/animation classes. The two libraries use different\n * height/animation mechanics, so the panel is exposed as two variants that each\n * preserve the exact original class list.\n */\n\n// Trigger — no intrinsic styling (consumer-provided).\nconst collapsibleTriggerVariants = cva('')\n\n// Base UI panel: animates the CSS `height` var the library sets on the element.\nconst collapsiblePanelVariants = cva(\n  'overflow-hidden h-[var(--collapsible-panel-height)] transition-all ease-out data-[ending-style]:h-0 data-[starting-style]:h-0',\n)\n\n// Radix content: uses the keyframe animations wired up in globals.\nconst collapsibleContentVariants = cva(\n  'overflow-hidden transition-all data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down',\n)\n\nexport { collapsibleTriggerVariants, collapsiblePanelVariants, collapsibleContentVariants }\n",
+      "type": "registry:component",
+      "target": "components/ui/collapsible/variants.ts"
     }
   ],
   "type": "registry:ui"

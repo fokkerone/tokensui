@@ -3,17 +3,24 @@
 
 import accordion from '@/tokens/components/accordion.json'
 import alert from '@/tokens/components/alert.json'
+import alertDialog from '@/tokens/components/alert-dialog.json'
+import aspectRatio from '@/tokens/components/aspect-ratio.json'
+import autocomplete from '@/tokens/components/autocomplete.json'
 import avatar from '@/tokens/components/avatar.json'
 import badge from '@/tokens/components/badge.json'
 import breadcrumb from '@/tokens/components/breadcrumb.json'
 import button from '@/tokens/components/button.json'
 import buttonGroup from '@/tokens/components/button-group.json'
 import card from '@/tokens/components/card.json'
+import carousel from '@/tokens/components/carousel.json'
 import checkbox from '@/tokens/components/checkbox.json'
+import collapsible from '@/tokens/components/collapsible.json'
 import combobox from '@/tokens/components/combobox.json'
 import command from '@/tokens/components/command.json'
 import dialog from '@/tokens/components/dialog.json'
+import hoverCard from '@/tokens/components/hover-card.json'
 import input from '@/tokens/components/input.json'
+import item from '@/tokens/components/item.json'
 import label from '@/tokens/components/label.json'
 import menu from '@/tokens/components/menu.json'
 import menubar from '@/tokens/components/menubar.json'
@@ -24,6 +31,8 @@ import numberField from '@/tokens/components/number-field.json'
 import popover from '@/tokens/components/popover.json'
 import progress from '@/tokens/components/progress.json'
 import radioGroup from '@/tokens/components/radio-group.json'
+import resizeable from '@/tokens/components/resizeable.json'
+import scrollArea from '@/tokens/components/scroll-area.json'
 import select from '@/tokens/components/select.json'
 import separator from '@/tokens/components/separator.json'
 import sheet from '@/tokens/components/sheet.json'
@@ -38,21 +47,29 @@ import toast from '@/tokens/components/toast.json'
 import toggle from '@/tokens/components/toggle.json'
 import toggleGroup from '@/tokens/components/toggle-group.json'
 import tooltip from '@/tokens/components/tooltip.json'
+import tree from '@/tokens/components/tree.json'
 
 export const COMPONENT_TOKEN_DATA: Record<string, Record<string, unknown>> = {
   'accordion': accordion as Record<string, unknown>,
   'alert': alert as Record<string, unknown>,
+  'alert-dialog': alertDialog as Record<string, unknown>,
+  'aspect-ratio': aspectRatio as Record<string, unknown>,
+  'autocomplete': autocomplete as Record<string, unknown>,
   'avatar': avatar as Record<string, unknown>,
   'badge': badge as Record<string, unknown>,
   'breadcrumb': breadcrumb as Record<string, unknown>,
   'button': button as Record<string, unknown>,
   'button-group': buttonGroup as Record<string, unknown>,
   'card': card as Record<string, unknown>,
+  'carousel': carousel as Record<string, unknown>,
   'checkbox': checkbox as Record<string, unknown>,
+  'collapsible': collapsible as Record<string, unknown>,
   'combobox': combobox as Record<string, unknown>,
   'command': command as Record<string, unknown>,
   'dialog': dialog as Record<string, unknown>,
+  'hover-card': hoverCard as Record<string, unknown>,
   'input': input as Record<string, unknown>,
+  'item': item as Record<string, unknown>,
   'label': label as Record<string, unknown>,
   'menu': menu as Record<string, unknown>,
   'menubar': menubar as Record<string, unknown>,
@@ -63,6 +80,8 @@ export const COMPONENT_TOKEN_DATA: Record<string, Record<string, unknown>> = {
   'popover': popover as Record<string, unknown>,
   'progress': progress as Record<string, unknown>,
   'radio-group': radioGroup as Record<string, unknown>,
+  'resizeable': resizeable as Record<string, unknown>,
+  'scroll-area': scrollArea as Record<string, unknown>,
   'select': select as Record<string, unknown>,
   'separator': separator as Record<string, unknown>,
   'sheet': sheet as Record<string, unknown>,
@@ -77,4 +96,5 @@ export const COMPONENT_TOKEN_DATA: Record<string, Record<string, unknown>> = {
   'toggle': toggle as Record<string, unknown>,
   'toggle-group': toggleGroup as Record<string, unknown>,
   'tooltip': tooltip as Record<string, unknown>,
+  'tree': tree as Record<string, unknown>,
 }

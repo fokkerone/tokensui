@@ -4,12 +4,18 @@
 
 @layer component-tokens {
   .root {
-    --combobox-height-sm: var(--components-height-sm);
-    --combobox-height-md: var(--components-height-md);
-    --combobox-height-lg: var(--components-height-lg);
-    --combobox-px-sm: var(--components-px-sm);
-    --combobox-px-md: var(--components-px-md);
-    --combobox-px-lg: var(--components-px-lg);
-    --combobox-radius: var(--components-radius-md);
+    --c-combobox-radius: var(--combobox-radius, var(--components-radius-lg));
+    --c-combobox-chips-min-height: var(--combobox-chips-min-height, var(--components-height-sm));
+    --c-combobox-chips-px: var(--combobox-chips-px, calc(var(--spacing) * 2.5));
+    --c-combobox-chips-py: var(--combobox-chips-py, var(--components-gap-xs));
+    --c-combobox-chips-gap: var(--combobox-chips-gap, var(--components-gap-xs));
+    --c-combobox-chip-height: var(--combobox-chip-height, calc(var(--spacing) * 5.25));
+    --c-combobox-chip-radius: var(--combobox-chip-radius, var(--components-radius-sm));
+    --c-combobox-chip-px: var(--combobox-chip-px, calc(var(--spacing) * 1.5));
+    --c-combobox-chip-text: var(--combobox-chip-text, var(--components-text-sm));
+    --c-combobox-item-radius: var(--combobox-item-radius, var(--components-radius-md));
+    --c-combobox-item-py: var(--combobox-item-py, var(--components-gap-xs));
+    --c-combobox-item-gap: var(--combobox-item-gap, var(--components-gap-md));
+    --c-combobox-item-text: var(--combobox-item-text, var(--components-text-md));
   }
 }

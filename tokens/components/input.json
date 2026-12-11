@@ -4,69 +4,90 @@
       "sm": {
         "$type": "dimension",
         "$value": "var(--components-height-sm)",
-        "$description": "2rem    — shadcn h-8"
+        "$description": "2rem    \u2014 shadcn h-8"
       },
       "md": {
         "$type": "dimension",
         "$value": "var(--components-height-md)",
-        "$description": "2.25rem — shadcn h-9 default"
+        "$description": "2.25rem \u2014 shadcn h-9 default"
       },
       "lg": {
         "$type": "dimension",
         "$value": "var(--components-height-lg)",
-        "$description": "2.5rem  — shadcn h-10"
+        "$description": "2.5rem  \u2014 shadcn h-10"
       }
     },
     "px": {
       "sm": {
         "$type": "dimension",
         "$value": "var(--components-px-xs)",
-        "$description": "0.75rem — px-3"
+        "$description": "0.75rem \u2014 px-3"
       },
       "md": {
         "$type": "dimension",
         "$value": "var(--components-px-sm)",
-        "$description": "1rem    — px-4"
+        "$description": "1rem    \u2014 px-4"
       },
       "lg": {
         "$type": "dimension",
         "$value": "var(--components-px-sm)",
-        "$description": "1rem    — px-4"
+        "$description": "1rem    \u2014 px-4"
       }
     },
     "text": {
       "sm": {
         "$type": "dimension",
         "$value": "var(--components-text-sm)",
-        "$description": "0.75rem  — text-xs"
+        "$description": "0.75rem  \u2014 text-xs"
       },
       "md": {
         "$type": "dimension",
         "$value": "var(--components-text-md)",
-        "$description": "0.875rem — shadcn text-sm"
+        "$description": "0.875rem \u2014 shadcn text-sm"
       },
       "lg": {
         "$type": "dimension",
         "$value": "var(--components-text-md)",
-        "$description": "0.875rem — text-sm"
+        "$description": "0.875rem \u2014 text-sm"
       }
     },
     "radius": {
       "sm": {
         "$type": "dimension",
-        "$value": "var(--components-radius-sm)",
-        "$description": "calc(var(--radius) - 2px)"
+        "$value": "var(--input-radius, var(--radius-4xl))"
       },
       "md": {
         "$type": "dimension",
-        "$value": "var(--components-radius-sm)",
-        "$description": "calc(var(--radius) - 2px)"
+        "$value": "var(--input-radius, var(--radius-4xl))"
       },
       "lg": {
         "$type": "dimension",
-        "$value": "var(--components-radius-lg)",
-        "$description": "calc(var(--radius) - 2px)"
+        "$value": "var(--input-radius, var(--radius-4xl))"
       }
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--input) 30%, transparent)"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "var(--input)"
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "placeholder": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "none"
+    },
+    "bg-readonly": {
+      "$type": "color",
+      "$value": "var(--muted)"
     }
   }
 }

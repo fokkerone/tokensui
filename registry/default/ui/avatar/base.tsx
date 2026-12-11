@@ -40,7 +40,7 @@ function AvatarImage({ className, ...props }: AvatarImageProps) {
     <AvatarPrimitive.Image
       data-slot="avatar-image"
       className={cn(
-        "aspect-square h-full w-full object-cover rounded-full",
+        "aspect-square h-full w-full object-cover rounded-(--c-avatar-radius-circle)",
         className,
       )}
       {...props}

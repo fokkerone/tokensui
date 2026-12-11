@@ -2,14 +2,30 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "scroll-area-base",
   "dependencies": [
-    "@base-ui/react"
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@toui/scroll-area-variants"
   ],
   "files": [
     {
       "path": "registry/default/ui/scroll-area/base.tsx",
-      "content": "import * as React from 'react';\nimport { ScrollArea as ScrollAreaPrimitive } from '@base-ui/react';\nimport { cn } from '@/lib/utils';\n\nfunction ScrollArea({ className, children, ...props }: React.ComponentProps<typeof ScrollAreaPrimitive.Root>) {\n  return (\n    <ScrollAreaPrimitive.Root data-slot=\"scroll-area\" className={cn('relative', className)} {...props}>\n      <ScrollAreaPrimitive.Viewport\n        data-slot=\"scroll-area-viewport\"\n        className=\"focus-visible:ring-ring/50 size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:outline-1\"\n      >\n        <ScrollAreaPrimitive.Content>{children}</ScrollAreaPrimitive.Content>\n      </ScrollAreaPrimitive.Viewport>\n      <ScrollBar />\n      <ScrollAreaPrimitive.Corner />\n    </ScrollAreaPrimitive.Root>\n  );\n}\n\nfunction ScrollBar({\n  className,\n  orientation = 'vertical',\n  ...props\n}: React.ComponentProps<typeof ScrollAreaPrimitive.Scrollbar>) {\n  return (\n    <ScrollAreaPrimitive.Scrollbar\n      data-slot=\"scroll-area-scrollbar\"\n      orientation={orientation}\n      className={cn(\n        'flex touch-none p-px transition-[colors,opacity] select-none opacity-0 data-[hovering]:opacity-100 data-[scrolling]:opacity-100 duration-150 delay-300 data-[hovering]:duration-75 data-[scrolling]:duration-75 data-[hovering]:delay-0 data-[scrolling]:delay-0',\n        orientation === 'vertical' && 'h-full w-2 border-l border-l-transparent',\n        orientation === 'horizontal' && 'h-2 flex-col border-t border-t-transparent',\n        className,\n      )}\n      {...props}\n    >\n      <ScrollAreaPrimitive.Thumb data-slot=\"scroll-area-thumb\" className=\"bg-border relative flex-1 rounded-full\" />\n    </ScrollAreaPrimitive.Scrollbar>\n  );\n}\n\nexport { ScrollArea, ScrollBar };\n",
+      "content": "import * as React from 'react';\nimport { ScrollArea as ScrollAreaPrimitive } from '@base-ui/react';\nimport { cn } from '@/lib/utils';\nimport { scrollAreaScrollbarVariants, scrollAreaThumbVariants } from './variants';\n\nfunction ScrollArea({ className, children, ...props }: React.ComponentProps<typeof ScrollAreaPrimitive.Root>) {\n  return (\n    <ScrollAreaPrimitive.Root data-slot=\"scroll-area\" className={cn('relative', className)} {...props}>\n      <ScrollAreaPrimitive.Viewport\n        data-slot=\"scroll-area-viewport\"\n        className=\"focus-visible:ring-ring/50 size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:outline-1\"\n      >\n        <ScrollAreaPrimitive.Content>{children}</ScrollAreaPrimitive.Content>\n      </ScrollAreaPrimitive.Viewport>\n      <ScrollBar />\n      <ScrollAreaPrimitive.Corner />\n    </ScrollAreaPrimitive.Root>\n  );\n}\n\nfunction ScrollBar({\n  className,\n  orientation = 'vertical',\n  ...props\n}: React.ComponentProps<typeof ScrollAreaPrimitive.Scrollbar>) {\n  return (\n    <ScrollAreaPrimitive.Scrollbar\n      data-slot=\"scroll-area-scrollbar\"\n      orientation={orientation}\n      className={cn(\n        scrollAreaScrollbarVariants({ orientation }),\n        'transition-[colors,opacity] opacity-0 data-[hovering]:opacity-100 data-[scrolling]:opacity-100 duration-150 delay-300 data-[hovering]:duration-75 data-[scrolling]:duration-75 data-[hovering]:delay-0 data-[scrolling]:delay-0',\n        className,\n      )}\n      {...props}\n    >\n      <ScrollAreaPrimitive.Thumb data-slot=\"scroll-area-thumb\" className={scrollAreaThumbVariants()} />\n    </ScrollAreaPrimitive.Scrollbar>\n  );\n}\n\nexport { ScrollArea, ScrollBar };\n",
       "type": "registry:ui",
       "target": "components/ui/scroll-area/base.tsx"
+    },
+    {
+      "path": "registry/default/ui/scroll-area/variants.ts",
+      "content": "import { cva } from 'class-variance-authority'\nimport styles from './tokens.module.css'\n\nconst scrollAreaScrollbarVariants = cva(\n  `flex touch-none p-(--scroll-area-padding) select-none ${styles.root}`,\n  {\n    variants: {\n      orientation: {\n        vertical:   'h-full w-(--scroll-area-size) border-l border-l-transparent',\n        horizontal: 'h-(--scroll-area-size) flex-col border-t border-t-transparent',\n      },\n    },\n    defaultVariants: {\n      orientation: 'vertical',\n    },\n  },\n)\n\nconst scrollAreaThumbVariants = cva(\n  `bg-border relative flex-1 rounded-(--scroll-area-thumb-radius) ${styles.root}`,\n)\n\nexport { scrollAreaScrollbarVariants, scrollAreaThumbVariants }\n",
+      "type": "registry:component",
+      "target": "components/ui/scroll-area/variants.ts"
+    },
+    {
+      "path": "registry/default/ui/scroll-area/tokens.module.css",
+      "content": "/* scroll-area tokens — AUTO-GENERATED, do not edit\n   Source: tokens/components/scroll-area.json\n   Run: npm run tokens:build */\n\n@layer component-tokens {\n  .root {\n    --scroll-area-size: var(--component-gap-md);\n    --scroll-area-padding: 1px;\n    --scroll-area-thumb-radius: var(--component-radius-full);\n  }\n}\n",
+      "type": "registry:component",
+      "target": "components/ui/scroll-area/tokens.module.css"
     }
   ],
   "type": "registry:ui"

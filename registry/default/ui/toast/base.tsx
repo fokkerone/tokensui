@@ -4,6 +4,7 @@ import { toastManager, useToast } from "@/registry/default/hooks/use-toast";
 import { cn } from "@/registry/default/lib/utils";
 import { Toast } from "@base-ui/react";
 import { cva } from "class-variance-authority";
+import styles from "./tokens.module.css";
 import {
   CircleAlert,
   CircleCheck,
@@ -35,7 +36,7 @@ export type ToastSwipeDirection = "up" | "down" | "left" | "right";
 
 const toastVariants = cva(
   [
-    "absolute z-[calc(1000-var(--toast-index))] m-0 w-[calc(100%_-_2rem)] sm:w-sm",
+    "absolute z-[calc(1000-var(--toast-index))] m-0 w-[calc(100%_-_2rem)] sm:w-(--c-toast-width-sm)",
     "bg-clip-padding transition-all [transition-property:opacity,transform] duration-200 ease-out select-none",
     'after:absolute after:start-0 after:h-[calc(var(--gap)+1px)] after:w-full after:content-[""]',
     "[transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)+calc(min(var(--toast-index),10)*-1*var(--gap))))_scale(calc(max(0,1-(var(--toast-index)*0.1))))]",
@@ -77,7 +78,7 @@ const toastVariants = cva(
   },
 );
 
-const toastTypeVariants = cva("rounded-lg", {
+const toastTypeVariants = cva("rounded-(--c-toast-radius)", {
   variants: {
     type: {
       loading:
@@ -249,6 +250,7 @@ function ToastList({
                       data-position={toastPosition}
                       data-type={type}
                       className={cn(
+                        styles.root,
                         toastVariants({
                           position: toastPosition as ToastPosition,
                         }),
@@ -270,12 +272,12 @@ function ToastList({
                       ) : (
                         <div
                           className={cn(
-                            "flex items-center justify-between gap-2 p-4 w-full",
+                            "flex items-center justify-between gap-2 p-(--c-toast-padding) w-full",
                             toastTypeVariants({ type: type as ToastType }),
                           )}
                           data-slot="toast-wrapper"
                         >
-                          <div className="flex items-center gap-2.5">
+                          <div className="flex items-center gap-(--c-toast-gap)">
                             {type && TOAST_ICONS[type] && (
                               <div
                                 className="shrink-0 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
@@ -286,11 +288,11 @@ function ToastList({
                             )}
                             <div className="flex flex-col">
                               <Toast.Title
-                                className="text-sm leading-relaxed font-semibold m-0"
+                                className="text-(length:--c-toast-text-title) leading-relaxed font-semibold m-0"
                                 data-slot="toast-title"
                               />
                               <Toast.Description
-                                className="text-xs leading-normal"
+                                className="text-(length:--c-toast-text-desc) leading-normal"
                                 data-slot="toast-description"
                               />
                             </div>
@@ -299,7 +301,7 @@ function ToastList({
                           {(toast.data?.close || showCloseButton) && (
                             <Toast.Close
                               className={cn(
-                                "absolute top-2 end-2 [&_svg]:size-3.5 [&_svg]:opacity-60 hover:[&_svg]:opacity-100 cursor-pointer",
+                                "absolute top-2 end-2 [&_svg]:size-(--c-toast-close-size) [&_svg]:opacity-60 hover:[&_svg]:opacity-100 cursor-pointer",
                               )}
                               data-slot="toast-action"
                               aria-label="Close"

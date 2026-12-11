@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip-variants",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@toui/tooltip-tokens"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/tooltip/variants.ts",
+      "content": "import { cva } from \"class-variance-authority\";\nimport { tokens } from \"@/lib/utils\";\nimport styles from \"./tokens.module.css\";\n//import {  } from \"./tokens\";\n\n/**\n *  variants — uses the CSS-var token pattern.\n *\n * How it works:\n *  1. `variant` sets colour slot vars: --badge-bg, --badge-text\n *  2. `appearance` consumes those slots: bg-(--badge-bg), text-(--badge-text)\n *  3. `size` applies sizing vars from :root (compiled from tokens/components/badge.json):\n *     h-(--badge-height-sm), px-(--badge-px-sm), etc.\n *  4. Themes can override --badge-* or --brand-primary in .theme-X { }\n *     without touching this file.\n */\n\n// const tooltipVariants = cva(\n//   \"\n//   {\n//     variants: {\n//       variant: {\n//         default:\n//           \"dark:border dark:border-border bg-zinc-950 text-white dark:bg-zinc-300 dark:text-black shadow-md shadow-black/5\",\n//         light:\n//           \"border border-border bg-background text-foreground shadow-md shadow-black/5\",\n//       },\n//     },\n//     defaultVariants: {\n//       variant: \"default\",\n//     },\n//   },\n// );\nexport const TooltipVariants = cva(\n  `z-55 animate-in fade-in-0 zoom-in-95 data-closed:animate-out data-[closed]:fade-out-0\n   data-closed:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2\n   data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 w-fit\n   max-w-(--tooltip-max-width) rounded-(--tooltip-radius)\n   px-(--tooltip-px) py-(--tooltip-py) text-sm text-balance ${styles.root}`,\n  {\n    variants: {\n      variant: {\n        default: \"bg-zinc-950 text-white dark:bg-zinc-300 dark:text-black shadow-md\",\n        light: \"border border-border bg-background text-foreground shadow-md\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n    },\n  },\n);\n\nexport const tooltipArrowBackgroundVariants = cva(\"\", {\n  variants: {\n    variant: {\n      default: \"fill-zinc-950 dark:fill-zinc-300 p-24\",\n      light: \"fill-background\",\n    },\n  },\n  defaultVariants: {\n    variant: \"default\",\n  },\n});\n\nexport const tooltipArrowStrokeVariants = cva(\"\", {\n  variants: {\n    variant: {\n      default: \"\",\n      light: \"stroke-background stroke-border\",\n    },\n  },\n  defaultVariants: {\n    variant: \"default\",\n  },\n});\n",
+      "type": "registry:ui",
+      "target": "components/ui/tooltip/variants.ts"
+    },
+    {
+      "path": "registry/default/ui/tooltip/tokens.module.css",
+      "content": "/* tooltip tokens — AUTO-GENERATED, do not edit\n   Source: tokens/components/tooltip.json\n   Run: npm run tokens:build */\n\n@layer component-tokens {\n  .root {\n    --tooltip-px: var(--component-px-sm);\n    --tooltip-py: 0.25rem;\n    --tooltip-text: var(--component-text-xs);\n    --tooltip-radius: var(--component-radius-sm);\n    --tooltip-max-width: 18rem;\n    --tooltip-bg: var(--popover);\n    --tooltip-text-color: var(--popover-foreground);\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/tooltip/tokens.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

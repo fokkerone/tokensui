@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-group-variants",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/button-group/variants.ts",
+      "content": "import { cva } from \"class-variance-authority\";\n\nexport const buttonGroupVariants = cva(\n  \"inline-flex items-stretch\",\n  {\n    variants: {\n      orientation: {\n        horizontal: \"flex-row\",\n        vertical: \"flex-col\",\n      },\n      attached: {\n        true: \"\",\n        false: \"gap-1\",\n      },\n    },\n    defaultVariants: {\n      orientation: \"horizontal\",\n      attached: true,\n    },\n  },\n);\n",
+      "type": "registry:ui",
+      "target": "components/ui/button-group/variants.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -4,13 +4,13 @@
 
 @layer component-tokens {
   .root {
-    --navigation-menu-trigger-height: 2.25rem;
-    --navigation-menu-trigger-px: 1rem;
-    --navigation-menu-trigger-py: 0.5rem;
-    --navigation-menu-trigger-radius: var(--components-radius-xs);
-    --navigation-menu-trigger-text: var(--components-text-sm);
-    --navigation-menu-popup-radius: var(--components-radius-md);
-    --navigation-menu-link-radius: var(--components-radius-xs);
-    --navigation-menu-link-padding: 0.5rem;
+    --c-navigation-menu-trigger-height: var(--navigation-menu-trigger-height, 2.25rem);
+    --c-navigation-menu-trigger-px: var(--navigation-menu-trigger-px, 1rem);
+    --c-navigation-menu-trigger-py: var(--navigation-menu-trigger-py, 0.5rem);
+    --c-navigation-menu-trigger-radius: var(--navigation-menu-trigger-radius, var(--components-radius-md));
+    --c-navigation-menu-trigger-text: var(--navigation-menu-trigger-text, var(--components-text-sm));
+    --c-navigation-menu-popup-radius: var(--navigation-menu-popup-radius, var(--components-radius-md));
+    --c-navigation-menu-link-radius: var(--navigation-menu-link-radius, var(--components-radius-xs));
+    --c-navigation-menu-link-padding: var(--navigation-menu-link-padding, 0.5rem);
   }
 }

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sheet-tokens",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/sheet/tokens.ts",
+      "content": "/**\n * Sheet Component Tokens — Tier 3\n */\n\nexport const SHEET_VARS = {\n  width: {\n    sm:   '--sheet-width-sm',\n    md:   '--sheet-width-md',\n    lg:   '--sheet-width-lg',\n    xl:   '--sheet-width-xl',\n    full: '--sheet-width-full',\n  },\n  px:  '--sheet-px',\n  py:  '--sheet-py',\n  gap: '--sheet-gap',\n} as const\n",
+      "type": "registry:ui",
+      "target": "components/ui/sheet/tokens.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

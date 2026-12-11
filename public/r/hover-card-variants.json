@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hover-card-variants",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/hover-card/variants.ts",
+      "content": "import { cva } from 'class-variance-authority'\nimport styles from './tokens.module.css'\n\n/**\n * Hover Card variants — shared between the Base UI (`base.tsx`) and Radix\n * (`radix.tsx`) implementations.\n *\n * The two libraries render structurally different floating panels, so each\n * exposes its own variant to preserve the exact original class list:\n *  - Base UI: ring + tight padding (p-2.5) + larger radius (rounded-lg)\n *  - Radix:   border + wide padding (p-4) + smaller radius (rounded-md)\n *\n * Shared vars (`--hover-card-width`, `--hover-card-bg`, `--hover-card-text-color`)\n * are consumed by both; divergent padding/radius use dedicated token vars.\n */\n\n// Base UI PreviewCard popup — ring-based, tight padding.\nconst hoverCardPopupVariants = cva(\n  `data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0\n   data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2\n   data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2\n   data-[side=top]:slide-in-from-bottom-2 data-[side=inline-start]:slide-in-from-right-2\n   data-[side=inline-end]:slide-in-from-left-2 ring-foreground/10 bg-(--hover-card-bg)\n   text-(--hover-card-text-color) w-(--hover-card-width) rounded-(--hover-card-radius)\n   p-(--hover-card-padding) text-sm shadow-md ring-1 duration-100 z-50\n   origin-(--transform-origin) outline-hidden ${styles.root}`,\n)\n\n// Radix HoverCard content — border-based, wide padding.\nconst hoverCardContentVariants = cva(\n  `bg-(--hover-card-bg) text-(--hover-card-text-color) data-[state=open]:animate-in\n   data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0\n   data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2\n   data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2\n   data-[side=top]:slide-in-from-bottom-2 z-50 w-(--hover-card-width)\n   origin-(--radix-hover-card-content-transform-origin) rounded-(--hover-card-radius-bordered)\n   border p-(--hover-card-padding-bordered) shadow-md outline-hidden ${styles.root}`,\n)\n\nexport { hoverCardPopupVariants, hoverCardContentVariants }\n",
+      "type": "registry:ui",
+      "target": "components/ui/hover-card/variants.ts"
+    },
+    {
+      "path": "registry/default/ui/hover-card/tokens.module.css",
+      "content": "/* hover-card tokens — AUTO-GENERATED, do not edit\n   Source: tokens/components/hover-card.json\n   Run: npm run tokens:build */\n\n@layer component-tokens {\n  .root {\n    --hover-card-width: 16rem;\n    --hover-card-radius: var(--component-radius-md);\n    --hover-card-padding: 0.625rem;\n    --hover-card-radius-bordered: var(--component-radius-sm);\n    --hover-card-padding-bordered: var(--component-px-md);\n    --hover-card-bg: var(--popover);\n    --hover-card-text-color: var(--popover-foreground);\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/hover-card/tokens.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

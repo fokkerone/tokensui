@@ -33,6 +33,12 @@ export const sitemapConfig: SitemapConfig = {
       description:
         "Comprehensive documentation covering installation, theming, and advanced usage patterns.",
     },
+    {
+      title: "LLM Wiki",
+      href: "/wiki",
+      description:
+        "Every component with API, design tokens, docs, examples, source code and change history, also as Markdown for LLMs.",
+    },
 
     // {
     //   title: 'Examples',

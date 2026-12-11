@@ -35,12 +35,12 @@ export const TooltipVariants = cva(
   `z-55 animate-in fade-in-0 zoom-in-95 data-closed:animate-out data-[closed]:fade-out-0
    data-closed:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2
    data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 w-fit
-   max-w-(--tooltip-max-width) rounded-(--tooltip-radius)
-   px-(--tooltip-px) py-(--tooltip-py) text-sm text-balance ${styles.root}`,
+   max-w-(--c-tooltip-max-width) rounded-(--c-tooltip-radius)
+   px-(--c-tooltip-px) py-(--c-tooltip-py) text-(length:--c-tooltip-text) leading-5 text-balance ${styles.root}`,
   {
     variants: {
       variant: {
-        default: "bg-zinc-950 text-white dark:bg-zinc-300 dark:text-black shadow-md",
+        default: "bg-(--c-tooltip-bg) text-(--c-tooltip-text-color) shadow-md",
         light: "border border-border bg-background text-foreground shadow-md",
       },
     },
@@ -53,7 +53,7 @@ export const TooltipVariants = cva(
 export const tooltipArrowBackgroundVariants = cva("", {
   variants: {
     variant: {
-      default: "fill-zinc-950 dark:fill-zinc-300 p-24",
+      default: "fill-(--c-tooltip-bg) p-24",
       light: "fill-background",
     },
   },

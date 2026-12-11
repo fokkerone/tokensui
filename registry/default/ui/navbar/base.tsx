@@ -42,7 +42,7 @@ const NavbarItem = ({
               <span className="sr-only">{label}</span>
             </div>
           ) : (
-            <Button variant="icon" className="h-12">
+            <Button variant="icon" className="h-(--c-navbar-item-height)">
               <span>
                 {children}
                 <span className="sr-only">{label}</span>

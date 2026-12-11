@@ -64,6 +64,13 @@ export const COLOR_THEMES: ColorTheme[] = [
     primary: 'oklch(0.769 0.188 70.08)',
     primaryDark: 'oklch(0.828 0.189 84.429)',
   },
+  {
+    name: 'custom',
+    label: 'Custom',
+    description: 'Your theme from the Themeroller',
+    primary: 'var(--primary)',
+    primaryDark: 'var(--primary)',
+  },
 ]
 
 export const DEFAULT_COLOR_THEME = 'default'

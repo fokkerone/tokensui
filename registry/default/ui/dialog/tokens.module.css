@@ -4,10 +4,10 @@
 
 @layer component-tokens {
   .root {
-    --dialog-px: var(--components-px-xl);
-    --dialog-py: var(--components-px-xl);
-    --dialog-gap: var(--components-gap-lg);
-    --dialog-radius: var(--components-radius-lg);
-    --dialog-max-width: 32rem;
+    --c-dialog-px: var(--dialog-px, var(--components-px-xl));
+    --c-dialog-py: var(--dialog-py, var(--components-px-xl));
+    --c-dialog-gap: var(--dialog-gap, var(--components-gap-lg));
+    --c-dialog-radius: var(--dialog-radius, var(--components-radius-lg));
+    --c-dialog-max-width: var(--dialog-max-width, 32rem);
   }
 }

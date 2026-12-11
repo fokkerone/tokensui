@@ -3,32 +3,56 @@
   "primary": {
     "$type": "color",
     "$value": "oklch(0.769 0.188 70.08)",
-    "$extensions": { "mode": { "dark": "oklch(0.828 0.189 84.429)" } }
+    "$extensions": {
+      "mode": {
+        "dark": "oklch(0.828 0.189 84.429)"
+      }
+    }
   },
   "primary-foreground": {
     "$type": "color",
     "$value": "oklch(0.145 0 0)",
-    "$extensions": { "mode": { "dark": "oklch(0.145 0 0)" } }
+    "$extensions": {
+      "mode": {
+        "dark": "oklch(0.145 0 0)"
+      }
+    }
   },
   "ring": {
     "$type": "color",
     "$value": "oklch(0.769 0.188 70.08)",
-    "$extensions": { "mode": { "dark": "oklch(0.828 0.189 84.429)" } }
+    "$extensions": {
+      "mode": {
+        "dark": "oklch(0.828 0.189 84.429)"
+      }
+    }
   },
   "sidebar-primary": {
     "$type": "color",
     "$value": "oklch(0.769 0.188 70.08)",
-    "$extensions": { "mode": { "dark": "oklch(0.828 0.189 84.429)" } }
+    "$extensions": {
+      "mode": {
+        "dark": "oklch(0.828 0.189 84.429)"
+      }
+    }
   },
   "sidebar-primary-foreground": {
     "$type": "color",
     "$value": "oklch(0.145 0 0)",
-    "$extensions": { "mode": { "dark": "oklch(0.145 0 0)" } }
+    "$extensions": {
+      "mode": {
+        "dark": "oklch(0.145 0 0)"
+      }
+    }
   },
   "sidebar-ring": {
     "$type": "color",
     "$value": "oklch(0.769 0.188 70.08)",
-    "$extensions": { "mode": { "dark": "oklch(0.828 0.189 84.429)" } }
+    "$extensions": {
+      "mode": {
+        "dark": "oklch(0.828 0.189 84.429)"
+      }
+    }
   },
   "radius": {
     "$type": "dimension",
@@ -37,60 +61,101 @@
   "background": {
     "$type": "color",
     "$value": "oklch(0.9499 0.0031 57.18)",
-    "$extensions": { "mode": { "dark": "oklch(0.18 0.018 85)" } }
+    "$extensions": {
+      "mode": {
+        "dark": "oklch(0.18 0.018 85)"
+      }
+    }
   },
   "foreground": {
     "$type": "color",
     "$value": "oklch(0.18 0.02 85)",
-    "$extensions": { "mode": { "dark": "oklch(0.93 0.012 85)" } }
+    "$extensions": {
+      "mode": {
+        "dark": "oklch(0.93 0.012 85)"
+      }
+    }
   },
   "card": {
     "$type": "color",
     "$value": "oklch(0.95 0.014 85)",
-    "$extensions": { "mode": { "dark": "oklch(0.22 0.02 85)" } }
+    "$extensions": {
+      "mode": {
+        "dark": "oklch(0.22 0.02 85)"
+      }
+    }
   },
   "card-foreground": {
     "$type": "color",
     "$value": "oklch(0.18 0.02 85)",
-    "$extensions": { "mode": { "dark": "oklch(0.93 0.012 85)" } }
+    "$extensions": {
+      "mode": {
+        "dark": "oklch(0.93 0.012 85)"
+      }
+    }
   },
   "popover": {
     "$type": "color",
     "$value": "oklch(0.95 0.014 85)",
-    "$extensions": { "mode": { "dark": "oklch(0.22 0.02 85)" } }
+    "$extensions": {
+      "mode": {
+        "dark": "oklch(0.22 0.02 85)"
+      }
+    }
   },
   "popover-foreground": {
     "$type": "color",
     "$value": "oklch(0.18 0.02 85)",
-    "$extensions": { "mode": { "dark": "oklch(0.93 0.012 85)" } }
+    "$extensions": {
+      "mode": {
+        "dark": "oklch(0.93 0.012 85)"
+      }
+    }
   },
   "muted": {
     "$type": "color",
     "$value": "oklch(0.884 0.01 85)",
-    "$extensions": { "mode": { "dark": "oklch(0.28 0.022 85)" } }
+    "$extensions": {
+      "mode": {
+        "dark": "oklch(0.28 0.022 85)"
+      }
+    }
   },
-
   "muted-foreground": {
     "$type": "color",
     "$value": "oklch(0.45 0.03 85)",
-    "$extensions": { "mode": { "dark": "oklch(0.62 0.025 85)" } }
+    "$extensions": {
+      "mode": {
+        "dark": "oklch(0.62 0.025 85)"
+      }
+    }
   },
-
   "accent": {
     "$type": "color",
     "$value": "oklch(0.45 0.03 85)",
-    "$extensions": { "mode": { "dark": "oklch(0.62 0.025 85)" } }
+    "$extensions": {
+      "mode": {
+        "dark": "oklch(0.62 0.025 85)"
+      }
+    }
   },
   "border": {
     "$type": "color",
     "$value": "oklch(0.87 0.02 85)",
-    "$extensions": { "mode": { "dark": "oklch(0.30 0.022 85)" } }
+    "$extensions": {
+      "mode": {
+        "dark": "oklch(0.30 0.022 85)"
+      }
+    }
   },
-
   "sidebar-background": {
     "$type": "color",
     "$value": "oklch(0.94 0.015 85)",
-    "$extensions": { "mode": { "dark": "oklch(0.20 0.019 85)" } }
+    "$extensions": {
+      "mode": {
+        "dark": "oklch(0.20 0.019 85)"
+      }
+    }
   },
   "component-px-2xs": {
     "$type": "dimension",
@@ -136,24 +201,104 @@
     "$type": "dimension",
     "$value": "calc(var(--spacing) * 5)"
   },
-
-  "input": {
-    "px": {
-      "sm": { "$type": "dimension", "$value": "calc(var(--spacing) * 5)" },
-      "md": { "$type": "dimension", "$value": "calc(var(--spacing) * 6)" },
-      "lg": { "$type": "dimension", "$value": "calc(var(--spacing) * 7.5)" }
-    }
-  },
-
-  "badge": {
-    "height": {
-      "sm": { "$type": "dimension", "$value": "calc(var(--spacing) * 5)" },
-      "md": { "$type": "dimension", "$value": "calc(var(--spacing) * 6)" },
-      "lg": { "$type": "dimension", "$value": "calc(var(--spacing) * 7.5)" }
-    }
-  },
   "font-sans": {
     "$type": "fontFamily",
     "$value": "var(--font-google-sans)"
+  },
+  "context": {
+    "card": {
+      "comp": {
+        "button": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "0.75rem"
+          }
+        }
+      }
+    }
+  },
+  "comp": {
+    "input": {
+      "px": {
+        "sm": {
+          "$type": "dimension",
+          "$value": "calc(var(--spacing) * 5)"
+        },
+        "md": {
+          "$type": "dimension",
+          "$value": "calc(var(--spacing) * 6)"
+        },
+        "lg": {
+          "$type": "dimension",
+          "$value": "calc(var(--spacing) * 7.5)"
+        }
+      }
+    },
+    "badge": {
+      "height": {
+        "sm": {
+          "$type": "dimension",
+          "$value": "calc(var(--spacing) * 5)"
+        },
+        "md": {
+          "$type": "dimension",
+          "$value": "calc(var(--spacing) * 6)"
+        },
+        "lg": {
+          "$type": "dimension",
+          "$value": "calc(var(--spacing) * 7.5)"
+        }
+      }
+    },
+    "button": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "9999px"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "700"
+      },
+      "default": {
+        "shadow": {
+          "$type": "shadow",
+          "$value": "0 3px 0 0 color-mix(in oklch, var(--primary) 55%, black)"
+        }
+      },
+      "outline": {
+        "shadow": {
+          "$type": "shadow",
+          "$value": "0 3px 0 0 var(--border)"
+        }
+      },
+      "secondary": {
+        "shadow": {
+          "$type": "shadow",
+          "$value": "0 3px 0 0 color-mix(in oklch, var(--secondary) 70%, black)"
+        }
+      },
+      "height": {
+        "xs": {
+          "$type": "dimension",
+          "$value": "2.5rem"
+        },
+        "sm": {
+          "$type": "dimension",
+          "$value": "3rem"
+        },
+        "md": {
+          "$type": "dimension",
+          "$value": "3.75rem"
+        },
+        "lg": {
+          "$type": "dimension",
+          "$value": "4.5rem"
+        },
+        "xl": {
+          "$type": "dimension",
+          "$value": "5.5rem"
+        }
+      }
+    }
   }
 }

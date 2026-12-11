@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion-tokens",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/accordion/tokens.ts",
+      "content": "/**\n * Accordion Component Tokens — Tier 3\n */\n\nexport const ACCORDION_VARS = {\n  px:     '--accordion-px',\n  py:     '--accordion-py',\n  gap:    '--accordion-gap',\n  radius: '--accordion-radius',\n} as const\n",
+      "type": "registry:ui",
+      "target": "components/ui/accordion/tokens.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

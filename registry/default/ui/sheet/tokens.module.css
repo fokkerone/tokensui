@@ -4,13 +4,9 @@
 
 @layer component-tokens {
   .root {
-    --sheet-width-sm: 20rem;
-    --sheet-width-md: 24rem;
-    --sheet-width-lg: 32rem;
-    --sheet-width-xl: 40rem;
-    --sheet-width-full: 100vw;
-    --sheet-px: var(--components-px-xl);
-    --sheet-py: var(--components-px-xl);
-    --sheet-gap: var(--components-gap-lg);
+    --c-sheet-max-width: var(--sheet-max-width, 24rem);
+    --c-sheet-px: var(--sheet-px, calc(var(--spacing) * 4));
+    --c-sheet-content-padding: var(--sheet-content-padding, calc(var(--spacing) * 6));
+    --c-sheet-gap: var(--sheet-gap, calc(var(--spacing) * 4));
   }
 }

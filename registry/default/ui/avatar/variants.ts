@@ -1,7 +1,5 @@
 import { cva } from "class-variance-authority";
 import styles from "./tokens.module.css";
-import { tokens } from '@/lib/utils'
-import { avatarSizes } from './tokens'
 
 const AvatarRootVariants = cva(`relative flex shrink-0 ${styles.root}`, {
   variants: {
@@ -15,11 +13,11 @@ const AvatarRootVariants = cva(`relative flex shrink-0 ${styles.root}`, {
       true: "opacity-50 pointer-events-none",
     },
     size: {
-      xs: tokens(avatarSizes, 'xs'),
-      sm: tokens(avatarSizes, 'sm'),
-      md: tokens(avatarSizes, 'md'),
-      lg: tokens(avatarSizes, 'lg'),
-      xl: tokens(avatarSizes, 'xl'),
+      xs: "size-(--c-avatar-size-xs)",
+      sm: "size-(--c-avatar-size-sm)",
+      md: "size-(--c-avatar-size-md)",
+      lg: "size-(--c-avatar-size-lg)",
+      xl: "size-(--c-avatar-size-xl)",
     },
   },
   compoundVariants: [],
@@ -30,13 +28,13 @@ const AvatarRootVariants = cva(`relative flex shrink-0 ${styles.root}`, {
 });
 
 const AvatarImageVariants = cva(
-  `aspect-square h-full w-full object-cover rounded-full`,
+  `aspect-square h-full w-full object-cover rounded-(--c-avatar-radius-circle)`,
   {
     variants: {
       shape: {
-        circle: "rounded-full",
-        square: "rounded-none",
-        rounded: "rounded-md",
+        circle: "rounded-(--c-avatar-radius-circle)",
+        square: "rounded-(--c-avatar-radius-square)",
+        rounded: "rounded-(--c-avatar-radius-rounded)",
       },
     },
     compoundVariants: [{ shape: "circle", className: "" }],
@@ -53,16 +51,16 @@ const AvatarFallbackVariants = cva(
   {
     variants: {
       shape: {
-        circle: "rounded-full",
-        square: "rounded-none",
-        rounded: "rounded-md",
+        circle: "rounded-(--c-avatar-radius-circle)",
+        square: "rounded-(--c-avatar-radius-square)",
+        rounded: "rounded-(--c-avatar-radius-rounded)",
       },
       size: {
-        xs: "text-xs",
-        sm: "text-xs",
-        md: "text-md",
-        lg: "text-lg",
-        xl: "text-lg",
+        xs: "text-(length:--c-avatar-text-xs)",
+        sm: "text-(length:--c-avatar-text-sm)",
+        md: "text-(length:--c-avatar-text-md)",
+        lg: "text-(length:--c-avatar-text-lg)",
+        xl: "text-(length:--c-avatar-text-xl)",
       },
     },
     compoundVariants: [],
@@ -73,14 +71,14 @@ const AvatarFallbackVariants = cva(
   },
 );
 
-const AvatarBadgeVariants = cva(`absolute flex items-center justify-center`, {
+const AvatarBadgeVariants = cva(`absolute flex items-center justify-center ${styles.root}`, {
   variants: {
     size: {
-      xs: "size-5",
-      sm: "size-5",
-      md: "size-3",
-      lg: "auto",
-      xl: "size-5",
+      xs: "size-(--c-avatar-badge-size-xs)",
+      sm: "size-(--c-avatar-badge-size-sm)",
+      md: "size-(--c-avatar-badge-size-md)",
+      lg: "size-(--c-avatar-badge-size-lg)",
+      xl: "size-(--c-avatar-badge-size-xl)",
     },
 
     shape: {
@@ -109,13 +107,13 @@ const AvatarBadgeVariants = cva(`absolute flex items-center justify-center`, {
   },
 });
 
-const AvatarStatusVariants = cva(`rounded-full ring-background`, {
+const AvatarStatusVariants = cva(`rounded-full ring-background ${styles.root}`, {
   variants: {
     size: {
-      sm: "size-1.5",
-      md: "size-2",
-      lg: "size-2.5",
-      xl: "size-3.5",
+      sm: "size-(--c-avatar-status-size-sm)",
+      md: "size-(--c-avatar-status-size-md)",
+      lg: "size-(--c-avatar-status-size-lg)",
+      xl: "size-(--c-avatar-status-size-xl)",
     },
     variant: {
       online: "bg-green-500 ring-2",

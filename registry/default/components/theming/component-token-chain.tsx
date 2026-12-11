@@ -15,7 +15,7 @@ export default function ComponentTokenChain() {
     {
       layer: 'CSS Custom Property',
       file: 'tokens/output/tokens.css',
-      code: `:root {\n  --button-height-md: var(--component-height-md);\n  --button-radius:    var(--component-radius-sm);\n}`,
+      code: `:root {\n  --c-button-height-md: var(--component-height-md);\n  --button-radius:    var(--component-radius-sm);\n}`,
       bg: 'bg-secondary',
       border: 'border-border',
       label: 'Style Dictionary output',
@@ -23,7 +23,7 @@ export default function ComponentTokenChain() {
     {
       layer: 'Tailwind Token Map',
       file: 'registry/default/ui/button/tokens.ts',
-      code: `export const buttonSizes = {\n  md: {\n    height: 'h-(--button-height-md)',\n    radius: 'rounded-(--button-radius)',\n    px:     'px-(--button-px-md)',\n  }\n}`,
+      code: `export const buttonSizes = {\n  md: {\n    height: 'h-(--c-button-height-md)',\n    radius: 'rounded-(--button-radius)',\n    px:     'px-(--c-button-px-md)',\n  }\n}`,
       bg: 'bg-accent',
       border: 'border-border',
       label: 'Token map',

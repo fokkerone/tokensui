@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-tokens",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/toggle/tokens.ts",
+      "content": "/**\n * Toggle Component Tokens — Tier 3\n */\n\nexport const TOGGLE_VARS = {\n  height:   { sm: '--toggle-height-sm',   md: '--toggle-height-md',   lg: '--toggle-height-lg' },\n  minWidth: { sm: '--toggle-min-width-sm',md: '--toggle-min-width-md',lg: '--toggle-min-width-lg' },\n  px:       { sm: '--toggle-px-sm',       md: '--toggle-px-md',       lg: '--toggle-px-lg' },\n  gap:      { sm: '--toggle-gap-sm',      md: '--toggle-gap-md',      lg: '--toggle-gap-lg' },\n  text:     { sm: '--toggle-text-sm',     md: '--toggle-text-md',     lg: '--toggle-text-lg' },\n  iconSize: { sm: '--toggle-icon-size-sm',md: '--toggle-icon-size-md',lg: '--toggle-icon-size-lg' },\n  radius: '--toggle-radius',\n} as const\n\nexport const toggleSizes = {\n  sm: {\n    height:   'h-(--toggle-height-sm)',\n    minWidth: 'min-w-(--toggle-min-width-sm)',\n    px:       'px-(--toggle-px-sm)',\n    gap:      'gap-(--toggle-gap-sm)',\n    text:     'text-(length:--toggle-text-sm)',\n    icon:     '[&_svg]:size-(--toggle-icon-size-sm)',\n    radius:   'rounded-(--toggle-radius)',\n  },\n  md: {\n    height:   'h-(--toggle-height-md)',\n    minWidth: 'min-w-(--toggle-min-width-md)',\n    px:       'px-(--toggle-px-md)',\n    gap:      'gap-(--toggle-gap-md)',\n    text:     'text-(length:--toggle-text-md)',\n    icon:     '[&_svg]:size-(--toggle-icon-size-md)',\n    radius:   'rounded-(--toggle-radius)',\n  },\n  lg: {\n    height:   'h-(--toggle-height-lg)',\n    minWidth: 'min-w-(--toggle-min-width-lg)',\n    px:       'px-(--toggle-px-lg)',\n    gap:      'gap-(--toggle-gap-lg)',\n    text:     'text-(length:--toggle-text-lg)',\n    icon:     '[&_svg]:size-(--toggle-icon-size-lg)',\n    radius:   'rounded-(--toggle-radius)',\n  },\n} satisfies Record<string, Record<string, string>>\n",
+      "type": "registry:ui",
+      "target": "components/ui/toggle/tokens.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

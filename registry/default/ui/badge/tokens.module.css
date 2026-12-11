@@ -4,24 +4,50 @@
 
 @layer component-tokens {
   .root {
-    --badge-height-sm: calc(var(--spacing) * 4.5);
-    --badge-height-md: calc(var(--spacing) * 5);
-    --badge-height-lg: calc(var(--spacing) * 6);
-    --badge-radius: var(--components-radius-sm);
-    --badge-px-sm: var(--components-px-xs);
-    --badge-px-md: var(--components-px-sm);
-    --badge-px-lg: var(--components-px-md);
-    --badge-gap-sm: var(--components-gap-xs);
-    --badge-gap-md: var(--components-gap-xs);
-    --badge-gap-lg: var(--components-gap-sm);
-    --badge-text-sm: calc(var(--spacing) * 3);
-    --badge-text-md: calc(var(--spacing) * 3);
-    --badge-text-lg: calc(var(--spacing) * 3.5);
-    --badge-icon-sm: calc(var(--spacing) * 3);
-    --badge-icon-md: calc(var(--spacing) * 3.5);
-    --badge-icon-lg: calc(var(--spacing) * 3.5);
-    --badge-min-width-sm: calc(var(--spacing) * 5);
-    --badge-min-width-md: calc(var(--spacing) * 6);
-    --badge-min-width-lg: calc(var(--spacing) * 7);
+    --c-badge-height-sm: var(--badge-height-sm, calc(var(--spacing) * 4.5));
+    --c-badge-height-md: var(--badge-height-md, calc(var(--spacing) * 5));
+    --c-badge-height-lg: var(--badge-height-lg, calc(var(--spacing) * 6));
+    --c-badge-radius: var(--badge-radius, var(--radius-4xl));
+    --c-badge-px-sm: var(--badge-px-sm, calc(calc(var(--spacing) * 1.5) - var(--c-badge-border-width)));
+    --c-badge-px-md: var(--badge-px-md, calc(calc(var(--spacing) * 2) - var(--c-badge-border-width)));
+    --c-badge-px-lg: var(--badge-px-lg, calc(calc(var(--spacing) * 3) - var(--c-badge-border-width)));
+    --c-badge-gap-sm: var(--badge-gap-sm, var(--components-gap-xs));
+    --c-badge-gap-md: var(--badge-gap-md, var(--components-gap-xs));
+    --c-badge-gap-lg: var(--badge-gap-lg, var(--components-gap-sm));
+    --c-badge-text-sm: var(--badge-text-sm, calc(var(--spacing) * 3));
+    --c-badge-text-md: var(--badge-text-md, calc(var(--spacing) * 3));
+    --c-badge-text-lg: var(--badge-text-lg, calc(var(--spacing) * 3.5));
+    --c-badge-icon-sm: var(--badge-icon-sm, calc(var(--spacing) * 3));
+    --c-badge-icon-md: var(--badge-icon-md, calc(var(--spacing) * 3));
+    --c-badge-icon-lg: var(--badge-icon-lg, calc(var(--spacing) * 3.5));
+    --c-badge-min-width-sm: var(--badge-min-width-sm, calc(var(--spacing) * 5));
+    --c-badge-min-width-md: var(--badge-min-width-md, calc(var(--spacing) * 6));
+    --c-badge-min-width-lg: var(--badge-min-width-lg, calc(var(--spacing) * 7));
+    --c-badge-border-width: var(--badge-border-width, var(--border-width));
+    --c-badge-font-weight: var(--badge-font-weight, 500);
+    --c-badge-primary-bg: var(--badge-primary-bg, var(--color-primary));
+    --c-badge-primary-fg: var(--badge-primary-fg, var(--color-primary-foreground));
+    --c-badge-primary-tint: var(--badge-primary-tint, var(--color-primary));
+    --c-badge-secondary-bg: var(--badge-secondary-bg, var(--color-secondary));
+    --c-badge-secondary-fg: var(--badge-secondary-fg, var(--color-secondary-foreground));
+    --c-badge-secondary-tint: var(--badge-secondary-tint, var(--color-secondary));
+    --c-badge-success-bg: var(--badge-success-bg, var(--color-success));
+    --c-badge-success-fg: var(--badge-success-fg, var(--color-success-foreground));
+    --c-badge-success-tint: var(--badge-success-tint, var(--color-success-foreground-inverse));
+    --c-badge-warning-bg: var(--badge-warning-bg, var(--color-warning));
+    --c-badge-warning-fg: var(--badge-warning-fg, var(--color-warning-foreground));
+    --c-badge-warning-tint: var(--badge-warning-tint, var(--color-amber-700));
+    --c-badge-info-bg: var(--badge-info-bg, var(--color-info));
+    --c-badge-info-fg: var(--badge-info-fg, var(--color-info-foreground));
+    --c-badge-info-tint: var(--badge-info-tint, var(--color-blue-800));
+    --c-badge-destructive-bg: var(--badge-destructive-bg, var(--color-destructive));
+    --c-badge-destructive-fg: var(--badge-destructive-fg, var(--color-destructive-foreground));
+    --c-badge-destructive-tint: var(--badge-destructive-tint, var(--color-red-700));
+  }
+
+  :global(.dark) .root {
+    --c-badge-warning-tint: var(--badge-warning-tint, var(--color-amber-400));
+    --c-badge-info-tint: var(--badge-info-tint, var(--color-blue-400));
+    --c-badge-destructive-tint: var(--badge-destructive-tint, var(--color-rose-400));
   }
 }

@@ -4,78 +4,82 @@
       "sm": {
         "$type": "dimension",
         "$value": "calc(var(--spacing) * 4.5)",
-        "$description": "1.125rem — 18px"
+        "$description": "1.125rem \u2014 18px"
       },
       "md": {
         "$type": "dimension",
         "$value": "calc(var(--spacing) * 5)",
-        "$description": "1.25rem  — 20px"
+        "$description": "1.25rem  \u2014 20px"
       },
       "lg": {
         "$type": "dimension",
         "$value": "calc(var(--spacing) * 6)",
-        "$description": "1.5rem   — 24px"
+        "$description": "1.5rem   \u2014 24px"
       }
     },
     "radius": {
       "$type": "dimension",
-      "$value": "var(--components-radius-sm)",
-      "$description": "calc(var(--radius) - 2px)"
+      "$value": "var(--badge-radius, var(--radius-4xl))"
     },
     "px": {
       "sm": {
         "$type": "dimension",
-        "$value": "var(--components-px-xs)",
-        "$description": "0.5rem — px-2"
+        "$value": "calc(calc(var(--spacing) * 1.5) - var(--c-badge-border-width))"
       },
       "md": {
         "$type": "dimension",
-        "$value": "var(--components-px-sm)",
-        "$description": "0.75rem — px-3"
+        "$value": "calc(calc(var(--spacing) * 2) - var(--c-badge-border-width))"
       },
       "lg": {
         "$type": "dimension",
-        "$value": "var(--components-px-md)",
-        "$description": "1rem — px-4"
+        "$value": "calc(calc(var(--spacing) * 3) - var(--c-badge-border-width))"
       }
     },
     "gap": {
-      "sm": { "$type": "dimension", "$value": "var(--components-gap-xs)" },
-      "md": { "$type": "dimension", "$value": "var(--components-gap-xs)" },
-      "lg": { "$type": "dimension", "$value": "var(--components-gap-sm)" }
+      "sm": {
+        "$type": "dimension",
+        "$value": "var(--components-gap-xs)"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "var(--components-gap-xs)"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "var(--components-gap-sm)"
+      }
     },
     "text": {
       "sm": {
         "$type": "dimension",
         "$value": "calc(var(--spacing) * 3)",
-        "$description": "0.75rem — 12px — für 18px Badge"
+        "$description": "0.75rem \u2014 12px \u2014 f\u00fcr 18px Badge"
       },
       "md": {
         "$type": "dimension",
         "$value": "calc(var(--spacing) * 3)",
-        "$description": "0.75rem — 12px — für 20px Badge"
+        "$description": "0.75rem \u2014 12px \u2014 f\u00fcr 20px Badge"
       },
       "lg": {
         "$type": "dimension",
         "$value": "calc(var(--spacing) * 3.5)",
-        "$description": "0.875rem — 14px — für 24px Badge"
+        "$description": "0.875rem \u2014 14px \u2014 f\u00fcr 24px Badge"
       }
     },
     "icon": {
       "sm": {
         "$type": "dimension",
         "$value": "calc(var(--spacing) * 3)",
-        "$description": "0.75rem — 12px"
+        "$description": "0.75rem \u2014 12px"
       },
       "md": {
         "$type": "dimension",
-        "$value": "calc(var(--spacing) * 3.5)",
-        "$description": "0.875rem — 14px"
+        "$value": "calc(var(--spacing) * 3)"
       },
       "lg": {
         "$type": "dimension",
         "$value": "calc(var(--spacing) * 3.5)",
-        "$description": "0.875rem — 14px"
+        "$description": "0.875rem \u2014 14px"
       }
     },
     "min-width": {
@@ -93,6 +97,113 @@
         "$type": "dimension",
         "$value": "calc(var(--spacing) * 7)",
         "$description": "1.75rem"
+      }
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "var(--badge-border-width, var(--border-width))"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "500"
+    },
+    "primary": {
+      "bg": {
+        "$type": "color",
+        "$value": "var(--color-primary)"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "var(--color-primary-foreground)"
+      },
+      "tint": {
+        "$type": "color",
+        "$value": "var(--color-primary)"
+      }
+    },
+    "secondary": {
+      "bg": {
+        "$type": "color",
+        "$value": "var(--color-secondary)"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "var(--color-secondary-foreground)"
+      },
+      "tint": {
+        "$type": "color",
+        "$value": "var(--color-secondary)"
+      }
+    },
+    "success": {
+      "bg": {
+        "$type": "color",
+        "$value": "var(--color-success)"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "var(--color-success-foreground)"
+      },
+      "tint": {
+        "$type": "color",
+        "$value": "var(--color-success-foreground-inverse)"
+      }
+    },
+    "warning": {
+      "bg": {
+        "$type": "color",
+        "$value": "var(--color-warning)"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "var(--color-warning-foreground)"
+      },
+      "tint": {
+        "$type": "color",
+        "$value": "var(--color-amber-700)",
+        "$extensions": {
+          "mode": {
+            "dark": "var(--color-amber-400)"
+          }
+        }
+      }
+    },
+    "info": {
+      "bg": {
+        "$type": "color",
+        "$value": "var(--color-info)"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "var(--color-info-foreground)"
+      },
+      "tint": {
+        "$type": "color",
+        "$value": "var(--color-blue-800)",
+        "$extensions": {
+          "mode": {
+            "dark": "var(--color-blue-400)"
+          }
+        }
+      }
+    },
+    "destructive": {
+      "bg": {
+        "$type": "color",
+        "$value": "var(--color-destructive)"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "var(--color-destructive-foreground)"
+      },
+      "tint": {
+        "$type": "color",
+        "$value": "var(--color-red-700)",
+        "$extensions": {
+          "mode": {
+            "dark": "var(--color-rose-400)"
+          }
+        }
       }
     }
   }

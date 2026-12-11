@@ -6,6 +6,9 @@
     "tailwind-merge",
     "class-variance-authority"
   ],
+  "registryDependencies": [
+    "@toui/label-variants"
+  ],
   "files": [
     {
       "path": "registry/default/ui/label/base.tsx",

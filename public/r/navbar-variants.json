@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "navbar-variants",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/navbar/variants.ts",
+      "content": "import { cva } from 'class-variance-authority'\n\n/**\n * Navbar variants — Tier 3.\n *\n * Structural sub-parts that are identical across the Base UI and Radix\n * implementations share a single cva. Sub-parts whose hand-authored classes\n * diverge between implementations (the main-items gap, the active-item pill)\n * keep a dedicated cva per implementation.\n *\n * NOTE: the navbar spacing tokens (`--navbar-height` = 3.5rem, `--navbar-px`,\n * `--navbar-gap`) do not match the current hand-authored literal values used by\n * either implementation (fixed `w-16` rail, `h-12` items, `gap-4`/`gap-2`,\n * `px-2`, `py-4`). To preserve the exact current visual output rather than\n * adopting the divergent token values, the literal Tailwind classes are\n * retained here.\n */\n\n// Root rail — shared\nexport const navbarVariants = cva(\n  'flex fixed top-0 left-0 h-screen w-16 flex-col border-r border-sand-600/40 dark:border-sand-700/20 bg-sand-400 dark:bg-black/40',\n)\n\n// App logo wrapper + inner — shared\nexport const appLogoVariants = cva('flex h-12 items-center justify-center')\nexport const appLogoInnerVariants = cva(\n  'flex pt-3 items-center justify-center text-primary-foreground size-7',\n)\n\n// Content column — shared\nexport const navbarContentVariants = cva('flex flex-1 flex-col justify-between py-4')\n\n// Bottom items — shared\nexport const bottomNavItemsVariants = cva('flex flex-col gap-2 px-2')\n\n// Main items — diverge (base: gap-4, radix: gap-2)\nexport const navbarMainItemsBaseVariants = cva('flex flex-col gap-4 px-2 py-4')\nexport const navbarMainItemsRadixVariants = cva('flex flex-col gap-2 px-2 py-4')\n\n// Active item pill — diverge (different dark bg/text tokens; radix adds box-content)\nexport const navbarItemActiveBaseVariants = cva(\n  \"dark:bg-neutral-600/30 dark:text-primary rounded-full inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm [&_svg:not([class*='size-'])]:size-4 p-4\",\n)\nexport const navbarItemActiveRadixVariants = cva(\n  \"dark:bg-primary/30 dark:text-energy-green-400 rounded-full inline-flex box-content items-center justify-center gap-2 whitespace-nowrap text-sm [&_svg:not([class*='size-'])]:size-4 p-4\",\n)\n",
+      "type": "registry:ui",
+      "target": "components/ui/navbar/variants.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

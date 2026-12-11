@@ -4,10 +4,12 @@
    are injected by the bundler, not by this file's import order).
      component-tokens → a component's own .root { --x-var: default } defaults
      theme-overrides  → [data-theme='x'] [data-slot='y'] { --x-var: themed }
+   `theme, base` come first so Tailwind's default theme vars (--radius-*, …) lose
+   against ours in `tokens`; `components, utilities` stay last so utilities win.
    theme-overrides is declared last, so it always wins — no specificity math
    needed. See sd.config.mjs's Cascade Layers note for the full rationale.
    ───────────────────────────────────────────────────────────────────────────── */
-@layer component-tokens, theme-overrides;
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
 
 /* ── Tailwind v4 Theme Layer (must be imported before tailwindcss) ────────────
    Contains @theme inline and @theme blocks generated from DTCG tokens.
@@ -25,7 +27,7 @@
 /* ── CSS Custom Properties (:root + .dark) ───────────────────────────────────
    Brand, palette, semantic colour, component sizing tokens.
    ───────────────────────────────────────────────────────────────────────────── */
-@import "../tokens/output/tokens.css";
+@import "../tokens/output/tokens.css" layer(tokens);
 
 /* ── Color Theme Overrides ([data-theme="X"]) ────────────────────────────────
    Each file scopes only primary/ring/sidebar-primary overrides to a theme.

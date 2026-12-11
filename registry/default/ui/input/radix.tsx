@@ -11,14 +11,14 @@ import {
 function Input({
   className,
   type,
-  size,
+  inputSize,
   ...props
 }: React.ComponentProps<"input"> & VariantProps<typeof inputVariants>) {
   return (
     <input
       data-slot="input"
       type={type}
-      className={cn(inputVariants({ size }), className)}
+      className={cn(inputVariants({ inputSize }), className)}
       {...props}
     />
   );
@@ -26,14 +26,14 @@ function Input({
 
 function InputAddon({
   className,
-  variant,
+  inputSize,
   mode,
   ...props
 }: React.ComponentProps<"div"> & VariantProps<typeof inputAddonVariants>) {
   return (
     <div
       data-slot="input-addon"
-      className={cn(inputAddonVariants({ variant, mode }), className)}
+      className={cn(inputAddonVariants({ inputSize, mode }), className)}
       {...props}
     />
   );
@@ -54,15 +54,15 @@ function InputGroup({
 
 function InputWrapper({
   className,
-  variant,
+  inputSize,
   ...props
 }: React.ComponentProps<"div"> & VariantProps<typeof inputWrapperVariants>) {
   return (
     <div
       data-slot="input-wrapper"
       className={cn(
-        inputVariants({ variant }),
-        inputWrapperVariants({ variant }),
+        inputVariants({ inputSize }),
+        inputWrapperVariants({ inputSize }),
         className,
       )}
       {...props}

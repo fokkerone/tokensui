@@ -4,12 +4,17 @@
 
 @layer component-tokens {
   .root {
-    --tooltip-px: var(--component-px-sm);
-    --tooltip-py: 0.25rem;
-    --tooltip-text: var(--component-text-xs);
-    --tooltip-radius: var(--component-radius-sm);
-    --tooltip-max-width: 18rem;
-    --tooltip-bg: var(--popover);
-    --tooltip-text-color: var(--popover-foreground);
+    --c-tooltip-px: var(--tooltip-px, calc(var(--spacing) * 3));
+    --c-tooltip-py: var(--tooltip-py, calc(var(--spacing) * 1.5));
+    --c-tooltip-text: var(--tooltip-text, var(--components-text-md));
+    --c-tooltip-radius: var(--tooltip-radius, var(--components-radius-md));
+    --c-tooltip-max-width: var(--tooltip-max-width, 18rem);
+    --c-tooltip-bg: var(--tooltip-bg, oklch(0.141 0.005 285.823));
+    --c-tooltip-text-color: var(--tooltip-text-color, #fff);
+  }
+
+  :global(.dark) .root {
+    --c-tooltip-bg: var(--tooltip-bg, oklch(0.871 0.006 286.286));
+    --c-tooltip-text-color: var(--tooltip-text-color, #000);
   }
 }

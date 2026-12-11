@@ -7,6 +7,9 @@
     "tailwind-merge",
     "class-variance-authority"
   ],
+  "registryDependencies": [
+    "@toui/separator-variants"
+  ],
   "files": [
     {
       "path": "registry/default/ui/separator/radix.tsx",

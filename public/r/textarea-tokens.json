@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea-tokens",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/textarea/tokens.ts",
+      "content": "/**\n * Textarea Component Tokens — Tier 3\n */\n\nexport const TEXTAREA_VARS = {\n  px:     { sm: '--textarea-px-sm',   md: '--textarea-px-md',   lg: '--textarea-px-lg' },\n  py:     { sm: '--textarea-py-sm',   md: '--textarea-py-md',   lg: '--textarea-py-lg' },\n  text:   { sm: '--textarea-text-sm', md: '--textarea-text-md', lg: '--textarea-text-lg' },\n  radius: '--textarea-radius',\n} as const\n\nexport const textareaSizes = {\n  sm: {\n    px:     'px-(--textarea-px-sm)',\n    py:     'py-(--textarea-py-sm)',\n    text:   'text-(length:--textarea-text-sm)',\n    radius: 'rounded-(--textarea-radius)',\n  },\n  md: {\n    px:     'px-(--textarea-px-md)',\n    py:     'py-(--textarea-py-md)',\n    text:   'text-(length:--textarea-text-md)',\n    radius: 'rounded-(--textarea-radius)',\n  },\n  lg: {\n    px:     'px-(--textarea-px-lg)',\n    py:     'py-(--textarea-py-lg)',\n    text:   'text-(length:--textarea-text-lg)',\n    radius: 'rounded-(--textarea-radius)',\n  },\n} satisfies Record<string, Record<string, string>>\n",
+      "type": "registry:ui",
+      "target": "components/ui/textarea/tokens.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

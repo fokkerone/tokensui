@@ -1,7 +1,9 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "aspect-ratio-radix-default",
-  "dependencies": [],
+  "dependencies": [
+    "class-variance-authority"
+  ],
   "registryDependencies": [
     "@toui/aspect-ratio-base"
   ],
@@ -14,9 +16,21 @@
     },
     {
       "path": "registry/default/ui/aspect-ratio/base.tsx",
-      "content": "import { cn } from \"@/lib/utils\";\n\nfunction AspectRatio({\n  ratio,\n  className,\n  ...props\n}: React.ComponentProps<\"div\"> & { ratio: number }) {\n  return (\n    <div\n      data-slot=\"aspect-ratio\"\n      style={\n        {\n          \"--ratio\": ratio,\n        } as React.CSSProperties\n      }\n      className={cn(\"relative aspect-(--ratio)\", className)}\n      {...props}\n    />\n  );\n}\n\nexport { AspectRatio };\n",
+      "content": "import { cn } from \"@/lib/utils\";\nimport { aspectRatioVariants } from \"./variants\";\n\nfunction AspectRatio({\n  ratio,\n  className,\n  ...props\n}: React.ComponentProps<\"div\"> & { ratio: number }) {\n  return (\n    <div\n      data-slot=\"aspect-ratio\"\n      style={\n        {\n          \"--ratio\": ratio,\n        } as React.CSSProperties\n      }\n      className={cn(aspectRatioVariants(), className)}\n      {...props}\n    />\n  );\n}\n\nexport { AspectRatio };\n",
       "type": "registry:ui",
       "target": "components/ui/aspect-ratio/base.tsx"
+    },
+    {
+      "path": "registry/default/ui/aspect-ratio/variants.ts",
+      "content": "import { cva } from 'class-variance-authority'\nimport styles from './tokens.module.css'\n\n// The consumer sets the `--ratio` custom property inline; the token supplies a\n// fallback ratio when `--ratio` is absent. Behaviour is unchanged when a ratio\n// is provided.\nconst aspectRatioVariants = cva(\n  `relative aspect-[var(--ratio,var(--aspect-ratio-default))] ${styles.root}`,\n)\n\nexport { aspectRatioVariants }\n",
+      "type": "registry:component",
+      "target": "components/ui/aspect-ratio/variants.ts"
+    },
+    {
+      "path": "registry/default/ui/aspect-ratio/tokens.module.css",
+      "content": "/* aspect-ratio tokens — AUTO-GENERATED, do not edit\n   Source: tokens/components/aspect-ratio.json\n   Run: npm run tokens:build */\n\n@layer component-tokens {\n  .root {\n    --aspect-ratio-default: 16 / 9;\n  }\n}\n",
+      "type": "registry:component",
+      "target": "components/ui/aspect-ratio/tokens.module.css"
     }
   ],
   "type": "registry:component"

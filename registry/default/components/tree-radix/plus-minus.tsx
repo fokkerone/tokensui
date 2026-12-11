@@ -97,7 +97,7 @@ export default function Component() {
   return (
     <div className="self-start lg:w-[225px]">
       <Tree
-        className="relative before:absolute before:inset-0 before:-ms-1.25 before:bg-[repeating-linear-gradient(to_right,transparent_0,transparent_calc(var(--tree-indent)-1px),var(--border)_calc(var(--tree-indent)-1px),var(--border)_calc(var(--tree-indent)))]"
+        className="relative before:absolute before:inset-0 before:-ms-1.25 before:bg-[repeating-linear-gradient(to_right,transparent_0,transparent_calc(var(--c-tree-indent)-1px),var(--border)_calc(var(--c-tree-indent)-1px),var(--border)_calc(var(--c-tree-indent)))]"
         indent={indent}
         tree={tree}
         toggleIconType="plus-minus"

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "navigation-menu-tokens",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/navigation-menu/tokens.ts",
+      "content": "/**\n * Navigation Menu Component Tokens — Tier 3\n */\n\nexport const NAVIGATION_MENU_VARS = {\n  triggerHeight: '--navigation-menu-trigger-height',\n  triggerPx:     '--navigation-menu-trigger-px',\n  triggerPy:     '--navigation-menu-trigger-py',\n  triggerRadius: '--navigation-menu-trigger-radius',\n  triggerText:   '--navigation-menu-trigger-text',\n  popupRadius:   '--navigation-menu-popup-radius',\n  linkRadius:    '--navigation-menu-link-radius',\n  linkPadding:   '--navigation-menu-link-padding',\n} as const\n",
+      "type": "registry:ui",
+      "target": "components/ui/navigation-menu/tokens.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

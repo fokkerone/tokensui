@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "collapsible-variants",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/collapsible/variants.ts",
+      "content": "import { cva } from 'class-variance-authority'\n\n/**\n * Collapsible variants — shared between the Base UI (`base.tsx`) and Radix\n * (`radix.tsx`) implementations.\n *\n * Collapsible is headless: the trigger has no intrinsic styling and the panel\n * only carries overflow/animation classes. The two libraries use different\n * height/animation mechanics, so the panel is exposed as two variants that each\n * preserve the exact original class list.\n */\n\n// Trigger — no intrinsic styling (consumer-provided).\nconst collapsibleTriggerVariants = cva('')\n\n// Base UI panel: animates the CSS `height` var the library sets on the element.\nconst collapsiblePanelVariants = cva(\n  'overflow-hidden h-[var(--collapsible-panel-height)] transition-all ease-out data-[ending-style]:h-0 data-[starting-style]:h-0',\n)\n\n// Radix content: uses the keyframe animations wired up in globals.\nconst collapsibleContentVariants = cva(\n  'overflow-hidden transition-all data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down',\n)\n\nexport { collapsibleTriggerVariants, collapsiblePanelVariants, collapsibleContentVariants }\n",
+      "type": "registry:ui",
+      "target": "components/ui/collapsible/variants.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

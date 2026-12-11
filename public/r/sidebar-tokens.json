@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar-tokens",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/sidebar/tokens.ts",
+      "content": "/**\n * Sidebar Component Tokens — Tier 3\n */\n\nexport const SIDEBAR_VARS = {\n  width: {\n    collapsed: '--sidebar-width-collapsed',\n    default:   '--sidebar-width-default',\n    wide:      '--sidebar-width-wide',\n  },\n  headerHeight: '--sidebar-header-height',\n  footerHeight: '--sidebar-footer-height',\n  px:           '--sidebar-px',\n  gap:          '--sidebar-gap',\n} as const\n",
+      "type": "registry:ui",
+      "target": "components/ui/sidebar/tokens.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

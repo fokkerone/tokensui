@@ -4,10 +4,10 @@
 
 @layer component-tokens {
   .root {
-    --spinner-size-xs: 0.75rem;
-    --spinner-size-sm: 1rem;
-    --spinner-size-md: 1.25rem;
-    --spinner-size-lg: 1.5rem;
-    --spinner-size-xl: 2rem;
+    --c-spinner-size-xs: var(--spinner-size-xs, 0.75rem);
+    --c-spinner-size-sm: var(--spinner-size-sm, 1rem);
+    --c-spinner-size-md: var(--spinner-size-md, 1.25rem);
+    --c-spinner-size-lg: var(--spinner-size-lg, 1.5rem);
+    --c-spinner-size-xl: var(--spinner-size-xl, 2rem);
   }
 }

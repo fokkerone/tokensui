@@ -1,10 +1,8 @@
 import { cva } from 'class-variance-authority'
-import { tokens } from '@/lib/utils'
-import { selectSizes } from './tokens'
 import styles from './tokens.module.css'
 
 const selectTriggerVariants = cva(
-  `flex bg-background w-full items-center justify-between outline-none border border-input shadow-xs shadow-black/5 transition-shadow
+  `flex bg-background w-full items-center justify-between outline-none border-(length:--c-select-border-width) border-input rounded-(--c-select-radius) shadow-xs shadow-black/5 transition-shadow
   text-foreground data-placeholder:text-muted-foreground focus-visible:border-ring focus-visible:outline-none focus-visible:ring-[3px]
   focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1
   aria-invalid:border-destructive/60 aria-invalid:ring-destructive/10 dark:aria-invalid:border-destructive dark:aria-invalid:ring-destructive/20
@@ -12,10 +10,10 @@ const selectTriggerVariants = cva(
   {
     variants: {
       size: {
-        xs: tokens(selectSizes, 'xs'),
-        sm: tokens(selectSizes, 'sm'),
-        md: tokens(selectSizes, 'md'),
-        lg: tokens(selectSizes, 'lg'),
+        xs: 'h-(--c-select-height-xs) px-(--c-select-px-xs) gap-(--c-select-gap-xs) text-(length:--c-select-text-xs) leading-4',
+        sm: 'h-(--c-select-height-sm) px-(--c-select-px-sm) gap-(--c-select-gap-sm) text-(length:--c-select-text-sm) leading-4',
+        md: 'h-(--c-select-height-md) px-(--c-select-px-md) gap-(--c-select-gap-md) text-(length:--c-select-text-md) leading-5',
+        lg: 'h-(--c-select-height-lg) px-(--c-select-px-lg) gap-(--c-select-gap-lg) text-(length:--c-select-text-lg) leading-5',
       },
     },
     defaultVariants: {

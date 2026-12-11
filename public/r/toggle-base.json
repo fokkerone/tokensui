@@ -5,6 +5,9 @@
     "@base-ui/react",
     "class-variance-authority"
   ],
+  "registryDependencies": [
+    "@toui/toggle-variants"
+  ],
   "files": [
     {
       "path": "registry/default/ui/toggle/base.tsx",
@@ -14,9 +17,21 @@
     },
     {
       "path": "registry/default/ui/toggle/variants.ts",
-      "content": "import { cva } from \"class-variance-authority\";\n\nconst toggleVariants = cva(\n  `cursor-pointer inline-flex items-center justify-center rounded-md shrink-0 font-medium \n  ring-offset-background transition-colors hover:bg-muted hover:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring \n  focus-visible:ring-offset-2 disabled:pointer-events-none \n  disabled:opacity-50 \n  data-[state=on]:bg-accent data-pressed:bg-accent\n  data-[state=on]:text-accent-foreground data-pressed:text-accent-foreground\n  [&_svg]:pointer-events-none [&_svg]:shrink-0`,\n  {\n    variants: {\n      variant: {\n        default: \"bg-transparent\",\n        outline:\n          \"border border-input bg-transparent hover:bg-accent hover:text-accent-foreground\",\n      },\n      size: {\n        lg: \"h-10 min-w-10 rounded-md px-2.5 text-sm gap-1.5 [&_svg]:size-4\",\n        md: \"h-8.5 min-w-8.5 rounded-md px-2 text-[0.8125rem] leading-(--text-sm--line-height) gap-1 [&_svg]:size-4\",\n        sm: \"h-7 min-w-7 rounded-md px-1.25 text-xs gap-1 [&_svg]:size-3.5\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n      size: \"md\",\n    },\n  },\n);\n\nexport { toggleVariants };\n",
+      "content": "import { cva } from 'class-variance-authority'\nimport { tokens } from '@/lib/utils'\nimport { toggleSizes } from './tokens'\nimport styles from './tokens.module.css'\n\nconst toggleVariants = cva(\n  `cursor-pointer inline-flex items-center justify-center shrink-0 font-medium\n  ring-offset-background transition-colors hover:bg-muted hover:text-muted-foreground\n  focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring\n  focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50\n  data-[state=on]:bg-accent data-pressed:bg-accent\n  data-[state=on]:text-accent-foreground data-pressed:text-accent-foreground\n  [&_svg]:pointer-events-none [&_svg]:shrink-0 ${styles.root}`,\n  {\n    variants: {\n      variant: {\n        default: 'bg-transparent',\n        outline: 'border border-input bg-transparent hover:bg-accent hover:text-accent-foreground',\n      },\n      size: {\n        sm: tokens(toggleSizes, 'sm'),\n        md: tokens(toggleSizes, 'md'),\n        lg: tokens(toggleSizes, 'lg'),\n      },\n    },\n    defaultVariants: {\n      variant: 'default',\n      size:    'md',\n    },\n  },\n)\n\nexport { toggleVariants }\n",
       "type": "registry:component",
       "target": "components/ui/toggle/variants.ts"
+    },
+    {
+      "path": "registry/default/ui/toggle/tokens.ts",
+      "content": "/**\n * Toggle Component Tokens — Tier 3\n */\n\nexport const TOGGLE_VARS = {\n  height:   { sm: '--toggle-height-sm',   md: '--toggle-height-md',   lg: '--toggle-height-lg' },\n  minWidth: { sm: '--toggle-min-width-sm',md: '--toggle-min-width-md',lg: '--toggle-min-width-lg' },\n  px:       { sm: '--toggle-px-sm',       md: '--toggle-px-md',       lg: '--toggle-px-lg' },\n  gap:      { sm: '--toggle-gap-sm',      md: '--toggle-gap-md',      lg: '--toggle-gap-lg' },\n  text:     { sm: '--toggle-text-sm',     md: '--toggle-text-md',     lg: '--toggle-text-lg' },\n  iconSize: { sm: '--toggle-icon-size-sm',md: '--toggle-icon-size-md',lg: '--toggle-icon-size-lg' },\n  radius: '--toggle-radius',\n} as const\n\nexport const toggleSizes = {\n  sm: {\n    height:   'h-(--toggle-height-sm)',\n    minWidth: 'min-w-(--toggle-min-width-sm)',\n    px:       'px-(--toggle-px-sm)',\n    gap:      'gap-(--toggle-gap-sm)',\n    text:     'text-(length:--toggle-text-sm)',\n    icon:     '[&_svg]:size-(--toggle-icon-size-sm)',\n    radius:   'rounded-(--toggle-radius)',\n  },\n  md: {\n    height:   'h-(--toggle-height-md)',\n    minWidth: 'min-w-(--toggle-min-width-md)',\n    px:       'px-(--toggle-px-md)',\n    gap:      'gap-(--toggle-gap-md)',\n    text:     'text-(length:--toggle-text-md)',\n    icon:     '[&_svg]:size-(--toggle-icon-size-md)',\n    radius:   'rounded-(--toggle-radius)',\n  },\n  lg: {\n    height:   'h-(--toggle-height-lg)',\n    minWidth: 'min-w-(--toggle-min-width-lg)',\n    px:       'px-(--toggle-px-lg)',\n    gap:      'gap-(--toggle-gap-lg)',\n    text:     'text-(length:--toggle-text-lg)',\n    icon:     '[&_svg]:size-(--toggle-icon-size-lg)',\n    radius:   'rounded-(--toggle-radius)',\n  },\n} satisfies Record<string, Record<string, string>>\n",
+      "type": "registry:component",
+      "target": "components/ui/toggle/tokens.ts"
+    },
+    {
+      "path": "registry/default/ui/toggle/tokens.module.css",
+      "content": "/* toggle tokens — AUTO-GENERATED, do not edit\n   Source: tokens/components/toggle.json\n   Run: npm run tokens:build */\n\n@layer component-tokens {\n  .root {\n    --toggle-height-sm: 1.75rem;\n    --toggle-height-md: 2.125rem;\n    --toggle-height-lg: 2.5rem;\n    --toggle-min-width-sm: 1.75rem;\n    --toggle-min-width-md: 2.125rem;\n    --toggle-min-width-lg: 2.5rem;\n    --toggle-px-sm: 0.3125rem;\n    --toggle-px-md: 0.5rem;\n    --toggle-px-lg: 0.625rem;\n    --toggle-gap-sm: var(--component-gap-xs);\n    --toggle-gap-md: var(--component-gap-xs);\n    --toggle-gap-lg: var(--component-gap-sm);\n    --toggle-text-sm: var(--component-text-xs);\n    --toggle-text-md: 0.8125rem;\n    --toggle-text-lg: var(--component-text-sm);\n    --toggle-icon-size-sm: 0.875rem;\n    --toggle-icon-size-md: 1rem;\n    --toggle-icon-size-lg: 1rem;\n    --toggle-radius: var(--component-radius-sm);\n  }\n}\n",
+      "type": "registry:component",
+      "target": "components/ui/toggle/tokens.module.css"
     }
   ],
   "type": "registry:ui"

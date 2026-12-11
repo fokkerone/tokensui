@@ -9,7 +9,8 @@
   ],
   "registryDependencies": [
     "@toui/label-radix",
-    "@toui/separator"
+    "@toui/separator",
+    "@toui/field-variants"
   ],
   "files": [
     {

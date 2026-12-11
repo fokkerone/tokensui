@@ -8,6 +8,7 @@ import {
   SheetBody,
   SheetContent,
   SheetHeader,
+  SheetTitle,
   SheetTrigger,
 } from "@/registry/default/ui/sheet/radix";
 import { Menu } from "lucide-react";
@@ -31,7 +32,9 @@ export function BlocksNavMobileToggle() {
           </Button>
         </SheetTrigger>
         <SheetContent className="p-0 gap-0 w-[225px]" side="left" close={false}>
-          <SheetHeader className="p-0 space-y-0" />
+          <SheetHeader className="p-0 space-y-0">
+            <SheetTitle className="sr-only">Blocks navigation</SheetTitle>
+          </SheetHeader>
           <SheetBody className="p-0 overflow-y-auto">
             <BlocksNav />
           </SheetBody>

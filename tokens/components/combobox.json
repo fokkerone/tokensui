@@ -1,15 +1,17 @@
 {
   "combobox": {
-    "height": {
-      "sm": { "$type": "dimension", "$value": "var(--components-height-sm)" },
-      "md": { "$type": "dimension", "$value": "var(--components-height-md)" },
-      "lg": { "$type": "dimension", "$value": "var(--components-height-lg)" }
-    },
-    "px": {
-      "sm": { "$type": "dimension", "$value": "var(--components-px-sm)" },
-      "md": { "$type": "dimension", "$value": "var(--components-px-md)" },
-      "lg": { "$type": "dimension", "$value": "var(--components-px-lg)" }
-    },
-    "radius": { "$type": "dimension", "$value": "var(--components-radius-md)" }
+    "radius": { "$type": "dimension", "$value": "var(--components-radius-lg)", "$description": "Popup and chips corner radius — rounded-lg" },
+    "chips-min-height": { "$type": "dimension", "$value": "var(--components-height-sm)", "$description": "2rem — min-h-8, multi-select chips container" },
+    "chips-px": { "$type": "dimension", "$value": "calc(var(--spacing) * 2.5)", "$description": "0.625rem — px-2.5" },
+    "chips-py": { "$type": "dimension", "$value": "var(--components-gap-xs)", "$description": "0.25rem — py-1" },
+    "chips-gap": { "$type": "dimension", "$value": "var(--components-gap-xs)", "$description": "0.25rem — gap-1" },
+    "chip-height": { "$type": "dimension", "$value": "calc(var(--spacing) * 5.25)", "$description": "1.3125rem — single chip height" },
+    "chip-radius": { "$type": "dimension", "$value": "var(--components-radius-sm)", "$description": "rounded-sm" },
+    "chip-px": { "$type": "dimension", "$value": "calc(var(--spacing) * 1.5)", "$description": "0.375rem — px-1.5" },
+    "chip-text": { "$type": "dimension", "$value": "var(--components-text-sm)", "$description": "text-xs" },
+    "item-radius": { "$type": "dimension", "$value": "var(--components-radius-md)", "$description": "rounded-md" },
+    "item-py": { "$type": "dimension", "$value": "var(--components-gap-xs)", "$description": "0.25rem — py-1" },
+    "item-gap": { "$type": "dimension", "$value": "var(--components-gap-md)", "$description": "0.5rem — gap-2" },
+    "item-text": { "$type": "dimension", "$value": "var(--components-text-md)", "$description": "text-sm" }
   }
 }

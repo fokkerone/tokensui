@@ -4,12 +4,12 @@
 
 @layer component-tokens {
   .root {
-    --item-radius: var(--component-radius-md);
-    --item-px-default: var(--component-px-sm);
-    --item-px-xs: 0.625rem;
-    --item-py-default: 0.625rem;
-    --item-py-xs: var(--component-px-xs);
-    --item-gap-default: 0.625rem;
-    --item-gap-xs: var(--component-gap-md);
+    --c-item-radius: var(--item-radius, var(--component-radius-md));
+    --c-item-px-default: var(--item-px-default, var(--component-px-sm));
+    --c-item-px-xs: var(--item-px-xs, 0.625rem);
+    --c-item-py-default: var(--item-py-default, 0.625rem);
+    --c-item-py-xs: var(--item-py-xs, var(--component-px-xs));
+    --c-item-gap-default: var(--item-gap-default, 0.625rem);
+    --c-item-gap-xs: var(--item-gap-xs, var(--component-gap-md));
   }
 }

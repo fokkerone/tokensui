@@ -1,41 +1,26 @@
 import { cva } from 'class-variance-authority'
-
-/**
- * Navbar variants — Tier 3.
- *
- * Structural sub-parts that are identical across the Base UI and Radix
- * implementations share a single cva. Sub-parts whose hand-authored classes
- * diverge between implementations (the main-items gap, the active-item pill)
- * keep a dedicated cva per implementation.
- *
- * NOTE: the navbar spacing tokens (`--navbar-height` = 3.5rem, `--navbar-px`,
- * `--navbar-gap`) do not match the current hand-authored literal values used by
- * either implementation (fixed `w-16` rail, `h-12` items, `gap-4`/`gap-2`,
- * `px-2`, `py-4`). To preserve the exact current visual output rather than
- * adopting the divergent token values, the literal Tailwind classes are
- * retained here.
- */
+import styles from './tokens.module.css'
 
 // Root rail — shared
 export const navbarVariants = cva(
-  'flex fixed top-0 left-0 h-screen w-16 flex-col border-r border-sand-600/40 dark:border-sand-700/20 bg-sand-400 dark:bg-black/40',
+  'flex fixed top-0 left-0 h-screen w-(--c-navbar-width) flex-col border-r border-sand-600/40 dark:border-sand-700/20 bg-sand-400 dark:bg-black/40 ' + styles.root,
 )
 
 // App logo wrapper + inner — shared
-export const appLogoVariants = cva('flex h-12 items-center justify-center')
+export const appLogoVariants = cva('flex h-(--c-navbar-item-height) items-center justify-center')
 export const appLogoInnerVariants = cva(
   'flex pt-3 items-center justify-center text-primary-foreground size-7',
 )
 
 // Content column — shared
-export const navbarContentVariants = cva('flex flex-1 flex-col justify-between py-4')
+export const navbarContentVariants = cva('flex flex-1 flex-col justify-between py-(--c-navbar-py)')
 
 // Bottom items — shared
-export const bottomNavItemsVariants = cva('flex flex-col gap-2 px-2')
+export const bottomNavItemsVariants = cva('flex flex-col gap-(--c-navbar-gap) px-(--c-navbar-px)')
 
 // Main items — diverge (base: gap-4, radix: gap-2)
-export const navbarMainItemsBaseVariants = cva('flex flex-col gap-4 px-2 py-4')
-export const navbarMainItemsRadixVariants = cva('flex flex-col gap-2 px-2 py-4')
+export const navbarMainItemsBaseVariants = cva('flex flex-col gap-(--c-navbar-main-gap) px-(--c-navbar-px) py-(--c-navbar-py)')
+export const navbarMainItemsRadixVariants = cva('flex flex-col gap-(--c-navbar-gap) px-(--c-navbar-px) py-(--c-navbar-py)')
 
 // Active item pill — diverge (different dark bg/text tokens; radix adds box-content)
 export const navbarItemActiveBaseVariants = cva(

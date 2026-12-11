@@ -4,7 +4,7 @@
 
 @layer component-tokens {
   .root {
-    --collapsible-radius: var(--component-radius-md);
-    --collapsible-gap: var(--component-gap-md);
+    --c-collapsible-radius: var(--collapsible-radius, 0px);
+    --c-collapsible-gap: var(--collapsible-gap, 0px);
   }
 }

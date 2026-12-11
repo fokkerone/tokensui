@@ -1,6 +1,4 @@
 import { cva } from "class-variance-authority";
-import { tokens } from '@/lib/utils'
-import { switchSizes } from './tokens'
 import styles from "./tokens.module.css";
 
 // Define classes for variants
@@ -41,10 +39,10 @@ const switchVariants = cva(
         square: "rounded-md",
       },
       size: {
-        sm: tokens(switchSizes, 'sm'),
-        md: tokens(switchSizes, 'md'),
-        lg: tokens(switchSizes, 'lg'),
-        xl: tokens(switchSizes, 'xl'),
+        sm: 'h-(--c-switch-height-sm) w-(--c-switch-width-sm)',
+        md: 'h-(--c-switch-height-md) w-(--c-switch-width-md)',
+        lg: 'h-(--c-switch-height-lg) w-(--c-switch-width-lg)',
+        xl: 'h-(--c-switch-height-xl) w-(--c-switch-width-xl)',
       },
       permanent: {
         true: "bg-input",

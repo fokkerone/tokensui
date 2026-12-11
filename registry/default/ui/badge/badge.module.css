@@ -1,0 +1,89 @@
+/* Badge component-token styles. Only properties driven by --c-badge-* tokens
+   live here; layout, appearance (solid/light/outline/ghost) and shape stay
+   Tailwind in variants.ts. Sits in @layer components so utilities win.
+   `composes` must stay outside the layer. */
+
+.badge {
+  composes: root from "./tokens.module.css";
+}
+
+@layer components {
+  .badge {
+    border-width: var(--c-badge-border-width);
+    border-radius: var(--c-badge-radius);
+    font-weight: var(--c-badge-font-weight);
+  }
+
+  /* ── Colour slots: appearance classes consume --badge-bg/-text/-text-light ── */
+  .primary {
+    --badge-bg: var(--c-badge-primary-bg);
+    --badge-text: var(--c-badge-primary-fg);
+    --badge-text-light: var(--c-badge-primary-tint);
+  }
+  .secondary {
+    --badge-bg: var(--c-badge-secondary-bg);
+    --badge-text: var(--c-badge-secondary-fg);
+    --badge-text-light: var(--c-badge-secondary-tint);
+  }
+  .success {
+    --badge-bg: var(--c-badge-success-bg);
+    --badge-text: var(--c-badge-success-fg);
+    --badge-text-light: var(--c-badge-success-tint);
+  }
+  .warning {
+    --badge-bg: var(--c-badge-warning-bg);
+    --badge-text: var(--c-badge-warning-fg);
+    --badge-text-light: var(--c-badge-warning-tint);
+  }
+  .info {
+    --badge-bg: var(--c-badge-info-bg);
+    --badge-text: var(--c-badge-info-fg);
+    --badge-text-light: var(--c-badge-info-tint);
+  }
+  .destructive {
+    --badge-bg: var(--c-badge-destructive-bg);
+    --badge-text: var(--c-badge-destructive-fg);
+    --badge-text-light: var(--c-badge-destructive-tint);
+  }
+
+  /* ── Sizes ──────────────────────────────────────────────── */
+  .sm {
+    height: var(--c-badge-height-sm);
+    padding-inline: var(--c-badge-px-sm);
+    gap: var(--c-badge-gap-sm);
+    font-size: var(--c-badge-text-sm);
+    min-width: var(--c-badge-min-width-sm);
+  }
+  .sm svg {
+    width: var(--c-badge-icon-sm);
+    height: var(--c-badge-icon-sm);
+  }
+  .md {
+    height: var(--c-badge-height-md);
+    padding-inline: var(--c-badge-px-md);
+    gap: var(--c-badge-gap-md);
+    font-size: var(--c-badge-text-md);
+    min-width: var(--c-badge-min-width-md);
+  }
+  .md svg {
+    width: var(--c-badge-icon-md);
+    height: var(--c-badge-icon-md);
+  }
+  .md:has([data-icon='inline-start']) {
+    padding-left: var(--c-badge-px-sm);
+  }
+  .md:has([data-icon='inline-end']) {
+    padding-right: var(--c-badge-px-sm);
+  }
+  .lg {
+    height: var(--c-badge-height-lg);
+    padding-inline: var(--c-badge-px-lg);
+    gap: var(--c-badge-gap-lg);
+    font-size: var(--c-badge-text-lg);
+    min-width: var(--c-badge-min-width-lg);
+  }
+  .lg svg {
+    width: var(--c-badge-icon-lg);
+    height: var(--c-badge-icon-lg);
+  }
+}

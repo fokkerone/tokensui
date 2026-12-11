@@ -1,3 +1,5 @@
+import { ThemeRollerRuntime } from "@/lib/themeroller/runtime";
+import { THEMEROLLER_BOOT_SCRIPT } from "@/lib/themeroller/boot-script";
 import { Metadata, Viewport } from "next";
 import { DM_Serif_Display, Geist, Google_Sans, Inter } from "next/font/google";
 import { cn } from "@/registry/default/lib/utils";
@@ -171,6 +173,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           `,
           }}
         />
+        <script dangerouslySetInnerHTML={{ __html: THEMEROLLER_BOOT_SCRIPT }} />
       </head>
       <body
         className={cn(
@@ -195,6 +198,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           <UiLibraryProvider>
             <QueryProvider>
               <NuqsAdapter>{children}</NuqsAdapter>
+              <ThemeRollerRuntime />
               {/* <Analytics /> */}
               <GoogleTag
                 GA_ID={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}

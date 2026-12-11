@@ -1,16 +1,112 @@
 {
   "avatar": {
     "size": {
-      "xs": { "$type": "dimension", "$value": "calc(var(--spacing) * 6)",  "$description": "1.5rem  — 24px" },
-      "sm": { "$type": "dimension", "$value": "calc(var(--spacing) * 8)",  "$description": "2rem    — 32px" },
-      "md": { "$type": "dimension", "$value": "calc(var(--spacing) * 10)", "$description": "2.5rem  — 40px" },
-      "lg": { "$type": "dimension", "$value": "calc(var(--spacing) * 12)", "$description": "3rem    — 48px" },
-      "xl": { "$type": "dimension", "$value": "calc(var(--spacing) * 18)", "$description": "4.5rem  — 72px" }
+      "xs": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 6)",
+        "$description": "1.5rem  \u2014 24px"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 8)",
+        "$description": "2rem    \u2014 32px"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 10)",
+        "$description": "2.5rem  \u2014 40px"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 12)",
+        "$description": "3rem    \u2014 48px"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 18)",
+        "$description": "4.5rem  \u2014 72px"
+      }
     },
     "radius": {
-      "circle":  { "$type": "dimension", "$value": "9999px" },
-      "square":  { "$type": "dimension", "$value": "0px" },
-      "rounded": { "$type": "dimension", "$value": "var(--component-radius-sm)" }
+      "circle": {
+        "$type": "dimension",
+        "$value": "9999px",
+        "$description": "Pill/circle shape"
+      },
+      "square": {
+        "$type": "dimension",
+        "$value": "0px"
+      },
+      "rounded": {
+        "$type": "dimension",
+        "$value": "var(--radius-md)"
+      }
+    },
+    "text": {
+      "xs": {
+        "$type": "dimension",
+        "$value": "var(--text-xs)",
+        "$description": "Fallback initials font size"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "var(--text-xs)"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "inherit",
+        "$description": "Inherits font size (previous class was a no-op)"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "var(--text-lg)"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "var(--text-lg)"
+      }
+    },
+    "badge-size": {
+      "xs": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 5)",
+        "$description": "Badge indicator size"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 5)"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 3)"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "auto"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 5)"
+      }
+    },
+    "status-size": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 1.5)",
+        "$description": "Status dot size"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 2)"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 2.5)"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 3.5)"
+      }
     }
   }
 }

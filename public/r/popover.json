@@ -2,6 +2,9 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "popover",
   "dependencies": [],
+  "registryDependencies": [
+    "@toui/popover-radix"
+  ],
   "files": [
     {
       "path": "registry/default/ui/popover/index.tsx",

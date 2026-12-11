@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog-variants",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/dialog/variants.ts",
+      "content": "import { cva } from 'class-variance-authority'\nimport styles from './tokens.module.css'\n\n/**\n * Dialog variants — Tier 3\n * Token vars come from ./tokens.module.css (see ./tokens.ts for the var name map).\n */\n\n// ── Base UI (data-[starting-style] / data-[ending-style]) ──────────────────\n\nexport const dialogBackdropVariants = cva(\n  'fixed inset-0 z-50 bg-black/30 [backdrop-filter:blur(4px)] transition-all duration-150 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0',\n)\n\nexport const dialogPopupVariants = cva(\n  `fixed z-50 grid\n   gap-(--dialog-gap) border bg-background p-(--dialog-py) shadow-lg shadow-black/5\n   transition-all duration-150\n   data-[ending-style]:scale-90 data-[ending-style]:opacity-0\n   data-[starting-style]:scale-90 data-[starting-style]:opacity-0\n   rounded-(--dialog-radius) ${styles.root}`,\n  {\n    variants: {\n      variant: {\n        default:\n          'left-[50%] top-[50%] w-full max-w-[calc(100%-2rem)] sm:max-w-(--dialog-max-width) translate-x-[-50%] translate-y-[-50%]',\n        fullscreen: 'inset-5',\n      },\n    },\n    defaultVariants: {\n      variant: 'default',\n    },\n  },\n)\n\n// ── Radix UI (data-[state=open] / data-[state=closed]) ─────────────────────\n\nexport const dialogContentVariantsRadix = cva(\n  'flex flex-col fixed outline-0 z-50 border border-border bg-background p-(--dialog-py) shadow-lg shadow-black/5 duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 sm:rounded-(--dialog-radius) ' + styles.root,\n  {\n    variants: {\n      variant: {\n        default:\n          'left-[50%] top-[50%] max-w-(--dialog-max-width) translate-x-[-50%] translate-y-[-50%] w-full',\n        fullscreen: 'inset-5',\n      },\n    },\n    defaultVariants: {\n      variant: 'default',\n    },\n  },\n)\n",
+      "type": "registry:ui",
+      "target": "components/ui/dialog/variants.ts"
+    },
+    {
+      "path": "registry/default/ui/dialog/tokens.module.css",
+      "content": "/* dialog tokens — AUTO-GENERATED, do not edit\n   Source: tokens/components/dialog.json\n   Run: npm run tokens:build */\n\n@layer component-tokens {\n  .root {\n    --dialog-px: var(--components-px-xl);\n    --dialog-py: var(--components-px-xl);\n    --dialog-gap: var(--components-gap-lg);\n    --dialog-radius: var(--components-radius-lg);\n    --dialog-max-width: 32rem;\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/dialog/tokens.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

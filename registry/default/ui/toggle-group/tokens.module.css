@@ -4,8 +4,7 @@
 
 @layer component-tokens {
   .root {
-    --toggle-group-gap-sm: 0.125rem;
-    --toggle-group-gap-md: 0.25rem;
-    --toggle-group-gap-lg: 0.25rem;
+    --c-toggle-group-gap: var(--toggle-group-gap, var(--components-gap-xs));
+    --c-toggle-group-radius: var(--toggle-group-radius, var(--components-radius-md));
   }
 }

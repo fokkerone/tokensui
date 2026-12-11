@@ -69,7 +69,7 @@ function Tree({
   // Merge styles
   const mergedStyle = {
     ...propStyle,
-    "--tree-indent": `${indent}px`,
+    "--c-tree-indent": `${indent}px`,
   } as CSSProperties;
 
   const Comp = asChild ? Slot.Root : "div";

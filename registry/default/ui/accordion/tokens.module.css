@@ -4,9 +4,9 @@
 
 @layer component-tokens {
   .root {
-    --accordion-px: var(--component-px-lg);
-    --accordion-py: 1rem;
-    --accordion-gap: var(--component-gap-md);
-    --accordion-radius: var(--component-radius-md);
+    --c-accordion-px: var(--accordion-px, var(--component-px-lg));
+    --c-accordion-py: var(--accordion-py, 1rem);
+    --c-accordion-gap: var(--accordion-gap, var(--component-gap-md));
+    --c-accordion-radius: var(--accordion-radius, var(--component-radius-md));
   }
 }

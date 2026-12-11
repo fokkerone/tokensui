@@ -4,9 +4,9 @@
 
 @layer component-tokens {
   .root {
-    --popover-px: var(--components-px-lg);
-    --popover-py: var(--components-px-md);
-    --popover-radius: var(--components-radius-lg);
-    --popover-max-width: 24rem;
+    --c-popover-px: var(--popover-px, var(--components-px-lg));
+    --c-popover-py: var(--popover-py, var(--components-px-md));
+    --c-popover-radius: var(--popover-radius, var(--components-radius-lg));
+    --c-popover-max-width: var(--popover-max-width, 24rem);
   }
 }

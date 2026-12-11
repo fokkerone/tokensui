@@ -4,13 +4,13 @@
 
 @layer component-tokens {
   .root {
-    --switch-height-sm: 1.25rem;
-    --switch-height-md: 1.5rem;
-    --switch-height-lg: 2rem;
-    --switch-height-xl: 2.25rem;
-    --switch-width-sm: 2rem;
-    --switch-width-md: 2.5rem;
-    --switch-width-lg: 3.5rem;
-    --switch-width-xl: 4rem;
+    --c-switch-height-sm: var(--switch-height-sm, 1.25rem);
+    --c-switch-height-md: var(--switch-height-md, 1.5rem);
+    --c-switch-height-lg: var(--switch-height-lg, 2rem);
+    --c-switch-height-xl: var(--switch-height-xl, 2.25rem);
+    --c-switch-width-sm: var(--switch-width-sm, 2rem);
+    --c-switch-width-md: var(--switch-width-md, 2.5rem);
+    --c-switch-width-lg: var(--switch-width-lg, 3.5rem);
+    --c-switch-width-xl: var(--switch-width-xl, 4rem);
   }
 }

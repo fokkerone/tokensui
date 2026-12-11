@@ -4,16 +4,16 @@ import styles from './tokens.module.css'
 const treeRootVariants = cva('flex flex-col')
 
 const treeItemVariants = cva(
-  `z-10 ps-(--tree-padding) outline-hidden select-none not-last:pb-(--tree-item-gap) focus:z-20
+  `z-10 ps-(--tree-padding) outline-hidden select-none not-last:pb-(--c-tree-item-gap) focus:z-20
   data-[disabled]:pointer-events-none data-[disabled]:opacity-50 ${styles.root}`,
 )
 
 const treeItemLabelVariants = cva(
   `in-focus-visible:ring-ring/50 bg-background hover:bg-accent in-data-[selected=true]:bg-accent
   in-data-[selected=true]:text-accent-foreground in-data-[drag-target=true]:bg-accent flex items-center
-  gap-(--tree-gap) transition-colors not-in-data-[folder=true]:ps-(--tree-label-indent) in-focus-visible:ring-[3px]
+  gap-(--c-tree-gap) transition-colors not-in-data-[folder=true]:ps-(--c-tree-label-indent) in-focus-visible:ring-[3px]
   in-data-[search-match=true]:bg-blue-50! [&_svg]:pointer-events-none [&_svg]:shrink-0
-  rounded-(--tree-radius) py-(--tree-py) px-(--tree-px) text-sm ${styles.root}`,
+  rounded-(--c-tree-radius) py-(--c-tree-py) px-(--c-tree-px) text-sm ${styles.root}`,
 )
 
 const treeDragLineVariants = cva(

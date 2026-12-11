@@ -88,9 +88,7 @@ function Slider({
       <SliderPrimitive.Thumb
         key={index}
         data-slot="slider-thumb"
-        className={cn(
-          "border-primary bg-background ring-ring/20 block size-4 shrink-0 rounded-full border shadow-sm transition-[color,box-shadow] outline-none hover:ring-4 data-[focused]:ring-4 data-[touched]:ring-4 data-[dragging]:ring-4 disabled:pointer-events-none disabled:opacity-50",
-        )}
+        className={sliderThumbClasses}
         onPointerDown={handlePointerDown}
       />
     );

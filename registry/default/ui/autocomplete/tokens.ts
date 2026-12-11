@@ -19,31 +19,3 @@ export const AUTOCOMPLETE_VARS = {
   sectionPx:      '--autocomplete-section-px',
   sectionPy:      '--autocomplete-section-py',
 } as const
-
-/**
- * Per-size input class fragments — consumed via `tokens(autocompleteInputSizes, size)`.
- * The `clear` fragment offsets the clear button to stay inset with the input padding.
- */
-export const autocompleteInputSizes = {
-  sm: {
-    height: 'h-(--autocomplete-input-height-sm)',
-    px:     'px-(--autocomplete-input-px-sm)',
-    text:   'text-(length:--autocomplete-input-text-sm)',
-    radius: 'rounded-(--autocomplete-radius)',
-    clear:  '[&~[data-slot=autocomplete-clear]]:end-1.75',
-  },
-  md: {
-    height: 'h-(--autocomplete-input-height-md)',
-    px:     'px-(--autocomplete-input-px-md)',
-    text:   'text-(length:--autocomplete-input-text-md)',
-    radius: 'rounded-(--autocomplete-radius)',
-    clear:  '[&~[data-slot=autocomplete-clear]]:end-2',
-  },
-  lg: {
-    height: 'h-(--autocomplete-input-height-lg)',
-    px:     'px-(--autocomplete-input-px-lg)',
-    text:   'text-(length:--autocomplete-input-text-lg)',
-    radius: 'rounded-(--autocomplete-radius)',
-    clear:  '[&~[data-slot=autocomplete-clear]]:end-2.5',
-  },
-} satisfies Record<string, Record<string, string>>

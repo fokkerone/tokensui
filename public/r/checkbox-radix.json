@@ -8,6 +8,9 @@
     "class-variance-authority",
     "lucide-react"
   ],
+  "registryDependencies": [
+    "@toui/checkbox-variants"
+  ],
   "files": [
     {
       "path": "registry/default/ui/checkbox/radix.tsx",
@@ -23,9 +26,21 @@
     },
     {
       "path": "registry/default/ui/checkbox/variants.ts",
-      "content": "import { cva } from \"class-variance-authority\";\n\nconst checkboxVariants = cva(\n  `\n    group/checkbox peer bg-background shrink-0 rounded-sm border border-input ring-offset-background focus-visible:outline-none \n    focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 \n    aria-invalid:border-destructive/60 aria-invalid:ring-destructive/10 dark:aria-invalid:border-destructive dark:aria-invalid:ring-destructive/20\n    in-data-[invalid=true]:border-destructive/60  \n    dark:[[data-invalid=true]_&]:ring-destructive/20,\n    flex items-center justify-center \n    in-data-[invalid=true]:ring-destructive/10\n    dark:in-data-[invalid=true]:border-destructive dark:in-data-[invalid=true]:ring-destructive/20\n\n    data-[state=checked]:bg-primary data-checked:bg-primary\n    data-[state=checked]:border-primary data-checked:border-primary\n    data-[state=checked]:text-primary-foreground data-checked:text-primary-foreground\n    data-[state=indeterminate]:bg-primary data-indeterminate:bg-primary\n    data-[state=indeterminate]:border-primary data-indeterminate:border-primary\n    data-[state=indeterminate]:text-primary-foreground data-indeterminate:text-primary-foreground\n\n    `,\n  {\n    variants: {\n      size: {\n        sm: \"size-4.5 [&_svg]:size-3\",\n        md: \"size-5 [&_svg]:size-3.5\",\n        lg: \"size-5.5 [&_svg]:size-4\",\n      },\n    },\n    defaultVariants: {\n      size: \"md\",\n    },\n  },\n);\n\nexport { checkboxVariants };\n\n// Define the variants for the Checkbox using cva.\n// const checkboxVariants = cva(\n//   `\n//\n//     focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50\n//     aria-invalid:border-destructive/60 aria-invalid:ring-destructive/10 dark:aria-invalid:border-destructive dark:aria-invalid:ring-destructive/20\n//\n//     data-checked:bg-primary\n//     data-checked:border-primary\n//     data-checked:text-primary-foreground\n//     data-indeterminate:bg-primary\n//     data-indeterminate:border-primary\n//     data-indeterminate:text-primary-foreground\n//   `,\n//   {\n//     variants: {\n//       size: {\n//         sm: \"size-4.5 [&_svg]:size-3\",\n//         md: \"size-5 [&_svg]:size-3.5\",\n//         lg: \"size-5.5 [&_svg]:size-4\",\n//       },\n//     },\n//     defaultVariants: {\n//       size: \"md\",\n//     },\n//   },\n// );\n",
+      "content": "import { cva } from 'class-variance-authority'\nimport { tokens } from '@/lib/utils'\nimport { checkboxSizes } from './tokens'\nimport styles from './tokens.module.css'\n\nconst checkboxVariants = cva(\n  `group/checkbox peer bg-background shrink-0 border border-input ring-offset-background\n  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2\n  disabled:cursor-not-allowed disabled:opacity-50\n  aria-invalid:border-destructive/60 aria-invalid:ring-destructive/10\n  dark:aria-invalid:border-destructive dark:aria-invalid:ring-destructive/20\n  in-data-[invalid=true]:border-destructive/60\n  dark:[[data-invalid=true]_&]:ring-destructive/20,\n  flex items-center justify-center\n  in-data-[invalid=true]:ring-destructive/10\n  dark:in-data-[invalid=true]:border-destructive dark:in-data-[invalid=true]:ring-destructive/20\n  data-[state=checked]:bg-primary data-checked:bg-primary\n  data-[state=checked]:border-primary data-checked:border-primary\n  data-[state=checked]:text-primary-foreground data-checked:text-primary-foreground\n  data-[state=indeterminate]:bg-primary data-indeterminate:bg-primary\n  data-[state=indeterminate]:border-primary data-indeterminate:border-primary\n  data-[state=indeterminate]:text-primary-foreground data-indeterminate:text-primary-foreground ${styles.root}`,\n  {\n    variants: {\n      size: {\n        sm: tokens(checkboxSizes, 'sm'),\n        md: tokens(checkboxSizes, 'md'),\n        lg: tokens(checkboxSizes, 'lg'),\n      },\n    },\n    defaultVariants: {\n      size: 'md',\n    },\n  },\n)\n\nexport { checkboxVariants }\n",
       "type": "registry:component",
       "target": "components/ui/checkbox/variants.ts"
+    },
+    {
+      "path": "registry/default/ui/checkbox/tokens.ts",
+      "content": "/**\n * Checkbox Component Tokens — Tier 3\n */\n\nexport const CHECKBOX_VARS = {\n  size:     { sm: '--checkbox-size-sm',     md: '--checkbox-size-md',     lg: '--checkbox-size-lg' },\n  iconSize: { sm: '--checkbox-icon-size-sm',md: '--checkbox-icon-size-md',lg: '--checkbox-icon-size-lg' },\n  radius: '--checkbox-radius',\n} as const\n\nexport const checkboxSizes = {\n  sm: {\n    size:   'size-(--checkbox-size-sm)',\n    icon:   '[&_svg]:size-(--checkbox-icon-size-sm)',\n    radius: 'rounded-(--checkbox-radius)',\n  },\n  md: {\n    size:   'size-(--checkbox-size-md)',\n    icon:   '[&_svg]:size-(--checkbox-icon-size-md)',\n    radius: 'rounded-(--checkbox-radius)',\n  },\n  lg: {\n    size:   'size-(--checkbox-size-lg)',\n    icon:   '[&_svg]:size-(--checkbox-icon-size-lg)',\n    radius: 'rounded-(--checkbox-radius)',\n  },\n} satisfies Record<string, Record<string, string>>\n",
+      "type": "registry:component",
+      "target": "components/ui/checkbox/tokens.ts"
+    },
+    {
+      "path": "registry/default/ui/checkbox/tokens.module.css",
+      "content": "/* checkbox tokens — AUTO-GENERATED, do not edit\n   Source: tokens/components/checkbox.json\n   Run: npm run tokens:build */\n\n@layer component-tokens {\n  .root {\n    --checkbox-size-sm: calc(var(--spacing) * 4);\n    --checkbox-size-md: calc(var(--spacing) * 4.5);\n    --checkbox-size-lg: calc(var(--spacing) * 5);\n    --checkbox-icon-size-sm: calc(var(--spacing) * 3);\n    --checkbox-icon-size-md: calc(var(--spacing) * 3.5);\n    --checkbox-icon-size-lg: calc(var(--spacing) * 4);\n    --checkbox-radius: var(--component-radius-xs);\n  }\n}\n",
+      "type": "registry:component",
+      "target": "components/ui/checkbox/tokens.module.css"
     }
   ],
   "type": "registry:ui"

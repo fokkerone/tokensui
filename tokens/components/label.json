@@ -1,7 +1,5 @@
 {
   "label": {
-    "text":        { "$type": "dimension", "$value": "var(--component-text-sm)", "$description": "12px — default label size" },
-    "helper-text": { "$type": "dimension", "$value": "var(--component-text-xs)", "$description": "10px — helper/description text" },
-    "gap":         { "$type": "dimension", "$value": "var(--component-gap-xs)",  "$description": "Gap between label and required indicator" }
+    "text": { "$type": "dimension", "$value": "var(--components-text-md)", "$description": "text-sm — label font size" }
   }
 }

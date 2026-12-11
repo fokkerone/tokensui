@@ -4,6 +4,6 @@
 
 @layer component-tokens {
   .root {
-    --aspect-ratio-default: 16 / 9;
+    --c-aspect-ratio-default: var(--aspect-ratio-default, 16 / 9);
   }
 }

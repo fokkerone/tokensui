@@ -2,6 +2,9 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "select",
   "dependencies": [],
+  "registryDependencies": [
+    "@toui/select-radix"
+  ],
   "files": [
     {
       "path": "registry/default/ui/select/index.tsx",

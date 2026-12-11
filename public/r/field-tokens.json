@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field-tokens",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/field/tokens.ts",
+      "content": "/**\n * Field Component Tokens — Tier 3\n */\n\nexport const FIELD_VARS = {\n  gap: '--component-gap-sm', // Field uses semantic scale directly\n} as const\n",
+      "type": "registry:ui",
+      "target": "components/ui/field/tokens.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

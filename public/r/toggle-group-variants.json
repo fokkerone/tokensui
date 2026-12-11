@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-group-variants",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/toggle-group/variants.ts",
+      "content": "import { cva } from 'class-variance-authority'\nimport styles from './tokens.module.css'\n\n// Toggle Group root — gap driven by the `md` gap token (0.25rem == old `gap-1`)\nexport const toggleGroupVariants = cva(\n  `group/toggle-group flex items-center rounded-md gap-(--toggle-group-gap-md) data-[variant=outline]:gap-0 data-[variant=outline]:shadow-xs ${styles.root}`,\n)\n\n// Toggle Group item — structural classes layered on top of the shared `toggleVariants`\nexport const toggleGroupItemVariants = cva(\n  'shrink-0 shadow-none data-[variant=outline]:rounded-none data-[variant=outline]:first:rounded-s-md data-[variant=outline]:last:rounded-e-md focus:z-10 focus-visible:z-10 data-[variant=outline]:border-s-0 data-[variant=outline]:first:border-s',\n)\n",
+      "type": "registry:ui",
+      "target": "components/ui/toggle-group/variants.ts"
+    },
+    {
+      "path": "registry/default/ui/toggle-group/tokens.module.css",
+      "content": "/* toggle-group tokens — AUTO-GENERATED, do not edit\n   Source: tokens/components/toggle-group.json\n   Run: npm run tokens:build */\n\n@layer component-tokens {\n  .root {\n    --toggle-group-gap-sm: 0.125rem;\n    --toggle-group-gap-md: 0.25rem;\n    --toggle-group-gap-lg: 0.25rem;\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/toggle-group/tokens.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

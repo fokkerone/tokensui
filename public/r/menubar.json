@@ -2,6 +2,9 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "menubar",
   "dependencies": [],
+  "registryDependencies": [
+    "@toui/menubar-radix"
+  ],
   "files": [
     {
       "path": "registry/default/ui/menubar/index.tsx",

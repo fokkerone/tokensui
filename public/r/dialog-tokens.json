@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog-tokens",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/dialog/tokens.ts",
+      "content": "/**\n * Dialog Component Tokens — Tier 3\n */\n\nexport const DIALOG_VARS = {\n  px:       '--dialog-px',\n  py:       '--dialog-py',\n  gap:      '--dialog-gap',\n  radius:   '--dialog-radius',\n  maxWidth: '--dialog-max-width',\n} as const\n",
+      "type": "registry:ui",
+      "target": "components/ui/dialog/tokens.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

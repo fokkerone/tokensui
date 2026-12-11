@@ -4,22 +4,23 @@
 
 @layer component-tokens {
   .root {
-    --select-height-xs: var(--component-height-xs);
-    --select-height-sm: var(--component-height-sm);
-    --select-height-md: var(--component-height-md);
-    --select-height-lg: var(--component-height-lg);
-    --select-px-xs: var(--component-px-xs);
-    --select-px-sm: var(--component-px-sm);
-    --select-px-md: var(--component-px-md);
-    --select-px-lg: var(--component-px-md);
-    --select-gap-xs: var(--component-gap-xs);
-    --select-gap-sm: var(--component-gap-xs);
-    --select-gap-md: var(--component-gap-xs);
-    --select-gap-lg: var(--component-gap-sm);
-    --select-text-xs: var(--component-text-sm);
-    --select-text-sm: var(--component-text-sm);
-    --select-text-md: var(--component-text-md);
-    --select-text-lg: var(--component-text-md);
-    --select-radius: var(--component-radius-sm);
+    --c-select-height-xs: var(--select-height-xs, calc(var(--spacing) * 7));
+    --c-select-height-sm: var(--select-height-sm, var(--components-height-sm));
+    --c-select-height-md: var(--select-height-md, var(--components-height-md));
+    --c-select-height-lg: var(--select-height-lg, var(--components-height-lg));
+    --c-select-px-xs: var(--select-px-xs, var(--components-px-xs));
+    --c-select-px-sm: var(--select-px-sm, calc(var(--spacing) * 2.5));
+    --c-select-px-md: var(--select-px-md, var(--components-px-sm));
+    --c-select-px-lg: var(--select-px-lg, var(--components-px-md));
+    --c-select-gap-xs: var(--select-gap-xs, var(--components-gap-xs));
+    --c-select-gap-sm: var(--select-gap-sm, var(--components-gap-xs));
+    --c-select-gap-md: var(--select-gap-md, var(--components-gap-xs));
+    --c-select-gap-lg: var(--select-gap-lg, var(--components-gap-sm));
+    --c-select-text-xs: var(--select-text-xs, var(--components-text-sm));
+    --c-select-text-sm: var(--select-text-sm, var(--components-text-sm));
+    --c-select-text-md: var(--select-text-md, var(--components-text-md));
+    --c-select-text-lg: var(--select-text-lg, var(--components-text-md));
+    --c-select-radius: var(--select-radius, var(--components-radius-md));
+    --c-select-border-width: var(--select-border-width, 1px);
   }
 }

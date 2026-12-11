@@ -4,23 +4,24 @@
 
 @layer component-tokens {
   .root {
-    --alert-px-sm: var(--component-px-md);
-    --alert-px-md: var(--component-px-md);
-    --alert-px-lg: var(--component-px-lg);
-    --alert-py-sm: 0.625rem;
-    --alert-py-md: 0.875rem;
-    --alert-py-lg: 1rem;
-    --alert-gap-sm: var(--component-gap-sm);
-    --alert-gap-md: var(--component-gap-md);
-    --alert-gap-lg: var(--component-gap-md);
-    --alert-text: inherit;
-    --alert-icon-size-sm: 1rem;
-    --alert-icon-size-md: 1.25rem;
-    --alert-icon-size-lg: 1.5rem;
-    --alert-radius-sm: var(--component-radius-sm);
-    --alert-radius-md: var(--component-radius-md);
-    --alert-radius-lg: var(--component-radius-md);
-    --alert-bg: transparent;
-    --alert-border: transparent;
+    --c-alert-px-sm: var(--alert-px-sm, var(--components-px-sm));
+    --c-alert-px-md: var(--alert-px-md, calc(var(--spacing) * 3.5));
+    --c-alert-px-lg: var(--alert-px-lg, var(--components-px-md));
+    --c-alert-py-sm: var(--alert-py-sm, calc(var(--spacing) * 2.5));
+    --c-alert-py-md: var(--alert-py-md, calc(var(--spacing) * 3.5));
+    --c-alert-py-lg: var(--alert-py-lg, var(--components-px-md));
+    --c-alert-gap-sm: var(--alert-gap-sm, var(--components-gap-md));
+    --c-alert-gap-md: var(--alert-gap-md, calc(var(--spacing) * 2.5));
+    --c-alert-gap-lg: var(--alert-gap-lg, var(--components-gap-lg));
+    --c-alert-text-sm: var(--alert-text-sm, var(--components-text-sm));
+    --c-alert-text-md: var(--alert-text-md, var(--components-text-md));
+    --c-alert-text-lg: var(--alert-text-lg, var(--components-text-lg));
+    --c-alert-icon-size-sm: var(--alert-icon-size-sm, calc(var(--spacing) * 4));
+    --c-alert-icon-size-md: var(--alert-icon-size-md, calc(var(--spacing) * 5));
+    --c-alert-icon-size-lg: var(--alert-icon-size-lg, calc(var(--spacing) * 6));
+    --c-alert-radius-sm: var(--alert-radius-sm, var(--components-radius-md));
+    --c-alert-radius-md: var(--alert-radius-md, var(--components-radius-lg));
+    --c-alert-radius-lg: var(--alert-radius-lg, var(--components-radius-lg));
+    --c-alert-border-width: var(--alert-border-width, 1px);
   }
 }

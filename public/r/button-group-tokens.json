@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-group-tokens",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/button-group/tokens.ts",
+      "content": "/**\n * Button Group Component Tokens — Tier 3\n */\n\nexport const BUTTON_GROUP_VARS = {\n  gap: '--button-group-gap',\n} as const\n",
+      "type": "registry:ui",
+      "target": "components/ui/button-group/tokens.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

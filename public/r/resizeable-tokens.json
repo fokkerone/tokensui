@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "resizeable-tokens",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/resizeable/tokens.ts",
+      "content": "/**\n * Resizeable Component Tokens — Tier 3\n */\n\nexport const RESIZEABLE_VARS = {\n  thickness:       '--resizeable-thickness',\n  hitArea:         '--resizeable-hit-area',\n  handleLength:    '--resizeable-handle-length',\n  handleThickness: '--resizeable-handle-thickness',\n  handleRadius:    '--resizeable-handle-radius',\n} as const\n",
+      "type": "registry:ui",
+      "target": "components/ui/resizeable/tokens.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

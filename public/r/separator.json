@@ -2,6 +2,10 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "separator",
   "dependencies": [],
+  "registryDependencies": [
+    "@toui/separator-radix",
+    "@toui/separator-base"
+  ],
   "files": [
     {
       "path": "registry/default/ui/separator/index.tsx",

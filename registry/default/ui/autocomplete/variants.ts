@@ -1,6 +1,4 @@
 import { cva } from 'class-variance-authority'
-import { tokens } from '@/lib/utils'
-import { autocompleteInputSizes } from './tokens'
 import styles from './tokens.module.css'
 
 /**
@@ -12,7 +10,7 @@ import styles from './tokens.module.css'
 
 // Input — the text field, sized by variant
 const autocompleteInputVariants = cva(
-  `flex w-full bg-background border border-input shadow-xs shadow-black/5 transition-[color,box-shadow]
+  `flex w-full bg-background border-(length:--c-autocomplete-border-width) border-input shadow-xs shadow-black/5 transition-[color,box-shadow]
   text-foreground placeholder:text-muted-foreground/80
   focus-visible:ring-ring/30 focus-visible:border-ring focus-visible:outline-none focus-visible:ring-[3px]
   disabled:cursor-not-allowed disabled:opacity-60
@@ -22,9 +20,9 @@ const autocompleteInputVariants = cva(
   {
     variants: {
       variant: {
-        lg: tokens(autocompleteInputSizes, 'lg'),
-        md: tokens(autocompleteInputSizes, 'md'),
-        sm: tokens(autocompleteInputSizes, 'sm'),
+        lg: 'h-(--c-autocomplete-input-height-lg) px-(--c-autocomplete-input-px-lg) text-(length:--c-autocomplete-input-text-lg) rounded-(--c-autocomplete-radius) [&~[data-slot=autocomplete-clear]]:end-2.5',
+        md: 'h-(--c-autocomplete-input-height-md) px-(--c-autocomplete-input-px-md) text-(length:--c-autocomplete-input-text-md) rounded-(--c-autocomplete-radius) [&~[data-slot=autocomplete-clear]]:end-2',
+        sm: 'h-(--c-autocomplete-input-height-sm) px-(--c-autocomplete-input-px-sm) text-(length:--c-autocomplete-input-text-sm) rounded-(--c-autocomplete-radius) [&~[data-slot=autocomplete-clear]]:end-1.75',
       },
     },
     defaultVariants: {
@@ -44,24 +42,24 @@ const autocompletePositionerVariants = cva('z-50 outline-none')
 
 // Popup — the dropdown surface
 const autocompletePopupVariants = cva(
-  `py-(--autocomplete-popup-py) w-[var(--anchor-width)]
-  max-h-[min(var(--available-height),var(--autocomplete-popup-max-height))] max-w-[var(--available-width)]
+  `py-(--c-autocomplete-popup-py) w-[var(--anchor-width)]
+  max-h-[min(var(--available-height),var(--c-autocomplete-popup-max-height))] max-w-[var(--available-width)]
   overflow-y-auto scroll-pt-2 scroll-pb-2 overscroll-contain bg-[canvas]
-  rounded-(--autocomplete-radius) border border-border bg-popover text-popover-foreground shadow-md shadow-black/5
+  rounded-(--c-autocomplete-radius) border-(length:--c-autocomplete-border-width) border-border bg-popover text-popover-foreground shadow-md shadow-black/5
   origin-[var(--transform-origin)] transition-[transform,scale,opacity] data-[ending-style]:scale-90
   data-[ending-style]:opacity-0 data-[starting-style]:scale-90 data-[starting-style]:opacity-0 ${styles.root}`,
 )
 
 // List — vertical stack of items
-const autocompleteListVariants = cva(`space-y-(--autocomplete-list-gap) ${styles.root}`)
+const autocompleteListVariants = cva(`space-y-(--c-autocomplete-list-gap) ${styles.root}`)
 
 // Row — horizontal grouping of items
-const autocompleteRowVariants = cva(`flex items-center gap-(--autocomplete-item-gap) ${styles.root}`)
+const autocompleteRowVariants = cva(`flex items-center gap-(--c-autocomplete-item-gap) ${styles.root}`)
 
 // Item — an individual selectable option
 const autocompleteItemVariants = cva(
-  `text-foreground relative flex cursor-default select-none items-center gap-(--autocomplete-item-gap)
-  rounded-(--autocomplete-radius) px-(--autocomplete-item-px) py-(--autocomplete-item-py) text-sm outline-hidden transition-colors
+  `text-foreground relative flex cursor-default select-none items-center gap-(--c-autocomplete-item-gap)
+  rounded-(--c-autocomplete-radius) px-(--c-autocomplete-item-px) py-(--c-autocomplete-item-py) text-(length:--c-autocomplete-item-text) leading-5 outline-hidden transition-colors
   data-disabled:pointer-events-none data-disabled:opacity-50
   [&_svg]:pointer-events-none [&_svg:not([role=img]):not([class*=text-])]:opacity-60 [&_svg:not([class*=size-])]:size-4 [&_svg]:shrink-0
   data-[highlighted]:relative data-[highlighted]:z-0 data-[highlighted]:text-foreground data-[highlighted]:before:absolute
@@ -70,17 +68,17 @@ const autocompleteItemVariants = cva(
 
 // Status — inline status message (loading / count)
 const autocompleteStatusVariants = cva(
-  `px-(--autocomplete-section-px) py-(--autocomplete-section-py) text-sm text-muted-foreground empty:m-0 empty:p-0 ${styles.root}`,
+  `px-(--c-autocomplete-section-px) py-(--c-autocomplete-section-py) text-sm text-muted-foreground empty:m-0 empty:p-0 ${styles.root}`,
 )
 
 // GroupLabel — heading for a group of items
 const autocompleteGroupLabelVariants = cva(
-  `px-(--autocomplete-section-px) py-(--autocomplete-section-py) text-xs text-muted-foreground font-medium ${styles.root}`,
+  `px-(--c-autocomplete-section-px) py-(--c-autocomplete-section-py) text-(length:--c-autocomplete-section-text) leading-4 text-muted-foreground font-medium ${styles.root}`,
 )
 
 // Empty — shown when there are no matching options
 const autocompleteEmptyVariants = cva(
-  `px-(--autocomplete-section-px) py-(--autocomplete-section-py) text-sm text-muted-foreground empty:m-0 empty:p-0 ${styles.root}`,
+  `px-(--c-autocomplete-section-px) py-(--c-autocomplete-section-py) text-sm text-muted-foreground empty:m-0 empty:p-0 ${styles.root}`,
 )
 
 // Clear — button that clears the input value

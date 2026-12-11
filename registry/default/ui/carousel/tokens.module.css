@@ -4,8 +4,8 @@
 
 @layer component-tokens {
   .root {
-    --carousel-gap: var(--component-gap-xl);
-    --carousel-nav-offset: 3rem;
-    --carousel-nav-radius: var(--component-radius-full);
+    --c-carousel-gap: var(--carousel-gap, var(--component-gap-xl));
+    --c-carousel-nav-offset: var(--carousel-nav-offset, 3rem);
+    --c-carousel-nav-radius: var(--carousel-nav-radius, var(--component-radius-full));
   }
 }

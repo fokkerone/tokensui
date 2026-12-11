@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-group-tokens",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/toggle-group/tokens.ts",
+      "content": "/**\n * Toggle Group Component Tokens — Tier 3\n */\n\nexport const TOGGLE_GROUP_VARS = {\n  gap: { sm: '--toggle-group-gap-sm', md: '--toggle-group-gap-md', lg: '--toggle-group-gap-lg' },\n} as const\n",
+      "type": "registry:ui",
+      "target": "components/ui/toggle-group/tokens.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

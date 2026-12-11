@@ -67,14 +67,14 @@ const inputWrapperVariants = cva(
   `,
   {
     variants: {
-      variant: {
+      inputSize: {
         sm: "gap-1.25 [&_svg:not([class*=size-])]:size-3.5",
         md: "gap-1.5 [&_svg:not([class*=size-])]:size-4",
         lg: "gap-1.5 [&_svg:not([class*=size-])]:size-4",
       },
     },
     defaultVariants: {
-      variant: "md",
+      inputSize: "md",
     },
   },
 );
@@ -82,7 +82,7 @@ const inputWrapperVariants = cva(
 function Input({
   className,
   type,
-  size,
+  inputSize,
   ...props
 }: React.ComponentProps<typeof BaseInput> &
   VariantProps<typeof inputVariants>) {
@@ -90,7 +90,7 @@ function Input({
     <BaseInput
       data-slot="input"
       type={type}
-      className={cn(inputVariants({ size }), className)}
+      className={cn(inputVariants({ inputSize }), className)}
       {...props}
     />
   );
@@ -98,14 +98,14 @@ function Input({
 
 function InputAddon({
   className,
-  variant,
+  inputSize,
   mode,
   ...props
 }: React.ComponentProps<"div"> & VariantProps<typeof inputAddonVariants>) {
   return (
     <div
       data-slot="input-addon"
-      className={cn(inputAddonVariants({ variant, mode }), className)}
+      className={cn(inputAddonVariants({ inputSize, mode }), className)}
       {...props}
     />
   );
@@ -126,15 +126,15 @@ function InputGroup({
 
 function InputWrapper({
   className,
-  variant,
+  inputSize,
   ...props
 }: React.ComponentProps<"div"> & VariantProps<typeof inputWrapperVariants>) {
   return (
     <div
       data-slot="input-wrapper"
       className={cn(
-        inputVariants({ variant }),
-        inputWrapperVariants({ variant }),
+        inputVariants({ inputSize }),
+        inputWrapperVariants({ inputSize }),
         className,
       )}
       {...props}

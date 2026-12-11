@@ -4,15 +4,16 @@
 
 @layer component-tokens {
   .root {
-    --textarea-px-sm: var(--component-px-sm);
-    --textarea-px-md: var(--component-px-md);
-    --textarea-px-lg: var(--component-px-lg);
-    --textarea-py-sm: 0.375rem;
-    --textarea-py-md: 0.5rem;
-    --textarea-py-lg: 0.625rem;
-    --textarea-text-sm: var(--component-text-xs);
-    --textarea-text-md: var(--component-text-sm);
-    --textarea-text-lg: var(--component-text-md);
-    --textarea-radius: var(--component-radius-md);
+    --c-textarea-px-sm: var(--textarea-px-sm, calc(var(--spacing) * 2.5));
+    --c-textarea-px-md: var(--textarea-px-md, var(--components-px-sm));
+    --c-textarea-px-lg: var(--textarea-px-lg, var(--components-px-md));
+    --c-textarea-py-sm: var(--textarea-py-sm, calc(var(--spacing) * 2.5));
+    --c-textarea-py-md: var(--textarea-py-md, var(--components-px-sm));
+    --c-textarea-py-lg: var(--textarea-py-lg, var(--components-px-md));
+    --c-textarea-text-sm: var(--textarea-text-sm, var(--components-text-sm));
+    --c-textarea-text-md: var(--textarea-text-md, var(--components-text-md));
+    --c-textarea-text-lg: var(--textarea-text-lg, var(--components-text-md));
+    --c-textarea-radius: var(--textarea-radius, var(--components-radius-md));
+    --c-textarea-border-width: var(--textarea-border-width, 1px);
   }
 }

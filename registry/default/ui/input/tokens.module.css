@@ -4,17 +4,23 @@
 
 @layer component-tokens {
   .root {
-    --input-height-sm: var(--components-height-sm);
-    --input-height-md: var(--components-height-md);
-    --input-height-lg: var(--components-height-lg);
-    --input-px-sm: var(--components-px-xs);
-    --input-px-md: var(--components-px-sm);
-    --input-px-lg: var(--components-px-sm);
-    --input-text-sm: var(--components-text-sm);
-    --input-text-md: var(--components-text-md);
-    --input-text-lg: var(--components-text-md);
-    --input-radius-sm: var(--components-radius-sm);
-    --input-radius-md: var(--components-radius-sm);
-    --input-radius-lg: var(--components-radius-lg);
+    --c-input-height-sm: var(--input-height-sm, var(--components-height-sm));
+    --c-input-height-md: var(--input-height-md, var(--components-height-md));
+    --c-input-height-lg: var(--input-height-lg, var(--components-height-lg));
+    --c-input-px-sm: var(--input-px-sm, var(--components-px-xs));
+    --c-input-px-md: var(--input-px-md, var(--components-px-sm));
+    --c-input-px-lg: var(--input-px-lg, var(--components-px-sm));
+    --c-input-text-sm: var(--input-text-sm, var(--components-text-sm));
+    --c-input-text-md: var(--input-text-md, var(--components-text-md));
+    --c-input-text-lg: var(--input-text-lg, var(--components-text-md));
+    --c-input-radius-sm: var(--input-radius-sm, var(--input-radius, var(--radius-4xl)));
+    --c-input-radius-md: var(--input-radius-md, var(--input-radius, var(--radius-4xl)));
+    --c-input-radius-lg: var(--input-radius-lg, var(--input-radius, var(--radius-4xl)));
+    --c-input-bg: var(--input-bg, color-mix(in oklab, var(--input) 30%, transparent));
+    --c-input-border: var(--input-border, var(--input));
+    --c-input-fg: var(--input-fg, var(--foreground));
+    --c-input-placeholder: var(--input-placeholder, var(--muted-foreground));
+    --c-input-shadow: var(--input-shadow, none);
+    --c-input-bg-readonly: var(--input-bg-readonly, var(--muted));
   }
 }

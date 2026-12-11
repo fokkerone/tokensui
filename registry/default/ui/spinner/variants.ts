@@ -5,11 +5,11 @@ import styles from './tokens.module.css'
 export const spinnerVariants = cva(`animate-spin ${styles.root}`, {
   variants: {
     size: {
-      xs: 'size-(--spinner-size-xs)',
-      sm: 'size-(--spinner-size-sm)',
-      md: 'size-(--spinner-size-md)',
-      lg: 'size-(--spinner-size-lg)',
-      xl: 'size-(--spinner-size-xl)',
+      xs: 'size-(--c-spinner-size-xs)',
+      sm: 'size-(--c-spinner-size-sm)',
+      md: 'size-(--c-spinner-size-md)',
+      lg: 'size-(--c-spinner-size-lg)',
+      xl: 'size-(--c-spinner-size-xl)',
     },
   },
   defaultVariants: {

@@ -1,9 +1,9 @@
-import "./tokens.css"
 import * as React from 'react';
 import { cn } from '@/registry/default/lib/utils';
 import { NumberField as NumberFieldPrimitive } from '@base-ui/react';
 import { cva, VariantProps } from 'class-variance-authority';
 import { MinusIcon, MoveHorizontalIcon, PlusIcon } from 'lucide-react';
+import styles from './tokens.module.css';
 
 type NumberFieldContextType = {
   id: string;
@@ -13,16 +13,16 @@ const NumberFieldContext = React.createContext<NumberFieldContextType | null>(nu
 
 const inputVariants = cva(
   [
-    'border border-input flex items-center justify-center transition-colors select-none disabled:opacity-50 disabled:pointer-events-none w-20 text-center',
+    'border-(length:--c-number-field-border-width) border-input flex items-center justify-center transition-colors select-none disabled:opacity-50 disabled:pointer-events-none w-20 text-center',
     'focus-visible:ring-ring/30  focus-visible:border-ring focus-visible:outline-none focus-visible:ring-[3px]',
     'aria-invalid:border-destructive/60 aria-invalid:ring-destructive/10 dark:aria-invalid:border-destructive dark:aria-invalid:ring-destructive/20',
   ],
   {
     variants: {
       size: {
-        lg: 'h-10 text-base',
-        md: 'h-9 text-sm',
-        sm: 'h-8 text-sm',
+        lg: 'h-(--c-number-field-height-lg) text-(length:--c-number-field-text-lg) leading-6',
+        md: 'h-(--c-number-field-height-md) text-(length:--c-number-field-text-md) leading-5',
+        sm: 'h-(--c-number-field-height-sm) text-(length:--c-number-field-text-sm) leading-5',
       },
     },
     defaultVariants: {
@@ -33,7 +33,7 @@ const inputVariants = cva(
 
 const buttonVariants = cva(
   [
-    'cursor-pointer focus-visible:outline-hidden inline-flex items-center justify-center text-foreground border border-input',
+    'cursor-pointer focus-visible:outline-hidden inline-flex items-center justify-center text-foreground border-(length:--c-number-field-border-width) border-input',
     'focus-visible:ring-ring/30  focus-visible:border-ring focus-visible:outline-none focus-visible:ring-[3px]',
     'hover:bg-muted',
     'whitespace-nowrap text-sm font-medium ring-offset-background transition-[color,box-shadow] disabled:pointer-events-none disabled:opacity-60 [&_svg]:shrink-0',
@@ -41,9 +41,9 @@ const buttonVariants = cva(
   {
     variants: {
       size: {
-        lg: 'size-10 [&_svg:not([class*=size-])]:size-4',
-        md: 'size-9 [&_svg:not([class*=size-])]:size-3.5',
-        sm: 'size-8 [&_svg:not([class*=size-])]:size-3',
+        lg: 'size-(--c-number-field-height-lg) [&_svg:not([class*=size-])]:size-(--c-number-field-icon-size-lg)',
+        md: 'size-(--c-number-field-height-md) [&_svg:not([class*=size-])]:size-(--c-number-field-icon-size-md)',
+        sm: 'size-(--c-number-field-height-sm) [&_svg:not([class*=size-])]:size-(--c-number-field-icon-size-sm)',
       },
     },
     defaultVariants: {
@@ -79,21 +79,21 @@ function NumberField({
     <NumberFieldContext.Provider value={{ id: fieldId }}>
       <NumberFieldPrimitive.Root
         id={fieldId}
-        className={cn('flex flex-col items-start gap-1', className)}
+        className={cn('flex flex-col items-start gap-(--c-number-field-gap)', styles.root, className)}
         data-slot="number-field"
         {...props}
       >
         {children}
-        <NumberFieldPrimitive.Group className="shadow-xs shadow-black/5 text-foreground flex rounded-md transition-shadow">
+        <NumberFieldPrimitive.Group className="shadow-xs shadow-black/5 text-foreground flex rounded-(--c-number-field-radius) transition-shadow">
           <NumberFieldPrimitive.Decrement
-            className={cn(buttonVariants({ size }), 'rounded-s-md border-e-0')}
+            className={cn(buttonVariants({ size }), 'rounded-s-(--c-number-field-radius) border-e-0')}
             data-slot="number-field-decrement"
           >
             <MinusIcon />
           </NumberFieldPrimitive.Decrement>
           <NumberFieldPrimitive.Input className={inputVariants({ size })} data-slot="number-field-input" />
           <NumberFieldPrimitive.Increment
-            className={cn(buttonVariants({ size }), 'rounded-e-md border-s-0')}
+            className={cn(buttonVariants({ size }), 'rounded-e-(--c-number-field-radius) border-s-0')}
             data-slot="number-field-increment"
           >
             <PlusIcon />

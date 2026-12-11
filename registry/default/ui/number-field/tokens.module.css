@@ -4,12 +4,17 @@
 
 @layer component-tokens {
   .root {
-    --number-field-height-sm: var(--component-height-sm);
-    --number-field-height-md: var(--component-height-md);
-    --number-field-height-lg: var(--component-height-lg);
-    --number-field-px-sm: var(--component-px-sm);
-    --number-field-px-md: var(--component-px-md);
-    --number-field-px-lg: var(--component-px-lg);
-    --number-field-radius: var(--component-radius-md);
+    --c-number-field-height-sm: var(--number-field-height-sm, var(--components-height-sm));
+    --c-number-field-height-md: var(--number-field-height-md, var(--components-height-md));
+    --c-number-field-height-lg: var(--number-field-height-lg, var(--components-height-lg));
+    --c-number-field-text-sm: var(--number-field-text-sm, var(--components-text-md));
+    --c-number-field-text-md: var(--number-field-text-md, var(--components-text-md));
+    --c-number-field-text-lg: var(--number-field-text-lg, var(--components-text-lg));
+    --c-number-field-icon-size-sm: var(--number-field-icon-size-sm, calc(var(--spacing) * 3));
+    --c-number-field-icon-size-md: var(--number-field-icon-size-md, calc(var(--spacing) * 3.5));
+    --c-number-field-icon-size-lg: var(--number-field-icon-size-lg, calc(var(--spacing) * 4));
+    --c-number-field-radius: var(--number-field-radius, var(--components-radius-md));
+    --c-number-field-border-width: var(--number-field-border-width, 1px);
+    --c-number-field-gap: var(--number-field-gap, var(--components-gap-xs));
   }
 }

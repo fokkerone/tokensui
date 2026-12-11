@@ -1,11 +1,11 @@
 {
   "components": {
     "radius": {
-      "$description": "Component radii — uplink to --radius-* alias vars which calc from --radius base.",
+      "$description": "Component radii \u2014 uplink to --radius-* alias vars which calc from --radius base.",
       "xs": {
         "$type": "dimension",
         "$value": "var(--radius-sm)",
-        "$description": "calc(var(--radius) - 4px) — tight rounding"
+        "$description": "calc(var(--radius) - 4px) \u2014 tight rounding"
       },
       "sm": {
         "$type": "dimension",
@@ -15,7 +15,7 @@
       "md": {
         "$type": "dimension",
         "$value": "var(--radius-md)",
-        "$description": "var(--radius) — base = 0.625rem"
+        "$description": "var(--radius) \u2014 base = 0.625rem"
       },
       "lg": {
         "$type": "dimension",
@@ -37,21 +37,21 @@
   "radius": {
     "$type": "dimension",
     "$value": "0.625rem",
-    "$description": "Base radius unit → :root as --radius. shadcn default = 0.625rem. Change here to retheme all component radii."
+    "$description": "Base radius unit (shadcn preset base-luma = 0.625rem). Scale below follows the preset multipliers."
   },
   "radius-xs": {
     "$type": "dimension",
     "$value": "0.225rem",
-    "$description": "rounded-xs — 2px"
+    "$description": "rounded-xs \u2014 2px"
   },
   "radius-sm": {
     "$type": "dimension",
-    "$value": "calc(var(--radius) - 6px)",
+    "$value": "calc(var(--radius) * 0.6)",
     "$description": "rounded-sm"
   },
   "radius-md": {
     "$type": "dimension",
-    "$value": "calc(var(--radius) - 2px)",
+    "$value": "calc(var(--radius) * 0.8)",
     "$description": "rounded-md"
   },
   "radius-lg": {
@@ -61,22 +61,22 @@
   },
   "radius-xl": {
     "$type": "dimension",
-    "$value": "calc(var(--radius) + 4px)",
+    "$value": "calc(var(--radius) * 1.4)",
     "$description": "rounded-xl"
   },
   "radius-2xl": {
     "$type": "dimension",
-    "$value": "calc(var(--radius) + 8px)",
+    "$value": "calc(var(--radius) * 1.8)",
     "$description": "rounded-2xl"
   },
   "radius-3xl": {
     "$type": "dimension",
-    "$value": "calc(var(--radius) + 12px)",
+    "$value": "calc(var(--radius) * 2.2)",
     "$description": "rounded-3xl"
   },
   "radius-4xl": {
     "$type": "dimension",
-    "$value": "calc(var(--radius) + 16px)",
+    "$value": "calc(var(--radius) * 2.6)",
     "$description": "rounded-4xl"
   }
 }

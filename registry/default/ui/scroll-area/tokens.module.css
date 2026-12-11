@@ -4,8 +4,8 @@
 
 @layer component-tokens {
   .root {
-    --scroll-area-size: var(--component-gap-md);
-    --scroll-area-padding: 1px;
-    --scroll-area-thumb-radius: var(--component-radius-full);
+    --c-scroll-area-size: var(--scroll-area-size, var(--component-gap-md));
+    --c-scroll-area-padding: var(--scroll-area-padding, 1px);
+    --c-scroll-area-thumb-radius: var(--scroll-area-thumb-radius, var(--component-radius-full));
   }
 }

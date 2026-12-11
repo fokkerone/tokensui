@@ -1,7 +1,8 @@
 import { cva } from "class-variance-authority";
+import styles from "./tokens.module.css";
 
 const labelVariants = cva(
-  "text-sm leading-none text-foreground peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
+  `text-(length:--c-label-text) leading-none text-foreground peer-disabled:cursor-not-allowed peer-disabled:opacity-50 ${styles.root}`,
   {
     variants: {
       variant: {

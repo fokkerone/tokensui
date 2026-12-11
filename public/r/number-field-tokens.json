@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-field-tokens",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/number-field/tokens.ts",
+      "content": "/**\n * Number Field Component Tokens — Tier 3\n */\n\nexport const NUMBER_FIELD_VARS = {\n  height: { sm: '--number-field-height-sm', md: '--number-field-height-md', lg: '--number-field-height-lg' },\n  px:     { sm: '--number-field-px-sm',     md: '--number-field-px-md',     lg: '--number-field-px-lg' },\n  radius: '--number-field-radius',\n} as const\n",
+      "type": "registry:ui",
+      "target": "components/ui/number-field/tokens.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

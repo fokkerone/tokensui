@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-tokens",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/ui/input/tokens.ts",
+      "content": "/**\n * Input Component Tokens — Tier 3\n *\n * CSS variable names compiled from tokens/components/input.json.\n */\n\nexport const INPUT_VARS = {\n  height: {\n    sm: \"--input-height-sm\",\n    md: \"--input-height-md\",\n    lg: \"--input-height-lg\",\n  },\n  px: { sm: \"--input-px-sm\", md: \"--input-px-md\", lg: \"--input-px-lg\" },\n  text: { sm: \"--input-text-sm\", md: \"--input-text-md\", lg: \"--input-text-lg\" },\n  radius: \"--input-radius\",\n} as const;\n\nexport const inputSizes = {\n  sm: {\n    height: \"h-(--input-height-sm)\",\n    px: \"px-(--input-px-sm)\",\n    text: \"text-(length:--input-text-sm)\",\n    radius: \"rounded-(--input-radius-sm)\",\n    file: \"file:pe-(--input-px-sm) file:me-(--input-px-sm)\",\n  },\n\n  md: {\n    height: \"h-(--input-height-md)\",\n    px: \"px-(--input-px-md)\",\n    text: \"text-(length:--input-text-md)\",\n    radius: \"rounded-(--input-radius-md)\",\n    file: \"file:pe-(--input-px-md) file:me-(--input-px-md)\",\n  },\n\n  lg: {\n    height: \"h-(--input-height-lg)\",\n    px: \"px-(--input-px-lg)\",\n    text: \"text-(length:--input-text-lg)\",\n    radius: \"rounded-(--input-radius-lg)\",\n    file: \"file:pe-(--input-px-lg) file:me-(--input-px-lg)\",\n  },\n} satisfies Record<string, Record<string, string>>;\n",
+      "type": "registry:ui",
+      "target": "components/ui/input/tokens.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

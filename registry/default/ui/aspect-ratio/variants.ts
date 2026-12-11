@@ -5,7 +5,7 @@ import styles from './tokens.module.css'
 // fallback ratio when `--ratio` is absent. Behaviour is unchanged when a ratio
 // is provided.
 const aspectRatioVariants = cva(
-  `relative aspect-[var(--ratio,var(--aspect-ratio-default))] ${styles.root}`,
+  `relative aspect-[var(--ratio,var(--c-aspect-ratio-default))] ${styles.root}`,
 )
 
 export { aspectRatioVariants }

@@ -32,6 +32,22 @@
     --component-gap-md: calc(var(--spacing) * 2.5);
     --component-gap-lg: calc(var(--spacing) * 3.5);
     --component-gap-xl: calc(var(--spacing) * 5);
+    --input-px-sm: calc(var(--spacing) * 5);
+    --input-px-md: calc(var(--spacing) * 6);
+    --input-px-lg: calc(var(--spacing) * 7.5);
+    --badge-height-sm: calc(var(--spacing) * 5);
+    --badge-height-md: calc(var(--spacing) * 6);
+    --badge-height-lg: calc(var(--spacing) * 7.5);
+    --button-radius: 9999px;
+    --button-font-weight: 700;
+    --button-default-shadow: 0 3px 0 0 color-mix(in oklch, var(--primary) 55%, black);
+    --button-outline-shadow: 0 3px 0 0 var(--border);
+    --button-secondary-shadow: 0 3px 0 0 color-mix(in oklch, var(--secondary) 70%, black);
+    --button-height-xs: 2.5rem;
+    --button-height-sm: 3rem;
+    --button-height-md: 3.75rem;
+    --button-height-lg: 4.5rem;
+    --button-height-xl: 5.5rem;
     --font-sans: var(--font-google-sans);
   }
 
@@ -40,16 +56,8 @@
     font-family: var(--font-google-sans);
   }
 
-  [data-theme='orange'] [data-slot='input'] {
-    --input-px-sm: calc(var(--spacing) * 5);
-    --input-px-md: calc(var(--spacing) * 6);
-    --input-px-lg: calc(var(--spacing) * 7.5);
-  }
-
-  [data-theme='orange'] [data-slot='badge'] {
-    --badge-height-sm: calc(var(--spacing) * 5);
-    --badge-height-md: calc(var(--spacing) * 6);
-    --badge-height-lg: calc(var(--spacing) * 7.5);
+  [data-theme='orange'] [data-slot='card'] {
+    --button-radius: 0.75rem;
   }
 
   [data-theme='orange'].dark {

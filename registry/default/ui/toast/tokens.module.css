@@ -4,12 +4,12 @@
 
 @layer component-tokens {
   .root {
-    --toast-padding: 1rem;
-    --toast-gap: 0.625rem;
-    --toast-radius: var(--component-radius-md);
-    --toast-width-sm: 24rem;
-    --toast-text-title: var(--component-text-sm);
-    --toast-text-desc: var(--component-text-xs);
-    --toast-close-size: 0.875rem;
+    --c-toast-padding: var(--toast-padding, calc(var(--spacing) * 4));
+    --c-toast-gap: var(--toast-gap, calc(var(--spacing) * 2.5));
+    --c-toast-radius: var(--toast-radius, var(--components-radius-lg));
+    --c-toast-width-sm: var(--toast-width-sm, 24rem);
+    --c-toast-text-title: var(--toast-text-title, var(--components-text-md));
+    --c-toast-text-desc: var(--toast-text-desc, var(--components-text-sm));
+    --c-toast-close-size: var(--toast-close-size, calc(var(--spacing) * 3.5));
   }
 }
