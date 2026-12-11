@@ -3,5 +3,5 @@
  */
 
 export const FIELD_VARS = {
-  gap: '--component-gap-sm', // Field uses semantic scale directly
+  gap: '--components-gap-sm', // Field uses semantic scale directly
 } as const

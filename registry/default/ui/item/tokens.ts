@@ -8,7 +8,7 @@
 
 export const ITEM_VARS = {
   radius: '--item-radius',
-  px: { default: '--item-px-default', xs: '--item-px-xs' },
-  py: { default: '--item-py-default', xs: '--item-py-xs' },
+  px: { default: '--c-item-px-default', xs: '--item-px-xs' },
+  py: { default: '--c-item-py-default', xs: '--item-py-xs' },
   gap: { default: '--item-gap-default', xs: '--item-gap-xs' },
 } as const

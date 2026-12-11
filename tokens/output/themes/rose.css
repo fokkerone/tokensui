@@ -10,12 +10,12 @@
     --sidebar-primary-foreground: oklch(0.985 0.016 12.422);
     --sidebar-ring: oklch(0.645 0.246 16.439);
     --radius: 0.75rem;
-    --component-height-2xs: calc(var(--spacing) * 5.5);
-    --component-height-xs: calc(var(--spacing) * 6.5);
-    --component-height-sm: calc(var(--spacing) * 8.5);
-    --component-height-md: calc(var(--spacing) * 9.5);
-    --component-height-lg: calc(var(--spacing) * 10.5);
-    --component-height-xl: calc(var(--spacing) * 11.5);
+    --components-height-2xs: calc(var(--spacing) * 5.5);
+    --components-height-xs: calc(var(--spacing) * 6.5);
+    --components-height-sm: calc(var(--spacing) * 8.5);
+    --components-height-md: calc(var(--spacing) * 9.5);
+    --components-height-lg: calc(var(--spacing) * 10.5);
+    --components-height-xl: calc(var(--spacing) * 11.5);
     --background: oklch(0.985 0.008 10);
     --foreground: oklch(0.2 0.03 10);
     --card: oklch(0.997 0.0048 10);

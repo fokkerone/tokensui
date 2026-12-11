@@ -60,39 +60,39 @@
     "gap": {
       "xs": {
         "$type": "dimension",
-        "$value": "var(--component-gap-xs)",
+        "$value": "var(--components-gap-xs)",
         "$description": "Gap between trigger icon and label"
       },
       "sm": {
         "$type": "dimension",
-        "$value": "var(--component-gap-sm)"
+        "$value": "var(--components-gap-sm)"
       },
       "md": {
         "$type": "dimension",
-        "$value": "var(--component-gap-sm)"
+        "$value": "var(--components-gap-sm)"
       },
       "lg": {
         "$type": "dimension",
-        "$value": "var(--component-gap-md)"
+        "$value": "var(--components-gap-md)"
       }
     },
     "text": {
       "xs": {
         "$type": "dimension",
-        "$value": "var(--component-text-xs)",
+        "$value": "var(--components-text-xs)",
         "$description": "Trigger font size"
       },
       "sm": {
         "$type": "dimension",
-        "$value": "var(--component-text-xs)"
+        "$value": "var(--components-text-xs)"
       },
       "md": {
         "$type": "dimension",
-        "$value": "var(--component-text-sm)"
+        "$value": "var(--components-text-sm)"
       },
       "lg": {
         "$type": "dimension",
-        "$value": "var(--component-text-sm)"
+        "$value": "var(--components-text-sm)"
       }
     },
     "icon-size": {

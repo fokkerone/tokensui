@@ -7,22 +7,22 @@
     },
     "gap": {
       "$type": "dimension",
-      "$value": "var(--component-gap-xs)",
+      "$value": "var(--components-gap-xs)",
       "$description": "0.25rem — gap between toggle icon and label (gap-1)"
     },
     "px": {
       "$type": "dimension",
-      "$value": "var(--component-px-xs)",
+      "$value": "var(--components-px-xs)",
       "$description": "0.5rem — label horizontal padding (px-2)"
     },
     "py": {
       "$type": "dimension",
-      "$value": "var(--component-px-2xs)",
+      "$value": "var(--components-px-2xs)",
       "$description": "0.375rem — label vertical padding (py-1.5)"
     },
     "radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-xs)",
+      "$value": "var(--components-radius-xs)",
       "$description": "Label corner radius (rounded-sm)"
     },
     "item-gap": {

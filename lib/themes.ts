@@ -4,8 +4,8 @@
  * Each entry maps to a `[data-theme="X"]` CSS block in
  * tokens/output/themes/<name>.css which overrides:
  *   • --primary / --ring / sidebar colors
- *   • --radius (cascades into all --radius-* and --component-radius-*)
- *   • --component-height-* / --component-px-* / --component-gap-*
+ *   • --radius (cascades into all --radius-* and --components-radius-*)
+ *   • --components-height-* / --components-px-* / --components-gap-*
  *
  * Dark mode is handled separately by next-themes via the `.dark` class.
  *

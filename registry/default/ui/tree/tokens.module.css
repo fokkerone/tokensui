@@ -5,10 +5,10 @@
 @layer component-tokens {
   .root {
     --c-tree-indent: var(--tree-indent, 20px);
-    --c-tree-gap: var(--tree-gap, var(--component-gap-xs));
-    --c-tree-px: var(--tree-px, var(--component-px-xs));
-    --c-tree-py: var(--tree-py, var(--component-px-2xs));
-    --c-tree-radius: var(--tree-radius, var(--component-radius-xs));
+    --c-tree-gap: var(--tree-gap, var(--components-gap-xs));
+    --c-tree-px: var(--tree-px, var(--components-px-xs));
+    --c-tree-py: var(--tree-py, var(--components-px-2xs));
+    --c-tree-radius: var(--tree-radius, var(--components-radius-xs));
     --c-tree-item-gap: var(--tree-item-gap, 0.125rem);
     --c-tree-label-indent: var(--tree-label-indent, 1.75rem);
   }

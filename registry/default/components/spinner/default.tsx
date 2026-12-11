@@ -8,12 +8,12 @@ import { Spinner } from "@/registry/default/ui/spinner/base";
 
 const SpinnerDemo = () => {
   return (
-    <div className="flex w-full max-w-xs flex-col gap-4 [--radius:1rem]">
-      <Item variant="muted">
+    <div className="flex w-full max-w-xs flex-col gap-4 rounded-4xl">
+      <Item variant="muted" className="px-3 rounded-md">
         <ItemMedia>
           <Spinner />
         </ItemMedia>
-        <ItemContent>
+        <ItemContent >
           <ItemTitle className="line-clamp-1">Processing payment...</ItemTitle>
         </ItemContent>
         <ItemContent className="flex-none justify-end">

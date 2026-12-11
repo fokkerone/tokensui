@@ -14,7 +14,7 @@ export default function TokenTierDiagram() {
       label: 'Tier 2 — Semantic',
       sublabel: 'tokens/semantic/**',
       color: 'bg-secondary text-secondary-foreground border-border',
-      items: ['--primary', '--background', '--radius', '--component-height-md', '--component-px-md'],
+      items: ['--primary', '--background', '--radius', '--components-height-md', '--components-px-md'],
     },
     {
       label: 'Tier 3 — Component',

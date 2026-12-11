@@ -4,7 +4,7 @@
  */
 
 export const CONTEXT_MENU_VARS = {
-  itemPx: '--component-px-sm',
+  itemPx: '--components-px-sm',
   itemPy: '0.375rem',
-  radius: '--component-radius-sm',
+  radius: '--components-radius-sm',
 } as const

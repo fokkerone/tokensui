@@ -30,7 +30,7 @@ function flatten(
 }
 
 // ── Value formatter ───────────────────────────────────────────────────────────
-// Splits a value like "var(--component-radius-sm)" into parts so the
+// Splits a value like "var(--components-radius-sm)" into parts so the
 // --var-name can be styled distinctly from the surrounding syntax.
 function ValueCell({ value }: { value: string }) {
   const isRef = value.startsWith('var(')

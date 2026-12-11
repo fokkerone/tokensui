@@ -157,47 +157,47 @@
       }
     }
   },
-  "component-px-2xs": {
+  "components-px-2xs": {
     "$type": "dimension",
     "$value": "calc(var(--spacing) * 2)"
   },
-  "component-px-xs": {
+  "components-px-xs": {
     "$type": "dimension",
     "$value": "calc(var(--spacing) * 2.5)"
   },
-  "component-px-sm": {
+  "components-px-sm": {
     "$type": "dimension",
     "$value": "calc(var(--spacing) * 3.5)"
   },
-  "component-px-md": {
+  "components-px-md": {
     "$type": "dimension",
     "$value": "calc(var(--spacing) * 5)"
   },
-  "component-px-lg": {
+  "components-px-lg": {
     "$type": "dimension",
     "$value": "calc(var(--spacing) * 6.5)"
   },
-  "component-px-xl": {
+  "components-px-xl": {
     "$type": "dimension",
     "$value": "calc(var(--spacing) * 8)"
   },
-  "component-gap-xs": {
+  "components-gap-xs": {
     "$type": "dimension",
     "$value": "calc(var(--spacing) * 1.5)"
   },
-  "component-gap-sm": {
+  "components-gap-sm": {
     "$type": "dimension",
     "$value": "calc(var(--spacing) * 2)"
   },
-  "component-gap-md": {
+  "components-gap-md": {
     "$type": "dimension",
     "$value": "calc(var(--spacing) * 2.5)"
   },
-  "component-gap-lg": {
+  "components-gap-lg": {
     "$type": "dimension",
     "$value": "calc(var(--spacing) * 3.5)"
   },
-  "component-gap-xl": {
+  "components-gap-xl": {
     "$type": "dimension",
     "$value": "calc(var(--spacing) * 5)"
   },

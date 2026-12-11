@@ -72,6 +72,7 @@
     letter-spacing: var(--c-button-letter-spacing-xs);
     line-height: var(--c-button-line-height-xs);
   }
+  
   .xs:has([data-icon="inline-end"]) {
     padding-right: var(--c-button-px-icon-xs);
   }

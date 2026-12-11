@@ -56,28 +56,28 @@
 
 /* hc-{xs|sm|md|lg|xl|2xl} → component height */
 @utility hc-* {
-  height: --value(--component-height-*);
+  height: --value(--components-height-*);
 }
 
 /* p-comp-{xs|sm|md|lg|xl|2xl} → component horizontal padding */
 @utility p-comp-* {
-  padding-left:  --value(--component-px-*);
-  padding-right: --value(--component-px-*);
+  padding-left:  --value(--components-px-*);
+  padding-right: --value(--components-px-*);
 }
 
 /* rc-{xs|sm|md|lg|xl|full} → component border radius */
 @utility rc-* {
-  border-radius: --value(--component-radius-*);
+  border-radius: --value(--components-radius-*);
 }
 
 /* gap-comp-{xs|sm|md|lg|xl} → component internal gap */
 @utility gap-comp-* {
-  gap: --value(--component-gap-*);
+  gap: --value(--components-gap-*);
 }
 
 /* text-comp-{2xs|xs|sm|md|lg|xl} → component text size */
 @utility text-comp-* {
-  font-size: --value(--component-text-*);
+  font-size: --value(--components-text-*);
 }
 
 /* py-section-{xs|sm|md|lg|xl|2xl} → section vertical padding */

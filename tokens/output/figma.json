@@ -2327,7 +2327,7 @@
     },
     "accordion-px": {
       "$type": "dimension",
-      "$value": "var(--component-px-lg)",
+      "$value": "var(--components-px-lg)",
       "$description": "Horizontal padding for outline/solid variants"
     },
     "accordion-py": {
@@ -2337,42 +2337,42 @@
     },
     "accordion-gap": {
       "$type": "dimension",
-      "$value": "var(--component-gap-md)",
+      "$value": "var(--components-gap-md)",
       "$description": "Gap between trigger and icon"
     },
     "accordion-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-md)",
+      "$value": "var(--components-radius-md)",
       "$description": "Outline/solid item border radius"
     },
     "alert-dialog-px": {
       "$type": "dimension",
-      "$value": "var(--component-px-md)",
+      "$value": "var(--components-px-md)",
       "$description": "1rem — Base UI content & footer inline padding (p-4)"
     },
     "alert-dialog-py": {
       "$type": "dimension",
-      "$value": "var(--component-px-md)",
+      "$value": "var(--components-px-md)",
       "$description": "1rem — Base UI content & footer block padding (p-4)"
     },
     "alert-dialog-gap": {
       "$type": "dimension",
-      "$value": "var(--component-gap-xl)",
+      "$value": "var(--components-gap-xl)",
       "$description": "1rem — content section gap (gap-4), shared by both designs"
     },
     "alert-dialog-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-lg)",
+      "$value": "var(--components-radius-lg)",
       "$description": "rounded-xl — Base UI content corner radius"
     },
     "alert-dialog-radix-py": {
       "$type": "dimension",
-      "$value": "var(--component-px-xl)",
+      "$value": "var(--components-px-xl)",
       "$description": "1.5rem — Radix (legacy) content padding (p-6)"
     },
     "alert-dialog-radix-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-md)",
+      "$value": "var(--components-radius-md)",
       "$description": "rounded-lg — Radix (legacy) content corner radius"
     },
     "alert-dialog-radix-max-width": {
@@ -3317,7 +3317,7 @@
     },
     "carousel-gap": {
       "$type": "dimension",
-      "$value": "var(--component-gap-xl)",
+      "$value": "var(--components-gap-xl)",
       "$description": "1rem — slide gap (-ml-4 offset / pl-4 inset)"
     },
     "carousel-nav-offset": {
@@ -3327,7 +3327,7 @@
     },
     "carousel-nav-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-full)",
+      "$value": "var(--components-radius-full)",
       "$description": "pill — prev/next button radius (rounded-full)"
     },
     "checkbox-size-sm": {
@@ -3477,7 +3477,7 @@
     },
     "command-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-md)"
+      "$value": "var(--components-radius-md)"
     },
     "dialog-px": {
       "$type": "dimension",
@@ -3509,7 +3509,7 @@
     },
     "hover-card-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-md)",
+      "$value": "var(--components-radius-md)",
       "$description": "rounded-lg — Base UI ring popup"
     },
     "hover-card-padding": {
@@ -3519,12 +3519,12 @@
     },
     "hover-card-radius-bordered": {
       "$type": "dimension",
-      "$value": "var(--component-radius-sm)",
+      "$value": "var(--components-radius-sm)",
       "$description": "rounded-md — Radix bordered content"
     },
     "hover-card-padding-bordered": {
       "$type": "dimension",
-      "$value": "var(--component-px-md)",
+      "$value": "var(--components-px-md)",
       "$description": "16px — p-4, Radix bordered content"
     },
     "hover-card-bg": {
@@ -3547,12 +3547,12 @@
     },
     "item-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-md)",
+      "$value": "var(--components-radius-md)",
       "$description": "rounded-lg — item shell corner radius"
     },
     "item-px-default": {
       "$type": "dimension",
-      "$value": "var(--component-px-sm)",
+      "$value": "var(--components-px-sm)",
       "$description": "12px — px-3 (default/sm)"
     },
     "item-px-xs": {
@@ -3567,7 +3567,7 @@
     },
     "item-py-xs": {
       "$type": "dimension",
-      "$value": "var(--component-px-xs)",
+      "$value": "var(--components-px-xs)",
       "$description": "8px — py-2 (xs)"
     },
     "item-gap-default": {
@@ -3577,7 +3577,7 @@
     },
     "item-gap-xs": {
       "$type": "dimension",
-      "$value": "var(--component-gap-md)",
+      "$value": "var(--components-gap-md)",
       "$description": "8px — gap-2 (xs)"
     },
     "label-text": {
@@ -3865,27 +3865,27 @@
     },
     "resizeable-hit-area": {
       "$type": "dimension",
-      "$value": "var(--component-gap-xs)",
+      "$value": "var(--components-gap-xs)",
       "$description": "0.25rem — invisible pointer hit region around the separator (after:w-1 / after:h-1)"
     },
     "resizeable-handle-length": {
       "$type": "dimension",
-      "$value": "var(--component-height-xs)",
+      "$value": "var(--components-height-xs)",
       "$description": "1.5rem — grip length along the separator (h-6)"
     },
     "resizeable-handle-thickness": {
       "$type": "dimension",
-      "$value": "var(--component-gap-xs)",
+      "$value": "var(--components-gap-xs)",
       "$description": "0.25rem — grip thickness across the separator (w-1)"
     },
     "resizeable-handle-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-md)",
+      "$value": "var(--components-radius-md)",
       "$description": "Grip corner radius (rounded-lg)"
     },
     "scroll-area-size": {
       "$type": "dimension",
-      "$value": "var(--component-gap-md)",
+      "$value": "var(--components-gap-md)",
       "$description": "0.5rem — scrollbar track thickness (w-2 / h-2)"
     },
     "scroll-area-padding": {
@@ -3895,7 +3895,7 @@
     },
     "scroll-area-thumb-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-full)",
+      "$value": "var(--components-radius-full)",
       "$description": "Thumb corner radius (rounded-full)"
     },
     "select-height-xs": {
@@ -4166,37 +4166,37 @@
     },
     "tabs-gap-xs": {
       "$type": "dimension",
-      "$value": "var(--component-gap-xs)",
+      "$value": "var(--components-gap-xs)",
       "$description": "Gap between trigger icon and label"
     },
     "tabs-gap-sm": {
       "$type": "dimension",
-      "$value": "var(--component-gap-sm)"
+      "$value": "var(--components-gap-sm)"
     },
     "tabs-gap-md": {
       "$type": "dimension",
-      "$value": "var(--component-gap-sm)"
+      "$value": "var(--components-gap-sm)"
     },
     "tabs-gap-lg": {
       "$type": "dimension",
-      "$value": "var(--component-gap-md)"
+      "$value": "var(--components-gap-md)"
     },
     "tabs-text-xs": {
       "$type": "dimension",
-      "$value": "var(--component-text-xs)",
+      "$value": "var(--components-text-xs)",
       "$description": "Trigger font size"
     },
     "tabs-text-sm": {
       "$type": "dimension",
-      "$value": "var(--component-text-xs)"
+      "$value": "var(--components-text-xs)"
     },
     "tabs-text-md": {
       "$type": "dimension",
-      "$value": "var(--component-text-sm)"
+      "$value": "var(--components-text-sm)"
     },
     "tabs-text-lg": {
       "$type": "dimension",
-      "$value": "var(--component-text-sm)"
+      "$value": "var(--components-text-sm)"
     },
     "tabs-icon-size-xs": {
       "$type": "dimension",
@@ -4549,22 +4549,22 @@
     },
     "tree-gap": {
       "$type": "dimension",
-      "$value": "var(--component-gap-xs)",
+      "$value": "var(--components-gap-xs)",
       "$description": "0.25rem — gap between toggle icon and label (gap-1)"
     },
     "tree-px": {
       "$type": "dimension",
-      "$value": "var(--component-px-xs)",
+      "$value": "var(--components-px-xs)",
       "$description": "0.5rem — label horizontal padding (px-2)"
     },
     "tree-py": {
       "$type": "dimension",
-      "$value": "var(--component-px-2xs)",
+      "$value": "var(--components-px-2xs)",
       "$description": "0.375rem — label vertical padding (py-1.5)"
     },
     "tree-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-xs)",
+      "$value": "var(--components-radius-xs)",
       "$description": "Label corner radius (rounded-sm)"
     },
     "tree-item-gap": {

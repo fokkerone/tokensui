@@ -63,9 +63,9 @@ Each component has three files:
 {
   "button": {
     "height": {
-      "sm": { "$type": "dimension", "$value": "var(--component-height-sm)" },
-      "md": { "$type": "dimension", "$value": "var(--component-height-md)" },
-      "lg": { "$type": "dimension", "$value": "var(--component-height-lg)" }
+      "sm": { "$type": "dimension", "$value": "var(--components-height-sm)" },
+      "md": { "$type": "dimension", "$value": "var(--components-height-md)" },
+      "lg": { "$type": "dimension", "$value": "var(--components-height-lg)" }
     }
   }
 }
@@ -122,15 +122,15 @@ The `--component-*` vars provide a consistent cross-component sizing scale:
 
 | Scale var                  | Value    | Usage                       |
 |----------------------------|----------|-----------------------------|
-| `--component-height-sm`    | `2rem`   | Small inputs, buttons       |
-| `--component-height-md`    | `2.5rem` | Default inputs, buttons     |
-| `--component-height-lg`    | `3rem`   | Large inputs, buttons       |
-| `--component-px-sm`        | `0.75rem`| Small horizontal padding    |
-| `--component-px-md`        | `1rem`   | Default horizontal padding  |
-| `--component-px-lg`        | `1.25rem`| Large horizontal padding    |
-| `--component-radius-xs`    | `calc(var(--radius) * 0.5)` | Tight radius |
-| `--component-radius-md`    | `calc(var(--radius) * 1.25)` | Default radius |
-| `--component-text-sm`      | `0.875rem` | Default component text    |
+| `--components-height-sm`    | `2rem`   | Small inputs, buttons       |
+| `--components-height-md`    | `2.5rem` | Default inputs, buttons     |
+| `--components-height-lg`    | `3rem`   | Large inputs, buttons       |
+| `--components-px-sm`        | `0.75rem`| Small horizontal padding    |
+| `--components-px-md`        | `1rem`   | Default horizontal padding  |
+| `--components-px-lg`        | `1.25rem`| Large horizontal padding    |
+| `--components-radius-xs`    | `calc(var(--radius) * 0.5)` | Tight radius |
+| `--components-radius-md`    | `calc(var(--radius) * 1.25)` | Default radius |
+| `--components-text-sm`      | `0.875rem` | Default component text    |
 
 ## Migration Status
 

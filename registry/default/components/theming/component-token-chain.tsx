@@ -7,7 +7,7 @@ export default function ComponentTokenChain() {
     {
       layer: 'DTCG Token',
       file: 'tokens/components/button.json',
-      code: `"button": {\n  "height": {\n    "md": { "$value": "var(--component-height-md)" }\n  },\n  "radius": { "$value": "var(--component-radius-sm)" }\n}`,
+      code: `"button": {\n  "height": {\n    "md": { "$value": "var(--components-height-md)" }\n  },\n  "radius": { "$value": "var(--components-radius-sm)" }\n}`,
       bg: 'bg-muted',
       border: 'border-border',
       label: 'JSON source',
@@ -15,7 +15,7 @@ export default function ComponentTokenChain() {
     {
       layer: 'CSS Custom Property',
       file: 'tokens/output/tokens.css',
-      code: `:root {\n  --c-button-height-md: var(--component-height-md);\n  --button-radius:    var(--component-radius-sm);\n}`,
+      code: `:root {\n  --c-button-height-md: var(--components-height-md);\n  --button-radius:    var(--components-radius-sm);\n}`,
       bg: 'bg-secondary',
       border: 'border-border',
       label: 'Style Dictionary output',

@@ -5,9 +5,9 @@
 @layer component-tokens {
   .root {
     --c-resizeable-thickness: var(--resizeable-thickness, 1px);
-    --c-resizeable-hit-area: var(--resizeable-hit-area, var(--component-gap-xs));
-    --c-resizeable-handle-length: var(--resizeable-handle-length, var(--component-height-xs));
-    --c-resizeable-handle-thickness: var(--resizeable-handle-thickness, var(--component-gap-xs));
-    --c-resizeable-handle-radius: var(--resizeable-handle-radius, var(--component-radius-md));
+    --c-resizeable-hit-area: var(--resizeable-hit-area, var(--components-gap-xs));
+    --c-resizeable-handle-length: var(--resizeable-handle-length, var(--components-height-xs));
+    --c-resizeable-handle-thickness: var(--resizeable-handle-thickness, var(--components-gap-xs));
+    --c-resizeable-handle-radius: var(--resizeable-handle-radius, var(--components-radius-md));
   }
 }

@@ -165,13 +165,13 @@ Dense. The default shadcn scale (md = h-9 / 36px) is appropriate.
 Do not inflate heights — users are on desktop, information density matters.
 
 ### Scale (tokens/semantic/scale.json)
-Keep all component.height.* as the shadcn defaults (inherit from --component-height-*).
+Keep all component.height.* as the shadcn defaults (inherit from --components-height-*).
 No overrides needed — the base scale is correct for Meridian.
 
 ### Padding
 Reduce default horizontal padding by one step to match the denser feel:
-- component.px.md: var(--component-px-sm)   ← was var(--component-px-md)
-- component.px.lg: var(--component-px-md)   ← was var(--component-px-xl)
+- component.px.md: var(--components-px-sm)   ← was var(--components-px-md)
+- component.px.lg: var(--components-px-md)   ← was var(--components-px-xl)
 
 ### Gaps
 Keep defaults.
@@ -187,7 +187,7 @@ Keep defaults.
 
 ### Scale
 Keep TOUI defaults (text-sm for most components, text-base for body).
-Do not override --component-text-* tokens.
+Do not override --components-text-* tokens.
 
 ---
 
@@ -196,7 +196,7 @@ Do not override --component-text-* tokens.
 List each component that needs values different from the semantic scale.
 
 ### Button
-- radius: var(--radius-sm)  ← tighter than default --component-radius-sm
+- radius: var(--radius-sm)  ← tighter than default --components-radius-sm
   Rationale: buttons should feel precise, not soft
 
 ### Input
@@ -529,9 +529,9 @@ tokens/semantic/scale.json structure (excerpt):
 tokens/components/button.json structure:
 {
   "button": {
-    "radius": { "$type": "dimension", "$value": "var(--component-radius-sm)" },
+    "radius": { "$type": "dimension", "$value": "var(--components-radius-sm)" },
     "height": {
-      "md": { "$type": "dimension", "$value": "var(--component-height-md)" }
+      "md": { "$type": "dimension", "$value": "var(--components-height-md)" }
     }
   }
 }
