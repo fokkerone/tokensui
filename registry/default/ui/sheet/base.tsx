@@ -20,7 +20,7 @@ function Sheet({ ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {
 }
 
 function SheetTrigger({ ...props }: React.ComponentProps<typeof SheetPrimitive.Trigger> & AsChildProp) {
-  return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...withAsChild(props)} />;
+  return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...withAsChild(props, { nativeButton: true })} />;
 }
 
 function SheetClose({ className, ...props }: React.ComponentProps<typeof SheetPrimitive.Close>) {

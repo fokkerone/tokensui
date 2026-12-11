@@ -72,7 +72,7 @@ function TabsTrigger({
     <BaseTabs.Tab
       data-slot="tabs-trigger"
       className={cn(tabsTriggerVariants({ variant, size }), className)}
-      {...withAsChild(props)}
+      {...withAsChild(props, { nativeButton: true })}
     />
   );
 }

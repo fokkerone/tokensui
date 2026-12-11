@@ -9,7 +9,7 @@ function Popover({ ...props }: React.ComponentProps<typeof PopoverPrimitive.Root
 }
 
 function PopoverTrigger({ ...props }: React.ComponentProps<typeof PopoverPrimitive.Trigger> & AsChildProp) {
-  return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...withAsChild(props)} />;
+  return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...withAsChild(props, { nativeButton: true })} />;
 }
 
 function PopoverPositioner({ sideOffset = 4, ...props }: React.ComponentProps<typeof PopoverPrimitive.Positioner>) {

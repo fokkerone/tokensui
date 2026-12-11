@@ -20,7 +20,7 @@ const Button = ({
     <ButtonPrimitive
       data-slot="button"
       className={cn(buttonVariants({ variant, size, shape }), className)}
-      {...withAsChild(props)}
+      {...withAsChild(props, { nativeButton: true })}
     />
   );
 };

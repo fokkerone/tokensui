@@ -11,7 +11,7 @@ function Dialog({ ...props }: React.ComponentProps<typeof DialogPrimitive.Root>)
 }
 
 function DialogTrigger(props: React.ComponentProps<typeof DialogPrimitive.Trigger> & AsChildProp) {
-  return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...withAsChild(props)} />;
+  return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...withAsChild(props, { nativeButton: true })} />;
 }
 
 function DialogPortal({ ...props }: React.ComponentProps<typeof DialogPrimitive.Portal>) {

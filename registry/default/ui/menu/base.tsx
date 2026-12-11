@@ -16,7 +16,7 @@ function Menu({ ...props }: React.ComponentProps<typeof MenuPrimitive.Root>) {
 function MenuTrigger({
   ...props
 }: React.ComponentProps<typeof MenuPrimitive.Trigger> & AsChildProp) {
-  return <MenuPrimitive.Trigger data-slot="menu-trigger" {...withAsChild(props)} />;
+  return <MenuPrimitive.Trigger data-slot="menu-trigger" {...withAsChild(props, { nativeButton: true })} />;
 }
 
 // Portal - A portal element that moves the popup to a different part of the DOM

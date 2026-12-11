@@ -16,7 +16,7 @@ function AlertDialog({ ...props }: AlertDialogPrimitive.Root.Props) {
 
 function AlertDialogTrigger({ ...props }: AlertDialogPrimitive.Trigger.Props & AsChildProp) {
   return (
-    <AlertDialogPrimitive.Trigger data-slot="alert-dialog-trigger" {...withAsChild(props)} />
+    <AlertDialogPrimitive.Trigger data-slot="alert-dialog-trigger" {...withAsChild(props, { nativeButton: true })} />
   );
 }
 
