@@ -1,9 +1,10 @@
 'use client'
 
-import { useId, useMemo, useRef, useState } from 'react'
-import { RotateCcwIcon, XIcon } from 'lucide-react'
+import { useId } from 'react'
+import { Maximize2Icon, RotateCcwIcon, XIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { cssColorToHex, stepValue } from './color'
+import { stepValue } from './color'
+import { EditorWindow, editorWindow, useIsEditorOpen } from './editor-window'
 import type { CatalogToken } from './catalog'
 
 interface TokenFieldProps {
@@ -24,17 +25,10 @@ const isColor = (t: CatalogToken) => t.type === 'color'
 export function TokenField({ token, override, fallback, onChange, onRemove, label, suggestions }: TokenFieldProps) {
   const id = useId()
   const listId = `${id}-list`
-  const swatchRef = useRef<HTMLSpanElement>(null)
-  const [pickerKey, setPickerKey] = useState(0)
   const modified = override !== undefined
   const shown = override ?? ''
   const color = isColor(token)
-
-  const hex = useMemo(
-    () => (color ? cssColorToHex(override ?? fallback) : null),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [color, override, fallback, pickerKey],
-  )
+  const open = useIsEditorOpen(id)
 
   return (
     <div className="group/field grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] items-center gap-2 px-3 py-1">
@@ -49,23 +43,15 @@ export function TokenField({ token, override, fallback, onChange, onRemove, labe
 
       <div className="flex min-w-0 items-center gap-1">
         {color && (
-          <label className="relative size-6 shrink-0 cursor-pointer overflow-hidden rounded border border-border">
-            <span
-              ref={swatchRef}
-              className="absolute inset-0"
-              style={{ background: override ?? fallback }}
-            />
-            <input
-              type="color"
-              aria-label={`Pick colour for ${token.cssVar}`}
-              value={hex ?? '#000000'}
-              onChange={(e) => {
-                onChange(e.target.value)
-                setPickerKey((k) => k + 1)
-              }}
-              className="absolute inset-0 size-full cursor-pointer opacity-0"
-            />
-          </label>
+          <button
+            type="button"
+            aria-label={`Edit colour ${token.cssVar}`}
+            title="Open colour editor"
+            onClick={() => editorWindow.open(id)}
+            className="relative size-6 shrink-0 cursor-pointer overflow-hidden rounded border border-border focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <span className="absolute inset-0" style={{ background: override ?? fallback }} />
+          </button>
         )}
         <input
           id={id}
@@ -94,6 +80,17 @@ export function TokenField({ token, override, fallback, onChange, onRemove, labe
             ))}
           </datalist>
         ) : null}
+        {!color && (
+          <button
+            type="button"
+            aria-label={`Open editor for ${token.cssVar}`}
+            title="Open editor"
+            onClick={() => editorWindow.open(id)}
+            className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <Maximize2Icon className="size-3" />
+          </button>
+        )}
         <button
           type="button"
           aria-label={`Reset ${token.cssVar}`}
@@ -116,6 +113,17 @@ export function TokenField({ token, override, fallback, onChange, onRemove, labe
           </button>
         )}
       </div>
+      {open && (
+        <EditorWindow
+          title={label ?? token.cssVar}
+          cssVar={token.cssVar}
+          isColor={color}
+          override={override}
+          fallback={fallback}
+          suggestions={suggestions}
+          onChange={onChange}
+        />
+      )}
     </div>
   )
 }

@@ -341,7 +341,7 @@ function ComponentTab({ index, mode }: { index: CatalogIndex; mode: Mode }) {
 
 export function Inspector({ index, mode, tab, onTab }: { index: CatalogIndex; mode: Mode; tab: Tab; onTab: (t: Tab) => void }) {
   return (
-    <aside aria-label="Inspector" className="flex w-[22rem] shrink-0 flex-col border-l border-border bg-card">
+    <aside aria-label="Inspector" className="flex h-full min-h-0 w-[22rem] shrink-0 flex-col overflow-hidden border-l border-border bg-card">
       <div role="tablist" aria-label="Token layer" className="grid shrink-0 grid-cols-3 border-b border-border">
         {TABS.map((t) => (
           <button

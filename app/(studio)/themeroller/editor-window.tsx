@@ -1,0 +1,291 @@
+'use client'
+
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import type { ComponentType } from 'react'
+import { createPortal } from 'react-dom'
+import { GripHorizontalIcon, RotateCcwIcon, XIcon } from 'lucide-react'
+import {
+  ColorArea,
+  ColorInputs,
+  HSLInputs,
+  OKLCHInputs,
+  RGBInputs,
+  ColorPreview,
+  EyeDropperButton,
+  HueSlider,
+  useColorState,
+  type ColorFormat,
+  type ColorValue,
+} from 'chromakit-react'
+import 'chromakit-react/chromakit.css'
+import { cssColorToHex, stepValue } from './color'
+
+// ─── Which field currently owns the floating window ──────────────────────────
+
+let activeId: string | null = null
+const listeners = new Set<() => void>()
+const emit = () => listeners.forEach((l) => l())
+
+export const editorWindow = {
+  open: (id: string) => {
+    activeId = id
+    emit()
+  },
+  close: () => {
+    activeId = null
+    emit()
+  },
+}
+
+export function useIsEditorOpen(id: string) {
+  return useSyncExternalStore(
+    (cb) => {
+      listeners.add(cb)
+      return () => listeners.delete(cb)
+    },
+    () => activeId === id,
+    () => false,
+  )
+}
+
+// ─── Helpers ─────────────────────────────────────────────────────────────────
+
+const FORMATS: ColorFormat[] = ['oklch', 'hex', 'hsl', 'rgb']
+
+/** shadcn-style `oklch(0.205 0 0)` */
+export function toOklchString(c: ColorValue['oklch']) {
+  const L = +c.L.toFixed(3)
+  const C = +c.C.toFixed(3)
+  const h = C < 0.0005 || Number.isNaN(c.h) ? 0 : +c.h.toFixed(1)
+  return `oklch(${L} ${C} ${h})`
+}
+
+function HexInputs(p: { colorValue: ColorValue; onChange: (s: string) => void }) {
+  return <ColorInputs {...p} format="hex" availableFormats={['hex']} />
+}
+
+const INPUTS: Record<string, ComponentType<{ colorValue: ColorValue; onChange: (s: string) => void }>> = {
+  oklch: OKLCHInputs,
+  hex: HexInputs,
+  hsl: HSLInputs,
+  rgb: RGBInputs,
+}
+
+const parseable = (v: string) => /^(#|oklch\(|rgb|hsl)/i.test(v.trim())
+
+// ─── Window ──────────────────────────────────────────────────────────────────
+
+interface EditorWindowProps {
+  title: string
+  cssVar: string
+  isColor: boolean
+  override: string | undefined
+  fallback: string
+  suggestions?: string[]
+  onChange: (value: string | undefined) => void
+}
+
+export function EditorWindow(props: EditorWindowProps) {
+  const [pos, setPos] = useState<{ x: number; y: number } | null>(null)
+  const drag = useRef<{ dx: number; dy: number } | null>(null)
+  const box = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => e.key === 'Escape' && editorWindow.close()
+    window.addEventListener('keydown', key)
+    return () => window.removeEventListener('keydown', key)
+  }, [])
+
+  useEffect(() => {
+    const move = (e: PointerEvent) => {
+      if (!drag.current) return
+      setPos({
+        x: Math.max(0, Math.min(window.innerWidth - 120, e.clientX - drag.current.dx)),
+        y: Math.max(0, Math.min(window.innerHeight - 40, e.clientY - drag.current.dy)),
+      })
+    }
+    const up = () => (drag.current = null)
+    window.addEventListener('pointermove', move)
+    window.addEventListener('pointerup', up)
+    return () => {
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerup', up)
+    }
+  }, [])
+
+  const style = pos
+    ? { left: pos.x, top: pos.y }
+    : { right: 'calc(22rem + 1.5rem)', top: '4rem' }
+
+  return createPortal(
+    <div
+      ref={box}
+      role="dialog"
+      aria-label={`Edit ${props.cssVar}`}
+      style={style}
+      className="fixed z-[60] flex w-[34rem] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-2xl"
+    >
+      <div
+        onPointerDown={(e) => {
+          const r = box.current?.getBoundingClientRect()
+          if (!r) return
+          drag.current = { dx: e.clientX - r.left, dy: e.clientY - r.top }
+          setPos({ x: r.left, y: r.top })
+        }}
+        className="flex h-9 cursor-grab touch-none select-none items-center gap-2 border-b border-border bg-muted/50 px-3 active:cursor-grabbing"
+      >
+        <GripHorizontalIcon className="size-3.5 text-muted-foreground" />
+        <span className="min-w-0 flex-1 truncate font-mono text-xs">--{props.cssVar}</span>
+        <button
+          type="button"
+          aria-label="Close editor"
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={editorWindow.close}
+          className="flex size-6 cursor-pointer items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <XIcon className="size-3.5" />
+        </button>
+      </div>
+      {props.isColor ? <ColorBody {...props} /> : <ValueBody {...props} />}
+    </div>,
+    document.body,
+  )
+}
+
+// ─── Colour body ─────────────────────────────────────────────────────────────
+
+function ColorBody({ override, fallback, onChange }: EditorWindowProps) {
+  const current = override ?? fallback
+  const seed = parseable(current) ? current : (cssColorToHex(current) ?? '#000000')
+  const original = useRef(seed).current
+  const [format, setFormat] = useState<ColorFormat>('oklch')
+  const [text, setText] = useState(override ?? '')
+
+  const { hsva, colorValue, updateColor, setFromString } = useColorState(seed, {
+    onChange: (cv) => {
+      const v = toOklchString(cv.oklch)
+      setText(v)
+      onChange(v)
+    },
+  })
+
+  const applyString = (s: string) => {
+    const cv = setFromString(s)
+    if (!cv) return
+    const v = toOklchString(cv.oklch)
+    setText(v)
+    onChange(v)
+  }
+  const Inputs = INPUTS[format as keyof typeof INPUTS] ?? OKLCHInputs
+
+  const commitText = (v: string) => {
+    setText(v)
+    if (v.trim() === '') return onChange(undefined)
+    onChange(v)
+    if (parseable(v)) setFromString(v)
+  }
+
+  return (
+    <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 p-4">
+      <div className="flex flex-col gap-3">
+        <ColorArea hsva={hsva} onChange={updateColor} width={260} height={220} />
+        <HueSlider hsva={hsva} onChange={updateColor} />
+        <div className="flex items-center gap-2">
+          <ColorPreview colorValue={colorValue} showComparison originalColor={original} size="md" />
+          <EyeDropperButton
+            onPick={(hex) => {
+              setFromString(hex)
+            }}
+          />
+        </div>
+      </div>
+
+      <div className="flex min-w-0 flex-col gap-3">
+        <div role="tablist" aria-label="Colour format" className="flex gap-1 rounded-md bg-muted p-0.5">
+          {FORMATS.map((f) => (
+            <button
+              key={f}
+              type="button"
+              role="tab"
+              aria-selected={format === f}
+              onClick={() => setFormat(f)}
+              className={`h-6 flex-1 cursor-pointer rounded text-[11px] font-medium uppercase focus-visible:ring-2 focus-visible:ring-ring ${format === f ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}
+            >
+              {f}
+            </button>
+          ))}
+        </div>
+        <Inputs colorValue={colorValue} onChange={applyString} />
+        <label className="flex flex-col gap-1 text-[11px] text-muted-foreground">
+          CSS value
+          <input
+            value={text}
+            placeholder={fallback}
+            spellCheck={false}
+            onChange={(e) => commitText(e.target.value)}
+            className="h-8 rounded border border-border bg-background px-2 font-mono text-xs text-foreground outline-none placeholder:text-muted-foreground/60 focus-visible:ring-2 focus-visible:ring-ring"
+          />
+        </label>
+        <ResetButton disabled={override === undefined} onClick={() => onChange(undefined)} />
+      </div>
+    </div>
+  )
+}
+
+// ─── Generic value body ──────────────────────────────────────────────────────
+
+function ValueBody({ override, fallback, suggestions, onChange }: EditorWindowProps) {
+  const value = override ?? ''
+  return (
+    <div className="flex flex-col gap-3 p-4">
+      <label className="flex flex-col gap-1 text-[11px] text-muted-foreground">
+        Value
+        <input
+          autoFocus
+          value={value}
+          placeholder={fallback}
+          spellCheck={false}
+          onChange={(e) => onChange(e.target.value === '' ? undefined : e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return
+            const next = stepValue(value || fallback, e.key === 'ArrowUp' ? 1 : -1, e.shiftKey)
+            if (next) {
+              e.preventDefault()
+              onChange(next)
+            }
+          }}
+          className="h-9 rounded border border-border bg-background px-2 font-mono text-sm text-foreground outline-none placeholder:text-muted-foreground/60 focus-visible:ring-2 focus-visible:ring-ring"
+        />
+      </label>
+      {suggestions?.length ? (
+        <div className="flex flex-wrap gap-1">
+          {suggestions.map((s) => (
+            <button
+              key={s}
+              type="button"
+              onClick={() => onChange(s)}
+              className="cursor-pointer rounded border border-border px-2 py-0.5 font-mono text-[11px] hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      <p className="text-[11px] text-muted-foreground">↑/↓ nudges numbers, Shift for larger steps.</p>
+      <ResetButton disabled={override === undefined} onClick={() => onChange(undefined)} />
+    </div>
+  )
+}
+
+function ResetButton({ disabled, onClick }: { disabled: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      disabled={disabled}
+      onClick={onClick}
+      className="mt-auto inline-flex h-8 w-fit cursor-pointer items-center gap-1.5 rounded border border-border px-2.5 text-xs text-muted-foreground hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      <RotateCcwIcon className="size-3" /> Reset to default
+    </button>
+  )
+}

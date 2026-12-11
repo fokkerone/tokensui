@@ -12,7 +12,10 @@ function previewComponent(name: string, id: string) {
   let c = cache.get(key)
   if (!c) {
     const ex = PREVIEWS[name]?.find((e) => e.id === id)
-    c = ex ? lazy(ex.load as () => Promise<{ default: ComponentType }>) : () => null
+    c = ex ? lazy(async () => {
+          const m = (await ex.load()) as { default?: ComponentType }
+          return { default: m.default ?? (() => <span className="text-xs text-muted-foreground">No default export</span>) }
+        }) : () => null
     cache.set(key, c)
   }
   return c

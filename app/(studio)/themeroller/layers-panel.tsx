@@ -19,7 +19,7 @@ export function LayersPanel({ available }: { available: string[] }) {
   const rest = available.filter((n) => !components.includes(n))
 
   return (
-    <aside aria-label="Components" className="flex w-56 shrink-0 flex-col border-r border-border bg-card">
+    <aside aria-label="Components" className="flex h-full min-h-0 w-56 shrink-0 flex-col overflow-hidden border-r border-border bg-card">
       <div className="flex h-9 items-center justify-between border-b border-border px-3">
         <h2 className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
           Components <span className="font-normal opacity-70">{components.length}</span>

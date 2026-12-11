@@ -1,12 +1,12 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { ArrowLeftIcon, PaletteIcon, TableIcon } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { MoonIcon, SunIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useIsDark } from '@/lib/themeroller/use-dark'
 
 export const TOOLBAR_SLOT_ID = 'studio-toolbar-slot'
 
@@ -17,10 +17,8 @@ const TABS = [
 
 export function StudioNav() {
   const pathname = usePathname()
-  const { resolvedTheme, setTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
-  useEffect(() => setMounted(true), [])
-  const isDark = mounted && resolvedTheme === 'dark'
+  const { setTheme } = useTheme()
+  const isDark = useIsDark()
 
   return (
     <header className="flex h-11 shrink-0 items-center gap-3 border-b border-border bg-card px-2 text-[13px]">
