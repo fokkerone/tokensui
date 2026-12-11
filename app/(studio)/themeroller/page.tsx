@@ -10,11 +10,12 @@ export default function ThemerollerPage() {
   const catalog: CatalogToken[] = loadTokens()
     .filter(
       (t) =>
-        t.group.startsWith('semantic/') ||
-        t.group.startsWith('base/') && t.subset !== 'palette' ||
+        t.set === 'semantic' ||
+        t.set === 'base' ||
         t.set === 'component' ||
         (t.set === 'theme' && SHIPPED_THEMES.includes(t.subset)),
     )
+    .filter((t, i, all) => all.findIndex((o) => o.cssVar === t.cssVar && o.set === t.set) === i)
     .map((t) => ({
       cssVar: t.cssVar,
       type: t.type,

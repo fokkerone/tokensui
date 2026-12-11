@@ -8,7 +8,8 @@ import {
   removeThemeComponent,
   removeThemeToken,
   resetStandard,
-  setStandardMode,
+  overrideOf,
+  setEffective,
   setThemeComp,
   setThemeVar,
   selectComponent,
@@ -81,7 +82,8 @@ function SearchBox({ value, onChange }: { value: string; onChange: (v: string) =
 // ─── Standard ────────────────────────────────────────────────────────────────
 
 function StandardTab({ index, mode }: { index: CatalogIndex; mode: Mode }) {
-  const { standard } = useRoller()
+  const roller = useRoller()
+  const { standard } = roller
   const [q, setQ] = useState('')
   const groups = useMemo(() => {
     const needle = q.trim().toLowerCase()
@@ -103,9 +105,9 @@ function StandardTab({ index, mode }: { index: CatalogIndex; mode: Mode }) {
             <TokenField
               key={t.cssVar}
               token={t}
-              override={mode === 'dark' ? standard[t.cssVar]?.darkValue : standard[t.cssVar]?.value}
+              override={overrideOf(roller, t.cssVar, mode)}
               fallback={fallbackFor(t, mode)}
-              onChange={(v) => setStandardMode(t.cssVar, mode, v)}
+              onChange={(v) => setEffective(t.cssVar, mode, v)}
             />
           ))}
         </Section>
@@ -266,11 +268,33 @@ function ThemeTab({ index, mode }: { index: CatalogIndex; mode: Mode }) {
 
 // ─── Component ───────────────────────────────────────────────────────────────
 
-function ComponentTab({ index, mode }: { index: CatalogIndex; mode: Mode }) {
-  const { standard, workspace } = useRoller()
+const VAR_REF = /var\(--([\w-]+)/g
+
+/** Semantic tokens a component's tokens reach (directly or via other semantic tokens) */
+function usedSemantic(index: CatalogIndex, tokens: CatalogToken[]): CatalogToken[] {
+  const seen = new Set<string>()
+  const queue = [...tokens]
+  while (queue.length) {
+    const t = queue.pop()!
+    for (const v of [t.value, t.darkValue]) {
+      for (const m of String(v ?? '').matchAll(VAR_REF)) {
+        const ref = index.byVar.get(m[1])
+        if (!ref || seen.has(ref.cssVar) || ref.set === 'component') continue
+        seen.add(ref.cssVar)
+        queue.push(ref)
+      }
+    }
+  }
+  return index.standard.filter((t) => seen.has(t.cssVar) && t.set === 'semantic')
+}
+
+function ComponentTab({ index, mode, focused }: { index: CatalogIndex; mode: Mode; focused?: string }) {
+  const roller = useRoller()
+  const { standard, workspace } = roller
   const [q, setQ] = useState('')
-  const name = workspace.selected ?? workspace.solo
+  const name = focused ?? workspace.selected ?? workspace.solo
   const tokens = name ? (index.components.get(name) ?? []) : []
+  const used = useMemo(() => (focused ? usedSemantic(index, tokens) : []), [focused, index, tokens])
 
   const groups = useMemo(() => {
     const needle = q.trim().toLowerCase()
@@ -283,7 +307,7 @@ function ComponentTab({ index, mode }: { index: CatalogIndex; mode: Mode }) {
     return [...map.entries()]
   }, [tokens, q])
 
-  const modified = tokens.filter((t) => standard[t.cssVar]?.value || standard[t.cssVar]?.darkValue)
+  const modified = tokens.filter((t) => overrideOf(roller, t.cssVar, 'light') || overrideOf(roller, t.cssVar, 'dark'))
 
   return (
     <>
@@ -324,13 +348,26 @@ function ComponentTab({ index, mode }: { index: CatalogIndex; mode: Mode }) {
                   key={t.cssVar}
                   token={t}
                   label={t.cssVar.replace(`${name}-`, '')}
-                  override={mode === 'dark' ? standard[t.cssVar]?.darkValue : standard[t.cssVar]?.value}
+                  override={overrideOf(roller, t.cssVar, mode)}
                   fallback={fallbackFor(t, mode)}
-                  onChange={(v) => setStandardMode(t.cssVar, mode, v)}
+                  onChange={(v) => setEffective(t.cssVar, mode, v)}
                 />
               ))}
             </Section>
           ))}
+          {used.length > 0 && (
+            <Section title="Used semantic tokens" count={used.length} defaultOpen>
+              {used.map((t) => (
+                <TokenField
+                  key={t.cssVar}
+                  token={t}
+                  override={overrideOf(roller, t.cssVar, mode)}
+                  fallback={fallbackFor(t, mode)}
+                  onChange={(v) => setEffective(t.cssVar, mode, v)}
+                />
+              ))}
+            </Section>
+          )}
         </>
       )}
     </>
@@ -340,6 +377,28 @@ function ComponentTab({ index, mode }: { index: CatalogIndex; mode: Mode }) {
 // ─── Shell ───────────────────────────────────────────────────────────────────
 
 export function Inspector({ index, mode, tab, onTab }: { index: CatalogIndex; mode: Mode; tab: Tab; onTab: (t: Tab) => void }) {
+  const { workspace } = useRoller()
+  const focused = workspace.selected
+  if (focused) {
+    return (
+      <aside aria-label="Inspector" className="flex h-full min-h-0 w-[22rem] shrink-0 flex-col overflow-hidden border-l border-border bg-card">
+        <div className="flex h-9 shrink-0 items-center gap-2 border-b border-border px-3">
+          <span className="min-w-0 flex-1 truncate text-xs font-semibold">{focused}</span>
+          <span className="rounded bg-muted px-1.5 py-0.5 text-[11px] font-medium uppercase text-muted-foreground">{mode}</span>
+          <button
+            type="button"
+            onClick={() => selectComponent(null)}
+            className="h-6 cursor-pointer rounded px-2 text-[11px] text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            All tokens
+          </button>
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          <ComponentTab key={focused} index={index} mode={mode} focused={focused} />
+        </div>
+      </aside>
+    )
+  }
   return (
     <aside aria-label="Inspector" className="flex h-full min-h-0 w-[22rem] shrink-0 flex-col overflow-hidden border-l border-border bg-card">
       <div role="tablist" aria-label="Token layer" className="grid shrink-0 grid-cols-3 border-b border-border">

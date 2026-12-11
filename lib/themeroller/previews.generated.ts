@@ -241,11 +241,6 @@ export const PREVIEWS: Record<string, PreviewExample[]> = {
     { id: 'scrollable', label: 'Scrollable', load: () => import('@/registry/default/components/sheet-radix/scrollable') },
     { id: 'side', label: 'Side', load: () => import('@/registry/default/components/sheet-radix/side') },
   ],
-  'sidebar': [
-    { id: 'default', label: 'Default', load: () => import('@/registry/default/components/sidebar-radix/default') },
-    { id: 'sidebar-pattern01', label: 'Sidebar pattern01', load: () => import('@/registry/default/components/sidebar-radix/sidebar-pattern01') },
-    { id: 'sidebar-pattern02', label: 'Sidebar pattern02', load: () => import('@/registry/default/components/sidebar-radix/sidebar-pattern02') },
-  ],
   'skeleton': [
     { id: 'default', label: 'Default', load: () => import('@/registry/default/components/skeleton-radix/default') },
   ],

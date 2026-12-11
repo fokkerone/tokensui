@@ -13,6 +13,8 @@ import { fileURLToPath } from 'url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const ALIAS = { resizeable: 'resizable' }
+// Layout shells that pin themselves to the viewport and would cover the studio UI
+const SKIP = new Set(['sidebar'])
 const label = (s) => s.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase())
 
 const names = readdirSync(path.join(ROOT, 'tokens/components'))
@@ -22,6 +24,7 @@ const names = readdirSync(path.join(ROOT, 'tokens/components'))
 
 const entries = []
 for (const name of names) {
+  if (SKIP.has(name)) continue
   const base = ALIAS[name] ?? name
   const dir = [`${base}-radix`, base].find((d) => existsSync(path.join(ROOT, 'registry/default/components', d)))
   if (!dir) continue

@@ -53,3 +53,6 @@ export interface RollerState {
 }
 
 export const CUSTOM_THEME_NAME = 'custom'
+
+/** Pristine shadcn defaults: read-only, emits no CSS. Editing forks a new theme. */
+export const DEFAULT_THEME_ID = 'shadcn-default'

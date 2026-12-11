@@ -45,7 +45,7 @@ export function PreviewFrame({ name, selected, solo, hidden }: FrameProps) {
   const [exampleId, setExampleId] = useState(examples[0]?.id)
   const Preview = useMemo(() => (exampleId ? previewComponent(name, exampleId) : null), [name, exampleId])
 
-  if (hidden) return null
+  if (hidden || !examples.length) return null
 
   return (
     <section

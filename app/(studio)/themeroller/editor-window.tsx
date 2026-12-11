@@ -19,6 +19,7 @@ import {
 } from 'chromakit-react'
 import 'chromakit-react/chromakit.css'
 import { cssColorToHex, stepValue } from './color'
+import { LinkPicker } from './link-picker'
 
 // ─── Which field currently owns the floating window ──────────────────────────
 
@@ -123,7 +124,7 @@ export function EditorWindow(props: EditorWindowProps) {
       role="dialog"
       aria-label={`Edit ${props.cssVar}`}
       style={style}
-      className="fixed z-[60] flex w-[34rem] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-2xl"
+      className="fixed z-[60] flex w-[34rem] max-w-[calc(100vw-2rem)] flex-col rounded-xl border border-border bg-card text-card-foreground shadow-2xl"
     >
       <div
         onPointerDown={(e) => {
@@ -132,7 +133,7 @@ export function EditorWindow(props: EditorWindowProps) {
           drag.current = { dx: e.clientX - r.left, dy: e.clientY - r.top }
           setPos({ x: r.left, y: r.top })
         }}
-        className="flex h-9 cursor-grab touch-none select-none items-center gap-2 border-b border-border bg-muted/50 px-3 active:cursor-grabbing"
+        className="flex h-9 cursor-grab touch-none select-none items-center gap-2 rounded-t-xl border-b border-border bg-muted/50 px-3 active:cursor-grabbing"
       >
         <GripHorizontalIcon className="size-3.5 text-muted-foreground" />
         <span className="min-w-0 flex-1 truncate font-mono text-xs">--{props.cssVar}</span>
@@ -154,7 +155,7 @@ export function EditorWindow(props: EditorWindowProps) {
 
 // ─── Colour body ─────────────────────────────────────────────────────────────
 
-function ColorBody({ override, fallback, onChange }: EditorWindowProps) {
+function ColorBody({ cssVar, override, fallback, onChange }: EditorWindowProps) {
   const current = override ?? fallback
   const seed = parseable(current) ? current : (cssColorToHex(current) ?? '#000000')
   const original = useRef(seed).current
@@ -226,7 +227,10 @@ function ColorBody({ override, fallback, onChange }: EditorWindowProps) {
             className="h-8 rounded border border-border bg-background px-2 font-mono text-xs text-foreground outline-none placeholder:text-muted-foreground/60 focus-visible:ring-2 focus-visible:ring-ring"
           />
         </label>
-        <ResetButton disabled={override === undefined} onClick={() => onChange(undefined)} />
+        <div className="mt-auto flex items-center gap-2">
+          <LinkPicker cssVar={cssVar} onLink={onChange} />
+          <ResetButton disabled={override === undefined} onClick={() => onChange(undefined)} />
+        </div>
       </div>
     </div>
   )
@@ -234,7 +238,7 @@ function ColorBody({ override, fallback, onChange }: EditorWindowProps) {
 
 // ─── Generic value body ──────────────────────────────────────────────────────
 
-function ValueBody({ override, fallback, suggestions, onChange }: EditorWindowProps) {
+function ValueBody({ cssVar, override, fallback, suggestions, onChange }: EditorWindowProps) {
   const value = override ?? ''
   return (
     <div className="flex flex-col gap-3 p-4">
@@ -272,7 +276,10 @@ function ValueBody({ override, fallback, suggestions, onChange }: EditorWindowPr
         </div>
       ) : null}
       <p className="text-[11px] text-muted-foreground">↑/↓ nudges numbers, Shift for larger steps.</p>
-      <ResetButton disabled={override === undefined} onClick={() => onChange(undefined)} />
+      <div className="mt-auto flex items-center gap-2">
+        <LinkPicker cssVar={cssVar} onLink={onChange} />
+        <ResetButton disabled={override === undefined} onClick={() => onChange(undefined)} />
+      </div>
     </div>
   )
 }
@@ -283,7 +290,7 @@ function ResetButton({ disabled, onClick }: { disabled: boolean; onClick: () => 
       type="button"
       disabled={disabled}
       onClick={onClick}
-      className="mt-auto inline-flex h-8 w-fit cursor-pointer items-center gap-1.5 rounded border border-border px-2.5 text-xs text-muted-foreground hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-ring"
+      className="inline-flex h-8 w-fit cursor-pointer items-center gap-1.5 rounded border border-border px-2.5 text-xs text-muted-foreground hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-ring"
     >
       <RotateCcwIcon className="size-3" /> Reset to default
     </button>

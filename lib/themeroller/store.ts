@@ -10,6 +10,7 @@ import {
   type ThemeDoc,
   type TokenOverride,
   type Workspace,
+  DEFAULT_THEME_ID,
 } from './types'
 
 const LEGACY_KEY = 'toui:token-overrides'
@@ -42,8 +43,26 @@ export function createTheme(name: string, seed?: Partial<ThemeDoc>): ThemeDoc {
   }
 }
 
+const defaultTheme = () => createTheme('Default (shadcn)', { id: DEFAULT_THEME_ID })
+
+const withDefault = (s: RollerState): RollerState =>
+  s.themes[DEFAULT_THEME_ID] ? s : { ...s, themes: { [DEFAULT_THEME_ID]: defaultTheme(), ...s.themes } }
+
+/** Older versions kept roller edits in a global layer: move them into a theme of their own */
+function migrateStandard(s: RollerState): RollerState {
+  const vars: ThemeDoc['vars'] = {}
+  const rest: RollerState['standard'] = {}
+  for (const [cssVar, o] of Object.entries(s.standard)) {
+    if (o.newCssVar || o.deleted || (o.value === undefined && o.darkValue === undefined)) rest[cssVar] = o
+    else vars[cssVar] = { ...(o.value !== undefined && { light: o.value }), ...(o.darkValue !== undefined && { dark: o.darkValue }) }
+  }
+  if (!Object.keys(vars).length) return s
+  const t = createTheme('Previous overrides', { vars })
+  return { ...s, standard: rest, themes: { ...s.themes, [t.id]: t } }
+}
+
 function initialState(): RollerState {
-  const theme = createTheme('My theme', { id: 'default' })
+  const theme = defaultTheme()
   return {
     version: 1,
     standard: {},
@@ -100,7 +119,7 @@ function readPersisted(): RollerState | null {
       const raw = storage(mode)?.getItem(STATE_KEY)
       if (raw) {
         const parsed = JSON.parse(raw) as RollerState
-        if (parsed?.version === 1) return { ...parsed, persist: mode }
+        if (parsed?.version === 1) return migrateStandard(withDefault({ ...parsed, persist: mode }))
       }
     } catch {
       // corrupted entry: ignore
@@ -197,6 +216,12 @@ export function useHistoryFlags() {
 
 const activeTheme = (s: RollerState) => s.themes[s.activeThemeId]
 
+/** The default theme is read-only: the first edit forks an editable theme */
+function ensureEditable() {
+  if (state.activeThemeId !== DEFAULT_THEME_ID) return
+  addTheme(createTheme('My theme'))
+}
+
 function withTheme(s: RollerState, fn: (t: ThemeDoc) => ThemeDoc): RollerState {
   const t = activeTheme(s)
   if (!t) return s
@@ -222,14 +247,9 @@ export function setStandard(cssVar: string, update: TokenOverride, coalesce = tr
   )
 }
 
+/** Roller edits belong to the active theme, so the default theme stays pristine and themes stay independent */
 export function setStandardMode(cssVar: string, mode: 'light' | 'dark', value: string | undefined) {
-  const prev = state.standard[cssVar] ?? {}
-  const key = mode === 'light' ? 'value' : 'darkValue'
-  const next: TokenOverride = { ...prev, [key]: value === '' ? undefined : value }
-  const standard = { ...state.standard }
-  if (next.value === undefined && next.darkValue === undefined && !next.newCssVar && !next.deleted) delete standard[cssVar]
-  else standard[cssVar] = next
-  commit({ ...state, standard }, `std:${cssVar}:${mode}`)
+  setThemeVar(cssVar, mode, value)
 }
 
 export function resetStandard(cssVar: string) {
@@ -245,6 +265,7 @@ export function deleteStandard(cssVar: string) {
 // ─── Theme layer (b) ─────────────────────────────────────────────────────────
 
 export function setThemeVar(cssVar: string, mode: 'light' | 'dark', value: string | undefined) {
+  ensureEditable()
   commit(
     withTheme(state, (t) => {
       const vars = { ...t.vars }
@@ -258,6 +279,7 @@ export function setThemeVar(cssVar: string, mode: 'light' | 'dark', value: strin
 }
 
 export function setThemeComp(subset: string, cssVar: string, mode: 'light' | 'dark', value: string | undefined) {
+  ensureEditable()
   commit(
     withTheme(state, (t) => {
       const group = { ...t.comps[subset] }
@@ -270,14 +292,43 @@ export function setThemeComp(subset: string, cssVar: string, mode: 'light' | 'da
   )
 }
 
+/**
+ * What the user sees for a token: the active theme beats the standard layer
+ * (`[data-theme='custom']` sits below `:root` in specificity), so edits go where the value lives.
+ */
+export function overrideOf(s: RollerState, cssVar: string, mode: 'light' | 'dark'): string | undefined {
+  if (s.activeThemeId === DEFAULT_THEME_ID) return undefined
+  const theme = s.themes[s.activeThemeId]
+  // a light-only theme value also applies in dark mode (see compileCss)
+  const fromTheme = (v?: ModeValue) => (mode === 'dark' ? (v?.dark ?? v?.light) : v?.light)
+  const t =
+    fromTheme(theme?.vars[cssVar]) ??
+    Object.values(theme?.comps ?? {})
+      .map((g) => fromTheme(g[cssVar]))
+      .find((v) => v !== undefined)
+  if (t !== undefined) return t
+  const o = s.standard[cssVar]
+  return mode === 'dark' ? o?.darkValue : o?.value
+}
+
+export function setEffective(cssVar: string, mode: 'light' | 'dark', value: string | undefined) {
+  const theme = state.themes[state.activeThemeId]
+  if (theme?.vars[cssVar]) return setThemeVar(cssVar, mode, value)
+  const group = Object.entries(theme?.comps ?? {}).find(([, g]) => g[cssVar])
+  if (group) return setThemeComp(group[0], cssVar, mode, value)
+  setStandardMode(cssVar, mode, value)
+}
+
 /** Adds an (empty) overridable component group to the theme */
 export function addThemeComponent(subset: string) {
+  ensureEditable()
   commit(
     withTheme(state, (t) => (t.comps[subset] ? t : { ...t, comps: { ...t.comps, [subset]: {} } })),
   )
 }
 
 export function removeThemeComponent(subset: string) {
+  ensureEditable()
   commit(
     withTheme(state, (t) => {
       const comps = { ...t.comps }
@@ -288,6 +339,7 @@ export function removeThemeComponent(subset: string) {
 }
 
 export function removeThemeToken(subset: string, cssVar: string) {
+  ensureEditable()
   commit(
     withTheme(state, (t) => {
       const group = { ...t.comps[subset] }
@@ -315,19 +367,19 @@ export function duplicateTheme(id = state.activeThemeId) {
 
 export function renameTheme(name: string, id = state.activeThemeId) {
   const t = state.themes[id]
-  if (!t) return
+  if (!t || id === DEFAULT_THEME_ID) return
   commit({ ...state, themes: { ...state.themes, [id]: { ...t, name, updatedAt: now() } } }, `rename:${id}`)
 }
 
 export function deleteTheme(id: string) {
   const ids = Object.keys(state.themes)
-  if (ids.length <= 1) return
+  if (ids.length <= 1 || id === DEFAULT_THEME_ID) return
   const themes = { ...state.themes }
   delete themes[id]
   commit({
     ...state,
     themes,
-    activeThemeId: state.activeThemeId === id ? Object.keys(themes)[0] : state.activeThemeId,
+    activeThemeId: state.activeThemeId === id ? DEFAULT_THEME_ID : state.activeThemeId,
   })
 }
 

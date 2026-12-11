@@ -4,13 +4,17 @@ interface TokenEntry {
 }
 import {
   CUSTOM_THEME_NAME,
+  DEFAULT_THEME_ID,
   type ModeValue,
   type RollerState,
   type ThemeDoc,
   type TokenOverrides,
 } from './types'
 
-const SELECTOR = `[data-theme='${CUSTOM_THEME_NAME}']`
+// Repeated attribute/pseudo-classes raise specificity: built-in colour themes
+// ([data-theme='blue'].dark …) live in the same layer and must not shadow user edits.
+// Order: built-in theme < standard edits < custom theme.
+const SELECTOR = `[data-theme='${CUSTOM_THEME_NAME}']`.repeat(4)
 
 const decl = (name: string, value: string) => `  --${name}: ${value};`
 
@@ -52,11 +56,12 @@ const block = (selector: string, lines: string[]) =>
  *   theme    → [data-theme='custom']    (only where the custom theme is active)
  */
 export function compileCss(state: RollerState): string {
+  if (state.activeThemeId === DEFAULT_THEME_ID) return ''
   const std = standardBlocks(state.standard)
   const theme = themeBlocks(state.themes[state.activeThemeId])
   const body = [
-    block(':root', std.light),
-    block('.dark', std.dark),
+    block(':root:root:root', std.light),
+    block('.dark:root:root', std.dark),
     block(SELECTOR, theme.light),
     block(`.dark ${SELECTOR},\n  ${SELECTOR}.dark`, theme.dark),
   ].join('')
