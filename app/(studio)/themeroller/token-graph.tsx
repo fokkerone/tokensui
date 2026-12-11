@@ -22,6 +22,7 @@ import { cn } from '@/lib/utils'
 import { overrideOf, setEffective, useRoller } from '@/lib/themeroller/store'
 import type { CatalogIndex, CatalogToken } from './catalog'
 import { family } from './catalog'
+import { usePart } from './part-store'
 import { EditorWindow, editorWindow, useIsEditorOpen } from './editor-window'
 import { Picker } from './picker'
 import { LinkPicker } from './link-picker'
@@ -195,6 +196,7 @@ export function TokenGraph({ index, name, mode }: { index: CatalogIndex; name: s
 
   const [activeTypes, setActiveTypes] = useState<Set<string>>(() => new Set(['color']))
   const [fam, setFam] = useState('')
+  const part = usePart(name)
   const [extra, setExtra] = useState<string[]>([])
 
   useEffect(() => {
@@ -202,6 +204,10 @@ export function TokenGraph({ index, name, mode }: { index: CatalogIndex; name: s
     setFam('')
     setExtra([])
   }, [name, types])
+
+  useEffect(() => {
+    setFam(part ?? '')
+  }, [part])
 
   const valueOf = useCallback(
     (t: CatalogToken) => {

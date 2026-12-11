@@ -4,6 +4,9 @@ import { Component, lazy, Suspense, useMemo, useState, type ComponentType, type 
 import { EyeOffIcon, TargetIcon, XIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { PREVIEWS } from '@/lib/themeroller/previews.generated'
+import { useContext } from 'react'
+import { CatalogContext } from './link-picker'
+import { partForSlot, setPart, usePart } from './part-store'
 import { removeComponent, selectComponent, setSolo, toggleHidden } from '@/lib/themeroller/store'
 
 const cache = new Map<string, ComponentType>()
@@ -43,6 +46,8 @@ interface FrameProps {
 export function PreviewFrame({ name, selected, solo, hidden }: FrameProps) {
   const examples = PREVIEWS[name] ?? []
   const [exampleId, setExampleId] = useState(examples[0]?.id)
+  const index = useContext(CatalogContext)
+  const part = usePart(name)
   const Preview = useMemo(() => (exampleId ? previewComponent(name, exampleId) : null), [name, exampleId])
 
   if (hidden || !examples.length) return null
@@ -50,7 +55,17 @@ export function PreviewFrame({ name, selected, solo, hidden }: FrameProps) {
   return (
     <section
       aria-label={`${name} preview`}
-      onClick={() => selectComponent(name)}
+      onClick={(e) => {
+        selectComponent(name)
+        const tokens = index?.components.get(name) ?? []
+        let el = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-slot]') ?? null
+        let found: string | null = null
+        while (el && !found) {
+          found = partForSlot(name, el.dataset.slot ?? '', tokens)
+          el = el.parentElement?.closest<HTMLElement>('[data-slot]') ?? null
+        }
+        setPart(name, found)
+      }}
       className={cn(
         'group/frame flex min-w-0 flex-col rounded-lg border bg-background shadow-sm transition-shadow',
         selected ? 'border-primary ring-2 ring-primary/30' : 'border-border hover:shadow-md',
@@ -99,6 +114,11 @@ export function PreviewFrame({ name, selected, solo, hidden }: FrameProps) {
           </button>
         ))}
       </header>
+      {selected && part && (
+        <div className="border-b border-border/70 bg-primary/5 px-2.5 py-1 text-[11px] text-muted-foreground">
+          Part: <span className="font-medium text-foreground">{part}</span>
+        </div>
+      )}
       <div className="flex min-h-24 items-center justify-center overflow-x-auto p-5">
         {Preview ? (
           <Boundary key={`${name}/${exampleId}`}>

@@ -47,3 +47,44 @@ export function family(t: CatalogToken): string {
   const p = t.path ?? [t.cssVar]
   return p.length > 2 ? p[1] : p.length === 2 ? p[1] : p[0]
 }
+
+export interface TokenScope {
+  kind: 'component' | 'global'
+  /** Components whose tokens depend on this token (directly or via other tokens) */
+  components: string[]
+}
+
+const VAR_REF = /var\(--([\w-]+)/g
+const dependentsCache = new WeakMap<CatalogIndex, Map<string, Set<string>>>()
+
+function dependentsOf(index: CatalogIndex): Map<string, Set<string>> {
+  const cached = dependentsCache.get(index)
+  if (cached) return cached
+  const map = new Map<string, Set<string>>()
+  for (const [name, tokens] of index.components) {
+    const seen = new Set<string>()
+    const queue = [...tokens]
+    while (queue.length) {
+      const t = queue.pop()!
+      if (seen.has(t.cssVar)) continue
+      seen.add(t.cssVar)
+      for (const v of [t.value, t.darkValue]) {
+        for (const m of String(v ?? '').matchAll(VAR_REF)) {
+          const ref = index.byVar.get(m[1])
+          if (ref) queue.push(ref)
+        }
+      }
+    }
+    for (const v of seen) map.set(v, (map.get(v) ?? new Set()).add(name))
+  }
+  dependentsCache.set(index, map)
+  return map
+}
+
+/** "Component": only one component is affected. "Global": shared by several components. */
+export function scopeOf(index: CatalogIndex, cssVar: string): TokenScope {
+  const components = [...(dependentsOf(index).get(cssVar) ?? [])].sort()
+  const token = index.byVar.get(cssVar)
+  const kind = token?.set === 'component' && components.length <= 1 ? 'component' : components.length > 1 ? 'global' : token?.set === 'component' ? 'component' : 'global'
+  return { kind, components }
+}

@@ -17,6 +17,7 @@ import {
 } from '@/lib/themeroller/store'
 import { family, type CatalogIndex, type CatalogToken } from './catalog'
 import { Picker } from './picker'
+import { setPart, usePart } from './part-store'
 import { TokenField } from './token-field'
 
 type Tab = 'standard' | 'theme' | 'component'
@@ -294,6 +295,8 @@ function ComponentTab({ index, mode, focused }: { index: CatalogIndex; mode: Mod
   const [q, setQ] = useState('')
   const name = focused ?? workspace.selected ?? workspace.solo
   const tokens = name ? (index.components.get(name) ?? []) : []
+  const part = usePart(name)
+  const parts = useMemo(() => [...new Set(tokens.map(family))], [tokens])
   const used = useMemo(() => (focused ? usedSemantic(index, tokens) : []), [focused, index, tokens])
 
   const groups = useMemo(() => {
@@ -302,10 +305,11 @@ function ComponentTab({ index, mode, focused }: { index: CatalogIndex; mode: Mod
     for (const t of tokens) {
       if (needle && !t.cssVar.includes(needle)) continue
       const f = family(t)
+      if (part && f !== part) continue
       map.set(f, [...(map.get(f) ?? []), t])
     }
     return [...map.entries()]
-  }, [tokens, q])
+  }, [tokens, q, part])
 
   const modified = tokens.filter((t) => overrideOf(roller, t.cssVar, 'light') || overrideOf(roller, t.cssVar, 'dark'))
 
@@ -340,9 +344,27 @@ function ComponentTab({ index, mode, focused }: { index: CatalogIndex; mode: Mod
         </p>
       ) : (
         <>
+          {parts.length > 1 && (
+            <div role="group" aria-label="Component part" className="flex flex-wrap gap-1 px-3 pt-2">
+              {[null, ...parts].map((p) => (
+                <button
+                  key={p ?? 'all'}
+                  type="button"
+                  aria-pressed={part === p}
+                  onClick={() => setPart(name, p)}
+                  className={cn(
+                    'cursor-pointer rounded-full px-2 py-0.5 text-[11px] ring-1 ring-border focus-visible:ring-2 focus-visible:ring-ring',
+                    part === p ? 'bg-primary/15 text-foreground' : 'text-muted-foreground hover:text-foreground',
+                  )}
+                >
+                  {p ?? 'All parts'}
+                </button>
+              ))}
+            </div>
+          )}
           <SearchBox value={q} onChange={setQ} />
           {groups.map(([fam, list]) => (
-            <Section key={fam} title={fam} count={list.length} defaultOpen={groups.length <= 4 || !!q}>
+            <Section key={fam + (part ?? '')} title={fam} count={list.length} defaultOpen={groups.length <= 4 || !!q || !!part}>
               {list.map((t) => (
                 <TokenField
                   key={t.cssVar}

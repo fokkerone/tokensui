@@ -1,11 +1,12 @@
 'use client'
 
-import { useId } from 'react'
+import { useContext, useId, useMemo } from 'react'
 import { ArrowDownToLineIcon, Maximize2Icon, RotateCcwIcon, XIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { stepValue } from './color'
 import { EditorWindow, editorWindow, useIsEditorOpen } from './editor-window'
-import type { CatalogToken } from './catalog'
+import { scopeOf, type CatalogToken } from './catalog'
+import { CatalogContext } from './link-picker'
 
 interface TokenFieldProps {
   token: CatalogToken
@@ -29,6 +30,8 @@ export function TokenField({ token, override, fallback, onChange, onRemove, labe
   const shown = override ?? ''
   const color = isColor(token)
   const open = useIsEditorOpen(id)
+  const index = useContext(CatalogContext)
+  const scope = useMemo(() => (index ? scopeOf(index, token.cssVar) : undefined), [index, token.cssVar])
 
   return (
     <div className="group/field grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] items-center gap-2 px-3 py-1">
@@ -37,6 +40,11 @@ export function TokenField({ token, override, fallback, onChange, onRemove, labe
         title={`--${token.cssVar}`}
         className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground"
       >
+        {scope?.kind === 'global' && scope.components.length > 1 && (
+          <span title={`Global: affects ${scope.components.length} components`} className="shrink-0 rounded bg-amber-500/15 px-1 text-[9px] font-semibold uppercase text-amber-700 dark:text-amber-400">
+            {scope.components.length}
+          </span>
+        )}
         {modified && <span aria-label="modified" className="size-1.5 shrink-0 rounded-full bg-primary" />}
         <span className={cn('truncate', modified && 'text-foreground')}>{label ?? token.cssVar}</span>
       </label>
@@ -132,6 +140,7 @@ export function TokenField({ token, override, fallback, onChange, onRemove, labe
           override={override}
           fallback={fallback}
           suggestions={suggestions}
+          scope={scope}
           onChange={onChange}
         />
       )}

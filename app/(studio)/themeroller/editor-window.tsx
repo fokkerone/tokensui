@@ -20,6 +20,7 @@ import {
 import 'chromakit-react/chromakit.css'
 import { cssColorToHex, stepValue } from './color'
 import { LinkPicker } from './link-picker'
+import type { TokenScope } from './catalog'
 
 // ─── Which field currently owns the floating window ──────────────────────────
 
@@ -83,6 +84,7 @@ interface EditorWindowProps {
   override: string | undefined
   fallback: string
   suggestions?: string[]
+  scope?: TokenScope
   onChange: (value: string | undefined) => void
 }
 
@@ -147,9 +149,32 @@ export function EditorWindow(props: EditorWindowProps) {
           <XIcon className="size-3.5" />
         </button>
       </div>
+      {props.scope && <ScopeNote scope={props.scope} />}
       {props.isColor ? <ColorBody {...props} /> : <ValueBody {...props} />}
     </div>,
     document.body,
+  )
+}
+
+function ScopeNote({ scope }: { scope: TokenScope }) {
+  const n = scope.components.length
+  const global = scope.kind === 'global'
+  return (
+    <div className="flex items-start gap-2 border-b border-border px-3 py-2 text-[11px] text-muted-foreground">
+      <span
+        className={
+          'mt-px shrink-0 rounded px-1.5 py-0.5 font-semibold uppercase tracking-wide ' +
+          (global ? 'bg-amber-500/15 text-amber-700 dark:text-amber-400' : 'bg-primary/10 text-primary')
+        }
+      >
+        {global ? 'Global' : 'Component'}
+      </span>
+      <span className="min-w-0">
+        {global
+          ? `Changes ${n} component${n === 1 ? '' : 's'}: ${scope.components.slice(0, 6).join(', ')}${n > 6 ? ` +${n - 6} more` : ''}.`
+          : `Only affects ${scope.components[0] ?? 'this component'}.`}
+      </span>
+    </div>
   )
 }
 
