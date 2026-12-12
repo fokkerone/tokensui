@@ -1,0 +1,87 @@
+# Themeroller: Auswahl-Werkzeug
+
+Stand: 12.12.2026. Gehört zu Phase 6 in `PLAN-TOKENS-V2.md`, Status in `STATUS-TOKENS-V2.md`.
+
+## Ziel
+
+Im Canvas jedes einzelne Element einer Komponente direkt anklicken, mit Rahmen sehen, was gewählt ist, und dann **nur dessen Tokens** bearbeiten. Das gilt auch für Komponenten in anderen Komponenten (Avatar im Button, Button in der Input-Group), deren Kontext-Tokens hier auswählbar werden.
+
+Vorbilder: Element-Auswahl der Browser-DevTools, React DevTools, Ebenen in Figma.
+
+## Heute
+
+- Klick in eine Vorschau wählt die Komponente und rät das Unterteil (`partForSlot`). Ein Hinweis „Part: header“ erscheint.
+- Kein Rahmen, kein Hover, keine Ebenenansicht.
+- Ein Klick ins Vorschau-Element löst zugleich dessen Verhalten aus (Menü öffnet, Checkbox schaltet um).
+- Verschachtelte Komponenten werden nicht erkannt: Ein Klick auf den Avatar im Button wählt `button`.
+
+## Verhalten
+
+### 1. Zwei Modi: Bedienen und Auswählen
+
+- Umschalter oben am Canvas: **Bedienen** (Hand) und **Auswählen** (Pfeil). Taste `V` = Auswählen, `Esc` = zurück zu Bedienen.
+- Im Modus Auswählen fängt der Canvas Klicks ab, bevor die Komponente sie bekommt. Menüs öffnen nicht, Checkboxen schalten nicht um.
+- Der Cursor zeigt den Modus (Fadenkreuz beim Auswählen).
+- Grund: Sonst kann man z. B. einen Button nie auswählen, ohne ihn auszulösen.
+
+### 2. Rahmen
+
+- **Hover:** gestrichelter Rahmen 1 px in Primärfarbe um das Element unter dem Mauszeiger, dazu ein kleines Schild mit dem Namen, z. B. `avatar · in button`.
+- **Auswahl:** durchgezogener Rahmen 2 px, Schild bleibt stehen.
+- Rahmen liegen als eigene Ebene **über** dem Canvas. Sie verändern die Komponenten nicht und beeinflussen deshalb keine Tokens oder Maße.
+- Rahmen folgen Größenänderungen (z. B. wenn ein Token die Höhe ändert) und berücksichtigen den Zoom.
+
+### 3. Was ein Klick auswählt
+
+- Das **innerste** Element mit `data-slot` unter dem Mauszeiger.
+- `Alt`+Klick oder Taste `↑`: Elternelement. `↓`: erstes Kindelement. `←`/`→`: Geschwister.
+- Über dem Inspector steht ein **Pfad**, jedes Glied klickbar:
+  `button-group › button › avatar › avatar-fallback`
+
+### 4. Ebenenbaum
+
+- Im linken Panel lässt sich jede Komponente aufklappen und zeigt ihre Elemente mit `data-slot` als Baum (wie React DevTools).
+- Hover im Baum zeigt den Rahmen im Canvas, Klick wählt aus. Gewählte Elemente im Canvas sind im Baum markiert und aufgeklappt.
+- Verschachtelte Komponenten erscheinen mit eigenem Symbol, z. B. `avatar` unter `button`.
+- Bedienbar mit Tastatur (Pfeiltasten, Enter).
+
+### 5. Was der Inspector nach der Auswahl zeigt
+
+| Ausgewählt | Inspector zeigt |
+| --- | --- |
+| Komponente selbst (`card`) | alle Tokens der Komponente (wie heute) |
+| Unterteil (`card-header`) | nur Tokens dieses Unterteils (`header`), aus `$parts` |
+| Element ohne eigene Tokens (`avatar-image`) | nächstes Unterteil oder die Komponente darüber, mit Hinweis |
+| Komponente in Komponente (`avatar` in `button`) | zwei Abschnitte: **„avatar in button“** (Kontext-Tokens, gelten nur dort) und **„avatar überall“** (eigene Tokens, gelten global) |
+
+Der Abschnitt „avatar in button“ braucht die Kontext-Tokens aus Phase 5 (`$contexts`). Bis dahin zeigt er: „Noch keine Kontext-Tokens für avatar in button“.
+
+### 6. Popups
+
+Menüs, Auswahllisten und Tooltips werden außerhalb der Vorschau ins Dokument gehängt. Im Auswahl-Modus gilt:
+- Ein offenes Popup lässt sich auswählen. Die Zuordnung zur Komponente läuft über den Namen im `data-slot` (`menu-item` → `menu`).
+- Zum Öffnen kurz in den Modus Bedienen wechseln, das Popup bleibt danach im Auswahl-Modus offen.
+
+## Technik
+
+- **Slot → Komponente:** längster Komponentenname aus dem Katalog, mit dem der `data-slot` beginnt (`avatar-fallback` → `avatar`, `input-group-addon` → `input-group`, nicht `input`).
+- **Auswahl-Speicher:** erweitert `part-store.ts` zu `{ component, slotPath[], part, context }`. Das Element selbst wird über einen Pfad aus Slot-Namen und Positionen wiedergefunden, damit die Auswahl ein Neu-Rendern übersteht.
+- **Rahmen-Ebene:** eine absolut positionierte Ebene im Canvas, Position aus `getBoundingClientRect()` geteilt durch den Zoom, aktualisiert per `ResizeObserver` und beim Scrollen.
+- **Klicks abfangen:** Listener in der Capture-Phase auf dem Canvas (`pointerdown`, `click`), im Auswahl-Modus mit `preventDefault()` und `stopPropagation()`.
+- Keine Änderung an den Komponenten selbst.
+
+## Schritte (je ein Commit, mit Screenshots zur Abnahme)
+
+1. Slot → Komponente und erweiterter Auswahl-Speicher, ohne sichtbare Änderung. Tests für die Zuordnung.
+2. Modus-Umschalter, Hover-Rahmen mit Schild.
+3. Klick-Auswahl, Auswahl-Rahmen, Pfad über dem Inspector, Tastatur `↑ ↓ ← →`.
+4. Inspector filtert auf das gewählte Element, inklusive Komponente in Komponente (Abschnitt „überall“).
+5. Ebenenbaum im linken Panel.
+6. Popups.
+7. Abschnitt „in Komponente“ mit Kontext-Tokens, sobald Phase 5 steht.
+
+## Offene Fragen
+
+- Was genau an Maxwell soll übernommen werden? (Rahmen, Schild, Ebenen, Tastenkürzel?)
+- Kontext-Tokens (Phase 5) vorziehen, damit Schritt 7 gleich nutzbar ist, oder in der bisherigen Reihenfolge?
+- Werkzeug vor dem Pilot (Phase 3) bauen oder danach?

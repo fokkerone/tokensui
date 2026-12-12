@@ -178,6 +178,8 @@ Erste Kontexte (nach heutiger Nutzung im Code):
 
 ## Phase 6: Themeroller
 
+- [ ] **Auswahl-Werkzeug** für Elemente und Komponenten in Komponenten, Plan in `PLAN-THEMEROLLER-SELECT.md`. Gesamtstand: `STATUS-TOKENS-V2.md`.
+
 - [ ] Inspector gruppiert: Part → Variante → Zustand; neue Sektion „Kontext“ pro Komponente.
 - [ ] Zustands-Vorschau: Umschalter Hover/Active/Focus/Disabled, der in der Vorschau `data-force-state` setzt (Modul-CSS liest `:hover, [data-force-state=hover]`).
 - [ ] Graph: Kontext-Kanten (input-group → avatar-size-md) in eigener Farbe.
