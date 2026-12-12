@@ -3,7 +3,7 @@ import styles from './tokens.module.css'
 
 /**
  * Menubar variants — Tier 3
- * Token vars come from ./tokens.module.css (see ./tokens.ts for the var name map).
+ * Token vars come from ./tokens.module.css.
  *
  * Base UI uses data-[popup-open] / data-[open]; Radix uses data-[state=open].
  * The two implementations have divergent spacing, so they get separate cvas.

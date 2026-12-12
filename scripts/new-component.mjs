@@ -5,7 +5,7 @@
  * Usage:  node scripts/new-component.mjs <kebab-name> ["Description"]
  * Creates
  *   tokens/components/<name>.json          component tokens
- *   registry/default/ui/<name>/            base.tsx, variants.ts, tokens.ts, <name>.module.css
+ *   registry/default/ui/<name>/            base.tsx, variants.ts, <name>.module.css
  *   registry/default/components/<name>/default.tsx   docs example
  *   content/docs/(components)/<name>/index.mdx
  * Then runs  sd.config.mjs  (generates tokens.module.css), inject, and the checker.
@@ -28,7 +28,6 @@ if (!name || !/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(name)) {
 const Pascal = name.split('-').map((s) => s[0].toUpperCase() + s.slice(1)).join('')
 const Title = name.split('-').map((s) => s[0].toUpperCase() + s.slice(1)).join(' ')
 const desc = description || `A ${Title} component.`
-const UP = name.toUpperCase().replace(/-/g, '_')
 
 const ui = path.join(ROOT, 'registry/default/ui', name)
 const ex = path.join(ROOT, 'registry/default/components', name)
@@ -64,19 +63,6 @@ write(
     null,
     2,
   ) + '\n',
-)
-
-write(
-  path.join(ui, 'tokens.ts'),
-  `export const ${UP}_VARS = {
-  radius: '--${name}-radius',
-  px: '--${name}-px',
-  py: '--${name}-py',
-  gap: '--${name}-gap',
-  bg: '--${name}-bg',
-  fg: '--${name}-fg',
-} as const
-`,
 )
 
 {

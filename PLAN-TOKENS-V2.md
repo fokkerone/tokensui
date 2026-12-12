@@ -27,7 +27,7 @@ Ergebnis: Ein Befehl sagt, ob eine Token-Änderung irgendwo sichtbar etwas verä
 | # | Was | Umfang | Regression |
 | --- | --- | --- | --- |
 | 1 | ✅ Ungenutzte `*Radix`-CVA-Varianten löschen; weitere tote Varianten (collapsible, navigation-menu, switch, tooltip, hover-card) gelöscht; `card`, `select`, `command`, `avatar-status` an ihre bis dahin wirkungslosen Tokens angeschlossen (Token-Werte = bisheriges Aussehen) | Einzige sichtbare Änderung: `AvatarStatus variant="away"` ist gelb statt grau |
-| 2 | `tokens.ts` je Komponente löschen | 28 veraltete Namen, nur `tooltip/variants.ts` importiert eine; ersetzen durch generierte `lib/component-tokens-data.ts` (existiert) | 0 |
+| 2 | ✅ `tokens.ts` je Komponente löschen (45 Dateien, 45 `*-tokens`-Registry-Einträge, Gerüst-Skript, Doku-Diagramm) | 28 veraltete Namen, nur `tooltip/variants.ts` importiert eine; ersetzen durch generierte `lib/component-tokens-data.ts` (existiert) | 0 |
 | 3 | Radix-Reste in Klassen: `origin-(--radix-popover-content-transform-origin)` u. ä. → Base-UI-`--transform-origin` | nach `git grep -- --radix-` | Animation-Origin wird **richtig**, gewollte Änderung |
 | 4 | ~~Tote globale Variablen entfernen~~ **Entscheidung: Tailwind-Basis-Tokens werden NICHT gelöscht** (Palette, `--line-height-*`, `--shadow*`, `--easing-*`, `--animation-*`, `--perspective-*`, `--aspect-*`, Skalen). Nur nachweislich tote Projekt-Variablen ohne Tailwind-Bezug kommen weg. | – | 0 |
 | 5 | Theme-Leichen: `--sidebar-background` (alle 4 Themes, wird nie gelesen), `--components-height-2xs` (green, rose; nirgends definiert) | 6 Zeilen | 0 |

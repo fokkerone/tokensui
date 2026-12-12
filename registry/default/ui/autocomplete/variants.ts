@@ -5,7 +5,7 @@ import styles from './tokens.module.css'
  * Autocomplete Variants — Tier 3
  *
  * Every spacing / size / radius value resolves to an `--autocomplete-*` CSS
- * variable (see ./tokens.ts + ./tokens.module.css). Shared by base.tsx + radix.tsx.
+ * variable (see ./tokens.module.css). Shared by base.tsx + radix.tsx.
  */
 
 // Input — the text field, sized by variant

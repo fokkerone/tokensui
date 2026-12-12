@@ -3,7 +3,7 @@ import styles from "./tokens.module.css";
 
 /**
  * Combobox variants — Tier 3
- * Token vars come from ./tokens.module.css (see ./tokens.ts for the var name map).
+ * Token vars come from ./tokens.module.css.
  *
  * Both implementations are built on @base-ui/react and share the same
  * data-attributes, so the sub-parts share cva definitions. Only the content

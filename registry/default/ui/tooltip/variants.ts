@@ -1,18 +1,9 @@
 import { cva } from "class-variance-authority";
-import { tokens } from "@/lib/utils";
 import styles from "./tokens.module.css";
-//import {  } from "./tokens";
 
 /**
- *  variants — uses the CSS-var token pattern.
- *
- * How it works:
- *  1. `variant` sets colour slot vars: --badge-bg, --badge-text
- *  2. `appearance` consumes those slots: bg-(--badge-bg), text-(--badge-text)
- *  3. `size` applies sizing vars from :root (compiled from tokens/components/badge.json):
- *     h-(--badge-height-sm), px-(--badge-px-sm), etc.
- *  4. Themes can override --badge-* or --brand-primary in .theme-X { }
- *     without touching this file.
+ * Tooltip variants — Tier 3
+ * Token vars come from ./tokens.module.css (generated from tokens/components/tooltip.json).
  */
 
 export const TooltipVariants = cva(

@@ -2779,8 +2779,7 @@
           "path": "registry/default/components/clock-widget/default.tsx",
           "type": "registry:component"
         }
-      ],
-      "registryDependencies": []
+      ]
     },
     {
       "name": "clock-widget-base-",
@@ -2791,8 +2790,7 @@
           "path": "registry/default/components/clock-widget/index.tsx",
           "type": "registry:component"
         }
-      ],
-      "registryDependencies": []
+      ]
     },
     {
       "name": "code-base-copy-button",
@@ -2980,8 +2978,7 @@
           "path": "registry/default/components/container/container.tsx",
           "type": "registry:component"
         }
-      ],
-      "registryDependencies": []
+      ]
     },
     {
       "name": "context-menu-base-default",
@@ -3022,8 +3019,7 @@
           "path": "registry/default/components/cookielaw/default.tsx",
           "type": "registry:component"
         }
-      ],
-      "registryDependencies": []
+      ]
     },
     {
       "name": "counting-number-base-decimal",
@@ -4226,8 +4222,7 @@
           "path": "registry/default/components/form/default.tsx",
           "type": "registry:component"
         }
-      ],
-      "registryDependencies": []
+      ]
     },
     {
       "name": "github-button-base-default",
@@ -6853,8 +6848,7 @@
           "path": "registry/default/components/text-reveal/masked-reveal.tsx",
           "type": "registry:component"
         }
-      ],
-      "registryDependencies": []
+      ]
     },
     {
       "name": "text-reveal-base-neon-glow",
@@ -7056,8 +7050,7 @@
           "path": "registry/default/components/theming/base-colors.tsx",
           "type": "registry:component"
         }
-      ],
-      "registryDependencies": []
+      ]
     },
     {
       "name": "theming-base-base-styles",
@@ -7068,8 +7061,7 @@
           "path": "registry/default/components/theming/base-styles.tsx",
           "type": "registry:component"
         }
-      ],
-      "registryDependencies": []
+      ]
     },
     {
       "name": "theming-base-color-slot-pattern",
@@ -7094,8 +7086,7 @@
           "path": "registry/default/components/theming/component-scale.tsx",
           "type": "registry:component"
         }
-      ],
-      "registryDependencies": []
+      ]
     },
     {
       "name": "theming-base-component-token-chain",
@@ -7106,8 +7097,7 @@
           "path": "registry/default/components/theming/component-token-chain.tsx",
           "type": "registry:component"
         }
-      ],
-      "registryDependencies": []
+      ]
     },
     {
       "name": "theming-base-semantic-colors",
@@ -7118,8 +7108,7 @@
           "path": "registry/default/components/theming/semantic-colors.tsx",
           "type": "registry:component"
         }
-      ],
-      "registryDependencies": []
+      ]
     },
     {
       "name": "theming-base-theme-personalities",
@@ -7145,8 +7134,7 @@
           "path": "registry/default/components/theming/token-resolution-tree.tsx",
           "type": "registry:component"
         }
-      ],
-      "registryDependencies": []
+      ]
     },
     {
       "name": "theming-base-token-tiers",
@@ -7157,8 +7145,7 @@
           "path": "registry/default/components/theming/token-tiers.tsx",
           "type": "registry:component"
         }
-      ],
-      "registryDependencies": []
+      ]
     },
     {
       "name": "toast-base-close",
@@ -7765,18 +7752,6 @@
       ]
     },
     {
-      "name": "accordion-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/accordion/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/accordion/tokens.ts"
-        }
-      ]
-    },
-    {
       "name": "accordion-variants",
       "type": "registry:ui",
       "dependencies": [],
@@ -7823,18 +7798,6 @@
       ]
     },
     {
-      "name": "alert-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/alert/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/alert/tokens.ts"
-        }
-      ]
-    },
-    {
       "name": "alert-variants",
       "type": "registry:ui",
       "dependencies": [],
@@ -7867,18 +7830,6 @@
       "registryDependencies": [
         "@toui/button-base",
         "@toui/alert-dialog-variants"
-      ]
-    },
-    {
-      "name": "alert-dialog-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/alert-dialog/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/alert-dialog/tokens.ts"
-        }
       ]
     },
     {
@@ -7928,18 +7879,6 @@
       ]
     },
     {
-      "name": "aspect-ratio-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/aspect-ratio/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/aspect-ratio/tokens.ts"
-        }
-      ]
-    },
-    {
       "name": "aspect-ratio-variants",
       "type": "registry:ui",
       "dependencies": [],
@@ -7986,18 +7925,6 @@
       ],
       "registryDependencies": [
         "@toui/autocomplete-base"
-      ]
-    },
-    {
-      "name": "autocomplete-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/autocomplete/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/autocomplete/tokens.ts"
-        }
       ]
     },
     {
@@ -8083,18 +8010,6 @@
       ]
     },
     {
-      "name": "badge-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/badge/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/badge/tokens.ts"
-        }
-      ]
-    },
-    {
       "name": "badge-variants",
       "type": "registry:ui",
       "dependencies": [],
@@ -8149,18 +8064,6 @@
       ]
     },
     {
-      "name": "breadcrumb-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/breadcrumb/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/breadcrumb/tokens.ts"
-        }
-      ]
-    },
-    {
       "name": "breadcrumb-variants",
       "type": "registry:ui",
       "dependencies": [],
@@ -8192,18 +8095,6 @@
       ],
       "registryDependencies": [
         "@toui/button-variants"
-      ]
-    },
-    {
-      "name": "button-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/button/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/button/tokens.ts"
-        }
       ]
     },
     {
@@ -8298,18 +8189,6 @@
       ]
     },
     {
-      "name": "card-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/card/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/card/tokens.ts"
-        }
-      ]
-    },
-    {
       "name": "card-variants",
       "type": "registry:ui",
       "dependencies": [],
@@ -8341,18 +8220,6 @@
       ],
       "registryDependencies": [
         "@toui/carousel-variants"
-      ]
-    },
-    {
-      "name": "carousel-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/carousel/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/carousel/tokens.ts"
-        }
       ]
     },
     {
@@ -8401,18 +8268,6 @@
       ],
       "registryDependencies": [
         "@toui/checkbox-variants"
-      ]
-    },
-    {
-      "name": "checkbox-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/checkbox/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/checkbox/tokens.ts"
-        }
       ]
     },
     {
@@ -8481,18 +8336,6 @@
       ]
     },
     {
-      "name": "collapsible-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/collapsible/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/collapsible/tokens.ts"
-        }
-      ]
-    },
-    {
       "name": "collapsible-variants",
       "type": "registry:ui",
       "dependencies": [],
@@ -8529,18 +8372,6 @@
       ]
     },
     {
-      "name": "combobox-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/combobox/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/combobox/tokens.ts"
-        }
-      ]
-    },
-    {
       "name": "combobox-variants",
       "type": "registry:ui",
       "dependencies": [],
@@ -8572,18 +8403,6 @@
       ],
       "registryDependencies": [
         "@toui/dialog-base"
-      ]
-    },
-    {
-      "name": "command-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/command/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/command/tokens.ts"
-        }
       ]
     },
     {
@@ -8633,18 +8452,6 @@
       ],
       "registryDependencies": [
         "@toui/context-menu-base"
-      ]
-    },
-    {
-      "name": "context-menu-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/context-menu/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/context-menu/tokens.ts"
-        }
       ]
     },
     {
@@ -8871,18 +8678,6 @@
       ]
     },
     {
-      "name": "dialog-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/dialog/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/dialog/tokens.ts"
-        }
-      ]
-    },
-    {
       "name": "dialog-variants",
       "type": "registry:ui",
       "dependencies": [],
@@ -8965,18 +8760,6 @@
       "registryDependencies": [
         "@toui/label-base",
         "@toui/separator-base"
-      ]
-    },
-    {
-      "name": "field-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/field/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/field/tokens.ts"
-        }
       ]
     },
     {
@@ -9153,18 +8936,6 @@
       ]
     },
     {
-      "name": "hover-card-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/hover-card/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/hover-card/tokens.ts"
-        }
-      ]
-    },
-    {
       "name": "hover-card-variants",
       "type": "registry:ui",
       "dependencies": [],
@@ -9196,18 +8967,6 @@
       ],
       "registryDependencies": [
         "@toui/input-variants"
-      ]
-    },
-    {
-      "name": "input-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/input/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/input/tokens.ts"
-        }
       ]
     },
     {
@@ -9248,18 +9007,6 @@
         "@toui/input-base",
         "@toui/textarea-base",
         "@toui/input-group-variants"
-      ]
-    },
-    {
-      "name": "input-group-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/input-group/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/input-group/tokens.ts"
-        }
       ]
     },
     {
@@ -9324,18 +9071,6 @@
       ]
     },
     {
-      "name": "item-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/item/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/item/tokens.ts"
-        }
-      ]
-    },
-    {
       "name": "item-variants",
       "type": "registry:ui",
       "dependencies": [],
@@ -9397,18 +9132,6 @@
       ]
     },
     {
-      "name": "label-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/label/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/label/tokens.ts"
-        }
-      ]
-    },
-    {
       "name": "label-variants",
       "type": "registry:ui",
       "dependencies": [],
@@ -9457,18 +9180,6 @@
       ]
     },
     {
-      "name": "menu-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/menu/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/menu/tokens.ts"
-        }
-      ]
-    },
-    {
       "name": "menubar-base",
       "type": "registry:ui",
       "dependencies": [
@@ -9498,18 +9209,6 @@
       ],
       "registryDependencies": [
         "@toui/menubar-base"
-      ]
-    },
-    {
-      "name": "menubar-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/menubar/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/menubar/tokens.ts"
-        }
       ]
     },
     {
@@ -9561,18 +9260,6 @@
       ]
     },
     {
-      "name": "meter-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/meter/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/meter/tokens.ts"
-        }
-      ]
-    },
-    {
       "name": "navbar-base",
       "type": "registry:ui",
       "dependencies": [],
@@ -9587,18 +9274,6 @@
         "@toui/button-base",
         "@toui/tooltip-base",
         "@toui/navbar-variants"
-      ]
-    },
-    {
-      "name": "navbar-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/navbar/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/navbar/tokens.ts"
-        }
       ]
     },
     {
@@ -9651,18 +9326,6 @@
       ]
     },
     {
-      "name": "navigation-menu-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/navigation-menu/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/navigation-menu/tokens.ts"
-        }
-      ]
-    },
-    {
       "name": "navigation-menu-variants",
       "type": "registry:ui",
       "dependencies": [],
@@ -9695,18 +9358,6 @@
           "path": "registry/default/ui/number-field/tokens.module.css",
           "type": "registry:ui",
           "target": "components/ui/number-field/tokens.module.css"
-        }
-      ]
-    },
-    {
-      "name": "number-field-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/number-field/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/number-field/tokens.ts"
         }
       ]
     },
@@ -9772,18 +9423,6 @@
       ],
       "registryDependencies": [
         "@toui/popover-base"
-      ]
-    },
-    {
-      "name": "popover-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/popover/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/popover/tokens.ts"
-        }
       ]
     },
     {
@@ -9882,18 +9521,6 @@
       ]
     },
     {
-      "name": "radio-group-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/radio-group/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/radio-group/tokens.ts"
-        }
-      ]
-    },
-    {
       "name": "radio-group-variants",
       "type": "registry:ui",
       "dependencies": [],
@@ -9937,18 +9564,6 @@
       ],
       "registryDependencies": [
         "@toui/resizeable-variants"
-      ]
-    },
-    {
-      "name": "resizeable-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/resizeable/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/resizeable/tokens.ts"
-        }
       ]
     },
     {
@@ -9998,18 +9613,6 @@
       ],
       "registryDependencies": [
         "@toui/scroll-area-base"
-      ]
-    },
-    {
-      "name": "scroll-area-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/scroll-area/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/scroll-area/tokens.ts"
-        }
       ]
     },
     {
@@ -10076,18 +9679,6 @@
       ],
       "registryDependencies": [
         "@toui/select-base"
-      ]
-    },
-    {
-      "name": "select-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/select/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/select/tokens.ts"
-        }
       ]
     },
     {
@@ -10175,18 +9766,6 @@
       ]
     },
     {
-      "name": "sheet-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/sheet/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/sheet/tokens.ts"
-        }
-      ]
-    },
-    {
       "name": "sheet-variants",
       "type": "registry:ui",
       "dependencies": [],
@@ -10236,18 +9815,6 @@
       ]
     },
     {
-      "name": "sidebar-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/sidebar/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/sidebar/tokens.ts"
-        }
-      ]
-    },
-    {
       "name": "sidebar-variants",
       "type": "registry:ui",
       "dependencies": [],
@@ -10292,18 +9859,6 @@
       ],
       "registryDependencies": [
         "@toui/skeleton-variants"
-      ]
-    },
-    {
-      "name": "skeleton-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/skeleton/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/skeleton/tokens.ts"
-        }
       ]
     },
     {
@@ -10366,18 +9921,6 @@
       ],
       "registryDependencies": [
         "@toui/slider-base"
-      ]
-    },
-    {
-      "name": "slider-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/slider/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/slider/tokens.ts"
-        }
       ]
     },
     {
@@ -10459,18 +10002,6 @@
       ]
     },
     {
-      "name": "spinner-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/spinner/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/spinner/tokens.ts"
-        }
-      ]
-    },
-    {
       "name": "spinner-variants",
       "type": "registry:ui",
       "dependencies": [],
@@ -10541,18 +10072,6 @@
       ],
       "registryDependencies": [
         "@toui/switch-base"
-      ]
-    },
-    {
-      "name": "switch-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/switch/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/switch/tokens.ts"
-        }
       ]
     },
     {
@@ -10648,18 +10167,6 @@
       ]
     },
     {
-      "name": "textarea-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/textarea/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/textarea/tokens.ts"
-        }
-      ]
-    },
-    {
       "name": "textarea-variants",
       "type": "registry:ui",
       "dependencies": [],
@@ -10713,18 +10220,6 @@
       ]
     },
     {
-      "name": "toast-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/toast/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/toast/tokens.ts"
-        }
-      ]
-    },
-    {
       "name": "toggle-base",
       "type": "registry:ui",
       "dependencies": [
@@ -10739,18 +10234,6 @@
       ],
       "registryDependencies": [
         "@toui/toggle-variants"
-      ]
-    },
-    {
-      "name": "toggle-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/toggle/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/toggle/tokens.ts"
-        }
       ]
     },
     {
@@ -10801,18 +10284,6 @@
       ],
       "registryDependencies": [
         "@toui/toggle-group-base"
-      ]
-    },
-    {
-      "name": "toggle-group-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/toggle-group/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/toggle-group/tokens.ts"
-        }
       ]
     },
     {
@@ -10882,18 +10353,6 @@
       ]
     },
     {
-      "name": "tooltip-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/tooltip/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/tooltip/tokens.ts"
-        }
-      ]
-    },
-    {
       "name": "tooltip-variants",
       "type": "registry:ui",
       "dependencies": [],
@@ -10908,9 +10367,6 @@
           "type": "registry:ui",
           "target": "components/ui/tooltip/tokens.module.css"
         }
-      ],
-      "registryDependencies": [
-        "@toui/tooltip-tokens"
       ]
     },
     {
@@ -10929,18 +10385,6 @@
       ],
       "registryDependencies": [
         "@toui/tree-variants"
-      ]
-    },
-    {
-      "name": "tree-tokens",
-      "type": "registry:ui",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/ui/tree/tokens.ts",
-          "type": "registry:ui",
-          "target": "components/ui/tree/tokens.ts"
-        }
       ]
     },
     {

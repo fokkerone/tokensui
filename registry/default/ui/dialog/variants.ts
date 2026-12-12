@@ -3,7 +3,7 @@ import styles from './tokens.module.css'
 
 /**
  * Dialog variants — Tier 3
- * Token vars come from ./tokens.module.css (see ./tokens.ts for the var name map).
+ * Token vars come from ./tokens.module.css.
  */
 
 // ── Base UI (data-[starting-style] / data-[ending-style]) ──────────────────

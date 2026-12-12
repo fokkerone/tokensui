@@ -32,7 +32,8 @@ const STRICT = args.has('--strict')
 const JSON_OUT = args.has('--json')
 
 const SCAN_DIRS = ['registry/default/ui', 'registry/default/components']
-const SKIP_FILE = /(^|\/)(tokens\.ts|tokens\.module\.css|tokens\.css)$|\.stories\.tsx$/
+// theming/ holds docs diagrams that quote the public token names on purpose.
+const SKIP_FILE = /(^|\/)(tokens\.module\.css|tokens\.css)$|\.stories\.tsx$|^registry\/default\/components\/theming\//
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
