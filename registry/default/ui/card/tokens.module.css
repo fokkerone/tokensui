@@ -4,31 +4,26 @@
 
 @layer component-tokens {
   .root {
-    --c-card-py-sm: var(--card-py-sm, 0.75rem);
-    --c-card-py-default: var(--card-py-default, 1rem);
-    --c-card-gap-sm: var(--card-gap-sm, 0.75rem);
-    --c-card-gap-default: var(--card-gap-default, 1rem);
     --c-card-radius: var(--card-radius, var(--radius-xl));
     --c-card-bg: var(--card-bg, var(--card));
     --c-card-fg: var(--card-fg, var(--card-foreground));
-    --c-card-ring: var(--card-ring, color-mix(in oklab, var(--foreground) 10%, transparent));
-    --c-card-shadow: var(--card-shadow, none);
-    --c-card-header-px-sm: var(--card-header-px-sm, 0.75rem);
-    --c-card-header-px-default: var(--card-header-px-default, 1rem);
-    --c-card-header-gap: var(--card-header-gap, 0.25rem);
-    --c-card-header-radius: var(--card-header-radius, var(--radius-xl));
-    --c-card-title-size-sm: var(--card-title-size-sm, var(--text-sm));
-    --c-card-title-size-default: var(--card-title-size-default, var(--text-base));
-    --c-card-title-weight: var(--card-title-weight, 500);
-    --c-card-title-fg: var(--card-title-fg, var(--card-foreground));
+    --c-card-border: var(--card-border, var(--border));
+    --c-card-shadow: var(--card-shadow, 0 1px 2px 0 rgb(0 0 0 / 0.05));
+    --c-card-accent-bg: var(--card-accent-bg, var(--muted));
+    --c-card-accent-p: var(--card-accent-p, 0.25rem);
+    --c-card-header-px: var(--card-header-px, 1.25rem);
+    --c-card-header-min-height: var(--card-header-min-height, 3.5rem);
+    --c-card-header-gap: var(--card-header-gap, 0.625rem);
+    --c-card-header-border: var(--card-header-border, var(--border));
+    --c-card-title-size: var(--card-title-size, var(--text-base));
+    --c-card-title-weight: var(--card-title-weight, 600);
+    --c-card-title-fg: var(--card-title-fg, currentcolor);
     --c-card-description-size: var(--card-description-size, var(--text-sm));
+    --c-card-description-leading: var(--card-description-leading, var(--text-sm--line-height));
     --c-card-description-fg: var(--card-description-fg, var(--muted-foreground));
-    --c-card-content-px-sm: var(--card-content-px-sm, 0.75rem);
-    --c-card-content-px-default: var(--card-content-px-default, 1rem);
-    --c-card-footer-bg: var(--card-footer-bg, color-mix(in oklab, var(--muted) 50%, transparent));
+    --c-card-content-p: var(--card-content-p, 1.25rem);
+    --c-card-footer-px: var(--card-footer-px, 1.25rem);
+    --c-card-footer-min-height: var(--card-footer-min-height, 3.5rem);
     --c-card-footer-border: var(--card-footer-border, var(--border));
-    --c-card-footer-p-sm: var(--card-footer-p-sm, 0.75rem);
-    --c-card-footer-p-default: var(--card-footer-p-default, 1rem);
-    --c-card-footer-radius: var(--card-footer-radius, var(--radius-xl));
   }
 }

@@ -91,48 +91,4 @@ const switchThumbVariants = cva(
   },
 );
 
-const switchIndicatorVariants = cva(
-  "text-sm font-medium absolute mx-[2px] top-1/2 w-1/2 -translate-y-1/2 flex pointer-events-none items-center justify-center text-center transition-transform duration-300 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)]",
-  {
-    variants: {
-      state: {
-        on: "start-0",
-        off: "end-0",
-      },
-      permanent: {
-        true: "",
-        false: "",
-      },
-    },
-    compoundVariants: [
-      {
-        state: "on",
-        permanent: false,
-        className:
-          "text-primary-foreground peer-data-[state=unchecked]:invisible peer-data-[state=unchecked]:translate-x-full rtl:peer-data-[state=unchecked]:-translate-x-full",
-      },
-      {
-        state: "off",
-        permanent: false,
-        className:
-          "peer-data-[state=checked]:invisible -translate-x-full rtl:translate-x-full peer-data-[state=unchecked]:translate-x-0",
-      },
-      {
-        state: "on",
-        permanent: true,
-        className: "start-0",
-      },
-      {
-        state: "off",
-        permanent: true,
-        className: "end-0",
-      },
-    ],
-    defaultVariants: {
-      state: "off",
-      permanent: false,
-    },
-  },
-);
-
-export { switchVariants, switchThumbVariants, switchIndicatorVariants };
+export { switchVariants, switchThumbVariants };

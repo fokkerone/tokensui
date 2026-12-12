@@ -4,22 +4,14 @@
 
 @layer component-tokens {
   .root {
-    --c-select-height-xs: var(--select-height-xs, calc(var(--spacing) * 7));
     --c-select-height-sm: var(--select-height-sm, var(--components-height-sm));
     --c-select-height-md: var(--select-height-md, var(--components-height-md));
-    --c-select-height-lg: var(--select-height-lg, var(--components-height-lg));
-    --c-select-px-xs: var(--select-px-xs, var(--components-px-xs));
-    --c-select-px-sm: var(--select-px-sm, calc(var(--spacing) * 2.5));
+    --c-select-px-sm: var(--select-px-sm, var(--components-px-sm));
     --c-select-px-md: var(--select-px-md, var(--components-px-sm));
-    --c-select-px-lg: var(--select-px-lg, var(--components-px-md));
-    --c-select-gap-xs: var(--select-gap-xs, var(--components-gap-xs));
-    --c-select-gap-sm: var(--select-gap-sm, var(--components-gap-xs));
-    --c-select-gap-md: var(--select-gap-md, var(--components-gap-xs));
-    --c-select-gap-lg: var(--select-gap-lg, var(--components-gap-sm));
-    --c-select-text-xs: var(--select-text-xs, var(--components-text-sm));
-    --c-select-text-sm: var(--select-text-sm, var(--components-text-sm));
+    --c-select-gap-sm: var(--select-gap-sm, calc(var(--spacing) * 2));
+    --c-select-gap-md: var(--select-gap-md, calc(var(--spacing) * 2));
+    --c-select-text-sm: var(--select-text-sm, var(--components-text-md));
     --c-select-text-md: var(--select-text-md, var(--components-text-md));
-    --c-select-text-lg: var(--select-text-lg, var(--components-text-md));
     --c-select-radius: var(--select-radius, var(--components-radius-md));
     --c-select-border-width: var(--select-border-width, 1px);
   }

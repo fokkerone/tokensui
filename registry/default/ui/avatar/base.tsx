@@ -9,6 +9,7 @@ import {
   AvatarFallbackVariants,
   AvatarImageVariants,
   AvatarBadgeVariants,
+  AvatarStatusVariants,
 } from "./variants";
 
 interface AvatarProps
@@ -116,25 +117,20 @@ function AvatarGroupCount({
   );
 }
 
-const AvatarStatus = ({
+function AvatarStatus({
   variant,
+  size,
   className,
-}: {
-  variant: "online" | "offline" | "busy";
-  className?: string;
-}) => {
-  const bgColor =
-    variant === "online"
-      ? "bg-green-500"
-      : variant === "offline"
-        ? "bg-gray-400"
-        : variant === "busy"
-          ? "bg-red-500"
-          : "bg-gray-400";
+  ...props
+}: React.ComponentProps<"span"> & VariantProps<typeof AvatarStatusVariants>) {
   return (
-    <span className={`rounded-full ring-background ${bgColor} ${className}`} />
+    <span
+      data-slot="avatar-status"
+      className={cn(AvatarStatusVariants({ variant, size }), className)}
+      {...props}
+    />
   );
-};
+}
 
 export {
   Avatar,

@@ -9,6 +9,8 @@ import {
   cardContentVariants,
   cardTableVariants,
   cardFooterVariants,
+  cardTitleVariants,
+  cardDescriptionVariants,
 } from "./variants";
 
 // Define CardContext
@@ -141,10 +143,7 @@ function CardTitle({
   return (
     <h3
       data-slot="card-title"
-      className={cn(
-        "text-base font-semibold leading-none tracking-tight",
-        className,
-      )}
+      className={cn(cardTitleVariants(), className)}
       {...props}
     />
   );
@@ -157,7 +156,7 @@ function CardDescription({
   return (
     <div
       data-slot="card-description"
-      className={cn("text-sm text-muted-foreground", className)}
+      className={cn(cardDescriptionVariants(), className)}
       {...props}
     />
   );

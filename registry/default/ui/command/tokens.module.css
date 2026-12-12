@@ -4,12 +4,9 @@
 
 @layer component-tokens {
   .root {
-    --c-command-width-sm: var(--command-width-sm, 16rem);
-    --c-command-width-md: var(--command-width-md, 20rem);
-    --c-command-width-lg: var(--command-width-lg, 24rem);
+    --c-command-radius: var(--command-radius, var(--components-radius-md));
     --c-command-item-px: var(--command-item-px, 0.5rem);
     --c-command-item-py: var(--command-item-py, 0.375rem);
-    --c-command-group-p: var(--command-group-p, 0.375rem);
-    --c-command-radius: var(--command-radius, var(--components-radius-md));
+    --c-command-group-p: var(--command-group-p, 0.25rem);
   }
 }

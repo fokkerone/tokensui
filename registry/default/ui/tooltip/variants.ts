@@ -15,22 +15,6 @@ import styles from "./tokens.module.css";
  *     without touching this file.
  */
 
-// const tooltipVariants = cva(
-//   "
-//   {
-//     variants: {
-//       variant: {
-//         default:
-//           "dark:border dark:border-border bg-zinc-950 text-white dark:bg-zinc-300 dark:text-black shadow-md shadow-black/5",
-//         light:
-//           "border border-border bg-background text-foreground shadow-md shadow-black/5",
-//       },
-//     },
-//     defaultVariants: {
-//       variant: "default",
-//     },
-//   },
-// );
 export const TooltipVariants = cva(
   `z-55 animate-in fade-in-0 zoom-in-95 data-closed:animate-out data-[closed]:fade-out-0
    data-closed:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2

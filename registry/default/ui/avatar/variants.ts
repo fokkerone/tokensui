@@ -116,17 +116,15 @@ const AvatarStatusVariants = cva(`rounded-full ring-background ${styles.root}`, 
       xl: "size-(--c-avatar-status-size-xl)",
     },
     variant: {
-      online: "bg-green-500 ring-2",
-      offline: "bg-gray-400 ring-2",
-      busy: "bg-red-500 ring-2",
-      unkown: "bg-gray-200 ring-2",
-      away: "bg-yellow-500 ring-2",
+      online: "bg-green-500",
+      offline: "bg-gray-400",
+      busy: "bg-red-500",
+      away: "bg-yellow-500",
     },
   },
-  compoundVariants: [],
   defaultVariants: {
     size: "md",
-    variant: "unkown",
+    variant: "offline",
   },
 });
 
