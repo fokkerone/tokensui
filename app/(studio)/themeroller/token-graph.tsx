@@ -17,15 +17,14 @@ import {
 } from '@xyflow/react'
 import Dagre from '@dagrejs/dagre'
 import '@xyflow/react/dist/style.css'
-import { ArrowDownToLineIcon, PlusIcon, RotateCcwIcon, XIcon } from 'lucide-react'
+import { Maximize2Icon, PlusIcon, XIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { overrideOf, setEffective, useRoller } from '@/lib/themeroller/store'
-import type { CatalogIndex, CatalogToken } from './catalog'
-import { family } from './catalog'
+import type { CatalogIndex, CatalogToken, TokenScope } from './catalog'
+import { family, scopeOf } from './catalog'
 import { usePart } from './part-store'
 import { EditorWindow, editorWindow, useIsEditorOpen } from './editor-window'
 import { Picker } from './picker'
-import { LinkPicker } from './link-picker'
 
 type Mode = 'light' | 'dark'
 
@@ -51,12 +50,13 @@ interface TokenNodeData extends Record<string, unknown> {
   fallback: string
   own: boolean
   removable: boolean
+  scope: TokenScope
   onChange: (cssVar: string, value: string | undefined) => void
   onRemove: (cssVar: string) => void
 }
 
 const TokenNode = memo(function TokenNode({ data, selected }: NodeProps<Node<TokenNodeData>>) {
-  const { token, override, fallback, own, removable, onChange, onRemove } = data
+  const { token, override, fallback, own, removable, scope, onChange, onRemove } = data
   const id = `graph-${token.cssVar}`
   const open = useIsEditorOpen(id)
   const isColor = token.type === 'color'
@@ -117,28 +117,15 @@ const TokenNode = memo(function TokenNode({ data, selected }: NodeProps<Node<Tok
             modified ? 'border-primary/50' : 'border-border',
           )}
         />
-        {token.set !== 'base' && <LinkPicker cssVar={token.cssVar} onLink={(v) => onChange(token.cssVar, v)} compact />}
-        {!modified && (
-          <button
-            type="button"
-            aria-label={`Use default value of ${token.cssVar}`}
-            title={`Use default: ${fallback}`}
-            onClick={() => onChange(token.cssVar, fallback)}
-            className="cursor-pointer text-muted-foreground hover:text-foreground"
-          >
-            <ArrowDownToLineIcon className="size-3" />
-          </button>
-        )}
-        {modified && (
-          <button
-            type="button"
-            aria-label={`Reset ${token.cssVar}`}
-            onClick={() => onChange(token.cssVar, undefined)}
-            className="cursor-pointer text-muted-foreground hover:text-foreground"
-          >
-            <RotateCcwIcon className="size-3" />
-          </button>
-        )}
+        <button
+          type="button"
+          aria-label={`Open editor for ${token.cssVar}`}
+          title="Open editor"
+          onClick={() => editorWindow.open(id)}
+          className="flex size-5 shrink-0 cursor-pointer items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <Maximize2Icon className="size-3" />
+        </button>
       </div>
       <Handle type="source" position={Position.Right} className="!size-2.5 !border-border !bg-muted-foreground" />
       {open && (
@@ -148,6 +135,7 @@ const TokenNode = memo(function TokenNode({ data, selected }: NodeProps<Node<Tok
           isColor={isColor}
           override={override}
           fallback={fallback}
+          scope={scope}
           onChange={(v) => onChange(token.cssVar, v)}
         />
       )}
@@ -282,6 +270,7 @@ export function TokenGraph({ index, name, mode }: { index: CatalogIndex; name: s
             fallback: mode === 'dark' ? (t.darkValue ?? t.value) : t.value,
             own: ownIds.has(t.cssVar),
             removable: extra.includes(t.cssVar),
+            scope: scopeOf(index, t.cssVar),
             onChange,
             onRemove,
           },
