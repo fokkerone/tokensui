@@ -19,14 +19,14 @@ const itemVariants = cva(
         muted: 'bg-muted/50 border-transparent',
       },
       size: {
-        default: 'gap-(--c-item-gap-default) px-(--c-item-px-default) py-(--c-item-py-default)',
-        sm: 'gap-(--c-item-gap-default) px-(--c-item-px-default) py-(--c-item-py-default)',
+        md: 'gap-(--c-item-gap-md) px-(--c-item-px-md) py-(--c-item-py-md)',
+        sm: 'gap-(--c-item-gap-md) px-(--c-item-px-md) py-(--c-item-py-md)',
         xs: 'gap-(--c-item-gap-xs) px-(--c-item-px-xs) py-(--c-item-py-xs) in-data-[slot=dropdown-menu-content]:p-0',
       },
     },
     defaultVariants: {
       variant: 'default',
-      size: 'default',
+      size: 'md',
     },
   },
 )

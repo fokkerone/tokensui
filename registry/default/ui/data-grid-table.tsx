@@ -17,11 +17,11 @@ const headerCellSpacingVariants = cva("", {
   variants: {
     size: {
       dense: "px-2.5 h-9",
-      default: "px-4",
+      md: "px-4",
     },
   },
   defaultVariants: {
-    size: "default",
+    size: "md",
   },
 });
 
@@ -29,11 +29,11 @@ const bodyCellSpacingVariants = cva("", {
   variants: {
     size: {
       dense: "px-2.5 py-2",
-      default: "px-4 py-3",
+      md: "px-4 py-3",
     },
   },
   defaultVariants: {
-    size: "default",
+    size: "md",
   },
 });
 
@@ -129,7 +129,7 @@ function DataGridTableHeadRowCell<TData>({
   const isFirstRightPinned =
     isPinned === "right" && column.getIsFirstColumn("right");
   const headerCellSpacing = headerCellSpacingVariants({
-    size: props.tableLayout?.dense ? "dense" : "default",
+    size: props.tableLayout?.dense ? "dense" : "md",
   });
 
   return (
@@ -244,7 +244,7 @@ function DataGridTableBodyRowSkeletonCell<TData>({
 }) {
   const { props, table } = useDataGrid();
   const bodyCellSpacing = bodyCellSpacingVariants({
-    size: props.tableLayout?.dense ? "dense" : "default",
+    size: props.tableLayout?.dense ? "dense" : "md",
   });
 
   return (
@@ -351,7 +351,7 @@ function DataGridTableBodyRowCell<TData>({
   const isFirstRightPinned =
     isPinned === "right" && column.getIsFirstColumn("right");
   const bodyCellSpacing = bodyCellSpacingVariants({
-    size: props.tableLayout?.dense ? "dense" : "default",
+    size: props.tableLayout?.dense ? "dense" : "md",
   });
 
   return (

@@ -485,7 +485,7 @@ function SidebarMenuButton({
   asChild,
   isActive = false,
   variant = "default",
-  size = "default",
+  size = "md",
   tooltip,
   className,
   ...props

@@ -23,14 +23,14 @@ const codeVariants = cva(
         outline: "border border-border bg-background text-foreground",
       },
       size: {
-        default: "text-sm px-2.5 py-1.5",
+        md: "text-sm px-2.5 py-1.5",
         sm: "text-xs px-2 py-1.5",
         lg: "text-base px-3 py-1.5",
       },
     },
     defaultVariants: {
       variant: "default",
-      size: "default",
+      size: "md",
     },
   },
 );

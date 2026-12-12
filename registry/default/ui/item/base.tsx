@@ -38,7 +38,7 @@ function ItemSeparator({
 function Item({
   className,
   variant = "default",
-  size = "default",
+  size = "md",
   render,
   ...props
 }: useRender.ComponentProps<"div"> & VariantProps<typeof itemVariants>) {
