@@ -125,6 +125,7 @@ function MenuItem({
         "focus:bg-accent focus:text-foreground",
         "data-[highlighted=true]:bg-accent data-[highlighted=true]:text-accent-foreground",
         inset && "ps-7",
+        styles.root,
         variant === "destructive" &&
           "text-destructive hover:text-destructive focus:text-destructive hover:bg-destructive/5 focus:bg-destructive/5 data-[active=true]:bg-destructive/5",
         className,
@@ -142,7 +143,7 @@ function MenuSeparator({
     <MenuPrimitive.Separator
       data-slot="menu-separator"
       {...props}
-      className={cn("-mx-(--c-menu-content-padding) my-(--c-menu-separator-my) h-px bg-muted", className)}
+      className={cn("-mx-(--c-menu-content-padding) my-(--c-menu-separator-my) h-px bg-muted", styles.root, className)}
     />
   );
 }

@@ -12,6 +12,8 @@ export interface TokenEntry {
   subset: string
   /** Relative path to the source JSON file, e.g. "semantic/colors.json" */
   sourceFile: string
+  /** Component part from `$parts` this token belongs to, e.g. "header" for card-header-px */
+  part?: string
   // palette-specific
   scale?: string
   step?: string

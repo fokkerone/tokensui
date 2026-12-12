@@ -64,7 +64,13 @@ function loadGroup(
   const entries: TokenEntry[] = []
   const raw = JSON.parse(readFileSync(filePath, 'utf-8'))
   traverse(raw, [], group, set, subset, sourceFile, entries)
-  return entries
+  const parts = (raw[subset] as { $parts?: unknown } | undefined)?.$parts
+  if (set !== 'component' || !Array.isArray(parts)) return entries
+  return entries.map((e) => {
+    const key = e.path?.[1] ?? ''
+    const part = (parts as string[]).find((p) => key === p || key.startsWith(`${p}-`))
+    return part ? { ...e, part } : e
+  })
 }
 
 export function loadTokens(): TokenEntry[] {

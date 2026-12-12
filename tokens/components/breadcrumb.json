@@ -1,5 +1,6 @@
 {
   "breadcrumb": {
+    "$parts": ["separator"],
     "text":           { "$type": "dimension", "$value": "var(--components-text-md)", "$description": "Font size" },
     "separator-size": { "$type": "dimension", "$value": "calc(var(--spacing) * 3.5)", "$description": "14px — separator icon size" },
     "gap":            { "$type": "dimension", "$value": "calc(var(--spacing) * 1.5)", "$description": "Gap between items and separators" }

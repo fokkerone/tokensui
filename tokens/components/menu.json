@@ -1,5 +1,6 @@
 {
   "menu": {
+    "$parts": ["item", "separator"],
     "content-min-width": { "$type": "dimension", "$value": "8rem", "$description": "Minimum popup width" },
     "content-padding":   { "$type": "dimension", "$value": "calc(var(--spacing) * 2)", "$description": "Popup inner padding" },
     "item-px":           { "$type": "dimension", "$value": "calc(var(--spacing) * 2)", "$description": "Item horizontal padding" },

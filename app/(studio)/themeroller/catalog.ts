@@ -8,6 +8,8 @@ export interface CatalogToken {
   set: TokenSet
   subset: string
   path?: string[]
+  /** Part from the component JSON's `$parts` (card-header-px → header) */
+  part?: string
 }
 
 export interface CatalogIndex {
@@ -44,6 +46,7 @@ export const GROUP_LABEL = (t: CatalogToken) => t.subset
 
 /** Token "family" within a component: button-height-md → height */
 export function family(t: CatalogToken): string {
+  if (t.part) return t.part
   const p = t.path ?? [t.cssVar]
   return p.length > 2 ? p[1] : p.length === 2 ? p[1] : p[0]
 }

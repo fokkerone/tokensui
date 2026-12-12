@@ -27,7 +27,7 @@ export const comboboxListVariants = cva(
 );
 
 export const comboboxItemVariants = cva(
-  "data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground gap-(--c-combobox-item-gap) rounded-(--c-combobox-item-radius) py-(--c-combobox-item-py) pr-8 pl-1.5 text-(length:--c-combobox-item-text) leading-5 [&_svg:not([class*='size-'])]:size-4 relative flex w-full cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground gap-(--c-combobox-item-gap) rounded-(--c-combobox-item-radius) py-(--c-combobox-item-py) pr-8 pl-1.5 text-(length:--c-combobox-item-text) leading-5 [&_svg:not([class*='size-'])]:size-4 relative flex w-full cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 " + styles.root,
 );
 
 export const comboboxLabelVariants = cva(
@@ -45,7 +45,7 @@ export const comboboxChipsVariants = cva(
 );
 
 export const comboboxChipVariants = cva(
-  "bg-muted text-foreground flex h-(--c-combobox-chip-height) w-fit items-center justify-center gap-1 rounded-(--c-combobox-chip-radius) px-(--c-combobox-chip-px) text-(length:--c-combobox-chip-text) leading-4 font-medium whitespace-nowrap has-data-[slot=combobox-chip-remove]:pr-0 has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50",
+  "bg-muted text-foreground flex h-(--c-combobox-chip-height) w-fit items-center justify-center gap-1 rounded-(--c-combobox-chip-radius) px-(--c-combobox-chip-px) text-(length:--c-combobox-chip-text) leading-4 font-medium whitespace-nowrap has-data-[slot=combobox-chip-remove]:pr-0 has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 " + styles.root,
 );
 
 export const comboboxChipsInputVariants = cva("min-w-16 flex-1 outline-none");

@@ -3,6 +3,7 @@ import { cn } from "@/registry/default/lib/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 import { X } from "lucide-react";
 import { alertVariants } from "./variants";
+import styles from "./tokens.module.css";
 
 interface AlertProps
   extends
@@ -70,7 +71,7 @@ function AlertIcon({ children, className, ...props }: AlertIconProps) {
   return (
     <div
       data-slot="alert-icon"
-      className={cn("shrink-0", className)}
+      className={cn("shrink-0", styles.root, className)}
       {...props}
     >
       {children}

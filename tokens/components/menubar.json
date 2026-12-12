@@ -1,5 +1,6 @@
 {
   "menubar": {
+    "$parts": ["item"],
     "height":       { "$type": "dimension", "$value": "2.25rem" },
     "item-px":      { "$type": "dimension", "$value": "0.5rem" },
     "item-py":      { "$type": "dimension", "$value": "0.25rem" },

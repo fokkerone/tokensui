@@ -1,5 +1,6 @@
 {
   "card": {
+    "$parts": ["header", "title", "description", "content", "footer"],
     "radius": { "$type": "dimension", "$value": "var(--radius-xl)", "$description": "Card corner radius" },
     "bg": { "$type": "color", "$value": "var(--card)", "$description": "Card surface" },
     "fg": { "$type": "color", "$value": "var(--card-foreground)", "$description": "Card text" },

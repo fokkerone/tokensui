@@ -1,5 +1,6 @@
 {
   "autocomplete": {
+    "$parts": ["input", "popup", "list", "item"],
     "input-height": {
       "sm": { "$type": "dimension", "$value": "var(--components-height-sm)", "$description": "2rem — h-8" },
       "md": { "$type": "dimension", "$value": "var(--components-height-md)", "$description": "2.25rem — h-9 (default)" },

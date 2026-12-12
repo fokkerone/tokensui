@@ -24,6 +24,7 @@ export default function ThemerollerPage() {
       set: t.set,
       subset: t.subset,
       path: t.path,
+      part: t.part,
     }))
 
   return <Themeroller catalog={catalog} />

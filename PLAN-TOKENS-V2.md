@@ -79,7 +79,12 @@ Bedeutung der vom User genannten Begriffe in dieser Grammatik:
 
 Erwartetes Volumen: heute 527 Tokens. Die 701 harten Farbklassen, 395 harten Maße und 156 harten Typo-Klassen ergeben realistisch **+800 bis +1000 Tokens**. Das Themeroller-UI muss deshalb nach Part → Variante → Zustand gruppieren (Phase 6).
 
-### 2.3 Sub-Komponenten (Parts)
+### 2.3 Sub-Komponenten (Parts) ✅
+
+**Umgesetzt (abweichend vom Entwurf unten):** `$parts` ist eine Liste von Part-Namen im Eltern-JSON, z. B. `"$parts": ["header", "title"]`. Die Tokens bleiben flach (`header-px`), damit sich keine öffentliche Variable umbenennt. Eingetragen in 12 Komponenten: card, alert, autocomplete, avatar, breadcrumb, combobox, menu, menubar, navigation-menu, scroll-area, slider, tabs. `styles.root` nachgerüstet an alert-icon, breadcrumb-separator, combobox-item/-chip, menu-item/-separator (Regression: 0 Unterschiede). Checker prüft beide Regeln als Fehler. Themeroller: `lib/token-catalog.ts` setzt `part` am Token, `family()` und `partForSlot()` nutzen es zuerst; die Präfix-Heuristik bleibt nur als Rückfall für Slots ohne Part.
+
+Ursprünglicher Entwurf:
+
 
 - JSON: Parts als verschachtelte Gruppe mit Marker, damit der Generator Part und Property sicher trennt:
   ```json
@@ -105,7 +110,8 @@ Regel ab v2:
 - [x] **Neue Fehler-Regel: `var(--x)` auf eine nirgends definierte Variable** (fand Tippfehler `--offset-y` in toast, totes `--clock-shadow`) (in JSON, Modulen, Klassen). Hätte den `--component-*`/`--components-*`-Fehler sofort gezeigt.
 - [x] Info-Metrik (kein Fehler, kein `--strict`-Abbruch): harte semantische Farbklasse (`bg-primary`, `text-muted-foreground`, …) in einer Komponente, die ein Token-JSON hat. Zähler als Fortschrittsmetrik (Start: 507 in Komponenten mit Token-JSON).
 - [x] Grammatik-Prüfung der Token-Namen (2.1), vorerst als Info-Metrik (Start: 76 von 496 Namen außerhalb). Wird Fehler, sobald Phase 4 durch ist.
-- [ ] `$parts` und `$contexts` (Phase 5) in `sd.config.mjs` auswerten.
+- [x] `$parts`: `sd.config.mjs` braucht keine Änderung (Liste wird ignoriert, Ausgabe identisch); Auswertung in Checker und Themeroller.
+- [ ] `$contexts` (Phase 5) in `sd.config.mjs` auswerten.
 
 ## Phase 3: Pilot (je eine Komponente pro Klasse)
 

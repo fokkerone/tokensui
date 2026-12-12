@@ -1,5 +1,6 @@
 {
   "combobox": {
+    "$parts": ["chips", "chip", "item"],
     "radius": { "$type": "dimension", "$value": "var(--components-radius-lg)", "$description": "Popup and chips corner radius — rounded-lg" },
     "chips-min-height": { "$type": "dimension", "$value": "var(--components-height-sm)", "$description": "2rem — min-h-8, multi-select chips container" },
     "chips-px": { "$type": "dimension", "$value": "calc(var(--spacing) * 2.5)", "$description": "0.625rem — px-2.5" },

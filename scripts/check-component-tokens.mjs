@@ -15,6 +15,9 @@
  *   error    var(--x) / (--x) without fallback where --x is defined nowhere
  *            (project CSS/TS, tokens/output, Tailwind, tw-animate-css,
  *            Base UI *CssVars, sonner)
+ *   error    a $parts entry has no data-slot="<name>-<part>" in the component
+ *   error    the element rendering a part slot does not carry styles.root
+ *            (directly or via a cva whose base contains ${styles.root})
  *   info     token names outside the grammar  --{comp}[-{part}][-{variant}]-{property}[-{state}][-{size}]
  *   info     hard semantic colour classes (bg-primary, text-muted-foreground, …)
  *            in components that have a token JSON — progress metrics for v2
@@ -154,6 +157,47 @@ for (const [file, text] of contents) {
       errors.push(`${file}:${i + 1}  ${v} is never defined`)
     }
   })
+}
+
+// ── $parts: every part has a slot, and that slot recomputes --c-* ───────────
+for (const f of readdirSync(path.join(ROOT, 'tokens/components')).filter((x) => x.endsWith('.json'))) {
+  const name = f.replace('.json', '')
+  const parts = JSON.parse(readFileSync(path.join(ROOT, 'tokens/components', f), 'utf8'))[name]?.$parts
+  if (!Array.isArray(parts)) continue
+  const dir = `registry/default/ui/${name}/`
+  const own = [...contents].filter(([file]) => file.startsWith(dir) && /\.tsx?$/.test(file))
+  const rooted = new Set()
+  for (const [, text] of own) {
+    const decls = [...text.matchAll(/^(?:export\s+)?const\s+(\w+)\s*=/gm)]
+    decls.forEach((m, i) => {
+      const chunk = text.slice(m.index, decls[i + 1]?.index)
+      if (chunk.includes('styles.root')) rooted.add(m[1])
+    })
+  }
+  for (const [, text] of own) {
+    for (const m of text.matchAll(/\b(\w+)\s+as\s+(\w+)/g)) if (rooted.has(m[1])) rooted.add(m[2])
+  }
+  for (const part of parts) {
+    const slots = [`${name}-${part}`, part]
+    let found = false
+    for (const [file, text] of own) {
+      for (const slot of slots) {
+        const at = text.search(new RegExp(`(?:data-slot=|slot:\\s*)["']${esc(slot)}["']`))
+        if (at < 0) continue
+        found = true
+        const start = text.lastIndexOf('\nfunction ', at)
+        const end = text.indexOf('\nfunction ', at)
+        const body = text.slice(start < 0 ? 0 : start, end < 0 ? undefined : end)
+        const usesRooted = [...rooted].some((c) => new RegExp(`\\b${c}\\b`).test(body))
+        if (!body.includes('styles.root') && !usesRooted) {
+          errors.push(`${file}:${text.slice(0, at).split('\n').length}  part "${part}" (${slot}) does not carry styles.root`)
+        }
+        break
+      }
+      if (found) break
+    }
+    if (!found) errors.push(`tokens/components/${f}: part "${part}" has no data-slot="${name}-${part}" in ${dir}`)
+  }
 }
 
 // ── v2 progress metrics (info only, never fail) ─────────────────────────────
