@@ -1,5 +1,7 @@
 import { cva } from "class-variance-authority";
 import styles from "./input.module.css";
+import tokenStyles from "./tokens.module.css";
+
 
 const inputVariants = cva(
   `flex w-full border-solid border transition-[color,box-shadow]
@@ -9,7 +11,7 @@ const inputVariants = cva(
   file:h-full [[type=file]]:py-0 file:border-solid file:border-input file:bg-transparent
   file:font-medium file:not-italic file:text-foreground file:p-0 file:border-0 file:border-e
   aria-invalid:border-destructive/60 aria-invalid:ring-destructive/10
-  dark:aria-invalid:border-destructive dark:aria-invalid:ring-destructive/20 ${styles.input}`,
+  dark:aria-invalid:border-destructive dark:aria-invalid:ring-destructive/20 ${tokenStyles.root} ${styles.input}`,
   {
     variants: {
       inputSize: {
@@ -27,7 +29,7 @@ const inputVariants = cva(
 const inputAddonVariants = cva(
   `flex items-center shrink-0 justify-center
   bg-muted border
-  text-muted-foreground [&_svg]:text-muted-foreground/90 ${styles.addon}`,
+  text-muted-foreground [&_svg]:text-muted-foreground/90 ${tokenStyles.root} ${styles.addon}`,
   {
     variants: {
       inputSize: {

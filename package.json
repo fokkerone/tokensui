@@ -14,6 +14,7 @@
     "tokens:watch": "chokidar \"tokens/**/*.json\" -i \"tokens/output/**\" -c \"pnpm run tokens:build\" --initial",
     "tokens:inject": "node scripts/inject-component-tokens.mjs",
     "tokens:check": "node scripts/check-component-tokens.mjs",
+    "new:component": "node scripts/new-component.mjs",
     "tokens:fix": "node scripts/check-component-tokens.mjs --fix",
     "tokens:all": "node sd.config.mjs > /dev/null && node scripts/inject-component-tokens.mjs > /dev/null && node scripts/generate-roller-previews.mjs && node scripts/check-component-tokens.mjs --strict",
     "build:content": "contentlayer2 build",

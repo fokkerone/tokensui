@@ -1,12 +1,7 @@
 /* Input component-token styles. Only properties driven by --c-input-* tokens
    live here; layout, focus, states and file-button details stay Tailwind in
    variants.ts. Sits in @layer components so utilities win.
-   `composes` must stay outside the layer. */
-
-.input,
-.addon {
-  composes: root from "./tokens.module.css";
-}
+   */
 
 @layer components {
   .input {

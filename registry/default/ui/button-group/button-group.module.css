@@ -1,7 +1,3 @@
-.root {
-  /* Horizontal attached: collapse duplicate borders */
-}
-
 /* Horizontal: inner buttons */
 .root[data-orientation="horizontal"][data-attached="true"] > [data-slot="button"]:not(:first-child):not(:last-child) {
   border-radius: 0;

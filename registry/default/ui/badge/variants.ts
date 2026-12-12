@@ -1,6 +1,8 @@
 import { cva } from "class-variance-authority";
 
 import styles from "./badge.module.css";
+import tokenStyles from "./tokens.module.css";
+
 
 /**
  * Badge variants — uses the CSS-var token pattern.
@@ -15,7 +17,7 @@ export const badgeVariants = cva(
   `inline-flex items-center whitespace-nowrap justify-center
    border-solid border-transparent
    focus:ring-(--badge-bg)/50 focus:ring-offset-2 ring-offset-background
-   [&_svg]:-ms-px [&_svg]:shrink-0 ${styles.badge}`,
+   [&_svg]:-ms-px [&_svg]:shrink-0 ${tokenStyles.root} ${styles.badge}`,
   {
     variants: {
       // ── Colour slots (set --badge-bg + --badge-text) ──────────────────

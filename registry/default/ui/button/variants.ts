@@ -1,5 +1,6 @@
 import { cva } from 'class-variance-authority'
 import styles from './button.module.css'
+import tokenStyles from './tokens.module.css'
 
 export const buttonVariants = cva(
   `inline-flex items-center justify-center whitespace-nowrap border-solid
@@ -8,7 +9,7 @@ export const buttonVariants = cva(
    outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30
    active:not-aria-[haspopup]:translate-y-px
    aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40
-   shrink-0 select-none ${styles.button}`,
+   shrink-0 select-none ${tokenStyles.root} ${styles.button}`,
   {
     variants: {
       variant: {

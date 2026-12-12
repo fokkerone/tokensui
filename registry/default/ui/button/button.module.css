@@ -1,11 +1,7 @@
 /* Button component-token styles. Only properties driven by --c-button-* tokens
    live here; layout, transitions, focus and utility behaviour stay Tailwind
    in variants.ts. Sits in @layer components so Tailwind utilities (and
-   className) still win. `composes` must stay outside the layer. */
-
-.button {
-  composes: root from "./tokens.module.css";
-}
+   className) still win. */
 
 @layer components {
   .button {
