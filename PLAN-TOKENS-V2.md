@@ -102,9 +102,9 @@ Regel ab v2:
 
 ### 2.5 Generator- und Checker-Erweiterungen
 
-- [ ] **Neue Fehler-Regel: `var(--x)` auf eine nirgends definierte Variable** (in JSON, Modulen, Klassen). Hätte den `--component-*`/`--components-*`-Fehler sofort gezeigt.
-- [ ] Neue Warnung: harte semantische Farbklasse (`bg-primary`, `text-muted-foreground`, …) in einer Komponente, die ein Token-JSON hat. Zähler als Fortschrittsmetrik (heute 701).
-- [ ] Grammatik-Prüfung der Token-Namen (2.1).
+- [x] **Neue Fehler-Regel: `var(--x)` auf eine nirgends definierte Variable** (fand Tippfehler `--offset-y` in toast, totes `--clock-shadow`) (in JSON, Modulen, Klassen). Hätte den `--component-*`/`--components-*`-Fehler sofort gezeigt.
+- [x] Info-Metrik (kein Fehler, kein `--strict`-Abbruch): harte semantische Farbklasse (`bg-primary`, `text-muted-foreground`, …) in einer Komponente, die ein Token-JSON hat. Zähler als Fortschrittsmetrik (Start: 507 in Komponenten mit Token-JSON).
+- [x] Grammatik-Prüfung der Token-Namen (2.1), vorerst als Info-Metrik (Start: 76 von 496 Namen außerhalb). Wird Fehler, sobald Phase 4 durch ist.
 - [ ] `$parts` und `$contexts` (Phase 5) in `sd.config.mjs` auswerten.
 
 ## Phase 3: Pilot (je eine Komponente pro Klasse)

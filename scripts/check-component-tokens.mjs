@@ -15,6 +15,9 @@
  *   error    var(--x) / (--x) without fallback where --x is defined nowhere
  *            (project CSS/TS, tokens/output, Tailwind, tw-animate-css,
  *            Base UI *CssVars, sonner)
+ *   info     token names outside the grammar  --{comp}[-{part}][-{variant}]-{property}[-{state}][-{size}]
+ *   info     hard semantic colour classes (bg-primary, text-muted-foreground, …)
+ *            in components that have a token JSON — progress metrics for v2
  *   warning  a token is defined but never consumed as --c-… (nothing reacts to it)
  *
  * Usage
@@ -74,6 +77,7 @@ const contents = new Map(files.map((f) => [f, readFileSync(path.join(ROOT, f), '
 
 const errors = []
 const warnings = []
+const infos = []
 let fixed = 0
 
 for (const { name, names } of components) {
@@ -152,12 +156,33 @@ for (const [file, text] of contents) {
   })
 }
 
+// ── v2 progress metrics (info only, never fail) ─────────────────────────────
+const PROPS = 'height|width|min-width|max-width|min-height|max-height|size|px|py|pt|pb|ps|pe|mx|my|mt|mb|gap|radius|border-width|border|bg|fg|muted-fg|ring|shadow|text|weight|leading|tracking|icon-size|opacity|duration'
+const STATES = 'hover|active|focus|disabled|selected|open|invalid|checked'
+const SIZES = '2xs|xs|sm|md|lg|xl|2xl'
+const GRAMMAR = new RegExp(`^(?:[a-z0-9]+-)*?(?:${PROPS})(?:-(?:${STATES}))?(?:-(?:${SIZES}))?$`)
+const offGrammar = components.flatMap(({ name, names }) =>
+  names.filter((n) => !GRAMMAR.test(n.slice(name.length + 1))),
+)
+if (offGrammar.length) infos.push(`${offGrammar.length} token name(s) outside the grammar (${offGrammar.slice(0, 8).join(', ')}, …)`)
+
+const SEMANTIC = 'primary|secondary|muted|accent|destructive|foreground|background|card|popover|border|input|ring|success|warning|info|sidebar'
+const HARD = new RegExp(`(?<![\\w-])(?:bg|text|border(?:-[trblxyse])?|ring|outline|fill|stroke|divide|placeholder|caret|from|via|to|shadow)-(?:${SEMANTIC})(?:-foreground|-accent|-primary|-border|-ring)?(?:-foreground)?(?![\\w-])`, 'g')
+let hard = 0
+for (const { name } of components) {
+  for (const [file, text] of contents) {
+    if (file.startsWith(`registry/default/ui/${name}/`) && /\.tsx?$/.test(file)) hard += (text.match(HARD) || []).length
+  }
+}
+infos.push(`${hard} hard semantic colour class(es) in tokenised components`)
+
 if (JSON_OUT) {
-  console.log(JSON.stringify({ errors, warnings, fixed }, null, 2))
+  console.log(JSON.stringify({ errors, warnings, infos, fixed }, null, 2))
 } else {
   if (FIX) console.log(`✔ rewrote ${fixed} occurrence(s) to --c-*`)
   for (const e of errors) console.error(`✖ ${e}`)
   for (const w of warnings) console.warn(`⚠ ${w}`)
+  for (const n of infos) console.log(`ℹ ${n}`)
   console.log(`\ncomponent tokens: ${errors.length} error(s), ${warnings.length} warning(s)`)
 }
 process.exit(errors.length || (STRICT && warnings.length) ? 1 : 0)
