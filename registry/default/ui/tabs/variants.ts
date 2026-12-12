@@ -61,15 +61,15 @@ export const tabsListVariants = cva(`flex items-center shrink-0 ${styles.root}`,
 
 // Variants for TabsTrigger
 export const tabsTriggerVariants = cva(
-  `shrink-0 cursor-pointer whitespace-nowrap inline-flex justify-center items-center font-medium ring-offset-background transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:shrink-0 [&_svg]:text-muted-foreground [&:hover_svg]:text-primary [&[data-state=active]_svg]:text-primary ${styles.root}`,
+  `shrink-0 cursor-pointer whitespace-nowrap inline-flex justify-center items-center font-medium ring-offset-background transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:shrink-0 [&_svg]:text-muted-foreground [&:hover_svg]:text-primary data-active:[&_svg]:text-primary ${styles.root}`,
   {
     variants: {
       variant: {
         default:
-          "text-muted-foreground data-active:bg-background data-active:text-foreground data-[state=active]:bg-background hover:text-foreground data-active:text-foreground data-[state=active]:text-foreground data-[state=active]:shadow-xs data-[state=active]:shadow-black/5",
+          "text-muted-foreground data-active:bg-background hover:text-foreground data-active:text-foreground data-active:shadow-xs data-active:shadow-black/5",
         button:
-          "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 text-accent-foreground hover:text-foreground data-active:bg-accent data-[state=active]:bg-accent data-active:text-foreground data-[state=active]:text-foreground",
-        line: "text-muted-foreground border-transparent data-active:border-primary data-[state=active]:border-primary hover:text-primary data-[state=active]:text-primary data-[state=active]:border-primary data-[state=active]:text-primary",
+          "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 text-accent-foreground hover:text-foreground data-active:bg-accent data-active:text-foreground",
+        line: "text-muted-foreground border-transparent data-active:border-primary hover:text-primary data-active:text-primary",
       },
       size: {
         xs: "px-(--c-tabs-px-xs) py-(--c-tabs-py-xs) gap-(--c-tabs-gap-xs) text-(length:--c-tabs-text-xs) [&_svg]:size-(--c-tabs-icon-size-xs)",

@@ -55,7 +55,7 @@ const accordionTriggerVariants = cva(
 
 const accordionContentVariants = cva(
   `overflow-hidden text-sm text-accent-foreground h-[var(--accordion-panel-height)]
-  transition-[height] data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down
+  transition-[height]
   ease-out data-[ending-style]:h-0 data-[starting-style]:h-0`,
   {
     variants: {

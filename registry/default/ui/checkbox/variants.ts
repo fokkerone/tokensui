@@ -12,12 +12,12 @@ const checkboxVariants = cva(
   flex items-center justify-center
   in-data-[invalid=true]:ring-destructive/10
   dark:in-data-[invalid=true]:border-destructive dark:in-data-[invalid=true]:ring-destructive/20
-  data-[state=checked]:bg-primary data-checked:bg-primary
-  data-[state=checked]:border-primary data-checked:border-primary
-  data-[state=checked]:text-primary-foreground data-checked:text-primary-foreground
-  data-[state=indeterminate]:bg-primary data-indeterminate:bg-primary
-  data-[state=indeterminate]:border-primary data-indeterminate:border-primary
-  data-[state=indeterminate]:text-primary-foreground data-indeterminate:text-primary-foreground ${styles.root}`,
+  data-checked:bg-primary
+  data-checked:border-primary
+  data-checked:text-primary-foreground
+  data-indeterminate:bg-primary
+  data-indeterminate:border-primary
+  data-indeterminate:text-primary-foreground ${styles.root}`,
   {
     variants: {
       size: {

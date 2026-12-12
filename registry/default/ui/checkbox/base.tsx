@@ -18,8 +18,8 @@ function Checkbox({
       {...props}
     >
       <BaseCheckbox.Indicator className={cn("text-current")}>
-        <Check className="group-data-[state=indeterminate]/checkbox:hidden" />
-        <Minus className="hidden group-data-[state=indeterminate]/checkbox:block" />
+        <Check className="group-data-indeterminate/checkbox:hidden" />
+        <Minus className="hidden group-data-indeterminate/checkbox:block" />
       </BaseCheckbox.Indicator>
     </BaseCheckbox.Root>
   );

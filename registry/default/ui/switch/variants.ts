@@ -27,7 +27,7 @@ const switchVariants = cva(
   `
     relative peer inline-flex shrink-0 cursor-pointer items-center rounded-full transition-all 
     focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background 
-    disabled:cursor-not-allowed disabled:opacity-50 data-[state=unchecked]:bg-input data-[unchecked]:bg-input
+    disabled:cursor-not-allowed disabled:opacity-50 data-[unchecked]:bg-input
     aria-invalid:border aria-invalid:border-destructive/60 aria-invalid:ring-destructive/10 dark:aria-invalid:border-destructive dark:aria-invalid:ring-destructive/20
     in-data-[invalid=true]:border in-data-[invalid=true]:border-destructive/60 in-data-[invalid=true]:ring-destructive/10  dark:in-data-[invalid=true]:border-destructive dark:in-data-[invalid=true]:ring-destructive/20
     ${styles.root}
@@ -46,7 +46,7 @@ const switchVariants = cva(
       },
       permanent: {
         true: "bg-input",
-        false: "data-[state=checked]:bg-primary data-checked:bg-primary",
+        false: "data-checked:bg-primary",
       },
     },
     defaultVariants: {
@@ -59,10 +59,10 @@ const switchVariants = cva(
 
 const switchThumbVariants = cva(
   `pointer-events-none block bg-white w-1/2 h-[calc(100%-4px)] shadow-lg ring-0 transition-transform start-0 
-  data-[state=unchecked]:translate-x-0.5 data-unchecked:translate-x-0.5 
-  data-[state=checked]:translate-x-[calc(100%-2px)] data-checked:translate-x-[calc(100%-2px)] 
-  rtl:data-[state=unchecked]:-translate-x-0.5  rtl:data-unchecked:-translate-x-0.5 
-  rtl:data-[state=checked]:-translate-x-[calc(100%-2px)] rtl:data-checked:-translate-x-[calc(100%-2px)]`,
+  data-unchecked:translate-x-0.5 
+  data-checked:translate-x-[calc(100%-2px)] 
+  rtl:data-unchecked:-translate-x-0.5 
+  rtl:data-checked:-translate-x-[calc(100%-2px)]`,
   {
     variants: {
       shape: {
