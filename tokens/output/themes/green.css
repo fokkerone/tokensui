@@ -36,7 +36,6 @@
     --accent-foreground: oklch(0.25 0.05 145);
     --border: oklch(0.9 0.025 145);
     --input: oklch(0.88 0.03 145);
-    --sidebar-background: oklch(0.997 0.0060 145);
     --button-radius: 0.75rem;
     --button-font-weight: 600;
     --button-border-width-xs: 1px;
@@ -82,7 +81,6 @@
     --accent-foreground: oklch(0.96 0.01 145);
     --border: oklch(0.3 0.03 145);
     --input: oklch(0.33 0.035 145);
-    --sidebar-background: oklch(0.21 0.0240 145);
   }
 
 }

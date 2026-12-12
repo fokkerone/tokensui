@@ -232,15 +232,6 @@
       }
     }
   },
-  "sidebar-background": {
-    "$type": "color",
-    "$value": "oklch(0.997 0.0024 260)",
-    "$extensions": {
-      "mode": {
-        "dark": "oklch(0.21 0.0180 260)"
-      }
-    }
-  },
   "border-width": {
     "$type": "dimension",
     "$value": "1px"

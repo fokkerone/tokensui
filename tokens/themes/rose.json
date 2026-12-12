@@ -208,15 +208,6 @@
       }
     }
   },
-  "sidebar-background": {
-    "$type": "color",
-    "$value": "oklch(0.997 0.0048 10)",
-    "$extensions": {
-      "mode": {
-        "dark": "oklch(0.21 0.0240 10)"
-      }
-    }
-  },
   "comp": {
     "button": {
       "radius": {

@@ -236,15 +236,6 @@
       }
     }
   },
-  "sidebar-background": {
-    "$type": "color",
-    "$value": "oklch(0.997 0.0060 145)",
-    "$extensions": {
-      "mode": {
-        "dark": "oklch(0.21 0.0240 145)"
-      }
-    }
-  },
   "comp": {
     "button": {
       "radius": {

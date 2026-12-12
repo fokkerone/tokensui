@@ -63,7 +63,7 @@ const SEMANTIC_COLOR_KEYS = new Set([
   'popover', 'popover-foreground', 'muted', 'muted-foreground',
   'border', 'input', 'ring', 'destructive', 'destructive-foreground',
   'accent', 'accent-foreground', 'success', 'warning', 'info',
-  'sidebar', 'sidebar-background', 'sidebar-foreground', 'sidebar-primary',
+  'sidebar', 'sidebar-foreground', 'sidebar-primary',
   'sidebar-primary-foreground', 'sidebar-ring', 'sidebar-border',
 ])
 
