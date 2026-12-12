@@ -49,6 +49,8 @@ Rules (enforced by `pnpm tokens:check`):
 - Components use `--c-*` only, never the public name.
 - Every element that reads `--c-*` carries `styles.root` (via `variants.ts`).
 - No `composes` in CSS Modules (it creates empty rules in DevTools).
+- Every `var(--x)` without a fallback must be defined somewhere (project, Tailwind, Base UI runtime vars, sonner).
+- Every `--c-*` token must have a consumer (`--strict`).
 
 ## Styling split
 

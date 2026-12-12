@@ -61,9 +61,6 @@ const ClockWidget = () => {
       <svg
         viewBox="0 0 100 100"
         className="w-32 h-32"
-        style={{
-          filter: "drop-shadow(2px 2px 4px hsl(var(--clock-shadow) / 0.3))",
-        }}
       >
         {/* Clock face background */}
         <circle

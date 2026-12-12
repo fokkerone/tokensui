@@ -12,6 +12,9 @@
  * Checks
  *   error    a component file uses a public --<name>-<token> instead of --c-…
  *   error    a component has tokens.module.css but never imports it
+ *   error    var(--x) / (--x) without fallback where --x is defined nowhere
+ *            (project CSS/TS, tokens/output, Tailwind, tw-animate-css,
+ *            Base UI *CssVars, sonner)
  *   warning  a token is defined but never consumed as --c-… (nothing reacts to it)
  *
  * Usage
@@ -46,13 +49,13 @@ function collectNames(node, prefix, out) {
   }
 }
 
-function walk(dir, files = []) {
+function walk(dir, files = [], match = /\.(tsx?|css)$/, skip = SKIP_FILE) {
   const abs = path.join(ROOT, dir)
   if (!existsSync(abs)) return files
   for (const entry of readdirSync(abs, { withFileTypes: true })) {
     const rel = path.join(dir, entry.name)
-    if (entry.isDirectory()) walk(rel, files)
-    else if (/\.(tsx?|css)$/.test(entry.name) && !SKIP_FILE.test(rel)) files.push(rel)
+    if (entry.isDirectory()) walk(rel, files, match, skip)
+    else if (match.test(entry.name) && !skip?.test(rel)) files.push(rel)
   }
   return files
 }
@@ -116,6 +119,37 @@ for (const { name, names } of components) {
 
   const unused = names.filter((n) => !consumed.has(n))
   if (unused.length) warnings.push(`${name}: ${unused.length}/${names.length} tokens not consumed (${unused.slice(0, 6).join(', ')}${unused.length > 6 ? ', …' : ''})`)
+}
+
+// ── Undefined custom properties ─────────────────────────────────────────────
+const DEF_SOURCES = [
+  ...['registry/default', 'app', 'components', 'lib', 'hooks', 'styles', 'tokens/output'].flatMap((d) =>
+    walk(d, [], /\.(tsx?|css|mjs)$/, null),
+  ),
+  'node_modules/tailwindcss/theme.css',
+  'node_modules/tw-animate-css/dist/tw-animate.css',
+  'node_modules/sonner/dist/index.mjs',
+  ...walk('node_modules/@base-ui/react/esm', [], /CssVars\.js$/, null),
+]
+const defined = new Set()
+for (const f of DEF_SOURCES) {
+  const abs = path.join(ROOT, f)
+  if (!existsSync(abs)) continue
+  const t = readFileSync(abs, 'utf8')
+  for (const m of t.matchAll(/(--[\w-]+)\s*:/g)) defined.add(m[1])
+  for (const m of t.matchAll(/['"`](--[\w-]+)['"`]/g)) defined.add(m[1])
+}
+for (const [file, text] of contents) {
+  if (file.endsWith('tokens.module.css')) continue
+  text.split('\n').forEach((line, i) => {
+    if (/^\s*(\*|\/\/|\/\*)/.test(line)) return
+    for (const m of line.matchAll(/(var\(\s*|\((?:[a-z-]+:)?)(--[\w-]+)\s*([,)])/g)) {
+      const [, open, v, end] = m
+      if (defined.has(v) || v.startsWith('--tw-')) continue
+      if (open.startsWith('var(') && end === ',') continue
+      errors.push(`${file}:${i + 1}  ${v} is never defined`)
+    }
+  })
 }
 
 if (JSON_OUT) {
