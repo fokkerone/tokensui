@@ -1,13 +1,15 @@
 'use client'
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
-import { SearchIcon } from 'lucide-react'
+import { SearchIcon, Trash2Icon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 export interface PickerItem {
   id: string
   label: string
   hint?: string
+  /** Shows a delete action in the row (needs `onDelete`) */
+  deletable?: boolean
 }
 
 interface PickerProps {
@@ -20,6 +22,9 @@ interface PickerProps {
   triggerClassName?: string
   triggerLabel: string
   disabled?: boolean
+  /** Called from a row's delete action; the list stays open */
+  onDelete?: (id: string) => void
+  deleteLabel?: (item: PickerItem) => string
 }
 
 /** Searchable popover list (keyboard: type, ↑/↓, Enter, Esc). */
@@ -33,6 +38,8 @@ export function Picker({
   triggerClassName,
   triggerLabel,
   disabled,
+  onDelete,
+  deleteLabel = (item) => `Delete ${item.label}`,
 }: PickerProps) {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
@@ -128,7 +135,23 @@ export function Picker({
                 )}
               >
                 <span className="truncate">{item.label}</span>
-                {item.hint && <span className="shrink-0 text-[10px] text-muted-foreground">{item.hint}</span>}
+                <span className="flex shrink-0 items-center gap-1.5">
+                  {item.hint && <span className="text-[10px] text-muted-foreground">{item.hint}</span>}
+                  {onDelete && item.deletable && (
+                    <button
+                      type="button"
+                      aria-label={deleteLabel(item)}
+                      title={deleteLabel(item)}
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        onDelete(item.id)
+                      }}
+                      className="-my-1 grid size-5 cursor-pointer place-items-center rounded text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <Trash2Icon className="size-3" />
+                    </button>
+                  )}
+                </span>
               </li>
             ))}
           </ul>

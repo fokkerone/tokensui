@@ -35,6 +35,7 @@ import {
   useHistoryFlags,
   useRoller,
 } from '@/lib/themeroller/store'
+import { DEFAULT_THEME_ID } from '@/lib/themeroller/types'
 import { COLOR_THEME_STORAGE_KEY, DEFAULT_COLOR_THEME } from '@/lib/themes'
 import { TOOLBAR_SLOT_ID } from '../studio-nav'
 import type { CatalogIndex } from './catalog'
@@ -172,8 +173,15 @@ export function Toolbar({ index, viewport, onViewport, zoom, onZoom }: Props) {
         triggerLabel="Switch theme"
         trigger={<span className="max-w-32 truncate font-medium">{theme?.name}</span>}
         triggerClassName="h-8 border border-border bg-background px-2.5 text-xs"
-        items={Object.values(themes).map((t) => ({ id: t.id, label: t.name, hint: t.id === activeThemeId ? 'active' : undefined }))}
+        items={Object.values(themes).map((t) => ({
+          id: t.id,
+          label: t.name,
+          hint: t.id === activeThemeId ? 'active' : undefined,
+          deletable: t.id !== DEFAULT_THEME_ID,
+        }))}
         onPick={setActiveTheme}
+        onDelete={(id) => window.confirm(`Delete "${themes[id]?.name}"?`) && deleteTheme(id)}
+        deleteLabel={(item) => `Delete theme "${item.label}"`}
         placeholder="Find theme…"
         align="right"
       />

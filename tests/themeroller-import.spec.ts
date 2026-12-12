@@ -92,7 +92,7 @@ test.describe('themeroller theme JSON import', () => {
       for (const [k, v] of Object.entries(node)) {
         if (k.startsWith('$') || !v || typeof v !== 'object') continue
         const o = v as Record<string, unknown>
-        if ('$value' in o) out[[...p, k].join('-')] = [o.$value, (o.$extensions as any)?.mode?.dark]
+        if ('$value' in o) out[[...p, k].join('-')] = [o.$value, (o.$extensions as { mode?: { dark?: string } } | undefined)?.mode?.dark]
         else flat(o, [...p, k], out)
       }
       return out
