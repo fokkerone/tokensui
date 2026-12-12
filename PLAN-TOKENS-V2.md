@@ -29,7 +29,7 @@ Ergebnis: Ein Befehl sagt, ob eine Token-Änderung irgendwo sichtbar etwas verä
 | 1 | Ungenutzte `*Radix`-CVA-Varianten löschen | 31 Exporte in 9 `variants.ts`; die 5 `card*Radix` werden von `card/base.tsx` genutzt, also nur umbenennen | 0 |
 | 2 | `tokens.ts` je Komponente löschen | 28 veraltete Namen, nur `tooltip/variants.ts` importiert eine; ersetzen durch generierte `lib/component-tokens-data.ts` (existiert) | 0 |
 | 3 | Radix-Reste in Klassen: `origin-(--radix-popover-content-transform-origin)` u. ä. → Base-UI-`--transform-origin` | nach `git grep -- --radix-` | Animation-Origin wird **richtig**, gewollte Änderung |
-| 4 | Tote globale Variablen entfernen: `--line-height-*` (13), `--shadows-{box,drop,text,inset}-*` (24, doppeln Tailwinds `--shadow-*`), `--brand-primary*` (4), `--color-primary-{container,pop,muted}*` (7), `--easing-*`, `--animation-*`, `--transition-*`, `--perspective-*`, `--aspect-*` (Tailwind-Duplikate), `--components-*-2xl` | ~70 von 211 ungenutzten; Palette-Farben bleiben (öffentliche API) | 0 |
+| 4 | ~~Tote globale Variablen entfernen~~ **Entscheidung: Tailwind-Basis-Tokens werden NICHT gelöscht** (Palette, `--line-height-*`, `--shadow*`, `--easing-*`, `--animation-*`, `--perspective-*`, `--aspect-*`, Skalen). Nur nachweislich tote Projekt-Variablen ohne Tailwind-Bezug kommen weg. | – | 0 |
 | 5 | Theme-Leichen: `--sidebar-background` (alle 4 Themes, wird nie gelesen), `--components-height-2xs` (green, rose; nirgends definiert) | 6 Zeilen | 0 |
 | 6 | Alte Root-JSONs `tokens/*.json` (8 Dateien, von SD ausgeschlossen, `palette`/`motion` identisch mit `tokens/base`) löschen, `app/api/tokens/download/route.ts` auf `tokens/base` + `tokens/semantic` umstellen | 8 Dateien | Download-Route manuell prüfen |
 | 7 | Größen-Vokabular vereinheitlichen: `default/sm/xs` (item, card) und `sm/md/lg` gemischt; `size` vs `height` vs `text` | nur JSON-Namen + Verbrauch | 0 |
@@ -182,7 +182,7 @@ Nach jedem Commit: `pnpm tokens:all`, `tsc`, `pnpm regression:check`.
 
 ## Offene Entscheidungen
 
-1. Größe `default` abschaffen und überall `md` verwenden? (Empfehlung: ja, `default` bleibt nur als CVA-Alias.)
+1. ~~Größe `default` abschaffen?~~ **Entschieden:** `default` entfällt als Größe, in Tokens **und** in CVA heißt die mittlere Größe immer `md`.
 2. `$parts`/`$contexts` als Marker im JSON oder eigene Dateien `tokens/contexts/*.json`? (Empfehlung: im Eltern-JSON, dann liegt alles zu einer Komponente an einer Stelle.)
-3. Palette-Farben (~180 ungenutzte Stufen) behalten oder nur auf Abruf erzeugen? (Empfehlung: behalten, sie sind öffentliche API für Anwender.)
+3. ~~Palette-Farben behalten?~~ **Entschieden:** Alle Tailwind-Basis-Tokens bleiben.
 4. Layer `theme-overrides` behalten? Nach Phase 5 braucht ihn nur noch der Kontext-Block der Themes. (Empfehlung: behalten, kostet nichts.)
