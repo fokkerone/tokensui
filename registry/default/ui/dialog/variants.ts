@@ -33,20 +33,3 @@ export const dialogPopupVariants = cva(
   },
 )
 
-// ── Radix UI (data-[state=open] / data-[state=closed]) ─────────────────────
-
-export const dialogContentVariantsRadix = cva(
-  'flex flex-col fixed outline-0 z-50 border border-border bg-background px-(--c-dialog-px) py-(--c-dialog-py) shadow-lg shadow-black/5 duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 sm:rounded-(--c-dialog-radius) ' + styles.root,
-  {
-    variants: {
-      variant: {
-        default:
-          'left-[50%] top-[50%] max-w-(--c-dialog-max-width) translate-x-[-50%] translate-y-[-50%] w-full',
-        fullscreen: 'inset-5',
-      },
-    },
-    defaultVariants: {
-      variant: 'default',
-    },
-  },
-)

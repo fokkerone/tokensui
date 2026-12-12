@@ -4,11 +4,11 @@ import * as React from "react";
 import { cn } from "@/registry/default/lib/utils";
 import { type VariantProps } from "class-variance-authority";
 import {
-  cardVariantsRadix,
-  cardHeaderVariantsRadix,
-  cardContentVariantsRadix,
-  cardTableVariantsRadix,
-  cardFooterVariantsRadix,
+  cardVariants,
+  cardHeaderVariants,
+  cardContentVariants,
+  cardTableVariants,
+  cardFooterVariants,
 } from "./variants";
 
 // Define CardContext
@@ -35,12 +35,12 @@ function Card({
   variant = "default",
   ...props
 }: React.HTMLAttributes<HTMLDivElement> &
-  VariantProps<typeof cardVariantsRadix>) {
+  VariantProps<typeof cardVariants>) {
   return (
     <CardContext.Provider value={{ variant: variant || "default" }}>
       <div
         data-slot="card"
-        className={cn(cardVariantsRadix({ variant }), className)}
+        className={cn(cardVariants({ variant }), className)}
         {...props}
       />
     </CardContext.Provider>
@@ -56,7 +56,7 @@ function CardHeader({
   return (
     <div
       data-slot="card-header"
-      className={cn(cardHeaderVariantsRadix({ variant }), className)}
+      className={cn(cardHeaderVariants({ variant }), className)}
       {...props}
     />
   );
@@ -71,7 +71,7 @@ function CardContent({
   return (
     <div
       data-slot="card-content"
-      className={cn(cardContentVariantsRadix({ variant }), className)}
+      className={cn(cardContentVariants({ variant }), className)}
       {...props}
     />
   );
@@ -86,7 +86,7 @@ function CardTable({
   return (
     <div
       data-slot="card-table"
-      className={cn(cardTableVariantsRadix({ variant }), className)}
+      className={cn(cardTableVariants({ variant }), className)}
       {...props}
     />
   );
@@ -101,7 +101,7 @@ function CardFooter({
   return (
     <div
       data-slot="card-footer"
-      className={cn(cardFooterVariantsRadix({ variant }), className)}
+      className={cn(cardFooterVariants({ variant }), className)}
       {...props}
     />
   );

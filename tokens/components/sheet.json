@@ -2,7 +2,6 @@
   "sheet": {
     "max-width":       { "$type": "dimension", "$value": "24rem", "$description": "384px — max width of left/right sheets from sm breakpoint" },
     "px":              { "$type": "dimension", "$value": "calc(var(--spacing) * 4)", "$description": "Header/body/footer padding (Base UI)" },
-    "content-padding": { "$type": "dimension", "$value": "calc(var(--spacing) * 6)", "$description": "Content padding (Radix)" },
     "gap":             { "$type": "dimension", "$value": "calc(var(--spacing) * 4)", "$description": "Gap between sections" }
   }
 }

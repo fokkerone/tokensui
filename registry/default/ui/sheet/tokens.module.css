@@ -6,7 +6,6 @@
   .root {
     --c-sheet-max-width: var(--sheet-max-width, 24rem);
     --c-sheet-px: var(--sheet-px, calc(var(--spacing) * 4));
-    --c-sheet-content-padding: var(--sheet-content-padding, calc(var(--spacing) * 6));
     --c-sheet-gap: var(--sheet-gap, calc(var(--spacing) * 4));
   }
 }

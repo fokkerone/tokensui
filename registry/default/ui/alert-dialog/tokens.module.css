@@ -8,8 +8,5 @@
     --c-alert-dialog-py: var(--alert-dialog-py, var(--components-px-md));
     --c-alert-dialog-gap: var(--alert-dialog-gap, var(--components-gap-xl));
     --c-alert-dialog-radius: var(--alert-dialog-radius, var(--components-radius-lg));
-    --c-alert-dialog-radix-py: var(--alert-dialog-radix-py, var(--components-px-xl));
-    --c-alert-dialog-radix-radius: var(--alert-dialog-radix-radius, var(--components-radius-md));
-    --c-alert-dialog-radix-max-width: var(--alert-dialog-radix-max-width, 32rem);
   }
 }

@@ -2365,21 +2365,6 @@
       "$value": "var(--components-radius-lg)",
       "$description": "rounded-xl — Base UI content corner radius"
     },
-    "alert-dialog-radix-py": {
-      "$type": "dimension",
-      "$value": "var(--components-px-xl)",
-      "$description": "1.5rem — Radix (legacy) content padding (p-6)"
-    },
-    "alert-dialog-radix-radius": {
-      "$type": "dimension",
-      "$value": "var(--components-radius-md)",
-      "$description": "rounded-lg — Radix (legacy) content corner radius"
-    },
-    "alert-dialog-radix-max-width": {
-      "$type": "dimension",
-      "$value": "32rem",
-      "$description": "512px — Radix (legacy) content max width (max-w-lg)"
-    },
     "alert-px-sm": {
       "$type": "dimension",
       "$value": "var(--components-px-sm)",
@@ -4012,11 +3997,6 @@
       "$type": "dimension",
       "$value": "calc(var(--spacing) * 4)",
       "$description": "Header/body/footer padding (Base UI)"
-    },
-    "sheet-content-padding": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 6)",
-      "$description": "Content padding (Radix)"
     },
     "sheet-gap": {
       "$type": "dimension",

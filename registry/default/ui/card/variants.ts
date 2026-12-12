@@ -32,9 +32,9 @@ export const cardFooterVariantsBase = cva(
   `bg-(--c-card-footer-bg) rounded-b-(--c-card-footer-radius) border-t border-(--c-card-footer-border) p-(--c-card-footer-p-default) group-data-[size=sm]/card:p-(--c-card-footer-p-sm) flex items-center ${styles.root}`,
 );
 
-// ── Radix implementation (variant = default | accent) ──────────────────────
+// ── Card (variant = default | accent) ─────────────────────────────────────
 
-export const cardVariantsRadix = cva(
+export const cardVariants = cva(
   `flex flex-col items-stretch text-(color:--c-card-fg) rounded-(--c-card-radius) ${styles.root}`,
   {
     variants: {
@@ -49,7 +49,7 @@ export const cardVariantsRadix = cva(
   },
 );
 
-export const cardHeaderVariantsRadix = cva(
+export const cardHeaderVariants = cva(
   "flex items-center justify-between flex-wrap px-5 min-h-14 gap-2.5",
   {
     variants: {
@@ -64,7 +64,7 @@ export const cardHeaderVariantsRadix = cva(
   },
 );
 
-export const cardContentVariantsRadix = cva("grow p-5", {
+export const cardContentVariants = cva("grow p-5", {
   variants: {
     variant: {
       default: "",
@@ -76,7 +76,7 @@ export const cardContentVariantsRadix = cva("grow p-5", {
   },
 });
 
-export const cardTableVariantsRadix = cva(`grid grow ${styles.root}`, {
+export const cardTableVariants = cva(`grid grow ${styles.root}`, {
   variants: {
     variant: {
       default: "",
@@ -88,7 +88,7 @@ export const cardTableVariantsRadix = cva(`grid grow ${styles.root}`, {
   },
 });
 
-export const cardFooterVariantsRadix = cva("flex items-center px-5 min-h-14", {
+export const cardFooterVariants = cva("flex items-center px-5 min-h-14", {
   variants: {
     variant: {
       default: "border-t border-border",
