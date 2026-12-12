@@ -1,0 +1,188 @@
+# Plan: Component-Tokens v2 (Erweiterung, Sub-Komponenten, Kompositionen, Aufräumen)
+
+Stand: 12.12.2026. Grundlage: Bestandsaufnahme in `REPORT-TOKEN-SYSTEM.md`.
+
+Leitregel für alle Phasen: **Die Default-Werte neuer Tokens entsprechen exakt den heutigen harten Klassen.** Dann ist die Regression für jede Phase „0 Unterschiede“, und jede Abweichung ist ein Fehler, keine Geschmacksfrage.
+
+---
+
+## Phase 0: Regressions-Harness (Voraussetzung für alles)
+
+Es gibt schon `tests/regression/preset.spec.ts`. Es speichert pro Seite die berechneten Styles der ersten Instanz je `data-slot` und einen Screenshot unter `.regression/{data,shots}/$PHASE`.
+
+Erweitern:
+
+- [ ] Seitenliste aus `content/docs/(components)/*` ableiten statt 14 fest eingetragener Seiten.
+- [ ] Alle Instanzen erfassen, Schlüssel `slot#index`, nicht nur die erste.
+- [ ] Property-Liste ergänzen: `width`, `min-width`, `max-width`, `margin-*`, `padding-right/bottom`, `border-*-color/width` für alle Seiten, `line-height`, `opacity`, `outline-*`.
+- [ ] Zustände erfassen: `:hover`, `:focus-visible`, `:active` und `[data-disabled]`. Chrome erzwingt Pseudo-Klassen über CDP (`CSS.forcePseudoState`).
+- [ ] Themes erfassen: `default` plus ein Theme mit Komponenten-Overrides (`orange`).
+- [ ] `scripts/regression-diff.mjs`: vergleicht `before` mit `after` und gibt pro Seite, Slot und Property die Differenz aus. Pixel-Diff der Screenshots mit `pixelmatch` (ist über Playwright schon vorhanden).
+- [ ] npm-Skripte: `regression:baseline` (PHASE=before) und `regression:check` (PHASE=after + Diff, Exit 1 bei Differenz).
+
+Ergebnis: Ein Befehl sagt, ob eine Token-Änderung irgendwo sichtbar etwas verändert.
+
+## Phase 1: Aufräumen (darf nichts sichtbar ändern)
+
+| # | Was | Umfang | Regression |
+| --- | --- | --- | --- |
+| 1 | Ungenutzte `*Radix`-CVA-Varianten löschen | 31 Exporte in 9 `variants.ts`; die 5 `card*Radix` werden von `card/base.tsx` genutzt, also nur umbenennen | 0 |
+| 2 | `tokens.ts` je Komponente löschen | 28 veraltete Namen, nur `tooltip/variants.ts` importiert eine; ersetzen durch generierte `lib/component-tokens-data.ts` (existiert) | 0 |
+| 3 | Radix-Reste in Klassen: `origin-(--radix-popover-content-transform-origin)` u. ä. → Base-UI-`--transform-origin` | nach `git grep -- --radix-` | Animation-Origin wird **richtig**, gewollte Änderung |
+| 4 | Tote globale Variablen entfernen: `--line-height-*` (13), `--shadows-{box,drop,text,inset}-*` (24, doppeln Tailwinds `--shadow-*`), `--brand-primary*` (4), `--color-primary-{container,pop,muted}*` (7), `--easing-*`, `--animation-*`, `--transition-*`, `--perspective-*`, `--aspect-*` (Tailwind-Duplikate), `--components-*-2xl` | ~70 von 211 ungenutzten; Palette-Farben bleiben (öffentliche API) | 0 |
+| 5 | Theme-Leichen: `--sidebar-background` (alle 4 Themes, wird nie gelesen), `--components-height-2xs` (green, rose; nirgends definiert) | 6 Zeilen | 0 |
+| 6 | Alte Root-JSONs `tokens/*.json` (8 Dateien, von SD ausgeschlossen, `palette`/`motion` identisch mit `tokens/base`) löschen, `app/api/tokens/download/route.ts` auf `tokens/base` + `tokens/semantic` umstellen | 8 Dateien | Download-Route manuell prüfen |
+| 7 | Größen-Vokabular vereinheitlichen: `default/sm/xs` (item, card) und `sm/md/lg` gemischt; `size` vs `height` vs `text` | nur JSON-Namen + Verbrauch | 0 |
+| 8 | `TOKENS.md`, `TOKENS-PLAN.md` zusammenführen und auf Ist-Stand bringen | Doku | – |
+
+Nach jedem Punkt: `pnpm tokens:all`, `tsc`, `regression:check`.
+
+## Phase 2: Taxonomie und Generator
+
+### 2.1 Namens-Grammatik (fest, vom Checker geprüft)
+
+```
+--{comp}[-{part}][-{variant}]-{property}[-{state}][-{size}]
+```
+
+| Baustein | Erlaubte Werte |
+| --- | --- |
+| part | `data-slot` ohne Komponenten-Präfix (`card-header` → `header`) |
+| variant | Werte der CVA-Variante `variant` (`default`, `outline`, `ghost`, …) |
+| property | `height`, `width`, `min-width`, `max-width`, `px`, `py`, `mx`, `my`, `gap`, `radius`, `border-width`, `border`, `bg`, `fg`, `muted-fg`, `ring`, `shadow`, `text`, `weight`, `leading`, `tracking`, `icon-size`, `opacity`, `duration` |
+| state | `hover`, `active`, `focus`, `disabled`, `selected`, `open`, `invalid` |
+| size | `xs`, `sm`, `md`, `lg`, `xl` (kein `default` mehr) |
+
+Bedeutung der vom User genannten Begriffe in dieser Grammatik:
+
+- **Höhe / Breite** → `height`, `width`, `min-width`, `max-width`
+- **Padding** → `px`, `py` (bei Bedarf `pt`/`pb`, nur wo asymmetrisch)
+- **Margin** → `mx`/`my`, **nur für innere Versätze** (Icon-Ausrichtung, Abstand Titel→Beschreibung). Komponenten bekommen keinen äußeren Margin, das ist Sache des Layouts.
+- **Border** → `border-width` (Maß) und `border` (Farbe)
+- **Hover / Active** → Zustand am Farb-Token: `bg-hover`, `fg-active`, `border-focus`
+- **Muted** → Rolle für Sekundärtext und gedämpfte Flächen: `muted-fg`, Variante `muted`
+- **Font-Size / Weight** → `text`, `weight` (+ `leading`)
+
+### 2.2 Wo die Erweiterung sinnvoll ist (Matrix nach Klasse)
+
+| Klasse | Komponenten | Tokens |
+| --- | --- | --- |
+| Controls | button, toggle, toggle-group, input, textarea, select-trigger, number-field, combobox, autocomplete, tabs-trigger | height·px·gap·text·weight·radius·border-width je Size; bg·fg·border je Variante × hover/active/focus/disabled; ring; icon-size |
+| Auswahl-Controls | checkbox, radio, switch, slider | size·radius·border-width; bg·border je checked/unchecked × hover/disabled; thumb-* als Part |
+| Surfaces | card, dialog, sheet, popover, hover-card, tooltip, alert, toast, menu/select/command-Popup | bg·fg·border·border-width·radius·shadow·px·py·gap·width/max-width |
+| Listen-Items | menu-item, select-item, command-item, item, tree-item, sidebar-menu-button, navigation-menu-link | height·px·py·gap·radius·text; bg·fg × hover/active(selected)/disabled; icon-size; shortcut-fg |
+| Text-Parts | title, description, label, legend | text·weight·leading·fg/muted-fg·my |
+| Indikatoren | badge, avatar, progress, meter, spinner, skeleton, separator | size·radius·bg·fg; indicator-bg |
+| Nur Layout | aspect-ratio, collapsible, resizeable, scroll-area, carousel, button-group | keine Erweiterung, höchstens gap/handle-* |
+
+Erwartetes Volumen: heute 527 Tokens. Die 701 harten Farbklassen, 395 harten Maße und 156 harten Typo-Klassen ergeben realistisch **+800 bis +1000 Tokens**. Das Themeroller-UI muss deshalb nach Part → Variante → Zustand gruppieren (Phase 6).
+
+### 2.3 Sub-Komponenten (Parts)
+
+- JSON: Parts als verschachtelte Gruppe mit Marker, damit der Generator Part und Property sicher trennt:
+  ```json
+  "card": { "radius": {…}, "$parts": { "header": { "px": {…} }, "title": { "text": {…}, "weight": {…} } } }
+  ```
+- **Jedes Part-Element bekommt `styles.root`** (heute nur bei autocomplete, select, popover konsequent). Gründe:
+  1. Portale (Popup von Menu, Select, Popover, Dialog) hängen nicht unter dem Root-Element und erben die `--c-*` sonst nicht.
+  2. Ein öffentliches Token, das auf einem Part gesetzt wird (`[data-slot=card-header] { --card-px: 2rem }`), wirkt nur, wenn `--c-*` dort neu berechnet wird.
+- Checker-Regel neu: Jeder Part in `$parts` muss einen gleichnamigen `data-slot` in `base.tsx` haben, und jedes Element mit `data-slot` und Token-Verbrauch muss `styles.root` tragen.
+- Themeroller: `partForSlot` liest die Parts aus dem JSON statt aus Präfix-Heuristik.
+
+### 2.4 Styling-Weg vereinheitlichen
+
+Heute zwei Wege: 5 Komponenten mit `<name>.module.css` (button, badge, input, button-group, autocomplete), ~40 nur mit Tailwind-Arbitrary-Werten.
+
+Regel ab v2:
+- **Farben und Zustände** (bg/fg/border/shadow × hover/active/focus/disabled) → `<name>.module.css` in `@layer components`. Grund: Zustandsmatrizen in Tailwind (`hover:bg-(--c-x-default-bg-hover) data-[selected]:…`) sind unlesbar und fehleranfällig.
+- **Layout und Maße** (flex, gap, px, height, radius) → Tailwind mit `(--c-*)`.
+- Das Gerüst `scripts/new-component.mjs` erzeugt beides schon so.
+
+### 2.5 Generator- und Checker-Erweiterungen
+
+- [ ] **Neue Fehler-Regel: `var(--x)` auf eine nirgends definierte Variable** (in JSON, Modulen, Klassen). Hätte den `--component-*`/`--components-*`-Fehler sofort gezeigt.
+- [ ] Neue Warnung: harte semantische Farbklasse (`bg-primary`, `text-muted-foreground`, …) in einer Komponente, die ein Token-JSON hat. Zähler als Fortschrittsmetrik (heute 701).
+- [ ] Grammatik-Prüfung der Token-Namen (2.1).
+- [ ] `$parts` und `$contexts` (Phase 5) in `sd.config.mjs` auswerten.
+
+## Phase 3: Pilot (je eine Komponente pro Klasse)
+
+`button` (Control, hat schon das meiste), `input` + `input-group` (Control + Komposition), `card` (Surface mit Parts), `menu` (Popup + Listen-Items, Portal).
+
+Pro Komponente:
+1. Harte Klassen inventarisieren.
+2. Tokens mit identischen Defaults ins JSON aufnehmen.
+3. Klassen auf `--c-*` bzw. Modul-CSS umstellen.
+4. `tokens:all`, `tsc`, `regression:check` = 0.
+5. Im Themeroller testen: Part-Chip, Zustände, Graph.
+
+Abnahme Pilot: Danach entscheiden wir gemeinsam, ob Grammatik und Weg so tragen, bevor 40 Komponenten folgen.
+
+## Phase 4: Rollout nach Klassen
+
+Reihenfolge nach Anzahl harter Werte und Sichtbarkeit: sidebar, menubar, navigation-menu, select, combobox, context-menu, command, alert, switch, tabs, autocomplete, checkbox, radio-group, field, item, sheet, dialog, popover, tooltip, toast, … (Liste aus `REPORT-TOKEN-SYSTEM.md`, Abschnitt 2). Je Komponente ein Commit, je Commit Regression 0.
+
+Komponenten ohne Token-JSON (context-menu, field, fieldset, form, input-group, phone-input, preview-card, toolbar, checkbox-group) bekommen eins oder werden bewusst als „nur Komposition“ markiert (z. B. context-menu nutzt menu-Tokens).
+
+## Phase 5: Kompositionen (Kontext-Tokens)
+
+**Problem:** Icon im Input, Avatar im Button, Button in InputGroup, Badge im Menu-Item. Das Kind soll im Kontext anders aussehen, und das muss ein Theme ändern können.
+
+**Mechanismus:** Das Modell öffentlich → privat erlaubt das schon. Das Kind liest `--avatar-size-md`, also kann jeder Vorfahr den Wert setzen. Es fehlt nur eine geordnete Quelle dafür.
+
+1. Der **Eltern-JSON** deklariert, was er an Kinder weitergibt:
+   ```json
+   "input-group": {
+     "$contexts": {
+       "avatar": { "size-md": { "$value": "1.25rem" } },
+       "button": { "height-md": { "$value": "calc(var(--c-input-group-height) - 0.5rem)" }, "radius": { "$value": "var(--radius-sm)" } },
+       "icon":   { "size": { "$value": "1rem" }, "fg": { "$value": "var(--muted-foreground)" } }
+     }
+   }
+   ```
+2. Der Generator schreibt in `input-group/tokens.module.css`:
+   ```css
+   @layer component-tokens {
+     .root :where([data-slot='avatar']) {
+       --avatar-size-md: var(--input-group-avatar-size-md, 1.25rem);
+     }
+   }
+   ```
+   - Der Kontextwert ist selbst ein **öffentliches Token des Eltern** (`--input-group-avatar-size-md`), also im Themeroller unter „input-group → Kontext → avatar“ editierbar und per Theme setzbar.
+   - `:where()` hält die Spezifität bei 0. Eine Instanz-Klasse `[--avatar-size-md:2rem]` (Layer `utilities`) gewinnt weiterhin.
+   - Gesetzt wird auf dem **Kind**, nicht auf dem Eltern-Root, damit es nicht in fremde Tiefen leckt (z. B. Avatar in einem Popover, das in der InputGroup geöffnet wird). Wo nötig mit Kind-Kombinator (`> :where(...)`).
+3. **Icons** sind keine Komponenten. Neue globale Familie `--icon-size` und `--icon-fg`, verbraucht von einer Basisregel `svg:not([class*='size-'])` in den Komponenten, die Icons enthalten. Jede Komponente setzt `--icon-size` aus ihrem eigenen `icon-size-{size}`. Ein Kontext kann es überschreiben. Ersetzt die heute 150 `[&_svg]`- und `[&_[data-slot=…]]`-Selektoren schrittweise.
+4. **Größen-Vererbung** (Button `sm` in InputGroup `sm`): vorerst explizit über `$contexts`. Eine automatische Größen-Kaskade (`data-size` erben) ist ein späterer Schritt (siehe Bericht).
+5. Theme-JSON bekommt einen Block `contexts`. Der heutige Einzelfall `[data-theme='orange'] [data-slot='card'] { --button-radius }` wird dorthin migriert.
+
+Erste Kontexte (nach heutiger Nutzung im Code):
+
+| Eltern | Kinder |
+| --- | --- |
+| input-group | icon, avatar, button, kbd, spinner |
+| button | icon, avatar, badge, spinner, kbd |
+| menu-item / select-item / command-item | icon, avatar, badge, shortcut |
+| card | button, avatar |
+| alert | icon, button |
+| sidebar | button, input, badge |
+| field | label, description, input |
+| tabs-trigger | icon, badge |
+
+## Phase 6: Themeroller
+
+- [ ] Inspector gruppiert: Part → Variante → Zustand; neue Sektion „Kontext“ pro Komponente.
+- [ ] Zustands-Vorschau: Umschalter Hover/Active/Focus/Disabled, der in der Vorschau `data-force-state` setzt (Modul-CSS liest `:hover, [data-force-state=hover]`).
+- [ ] Graph: Kontext-Kanten (input-group → avatar-size-md) in eigener Farbe.
+- [ ] Scope-Badge berücksichtigt Kontexte.
+
+## Reihenfolge und Commits
+
+0 → 1 (je Punkt ein Commit) → 2 → 3 (Abnahme mit dir) → 4 (je Komponente ein Commit) → 5 → 6.
+Nach jedem Commit: `pnpm tokens:all`, `tsc`, `pnpm regression:check`.
+
+## Offene Entscheidungen
+
+1. Größe `default` abschaffen und überall `md` verwenden? (Empfehlung: ja, `default` bleibt nur als CVA-Alias.)
+2. `$parts`/`$contexts` als Marker im JSON oder eigene Dateien `tokens/contexts/*.json`? (Empfehlung: im Eltern-JSON, dann liegt alles zu einer Komponente an einer Stelle.)
+3. Palette-Farben (~180 ungenutzte Stufen) behalten oder nur auf Abruf erzeugen? (Empfehlung: behalten, sie sind öffentliche API für Anwender.)
+4. Layer `theme-overrides` behalten? Nach Phase 5 braucht ihn nur noch der Kontext-Block der Themes. (Empfehlung: behalten, kostet nichts.)
