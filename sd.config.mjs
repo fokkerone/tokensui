@@ -44,7 +44,7 @@
 
 import StyleDictionary from "style-dictionary";
 
-// ALL components use the "public token" model (see TOKENS-PLAN.md):
+// ALL components use the "public token" model (see TOKENS.md):
 //   .root defines  --c-x: var(--x, <default>)   (computed, used by the component)
 //   --x is public and never defined here, so ANY ancestor can set it
 //   (theme, section, context) and it inherits down to the component.

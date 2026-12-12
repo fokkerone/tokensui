@@ -33,7 +33,7 @@ Ergebnis: Ein Befehl sagt, ob eine Token-Änderung irgendwo sichtbar etwas verä
 | 5 | ✅ Theme-Leichen: `--sidebar-background` (alle 4 Themes, wird nie gelesen) entfernt. `--components-height-2xs` ist inzwischen in der Skala definiert und bleibt | 4 Einträge | 0 |
 | 6 | ✅ Alte Root-JSONs `tokens/*.json` (8 Dateien, von SD ausgeschlossen, `palette`/`motion` identisch mit `tokens/base`) löschen, `app/api/tokens/download/route.ts` auf `tokens/base` + `tokens/semantic` umstellen | 8 Dateien | Download-Route manuell prüfen |
 | 7 | ✅ Größe `default` → `md` in Tokens (`item`) und CVA (`item`, `sidebar`-Menübutton, `alert-dialog`, `code`, `github-button`, `data-grid-table`) inkl. `data-[size=…]`-Selektoren und API-Doku. Nicht betroffen: `button.default` (Farbvariante), `sidebar.width.default` (Modus), `aspect-ratio.default` (Fallback). Ursprünglich: Größen-Vokabular vereinheitlichen: `default/sm/xs` (item, card) und `sm/md/lg` gemischt; `size` vs `height` vs `text` | nur JSON-Namen + Verbrauch | 0 |
-| 8 | `TOKENS.md`, `TOKENS-PLAN.md` zusammenführen und auf Ist-Stand bringen | Doku | – |
+| 8 | ✅ `TOKENS.md`, `TOKENS-PLAN.md` zusammenführen und auf Ist-Stand bringen (`TOKENS-PLAN.md` gelöscht, offene Punkte stehen hier) | Doku | – |
 | 9 | Radix-Zustands-Selektoren `data-[state=open|closed|checked|…]` in Base-UI-Komponenten auf Base-UI-Attribute (`data-open`, `data-closed`, `data-checked`, …) umstellen. Je Komponente prüfen, ob das Attribut wirklich von Base UI kommt oder selbst gesetzt wird (stepper, table, data-grid) | ~40 Stellen in 20 Dateien | **sichtbar** (Animationen/Zustände greifen dann), mit User abnehmen |
 
 Nach jedem Punkt: `pnpm tokens:all`, `tsc`, `regression:check`.
