@@ -65,10 +65,22 @@ write(
   ) + '\n',
 )
 
+const vname = name.replace(/-(\w)/g, (_, c) => c.toUpperCase())
 {
   write(
     path.join(ui, `${name}.module.css`),
-    `@layer components {
+    `/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* Rule 2.4: everything a ${name} token can override lives here; plain Tailwind stays in variants.ts. */
+@layer components {
+  .${vname} {
+    gap: var(--c-${name}-gap);
+    border-radius: var(--c-${name}-radius);
+    padding-inline: var(--c-${name}-px);
+    padding-block: var(--c-${name}-py);
+  }
+
   .default {
     background-color: var(--c-${name}-bg);
     color: var(--c-${name}-fg);
@@ -85,7 +97,7 @@ import styles from './tokens.module.css'
 import local from './${name}.module.css'
 
 const ${name.replace(/-(\w)/g, (_, c) => c.toUpperCase())}Variants = cva(
-  \`flex items-center rounded-(--c-${name}-radius) gap-(--c-${name}-gap) px-(--c-${name}-px) py-(--c-${name}-py) \${styles.root}\`,
+  \`flex items-center \${styles.root} \${local.${vname}}\`,
   {
     variants: {
       variant: {
@@ -100,7 +112,6 @@ export { ${name.replace(/-(\w)/g, (_, c) => c.toUpperCase())}Variants }
 `,
 )
 
-const vname = name.replace(/-(\w)/g, (_, c) => c.toUpperCase())
 write(
   path.join(ui, 'base.tsx'),
   `import * as React from "react";
