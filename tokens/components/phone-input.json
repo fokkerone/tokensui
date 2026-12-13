@@ -1,0 +1,36 @@
+{
+  "phone-input": {
+    "default-combobox-trigger-border": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "default-combobox-trigger-ring": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 50%, transparent)"
+    },
+    "button-bg-hover": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "button-bg-selected": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "combobox-content-input-group-bg": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "combobox-input-border": {
+      "$type": "color",
+      "$value": "var(--input)"
+    },
+    "combobox-input-border-focus": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "country-select-span-fg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--foreground) 50%, transparent)"
+    }
+  }
+}

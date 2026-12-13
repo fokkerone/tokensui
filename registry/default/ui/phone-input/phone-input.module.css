@@ -1,0 +1,39 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* phone-input: styles driven by --c-phone-input-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .phoneInputDefault [data-slot="combobox-trigger"] {
+    border-color: var(--c-phone-input-default-combobox-trigger-border);
+    --tw-ring-color: var(--c-phone-input-default-combobox-trigger-ring);
+  }
+
+  @media (hover: hover) {
+    .button.button:hover {
+      background-color: var(--c-phone-input-button-bg-hover);
+    }
+  }
+
+  .button.button[data-pressed] {
+    background-color: var(--c-phone-input-button-bg-selected);
+  }
+
+  :is(.comboboxContent.comboboxContent > *)[data-slot="input-group"] {
+    background-color: var(--c-phone-input-combobox-content-input-group-bg);
+  }
+
+  .comboboxInput.comboboxInput {
+    border-color: var(--c-phone-input-combobox-input-border);
+  }
+
+  .comboboxInput.comboboxInput:focus-visible {
+    border-color: var(--c-phone-input-combobox-input-border-focus);
+  }
+
+  .countrySelectSpan {
+    color: var(--c-phone-input-country-select-span-fg);
+  }
+}
+/* tokens-to-module: end */
