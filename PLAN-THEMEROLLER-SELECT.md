@@ -86,6 +86,9 @@ Menüs, Auswahllisten und Tooltips werden außerhalb der Vorschau ins Dokument g
 - Schritte 1–6 zuerst. Kontext-Tokens (Phase 5) **direkt danach**, am Beispiel `input-group` und `button`; bis dahin zeigt „X in Y“ einen Hinweis.
 - Vorbild bleibt DevTools / React DevTools / Figma; der Plan passt so.
 
+- Werkzeuge sitzen mittig in einer eigenen Kopfleiste über dem Canvas (statt schwebend).
+- Token-Graph: Umschalter **Used / All**. „Used“ (Standard) zeigt nur die Tokens, die das gewählte Element (ohne Auswahl: die ganze Vorschau) verbraucht, samt Quellen. „All“ zeigt alles, verwendete Tokens pulsieren in der Werkzeugfarbe, ihre Verbindungen laufen animiert; bei reduzierter Bewegung statisch. Ermittelt aus den geladenen CSS-Regeln (`usage.ts`), Zustände wie `:hover` zählen mit.
+
 ## Nebenbei gefunden
 
 - `alert-action` ist `absolute top-2 right-2`, der Alert selbst hat kein `relative`. Der Knopf landet am nächsten positionierten Vorfahren (im Themeroller: Canvas-Rand oben rechts). Besteht schon auf `main`. ✅ Behoben: Alert-Wurzel hat jetzt `relative` (Knopf sitzt oben rechts im Alert).

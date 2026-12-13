@@ -23,6 +23,7 @@ import { overrideOf, setEffective, useRoller } from '@/lib/themeroller/store'
 import type { CatalogIndex, CatalogToken, TokenScope } from './catalog'
 import { family, scopeOf } from './catalog'
 import { PICK, useUsage } from './select-tool'
+import styles from './token-graph.module.css'
 import { EditorWindow, editorWindow, useIsEditorOpen } from './editor-window'
 import { Picker } from './picker'
 
@@ -50,15 +51,15 @@ interface TokenNodeData extends Record<string, unknown> {
   fallback: string
   own: boolean
   removable: boolean
-  /** Whether the selected element (or the preview) consumes this token; undefined when not measured */
-  usage?: 'used' | 'unused'
+  /** The selected element (or the preview) consumes this token; marked in the overview only */
+  used: boolean
   scope: TokenScope
   onChange: (cssVar: string, value: string | undefined) => void
   onRemove: (cssVar: string) => void
 }
 
 const TokenNode = memo(function TokenNode({ data, selected }: NodeProps<Node<TokenNodeData>>) {
-  const { token, override, fallback, own, removable, usage, scope, onChange, onRemove } = data
+  const { token, override, fallback, own, removable, used, scope, onChange, onRemove } = data
   const id = `graph-${token.cssVar}`
   const open = useIsEditorOpen(id)
   const isColor = token.type === 'color'
@@ -71,10 +72,10 @@ const TokenNode = memo(function TokenNode({ data, selected }: NodeProps<Node<Tok
         'rounded-md border bg-card px-2.5 py-2 text-[10px] text-card-foreground shadow-sm',
         tier.border,
         own ? 'ring-1 ring-emerald-400/30' : 'opacity-95',
-        usage === 'unused' && 'opacity-40 transition-opacity hover:opacity-100 focus-within:opacity-100',
+        used && !selected && styles.used,
         selected && 'ring-2 ring-primary',
       )}
-      style={{ width: NODE_W, ...(usage === 'used' && !selected ? { boxShadow: `0 0 0 2px ${PICK}` } : {}) }}
+      style={{ width: NODE_W, '--pick': PICK } as React.CSSProperties}
     >
       {token.set !== 'base' && (
         <Handle type="target" position={Position.Left} className="!size-2.5 !border-border !bg-muted-foreground" />
@@ -188,6 +189,9 @@ export function TokenGraph({ index, name, mode }: { index: CatalogIndex; name: s
   const [activeTypes, setActiveTypes] = useState<Set<string>>(() => new Set(['color']))
   const [fam, setFam] = useState('')
   const usage = useUsage(name)
+  // `used`: only what the selection (or preview) consumes; `all`: every token, the used ones animated
+  const [view, setView] = useState<'used' | 'all'>('used')
+  const usedOnly = view === 'used' && !!usage
   const [extra, setExtra] = useState<string[]>([])
 
   useEffect(() => {
@@ -196,15 +200,6 @@ export function TokenGraph({ index, name, mode }: { index: CatalogIndex; name: s
     setExtra([])
   }, [name, types])
 
-  // A canvas selection shows the token types it uses, across all families
-  const scope = usage?.scope
-  useEffect(() => {
-    if (!scope || scope === 'preview' || !usage) return
-    const used = new Set(own.filter((t) => usage.used.has(t.cssVar)).map((t) => t.type))
-    if (used.size) setActiveTypes(used)
-    setFam('')
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scope, own])
 
   const valueOf = useCallback(
     (t: CatalogToken) => {
@@ -217,7 +212,8 @@ export function TokenGraph({ index, name, mode }: { index: CatalogIndex; name: s
     const set = new Map<string, CatalogToken>()
     const ownIds = new Set<string>()
     for (const t of own) {
-      if (!activeTypes.has(t.type) || (fam && family(t) !== fam)) continue
+      if (fam && family(t) !== fam) continue
+      if (usedOnly ? !usage.used.has(t.cssVar) : !activeTypes.has(t.type)) continue
       set.set(t.cssVar, t)
       ownIds.add(t.cssVar)
     }
@@ -252,7 +248,7 @@ export function TokenGraph({ index, name, mode }: { index: CatalogIndex; name: s
     }
     // Used tokens plus everything they reference
     let lit: Set<string> | null = null
-    if (usage) {
+    if (usage && !usedOnly) {
       const hit = new Set<string>()
       const queue = [...usage.used].filter((id) => set.has(id))
       while (queue.length) {
@@ -264,12 +260,11 @@ export function TokenGraph({ index, name, mode }: { index: CatalogIndex; name: s
       }
       lit = hit
       for (const e of edges) {
-        if (!hit.has(e.source) || !hit.has(e.target)) e.style = { ...e.style, opacity: 0.25 }
-        else e.style = { ...e.style, stroke: PICK }
+        if (hit.has(e.source) && hit.has(e.target)) Object.assign(e, { animated: true, style: { ...e.style, stroke: PICK } })
       }
     }
     return { tokenSet: set, edges, ownIds, lit }
-  }, [own, activeTypes, fam, extra, index, valueOf, roller, mode, usage])
+  }, [own, activeTypes, fam, extra, index, valueOf, roller, mode, usage, usedOnly])
 
   const onChange = useCallback(
     (cssVar: string, v: string | undefined) => setEffective(cssVar, mode, v),
@@ -297,7 +292,7 @@ export function TokenGraph({ index, name, mode }: { index: CatalogIndex; name: s
             fallback: mode === 'dark' ? (t.darkValue ?? t.value) : t.value,
             own: ownIds.has(t.cssVar),
             removable: extra.includes(t.cssVar),
-            usage: lit ? (lit.has(t.cssVar) ? 'used' : 'unused') : undefined,
+            used: !!lit?.has(t.cssVar),
             scope: scopeOf(index, t.cssVar),
             onChange,
             onRemove,
@@ -394,7 +389,26 @@ export function TokenGraph({ index, name, mode }: { index: CatalogIndex; name: s
       <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-border px-3 py-1.5 text-[11px]">
         <span className="font-semibold uppercase tracking-wide text-muted-foreground">Token graph</span>
         <span className="text-muted-foreground">{name}</span>
-        <div className="ml-2 flex items-center gap-1">
+        {usage && (
+          <div role="radiogroup" aria-label="Graph view" className="ml-2 inline-flex rounded-md bg-muted p-0.5">
+            {(['used', 'all'] as const).map((v) => (
+              <button
+                key={v}
+                type="button"
+                role="radio"
+                aria-checked={view === v}
+                onClick={() => setView(v)}
+                className={cn(
+                  'h-5 cursor-pointer rounded px-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  view === v ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground',
+                )}
+              >
+                {v === 'used' ? 'Used' : 'All'}
+              </button>
+            ))}
+          </div>
+        )}
+        <div className={cn('ml-2 flex items-center gap-1', usedOnly && 'hidden')}>
           {types.map((t) => (
             <button
               key={t}
