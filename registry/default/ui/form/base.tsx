@@ -13,6 +13,8 @@ import {
   type FieldPath,
   type FieldValues,
 } from "react-hook-form";
+import tokenStyles from "./tokens.module.css";
+import local from "./form.module.css";
 
 const Form = FormProvider;
 
@@ -96,7 +98,7 @@ function FormLabel({
       data-slot="form-label"
       data-error={!!error}
       className={cn(
-        "data-[error=true]:text-destructive peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
+        `peer-disabled:cursor-not-allowed peer-disabled:opacity-50 ${tokenStyles.root} ${local.label}`,
         className,
       )}
       htmlFor={formItemId}
@@ -133,7 +135,7 @@ function FormDescription({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="form-description"
       id={formDescriptionId}
-      className={cn("text-muted-foreground text-sm", className)}
+      className={cn(`text-sm ${tokenStyles.root} ${local.description}`, className)}
       {...props}
     />
   );
@@ -151,7 +153,7 @@ function FormMessage({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="form-message"
       id={formMessageId}
-      className={cn("text-destructive text-sm", className)}
+      className={cn(`text-sm ${tokenStyles.root} ${local.message}`, className)}
       {...props}
     >
       {body}

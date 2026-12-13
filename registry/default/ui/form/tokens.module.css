@@ -1,0 +1,17 @@
+/* form tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/form.json
+   Run: npm run tokens:build */
+
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+@layer component-tokens {
+  .root {
+    --c-form-field-label-fg-invalid: var(--form-field-label-fg-invalid, var(--destructive));
+    --c-form-field-description-fg: var(--form-field-description-fg, var(--muted-foreground));
+    --c-form-field-message-fg: var(--form-field-message-fg, var(--destructive));
+    --c-form-label-fg-invalid: var(--form-label-fg-invalid, var(--destructive));
+    --c-form-description-fg: var(--form-description-fg, var(--muted-foreground));
+    --c-form-message-fg: var(--form-message-fg, var(--destructive));
+  }
+}
