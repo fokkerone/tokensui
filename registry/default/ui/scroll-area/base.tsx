@@ -2,6 +2,8 @@ import * as React from 'react';
 import { ScrollArea as ScrollAreaPrimitive } from '@base-ui/react';
 import { cn } from '@/lib/utils';
 import { scrollAreaScrollbarVariants, scrollAreaThumbVariants } from './variants';
+import tokenStyles from './tokens.module.css';
+import local from './scroll-area.module.css';
 
 function ScrollArea({
   className,
@@ -19,7 +21,7 @@ function ScrollArea({
         ref={viewportRef}
         data-slot="scroll-area-viewport"
         className={cn(
-          'focus-visible:ring-ring/50 size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:outline-1',
+          `size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:outline-1 ${tokenStyles.root} ${local.viewport}`,
           viewportClassName,
         )}
       >

@@ -7,5 +7,9 @@
     --c-scroll-area-size: var(--scroll-area-size, var(--components-gap-md));
     --c-scroll-area-padding: var(--scroll-area-padding, 1px);
     --c-scroll-area-thumb-radius: var(--scroll-area-thumb-radius, var(--components-radius-full));
+    --c-scroll-area-viewport-ring-focus: var(--scroll-area-viewport-ring-focus, color-mix(in oklab, var(--ring) 50%, transparent));
+    --c-scroll-area-scrollbar-orientation-vertical-border: var(--scroll-area-scrollbar-orientation-vertical-border, transparent);
+    --c-scroll-area-scrollbar-orientation-horizontal-border: var(--scroll-area-scrollbar-orientation-horizontal-border, transparent);
+    --c-scroll-area-thumb-bg: var(--scroll-area-thumb-bg, var(--border));
   }
 }

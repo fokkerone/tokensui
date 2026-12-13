@@ -1,6 +1,8 @@
 {
   "scroll-area": {
-    "$parts": ["thumb"],
+    "$parts": [
+      "thumb"
+    ],
     "size": {
       "$type": "dimension",
       "$value": "var(--components-gap-md)",
@@ -15,6 +17,22 @@
       "$type": "dimension",
       "$value": "var(--components-radius-full)",
       "$description": "Thumb corner radius (rounded-full)"
+    },
+    "viewport-ring-focus": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--ring) 50%, transparent)"
+    },
+    "scrollbar-orientation-vertical-border": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "scrollbar-orientation-horizontal-border": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "thumb-bg": {
+      "$type": "color",
+      "$value": "var(--border)"
     }
   }
 }
