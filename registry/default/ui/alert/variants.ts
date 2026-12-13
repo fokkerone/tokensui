@@ -2,7 +2,7 @@ import { cva } from "class-variance-authority";
 import styles from "./tokens.module.css";
 
 const alertVariants = cva(
-  `flex items-stretch w-full group-[.toaster]:w-(--width) ${styles.root}`,
+  `relative flex items-stretch w-full group-[.toaster]:w-(--width) ${styles.root}`,
   {
     variants: {
       variant: {

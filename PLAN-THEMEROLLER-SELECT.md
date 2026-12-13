@@ -88,4 +88,4 @@ Menüs, Auswahllisten und Tooltips werden außerhalb der Vorschau ins Dokument g
 
 ## Nebenbei gefunden
 
-- `alert-action` ist `absolute top-2 right-2`, der Alert selbst hat kein `relative`. Der Knopf landet am nächsten positionierten Vorfahren (im Themeroller: Canvas-Rand oben rechts). Besteht schon auf `main`. Noch nicht behoben, weil sichtbare Änderung.
+- `alert-action` ist `absolute top-2 right-2`, der Alert selbst hat kein `relative`. Der Knopf landet am nächsten positionierten Vorfahren (im Themeroller: Canvas-Rand oben rechts). Besteht schon auf `main`. ✅ Behoben: Alert-Wurzel hat jetzt `relative` (Knopf sitzt oben rechts im Alert).
