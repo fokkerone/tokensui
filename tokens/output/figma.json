@@ -2345,6 +2345,26 @@
       "$value": "var(--components-radius-md)",
       "$description": "Outline/solid item border radius"
     },
+    "accordion-item-default-border": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "accordion-item-outline-border": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "accordion-item-solid-bg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--accent) 70%, transparent)"
+    },
+    "accordion-trigger-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "accordion-content-fg": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
     "alert-dialog-px": {
       "$type": "dimension",
       "$value": "var(--components-px-md)",
@@ -3606,6 +3626,10 @@
         }
       }
     },
+    "hover-card-popup-ring": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--foreground) 10%, transparent)"
+    },
     "input-group-height": {
       "$type": "dimension",
       "$value": "calc(var(--spacing) * 8)",
@@ -3759,6 +3783,10 @@
       "$type": "dimension",
       "$value": "var(--components-text-md)",
       "$description": "text-sm — label font size"
+    },
+    "label-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
     },
     "menu-content-min-width": {
       "$type": "dimension",
@@ -3990,6 +4018,14 @@
       "$value": "var(--components-radius-md)",
       "$description": "rounded-md — track corners"
     },
+    "meter-track-bg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--primary) 20%, transparent)"
+    },
+    "meter-indicator-bg": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
     "navbar-width": {
       "$type": "dimension",
       "$value": "calc(var(--spacing) * 16)",
@@ -4019,6 +4055,22 @@
       "$type": "dimension",
       "$value": "calc(var(--spacing) * 4)",
       "$description": "Gap between main items (Base UI)"
+    },
+    "navbar-bg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--black) 40%, transparent)"
+    },
+    "navbar-app-logo-inner-fg": {
+      "$type": "color",
+      "$value": "var(--primary-foreground)"
+    },
+    "navbar-item-active-base-bg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--neutral-600) 30%, transparent)"
+    },
+    "navbar-item-active-base-fg": {
+      "$type": "color",
+      "$value": "var(--primary)"
     },
     "navigation-menu-trigger-height": {
       "$type": "dimension",
@@ -4228,6 +4280,22 @@
       "$value": "var(--components-radius-full)",
       "$description": "Thumb corner radius (rounded-full)"
     },
+    "scroll-area-viewport-ring-focus": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--ring) 50%, transparent)"
+    },
+    "scroll-area-scrollbar-orientation-vertical-border": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "scroll-area-scrollbar-orientation-horizontal-border": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "scroll-area-thumb-bg": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
     "select-height-sm": {
       "$type": "dimension",
       "$value": "var(--components-height-sm)",
@@ -4293,6 +4361,38 @@
       "$value": "0.5rem",
       "$description": "8px — hatched separator"
     },
+    "separator-color-default-bg": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "separator-color-muted-bg": {
+      "$type": "color",
+      "$value": "var(--muted)"
+    },
+    "separator-color-primary-bg": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "separator-color-secondary-bg": {
+      "$type": "color",
+      "$value": "var(--secondary)"
+    },
+    "separator-color-success-bg": {
+      "$type": "color",
+      "$value": "var(--success)"
+    },
+    "separator-color-warning-bg": {
+      "$type": "color",
+      "$value": "var(--warning)"
+    },
+    "separator-color-info-bg": {
+      "$type": "color",
+      "$value": "var(--info)"
+    },
+    "separator-color-destructive-bg": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
     "sheet-max-width": {
       "$type": "dimension",
       "$value": "24rem",
@@ -4312,6 +4412,10 @@
       "$type": "dimension",
       "$value": "var(--components-radius-sm)",
       "$description": "Skeleton block corner radius"
+    },
+    "skeleton-bg": {
+      "$type": "color",
+      "$value": "var(--muted)"
     },
     "slider-track-height": {
       "$type": "dimension",
@@ -4678,6 +4782,62 @@
       "$value": "calc(var(--spacing) * 3.5)",
       "$description": "Close icon size"
     },
+    "toast-type-type-loading-bg": {
+      "$type": "color",
+      "$value": "var(--popover)"
+    },
+    "toast-type-type-loading-fg": {
+      "$type": "color",
+      "$value": "var(--popover-foreground)"
+    },
+    "toast-type-type-loading-border": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "toast-type-type-default-bg": {
+      "$type": "color",
+      "$value": "var(--popover)"
+    },
+    "toast-type-type-default-fg": {
+      "$type": "color",
+      "$value": "var(--popover-foreground)"
+    },
+    "toast-type-type-default-border": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "toast-type-type-error-bg": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "toast-type-type-error-fg": {
+      "$type": "color",
+      "$value": "var(--destructive-foreground)"
+    },
+    "toast-type-type-success-bg": {
+      "$type": "color",
+      "$value": "var(--color-success,var(--color-green-500))"
+    },
+    "toast-type-type-success-fg": {
+      "$type": "color",
+      "$value": "var(--color-success-foreground,var(--color-white))"
+    },
+    "toast-type-type-info-bg": {
+      "$type": "color",
+      "$value": "var(--color-info,var(--color-violet-600))"
+    },
+    "toast-type-type-info-fg": {
+      "$type": "color",
+      "$value": "var(--color-info-foreground,var(--color-white))"
+    },
+    "toast-type-type-warning-bg": {
+      "$type": "color",
+      "$value": "var(--color-warning,var(--color-yellow-500))"
+    },
+    "toast-type-type-warning-fg": {
+      "$type": "color",
+      "$value": "var(--color-warning-foreground,var(--color-white))"
+    },
     "toggle-group-gap": {
       "$type": "dimension",
       "$value": "var(--components-gap-xs)",
@@ -4781,6 +4941,50 @@
       "$type": "dimension",
       "$value": "1px",
       "$description": "Border width of the outline variant"
+    },
+    "toggle-ring-offset": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "toggle-bg-hover": {
+      "$type": "color",
+      "$value": "var(--muted)"
+    },
+    "toggle-fg-hover": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "toggle-ring-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
+    },
+    "toggle-bg-selected": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "toggle-fg-selected": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "toggle-default-bg": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "toggle-outline-border": {
+      "$type": "color",
+      "$value": "var(--input)"
+    },
+    "toggle-outline-bg": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "toggle-outline-bg-hover": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "toggle-outline-fg-hover": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
     },
     "tooltip-px": {
       "$type": "dimension",
