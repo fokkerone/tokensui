@@ -1,0 +1,25 @@
+{
+  "preview-card": {
+    "popup-bg": {
+      "$type": "color",
+      "$value": "var(--popover)"
+    },
+    "popup-fg": {
+      "$type": "color",
+      "$value": "var(--popover-foreground)"
+    },
+    "popup-ring": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "arrow-path-bg": {
+      "$type": "color",
+      "$value": "var(--popover)"
+    },
+    "arrow-path-border": {
+      "$type": "color",
+      "$value": "var(--border)",
+      "$description": "Outline path of the arrow"
+    }
+  }
+}
