@@ -24,5 +24,16 @@
     --c-toggle-icon-size-lg: var(--toggle-icon-size-lg, calc(var(--spacing) * 4));
     --c-toggle-radius: var(--toggle-radius, var(--components-radius-md));
     --c-toggle-border-width: var(--toggle-border-width, 1px);
+    --c-toggle-ring-offset: var(--toggle-ring-offset, var(--background));
+    --c-toggle-bg-hover: var(--toggle-bg-hover, var(--muted));
+    --c-toggle-fg-hover: var(--toggle-fg-hover, var(--muted-foreground));
+    --c-toggle-ring-focus: var(--toggle-ring-focus, var(--ring));
+    --c-toggle-bg-selected: var(--toggle-bg-selected, var(--accent));
+    --c-toggle-fg-selected: var(--toggle-fg-selected, var(--accent-foreground));
+    --c-toggle-default-bg: var(--toggle-default-bg, transparent);
+    --c-toggle-outline-border: var(--toggle-outline-border, var(--input));
+    --c-toggle-outline-bg: var(--toggle-outline-bg, transparent);
+    --c-toggle-outline-bg-hover: var(--toggle-outline-bg-hover, var(--accent));
+    --c-toggle-outline-fg-hover: var(--toggle-outline-fg-hover, var(--accent-foreground));
   }
 }

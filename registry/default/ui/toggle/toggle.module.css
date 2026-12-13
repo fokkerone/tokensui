@@ -1,0 +1,85 @@
+/* toggle: styles driven by --c-toggle-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .toggle {
+    border-radius: var(--c-toggle-radius);
+    --tw-ring-offset-color: var(--c-toggle-ring-offset);
+  }
+
+  @media (hover: hover) {
+    .toggle:hover {
+      background-color: var(--c-toggle-bg-hover);
+      color: var(--c-toggle-fg-hover);
+    }
+  }
+
+  .toggle:focus-visible {
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-color: var(--c-toggle-ring-focus);
+  }
+
+  .toggle[data-pressed], .toggle[data-state="on"] {
+    background-color: var(--c-toggle-bg-selected);
+    color: var(--c-toggle-fg-selected);
+  }
+
+  .toggleDefault {
+    background-color: var(--c-toggle-default-bg);
+  }
+
+  .toggleOutline {
+    border-style: var(--tw-border-style);
+    border-width: var(--c-toggle-border-width);
+    border-color: var(--c-toggle-outline-border);
+    background-color: var(--c-toggle-outline-bg);
+  }
+
+  @media (hover: hover) {
+    .toggleOutline:hover {
+      background-color: var(--c-toggle-outline-bg-hover);
+      color: var(--c-toggle-outline-fg-hover);
+    }
+  }
+
+  .toggleSizeSm {
+    height: var(--c-toggle-height-sm);
+    min-width: var(--c-toggle-min-width-sm);
+    gap: var(--c-toggle-gap-sm);
+    padding-inline: var(--c-toggle-px-sm);
+    font-size: var(--c-toggle-text-sm);
+  }
+
+  .toggleSizeSm svg {
+    width: var(--c-toggle-icon-size-sm);
+    height: var(--c-toggle-icon-size-sm);
+  }
+
+  .toggleSizeMd {
+    height: var(--c-toggle-height-md);
+    min-width: var(--c-toggle-min-width-md);
+    gap: var(--c-toggle-gap-md);
+    padding-inline: var(--c-toggle-px-md);
+    font-size: var(--c-toggle-text-md);
+  }
+
+  .toggleSizeMd svg {
+    width: var(--c-toggle-icon-size-md);
+    height: var(--c-toggle-icon-size-md);
+  }
+
+  .toggleSizeLg {
+    height: var(--c-toggle-height-lg);
+    min-width: var(--c-toggle-min-width-lg);
+    gap: var(--c-toggle-gap-lg);
+    padding-inline: var(--c-toggle-px-lg);
+    font-size: var(--c-toggle-text-lg);
+  }
+
+  .toggleSizeLg svg {
+    width: var(--c-toggle-icon-size-lg);
+    height: var(--c-toggle-icon-size-lg);
+  }
+}
+/* tokens-to-module: end */
