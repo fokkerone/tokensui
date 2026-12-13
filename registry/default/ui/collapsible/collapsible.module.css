@@ -1,0 +1,10 @@
+/* collapsible: styles driven by --c-collapsible-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .panel {
+    margin-top: var(--c-collapsible-gap);
+    border-radius: var(--c-collapsible-radius);
+  }
+}
+/* tokens-to-module: end */

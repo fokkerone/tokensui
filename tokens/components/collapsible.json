@@ -1,6 +1,14 @@
 {
   "collapsible": {
-    "radius": { "$type": "dimension", "$value": "0px", "$description": "Panel corner radius — headless by default" },
-    "gap":    { "$type": "dimension", "$value": "0px", "$description": "Space between trigger and panel — headless by default" }
+    "radius": {
+      "$type": "dimension",
+      "$value": "0px",
+      "$description": "Panel corner radius — headless by default"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "0px",
+      "$description": "Space between trigger and panel — headless by default"
+    }
   }
 }

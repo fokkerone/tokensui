@@ -1,5 +1,6 @@
 import { cva } from 'class-variance-authority'
 import styles from './tokens.module.css'
+import local from './collapsible.module.css'
 
 /**
  * Collapsible variants — shared between the Base UI (`base.tsx`) and Radix
@@ -16,7 +17,7 @@ const collapsibleTriggerVariants = cva('')
 
 // Base UI panel: animates the CSS `height` var the library sets on the element.
 const collapsiblePanelVariants = cva(
-  `${styles.root} mt-(--c-collapsible-gap) rounded-(--c-collapsible-radius) overflow-hidden h-[var(--collapsible-panel-height)] transition-all ease-out data-[ending-style]:h-0 data-[starting-style]:h-0`,
+  `${styles.root} overflow-hidden h-[var(--collapsible-panel-height)] transition-all ease-out data-[ending-style]:h-0 data-[starting-style]:h-0 ${local.panel}`,
 )
 
 export { collapsibleTriggerVariants, collapsiblePanelVariants }
