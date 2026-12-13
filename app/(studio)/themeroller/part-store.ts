@@ -21,7 +21,8 @@ const subscribe = (cb: () => void) => {
 const emit = () => listeners.forEach((l) => l())
 
 export function setPart(name: string | null, part: string | null) {
-  state = { name, part, selection: null }
+  // Choosing a part chip keeps a canvas selection of the same component
+  state = { name, part, selection: state.selection?.component === name ? state.selection : null }
   emit()
 }
 

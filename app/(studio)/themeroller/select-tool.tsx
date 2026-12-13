@@ -1,10 +1,14 @@
 'use client'
 
-import { useEffect, useLayoutEffect, useState, type RefObject } from 'react'
-import { HandIcon, MousePointer2Icon } from 'lucide-react'
+import { useContext, useEffect, useLayoutEffect, useMemo, useState, type RefObject } from 'react'
+import { ChevronRightIcon, HandIcon, MousePointer2Icon } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { setTool, useTool, type Tool } from './part-store'
-import { describe, type Selection } from './selection'
+import { PREVIEWS } from '@/lib/themeroller/previews.generated'
+import { selectComponent, useRoller } from '@/lib/themeroller/store'
+import type { CatalogIndex } from './catalog'
+import { CatalogContext } from './link-picker'
+import { partForSlot, setSelection, setTool, useSelection, useTool, type Tool } from './part-store'
+import { describe, resolvePath, slotChain, slotChildren, type Selection } from './selection'
 
 /** Preview roots carry `data-roller-preview="<component>"` (see PreviewFrame) */
 export const PREVIEW_ATTR = 'data-roller-preview'
@@ -76,6 +80,62 @@ export function hitTest(target: EventTarget | null, names: readonly string[]): H
   return sel && el ? { el, sel } : null
 }
 
+/** Component names a `data-slot` can belong to: everything with tokens or a preview */
+export function useSlotNames() {
+  const index = useContext(CatalogContext)
+  return useMemo(() => [...new Set([...(index?.componentNames ?? []), ...Object.keys(PREVIEWS)])], [index])
+}
+
+const previewRoot = (frame: string) => document.querySelector(`[${PREVIEW_ATTR}="${CSS.escape(frame)}"]`)
+
+/** Select `el` inside a preview: store the selection, focus its component and token part */
+export function pick(el: Element, names: readonly string[], index: CatalogIndex | null) {
+  const root = el.closest(`[${PREVIEW_ATTR}]`)
+  const frame = root?.getAttribute(PREVIEW_ATTR)
+  if (!root || !frame) return
+  const sel = describe(el, root, frame, names)
+  if (!sel) return
+  const tokens = index?.components.get(sel.component) ?? []
+  let part: string | null = null
+  for (const node of slotChain(el, root).reverse()) {
+    const slot = node.getAttribute('data-slot') ?? ''
+    if (describe(node, root, frame, names)?.component !== sel.component) break
+    part = partForSlot(sel.component, slot, tokens)
+    if (part) break
+  }
+  selectComponent(sel.component)
+  setSelection(sel, part)
+}
+
+/** Element of the current selection, re-found after re-renders */
+function useSelectedElement() {
+  const sel = useSelection()
+  const [el, setEl] = useState<Element | null>(null)
+  useEffect(() => {
+    const root = sel && previewRoot(sel.frame)
+    if (!sel || !root) return setEl(null)
+    const find = () => setEl(resolvePath(root, sel.path))
+    find()
+    const mo = new MutationObserver(find)
+    mo.observe(root, { childList: true, subtree: true })
+    return () => mo.disconnect()
+  }, [sel])
+  return el
+}
+
+/** Neighbour for keyboard navigation: parent, first child or sibling among `data-slot` elements */
+function step(el: Element, key: string): Element | null {
+  const root = el.closest(`[${PREVIEW_ATTR}]`)
+  if (!root) return null
+  const chain = slotChain(el, root)
+  const parent = chain.at(-2) ?? root
+  if (key === 'ArrowUp') return chain.at(-2) ?? null
+  if (key === 'ArrowDown') return slotChildren(el, root)[0] ?? null
+  const sibs = slotChildren(parent, root)
+  const i = sibs.indexOf(el)
+  return sibs[key === 'ArrowLeft' ? i - 1 : i + 1] ?? null
+}
+
 export function selectionLabel(sel: Selection) {
   return sel.context ? `${sel.slot} · in ${sel.context}` : sel.slot
 }
@@ -130,11 +190,22 @@ function Outline({ rect, label, variant }: { rect: DOMRect; label: string; varia
   )
 }
 
-/** Hover outline over the canvas while the select tool is active */
-export function SelectionOverlay({ box, names }: { box: RefObject<HTMLElement | null>; names: readonly string[] }) {
+/** Hover and selection outlines over the canvas; in select mode, clicks pick instead of operating the preview */
+export function SelectionOverlay({ box }: { box: RefObject<HTMLElement | null> }) {
+  const names = useSlotNames()
   const tool = useTool()
+  const index = useContext(CatalogContext)
+  const sel = useSelection()
+  const selected = useSelectedElement()
   const [hover, setHover] = useState<Hit | null>(null)
-  const hoverRect = useRect(hover?.el ?? null, box)
+  const hoverRect = useRect(tool === 'select' ? (hover?.el ?? null) : null, box)
+  const selectedRect = useRect(selected, box)
+  const focused = useRoller().workspace.selected
+
+  // Choosing another component elsewhere (layers, picker) drops the canvas selection
+  useEffect(() => {
+    if (sel && focused !== sel.component) setSelection(null, null)
+  }, [focused, sel])
 
   useEffect(() => {
     const host = box.current
@@ -144,14 +215,83 @@ export function SelectionOverlay({ box, names }: { box: RefObject<HTMLElement | 
       setHover((prev) => (prev?.el === hit?.el ? prev : hit))
     }
     const leave = () => setHover(null)
+    // Swallow everything the preview would react to; pick on click
+    const block = (e: Event) => {
+      if (!(e.target instanceof Element) || !e.target.closest(`[${PREVIEW_ATTR}]`)) return
+      e.preventDefault()
+      e.stopPropagation()
+      if (e.type !== 'click') return
+      const hit = hitTest(e.target, names)
+      if (!hit) return
+      const target = (e as MouseEvent).altKey ? (step(hit.el, 'ArrowUp') ?? hit.el) : hit.el
+      pick(target, names, index)
+    }
+    const kinds = ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click', 'dblclick', 'contextmenu'] as const
     host.addEventListener('pointermove', move)
     host.addEventListener('pointerleave', leave)
+    kinds.forEach((k) => host.addEventListener(k, block, true))
     return () => {
       host.removeEventListener('pointermove', move)
       host.removeEventListener('pointerleave', leave)
+      kinds.forEach((k) => host.removeEventListener(k, block, true))
     }
-  }, [box, names, tool])
+  }, [box, names, tool, index])
 
-  if (tool !== 'select' || !hover || !hoverRect) return null
-  return <Outline rect={hoverRect} label={selectionLabel(hover.sel)} variant="hover" />
+  useEffect(() => {
+    if (tool !== 'select' || !selected) return
+    const onKey = (e: KeyboardEvent) => {
+      if (!e.key.startsWith('Arrow') || e.metaKey || e.ctrlKey || e.altKey || typing(e.target)) return
+      const next = step(selected, e.key)
+      e.preventDefault()
+      if (next) pick(next, names, index)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [tool, selected, names, index])
+
+  return (
+    <>
+      {sel && selectedRect && <Outline rect={selectedRect} label={selectionLabel(sel)} variant="selected" />}
+      {tool === 'select' && hover && hoverRect && hover.el !== selected && (
+        <Outline rect={hoverRect} label={selectionLabel(hover.sel)} variant="hover" />
+      )}
+    </>
+  )
+}
+
+/** Clickable path from the preview root to the selected element, shown above the inspector */
+export function SelectionPath() {
+  const names = useSlotNames()
+  const sel = useSelection()
+  const index = useContext(CatalogContext)
+  const el = useSelectedElement()
+  if (!sel) return null
+  const root = previewRoot(sel.frame)
+  const chain = el && root ? slotChain(el, root) : []
+  return (
+    <nav aria-label="Selected element" className="px-3 pt-2">
+      <ol className="flex flex-wrap items-center gap-0.5 font-mono text-[11px] text-muted-foreground">
+        {chain.map((node, i) => {
+          const slot = node.getAttribute('data-slot')
+          const last = i === chain.length - 1
+          return (
+            <li key={i} className="flex items-center gap-0.5">
+              {i > 0 && <ChevronRightIcon className="size-3 opacity-60" aria-hidden />}
+              <button
+                type="button"
+                aria-current={last ? 'true' : undefined}
+                onClick={() => pick(node, names, index)}
+                className={cn(
+                  'cursor-pointer rounded px-1 py-0.5 hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  last && 'bg-muted font-medium text-foreground',
+                )}
+              >
+                {slot}
+              </button>
+            </li>
+          )
+        })}
+      </ol>
+    </nav>
+  )
 }

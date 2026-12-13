@@ -72,9 +72,9 @@ Menüs, Auswahllisten und Tooltips werden außerhalb der Vorschau ins Dokument g
 
 ## Schritte (je ein Commit, mit Screenshots zur Abnahme)
 
-1. Slot → Komponente und erweiterter Auswahl-Speicher, ohne sichtbare Änderung. Tests für die Zuordnung.
-2. Modus-Umschalter, Hover-Rahmen mit Schild.
-3. Klick-Auswahl, Auswahl-Rahmen, Pfad über dem Inspector, Tastatur `↑ ↓ ← →`.
+1. ✅ Slot → Komponente und erweiterter Auswahl-Speicher, ohne sichtbare Änderung. Tests für die Zuordnung.
+2. ✅ Modus-Umschalter, Hover-Rahmen mit Schild. Feste Werkzeugfarbe `oklch(0.55 0.19 255)` (Weiß darauf 4,9:1), unabhängig vom bearbeiteten Theme.
+3. ✅ Klick-Auswahl, Auswahl-Rahmen, Pfad über dem Inspector, Tastatur `↑ ↓ ← →`, `Alt`+Klick.
 4. Inspector filtert auf das gewählte Element, inklusive Komponente in Komponente (Abschnitt „überall“).
 5. Ebenenbaum im linken Panel.
 6. Popups.
@@ -85,3 +85,7 @@ Menüs, Auswahllisten und Tooltips werden außerhalb der Vorschau ins Dokument g
 - Werkzeug wird **vor dem Pilot** gebaut, damit es bei der Abnahme der Pilot-Komponenten hilft.
 - Schritte 1–6 zuerst. Kontext-Tokens (Phase 5) **direkt danach**, am Beispiel `input-group` und `button`; bis dahin zeigt „X in Y“ einen Hinweis.
 - Vorbild bleibt DevTools / React DevTools / Figma; der Plan passt so.
+
+## Nebenbei gefunden
+
+- `alert-action` ist `absolute top-2 right-2`, der Alert selbst hat kein `relative`. Der Knopf landet am nächsten positionierten Vorfahren (im Themeroller: Canvas-Rand oben rechts). Besteht schon auf `main`. Noch nicht behoben, weil sichtbare Änderung.

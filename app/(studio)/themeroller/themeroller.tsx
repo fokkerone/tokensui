@@ -48,7 +48,6 @@ export function Themeroller({ catalog }: { catalog: CatalogToken[] }) {
   const column = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLDivElement>(null)
   const tool = useTool()
-  const slotNames = useMemo(() => [...new Set([...index.componentNames, ...Object.keys(PREVIEWS)])], [index])
   const [graphH, setGraphH] = useState(360)
   useEffect(() => {
     const saved = Number(localStorage.getItem('toui:themeroller:graph-h'))
@@ -97,7 +96,7 @@ export function Themeroller({ catalog }: { catalog: CatalogToken[] }) {
           <div className="sticky top-2 z-30 h-0 px-2">
             <ToolSwitch />
           </div>
-          <SelectionOverlay box={canvas} names={slotNames} />
+          <SelectionOverlay box={canvas} />
           <div
             data-theme={CUSTOM_THEME_NAME}
             className={cn('mx-auto my-6 rounded-xl bg-background font-sans text-foreground shadow-xl ring-1 ring-border transition-[width] duration-200')}

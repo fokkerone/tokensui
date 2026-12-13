@@ -18,6 +18,7 @@ import {
 import { family, type CatalogIndex, type CatalogToken } from './catalog'
 import { Picker } from './picker'
 import { setPart, usePart } from './part-store'
+import { SelectionPath } from './select-tool'
 import { TokenField } from './token-field'
 
 type Tab = 'standard' | 'theme' | 'component'
@@ -338,6 +339,7 @@ function ComponentTab({ index, mode, focused }: { index: CatalogIndex; mode: Mod
           </button>
         )}
       </div>
+      <SelectionPath />
       {!name ? (
         <p className="px-3 py-4 text-xs text-muted-foreground">
           Select a component on the canvas or in the layers list to edit all its tokens.
