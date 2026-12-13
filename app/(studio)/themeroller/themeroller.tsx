@@ -11,6 +11,8 @@ import { indexCatalog, type CatalogToken } from './catalog'
 import { Inspector } from './inspector'
 import { LayersPanel } from './layers-panel'
 import { PreviewFrame } from './preview-frame'
+import { useTool } from './part-store'
+import { SelectionOverlay, ToolSwitch } from './select-tool'
 import { CatalogContext } from './link-picker'
 import { TokenGraph } from './token-graph'
 import { Toolbar, type Viewport } from './toolbar'
@@ -44,6 +46,9 @@ export function Themeroller({ catalog }: { catalog: CatalogToken[] }) {
     addComponent(name)
   }, [])
   const column = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLDivElement>(null)
+  const tool = useTool()
+  const slotNames = useMemo(() => [...new Set([...index.componentNames, ...Object.keys(PREVIEWS)])], [index])
   const [graphH, setGraphH] = useState(360)
   useEffect(() => {
     const saved = Number(localStorage.getItem('toui:themeroller:graph-h'))
@@ -78,13 +83,21 @@ export function Themeroller({ catalog }: { catalog: CatalogToken[] }) {
 
       <div ref={column} className="flex min-w-0 flex-1 flex-col">
         <div
-          className="relative min-h-0 min-w-0 flex-1 overflow-auto bg-muted/40"
+          ref={canvas}
+          className={cn(
+            'relative min-h-0 min-w-0 flex-1 overflow-auto bg-muted/40',
+            tool === 'select' && 'cursor-crosshair [&_*]:cursor-crosshair!',
+          )}
           style={{
             backgroundImage: 'radial-gradient(color-mix(in oklab, var(--foreground) 12%, transparent) 1px, transparent 1px)',
             backgroundSize: '16px 16px',
           }}
           onClick={(e) => e.target === e.currentTarget && setTab((t) => t)}
         >
+          <div className="sticky top-2 z-30 h-0 px-2">
+            <ToolSwitch />
+          </div>
+          <SelectionOverlay box={canvas} names={slotNames} />
           <div
             data-theme={CUSTOM_THEME_NAME}
             className={cn('mx-auto my-6 rounded-xl bg-background font-sans text-foreground shadow-xl ring-1 ring-border transition-[width] duration-200')}

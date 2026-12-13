@@ -119,7 +119,7 @@ export function PreviewFrame({ name, selected, solo, hidden }: FrameProps) {
           Part: <span className="font-medium text-foreground">{part}</span>
         </div>
       )}
-      <div className="flex min-h-24 items-center justify-center overflow-x-auto p-5">
+      <div data-roller-preview={name} className="flex min-h-24 items-center justify-center overflow-x-auto p-5">
         {Preview ? (
           <Boundary key={`${name}/${exampleId}`}>
             <Suspense fallback={<span className="text-xs text-muted-foreground">Loading…</span>}>

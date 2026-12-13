@@ -9,7 +9,10 @@ interface PartState {
   selection: Selection | null
 }
 
+export type Tool = 'interact' | 'select'
+
 let state: PartState = { name: null, part: null, selection: null }
+let tool: Tool = 'interact'
 const listeners = new Set<() => void>()
 const subscribe = (cb: () => void) => {
   listeners.add(cb)
@@ -38,6 +41,16 @@ export function usePart(name: string | null | undefined) {
 
 export function useSelection() {
   return useStore().selection
+}
+
+export function setTool(next: Tool) {
+  if (next === tool) return
+  tool = next
+  emit()
+}
+
+export function useTool() {
+  return useSyncExternalStore(subscribe, () => tool, () => tool)
 }
 
 /** Token family of a component that best matches a `data-slot` value, e.g. `card-header` → `header` */
