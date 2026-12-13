@@ -71,7 +71,8 @@ const AvatarFallbackVariants = cva(
   },
 );
 
-const AvatarBadgeVariants = cva(`absolute flex items-center justify-center ${styles.root}`, {
+/* positioned by Float (placement prop in base.tsx); size and shape only */
+const AvatarBadgeVariants = cva(`flex items-center justify-center ${styles.root}`, {
   variants: {
     size: {
       xs: "size-(--c-avatar-badge-size-xs)",
@@ -86,24 +87,9 @@ const AvatarBadgeVariants = cva(`absolute flex items-center justify-center ${sty
       square: "",
       rounded: "",
     },
-
-    position: {
-      bottomRight: "-bottom-0.5 -right-0.5",
-      bottomLeft: "bottom-0 left-0 ",
-      topRight: "top-0 right-1 ",
-      topLeft: "top-0 left-0 ",
-    },
   },
-  compoundVariants: [
-    {
-      shape: "circle",
-      position: "bottomRight",
-      className: "-right-1 bottom-1",
-    },
-  ],
   defaultVariants: {
     size: "md",
-    position: "bottomRight",
   },
 });
 

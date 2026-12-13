@@ -4,6 +4,7 @@ import * as React from "react";
 import { cn } from "@/registry/default/lib/utils";
 import { type VariantProps } from "class-variance-authority";
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar";
+import { Float, type FloatPlacement } from "@/registry/default/ui/float/base";
 import {
   AvatarRootVariants,
   AvatarFallbackVariants,
@@ -64,24 +65,38 @@ function AvatarFallback({ className, size, ...props }: AvatarFallbackProps) {
   );
 }
 
+/** @deprecated names of the old `position` prop → Float placements */
+const LEGACY_POSITION = {
+  bottomRight: "bottom-end",
+  bottomLeft: "bottom-start",
+  topRight: "top-end",
+  topLeft: "top-start",
+} as const satisfies Record<string, FloatPlacement>;
+
 interface AvatarBadgeProps
   extends
-    React.HTMLAttributes<HTMLSpanElement>,
-    VariantProps<typeof AvatarBadgeVariants> {}
+    React.HTMLAttributes<HTMLDivElement>,
+    VariantProps<typeof AvatarBadgeVariants> {
+  /** Corner or edge of the avatar the badge is centred on. Default `bottom-end`. */
+  placement?: FloatPlacement;
+  /** @deprecated use `placement` */
+  position?: keyof typeof LEGACY_POSITION;
+}
+
+/** A Float on the avatar: count, status dot or icon on a corner. */
 function AvatarBadge({
   className,
+  placement,
   position,
   size,
   shape,
   ...props
 }: AvatarBadgeProps) {
   return (
-    <span
+    <Float
       data-slot="avatar-badge"
-      className={cn(
-        AvatarBadgeVariants({ position, size, shape, className }),
-        className,
-      )}
+      placement={placement ?? (position ? LEGACY_POSITION[position] : "bottom-end")}
+      className={cn(AvatarBadgeVariants({ size, shape }), className)}
       {...props}
     />
   );
