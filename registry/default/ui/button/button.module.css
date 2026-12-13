@@ -242,3 +242,35 @@
     height: var(--c-button-icon-size-xl);
   }
 }
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .button:focus-visible {
+    border-color: var(--c-button-border-focus);
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(var(--c-button-ring-width) + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-color: var(--c-button-ring);
+  }
+
+  .button:disabled {
+    opacity: var(--c-button-opacity-disabled);
+  }
+
+  .button[aria-invalid="true"] {
+    border-color: var(--c-button-border-invalid);
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(var(--c-button-ring-width) + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-color: var(--c-button-ring-invalid);
+  }
+
+  .buttonDestructive:focus-visible {
+    border-color: var(--c-button-destructive-border-focus);
+    --tw-ring-color: var(--c-button-destructive-ring);
+  }
+
+  .buttonDashed {
+    --tw-shadow: var(--c-button-dashed-shadow);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+}
+/* tokens-to-module: end */
