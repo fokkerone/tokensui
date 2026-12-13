@@ -2,10 +2,20 @@
    Source: tokens/components/sheet.json
    Run: npm run tokens:build */
 
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 @layer component-tokens {
   .root {
     --c-sheet-max-width: var(--sheet-max-width, 24rem);
     --c-sheet-px: var(--sheet-px, calc(var(--spacing) * 4));
     --c-sheet-gap: var(--sheet-gap, calc(var(--spacing) * 4));
+    --c-sheet-backdrop-base-bg: var(--sheet-backdrop-base-bg, color-mix(in oklab, var(--black) 50%, transparent));
+    --c-sheet-content-base-bg: var(--sheet-content-base-bg, var(--background));
+    --c-sheet-close-base-ring-offset: var(--sheet-close-base-ring-offset, var(--background));
+    --c-sheet-close-base-ring-focus: var(--sheet-close-base-ring-focus, var(--ring));
+    --c-sheet-close-base-bg-open: var(--sheet-close-base-bg-open, var(--secondary));
+    --c-sheet-title-base-fg: var(--sheet-title-base-fg, var(--foreground));
+    --c-sheet-description-base-fg: var(--sheet-description-base-fg, var(--muted-foreground));
   }
 }
