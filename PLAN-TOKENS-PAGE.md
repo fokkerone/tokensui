@@ -34,7 +34,8 @@ Stand: 13.12.2026. Wunsch des Nutzers, umgesetzt nach Phase 5.
 Zwei Punkte aus Schritt 6 waren **nicht** vom Nutzer gewünscht. Gewünscht war nur: Graph/Diagramm entfernen.
 
 1. **Bearbeiten in der Sidebar fehlt.** Commit `4fe1f4c2` hat Edit-Sheet (`token-edit-sheet.tsx`), Detail-Panel (`token-detail-panel.tsx`) und Set-Sidebar (`token-sets-sidebar.tsx`) entfernt und durch Inline-Bearbeitung in den Zellen ersetzt. Niemand hat gesagt, dass das Bearbeiten nicht mehr in der Sidebar erfolgen soll.
-   - [ ] Offen: Bearbeiten wieder in einer Sidebar (Klick auf eine Zeile öffnet sie), geschrieben wie bisher über `setEffective` ins aktive Theme. Ob die Inline-Bearbeitung zusätzlich bleibt, entscheidet der Nutzer.
+   - [x] Wiederhergestellt (`app/(studio)/tokens/token-sidebar.tsx`): Klick auf den Token-Namen öffnet rechts die Sidebar mit Variable, Tier, Gruppe/Untergruppe, Typ (DTCG-Icon), Scope, Light/Dark-Feld (Farbeditor, Reset, Default-Wert), „References“ (Aliase, die der Wert nutzt) und „Used by“ (Tokens, die auf ihn zeigen), beide klickbar. Schreibt über `setEffective` ins aktive Theme. Schließen über X oder Esc.
+   - Inline-Bearbeitung in den Zellen bleibt vorerst zusätzlich bestehen (Nutzer hat nur „ja“ zur Sidebar gesagt, nicht zum Entfernen der Inline-Felder).
 2. **Icons für die Token-Typen fehlen.** Entfernt wurden `TypeBadge` und `TypePreview` aus `tokens-table.tsx` (die Spalte „Type“ zeigte danach nur noch Text).
    - [x] Wieder eingeführt, diesmal nach der DTCG-Spezifikation ([Design Tokens Format Module 2025.10](https://www.designtokens.org/TR/2025.10/format/)): `app/(studio)/tokens/type-icon.tsx`.
 

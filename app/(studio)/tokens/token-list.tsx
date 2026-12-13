@@ -12,8 +12,9 @@ import { Picker } from '../themeroller/picker'
 import { TokenField } from '../themeroller/token-field'
 import { Toolbar } from '../themeroller/toolbar'
 import { GroupIcon, TokenTypeIcon } from './type-icon'
+import { TokenSidebar } from './token-sidebar'
+import { effective, modified, resolve, shipped } from './token-values'
 
-type Mode = 'light' | 'dark'
 type Tier = 'base' | 'semantic' | 'component'
 type SortKey = 'name' | 'tier' | 'group' | 'type' | 'light' | 'dark'
 type Sort = { key: SortKey; dir: 1 | -1 } | null
@@ -37,23 +38,7 @@ const COLUMNS: { key: SortKey; label: string }[] = [
 const GRID = 'grid grid-cols-[minmax(14rem,1.3fr)_5.5rem_minmax(9rem,0.7fr)_7.5rem_minmax(13rem,1fr)_minmax(13rem,1fr)] gap-3 px-3'
 const ROW_H = 40
 
-const shipped = (t: CatalogToken, mode: Mode) => (mode === 'dark' ? (t.darkValue ?? t.value) : t.value)
-const effective = (s: RollerState, t: CatalogToken, mode: Mode) => overrideOf(s, t.cssVar, mode) ?? shipped(t, mode)
-
-const VAR_REF = /var\(--([\w-]+)\s*(?:,\s*([^()]*(?:\([^()]*\))*[^()]*))?\)/g
-
-/** Follows `var(--x)` through the catalog, so swatches show the mode's colour, not the page's */
-function resolve(index: CatalogIndex, s: RollerState, value: string, mode: Mode, depth = 0): string {
-  if (depth > 8) return value
-  return value.replace(VAR_REF, (all, name: string, fb?: string) => {
-    const t = index.byVar.get(name)
-    if (t) return resolve(index, s, effective(s, t, mode), mode, depth + 1)
-    return fb ? resolve(index, s, fb, mode, depth + 1) : all
-  })
-}
-
 const groupOf = (t: CatalogToken) => t.subset
-const modified = (s: RollerState, t: CatalogToken) => overrideOf(s, t.cssVar, 'light') !== undefined || overrideOf(s, t.cssVar, 'dark') !== undefined
 
 export function TokenList({ catalog }: { catalog: CatalogToken[] }) {
   const index = useMemo(() => indexCatalog(catalog), [catalog])
@@ -65,6 +50,8 @@ export function TokenList({ catalog }: { catalog: CatalogToken[] }) {
   const [component, setComponent] = useState('')
   const [onlyModified, setOnlyModified] = useState(false)
   const [sort, setSort] = useState<Sort>(null)
+  const [selected, setSelected] = useState<string | null>(null)
+  const selectedToken = selected ? index.byVar.get(selected) : undefined
 
   const types = useMemo(() => [...new Set(rows.map((t) => t.type))].sort(), [rows])
   const counts = useMemo(() => {
@@ -223,7 +210,8 @@ export function TokenList({ catalog }: { catalog: CatalogToken[] }) {
           </p>
         </div>
 
-        <div role="table" aria-label="Design tokens" aria-rowcount={visible.length + 1} className="flex min-h-0 flex-1 flex-col">
+        <div className="flex min-h-0 flex-1">
+        <div role="table" aria-label="Design tokens" aria-rowcount={visible.length + 1} className="flex min-h-0 min-w-0 flex-1 flex-col">
           <div role="rowgroup" className="shrink-0 border-b border-(--studio-line) bg-(--studio-muted)">
             <div role="row" aria-rowindex={1} className={cn(GRID, 'h-9 items-center')}>
               {COLUMNS.map(({ key, label }) => {
@@ -260,16 +248,32 @@ export function TokenList({ catalog }: { catalog: CatalogToken[] }) {
                       key={t.cssVar}
                       role="row"
                       aria-rowindex={v.index + 2}
-                      className={cn(GRID, 'absolute inset-x-0 items-center border-b border-(--studio-line)/60 hover:bg-(--studio-muted)/50')}
+                      aria-selected={t.cssVar === selected}
+                      className={cn(
+                        GRID,
+                        'absolute inset-x-0 items-center border-b border-(--studio-line)/60 hover:bg-(--studio-muted)/50',
+                        t.cssVar === selected && 'bg-(--studio-muted)',
+                      )}
                       style={{ height: ROW_H, transform: `translateY(${v.start}px)` }}
                     >
-                      <Row t={t} index={index} roller={roller} />
+                      <Row t={t} index={index} roller={roller} onOpen={setSelected} />
                     </div>
                   )
                 })}
               </div>
             )}
           </div>
+        </div>
+        {selectedToken && (
+          <TokenSidebar
+            key={selectedToken.cssVar}
+            token={selectedToken}
+            index={index}
+            roller={roller}
+            onSelect={setSelected}
+            onClose={() => setSelected(null)}
+          />
+        )}
         </div>
       </div>
     </CatalogContext.Provider>
@@ -278,13 +282,20 @@ export function TokenList({ catalog }: { catalog: CatalogToken[] }) {
 
 const TIER_DOT: Record<string, string> = { base: 'bg-violet-500', semantic: 'bg-sky-500', component: 'bg-emerald-500' }
 
-function Row({ t, index, roller }: { t: CatalogToken; index: CatalogIndex; roller: RollerState }) {
+function Row({ t, index, roller, onOpen }: { t: CatalogToken; index: CatalogIndex; roller: RollerState; onOpen: (cssVar: string) => void }) {
   const isMod = modified(roller, t)
   return (
     <>
       <div role="cell" className="flex min-w-0 items-center gap-1.5 font-mono text-xs" title={`--${t.cssVar}`}>
         {isMod && <span aria-label="modified" className="size-1.5 shrink-0 rounded-full bg-primary" />}
-        <span className={cn('truncate', !isMod && 'text-foreground/85')}>{t.cssVar}</span>
+        <button
+          type="button"
+          aria-label={`Edit ${t.cssVar}`}
+          onClick={() => onOpen(t.cssVar)}
+          className={cn('-mx-1 cursor-pointer truncate rounded px-1 text-left hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', !isMod && 'text-foreground/85')}
+        >
+          {t.cssVar}
+        </button>
       </div>
       <div role="cell" className="flex items-center gap-1.5 text-xs capitalize text-(--studio-muted-fg)">
         <span aria-hidden className={cn('size-1.5 rounded-full', TIER_DOT[t.set])} />

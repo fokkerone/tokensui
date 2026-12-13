@@ -14,12 +14,16 @@ test('default card example spreads title and action across the full header', asy
   const action = header.getByRole('button')
   await expect(action).toBeVisible()
 
-  const h = (await header.boundingBox())!
-  const t = (await title.boundingBox())!
-  const a = (await action.boundingBox())!
-  const padRight = await header.evaluate((el) => parseFloat(getComputedStyle(el).paddingRight))
+  // measure until the token styles have settled (they load after hydration)
+  const gaps = async () => {
+    const h = (await header.boundingBox())!
+    const t = (await title.boundingBox())!
+    const a = (await action.boundingBox())!
+    const padRight = await header.evaluate((el) => parseFloat(getComputedStyle(el).paddingRight))
+    return { titleInset: t.x - h.x - padRight, actionGap: Math.round(Math.abs(h.x + h.width - padRight - (a.x + a.width))) }
+  }
 
   // title sits at the left, the action button at the right edge of the header content box
-  expect(t.x - h.x).toBeLessThan(padRight + 2)
-  expect(Math.abs(h.x + h.width - padRight - (a.x + a.width))).toBeLessThan(2)
+  await expect.poll(async () => (await gaps()).actionGap).toBeLessThan(2)
+  expect((await gaps()).titleInset).toBeLessThan(2)
 })
