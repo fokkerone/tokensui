@@ -49,7 +49,7 @@
     color: var(--c-input-group-addon-fg);
   }
 
-  .addon:is(:where(.group\/input-group)[data-disabled="true"] *) {
+  .addon:is(:where(:global(.group\/input-group))[data-disabled="true"] *) {
     opacity: var(--c-input-group-addon-opacity-disabled);
   }
 
