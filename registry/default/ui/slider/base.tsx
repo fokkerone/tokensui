@@ -14,6 +14,8 @@ import {
   sliderTrackClasses,
   sliderThumbClasses,
 } from "./variants";
+import tokenStyles from "./tokens.module.css";
+import local from "./slider.module.css";
 
 function Slider({
   className,
@@ -124,7 +126,7 @@ function Slider({
     >
       <SliderPrimitive.Control className="relative flex h-4 w-full touch-none select-none items-center data-[orientation=vertical]:h-full data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col">
         <SliderPrimitive.Track className={cn(sliderTrackClasses)}>
-          <SliderPrimitive.Indicator className="absolute h-full bg-primary data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full" />
+          <SliderPrimitive.Indicator className={`absolute h-full data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full ${tokenStyles.root} ${local.indicator}`} />
         </SliderPrimitive.Track>
         {showTooltip
           ? internalValues.map((thumbValue, index) =>

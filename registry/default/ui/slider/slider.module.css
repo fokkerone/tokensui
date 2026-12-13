@@ -1,0 +1,37 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* slider: styles driven by --c-slider-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .indicator {
+    background-color: var(--c-slider-indicator-bg);
+  }
+
+  .track {
+    background-color: var(--c-slider-track-bg);
+  }
+
+  .track[data-orientation="horizontal"] {
+    height: var(--c-slider-track-height);
+    width: 100%;
+  }
+
+  .track[data-orientation="vertical"] {
+    width: var(--c-slider-track-width);
+  }
+
+  .thumb {
+    width: var(--c-slider-thumb-size);
+    height: var(--c-slider-thumb-size);
+    border-style: var(--tw-border-style);
+    border-width: var(--c-slider-thumb-border);
+    border-color: var(--c-slider-thumb-border-color);
+    background-color: var(--c-slider-thumb-bg);
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, #0000001a), 0 1px 2px -1px var(--tw-shadow-color, #0000001a);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-color: var(--c-slider-thumb-ring);
+  }
+}
+/* tokens-to-module: end */
