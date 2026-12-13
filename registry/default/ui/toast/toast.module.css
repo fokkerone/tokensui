@@ -1,0 +1,72 @@
+/* toast: styles driven by --c-toast-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .toast {
+    width: calc(100% - 2rem);
+  }
+
+  @media (min-width: 40rem) {
+    .toast {
+      width: var(--c-toast-width-sm);
+    }
+  }
+
+  .type {
+    border-radius: var(--c-toast-radius);
+  }
+
+  .typeTypeLoading {
+    border-color: var(--c-toast-type-type-loading-border);
+    background-color: var(--c-toast-type-type-loading-bg);
+    color: var(--c-toast-type-type-loading-fg);
+  }
+
+  .typeTypeDefault {
+    border-color: var(--c-toast-type-type-default-border);
+    background-color: var(--c-toast-type-type-default-bg);
+    color: var(--c-toast-type-type-default-fg);
+  }
+
+  .typeTypeError {
+    background-color: var(--c-toast-type-type-error-bg);
+    color: var(--c-toast-type-type-error-fg);
+  }
+
+  .typeTypeSuccess {
+    background-color: var(--c-toast-type-type-success-bg);
+    color: var(--c-toast-type-type-success-fg);
+  }
+
+  .typeTypeInfo {
+    background-color: var(--c-toast-type-type-info-bg);
+    color: var(--c-toast-type-type-info-fg);
+  }
+
+  .typeTypeWarning {
+    background-color: var(--c-toast-type-type-warning-bg);
+    color: var(--c-toast-type-type-warning-fg);
+  }
+
+  .wrapper {
+    padding: var(--c-toast-padding);
+  }
+
+  .listDiv {
+    gap: var(--c-toast-gap);
+  }
+
+  .title {
+    font-size: var(--c-toast-text-title);
+  }
+
+  .description {
+    font-size: var(--c-toast-text-desc);
+  }
+
+  .action svg {
+    width: var(--c-toast-close-size);
+    height: var(--c-toast-close-size);
+  }
+}
+/* tokens-to-module: end */

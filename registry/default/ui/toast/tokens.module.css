@@ -11,5 +11,19 @@
     --c-toast-text-title: var(--toast-text-title, var(--components-text-md));
     --c-toast-text-desc: var(--toast-text-desc, var(--components-text-sm));
     --c-toast-close-size: var(--toast-close-size, calc(var(--spacing) * 3.5));
+    --c-toast-type-type-loading-bg: var(--toast-type-type-loading-bg, var(--popover));
+    --c-toast-type-type-loading-fg: var(--toast-type-type-loading-fg, var(--popover-foreground));
+    --c-toast-type-type-loading-border: var(--toast-type-type-loading-border, var(--border));
+    --c-toast-type-type-default-bg: var(--toast-type-type-default-bg, var(--popover));
+    --c-toast-type-type-default-fg: var(--toast-type-type-default-fg, var(--popover-foreground));
+    --c-toast-type-type-default-border: var(--toast-type-type-default-border, var(--border));
+    --c-toast-type-type-error-bg: var(--toast-type-type-error-bg, var(--destructive));
+    --c-toast-type-type-error-fg: var(--toast-type-type-error-fg, var(--destructive-foreground));
+    --c-toast-type-type-success-bg: var(--toast-type-type-success-bg, var(--color-success,var(--color-green-500)));
+    --c-toast-type-type-success-fg: var(--toast-type-type-success-fg, var(--color-success-foreground,var(--color-white)));
+    --c-toast-type-type-info-bg: var(--toast-type-type-info-bg, var(--color-info,var(--color-violet-600)));
+    --c-toast-type-type-info-fg: var(--toast-type-type-info-fg, var(--color-info-foreground,var(--color-white)));
+    --c-toast-type-type-warning-bg: var(--toast-type-type-warning-bg, var(--color-warning,var(--color-yellow-500)));
+    --c-toast-type-type-warning-fg: var(--toast-type-type-warning-fg, var(--color-warning-foreground,var(--color-white)));
   }
 }
