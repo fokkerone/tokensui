@@ -7,6 +7,12 @@
       "subject": "refactor(accordion): colours as tokens, token classes into the module CSS"
     },
     {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
+    {
       "hash": "c857ef16618c40eef149bb2098c6ca0886c90e54",
       "date": "2026-12-12",
       "author": "Volker Chartier",
@@ -209,6 +215,18 @@
       "subject": "fix(alert): position alert-action relative to the alert"
     },
     {
+      "hash": "522302c75ec5b3adb0ec4cc0b9a3fefee98ddb32",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(alert): colours as tokens, token classes into the module CSS"
+    },
+    {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
+    {
       "hash": "ac210e24ac8cd046a57103f6b6c3d024ec656f4e",
       "date": "2026-12-12",
       "author": "Volker Chartier",
@@ -324,6 +342,12 @@
     }
   ],
   "alert-dialog": [
+    {
+      "hash": "4d0da0ae31e94562e3a078994a0aaefe78eaaf9d",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(alert-dialog): colours as tokens, token classes into the module CSS"
+    },
     {
       "hash": "e9e852d493e2a544041a5f6340bf8176959f2cf9",
       "date": "2026-12-12",
@@ -461,6 +485,12 @@
       "subject": "refactor(aspect-ratio): colours as tokens, token classes into the module CSS"
     },
     {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
+    {
       "hash": "d42c11ce344f45763b410fde86cd18e1238edbd2",
       "date": "2026-12-12",
       "author": "Volker Chartier",
@@ -528,6 +558,18 @@
     }
   ],
   "autocomplete": [
+    {
+      "hash": "c4ec3b36493c34a13538deb55768afc86b7cb008",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(autocomplete): colours as tokens, token classes into the module CSS"
+    },
+    {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
     {
       "hash": "ac210e24ac8cd046a57103f6b6c3d024ec656f4e",
       "date": "2026-12-12",
@@ -625,6 +667,24 @@
       "date": "2026-12-13",
       "author": "Volker Chartier",
       "subject": "feat(tokens): $parts object form, avatar-fallback → text tokens"
+    },
+    {
+      "hash": "b98e8f842800fa45814f4d5526962ffbe691fabd",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(avatar): colours as tokens, token classes into the module CSS"
+    },
+    {
+      "hash": "5742b63d8d92e3fc1fcd5f4172574a6e67e6194b",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(examples): markers on corners use Float"
+    },
+    {
+      "hash": "d1f0087a2d855416320277bbfba46bd183a620bb",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(avatar): AvatarBadge is a Float with a placement prop"
     },
     {
       "hash": "ac210e24ac8cd046a57103f6b6c3d024ec656f4e",
@@ -823,6 +883,18 @@
   ],
   "badge": [
     {
+      "hash": "cc24192598427bf0b658ab0fc93579d24f88a858",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(badge): appearance, border and focus ring into the module CSS"
+    },
+    {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
+    {
       "hash": "d42c11ce344f45763b410fde86cd18e1238edbd2",
       "date": "2026-12-12",
       "author": "Volker Chartier",
@@ -975,6 +1047,12 @@
   ],
   "breadcrumb": [
     {
+      "hash": "c09ad8a6d6181675790ab88b5ee8242963bbdbda",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(breadcrumb): colours as tokens, token classes into the module CSS"
+    },
+    {
       "hash": "ac210e24ac8cd046a57103f6b6c3d024ec656f4e",
       "date": "2026-12-12",
       "author": "Volker Chartier",
@@ -1107,6 +1185,18 @@
       "date": "2026-12-13",
       "author": "Volker Chartier",
       "subject": "refactor(button): tokens for focus/invalid ring, disabled opacity, link/icon/dashed variants (pilot)"
+    },
+    {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
+    {
+      "hash": "5742b63d8d92e3fc1fcd5f4172574a6e67e6194b",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(examples): markers on corners use Float"
     },
     {
       "hash": "d42c11ce344f45763b410fde86cd18e1238edbd2",
@@ -1333,6 +1423,12 @@
       "subject": "refactor(button-group): colours as tokens, token classes into the module CSS"
     },
     {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
+    {
       "hash": "fe5b9d224201c47cd794e365b0e865e65461f7cf",
       "date": "2026-12-12",
       "author": "Volker Chartier",
@@ -1431,6 +1527,12 @@
       "date": "2026-12-13",
       "author": "Volker Chartier",
       "subject": "refactor(card): heading and toolbar parts, title leading/tracking and accent gap tokens (pilot)"
+    },
+    {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
     },
     {
       "hash": "ac210e24ac8cd046a57103f6b6c3d024ec656f4e",
@@ -1585,6 +1687,12 @@
       "subject": "refactor(carousel): colours as tokens, token classes into the module CSS"
     },
     {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
+    {
       "hash": "d42c11ce344f45763b410fde86cd18e1238edbd2",
       "date": "2026-12-12",
       "author": "Volker Chartier",
@@ -1714,6 +1822,24 @@
     }
   ],
   "checkbox": [
+    {
+      "hash": "b18f0295b26ac70b0f00a5306a1496b8db2d6365",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(checkbox): drop a class that never compiled"
+    },
+    {
+      "hash": "c0d43fa586d3e607e196063ad7289627281991ab",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(checkbox): colours as tokens, token classes into the module CSS"
+    },
+    {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
     {
       "hash": "c857ef16618c40eef149bb2098c6ca0886c90e54",
       "date": "2026-12-12",
@@ -1925,6 +2051,12 @@
       "subject": "refactor(collapsible): colours as tokens, token classes into the module CSS"
     },
     {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
+    {
       "hash": "d42c11ce344f45763b410fde86cd18e1238edbd2",
       "date": "2026-12-12",
       "author": "Volker Chartier",
@@ -2034,6 +2166,18 @@
     }
   ],
   "combobox": [
+    {
+      "hash": "e80408f572cfb7d3ce34a0e771217a042cd49877",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(combobox): colours as tokens, token classes into the module CSS"
+    },
+    {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
     {
       "hash": "ac210e24ac8cd046a57103f6b6c3d024ec656f4e",
       "date": "2026-12-12",
@@ -2187,6 +2331,18 @@
   ],
   "command": [
     {
+      "hash": "8b6ddd7815113cc60f92627bf14b1064dc8179c0",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(command): colours as tokens, token classes into the module CSS"
+    },
+    {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
+    {
       "hash": "d42c11ce344f45763b410fde86cd18e1238edbd2",
       "date": "2026-12-12",
       "author": "Volker Chartier",
@@ -2315,6 +2471,12 @@
   ],
   "context-menu": [
     {
+      "hash": "a197de9a48cd3148ae685e5e5b53160dd5b0f0b4",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(context-menu): token JSON, colours as tokens, token classes into the module CSS"
+    },
+    {
       "hash": "c857ef16618c40eef149bb2098c6ca0886c90e54",
       "date": "2026-12-12",
       "author": "Volker Chartier",
@@ -2438,6 +2600,12 @@
     }
   ],
   "data-grid": [
+    {
+      "hash": "5742b63d8d92e3fc1fcd5f4172574a6e67e6194b",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(examples): markers on corners use Float"
+    },
     {
       "hash": "6f9792f9119ff529c6e6ea7995bd44cf19ae1cde",
       "date": "2026-12-11",
@@ -2691,6 +2859,12 @@
   ],
   "dialog": [
     {
+      "hash": "8554bde6aeb7471ed2ecfbb94cd3ad924a143a00",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(dialog): colours as tokens, token classes into the module CSS"
+    },
+    {
       "hash": "d42c11ce344f45763b410fde86cd18e1238edbd2",
       "date": "2026-12-12",
       "author": "Volker Chartier",
@@ -2935,6 +3109,12 @@
   ],
   "field": [
     {
+      "hash": "ef01b202d72a9298d8ea7c19eae505cf68cbb06f",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(field): token JSON, colours as tokens, token classes into the module CSS"
+    },
+    {
       "hash": "c857ef16618c40eef149bb2098c6ca0886c90e54",
       "date": "2026-12-12",
       "author": "Volker Chartier",
@@ -3026,6 +3206,12 @@
     }
   ],
   "fieldset": [
+    {
+      "hash": "819c26eac48366db709e5388db7cd13b885bc888",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(fieldset): token JSON, colours as tokens, token classes into the module CSS"
+    },
     {
       "hash": "324de177232a1748f1024e22aa9821a584853680",
       "date": "2026-02-18",
@@ -3125,9 +3311,27 @@
       "date": "2026-12-13",
       "author": "Volker Chartier",
       "subject": "feat(float): pin a badge, dot or button to a corner or edge of its parent"
+    },
+    {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
+    {
+      "hash": "96cbd9c236c28ca300b538905c9fb97658a2cb1c",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(float): asChild keeps the child's data-slot"
     }
   ],
   "form": [
+    {
+      "hash": "9e22907ffe2c32f5806475225c86aece7593f096",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(form): token JSON, colours as tokens, token classes into the module CSS"
+    },
     {
       "hash": "6f9792f9119ff529c6e6ea7995bd44cf19ae1cde",
       "date": "2026-12-11",
@@ -3337,6 +3541,12 @@
       "subject": "refactor(hover-card): colours as tokens, token classes into the module CSS"
     },
     {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
+    {
       "hash": "d42c11ce344f45763b410fde86cd18e1238edbd2",
       "date": "2026-12-12",
       "author": "Volker Chartier",
@@ -3451,6 +3661,12 @@
       "date": "2026-12-13",
       "author": "Volker Chartier",
       "subject": "refactor(input): tokens for focus/invalid ring, disabled opacity, addon and wrapper parts; dedupe group/wrapper cva (pilot)"
+    },
+    {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
     },
     {
       "hash": "d42c11ce344f45763b410fde86cd18e1238edbd2",
@@ -3629,6 +3845,12 @@
       "subject": "feat(tokens): $contexts — input-group passes sizing to its buttons; editable in themeroller"
     },
     {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
+    {
       "hash": "d42c11ce344f45763b410fde86cd18e1238edbd2",
       "date": "2026-12-12",
       "author": "Volker Chartier",
@@ -3704,6 +3926,12 @@
     }
   ],
   "item": [
+    {
+      "hash": "b4eddb1f3e60a689f32d3ff8a417eed40aff7231",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(item): colours as tokens, token classes into the module CSS"
+    },
     {
       "hash": "e9e852d493e2a544041a5f6340bf8176959f2cf9",
       "date": "2026-12-12",
@@ -3897,6 +4125,12 @@
       "subject": "refactor(label): colours as tokens, token classes into the module CSS"
     },
     {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
+    {
       "hash": "d42c11ce344f45763b410fde86cd18e1238edbd2",
       "date": "2026-12-12",
       "author": "Volker Chartier",
@@ -4069,6 +4303,12 @@
       "subject": "feat(themeroller): select elements in popups opened from a preview; fix menu-content slot"
     },
     {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
+    {
       "hash": "ac210e24ac8cd046a57103f6b6c3d024ec656f4e",
       "date": "2026-12-12",
       "author": "Volker Chartier",
@@ -4142,6 +4382,18 @@
     }
   ],
   "menubar": [
+    {
+      "hash": "1cd27441d0eeb6c1ebda97431d9c945ee184a92f",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(menubar): colours as tokens, token classes into the module CSS"
+    },
+    {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
     {
       "hash": "ac210e24ac8cd046a57103f6b6c3d024ec656f4e",
       "date": "2026-12-12",
@@ -4285,6 +4537,12 @@
       "subject": "refactor(meter): colours as tokens, token classes into the module CSS"
     },
     {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
+    {
       "hash": "d42c11ce344f45763b410fde86cd18e1238edbd2",
       "date": "2026-12-12",
       "author": "Volker Chartier",
@@ -4345,6 +4603,12 @@
       "date": "2026-12-13",
       "author": "Volker Chartier",
       "subject": "refactor(navbar): colours as tokens, token classes into the module CSS"
+    },
+    {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
     },
     {
       "hash": "d42c11ce344f45763b410fde86cd18e1238edbd2",
@@ -4420,6 +4684,18 @@
     }
   ],
   "navigation-menu": [
+    {
+      "hash": "464593ecda9ba9cafff138c3b6cfd25965f8e9bf",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(navigation-menu): colours as tokens, token classes into the module CSS"
+    },
+    {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
     {
       "hash": "ac210e24ac8cd046a57103f6b6c3d024ec656f4e",
       "date": "2026-12-12",
@@ -4543,6 +4819,18 @@
   ],
   "number-field": [
     {
+      "hash": "4e4118c0f7d29be8412ea56a138cfe413b23b7ca",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(number-field): colours as tokens, token classes into the module CSS"
+    },
+    {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
+    {
       "hash": "d42c11ce344f45763b410fde86cd18e1238edbd2",
       "date": "2026-12-12",
       "author": "Volker Chartier",
@@ -4643,6 +4931,12 @@
   ],
   "phone-input": [
     {
+      "hash": "16611453eecb4e7720acf543aa1a9e3b3f49f071",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(phone-input): token JSON, colours as tokens, token classes into the module CSS"
+    },
+    {
       "hash": "6f9792f9119ff529c6e6ea7995bd44cf19ae1cde",
       "date": "2026-12-11",
       "author": "Volker Chartier",
@@ -4674,6 +4968,12 @@
     }
   ],
   "popover": [
+    {
+      "hash": "eb127724500a5fe7e2f2480dd7d08245091e4370",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(popover): colours as tokens, token classes into the module CSS"
+    },
     {
       "hash": "e07500fbcf524d75bf5e549ddb871e420814ab96",
       "date": "2026-12-12",
@@ -4809,6 +5109,12 @@
   ],
   "preview-card": [
     {
+      "hash": "b448bec316d75992a502c7816bd048187e14e537",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(preview-card): token JSON, colours as tokens, token classes into the module CSS"
+    },
+    {
       "hash": "6f9792f9119ff529c6e6ea7995bd44cf19ae1cde",
       "date": "2026-12-11",
       "author": "Volker Chartier",
@@ -4834,6 +5140,12 @@
     }
   ],
   "progress": [
+    {
+      "hash": "f7318c0d029284f341dbdaff58974eb1acc5b2b1",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(progress): colours as tokens, token classes into the module CSS"
+    },
     {
       "hash": "70151854d08e285821afa4cc84d4e1c3a1f4012d",
       "date": "2026-12-11",
@@ -4950,6 +5262,18 @@
     }
   ],
   "radio-group": [
+    {
+      "hash": "0494543cc44ef45ec76b2b6211d6cc5ee28dc61b",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(radio-group): colours as tokens, token classes into the module CSS"
+    },
+    {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
     {
       "hash": "c857ef16618c40eef149bb2098c6ca0886c90e54",
       "date": "2026-12-12",
@@ -5147,6 +5471,12 @@
   ],
   "resizeable": [
     {
+      "hash": "40f6d302cd27971aead01ae7a02f5cf28088f477",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(resizeable): colours as tokens, token classes into the module CSS"
+    },
+    {
       "hash": "d42c11ce344f45763b410fde86cd18e1238edbd2",
       "date": "2026-12-12",
       "author": "Volker Chartier",
@@ -5237,6 +5567,12 @@
       "date": "2026-12-13",
       "author": "Volker Chartier",
       "subject": "refactor(scroll-area): colours as tokens, token classes into the module CSS"
+    },
+    {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
     },
     {
       "hash": "ac210e24ac8cd046a57103f6b6c3d024ec656f4e",
@@ -5386,6 +5722,18 @@
     }
   ],
   "select": [
+    {
+      "hash": "eff71e6a40d1bcb162d4f5ab67ca7bd571d4c5eb",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(select): colours as tokens, token classes into the module CSS"
+    },
+    {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
     {
       "hash": "d42c11ce344f45763b410fde86cd18e1238edbd2",
       "date": "2026-12-12",
@@ -5551,6 +5899,12 @@
       "subject": "refactor(separator): colours as tokens, token classes into the module CSS"
     },
     {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
+    {
       "hash": "70151854d08e285821afa4cc84d4e1c3a1f4012d",
       "date": "2026-12-11",
       "author": "Volker Chartier",
@@ -5642,6 +5996,12 @@
     }
   ],
   "sheet": [
+    {
+      "hash": "d3d90177a99c9eb668461684ab7f1b5c1c5fdb6e",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(sheet): colours as tokens, token classes into the module CSS"
+    },
     {
       "hash": "d42c11ce344f45763b410fde86cd18e1238edbd2",
       "date": "2026-12-12",
@@ -5797,6 +6157,18 @@
   ],
   "sidebar": [
     {
+      "hash": "3cb2025f7c8f08c4a23a6a8fa2d988a0d525302d",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(sidebar): colours as tokens, token classes into the module CSS"
+    },
+    {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
+    {
       "hash": "e9e852d493e2a544041a5f6340bf8176959f2cf9",
       "date": "2026-12-12",
       "author": "Volker Chartier",
@@ -5915,6 +6287,12 @@
       "subject": "refactor(skeleton): colours as tokens, token classes into the module CSS"
     },
     {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
+    {
       "hash": "d42c11ce344f45763b410fde86cd18e1238edbd2",
       "date": "2026-12-12",
       "author": "Volker Chartier",
@@ -6018,6 +6396,12 @@
     }
   ],
   "slider": [
+    {
+      "hash": "a2be3f0859caf9778a07d2cd1ec75cbadbadd804",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(slider): colours as tokens, token classes into the module CSS"
+    },
     {
       "hash": "ac210e24ac8cd046a57103f6b6c3d024ec656f4e",
       "date": "2026-12-12",
@@ -6303,6 +6687,12 @@
       "subject": "refactor(spinner): colours as tokens, token classes into the module CSS"
     },
     {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
+    {
       "hash": "d42c11ce344f45763b410fde86cd18e1238edbd2",
       "date": "2026-12-12",
       "author": "Volker Chartier",
@@ -6507,6 +6897,12 @@
   ],
   "switch": [
     {
+      "hash": "489b8064c65859ad8146e1c023bb952e2d5f29b9",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(switch): colours as tokens, token classes into the module CSS"
+    },
+    {
       "hash": "c857ef16618c40eef149bb2098c6ca0886c90e54",
       "date": "2026-12-12",
       "author": "Volker Chartier",
@@ -6678,6 +7074,12 @@
     }
   ],
   "tabs": [
+    {
+      "hash": "2602fad96329f3794c264fb7321408408421ed7f",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(tabs): colours as tokens, token classes into the module CSS"
+    },
     {
       "hash": "ac210e24ac8cd046a57103f6b6c3d024ec656f4e",
       "date": "2026-12-12",
@@ -6875,6 +7277,12 @@
   ],
   "textarea": [
     {
+      "hash": "af81912e70c0cb4af3db8f04c340723d98f4b3d2",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(textarea): colours as tokens, token classes into the module CSS"
+    },
+    {
       "hash": "d42c11ce344f45763b410fde86cd18e1238edbd2",
       "date": "2026-12-12",
       "author": "Volker Chartier",
@@ -7005,6 +7413,12 @@
       "subject": "refactor(toast): colours as tokens, token classes into the module CSS"
     },
     {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
+    {
       "hash": "657e660d64b4cc182a075f17dcea47afb49976c5",
       "date": "2026-12-12",
       "author": "Volker Chartier",
@@ -7071,6 +7485,12 @@
       "date": "2026-12-13",
       "author": "Volker Chartier",
       "subject": "refactor(toggle): colours as tokens, token classes into the module CSS"
+    },
+    {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
     },
     {
       "hash": "d42c11ce344f45763b410fde86cd18e1238edbd2",
@@ -7189,6 +7609,12 @@
       "subject": "refactor(toggle-group): colours as tokens, token classes into the module CSS"
     },
     {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
+    {
       "hash": "d42c11ce344f45763b410fde86cd18e1238edbd2",
       "date": "2026-12-12",
       "author": "Volker Chartier",
@@ -7299,6 +7725,12 @@
   ],
   "toolbar": [
     {
+      "hash": "a3df12e9f1117fa21d7800ff4af5d2e058df5389",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(toolbar): token JSON, colours as tokens, token classes into the module CSS"
+    },
+    {
       "hash": "6f9792f9119ff529c6e6ea7995bd44cf19ae1cde",
       "date": "2026-12-11",
       "author": "Volker Chartier",
@@ -7318,6 +7750,12 @@
     }
   ],
   "tooltip": [
+    {
+      "hash": "05f0a374664ed7b12e14691182fc38e7edf827cc",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(tooltip): colours as tokens, token classes into the module CSS"
+    },
     {
       "hash": "d42c11ce344f45763b410fde86cd18e1238edbd2",
       "date": "2026-12-12",
@@ -7446,6 +7884,18 @@
     }
   ],
   "tree": [
+    {
+      "hash": "8ccc54ec0e9613cdd0119dca223761f399922cbc",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "refactor(tree): colours as tokens, token classes into the module CSS"
+    },
+    {
+      "hash": "f3e96967f8815ae65f7c4c0c4d6b970db99def8a",
+      "date": "2026-12-13",
+      "author": "Volker Chartier",
+      "subject": "fix(tokens): every module CSS declares the layer order itself"
+    },
     {
       "hash": "d42c11ce344f45763b410fde86cd18e1238edbd2",
       "date": "2026-12-12",
