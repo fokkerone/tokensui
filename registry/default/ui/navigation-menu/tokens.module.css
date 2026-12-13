@@ -15,5 +15,27 @@
     --c-navigation-menu-popup-radius: var(--navigation-menu-popup-radius, var(--components-radius-md));
     --c-navigation-menu-link-radius: var(--navigation-menu-link-radius, var(--components-radius-xs));
     --c-navigation-menu-link-padding: var(--navigation-menu-link-padding, 0.5rem);
+    --c-navigation-menu-arrow-svg-path-bg: var(--navigation-menu-arrow-svg-path-bg, var(--popover));
+    --c-navigation-menu-link-base-fg-selected: var(--navigation-menu-link-base-fg-selected, var(--accent-foreground));
+    --c-navigation-menu-link-base-bg-hover: var(--navigation-menu-link-base-bg-hover, var(--accent));
+    --c-navigation-menu-link-base-fg-hover: var(--navigation-menu-link-base-fg-hover, var(--accent-foreground));
+    --c-navigation-menu-link-base-bg-focus: var(--navigation-menu-link-base-bg-focus, var(--accent));
+    --c-navigation-menu-link-base-fg-focus: var(--navigation-menu-link-base-fg-focus, var(--accent-foreground));
+    --c-navigation-menu-link-base-ring-focus: var(--navigation-menu-link-base-ring-focus, color-mix(in oklab, var(--ring) 50%, transparent));
+    --c-navigation-menu-link-base-icon-fg: var(--navigation-menu-link-base-icon-fg, var(--muted-foreground));
+    --c-navigation-menu-trigger-style-base-bg: var(--navigation-menu-trigger-style-base-bg, var(--background));
+    --c-navigation-menu-trigger-style-base-bg-hover: var(--navigation-menu-trigger-style-base-bg-hover, var(--accent));
+    --c-navigation-menu-trigger-style-base-fg-hover: var(--navigation-menu-trigger-style-base-fg-hover, var(--accent-foreground));
+    --c-navigation-menu-trigger-style-base-bg-focus: var(--navigation-menu-trigger-style-base-bg-focus, var(--accent));
+    --c-navigation-menu-trigger-style-base-fg-focus: var(--navigation-menu-trigger-style-base-fg-focus, var(--accent-foreground));
+    --c-navigation-menu-trigger-style-base-fg-open: var(--navigation-menu-trigger-style-base-fg-open, var(--accent-foreground));
+    --c-navigation-menu-trigger-style-base-ring-focus: var(--navigation-menu-trigger-style-base-ring-focus, color-mix(in oklab, var(--ring) 50%, transparent));
+    --c-navigation-menu-popup-base-bg: var(--navigation-menu-popup-base-bg, var(--popover));
+    --c-navigation-menu-popup-base-ring: var(--navigation-menu-popup-base-ring, var(--border));
+    --c-navigation-menu-arrow-svg-path-border: var(--navigation-menu-arrow-svg-path-border, var(--border));
+    --c-navigation-menu-trigger-style-base-bg-open-hover: var(--navigation-menu-trigger-style-base-bg-open-hover, var(--accent));
+    --c-navigation-menu-trigger-style-base-bg-open: var(--navigation-menu-trigger-style-base-bg-open, color-mix(in oklab, var(--accent) 50%, transparent));
+    --c-navigation-menu-link-base-bg-selected-hover: var(--navigation-menu-link-base-bg-selected-hover, var(--accent));
+    --c-navigation-menu-link-base-bg-selected: var(--navigation-menu-link-base-bg-selected, color-mix(in oklab, var(--accent) 50%, transparent));
   }
 }
