@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from 'fs'
 import path from 'path'
 import type { TokenEntry, TokenSet } from '@/app/(studio)/tokens/types'
+import { parseTailwindTheme } from './tailwind-theme'
 
 // ─── DTCG token traversal ────────────────────────────────────────────────────
 
@@ -142,6 +143,11 @@ export function loadTokens(): TokenEntry[] {
     const subset = `default-${mode}`
     entries.push(...loadGroup(path.join(defaultThemeDir, file), `theme/${subset}`, 'theme', subset, `themes/default/${file}`))
   }
+
+  // ── Base: Tailwind's own theme (spacing, text, shadow, ease …); our JSON wins on equal names ──
+  const ours = new Set(entries.map((e) => e.cssVar))
+  const twTheme = readFileSync(path.join(process.cwd(), 'node_modules/tailwindcss/theme.css'), 'utf-8')
+  entries.push(...parseTailwindTheme(twTheme).filter((e) => !ours.has(e.cssVar)))
 
   return entries
 }
