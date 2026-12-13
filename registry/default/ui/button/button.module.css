@@ -55,6 +55,28 @@
     background-color: var(--c-button-ghost-bg-hover);
     color: var(--c-button-ghost-fg-hover);
   }
+  .link {
+    color: var(--c-button-link-fg);
+    border-color: transparent;
+  }
+  .icon {
+    background-color: var(--c-button-icon-bg);
+    color: var(--c-button-icon-fg);
+    border-color: var(--c-button-icon-border);
+  }
+  .icon:hover {
+    background-color: var(--c-button-icon-bg-hover);
+    color: var(--c-button-icon-fg-hover);
+  }
+  .dashed {
+    background-color: var(--c-button-dashed-bg);
+    color: var(--c-button-dashed-fg);
+    border-color: var(--c-button-dashed-border);
+  }
+  .dashed:hover {
+    background-color: var(--c-button-dashed-bg-hover);
+    color: var(--c-button-dashed-fg-hover);
+  }
   /* ── Sizes ────────────────────────────────────────────── */
   .xs {
     height: var(--c-button-height-xs);

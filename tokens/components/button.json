@@ -206,6 +206,20 @@
       "shadow": {
         "$type": "shadow",
         "$value": "none"
+      },
+      "border-focus": {
+        "$type": "color",
+        "$value": "color-mix(in oklab, var(--destructive) 40%, transparent)"
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "color-mix(in oklab, var(--destructive) 20%, transparent)",
+        "$description": "Focus ring of the destructive variant",
+        "$extensions": {
+          "mode": {
+            "dark": "color-mix(in oklab, var(--destructive) 40%, transparent)"
+          }
+        }
       }
     },
     "secondary": {
@@ -465,6 +479,98 @@
         "$value": "var(--c-button-height-xl)",
         "$description": "Square size of icon-only buttons"
       }
+    },
+    "link": {
+      "fg": {
+        "$type": "color",
+        "$value": "var(--primary)",
+        "$description": "Slot: variant=link text"
+      }
+    },
+    "icon": {
+      "bg": {
+        "$type": "color",
+        "$value": "transparent",
+        "$description": "Slot: variant=icon background"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "inherit"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "transparent"
+      },
+      "bg-hover": {
+        "$type": "color",
+        "$value": "var(--accent)"
+      },
+      "fg-hover": {
+        "$type": "color",
+        "$value": "var(--accent-foreground)"
+      }
+    },
+    "dashed": {
+      "bg": {
+        "$type": "color",
+        "$value": "var(--background)",
+        "$description": "Slot: variant=dashed background"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "inherit"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "var(--input)"
+      },
+      "bg-hover": {
+        "$type": "color",
+        "$value": "var(--accent)"
+      },
+      "fg-hover": {
+        "$type": "color",
+        "$value": "var(--accent-foreground)"
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "0 1px 2px 0 rgb(0 0 0 / 0.05)"
+      }
+    },
+    "ring": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--ring) 30%, transparent)",
+      "$description": "Focus ring colour"
+    },
+    "ring-width": {
+      "$type": "dimension",
+      "$value": "3px",
+      "$description": "Focus and invalid ring width"
+    },
+    "border-focus": {
+      "$type": "color",
+      "$value": "var(--ring)",
+      "$description": "Border colour on keyboard focus"
+    },
+    "border-invalid": {
+      "$type": "color",
+      "$value": "var(--destructive)",
+      "$description": "Border colour when aria-invalid"
+    },
+    "ring-invalid": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 20%, transparent)",
+      "$description": "Ring colour when aria-invalid",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--destructive) 40%, transparent)"
+        }
+      }
+    },
+    "opacity-disabled": {
+      "$type": "number",
+      "$value": 0.5,
+      "$description": "Opacity of a disabled button"
     }
   }
 }

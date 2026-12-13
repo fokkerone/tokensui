@@ -44,6 +44,8 @@
     --c-button-destructive-border: var(--button-destructive-border, transparent);
     --c-button-destructive-bg-hover: var(--button-destructive-bg-hover, color-mix(in oklch, var(--destructive) 20%, transparent));
     --c-button-destructive-shadow: var(--button-destructive-shadow, none);
+    --c-button-destructive-border-focus: var(--button-destructive-border-focus, color-mix(in oklab, var(--destructive) 40%, transparent));
+    --c-button-destructive-ring: var(--button-destructive-ring, color-mix(in oklab, var(--destructive) 20%, transparent));
     --c-button-secondary-bg: var(--button-secondary-bg, var(--secondary));
     --c-button-secondary-fg: var(--button-secondary-fg, var(--secondary-foreground));
     --c-button-secondary-border: var(--button-secondary-border, transparent);
@@ -96,13 +98,33 @@
     --c-button-icon-only-md: var(--button-icon-only-md, var(--c-button-height-md));
     --c-button-icon-only-lg: var(--button-icon-only-lg, var(--c-button-height-lg));
     --c-button-icon-only-xl: var(--button-icon-only-xl, var(--c-button-height-xl));
+    --c-button-link-fg: var(--button-link-fg, var(--primary));
+    --c-button-icon-bg: var(--button-icon-bg, transparent);
+    --c-button-icon-fg: var(--button-icon-fg, inherit);
+    --c-button-icon-border: var(--button-icon-border, transparent);
+    --c-button-icon-bg-hover: var(--button-icon-bg-hover, var(--accent));
+    --c-button-icon-fg-hover: var(--button-icon-fg-hover, var(--accent-foreground));
+    --c-button-dashed-bg: var(--button-dashed-bg, var(--background));
+    --c-button-dashed-fg: var(--button-dashed-fg, inherit);
+    --c-button-dashed-border: var(--button-dashed-border, var(--input));
+    --c-button-dashed-bg-hover: var(--button-dashed-bg-hover, var(--accent));
+    --c-button-dashed-fg-hover: var(--button-dashed-fg-hover, var(--accent-foreground));
+    --c-button-dashed-shadow: var(--button-dashed-shadow, 0 1px 2px 0 rgb(0 0 0 / 0.05));
+    --c-button-ring: var(--button-ring, color-mix(in oklab, var(--ring) 30%, transparent));
+    --c-button-ring-width: var(--button-ring-width, 3px);
+    --c-button-border-focus: var(--button-border-focus, var(--ring));
+    --c-button-border-invalid: var(--button-border-invalid, var(--destructive));
+    --c-button-ring-invalid: var(--button-ring-invalid, color-mix(in oklab, var(--destructive) 20%, transparent));
+    --c-button-opacity-disabled: var(--button-opacity-disabled, 0.5);
   }
 
   :global(.dark) .root {
     --c-button-destructive-bg: var(--button-destructive-bg, color-mix(in oklch, var(--destructive) 20%, transparent));
     --c-button-destructive-bg-hover: var(--button-destructive-bg-hover, color-mix(in oklch, var(--destructive) 30%, transparent));
+    --c-button-destructive-ring: var(--button-destructive-ring, color-mix(in oklab, var(--destructive) 40%, transparent));
     --c-button-outline-bg: var(--button-outline-bg, transparent);
     --c-button-outline-bg-hover: var(--button-outline-bg-hover, color-mix(in oklch, var(--input) 30%, transparent));
     --c-button-ghost-bg-hover: var(--button-ghost-bg-hover, color-mix(in oklch, var(--muted) 50%, transparent));
+    --c-button-ring-invalid: var(--button-ring-invalid, color-mix(in oklab, var(--destructive) 40%, transparent));
   }
 }
