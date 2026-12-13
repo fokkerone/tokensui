@@ -77,7 +77,7 @@ Menüs, Auswahllisten und Tooltips werden außerhalb der Vorschau ins Dokument g
 3. ✅ Klick-Auswahl, Auswahl-Rahmen, Pfad über dem Inspector, Tastatur `↑ ↓ ← →`, `Alt`+Klick.
 4. ✅ Inspector filtert auf das gewählte Element, inklusive Komponente in Komponente (Abschnitt „überall“).
 5. ✅ Ebenenbaum im linken Panel.
-6. Popups.
+6. ✅ Popups.
 7. Abschnitt „in Komponente“ mit Kontext-Tokens, sobald Phase 5 steht.
 
 ## Entscheidungen (13.12.2026)
@@ -88,6 +88,8 @@ Menüs, Auswahllisten und Tooltips werden außerhalb der Vorschau ins Dokument g
 
 - Werkzeuge sitzen mittig in einer eigenen Kopfleiste über dem Canvas (statt schwebend).
 - Token-Graph: Umschalter **Used / All**. „Used“ (Standard) zeigt nur die Tokens, die das gewählte Element (ohne Auswahl: die ganze Vorschau) verbraucht, samt Quellen. „All“ zeigt alles, verwendete Tokens pulsieren in der Werkzeugfarbe, ihre Verbindungen laufen animiert; bei reduzierter Bewegung statisch. Ermittelt aus den geladenen CSS-Regeln (`usage.ts`), Zustände wie `:hover` zählen mit.
+
+- Popups (Schritt 6): Portale, die sich öffnen, während man in einer Vorschau arbeitet, bekommen `data-roller-popup="<vorschau>"`. Studio-eigene Popups (Inspector-Auswahl, Picker) bleiben unmarkiert und damit nicht wählbar. Im Auswahl-Modus fangen Listener auf `window` (Capture) alle Klicks ab, daher bleibt ein offenes Menü offen, auch bei Klicks in den Canvas. Rahmen für Popup-Elemente liegen fixiert über allem. Ohne Auswahl misst der Token-Graph Vorschau und offene Popups zusammen. Modale Menüs legen eine Sperrfläche über die Seite: solange sie offen sind, ist nur das Popup wählbar.
 
 ## Nebenbei gefunden
 

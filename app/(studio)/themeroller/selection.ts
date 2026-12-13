@@ -13,8 +13,10 @@ export interface Selection {
   slot: string
   /** Nearest enclosing other component, e.g. `button` for an avatar inside a button */
   context: string | null
-  /** Slots from the frame root down to the element, for re-finding it after a re-render */
+  /** Slots from the frame root (or popup root) down to the element, for re-finding it after a re-render */
   path: PathStep[]
+  /** Set when the element sits in a popup the preview opened: its index among that frame's popups */
+  popup?: number
 }
 
 /** Longest component name the slot belongs to: `input-group-addon` → `input-group`, not `input` */

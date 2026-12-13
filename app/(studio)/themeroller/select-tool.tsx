@@ -1,6 +1,7 @@
 'use client'
 
 import { useContext, useEffect, useLayoutEffect, useMemo, useState, type RefObject } from 'react'
+import { createPortal } from 'react-dom'
 import { ChevronRightIcon, HandIcon, MousePointer2Icon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { PREVIEWS } from '@/lib/themeroller/previews.generated'
@@ -13,6 +14,9 @@ import { ownElements, usedTokens } from './usage'
 
 /** Preview roots carry `data-roller-preview="<component>"` (see PreviewFrame) */
 export const PREVIEW_ATTR = 'data-roller-preview'
+
+/** Portaled popups (menus, select lists, tooltips) opened from a preview carry `data-roller-popup="<frame>"` */
+export const POPUP_ATTR = 'data-roller-popup'
 
 /** Fixed tool colour, independent of the theme being edited (like Figma / DevTools) */
 export const PICK = 'oklch(0.55 0.19 255)'
@@ -34,8 +38,9 @@ export function ToolSwitch() {
       if (e.key === 'v' || e.key === 'V') setTool('select')
       else if (e.key === 'Escape') setTool('interact')
     }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    // Capture, so an open menu's typeahead cannot swallow the shortcut
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
   }, [])
 
   return (
@@ -70,15 +75,73 @@ interface Hit {
   sel: Selection
 }
 
-/** Find the selectable element under a pointer event inside the canvas */
+interface Root {
+  root: Element
+  frame: string
+  popup?: number
+}
+
+export const previewRoot = (frame: string) => document.querySelector(`[${PREVIEW_ATTR}="${CSS.escape(frame)}"]`)
+
+/** Open popups of a preview, in document order */
+export const popupsOf = (frame: string) => [...document.querySelectorAll(`[${POPUP_ATTR}="${CSS.escape(frame)}"]`)]
+
+/** Preview frame or popup an element lives in */
+export function rootOf(el: Element): Root | null {
+  const preview = el.closest(`[${PREVIEW_ATTR}]`)
+  const frame = preview?.getAttribute(PREVIEW_ATTR)
+  if (preview && frame) return { root: preview, frame }
+  const popup = el.closest(`[${POPUP_ATTR}]`)
+  const owner = popup?.getAttribute(POPUP_ATTR)
+  if (popup && owner) return { root: popup, frame: owner, popup: popupsOf(owner).indexOf(popup) }
+  return null
+}
+
+export const selectionRoot = (sel: Selection) =>
+  sel.popup === undefined ? previewRoot(sel.frame) : (popupsOf(sel.frame)[sel.popup] ?? null)
+
+function describeIn(el: Element, r: Root, names: readonly string[]): Selection | null {
+  const sel = describe(el, r.root, r.frame, names)
+  return sel && r.popup !== undefined ? { ...sel, popup: r.popup } : sel
+}
+
+/** Find the selectable element under a pointer event inside a preview or one of its popups */
 export function hitTest(target: EventTarget | null, names: readonly string[]): Hit | null {
   if (!(target instanceof Element)) return null
-  const root = target.closest(`[${PREVIEW_ATTR}]`)
-  const frame = root?.getAttribute(PREVIEW_ATTR)
-  if (!root || !frame) return null
-  const sel = describe(target, root, frame, names)
+  const r = rootOf(target)
+  if (!r) return null
+  const sel = describeIn(target, r, names)
   const el = target.closest('[data-slot]')
   return sel && el ? { el, sel } : null
+}
+
+/**
+ * Tag portals that open while the user works in a preview (menus, select lists, tooltips),
+ * so they can be selected like the preview itself. Studio popups (inspector selects, pickers) stay untagged.
+ */
+function usePopupTagger() {
+  useEffect(() => {
+    let owner: string | null = null
+    const track = (e: Event) => {
+      if (e.target instanceof Element) owner = rootOf(e.target)?.frame ?? null
+    }
+    const mo = new MutationObserver((records) => {
+      for (const r of records) {
+        for (const n of r.addedNodes) {
+          if (owner && n instanceof Element && !n.hasAttribute(POPUP_ATTR) && !n.hasAttribute('data-roller-overlay') && !n.querySelector(`[${PREVIEW_ATTR}]`)) {
+            n.setAttribute(POPUP_ATTR, owner)
+          }
+        }
+      }
+    })
+    mo.observe(document.body, { childList: true })
+    const kinds = ['pointerover', 'pointerdown', 'focusin', 'keydown'] as const
+    kinds.forEach((k) => window.addEventListener(k, track, true))
+    return () => {
+      mo.disconnect()
+      kinds.forEach((k) => window.removeEventListener(k, track, true))
+    }
+  }, [])
 }
 
 /** Component names a `data-slot` can belong to: everything with tokens or a preview */
@@ -87,14 +150,12 @@ export function useSlotNames() {
   return useMemo(() => [...new Set([...(index?.componentNames ?? []), ...Object.keys(PREVIEWS)])], [index])
 }
 
-export const previewRoot = (frame: string) => document.querySelector(`[${PREVIEW_ATTR}="${CSS.escape(frame)}"]`)
-
 /** Select `el` inside a preview: store the selection, focus its component and token part */
 export function pick(el: Element, names: readonly string[], index: CatalogIndex | null) {
-  const root = el.closest(`[${PREVIEW_ATTR}]`)
-  const frame = root?.getAttribute(PREVIEW_ATTR)
-  if (!root || !frame) return
-  const sel = describe(el, root, frame, names)
+  const r = rootOf(el)
+  if (!r) return
+  const { root, frame } = r
+  const sel = describeIn(el, r, names)
   if (!sel) return
   const tokens = index?.components.get(sel.component) ?? []
   let part: string | null = null
@@ -113,12 +174,18 @@ export function useSelectedElement() {
   const sel = useSelection()
   const [el, setEl] = useState<Element | null>(null)
   useEffect(() => {
-    const root = sel && previewRoot(sel.frame)
-    if (!sel || !root) return setEl(null)
-    const find = () => setEl(resolvePath(root, sel.path))
+    if (!sel) return setEl(null)
+    // Popups mount and unmount as body children, so watch the body too
+    const find = () => {
+      const root = selectionRoot(sel)
+      setEl(root && resolvePath(root, sel.path))
+    }
     find()
     const mo = new MutationObserver(find)
-    mo.observe(root, { childList: true, subtree: true })
+    mo.observe(sel.popup === undefined ? (previewRoot(sel.frame) ?? document.body) : document.body, {
+      childList: true,
+      subtree: true,
+    })
     return () => mo.disconnect()
   }, [sel])
   return el
@@ -131,7 +198,7 @@ export interface Usage {
   scope: string
 }
 
-/** Tokens of `name` used by the selected element (and its own sub-elements), else by its whole preview */
+/** Tokens of `name` used by the selected element (and its own sub-elements), else by its whole preview and open popups */
 export function useUsage(name: string): Usage | null {
   const names = useSlotNames()
   const sel = useSelection()
@@ -140,21 +207,27 @@ export function useUsage(name: string): Usage | null {
   const scoped = sel?.component === name ? el : null
   useEffect(() => {
     const root = previewRoot(name)
-    const scope = scoped ?? root
-    if (!scope) return setUsage(null)
+    if (!scoped && !root) return setUsage(null)
     let frame = 0
     const measure = () => {
       cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() =>
+      frame = requestAnimationFrame(() => {
+        const scopes = scoped ? [scoped] : [root!, ...popupsOf(name)]
         setUsage({
-          used: usedTokens(ownElements(scope, name, names), name),
+          used: usedTokens(scopes.flatMap((s) => ownElements(s, name, names)), name),
           scope: scoped?.getAttribute('data-slot') ?? 'preview',
-        }),
-      )
+        })
+      })
     }
     measure()
     const mo = new MutationObserver(measure)
-    mo.observe(scope, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'style'] })
+    const opts = { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'style'] }
+    if (scoped) mo.observe(scoped, opts)
+    else {
+      mo.observe(root!, opts)
+      // Popups opening and closing
+      mo.observe(document.body, { childList: true })
+    }
     return () => {
       cancelAnimationFrame(frame)
       mo.disconnect()
@@ -165,7 +238,7 @@ export function useUsage(name: string): Usage | null {
 
 /** Neighbour for keyboard navigation: parent, first child or sibling among `data-slot` elements */
 function step(el: Element, key: string): Element | null {
-  const root = el.closest(`[${PREVIEW_ATTR}]`)
+  const root = rootOf(el)?.root
   if (!root) return null
   const chain = slotChain(el, root)
   const parent = chain.at(-2) ?? root
@@ -180,38 +253,59 @@ export function selectionLabel(sel: Selection) {
   return sel.context ? `${sel.slot} · in ${sel.context}` : sel.slot
 }
 
-/** Rectangle of `el` relative to the scrolling canvas `box` */
-function useRect(el: Element | null, box: RefObject<HTMLElement | null>) {
-  const [rect, setRect] = useState<DOMRect | null>(null)
+interface Rect {
+  rect: DOMRect
+  /** Element sits in a popup above the app: draw in the viewport, not in the canvas */
+  fixed: boolean
+}
+
+/** Rectangle of `el` relative to the scrolling canvas `box`, or to the viewport for popup elements */
+function useRect(el: Element | null, box: RefObject<HTMLElement | null>): Rect | null {
+  const [rect, setRect] = useState<Rect | null>(null)
   useLayoutEffect(() => {
     const host = box.current
     if (!el || !host) return setRect(null)
+    const fixed = !!el.closest(`[${POPUP_ATTR}]`)
+    let raf = 0
     const update = () => {
       const a = el.getBoundingClientRect()
+      if (fixed) return setRect({ rect: a, fixed })
       const b = host.getBoundingClientRect()
-      setRect(new DOMRect(a.left - b.left + host.scrollLeft, a.top - b.top + host.scrollTop, a.width, a.height))
+      setRect({ rect: new DOMRect(a.left - b.left + host.scrollLeft, a.top - b.top + host.scrollTop, a.width, a.height), fixed })
+    }
+    // Popups reposition after scrolls and their own animations
+    const later = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(update)
     }
     update()
-    const ro = new ResizeObserver(update)
+    const ro = new ResizeObserver(later)
     ro.observe(el)
-    host.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
+    window.addEventListener('scroll', later, { capture: true, passive: true })
+    window.addEventListener('resize', later)
+    el.addEventListener('transitionend', later)
+    el.addEventListener('animationend', later)
     return () => {
+      cancelAnimationFrame(raf)
       ro.disconnect()
-      host.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
+      window.removeEventListener('scroll', later, true)
+      window.removeEventListener('resize', later)
+      el.removeEventListener('transitionend', later)
+      el.removeEventListener('animationend', later)
     }
   }, [el, box])
   return rect
 }
 
-function Outline({ rect, label, variant }: { rect: DOMRect; label: string; variant: 'hover' | 'selected' }) {
+function Outline({ rect: { rect, fixed }, label, variant }: { rect: Rect; label: string; variant: 'hover' | 'selected' }) {
   const above = rect.top >= 18
-  return (
+  const box = (
     <div
       aria-hidden
+      data-roller-overlay=""
       className={cn(
-        'pointer-events-none absolute z-20 rounded-[2px]',
+        'pointer-events-none rounded-[2px]',
+        fixed ? 'fixed z-[2147483647]' : 'absolute z-20',
         variant === 'hover' ? 'outline-1 outline-dashed' : 'outline-2 outline-solid',
       )}
       style={{ left: rect.left, top: rect.top, width: rect.width, height: rect.height, outlineColor: PICK }}
@@ -228,6 +322,7 @@ function Outline({ rect, label, variant }: { rect: DOMRect; label: string; varia
       </span>
     </div>
   )
+  return fixed ? createPortal(box, document.body) : box
 }
 
 /** Hover and selection outlines over the canvas; in select mode, clicks pick instead of operating the preview */
@@ -249,17 +344,19 @@ export function SelectionOverlay({ box }: { box: RefObject<HTMLElement | null> }
     if (sel && focused !== sel.component) setSelection(null, null)
   }, [focused, sel])
 
+  usePopupTagger()
+
   useEffect(() => {
-    const host = box.current
-    if (!host || tool !== 'select') return setHover(null)
+    if (tool !== 'select') return setHover(null)
     const move = (e: PointerEvent) => {
       const hit = hitTest(e.target, names)
       setHover((prev) => (prev?.el === hit?.el ? prev : hit))
     }
     const leave = () => setHover(null)
-    // Swallow everything the preview would react to; pick on click
+    // Swallow everything the preview and its popups would react to (window capture runs before
+    // the popups' outside-press handlers, so open menus stay open); pick on click
     const block = (e: Event) => {
-      if (!(e.target instanceof Element) || !e.target.closest(`[${PREVIEW_ATTR}]`)) return
+      if (!(e.target instanceof Element) || !rootOf(e.target)) return
       e.preventDefault()
       e.stopPropagation()
       if (e.type !== 'click') return
@@ -269,26 +366,28 @@ export function SelectionOverlay({ box }: { box: RefObject<HTMLElement | null> }
       pick(target, names, index)
     }
     const kinds = ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click', 'dblclick', 'contextmenu'] as const
-    host.addEventListener('pointermove', move)
-    host.addEventListener('pointerleave', leave)
-    kinds.forEach((k) => host.addEventListener(k, block, true))
+    window.addEventListener('pointermove', move, true)
+    document.documentElement.addEventListener('pointerleave', leave)
+    kinds.forEach((k) => window.addEventListener(k, block, true))
     return () => {
-      host.removeEventListener('pointermove', move)
-      host.removeEventListener('pointerleave', leave)
-      kinds.forEach((k) => host.removeEventListener(k, block, true))
+      window.removeEventListener('pointermove', move, true)
+      document.documentElement.removeEventListener('pointerleave', leave)
+      kinds.forEach((k) => window.removeEventListener(k, block, true))
     }
-  }, [box, names, tool, index])
+  }, [names, tool, index])
 
   useEffect(() => {
     if (tool !== 'select' || !selected) return
     const onKey = (e: KeyboardEvent) => {
       if (!e.key.startsWith('Arrow') || e.metaKey || e.ctrlKey || e.altKey || typing(e.target)) return
       const next = step(selected, e.key)
+      // Capture + stop, so an open menu does not move its highlight instead
       e.preventDefault()
+      e.stopPropagation()
       if (next) pick(next, names, index)
     }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
   }, [tool, selected, names, index])
 
   return (
@@ -308,7 +407,7 @@ export function SelectionPath() {
   const index = useContext(CatalogContext)
   const el = useSelectedElement()
   if (!sel) return null
-  const root = previewRoot(sel.frame)
+  const root = selectionRoot(sel)
   const chain = el && root ? slotChain(el, root) : []
   return (
     <nav aria-label="Selected element" className="px-3 pt-2">

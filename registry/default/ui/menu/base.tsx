@@ -69,7 +69,7 @@ function MenuContent({
         anchor={anchor}
       >
         <MenuPopup
-          data-slot="autocomplete-content"
+          data-slot="menu-content"
           className={className}
           {...props}
         >
