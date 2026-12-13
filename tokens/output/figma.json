@@ -3593,6 +3593,11 @@
       "$value": "32rem",
       "$description": "512px — sm breakpoint"
     },
+    "float-offset": {
+      "$type": "dimension",
+      "$value": "50%",
+      "$description": "How far the element is shifted past the corner, in % of its own size: 50% centres it on the corner, 0% keeps it fully inside"
+    },
     "hover-card-width": {
       "$type": "dimension",
       "$value": "16rem",

@@ -2779,7 +2779,8 @@
           "path": "registry/default/components/clock-widget/default.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "registryDependencies": []
     },
     {
       "name": "clock-widget-base-",
@@ -2790,7 +2791,8 @@
           "path": "registry/default/components/clock-widget/index.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "registryDependencies": []
     },
     {
       "name": "code-base-copy-button",
@@ -2978,7 +2980,8 @@
           "path": "registry/default/components/container/container.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "registryDependencies": []
     },
     {
       "name": "context-menu-base-default",
@@ -3019,7 +3022,8 @@
           "path": "registry/default/components/cookielaw/default.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "registryDependencies": []
     },
     {
       "name": "counting-number-base-decimal",
@@ -4214,6 +4218,83 @@
       ]
     },
     {
+      "name": "float-base-avatar-status",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/float/avatar-status.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/avatar-base",
+        "@toui/float-base"
+      ]
+    },
+    {
+      "name": "float-base-default",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/float/default.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/badge-base",
+        "@toui/button-base",
+        "@toui/float-base"
+      ]
+    },
+    {
+      "name": "float-base-dot",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/float/dot.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/button-base",
+        "@toui/float-base"
+      ]
+    },
+    {
+      "name": "float-base-placement",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/float/placement.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/badge-base",
+        "@toui/float-base"
+      ]
+    },
+    {
+      "name": "float-base-remove",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/float/remove.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/avatar-base",
+        "@toui/button-base",
+        "@toui/float-base"
+      ]
+    },
+    {
       "name": "form-base-default",
       "type": "registry:component",
       "dependencies": [],
@@ -4222,7 +4303,8 @@
           "path": "registry/default/components/form/default.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "registryDependencies": []
     },
     {
       "name": "github-button-base-default",
@@ -6848,7 +6930,8 @@
           "path": "registry/default/components/text-reveal/masked-reveal.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "registryDependencies": []
     },
     {
       "name": "text-reveal-base-neon-glow",
@@ -7050,7 +7133,8 @@
           "path": "registry/default/components/theming/base-colors.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "registryDependencies": []
     },
     {
       "name": "theming-base-base-styles",
@@ -7061,7 +7145,8 @@
           "path": "registry/default/components/theming/base-styles.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "registryDependencies": []
     },
     {
       "name": "theming-base-color-slot-pattern",
@@ -7086,7 +7171,8 @@
           "path": "registry/default/components/theming/component-scale.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "registryDependencies": []
     },
     {
       "name": "theming-base-component-token-chain",
@@ -7097,7 +7183,8 @@
           "path": "registry/default/components/theming/component-token-chain.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "registryDependencies": []
     },
     {
       "name": "theming-base-semantic-colors",
@@ -7108,7 +7195,8 @@
           "path": "registry/default/components/theming/semantic-colors.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "registryDependencies": []
     },
     {
       "name": "theming-base-theme-personalities",
@@ -7134,7 +7222,8 @@
           "path": "registry/default/components/theming/token-resolution-tree.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "registryDependencies": []
     },
     {
       "name": "theming-base-token-tiers",
@@ -7145,7 +7234,8 @@
           "path": "registry/default/components/theming/token-tiers.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "registryDependencies": []
     },
     {
       "name": "toast-base-close",
@@ -7765,6 +7855,11 @@
           "path": "registry/default/ui/accordion/tokens.module.css",
           "type": "registry:ui",
           "target": "components/ui/accordion/tokens.module.css"
+        },
+        {
+          "path": "registry/default/ui/accordion/accordion.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/accordion/accordion.module.css"
         }
       ]
     },
@@ -7791,6 +7886,11 @@
           "path": "registry/default/ui/alert/base.tsx",
           "type": "registry:ui",
           "target": "components/ui/alert/base.tsx"
+        },
+        {
+          "path": "registry/default/ui/alert/tokens.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/alert/tokens.module.css"
         }
       ],
       "registryDependencies": [
@@ -7892,6 +7992,11 @@
           "path": "registry/default/ui/aspect-ratio/tokens.module.css",
           "type": "registry:ui",
           "target": "components/ui/aspect-ratio/tokens.module.css"
+        },
+        {
+          "path": "registry/default/ui/aspect-ratio/aspect-ratio.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/aspect-ratio/aspect-ratio.module.css"
         }
       ]
     },
@@ -8153,6 +8258,11 @@
           "path": "registry/default/ui/button-group/variants.ts",
           "type": "registry:ui",
           "target": "components/ui/button-group/variants.ts"
+        },
+        {
+          "path": "registry/default/ui/button-group/button-group.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/button-group/button-group.module.css"
         }
       ]
     },
@@ -8202,6 +8312,11 @@
           "path": "registry/default/ui/card/tokens.module.css",
           "type": "registry:ui",
           "target": "components/ui/card/tokens.module.css"
+        },
+        {
+          "path": "registry/default/ui/card/card.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/card/card.module.css"
         }
       ]
     },
@@ -8236,6 +8351,11 @@
           "path": "registry/default/ui/carousel/tokens.module.css",
           "type": "registry:ui",
           "target": "components/ui/carousel/tokens.module.css"
+        },
+        {
+          "path": "registry/default/ui/carousel/carousel.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/carousel/carousel.module.css"
         }
       ]
     },
@@ -8349,6 +8469,11 @@
           "path": "registry/default/ui/collapsible/tokens.module.css",
           "type": "registry:ui",
           "target": "components/ui/collapsible/tokens.module.css"
+        },
+        {
+          "path": "registry/default/ui/collapsible/collapsible.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/collapsible/collapsible.module.css"
         }
       ]
     },
@@ -8402,7 +8527,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/dialog-base"
+        "@toui/dialog-base",
+        "@toui/command-variants"
       ]
     },
     {
@@ -8808,6 +8934,60 @@
       ]
     },
     {
+      "name": "float-base.test",
+      "type": "registry:ui",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/ui/float/base.test.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/float/base.test.tsx"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/float-base"
+      ]
+    },
+    {
+      "name": "float-base",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/float/base.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/float/base.tsx"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/float-variants"
+      ]
+    },
+    {
+      "name": "float-variants",
+      "type": "registry:ui",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/ui/float/variants.ts",
+          "type": "registry:ui",
+          "target": "components/ui/float/variants.ts"
+        },
+        {
+          "path": "registry/default/ui/float/tokens.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/float/tokens.module.css"
+        },
+        {
+          "path": "registry/default/ui/float/float.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/float/float.module.css"
+        }
+      ]
+    },
+    {
       "name": "form-base-tanstack",
       "type": "registry:ui",
       "dependencies": [
@@ -8949,6 +9129,11 @@
           "path": "registry/default/ui/hover-card/tokens.module.css",
           "type": "registry:ui",
           "target": "components/ui/hover-card/tokens.module.css"
+        },
+        {
+          "path": "registry/default/ui/hover-card/hover-card.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/hover-card/hover-card.module.css"
         }
       ]
     },
@@ -9000,6 +9185,16 @@
           "path": "registry/default/ui/input-group/base.tsx",
           "type": "registry:ui",
           "target": "components/ui/input-group/base.tsx"
+        },
+        {
+          "path": "registry/default/ui/input-group/tokens.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/input-group/tokens.module.css"
+        },
+        {
+          "path": "registry/default/ui/input-group/input-group.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/input-group/input-group.module.css"
         }
       ],
       "registryDependencies": [
@@ -9018,6 +9213,16 @@
           "path": "registry/default/ui/input-group/variants.ts",
           "type": "registry:ui",
           "target": "components/ui/input-group/variants.ts"
+        },
+        {
+          "path": "registry/default/ui/input-group/tokens.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/input-group/tokens.module.css"
+        },
+        {
+          "path": "registry/default/ui/input-group/input-group.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/input-group/input-group.module.css"
         }
       ]
     },
@@ -9145,6 +9350,11 @@
           "path": "registry/default/ui/label/tokens.module.css",
           "type": "registry:ui",
           "target": "components/ui/label/tokens.module.css"
+        },
+        {
+          "path": "registry/default/ui/label/label.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/label/label.module.css"
         }
       ]
     },
@@ -9176,6 +9386,11 @@
           "path": "registry/default/ui/menu/tokens.module.css",
           "type": "registry:ui",
           "target": "components/ui/menu/tokens.module.css"
+        },
+        {
+          "path": "registry/default/ui/menu/menu.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/menu/menu.module.css"
         }
       ]
     },
@@ -9256,6 +9471,11 @@
           "path": "registry/default/ui/meter/tokens.module.css",
           "type": "registry:ui",
           "target": "components/ui/meter/tokens.module.css"
+        },
+        {
+          "path": "registry/default/ui/meter/meter.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/meter/meter.module.css"
         }
       ]
     },
@@ -9268,6 +9488,11 @@
           "path": "registry/default/ui/navbar/base.tsx",
           "type": "registry:ui",
           "target": "components/ui/navbar/base.tsx"
+        },
+        {
+          "path": "registry/default/ui/navbar/navbar.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/navbar/navbar.module.css"
         }
       ],
       "registryDependencies": [
@@ -9290,6 +9515,11 @@
           "path": "registry/default/ui/navbar/tokens.module.css",
           "type": "registry:ui",
           "target": "components/ui/navbar/tokens.module.css"
+        },
+        {
+          "path": "registry/default/ui/navbar/navbar.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/navbar/navbar.module.css"
         }
       ]
     },
@@ -9594,6 +9824,16 @@
           "path": "registry/default/ui/scroll-area/base.tsx",
           "type": "registry:ui",
           "target": "components/ui/scroll-area/base.tsx"
+        },
+        {
+          "path": "registry/default/ui/scroll-area/tokens.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-area/tokens.module.css"
+        },
+        {
+          "path": "registry/default/ui/scroll-area/scroll-area.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-area/scroll-area.module.css"
         }
       ],
       "registryDependencies": [
@@ -9629,6 +9869,11 @@
           "path": "registry/default/ui/scroll-area/tokens.module.css",
           "type": "registry:ui",
           "target": "components/ui/scroll-area/tokens.module.css"
+        },
+        {
+          "path": "registry/default/ui/scroll-area/scroll-area.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-area/scroll-area.module.css"
         }
       ]
     },
@@ -9655,11 +9900,6 @@
           "path": "registry/default/ui/select/base.tsx",
           "type": "registry:ui",
           "target": "components/ui/select/base.tsx"
-        },
-        {
-          "path": "registry/default/ui/select/tokens.module.css",
-          "type": "registry:ui",
-          "target": "components/ui/select/tokens.module.css"
         }
       ],
       "registryDependencies": [
@@ -9744,6 +9984,11 @@
           "path": "registry/default/ui/separator/tokens.module.css",
           "type": "registry:ui",
           "target": "components/ui/separator/tokens.module.css"
+        },
+        {
+          "path": "registry/default/ui/separator/separator.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/separator/separator.module.css"
         }
       ]
     },
@@ -9875,6 +10120,11 @@
           "path": "registry/default/ui/skeleton/tokens.module.css",
           "type": "registry:ui",
           "target": "components/ui/skeleton/tokens.module.css"
+        },
+        {
+          "path": "registry/default/ui/skeleton/skeleton.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/skeleton/skeleton.module.css"
         }
       ]
     },
@@ -10015,6 +10265,11 @@
           "path": "registry/default/ui/spinner/tokens.module.css",
           "type": "registry:ui",
           "target": "components/ui/spinner/tokens.module.css"
+        },
+        {
+          "path": "registry/default/ui/spinner/spinner.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/spinner/spinner.module.css"
         }
       ]
     },
@@ -10216,6 +10471,11 @@
           "path": "registry/default/ui/toast/tokens.module.css",
           "type": "registry:ui",
           "target": "components/ui/toast/tokens.module.css"
+        },
+        {
+          "path": "registry/default/ui/toast/toast.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/toast/toast.module.css"
         }
       ]
     },
@@ -10250,6 +10510,11 @@
           "path": "registry/default/ui/toggle/tokens.module.css",
           "type": "registry:ui",
           "target": "components/ui/toggle/tokens.module.css"
+        },
+        {
+          "path": "registry/default/ui/toggle/toggle.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/toggle/toggle.module.css"
         }
       ]
     },
@@ -10300,6 +10565,11 @@
           "path": "registry/default/ui/toggle-group/tokens.module.css",
           "type": "registry:ui",
           "target": "components/ui/toggle-group/tokens.module.css"
+        },
+        {
+          "path": "registry/default/ui/toggle-group/toggle-group.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/toggle-group/toggle-group.module.css"
         }
       ]
     },
