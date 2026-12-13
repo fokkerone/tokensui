@@ -81,6 +81,14 @@ export function Themeroller({ catalog }: { catalog: CatalogToken[] }) {
       <LayersPanel available={index.componentNames.filter((n) => n in PREVIEWS)} />
 
       <div ref={column} className="flex min-w-0 flex-1 flex-col">
+        <div className="relative flex h-10 shrink-0 items-center justify-center border-b border-border bg-card px-3">
+          <ToolSwitch />
+          {tool === 'select' && (
+            <p className="absolute right-3 hidden text-[11px] text-muted-foreground xl:block">
+              Click selects · Alt+click parent · arrows move · Esc ends
+            </p>
+          )}
+        </div>
         <div
           ref={canvas}
           className={cn(
@@ -93,9 +101,6 @@ export function Themeroller({ catalog }: { catalog: CatalogToken[] }) {
           }}
           onClick={(e) => e.target === e.currentTarget && setTab((t) => t)}
         >
-          <div className="sticky top-2 z-30 h-0 px-2">
-            <ToolSwitch />
-          </div>
           <SelectionOverlay box={canvas} />
           <div
             data-theme={CUSTOM_THEME_NAME}
