@@ -1,11 +1,12 @@
 import { cva } from "class-variance-authority";
 import styles from "./tokens.module.css";
+import local from "./separator.module.css";
 
 const separatorVariants = cva(`shrink-0 ${styles.root}`, {
   variants: {
     orientation: {
-      horizontal: "h-(--c-separator-thickness-md) w-full",
-      vertical: "h-full w-(--c-separator-thickness-md)",
+      horizontal: `w-full ${local.separatorOrientationHorizontal}`,
+      vertical: `h-full ${local.separatorOrientationVertical}`,
     },
 
     size: {
@@ -15,14 +16,14 @@ const separatorVariants = cva(`shrink-0 ${styles.root}`, {
     },
 
     color: {
-      default: "bg-border",
-      muted: "bg-muted",
-      primary: "bg-primary",
-      secondary: "bg-secondary",
-      success: "bg-success",
-      warning: "bg-warning",
-      info: "bg-info",
-      destructive: "bg-destructive",
+      default: local.separatorColorDefault,
+      muted: local.separatorColorMuted,
+      primary: local.separatorColorPrimary,
+      secondary: local.separatorColorSecondary,
+      success: local.separatorColorSuccess,
+      warning: local.separatorColorWarning,
+      info: local.separatorColorInfo,
+      destructive: local.separatorColorDestructive,
     },
   },
 
@@ -30,15 +31,13 @@ const separatorVariants = cva(`shrink-0 ${styles.root}`, {
     {
       orientation: "horizontal",
       size: "lg",
-      className: "h-(--c-separator-thickness-lg)",
+      className: local.separatorCompound,
     },
 
     {
       orientation: "horizontal",
       size: "xl",
-      className: `h-(--c-separator-thickness-xl)
-          bg-[repeating-linear-gradient(40deg,var(--background)_0px,var(--background)_2px,transparent_2px,transparent_4px)]
-          fffdark:bg-[linear-gradient(to_bottom_right,var(--background)_1px,transparent_1px),linear-gradient(to_bottom,var(--background)_1px,transparent_1px)]`,
+      className: `bg-[repeating-linear-gradient(40deg,var(--background)_0px,var(--background)_2px,transparent_2px,transparent_4px)] fffdark:bg-[linear-gradient(to_bottom_right,var(--background)_1px,transparent_1px),linear-gradient(to_bottom,var(--background)_1px,transparent_1px)] ${local.separatorCompound2}`,
     },
   ],
   defaultVariants: {

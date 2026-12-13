@@ -9,13 +9,45 @@
       "lg": {
         "$type": "dimension",
         "$value": "0.25rem",
-        "$description": "4px \u2014 thick separator"
+        "$description": "4px — thick separator"
       },
       "xl": {
         "$type": "dimension",
         "$value": "0.5rem",
-        "$description": "8px \u2014 hatched separator"
+        "$description": "8px — hatched separator"
       }
+    },
+    "color-default-bg": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "color-muted-bg": {
+      "$type": "color",
+      "$value": "var(--muted)"
+    },
+    "color-primary-bg": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "color-secondary-bg": {
+      "$type": "color",
+      "$value": "var(--secondary)"
+    },
+    "color-success-bg": {
+      "$type": "color",
+      "$value": "var(--success)"
+    },
+    "color-warning-bg": {
+      "$type": "color",
+      "$value": "var(--warning)"
+    },
+    "color-info-bg": {
+      "$type": "color",
+      "$value": "var(--info)"
+    },
+    "color-destructive-bg": {
+      "$type": "color",
+      "$value": "var(--destructive)"
     }
   }
 }
