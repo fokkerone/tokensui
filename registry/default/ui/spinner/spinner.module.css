@@ -1,0 +1,30 @@
+/* spinner: styles driven by --c-spinner-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .spinnerSizeXs {
+    width: var(--c-spinner-size-xs);
+    height: var(--c-spinner-size-xs);
+  }
+
+  .spinnerSizeSm {
+    width: var(--c-spinner-size-sm);
+    height: var(--c-spinner-size-sm);
+  }
+
+  .spinnerSizeMd {
+    width: var(--c-spinner-size-md);
+    height: var(--c-spinner-size-md);
+  }
+
+  .spinnerSizeLg {
+    width: var(--c-spinner-size-lg);
+    height: var(--c-spinner-size-lg);
+  }
+
+  .spinnerSizeXl {
+    width: var(--c-spinner-size-xl);
+    height: var(--c-spinner-size-xl);
+  }
+}
+/* tokens-to-module: end */
