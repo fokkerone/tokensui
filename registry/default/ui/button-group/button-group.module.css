@@ -1,3 +1,6 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 /* Horizontal: inner buttons */
 .root[data-orientation="horizontal"][data-attached="true"] > [data-slot="button"]:not(:first-child):not(:last-child) {
   border-radius: 0;

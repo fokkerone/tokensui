@@ -1,3 +1,6 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 /* Input component-token styles. Only properties driven by --c-input-* tokens
    live here; layout, focus, states and file-button details stay Tailwind in
    variants.ts. Sits in @layer components so utilities win.

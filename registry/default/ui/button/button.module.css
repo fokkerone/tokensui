@@ -1,3 +1,6 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 /* Button component-token styles. Only properties driven by --c-button-* tokens
    live here; layout, transitions, focus and utility behaviour stay Tailwind
    in variants.ts. Sits in @layer components so Tailwind utilities (and

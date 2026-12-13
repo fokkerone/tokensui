@@ -375,6 +375,8 @@ const END = '/* tokens-to-module: end */'
 const block = `${START}\n@layer components {\n${indent}\n}\n${END}\n`
 
 let css = existsSync(modulePath) ? readFileSync(modulePath, 'utf8') : `/* ${name}: styles driven by --c-${name}-* tokens. Plain Tailwind classes stay in the components. */\n\n`
+const LAYERS = '@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;'
+if (!css.includes(LAYERS)) css = `/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */\n${LAYERS}\n\n` + css
 if (css.includes(START)) css = css.slice(0, css.indexOf(START)) + block + css.slice(css.indexOf(END) + END.length + 1)
 else css = css.trimEnd() + '\n\n' + block
 
@@ -392,7 +394,7 @@ for (const [f, list] of Object.entries(byFile)) {
   for (const e of [...list].sort((a, b) => b.lit.start - a.lit.start)) {
     const keep = e.toks.filter((t) => !e.moved.includes(t) && !(e.dead ?? []).includes(t))
     const body = [...keep, e.merged ? null : `\${${id}.${e.cls}}`].filter(Boolean).join(' ')
-    const jsxAttr = /=\s*$/.test(src.slice(0, e.lit.start))
+    const jsxAttr = /[\w-]=$/.test(src.slice(0, e.lit.start))
     if (!body && !jsxAttr) {
       // a string that only held token classes: drop it from the cn(…) arguments
       const after = src.slice(e.lit.end).match(/^\s*,[ \t]*\n?[ \t]*/)?.[0] ?? ''

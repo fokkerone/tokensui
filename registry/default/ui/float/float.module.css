@@ -1,3 +1,6 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 /* float: the shift that lets the element hang outside its parent is the --c-float-offset token.
    Insets (top-0, end-0 …) stay Tailwind in variants.ts. A consumer's `translate-0` (utility layer)
    still wins and keeps the element fully inside. */

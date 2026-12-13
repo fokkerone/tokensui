@@ -1,3 +1,6 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 /* Badge component-token styles. Only properties driven by --c-badge-* tokens
    live here; layout, appearance (solid/light/outline/ghost) and shape stay
    Tailwind in variants.ts. Sits in @layer components so utilities win.
