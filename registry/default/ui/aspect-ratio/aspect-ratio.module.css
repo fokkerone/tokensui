@@ -1,0 +1,9 @@
+/* aspect-ratio: styles driven by --c-aspect-ratio-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .aspectRatio {
+    aspect-ratio: var(--ratio, var(--c-aspect-ratio-default));
+  }
+}
+/* tokens-to-module: end */
