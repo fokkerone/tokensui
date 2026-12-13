@@ -1,31 +1,37 @@
 {
   "avatar": {
-    "$parts": ["badge", "status", { "fallback": "text" }],
+    "$parts": [
+      "badge",
+      "status",
+      {
+        "fallback": "text"
+      }
+    ],
     "size": {
       "xs": {
         "$type": "dimension",
         "$value": "calc(var(--spacing) * 6)",
-        "$description": "1.5rem  \u2014 24px"
+        "$description": "1.5rem  — 24px"
       },
       "sm": {
         "$type": "dimension",
         "$value": "calc(var(--spacing) * 8)",
-        "$description": "2rem    \u2014 32px"
+        "$description": "2rem    — 32px"
       },
       "md": {
         "$type": "dimension",
         "$value": "calc(var(--spacing) * 10)",
-        "$description": "2.5rem  \u2014 40px"
+        "$description": "2.5rem  — 40px"
       },
       "lg": {
         "$type": "dimension",
         "$value": "calc(var(--spacing) * 12)",
-        "$description": "3rem    \u2014 48px"
+        "$description": "3rem    — 48px"
       },
       "xl": {
         "$type": "dimension",
         "$value": "calc(var(--spacing) * 18)",
-        "$description": "4.5rem  \u2014 72px"
+        "$description": "4.5rem  — 72px"
       }
     },
     "radius": {
@@ -108,6 +114,54 @@
         "$type": "dimension",
         "$value": "calc(var(--spacing) * 3.5)"
       }
+    },
+    "group-avatar-ring": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "group-count-ring": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "root-appearance-ghost-border": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "root-appearance-ghost-bg": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "fallback-border": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "fallback-bg": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "fallback-fg": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "status-ring": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "status-online-bg": {
+      "$type": "color",
+      "$value": "var(--green-500)"
+    },
+    "status-offline-bg": {
+      "$type": "color",
+      "$value": "var(--gray-400)"
+    },
+    "status-busy-bg": {
+      "$type": "color",
+      "$value": "var(--red-500)"
+    },
+    "status-away-bg": {
+      "$type": "color",
+      "$value": "var(--yellow-500)"
     }
   }
 }

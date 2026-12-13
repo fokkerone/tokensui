@@ -1,5 +1,6 @@
 import { cva } from "class-variance-authority";
 import styles from "./tokens.module.css";
+import local from "./avatar.module.css";
 
 const AvatarRootVariants = cva(`relative flex shrink-0 ${styles.root}`, {
   variants: {
@@ -7,17 +8,17 @@ const AvatarRootVariants = cva(`relative flex shrink-0 ${styles.root}`, {
       default: "",
       light: "",
       outline: "",
-      ghost: "border-transparent bg-transparent",
+      ghost: local.rootAppearanceGhost,
     },
     disabled: {
       true: "opacity-50 pointer-events-none",
     },
     size: {
-      xs: "size-(--c-avatar-size-xs)",
-      sm: "size-(--c-avatar-size-sm)",
-      md: "size-(--c-avatar-size-md)",
-      lg: "size-(--c-avatar-size-lg)",
-      xl: "size-(--c-avatar-size-xl)",
+      xs: local.rootSizeXs,
+      sm: local.rootSizeSm,
+      md: local.rootSizeMd,
+      lg: local.rootSizeLg,
+      xl: local.rootSizeXl,
     },
   },
   compoundVariants: [],
@@ -28,13 +29,13 @@ const AvatarRootVariants = cva(`relative flex shrink-0 ${styles.root}`, {
 });
 
 const AvatarImageVariants = cva(
-  `aspect-square h-full w-full object-cover rounded-(--c-avatar-radius-circle)`,
+  `aspect-square h-full w-full object-cover ${local.image2}`,
   {
     variants: {
       shape: {
-        circle: "rounded-(--c-avatar-radius-circle)",
-        square: "rounded-(--c-avatar-radius-square)",
-        rounded: "rounded-(--c-avatar-radius-rounded)",
+        circle: local.imageShapeCircle,
+        square: local.imageShapeSquare,
+        rounded: local.imageShapeRounded,
       },
     },
     compoundVariants: [{ shape: "circle", className: "" }],
@@ -45,22 +46,20 @@ const AvatarImageVariants = cva(
 );
 
 const AvatarFallbackVariants = cva(
-  `flex h-full w-full items-center justify-center 
-  border border-border 
-  bg-accent text-accent-foreground`,
+  `flex h-full w-full items-center justify-center border ${styles.root} ${local.fallback}`,
   {
     variants: {
       shape: {
-        circle: "rounded-(--c-avatar-radius-circle)",
-        square: "rounded-(--c-avatar-radius-square)",
-        rounded: "rounded-(--c-avatar-radius-rounded)",
+        circle: local.fallbackShapeCircle,
+        square: local.fallbackShapeSquare,
+        rounded: local.fallbackShapeRounded,
       },
       size: {
-        xs: "text-(length:--c-avatar-text-xs)",
-        sm: "text-(length:--c-avatar-text-sm)",
-        md: "text-(length:--c-avatar-text-md)",
-        lg: "text-(length:--c-avatar-text-lg)",
-        xl: "text-(length:--c-avatar-text-xl)",
+        xs: local.fallbackSizeXs,
+        sm: local.fallbackSizeSm,
+        md: local.fallbackSizeMd,
+        lg: local.fallbackSizeLg,
+        xl: local.fallbackSizeXl,
       },
     },
     compoundVariants: [],
@@ -75,11 +74,11 @@ const AvatarFallbackVariants = cva(
 const AvatarBadgeVariants = cva(`flex items-center justify-center ${styles.root}`, {
   variants: {
     size: {
-      xs: "size-(--c-avatar-badge-size-xs)",
-      sm: "size-(--c-avatar-badge-size-sm)",
-      md: "size-(--c-avatar-badge-size-md)",
-      lg: "size-(--c-avatar-badge-size-lg)",
-      xl: "size-(--c-avatar-badge-size-xl)",
+      xs: local.badgeSizeXs,
+      sm: local.badgeSizeSm,
+      md: local.badgeSizeMd,
+      lg: local.badgeSizeLg,
+      xl: local.badgeSizeXl,
     },
 
     shape: {
@@ -93,19 +92,19 @@ const AvatarBadgeVariants = cva(`flex items-center justify-center ${styles.root}
   },
 });
 
-const AvatarStatusVariants = cva(`rounded-full ring-background ${styles.root}`, {
+const AvatarStatusVariants = cva(`rounded-full ${styles.root} ${local.status}`, {
   variants: {
     size: {
-      sm: "size-(--c-avatar-status-size-sm)",
-      md: "size-(--c-avatar-status-size-md)",
-      lg: "size-(--c-avatar-status-size-lg)",
-      xl: "size-(--c-avatar-status-size-xl)",
+      sm: local.statusSizeSm,
+      md: local.statusSizeMd,
+      lg: local.statusSizeLg,
+      xl: local.statusSizeXl,
     },
     variant: {
-      online: "bg-green-500",
-      offline: "bg-gray-400",
-      busy: "bg-red-500",
-      away: "bg-yellow-500",
+      online: local.statusOnline,
+      offline: local.statusOffline,
+      busy: local.statusBusy,
+      away: local.statusAway,
     },
   },
   defaultVariants: {

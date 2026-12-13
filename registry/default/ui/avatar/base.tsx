@@ -12,6 +12,8 @@ import {
   AvatarBadgeVariants,
   AvatarStatusVariants,
 } from "./variants";
+import tokenStyles from "./tokens.module.css";
+import local from "./avatar.module.css";
 
 interface AvatarProps
   extends AvatarPrimitive.Root.Props, VariantProps<typeof AvatarRootVariants> {
@@ -42,7 +44,7 @@ function AvatarImage({ className, ...props }: AvatarImageProps) {
     <AvatarPrimitive.Image
       data-slot="avatar-image"
       className={cn(
-        "aspect-square h-full w-full object-cover rounded-(--c-avatar-radius-circle)",
+        `aspect-square h-full w-full object-cover ${local.image}`,
         className,
       )}
       {...props}
@@ -107,7 +109,7 @@ function AvatarGroup({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="avatar-group"
       className={cn(
-        "cn-avatar-group *:data-[slot=avatar]:ring-background group/avatar-group flex -space-x-2 *:data-[slot=avatar]:ring-2",
+        `cn-avatar-group group/avatar-group flex -space-x-2 ${tokenStyles.root} ${local.group}`,
         className,
       )}
       {...props}
@@ -123,7 +125,7 @@ function AvatarGroupCount({
     <div
       data-slot="avatar-group-count"
       className={cn(
-        "cn-avatar-group-count ring-background relative flex shrink-0 items-center justify-center ring-2",
+        `cn-avatar-group-count relative flex shrink-0 items-center justify-center ${tokenStyles.root} ${local.groupCount}`,
         "",
         className,
       )}
