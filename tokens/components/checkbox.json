@@ -1,16 +1,116 @@
 {
   "checkbox": {
     "size": {
-      "sm": { "$type": "dimension", "$value": "calc(var(--spacing) * 4)",   "$description": "1rem — 16px" },
-      "md": { "$type": "dimension", "$value": "calc(var(--spacing) * 4.5)", "$description": "1.125rem — 18px — shadcn default" },
-      "lg": { "$type": "dimension", "$value": "calc(var(--spacing) * 5)",   "$description": "1.25rem — 20px" }
+      "sm": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 4)",
+        "$description": "1rem — 16px"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 4.5)",
+        "$description": "1.125rem — 18px — shadcn default"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 5)",
+        "$description": "1.25rem — 20px"
+      }
     },
     "icon-size": {
-      "sm": { "$type": "dimension", "$value": "calc(var(--spacing) * 3)",   "$description": "0.75rem — 12px" },
-      "md": { "$type": "dimension", "$value": "calc(var(--spacing) * 3.5)", "$description": "0.875rem — 14px" },
-      "lg": { "$type": "dimension", "$value": "calc(var(--spacing) * 4)",   "$description": "1rem — 16px" }
+      "sm": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 3)",
+        "$description": "0.75rem — 12px"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 3.5)",
+        "$description": "0.875rem — 14px"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 4)",
+        "$description": "1rem — 16px"
+      }
     },
-    "radius": { "$type": "dimension", "$value": "var(--components-radius-xs)", "$description": "Box corner radius" },
-    "border-width": { "$type": "dimension", "$value": "1px", "$description": "Box border width" }
+    "radius": {
+      "$type": "dimension",
+      "$value": "var(--components-radius-xs)",
+      "$description": "Box corner radius"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$description": "Box border width"
+    },
+    "indicator-fg": {
+      "$type": "color",
+      "$value": "currentcolor"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "var(--input)"
+    },
+    "ring-offset": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "ring-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
+    },
+    "border-invalid": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 60%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--destructive)"
+        }
+      }
+    },
+    "ring-invalid": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 10%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--destructive) 20%, transparent)"
+        }
+      }
+    },
+    "invalid-true-border": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 60%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--destructive)"
+        }
+      }
+    },
+    "invalid-true-ring": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 10%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--destructive) 20%, transparent)"
+        }
+      }
+    },
+    "bg-checked": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "border-checked": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "fg-checked": {
+      "$type": "color",
+      "$value": "var(--primary-foreground)"
+    }
   }
 }

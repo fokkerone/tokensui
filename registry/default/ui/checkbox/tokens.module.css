@@ -15,5 +15,24 @@
     --c-checkbox-icon-size-lg: var(--checkbox-icon-size-lg, calc(var(--spacing) * 4));
     --c-checkbox-radius: var(--checkbox-radius, var(--components-radius-xs));
     --c-checkbox-border-width: var(--checkbox-border-width, 1px);
+    --c-checkbox-indicator-fg: var(--checkbox-indicator-fg, currentcolor);
+    --c-checkbox-bg: var(--checkbox-bg, var(--background));
+    --c-checkbox-border: var(--checkbox-border, var(--input));
+    --c-checkbox-ring-offset: var(--checkbox-ring-offset, var(--background));
+    --c-checkbox-ring-focus: var(--checkbox-ring-focus, var(--ring));
+    --c-checkbox-border-invalid: var(--checkbox-border-invalid, color-mix(in oklab, var(--destructive) 60%, transparent));
+    --c-checkbox-ring-invalid: var(--checkbox-ring-invalid, color-mix(in oklab, var(--destructive) 10%, transparent));
+    --c-checkbox-invalid-true-border: var(--checkbox-invalid-true-border, color-mix(in oklab, var(--destructive) 60%, transparent));
+    --c-checkbox-invalid-true-ring: var(--checkbox-invalid-true-ring, color-mix(in oklab, var(--destructive) 10%, transparent));
+    --c-checkbox-bg-checked: var(--checkbox-bg-checked, var(--primary));
+    --c-checkbox-border-checked: var(--checkbox-border-checked, var(--primary));
+    --c-checkbox-fg-checked: var(--checkbox-fg-checked, var(--primary-foreground));
+  }
+
+  :global(.dark) .root {
+    --c-checkbox-border-invalid: var(--checkbox-border-invalid, var(--destructive));
+    --c-checkbox-ring-invalid: var(--checkbox-ring-invalid, color-mix(in oklab, var(--destructive) 20%, transparent));
+    --c-checkbox-invalid-true-border: var(--checkbox-invalid-true-border, var(--destructive));
+    --c-checkbox-invalid-true-ring: var(--checkbox-invalid-true-ring, color-mix(in oklab, var(--destructive) 20%, transparent));
   }
 }
