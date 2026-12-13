@@ -1,19 +1,269 @@
 {
   "sidebar": {
     "width": {
-      "collapsed": { "$type": "dimension", "$value": "3rem",  "$description": "48px — icon-only" },
-      "default":   { "$type": "dimension", "$value": "16rem", "$description": "256px — desktop default" },
-      "mobile":    { "$type": "dimension", "$value": "18rem", "$description": "288px — mobile sheet" }
+      "collapsed": {
+        "$type": "dimension",
+        "$value": "3rem",
+        "$description": "48px — icon-only"
+      },
+      "default": {
+        "$type": "dimension",
+        "$value": "16rem",
+        "$description": "256px — desktop default"
+      },
+      "mobile": {
+        "$type": "dimension",
+        "$value": "18rem",
+        "$description": "288px — mobile sheet"
+      }
     },
-    "px":     { "$type": "dimension", "$value": "calc(var(--spacing) * 2)", "$description": "Horizontal padding (header, group, items)" },
-    "py":     { "$type": "dimension", "$value": "calc(var(--spacing) * 2)", "$description": "Vertical padding (header, footer, group)" },
-    "gap":    { "$type": "dimension", "$value": "calc(var(--spacing) * 2)", "$description": "Gap between items and their content" },
-    "radius": { "$type": "dimension", "$value": "var(--components-radius-md)", "$description": "Menu button / label corner radius" },
+    "px": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 2)",
+      "$description": "Horizontal padding (header, group, items)"
+    },
+    "py": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 2)",
+      "$description": "Vertical padding (header, footer, group)"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 2)",
+      "$description": "Gap between items and their content"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "var(--components-radius-md)",
+      "$description": "Menu button / label corner radius"
+    },
     "button-height": {
-      "$type": "dimension", "$value": "calc(var(--spacing) * 8)", "$description": "Menu button height (default size, h-8)"
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 8)",
+      "$description": "Menu button height (default size, h-8)"
     },
-    "button-height-sm": { "$type": "dimension", "$value": "calc(var(--spacing) * 7)", "$description": "Menu button height sm (h-7)" },
-    "button-height-lg": { "$type": "dimension", "$value": "calc(var(--spacing) * 12)", "$description": "Menu button height lg (h-12)" },
-    "icon-size": { "$type": "dimension", "$value": "calc(var(--spacing) * 4)", "$description": "Icon size in buttons, labels, actions" }
+    "button-height-sm": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 7)",
+      "$description": "Menu button height sm (h-7)"
+    },
+    "button-height-lg": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 12)",
+      "$description": "Menu button height lg (h-12)"
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 4)",
+      "$description": "Icon size in buttons, labels, actions"
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "var(--sidebar-foreground)"
+    },
+    "wrapper-inset-bg": {
+      "$type": "color",
+      "$value": "var(--sidebar)"
+    },
+    "none-bg": {
+      "$type": "color",
+      "$value": "var(--sidebar)"
+    },
+    "none-fg": {
+      "$type": "color",
+      "$value": "var(--sidebar-foreground)"
+    },
+    "mobile-bg": {
+      "$type": "color",
+      "$value": "var(--sidebar)"
+    },
+    "mobile-fg": {
+      "$type": "color",
+      "$value": "var(--sidebar-foreground)"
+    },
+    "gap-bg": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "inner-bg": {
+      "$type": "color",
+      "$value": "var(--sidebar)"
+    },
+    "inner-floating-ring": {
+      "$type": "color",
+      "$value": "var(--sidebar-border)"
+    },
+    "rail-bg-hover": {
+      "$type": "color",
+      "$value": "var(--sidebar-border)"
+    },
+    "rail-collapsible-offcanvas-bg-hover": {
+      "$type": "color",
+      "$value": "var(--sidebar)"
+    },
+    "inset-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "input-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "separator-bg": {
+      "$type": "color",
+      "$value": "var(--sidebar-border)"
+    },
+    "group-label-fg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--sidebar-foreground) 70%, transparent)"
+    },
+    "group-label-ring": {
+      "$type": "color",
+      "$value": "var(--sidebar-ring)"
+    },
+    "group-action-fg": {
+      "$type": "color",
+      "$value": "var(--sidebar-foreground)"
+    },
+    "group-action-ring": {
+      "$type": "color",
+      "$value": "var(--sidebar-ring)"
+    },
+    "group-action-bg-hover": {
+      "$type": "color",
+      "$value": "var(--sidebar-accent)"
+    },
+    "group-action-fg-hover": {
+      "$type": "color",
+      "$value": "var(--sidebar-accent-foreground)"
+    },
+    "menu-button-ring": {
+      "$type": "color",
+      "$value": "var(--sidebar-ring)"
+    },
+    "menu-button-bg-hover": {
+      "$type": "color",
+      "$value": "var(--sidebar-accent)"
+    },
+    "menu-button-fg-hover": {
+      "$type": "color",
+      "$value": "var(--sidebar-accent-foreground)"
+    },
+    "menu-button-bg-active": {
+      "$type": "color",
+      "$value": "var(--sidebar-accent)"
+    },
+    "menu-button-fg-active": {
+      "$type": "color",
+      "$value": "var(--sidebar-accent-foreground)"
+    },
+    "menu-button-bg-selected": {
+      "$type": "color",
+      "$value": "var(--sidebar-accent)"
+    },
+    "menu-button-fg-selected": {
+      "$type": "color",
+      "$value": "var(--sidebar-accent-foreground)"
+    },
+    "menu-button-bg-open": {
+      "$type": "color",
+      "$value": "var(--sidebar-accent)"
+    },
+    "menu-button-fg-open": {
+      "$type": "color",
+      "$value": "var(--sidebar-accent-foreground)"
+    },
+    "menu-button-default-bg-hover": {
+      "$type": "color",
+      "$value": "var(--sidebar-accent)"
+    },
+    "menu-button-default-fg-hover": {
+      "$type": "color",
+      "$value": "var(--sidebar-accent-foreground)"
+    },
+    "menu-button-outline-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "menu-button-outline-bg-hover": {
+      "$type": "color",
+      "$value": "var(--sidebar-accent)"
+    },
+    "menu-button-outline-fg-hover": {
+      "$type": "color",
+      "$value": "var(--sidebar-accent-foreground)"
+    },
+    "menu-action-fg": {
+      "$type": "color",
+      "$value": "var(--sidebar-foreground)"
+    },
+    "menu-action-ring": {
+      "$type": "color",
+      "$value": "var(--sidebar-ring)"
+    },
+    "menu-action-bg-hover": {
+      "$type": "color",
+      "$value": "var(--sidebar-accent)"
+    },
+    "menu-action-fg-hover": {
+      "$type": "color",
+      "$value": "var(--sidebar-accent-foreground)"
+    },
+    "menu-action-show-on-hover-fg-selected": {
+      "$type": "color",
+      "$value": "var(--sidebar-accent-foreground)"
+    },
+    "menu-badge-fg": {
+      "$type": "color",
+      "$value": "var(--sidebar-foreground)"
+    },
+    "menu-badge-fg-hover": {
+      "$type": "color",
+      "$value": "var(--sidebar-accent-foreground)"
+    },
+    "menu-badge-fg-selected": {
+      "$type": "color",
+      "$value": "var(--sidebar-accent-foreground)"
+    },
+    "menu-sub-border": {
+      "$type": "color",
+      "$value": "var(--sidebar-border)"
+    },
+    "menu-sub-button-fg": {
+      "$type": "color",
+      "$value": "var(--sidebar-foreground)"
+    },
+    "menu-sub-button-ring": {
+      "$type": "color",
+      "$value": "var(--sidebar-ring)"
+    },
+    "menu-sub-button-bg-hover": {
+      "$type": "color",
+      "$value": "var(--sidebar-accent)"
+    },
+    "menu-sub-button-fg-hover": {
+      "$type": "color",
+      "$value": "var(--sidebar-accent-foreground)"
+    },
+    "menu-sub-button-bg-active": {
+      "$type": "color",
+      "$value": "var(--sidebar-accent)"
+    },
+    "menu-sub-button-fg-active": {
+      "$type": "color",
+      "$value": "var(--sidebar-accent-foreground)"
+    },
+    "menu-sub-button-icon-fg": {
+      "$type": "color",
+      "$value": "var(--sidebar-accent-foreground)"
+    },
+    "menu-sub-button-bg-selected": {
+      "$type": "color",
+      "$value": "var(--sidebar-accent)"
+    },
+    "menu-sub-button-fg-selected": {
+      "$type": "color",
+      "$value": "var(--sidebar-accent-foreground)"
+    }
   }
 }

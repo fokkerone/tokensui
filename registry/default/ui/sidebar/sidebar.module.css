@@ -1,0 +1,305 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* sidebar: styles driven by --c-sidebar-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .sidebar {
+    color: var(--c-sidebar-fg);
+  }
+
+  .skeleton {
+    width: var(--c-sidebar-icon-size);
+    height: var(--c-sidebar-icon-size);
+    border-radius: var(--c-sidebar-radius);
+  }
+
+  .wrapper:has([data-variant="inset"]) {
+    background-color: var(--c-sidebar-wrapper-inset-bg);
+  }
+
+  .none {
+    background-color: var(--c-sidebar-none-bg);
+    color: var(--c-sidebar-none-fg);
+  }
+
+  .mobile {
+    background-color: var(--c-sidebar-mobile-bg);
+    color: var(--c-sidebar-mobile-fg);
+  }
+
+  .gap {
+    background-color: var(--c-sidebar-gap-bg);
+  }
+
+  .inner {
+    background-color: var(--c-sidebar-inner-bg);
+  }
+
+  .inner:is(:where(.group)[data-variant="floating"] *) {
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, #0000001a), 0 1px 2px -1px var(--tw-shadow-color, #0000001a);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-color: var(--c-sidebar-inner-floating-ring);
+  }
+
+  .rail {
+    inset-block: calc(var(--spacing) * 0);
+    width: calc(var(--spacing) * 4);
+    position: absolute;
+  }
+
+  .rail:is(:where(.group)[data-side="right"] *) {
+    left: calc(var(--spacing) * 0);
+  }
+
+  .rail:after {
+    content: var(--tw-content);
+    content: var(--tw-content);
+    inset-block: calc(var(--spacing) * 0);
+    content: var(--tw-content);
+    content: var(--tw-content);
+    width: 2px;
+    position: absolute;
+    inset-inline-start: 50%;
+  }
+
+  .rail:is(:where(.group)[data-collapsible="offcanvas"] *):after {
+    content: var(--tw-content);
+    left: 100%;
+  }
+
+  @media (hover: hover) {
+    .rail:hover:is(:where(.group)[data-collapsible="offcanvas"] *) {
+      background-color: var(--c-sidebar-rail-collapsible-offcanvas-bg-hover);
+    }
+
+    .rail:hover:after {
+      content: var(--tw-content);
+      background-color: var(--c-sidebar-rail-bg-hover);
+    }
+  }
+
+  .inset {
+    background-color: var(--c-sidebar-inset-bg);
+  }
+
+  .input {
+    height: var(--c-sidebar-button-height);
+    background-color: var(--c-sidebar-input-bg);
+  }
+
+  .header, .footer {
+    gap: var(--c-sidebar-gap);
+    padding-inline: var(--c-sidebar-px);
+    padding-block: var(--c-sidebar-py);
+  }
+
+  .separator {
+    margin-inline: var(--c-sidebar-px);
+    background-color: var(--c-sidebar-separator-bg);
+  }
+
+  .group {
+    padding-inline: var(--c-sidebar-px);
+    padding-block: var(--c-sidebar-py);
+  }
+
+  .groupLabel {
+    height: var(--c-sidebar-button-height);
+    border-radius: var(--c-sidebar-radius);
+    padding-inline: var(--c-sidebar-px);
+    color: var(--c-sidebar-group-label-fg);
+    --tw-ring-color: var(--c-sidebar-group-label-ring);
+  }
+
+  .groupLabel:is(:where(.group)[data-collapsible="icon"] *) {
+    margin-top: calc(var(--c-sidebar-button-height) * -1);
+  }
+
+  .groupLabel > svg {
+    width: var(--c-sidebar-icon-size);
+    height: var(--c-sidebar-icon-size);
+  }
+
+  .groupAction {
+    width: calc(var(--spacing) * 5);
+    color: var(--c-sidebar-group-action-fg);
+    --tw-ring-color: var(--c-sidebar-group-action-ring);
+  }
+
+  @media (hover: hover) {
+    .groupAction:hover {
+      background-color: var(--c-sidebar-group-action-bg-hover);
+      color: var(--c-sidebar-group-action-fg-hover);
+    }
+  }
+
+  .groupAction > svg {
+    width: var(--c-sidebar-icon-size);
+    height: var(--c-sidebar-icon-size);
+  }
+
+  .menuButton {
+    gap: var(--c-sidebar-gap);
+    border-radius: var(--c-sidebar-radius);
+    width: 100%;
+    padding: var(--c-sidebar-px);
+    --tw-ring-color: var(--c-sidebar-menu-button-ring);
+  }
+
+  .menuButton:is(:where(:global(.group\/menu-item)):has([data-sidebar="menu-action"]) *) {
+    padding-right: calc(var(--spacing) * 8);
+  }
+
+  .menuButton:is(:where(.group)[data-collapsible="icon"] *) {
+    width: var(--c-sidebar-button-height) !important;
+    height: var(--c-sidebar-button-height) !important;
+    padding: var(--c-sidebar-px) !important;
+  }
+
+  @media (hover: hover) {
+    .menuButton:hover {
+      background-color: var(--c-sidebar-menu-button-bg-hover);
+      color: var(--c-sidebar-menu-button-fg-hover);
+    }
+  }
+
+  .menuButton:active {
+    background-color: var(--c-sidebar-menu-button-bg-active);
+    color: var(--c-sidebar-menu-button-fg-active);
+  }
+
+  .menuButton[data-active] {
+    background-color: var(--c-sidebar-menu-button-bg-selected);
+    color: var(--c-sidebar-menu-button-fg-selected);
+  }
+
+  @media (hover: hover) {
+    .menuButton[data-open]:hover {
+      background-color: var(--c-sidebar-menu-button-bg-open);
+      color: var(--c-sidebar-menu-button-fg-open);
+    }
+  }
+
+  .menuButton svg {
+    width: var(--c-sidebar-icon-size);
+    height: var(--c-sidebar-icon-size);
+  }
+
+  @media (hover: hover) {
+    .menuButtonDefault:hover {
+      background-color: var(--c-sidebar-menu-button-default-bg-hover);
+      color: var(--c-sidebar-menu-button-default-fg-hover);
+    }
+  }
+
+  .menuButtonOutline {
+    background-color: var(--c-sidebar-menu-button-outline-bg);
+  }
+
+  @media (hover: hover) {
+    .menuButtonOutline:hover {
+      background-color: var(--c-sidebar-menu-button-outline-bg-hover);
+      color: var(--c-sidebar-menu-button-outline-fg-hover);
+    }
+  }
+
+  .menuButtonSizeMd {
+    height: var(--c-sidebar-button-height);
+  }
+
+  .menuButtonSizeSm {
+    height: var(--c-sidebar-button-height-sm);
+  }
+
+  .menuButtonSizeLg {
+    height: var(--c-sidebar-button-height-lg);
+  }
+
+  .menuAction {
+    width: calc(var(--spacing) * 5);
+    color: var(--c-sidebar-menu-action-fg);
+    --tw-ring-color: var(--c-sidebar-menu-action-ring);
+  }
+
+  @media (hover: hover) {
+    .menuAction:is(:where(:global(.peer\/menu-button)):hover ~ *) {
+      color: var(--c-sidebar-menu-action-fg-hover);
+    }
+
+    .menuAction:hover {
+      background-color: var(--c-sidebar-menu-action-bg-hover);
+      color: var(--c-sidebar-menu-action-fg-hover);
+    }
+  }
+
+  .menuAction > svg {
+    width: var(--c-sidebar-icon-size);
+    height: var(--c-sidebar-icon-size);
+  }
+
+  .menuActionShowOnHoverTrue:is(:where(:global(.peer\/menu-button))[data-active] ~ *) {
+    color: var(--c-sidebar-menu-action-show-on-hover-fg-selected);
+  }
+
+  .menuBadge {
+    color: var(--c-sidebar-menu-badge-fg);
+  }
+
+  @media (hover: hover) {
+    .menuBadge:is(:where(:global(.peer\/menu-button)):hover ~ *) {
+      color: var(--c-sidebar-menu-badge-fg-hover);
+    }
+  }
+
+  .menuBadge:is(:where(:global(.peer\/menu-button))[data-active] ~ *) {
+    color: var(--c-sidebar-menu-badge-fg-selected);
+  }
+
+  .menuSkeleton {
+    height: var(--c-sidebar-button-height);
+    gap: var(--c-sidebar-gap);
+    border-radius: var(--c-sidebar-radius);
+    padding-inline: var(--c-sidebar-px);
+  }
+
+  .menuSub {
+    border-color: var(--c-sidebar-menu-sub-border);
+  }
+
+  .menuSubButton {
+    height: var(--c-sidebar-button-height-sm);
+    gap: var(--c-sidebar-gap);
+    border-radius: var(--c-sidebar-radius);
+    padding-inline: var(--c-sidebar-px);
+    color: var(--c-sidebar-menu-sub-button-fg);
+    --tw-ring-color: var(--c-sidebar-menu-sub-button-ring);
+  }
+
+  @media (hover: hover) {
+    .menuSubButton:hover {
+      background-color: var(--c-sidebar-menu-sub-button-bg-hover);
+      color: var(--c-sidebar-menu-sub-button-fg-hover);
+    }
+  }
+
+  .menuSubButton:active {
+    background-color: var(--c-sidebar-menu-sub-button-bg-active);
+    color: var(--c-sidebar-menu-sub-button-fg-active);
+  }
+
+  .menuSubButton[data-active] {
+    background-color: var(--c-sidebar-menu-sub-button-bg-selected);
+    color: var(--c-sidebar-menu-sub-button-fg-selected);
+  }
+
+  .menuSubButton > svg {
+    width: var(--c-sidebar-icon-size);
+    height: var(--c-sidebar-icon-size);
+    color: var(--c-sidebar-menu-sub-button-icon-fg);
+  }
+}
+/* tokens-to-module: end */

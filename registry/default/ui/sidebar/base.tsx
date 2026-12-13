@@ -53,6 +53,8 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { PanelLeftIcon } from "lucide-react";
+import tokenStyles from "./tokens.module.css";
+import local from "./sidebar.module.css";
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state";
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
@@ -230,7 +232,7 @@ function Sidebar({
 
   return (
     <div
-      className="group peer text-sidebar-foreground hidden md:block"
+      className={`group peer hidden md:block ${tokenStyles.root} ${local.sidebar}`}
       data-state={state}
       data-collapsible={state === "collapsed" ? collapsible : ""}
       data-variant={variant}
@@ -604,7 +606,7 @@ function SidebarMenuSkeleton({
     >
       {showIcon && (
         <Skeleton
-          className="size-(--c-sidebar-icon-size) rounded-(--c-sidebar-radius)"
+          className={local.skeleton}
           data-sidebar="menu-skeleton-icon"
         />
       )}
