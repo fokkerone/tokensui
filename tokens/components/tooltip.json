@@ -44,6 +44,26 @@
           "dark": "#000"
         }
       }
+    },
+    "light-border": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "light-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "light-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "arrow-background-light-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "arrow-stroke-light-border": {
+      "$type": "color",
+      "$value": "var(--border)"
     }
   }
 }

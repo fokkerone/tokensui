@@ -2,6 +2,9 @@
    Source: tokens/components/tooltip.json
    Run: npm run tokens:build */
 
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 @layer component-tokens {
   .root {
     --c-tooltip-px: var(--tooltip-px, calc(var(--spacing) * 3));
@@ -11,6 +14,11 @@
     --c-tooltip-max-width: var(--tooltip-max-width, 18rem);
     --c-tooltip-bg: var(--tooltip-bg, oklch(0.141 0.005 285.823));
     --c-tooltip-text-color: var(--tooltip-text-color, #fff);
+    --c-tooltip-light-border: var(--tooltip-light-border, var(--border));
+    --c-tooltip-light-bg: var(--tooltip-light-bg, var(--background));
+    --c-tooltip-light-fg: var(--tooltip-light-fg, var(--foreground));
+    --c-tooltip-arrow-background-light-bg: var(--tooltip-arrow-background-light-bg, var(--background));
+    --c-tooltip-arrow-stroke-light-border: var(--tooltip-arrow-stroke-light-border, var(--border));
   }
 
   :global(.dark) .root {

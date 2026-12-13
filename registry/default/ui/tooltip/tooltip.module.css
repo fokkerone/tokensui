@@ -1,0 +1,39 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* tooltip: styles driven by --c-tooltip-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .tooltip {
+    max-width: var(--c-tooltip-max-width);
+    border-radius: var(--c-tooltip-radius);
+    padding-inline: var(--c-tooltip-px);
+    padding-block: var(--c-tooltip-py);
+    font-size: var(--c-tooltip-text);
+  }
+
+  .tooltipDefault {
+    background-color: var(--c-tooltip-bg);
+    color: var(--c-tooltip-text-color);
+  }
+
+  .tooltipLight {
+    border-color: var(--c-tooltip-light-border);
+    background-color: var(--c-tooltip-light-bg);
+    color: var(--c-tooltip-light-fg);
+  }
+
+  .arrowBackgroundDefault {
+    fill: var(--c-tooltip-bg);
+  }
+
+  .arrowBackgroundLight {
+    fill: var(--c-tooltip-arrow-background-light-bg);
+  }
+
+  .arrowStrokeLight {
+    stroke: var(--c-tooltip-arrow-stroke-light-border);
+  }
+}
+/* tokens-to-module: end */
