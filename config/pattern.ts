@@ -220,6 +220,16 @@ export const patternConfig: PatternConfig = {
       tags: ["Form", "Input"],
     },
     {
+      slug: "float",
+      title: "Float",
+      description:
+        "Float patterns: notification counts on buttons, status dots on avatars, remove buttons on cards and all nine placements.",
+      cache: { base: ["float"] },
+      published: true,
+      new: true,
+      tags: ["Data Display"],
+    },
+    {
       slug: "form",
       title: "Form",
       description:

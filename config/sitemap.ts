@@ -569,6 +569,14 @@ export const sitemapConfig: SitemapConfig = {
             "Filters component with multiple filter types, operators, and visual indicators for data filtering.",
         },
         {
+          title: "Float",
+          href: "/docs/float",
+          new: true,
+          tags: [],
+          description:
+            "Pins a count badge, status dot or remove button to a corner or edge of its parent, centred so half of it hangs outside.",
+        },
+        {
           title: "Form",
           href: "/docs/form",
           tags: [],
