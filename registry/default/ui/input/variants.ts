@@ -4,13 +4,7 @@ import tokenStyles from "./tokens.module.css";
 
 
 const inputVariants = cva(
-  `flex w-full border-solid border transition-[color,box-shadow]
-  focus-visible:ring-(--c-input-ring) focus-visible:border-(--c-input-border-focus) focus-visible:outline-none focus-visible:ring-(length:--c-input-ring-width)
-  disabled:cursor-not-allowed disabled:opacity-(--c-input-opacity-disabled)
-  [[readonly]]:cursor-not-allowed
-  file:h-full [[type=file]]:py-0 file:border-solid file:border-(--c-input-file-border) file:bg-transparent
-  file:font-medium file:not-italic file:text-(--c-input-file-fg) file:p-0 file:border-0 file:border-e
-  aria-invalid:border-(--c-input-border-invalid) aria-invalid:ring-(--c-input-ring-invalid) ${tokenStyles.root} ${styles.input}`,
+  `flex w-full border-solid border transition-[color,box-shadow] focus-visible:outline-none disabled:cursor-not-allowed [[readonly]]:cursor-not-allowed file:h-full [[type=file]]:py-0 file:border-solid file:bg-transparent file:font-medium file:not-italic file:p-0 file:border-0 file:border-e ${tokenStyles.root} ${styles.input} ${styles.input}`,
   {
     variants: {
       inputSize: {
@@ -26,14 +20,13 @@ const inputVariants = cva(
 );
 
 const inputAddonVariants = cva(
-  `flex items-center shrink-0 justify-center
-  border [&_svg]:text-(--c-input-addon-icon-fg) ${tokenStyles.root} ${styles.addon}`,
+  `flex items-center shrink-0 justify-center border ${tokenStyles.root} ${styles.addon} ${styles.addon}`,
   {
     variants: {
       inputSize: {
-        sm: `${styles.addonSm} [&_svg:not([class*=size-])]:size-(--c-input-addon-icon-size-sm)`,
-        md: `${styles.addonMd} [&_svg:not([class*=size-])]:size-(--c-input-addon-icon-size-md)`,
-        lg: `${styles.addonLg} [&_svg:not([class*=size-])]:size-(--c-input-addon-icon-size-lg)`,
+        sm: `${styles.addonSm} ${styles.addonInputSizeSm}`,
+        md: `${styles.addonMd} ${styles.addonInputSizeMd}`,
+        lg: `${styles.addonLg} ${styles.addonInputSizeLg}`,
       },
       mode: {
         default: "",
@@ -76,38 +69,13 @@ const inputGroupVariants = cva(
 );
 
 const inputWrapperVariants = cva(
-  `flex items-center
-  has-[:focus-visible]:ring-(--c-input-ring)
-  has-[:focus-visible]:border-(--c-input-border-focus)
-  has-[:focus-visible]:outline-none
-  has-[:focus-visible]:ring-(length:--c-input-ring-width)
-  [&_[data-slot=datefield]]:grow
-  [&_[data-slot=input]]:data-focus-within:ring-transparent
-  [&_[data-slot=input]]:data-focus-within:ring-0
-  [&_[data-slot=input]]:data-focus-within:border-0
-  [&_[data-slot=input]]:flex
-  [&_[data-slot=input]]:w-full
-  [&_[data-slot=input]]:outline-none
-  [&_[data-slot=input]]:transition-colors
-  [&_[data-slot=input]]:text-(--c-input-fg)
-  [&_[data-slot=input]]:placeholder:text-(--c-input-placeholder)
-  [&_[data-slot=input]]:border-0
-  [&_[data-slot=input]]:bg-transparent
-  [&_[data-slot=input]]:p-0
-  [&_[data-slot=input]]:shadow-none
-  [&_[data-slot=input]]:focus-visible:ring-0
-  [&_[data-slot=input]]:h-auto
-  [&_[data-slot=input]]:disabled:cursor-not-allowed
-  [&_[data-slot=input]]:disabled:opacity-(--c-input-wrapper-opacity-disabled)
-  [&_svg]:text-(--c-input-wrapper-icon-fg)
-  has-[[aria-invalid=true]]:border-(--c-input-border-invalid)
-  has-[[aria-invalid=true]]:ring-(--c-input-ring-invalid)`,
+  `flex items-center has-[:focus-visible]:outline-none [&_[data-slot=datefield]]:grow [&_[data-slot=input]]:data-focus-within:ring-transparent [&_[data-slot=input]]:data-focus-within:ring-0 [&_[data-slot=input]]:data-focus-within:border-0 [&_[data-slot=input]]:flex [&_[data-slot=input]]:w-full [&_[data-slot=input]]:outline-none [&_[data-slot=input]]:transition-colors [&_[data-slot=input]]:border-0 [&_[data-slot=input]]:bg-transparent [&_[data-slot=input]]:p-0 [&_[data-slot=input]]:shadow-none [&_[data-slot=input]]:focus-visible:ring-0 [&_[data-slot=input]]:h-auto [&_[data-slot=input]]:disabled:cursor-not-allowed ${styles.wrapper}`,
   {
     variants: {
       inputSize: {
-        sm: "gap-(--c-input-wrapper-gap-sm) [&_svg:not([class*=size-])]:size-(--c-input-wrapper-icon-size-sm)",
-        md: "gap-(--c-input-wrapper-gap-md) [&_svg:not([class*=size-])]:size-(--c-input-wrapper-icon-size-md)",
-        lg: "gap-(--c-input-wrapper-gap-lg) [&_svg:not([class*=size-])]:size-(--c-input-wrapper-icon-size-lg)",
+        sm: styles.wrapperInputSizeSm,
+        md: styles.wrapperInputSizeMd,
+        lg: styles.wrapperInputSizeLg,
       },
     },
     defaultVariants: {
