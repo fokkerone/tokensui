@@ -5,6 +5,8 @@ import { buttonVariants } from '@/registry/default/ui/button/base';
 import { Dialog as DialogPrimitive } from '@base-ui/react';
 import { X } from 'lucide-react';
 import { dialogBackdropVariants, dialogPopupVariants } from './variants';
+import tokenStyles from './tokens.module.css';
+import local from './dialog.module.css';
 
 function Dialog({ ...props }: React.ComponentProps<typeof DialogPrimitive.Root>) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />;
@@ -137,7 +139,7 @@ function DialogDescription({ className, ...props }: React.ComponentProps<typeof 
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"
-      className={cn('text-muted-foreground text-sm', className)}
+      className={cn(`text-sm ${tokenStyles.root} ${local.description}`, className)}
       {...props}
     />
   );
