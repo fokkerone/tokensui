@@ -390,7 +390,7 @@ const components = (
   }: React.ComponentProps<typeof TabsTrigger>) => (
     <TabsTrigger
       className={cn(
-        "relative h-9 rounded-none border-b-2 border-b-transparent bg-transparent px-4 pb-3 pt-2 font-semibold text-muted-foreground shadow-none transition-none data-[state=active]:border-b-zinc-950 dark:data-[state=active]:border-b-zinc-300 data-[state=active]:text-foreground data-[state=active]:shadow-none",
+        "relative h-9 rounded-none border-b-2 border-b-transparent bg-transparent px-4 pb-3 pt-2 font-semibold text-muted-foreground shadow-none transition-none data-[state=active]:border-b-zinc-950 dark:data-[state=active]:border-b-zinc-300 data-[state=active]:text-foreground data-[state=active]:shadow-none data-active:bg-background data-active:text-foreground data-active:shadow-xs",
         className,
       )}
       {...props}
