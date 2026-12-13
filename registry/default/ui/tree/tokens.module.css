@@ -14,5 +14,18 @@
     --c-tree-radius: var(--tree-radius, var(--components-radius-xs));
     --c-tree-item-gap: var(--tree-item-gap, 0.125rem);
     --c-tree-label-indent: var(--tree-label-indent, 1.75rem);
+    --c-tree-minus-icon-fg: var(--tree-minus-icon-fg, var(--muted-foreground));
+    --c-tree-plus-icon-fg: var(--tree-plus-icon-fg, var(--muted-foreground));
+    --c-tree-chevron-down-icon-fg: var(--tree-chevron-down-icon-fg, var(--muted-foreground));
+    --c-tree-item-label-ring-focus: var(--tree-item-label-ring-focus, color-mix(in oklab, var(--ring) 50%, transparent));
+    --c-tree-item-label-bg: var(--tree-item-label-bg, var(--background));
+    --c-tree-item-label-bg-hover: var(--tree-item-label-bg-hover, var(--accent));
+    --c-tree-item-label-bg-selected: var(--tree-item-label-bg-selected, var(--accent));
+    --c-tree-item-label-fg-selected: var(--tree-item-label-fg-selected, var(--accent-foreground));
+    --c-tree-item-label-drag-target-true-bg: var(--tree-item-label-drag-target-true-bg, var(--accent));
+    --c-tree-item-label-search-match-true-bg: var(--tree-item-label-search-match-true-bg, var(--blue-50) !important);
+    --c-tree-drag-line-bg: var(--tree-drag-line-bg, var(--primary));
+    --c-tree-drag-line-before-bg: var(--tree-drag-line-before-bg, var(--background));
+    --c-tree-drag-line-before-border: var(--tree-drag-line-before-border, var(--primary));
   }
 }

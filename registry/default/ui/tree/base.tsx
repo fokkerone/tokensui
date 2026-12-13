@@ -15,6 +15,8 @@ import {
   treeItemVariants,
   treeRootVariants,
 } from "./variants";
+import tokenStyles from "./tokens.module.css";
+import local from "./tree.module.css";
 
 type ToggleIconType = "chevron" | "plus-minus";
 
@@ -174,19 +176,19 @@ function TreeItemLabel<T = any>({
         (toggleIconType === "plus-minus" ? (
           item.isExpanded() ? (
             <MinusIcon
-              className="text-muted-foreground size-3.5"
+              className={`size-3.5 ${tokenStyles.root} ${local.minusIcon}`}
               stroke="currentColor"
               strokeWidth="1"
             />
           ) : (
             <PlusIcon
-              className="text-muted-foreground size-3.5"
+              className={`size-3.5 ${tokenStyles.root} ${local.plusIcon}`}
               stroke="currentColor"
               strokeWidth="1"
             />
           )
         ) : (
-          <ChevronDownIcon className="text-muted-foreground size-4 in-aria-[expanded=false]:-rotate-90" />
+          <ChevronDownIcon className={`size-4 in-aria-[expanded=false]:-rotate-90 ${tokenStyles.root} ${local.chevronDownIcon}`} />
         ))}
       {children ||
         (typeof item.getItemName === "function" ? item.getItemName() : null)}
