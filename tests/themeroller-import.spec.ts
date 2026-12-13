@@ -61,6 +61,16 @@ test.describe('themeroller theme JSON import', () => {
     await expect(input).toHaveCSS('border-top-left-radius', '4px')
   })
 
+  test('a theme font-sans override reaches the canvas components', async ({ page }) => {
+    const theme = { $description: 'Font test', 'font-sans': { $type: 'fontFamily', $value: 'var(--font-serif)' } }
+    const chooser = page.waitForEvent('filechooser')
+    await page.getByRole('button', { name: 'Import theme JSON' }).click()
+    await (await chooser).setFiles({ name: 'font.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(theme)) })
+
+    const button = page.getByRole('region', { name: 'button preview' }).getByRole('button').first()
+    await expect.poll(() => button.evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/DM Serif/i)
+  })
+
   test('rejects a broken file with an alert and creates no theme', async ({ page }) => {
     const before = await page.evaluate(() => localStorage.getItem('toui:themeroller:v1'))
     const dialog = page.waitForEvent('dialog')

@@ -80,8 +80,8 @@ Menüs, Auswahllisten und Tooltips werden außerhalb der Vorschau ins Dokument g
 6. Popups.
 7. Abschnitt „in Komponente“ mit Kontext-Tokens, sobald Phase 5 steht.
 
-## Offene Fragen
+## Entscheidungen (13.12.2026)
 
-- Was genau an Maxwell soll übernommen werden? (Rahmen, Schild, Ebenen, Tastenkürzel?)
-- Kontext-Tokens (Phase 5) vorziehen, damit Schritt 7 gleich nutzbar ist, oder in der bisherigen Reihenfolge?
-- Werkzeug vor dem Pilot (Phase 3) bauen oder danach?
+- Werkzeug wird **vor dem Pilot** gebaut, damit es bei der Abnahme der Pilot-Komponenten hilft.
+- Schritte 1–6 zuerst. Kontext-Tokens (Phase 5) **direkt danach**, am Beispiel `input-group` und `button`; bis dahin zeigt „X in Y“ einen Hinweis.
+- Vorbild bleibt DevTools / React DevTools / Figma; der Plan passt so.

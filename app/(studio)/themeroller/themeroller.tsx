@@ -87,7 +87,7 @@ export function Themeroller({ catalog }: { catalog: CatalogToken[] }) {
         >
           <div
             data-theme={CUSTOM_THEME_NAME}
-            className={cn('mx-auto my-6 rounded-xl bg-background text-foreground shadow-xl ring-1 ring-border transition-[width] duration-200')}
+            className={cn('mx-auto my-6 rounded-xl bg-background font-sans text-foreground shadow-xl ring-1 ring-border transition-[width] duration-200')}
             style={{ width: WIDTH[viewport], maxWidth: '100%', zoom: zoom / 100 }}
           >
             <div className="grid grid-cols-[repeat(auto-fill,minmax(26rem,1fr))] gap-4 p-4">

@@ -1,29 +1,43 @@
 import { useSyncExternalStore } from 'react'
 import { family, type CatalogToken } from './catalog'
+import type { Selection } from './selection'
 
 interface PartState {
   name: string | null
   part: string | null
+  /** Element picked in the canvas; null when the part was chosen in the inspector */
+  selection: Selection | null
 }
 
-let state: PartState = { name: null, part: null }
+let state: PartState = { name: null, part: null, selection: null }
 const listeners = new Set<() => void>()
+const subscribe = (cb: () => void) => {
+  listeners.add(cb)
+  return () => listeners.delete(cb)
+}
+const emit = () => listeners.forEach((l) => l())
 
 export function setPart(name: string | null, part: string | null) {
-  state = { name, part }
-  listeners.forEach((l) => l())
+  state = { name, part, selection: null }
+  emit()
+}
+
+export function setSelection(selection: Selection | null, part: string | null) {
+  state = { name: selection?.component ?? null, part, selection }
+  emit()
+}
+
+function useStore() {
+  return useSyncExternalStore(subscribe, () => state, () => state)
 }
 
 export function usePart(name: string | null | undefined) {
-  const s = useSyncExternalStore(
-    (cb) => {
-      listeners.add(cb)
-      return () => listeners.delete(cb)
-    },
-    () => state,
-    () => state,
-  )
+  const s = useStore()
   return name && s.name === name ? s.part : null
+}
+
+export function useSelection() {
+  return useStore().selection
 }
 
 /** Token family of a component that best matches a `data-slot` value, e.g. `card-header` → `header` */
