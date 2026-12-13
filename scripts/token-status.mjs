@@ -10,7 +10,7 @@ for(const n of fs.readdirSync('registry/default/ui').sort()){
   const dir='registry/default/ui/'+n; if(!fs.statSync(dir).isDirectory()) continue
   const src=fs.readdirSync(dir).filter(f=>/\.tsx?$/.test(f)&&!f.includes('stories')).map(f=>fs.readFileSync(dir+'/'+f,'utf8')).join('\n')
   const jf='tokens/components/'+n+'.json'; let tok=0,off=0,parts=''
-  if(fs.existsSync(jf)){const j=JSON.parse(fs.readFileSync(jf))[n]??{};parts=(j.$parts??[]).join(',');const w=(o,p)=>{for(const[k,v]of Object.entries(o)){if(k.startsWith('$')||!v||typeof v!=='object')continue;if('$value'in v){tok++;if(!G.test([...p,k].join('-')))off++}else w(v,[...p,k])}};w(j,[])}
+  if(fs.existsSync(jf)){const j=JSON.parse(fs.readFileSync(jf))[n]??{};parts=(j.$parts??[]).flatMap(p=>typeof p==='string'?[p]:Object.keys(p)).join(',');const w=(o,p)=>{for(const[k,v]of Object.entries(o)){if(k.startsWith('$')||!v||typeof v!=='object')continue;if('$value'in v){tok++;if(!G.test([...p,k].join('-')))off++}else w(v,[...p,k])}};w(j,[])}
   const mod=fs.existsSync(`${dir}/${n}.module.css`)
   const hard=(src.match(HARD)||[]).length
   rows.push({n,json:fs.existsSync(jf),tok,off,parts,mod,hard,radix:RADIX.includes(n)})

@@ -177,7 +177,7 @@ for (const f of readdirSync(path.join(ROOT, 'tokens/components')).filter((x) => 
   for (const [, text] of own) {
     for (const m of text.matchAll(/\b(\w+)\s+as\s+(\w+)/g)) if (rooted.has(m[1])) rooted.add(m[2])
   }
-  for (const part of parts) {
+  for (const part of parts.flatMap((p) => (typeof p === 'string' ? [p] : Object.keys(p)))) {
     const slots = [`${name}-${part}`, part]
     let found = false
     for (const [file, text] of own) {

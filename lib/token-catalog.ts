@@ -66,9 +66,13 @@ function loadGroup(
   traverse(raw, [], group, set, subset, sourceFile, entries)
   const parts = (raw[subset] as { $parts?: unknown } | undefined)?.$parts
   if (set !== 'component' || !Array.isArray(parts)) return entries
+  // `"header"` → tokens `header-*` belong to slot `<name>-header`; `{ "fallback": "text" }` → tokens `text-*` belong to `<name>-fallback`
+  const rules = (parts as (string | Record<string, string>)[]).flatMap((p) =>
+    typeof p === 'string' ? [[p, p]] : Object.entries(p),
+  )
   return entries.map((e) => {
     const key = e.path?.[1] ?? ''
-    const part = (parts as string[]).find((p) => key === p || key.startsWith(`${p}-`))
+    const part = rules.find(([, prefix]) => key === prefix || key.startsWith(`${prefix}-`))?.[0]
     return part ? { ...e, part } : e
   })
 }

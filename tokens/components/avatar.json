@@ -1,6 +1,6 @@
 {
   "avatar": {
-    "$parts": ["badge", "status"],
+    "$parts": ["badge", "status", { "fallback": "text" }],
     "size": {
       "xs": {
         "$type": "dimension",

@@ -81,7 +81,7 @@ Erwartetes Volumen: heute 527 Tokens. Die 701 harten Farbklassen, 395 harten Ma�
 
 ### 2.3 Sub-Komponenten (Parts) ✅
 
-**Umgesetzt (abweichend vom Entwurf unten):** `$parts` ist eine Liste von Part-Namen im Eltern-JSON, z. B. `"$parts": ["header", "title"]`. Die Tokens bleiben flach (`header-px`), damit sich keine öffentliche Variable umbenennt. Eingetragen in 12 Komponenten: card, alert, autocomplete, avatar, breadcrumb, combobox, menu, menubar, navigation-menu, scroll-area, slider, tabs. `styles.root` nachgerüstet an alert-icon, breadcrumb-separator, combobox-item/-chip, menu-item/-separator (Regression: 0 Unterschiede). Checker prüft beide Regeln als Fehler. Themeroller: `lib/token-catalog.ts` setzt `part` am Token, `family()` und `partForSlot()` nutzen es zuerst; die Präfix-Heuristik bleibt nur als Rückfall für Slots ohne Part.
+**Umgesetzt (abweichend vom Entwurf unten):** `$parts` ist eine Liste von Part-Namen im Eltern-JSON, z. B. `"$parts": ["header", "title"]`. Die Tokens bleiben flach (`header-px`), damit sich keine öffentliche Variable umbenennt. Weicht der Slot vom Token-Präfix ab, gilt die Objektform `{ "fallback": "text" }` (Slot `avatar-fallback` → Tokens `avatar-text-*`). Eingetragen in 12 Komponenten: card, alert, autocomplete, avatar, breadcrumb, combobox, menu, menubar, navigation-menu, scroll-area, slider, tabs. `styles.root` nachgerüstet an alert-icon, breadcrumb-separator, combobox-item/-chip, menu-item/-separator (Regression: 0 Unterschiede). Checker prüft beide Regeln als Fehler. Themeroller: `lib/token-catalog.ts` setzt `part` am Token, `family()` und `partForSlot()` nutzen es zuerst; die Präfix-Heuristik bleibt nur als Rückfall für Slots ohne Part.
 
 Ursprünglicher Entwurf:
 
