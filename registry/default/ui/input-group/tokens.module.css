@@ -1,0 +1,20 @@
+/* input-group tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/input-group.json
+   Run: npm run tokens:build */
+
+@layer component-tokens {
+  .root {
+  }
+
+  /* button in input-group */
+  .root {
+    --button-height-xs: var(--input-group-button-height-xs, var(--components-height-xs));
+    --button-px-xs: var(--input-group-button-px-xs, calc(var(--spacing) * 1.5));
+    --button-px-icon-xs: var(--input-group-button-px-icon-xs, calc(var(--spacing) * 1.5));
+    --button-radius-xs: var(--input-group-button-radius-xs, calc(var(--radius) - 3px));
+    --button-text-xs: var(--input-group-button-text-xs, var(--text-sm));
+    --button-icon-size-xs: var(--input-group-button-icon-size-xs, calc(var(--spacing) * 3.5));
+    --button-line-height-xs: var(--input-group-button-line-height-xs, var(--text-sm--line-height));
+    --button-line-height-sm: var(--input-group-button-line-height-sm, var(--text-sm--line-height));
+  }
+}

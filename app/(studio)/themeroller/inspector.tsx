@@ -302,6 +302,10 @@ function ComponentTab({ index, mode, focused }: { index: CatalogIndex; mode: Mod
   const sel = useSelection()
   const scoped = sel && sel.component === name ? sel : null
   // Element without own tokens, e.g. `avatar-image`: the inspector falls back to the nearest part or the whole component
+  const contextTokens = useMemo(
+    () => (scoped?.context ? (index.components.get(scoped.context) ?? []).filter((t) => t.context === name) : []),
+    [index, scoped?.context, name],
+  )
   const borrowed = scoped && scoped.slot !== name && !partForSlot(scoped.component, scoped.slot, tokens)
 
   const groups = useMemo(() => {
@@ -388,9 +392,27 @@ function ComponentTab({ index, mode, focused }: { index: CatalogIndex; mode: Mod
               <h3 className="text-[11px] font-semibold uppercase tracking-wide text-(--studio-muted-fg)">
                 {name} in {scoped.context}
               </h3>
-              <p className="mt-1 text-[11px] text-(--studio-muted-fg)">
-                No context tokens for {name} in {scoped.context} yet. Changes below apply to every {name}.
-              </p>
+              {contextTokens.length ? (
+                <div className="-mx-2.5 mt-1">
+                  {contextTokens.map((t) => (
+                    <TokenField
+                      key={t.cssVar}
+                      token={t}
+                      label={t.cssVar.replace(`${scoped.context}-${name}-`, '')}
+                      override={overrideOf(roller, t.cssVar, mode)}
+                      fallback={fallbackFor(t, mode)}
+                      onChange={(v) => setEffective(t.cssVar, mode, v)}
+                    />
+                  ))}
+                  <p className="px-2.5 pt-1 text-[11px] text-(--studio-muted-fg)">
+                    Set by {scoped.context}; they win over the {name} tokens below.
+                  </p>
+                </div>
+              ) : (
+                <p className="mt-1 text-[11px] text-(--studio-muted-fg)">
+                  No context tokens for {name} in {scoped.context} yet. Changes below apply to every {name}.
+                </p>
+              )}
             </section>
           )}
           <SearchBox value={q} onChange={setQ} />

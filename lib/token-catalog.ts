@@ -64,6 +64,15 @@ function loadGroup(
   const entries: TokenEntry[] = []
   const raw = JSON.parse(readFileSync(filePath, 'utf-8'))
   traverse(raw, [], group, set, subset, sourceFile, entries)
+  // `$contexts.button.height.xs` → `--<name>-button-height-xs`, what <name> sets on its buttons
+  const contexts = (raw[subset] as { $contexts?: Record<string, Record<string, unknown>> } | undefined)?.$contexts
+  if (set === 'component' && contexts) {
+    for (const [child, tokens] of Object.entries(contexts)) {
+      const own: TokenEntry[] = []
+      traverse(tokens, [subset, child], group, set, subset, sourceFile, own)
+      entries.push(...own.map((e) => ({ ...e, context: child })))
+    }
+  }
   const parts = (raw[subset] as { $parts?: unknown } | undefined)?.$parts
   if (set !== 'component' || !Array.isArray(parts)) return entries
   // `"header"` → tokens `header-*` belong to slot `<name>-header`; `{ "fallback": "text" }` → tokens `text-*` belong to `<name>-fallback`
@@ -71,6 +80,7 @@ function loadGroup(
     typeof p === 'string' ? [[p, p]] : Object.entries(p),
   )
   return entries.map((e) => {
+    if (e.context) return e
     const key = e.path?.[1] ?? ''
     const part = rules.find(([, prefix]) => key === prefix || key.startsWith(`${prefix}-`))?.[0]
     return part ? { ...e, part } : e

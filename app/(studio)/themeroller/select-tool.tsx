@@ -10,7 +10,7 @@ import type { CatalogIndex } from './catalog'
 import { CatalogContext } from './link-picker'
 import { partForSlot, setSelection, setTool, useSelection, useTool, useTreeHover, type Tool } from './part-store'
 import { describe, resolvePath, slotChain, slotChildren, type Selection } from './selection'
-import { ownElements, usedTokens } from './usage'
+import { consumingRules, ownElements, usedContextTokens, usedTokens } from './usage'
 
 /** Preview roots carry `data-roller-preview="<component>"` (see PreviewFrame) */
 export const PREVIEW_ATTR = 'data-roller-preview'
@@ -241,6 +241,11 @@ export interface Usage {
 /** Tokens of `name` used by the selected element (and its own sub-elements), else by its whole preview and open popups */
 export function useUsage(name: string): Usage | null {
   const names = useSlotNames()
+  const index = useContext(CatalogContext)
+  const children = useMemo(
+    () => [...new Set((index?.components.get(name) ?? []).flatMap((t) => (t.context ? [t.context] : [])))],
+    [index, name],
+  )
   const sel = useSelection()
   const el = useSelectedElement()
   const [usage, setUsage] = useState<Usage | null>(null)
@@ -253,8 +258,12 @@ export function useUsage(name: string): Usage | null {
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(() => {
         const scopes = scoped ? [scoped] : [root!, ...popupsOf(name)]
+        const rules = consumingRules()
         setUsage({
-          used: usedTokens(scopes.flatMap((s) => ownElements(s, name, names)), name),
+          used: new Set([
+            ...usedTokens(scopes.flatMap((s) => ownElements(s, name, names)), name, rules),
+            ...usedContextTokens(scopes, name, children, names, rules),
+          ]),
           scope: scoped?.getAttribute('data-slot') ?? 'preview',
         })
       })
@@ -272,7 +281,7 @@ export function useUsage(name: string): Usage | null {
       cancelAnimationFrame(frame)
       mo.disconnect()
     }
-  }, [name, names, scoped])
+  }, [name, names, children, scoped])
   return usage
 }
 

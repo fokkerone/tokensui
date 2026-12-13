@@ -85,7 +85,14 @@ export function ComponentTokens({ component }: { component: string }) {
   }
 
   // Flatten all tokens
-  const rows = flatten(rawData)
+  // $contexts: tokens this component passes to children, e.g. --input-group-button-height-xs
+  const contexts = (rawData[component] as { $contexts?: Record<string, Record<string, unknown>> } | undefined)?.$contexts ?? {}
+  const rows = [
+    ...flatten(rawData),
+    ...Object.entries(contexts).flatMap(([child, group]) =>
+      flatten(group, [component, child]).map((row) => ({ ...row, category: `${child} in ${component}` })),
+    ),
+  ]
 
   // Group by category, preserving insertion order
   const grouped: Record<string, TokenRow[]> = {}

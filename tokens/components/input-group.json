@@ -1,0 +1,62 @@
+{
+  "input-group": {
+    "$contexts": {
+      "button": {
+        "height": {
+          "xs": {
+            "$type": "dimension",
+            "$value": "var(--components-height-xs)",
+            "$description": "Button height (size xs) inside an input group"
+          }
+        },
+        "px": {
+          "xs": {
+            "$type": "dimension",
+            "$value": "calc(var(--spacing) * 1.5)",
+            "$description": "Inline padding (size xs)"
+          }
+        },
+        "px-icon": {
+          "xs": {
+            "$type": "dimension",
+            "$value": "calc(var(--spacing) * 1.5)",
+            "$description": "Padding on the icon side (size xs)"
+          }
+        },
+        "radius": {
+          "xs": {
+            "$type": "dimension",
+            "$value": "calc(var(--radius) - 3px)",
+            "$description": "Corner radius (size xs, icon-xs)"
+          }
+        },
+        "text": {
+          "xs": {
+            "$type": "dimension",
+            "$value": "var(--text-sm)",
+            "$description": "Font size (size xs)"
+          }
+        },
+        "icon-size": {
+          "xs": {
+            "$type": "dimension",
+            "$value": "calc(var(--spacing) * 3.5)",
+            "$description": "Icon size (size xs)"
+          }
+        },
+        "line-height": {
+          "xs": {
+            "$type": "number",
+            "$value": "var(--text-sm--line-height)",
+            "$description": "Line height (size xs)"
+          },
+          "sm": {
+            "$type": "number",
+            "$value": "var(--text-sm--line-height)",
+            "$description": "Line height (size sm)"
+          }
+        }
+      }
+    }
+  }
+}

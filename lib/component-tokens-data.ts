@@ -20,6 +20,7 @@ import command from '@/tokens/components/command.json'
 import dialog from '@/tokens/components/dialog.json'
 import hoverCard from '@/tokens/components/hover-card.json'
 import input from '@/tokens/components/input.json'
+import inputGroup from '@/tokens/components/input-group.json'
 import item from '@/tokens/components/item.json'
 import label from '@/tokens/components/label.json'
 import menu from '@/tokens/components/menu.json'
@@ -69,6 +70,7 @@ export const COMPONENT_TOKEN_DATA: Record<string, Record<string, unknown>> = {
   'dialog': dialog as Record<string, unknown>,
   'hover-card': hoverCard as Record<string, unknown>,
   'input': input as Record<string, unknown>,
+  'input-group': inputGroup as Record<string, unknown>,
   'item': item as Record<string, unknown>,
   'label': label as Record<string, unknown>,
   'menu': menu as Record<string, unknown>,

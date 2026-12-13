@@ -16,6 +16,7 @@
  *            (project CSS/TS, tokens/output, Tailwind, tw-animate-css,
  *            Base UI *CssVars, sonner)
  *   error    a $parts entry has no data-slot="<name>-<part>" in the component
+ *   error    a $contexts token sets a --<child>-<token> the child does not define
  *   error    the element rendering a part slot does not carry styles.root
  *            (directly or via a cva whose base contains ${styles.root})
  *   info     token names outside the grammar  --{comp}[-{part}][-{variant}]-{property}[-{state}][-{size}]
@@ -198,6 +199,29 @@ for (const f of readdirSync(path.join(ROOT, 'tokens/components')).filter((x) => 
     }
     if (!found) errors.push(`tokens/components/${f}: part "${part}" has no data-slot="${name}-${part}" in ${dir}`)
   }
+}
+
+// ── $contexts: every context token is a public token of an existing child ───
+const namesOf = new Map(components.map((c) => [c.name, new Set(c.names)]))
+for (const f of readdirSync(path.join(ROOT, 'tokens/components')).filter((x) => x.endsWith('.json'))) {
+  const name = f.replace('.json', '')
+  const contexts = JSON.parse(readFileSync(path.join(ROOT, 'tokens/components', f), 'utf8'))[name]?.$contexts
+  if (!contexts) continue
+  for (const [child, group] of Object.entries(contexts)) {
+    const childNames = namesOf.get(child)
+    if (!childNames) {
+      errors.push(`tokens/components/${f}: context "${child}" has no tokens/components/${child}.json`)
+      continue
+    }
+    const keys = []
+    collectNames(group, [], keys)
+    for (const key of keys) {
+      if (!childNames.has(`${child}-${key}`)) errors.push(`tokens/components/${f}: context token --${name}-${child}-${key} sets --${child}-${key}, which ${child} does not define`)
+    }
+  }
+  const dir = `registry/default/ui/${name}`
+  const imported = [...contents].some(([file, t]) => file.startsWith(`${dir}/`) && /tokens\.module\.css/.test(t))
+  if (!imported) errors.push(`${dir}: tokens.module.css carries $contexts but is never imported (add styles.root to the component)`)
 }
 
 // ── v2 progress metrics (info only, never fail) ─────────────────────────────

@@ -111,7 +111,7 @@ Regel ab v2:
 - [x] Info-Metrik (kein Fehler, kein `--strict`-Abbruch): harte semantische Farbklasse (`bg-primary`, `text-muted-foreground`, …) in einer Komponente, die ein Token-JSON hat. Zähler als Fortschrittsmetrik (Start: 507 in Komponenten mit Token-JSON).
 - [x] Grammatik-Prüfung der Token-Namen (2.1), vorerst als Info-Metrik (Start: 76 von 496 Namen außerhalb). Wird Fehler, sobald Phase 4 durch ist.
 - [x] `$parts`: `sd.config.mjs` braucht keine Änderung (Liste wird ignoriert, Ausgabe identisch); Auswertung in Checker und Themeroller.
-- [ ] `$contexts` (Phase 5) in `sd.config.mjs` auswerten.
+- [x] `$contexts` (Phase 5) in `sd.config.mjs` auswerten.
 
 ## Phase 3: Pilot (je eine Komponente pro Klasse)
 
@@ -162,6 +162,12 @@ Komponenten ohne Token-JSON (context-menu, field, fieldset, form, input-group, p
 3. **Icons** sind keine Komponenten. Neue globale Familie `--icon-size` und `--icon-fg`, verbraucht von einer Basisregel `svg:not([class*='size-'])` in den Komponenten, die Icons enthalten. Jede Komponente setzt `--icon-size` aus ihrem eigenen `icon-size-{size}`. Ein Kontext kann es überschreiben. Ersetzt die heute 150 `[&_svg]`- und `[&_[data-slot=…]]`-Selektoren schrittweise.
 4. **Größen-Vererbung** (Button `sm` in InputGroup `sm`): vorerst explizit über `$contexts`. Eine automatische Größen-Kaskade (`data-size` erben) ist ein späterer Schritt (siehe Bericht).
 5. Theme-JSON bekommt einen Block `contexts`. Der heutige Einzelfall `[data-theme='orange'] [data-slot='card'] { --button-radius }` wird dorthin migriert.
+
+**Umsetzung (13.12.2026), Pilot `input-group` → `button`:**
+1. ✅ Generator: `$contexts` im Komponenten-JSON → zweiter `.root`-Block in `<eltern>/tokens.module.css`, der `--<kind>-<token>: var(--<eltern>-<kind>-<token>, <default>)` setzt, Dark über `$extensions.mode.dark`. **Abweichung vom Plan:** gesetzt auf dem Eltern-Root und vererbt, nicht per `:where([data-slot='<kind>'])`. Grund: Als `asChild`-Trigger trägt der Button `data-slot="dropdown-menu-trigger"` und wäre sonst nicht erreichbar. Ein Parser in `sd.config.mjs` blendet `$contexts` für Style Dictionary aus; Komponenten nur mit Kontexten (input-group) schreibt die Schleife selbst.
+2. ✅ Katalog: Kontext-Tokens als öffentliche Tokens des Eltern mit Feld `context`; Prüfer: Kind muss existieren und das Token muss ein öffentliches Token des Kindes sein.
+3. ✅ `input-group.json` neu (nur `$contexts.button`), `InputGroupButton` gibt `size` an den Button weiter, die harten Klassen (`h-6`, `px-1.5`, `rounded-[calc(var(--radius)-3px)]`, `size-3.5` …) werden durch die Kontext-Defaults ersetzt. Regression: `xs` und Dropdown-Trigger 0. Bewusste Änderung: `size="sm"` hatte keine Klassen und lief als `md`-Button (36px); jetzt echter `sm`-Button (32px), wie im Original von shadcn. Unsichtbar: Icon-Buttons haben `min-width`/`gap`/`font-weight` des Buttons statt der `md`-Werte (nur ein Icon, kein Text).
+4. ✅ Inspector: Abschnitt „button in input-group“ zeigt und bearbeitet die Kontext-Tokens; beim Eltern ein eigener Abschnitt „Contexts“.
 
 Erste Kontexte (nach heutiger Nutzung im Code):
 

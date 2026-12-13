@@ -14,6 +14,8 @@ export interface TokenEntry {
   sourceFile: string
   /** Component part from `$parts` this token belongs to, e.g. "header" for card-header-px */
   part?: string
+  /** Child component this token is passed to via `$contexts`, e.g. "button" for input-group-button-height-xs */
+  context?: string
   // palette-specific
   scale?: string
   step?: string

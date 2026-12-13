@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { ownElements, usedTokens } from './usage'
+import { ownElements, usedContextTokens, usedTokens } from './usage'
 
 const NAMES = ['card', 'avatar']
 
@@ -50,5 +50,23 @@ describe('ownElements', () => {
     )
     const ids = ownElements(document.getElementById('card')!, 'card', NAMES).map((e) => e.id)
     expect(ids).toEqual(['card', 'h', 't'])
+  })
+})
+
+describe('usedContextTokens', () => {
+  it('maps what a child consumes to the parent context token', () => {
+    mount(
+      `.btn { height: var(--c-button-height-xs) }`,
+      `<div id="g" data-slot="input-group"><button class="btn" data-slot="button"></button>
+         <span data-slot="input-group-addon"></span></div>`,
+    )
+    const used = usedContextTokens([document.getElementById('g')!], 'input-group', ['button'], ['input-group', 'button'])
+    expect([...used]).toEqual(['input-group-button-height-xs'])
+  })
+
+  it('misses a child whose data-slot was replaced by an asChild trigger (known limit)', () => {
+    mount(`.btn { height: var(--c-button-height-xs) }`, '<div id="g" data-slot="input-group"><button class="btn" data-slot="menu-trigger"></button></div>')
+    const used = usedContextTokens([document.getElementById('g')!], 'input-group', ['button'], ['input-group', 'button', 'menu'])
+    expect([...used]).toEqual([])
   })
 })

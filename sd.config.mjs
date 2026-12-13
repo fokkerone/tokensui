@@ -137,47 +137,95 @@ function getBlock(token) {
 // `import styles from "./tokens.module.css"` in the component's variants.ts
 // (styles.root appended to the root cva's base class string).
 
+// `$contexts` holds tokens a component passes to its children; they are written by the
+// component-module format below, not as regular tokens of the component.
+StyleDictionary.registerParser({
+  name: "strip-contexts",
+  pattern: /\.json$/,
+  parser: ({ contents }) =>
+    JSON.parse(contents, (key, value) => (key === "$contexts" ? undefined : value)),
+});
+
+/** `{ height: { xs: { $value } } }` → [['height-xs', token], …] */
+function flattenTokens(group, prefix = []) {
+  return Object.entries(group).flatMap(([key, val]) => {
+    if (key.startsWith("$") || !val || typeof val !== "object") return [];
+    return "$value" in val
+      ? [[[...prefix, key].join("-"), val]]
+      : flattenTokens(val, [...prefix, key]);
+  });
+}
+
+/** CSS Module text for one component: own tokens on `.root`, `$contexts` on its children */
+function componentModule(compName, allTokens, contextGroups) {
+  // Own tokens referenced from another own token resolve to the private --c- value
+  const own = new Set(allTokens.map((t) => t.name));
+  const resolveOwn = (value) =>
+    String(value).replace(/var\(--([\w-]+)(?=[,)])/g, (m, n) =>
+      own.has(n) ? `var(--c-${n}` : m,
+    );
+  // A value that already wraps its own public var (`var(--x, fb)`) would become self-referential
+  const unwrapSelf = (t, value) => {
+    const m = String(value).match(
+      new RegExp(`^var\\(--${t.name}\\s*,\\s*([\\s\\S]*)\\)$`),
+    );
+    return m ? m[1] : value;
+  };
+  const line = (t, value) =>
+    `    --c-${t.name}: var(--${t.name}, ${resolveOwn(unwrapSelf(t, value))});`;
+  const vars = allTokens.map((t) => line(t, t.$value ?? t.value));
+  // $extensions.mode.dark → :global(.dark) .root override
+  const darkVars = allTokens
+    .filter((t) => t.original?.$extensions?.mode?.dark)
+    .map((t) => line(t, t.original.$extensions.mode.dark));
+  // $contexts: what this component passes to child components. Set on `.root` and inherited, so it
+  // reaches the child even when its data-slot is replaced (asChild triggers). The value is a public
+  // token of this component, e.g. --input-group-button-height-xs.
+  const contexts = Object.entries(contextGroups ?? {}).map(([child, group]) => {
+    const tokens = flattenTokens(group);
+    const ctxLine = (key, value) =>
+      `    --${child}-${key}: var(--${compName}-${child}-${key}, ${resolveOwn(value)});`;
+    return {
+      child,
+      light: tokens.map(([key, t]) => ctxLine(key, t.$value)),
+      dark: tokens
+        .filter(([, t]) => t.$extensions?.mode?.dark)
+        .map(([key, t]) => ctxLine(key, t.$extensions.mode.dark)),
+    };
+  });
+  const contextLines = contexts.flatMap(({ child, light, dark }) => [
+    ``,
+    `  /* ${child} in ${compName} */`,
+    `  .root {`,
+    ...light,
+    `  }`,
+    ...(dark.length
+      ? [``, `  :global(.dark) .root {`, ...dark, `  }`]
+      : []),
+  ]);
+
+  return [
+    `/* ${compName} tokens — AUTO-GENERATED, do not edit`,
+    `   Source: tokens/components/${compName}.json`,
+    `   Run: npm run tokens:build */`,
+    "",
+    `@layer component-tokens {`,
+    `  .root {`,
+    ...vars,
+    `  }`,
+    ...(darkVars.length
+      ? [``, `  :global(.dark) .root {`, ...darkVars, `  }`]
+      : []),
+    ...contextLines,
+    `}`,
+    "",
+  ].join("\n");
+}
+
 StyleDictionary.registerFormat({
   name: "css/token-system/component-module",
-  format: ({ dictionary, options }) => {
-    const compName = options.componentName;
-    // Own tokens referenced from another own token resolve to the private --c- value
-    const own = new Set(dictionary.allTokens.map((t) => t.name));
-    const resolveOwn = (value) =>
-      String(value).replace(/var\(--([\w-]+)(?=[,)])/g, (m, n) =>
-        own.has(n) ? `var(--c-${n}` : m,
-      );
-    // A value that already wraps its own public var (`var(--x, fb)`) would become self-referential
-    const unwrapSelf = (t, value) => {
-      const m = String(value).match(
-        new RegExp(`^var\\(--${t.name}\\s*,\\s*([\\s\\S]*)\\)$`),
-      );
-      return m ? m[1] : value;
-    };
-    const line = (t, value) =>
-      `    --c-${t.name}: var(--${t.name}, ${resolveOwn(unwrapSelf(t, value))});`;
-    const vars = dictionary.allTokens.map((t) => line(t, t.$value ?? t.value));
-    // $extensions.mode.dark → :global(.dark) .root override
-    const darkVars = dictionary.allTokens
-      .filter((t) => t.original?.$extensions?.mode?.dark)
-      .map((t) => line(t, t.original.$extensions.mode.dark));
-
-    return [
-      `/* ${compName} tokens — AUTO-GENERATED, do not edit`,
-      `   Source: tokens/components/${compName}.json`,
-      `   Run: npm run tokens:build */`,
-      "",
-      `@layer component-tokens {`,
-      `  .root {`,
-      ...vars,
-      `  }`,
-      ...(darkVars.length
-        ? [``, `  :global(.dark) .root {`, ...darkVars, `  }`]
-        : []),
-      `}`,
-      "",
-    ].join("\n");
-  },
+  format: ({ dictionary, options }) =>
+    componentModule(options.componentName, dictionary.allTokens, options.contexts),
 });
 
 // ─── CSS Format ───────────────────────────────────────────────────────────────
@@ -471,6 +519,7 @@ StyleDictionary.registerFormat({
 // ─── Style Dictionary Instance ────────────────────────────────────────────────
 
 const sd = new StyleDictionary({
+  parsers: ["strip-contexts"],
   // Source ONLY from new 3-tier structure.
   // Old flat tokens/*.json are kept as backup but excluded.
   source: [
@@ -546,28 +595,37 @@ for (const theme of THEMES) {
 // component folder. Consumed directly via
 // `import styles from "./tokens.module.css"` in that component's variants.ts.
 
-import { readdirSync } from "fs";
+import { readdirSync, readFileSync, writeFileSync } from "fs";
 
 const COMPONENTS = readdirSync("tokens/components")
   .filter((f) => f.endsWith(".json"))
   .map((f) => f.replace(".json", ""));
 
 for (const comp of COMPONENTS) {
+  const contexts = JSON.parse(readFileSync(`tokens/components/${comp}.json`, "utf8"))[comp]?.$contexts;
   const compSd = new StyleDictionary({
+    parsers: ["strip-contexts"],
     source: [`tokens/components/${comp}.json`],
     platforms: {
       css: {
-        transformGroup: "css/semantic",
+          transformGroup: "css/semantic",
         buildPath: `registry/default/ui/${comp}/`,
         files: [
           {
             destination: "tokens.module.css",
             format: "css/token-system/component-module",
-            options: { componentName: comp },
+            options: {
+              componentName: comp,
+              contexts,
+            },
           },
         ],
       },
     },
   });
   await compSd.buildAllPlatforms();
+  // Style Dictionary skips files without tokens; a component may only pass contexts to children
+  if (contexts && (await compSd.getPlatformTokens("css")).allTokens.length === 0) {
+    writeFileSync(`registry/default/ui/${comp}/tokens.module.css`, componentModule(comp, [], contexts));
+  }
 }

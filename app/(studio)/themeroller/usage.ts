@@ -74,3 +74,20 @@ export function ownElements(scope: Element, name: string, names: readonly string
   }
   return out
 }
+
+/**
+ * Context tokens of `name` (`input-group-button-height-xs`) in use: a `child` component inside one of
+ * the scopes consumes the token the context sets (`--c-button-height-xs`).
+ */
+export function usedContextTokens(scopes: readonly Element[], name: string, children: readonly string[], names: readonly string[], rules = consumingRules()): Set<string> {
+  const used = new Set<string>()
+  for (const child of children) {
+    const els = scopes.flatMap((s) =>
+      Array.from(s.querySelectorAll('[data-slot]')).filter((el) => componentForSlot(el.getAttribute('data-slot') ?? '', names) === child),
+    )
+    const roots = els.filter((el) => !els.some((o) => o !== el && o.contains(el)))
+    const own = roots.flatMap((r) => ownElements(r, child, names))
+    for (const t of usedTokens(own, child, rules)) used.add(`${name}-${t}`)
+  }
+  return used
+}

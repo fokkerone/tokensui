@@ -10,6 +10,7 @@ import { existsSync, readdirSync, readFileSync } from 'fs'
 const args = process.argv.slice(2)
 const [a = 'before', b = 'after'] = args.filter((x) => !x.startsWith('--'))
 const allow = new Set((args.find((x) => x.startsWith('--allow='))?.slice(8) ?? '').split(',').filter(Boolean))
+const LIMIT = Number(process.env.LIMIT ?? 25)
 const json = args.includes('--json')
 const dir = (p) => `.regression/data/${p}`
 
@@ -54,8 +55,8 @@ else {
   const byPage = Object.groupBy(diffs, (d) => d.page)
   for (const [page, list] of Object.entries(byPage)) {
     console.log(`\n${page} (${list.length})`)
-    for (const d of list.slice(0, 25)) console.log(`  ${d.mode.padEnd(6)} ${d.el.padEnd(32)} ${d.prop.padEnd(28)} ${d.a}  →  ${d.b}`)
-    if (list.length > 25) console.log(`  … ${list.length - 25} more`)
+    for (const d of list.slice(0, LIMIT)) console.log(`  ${d.mode.padEnd(6)} ${d.el.padEnd(32)} ${d.prop.padEnd(28)} ${d.a}  →  ${d.b}`)
+    if (list.length > LIMIT) console.log(`  … ${list.length - LIMIT} more`)
   }
   if (missing.length) console.log(`\nmissing in ${b}: ${missing.join(', ')}`)
   console.log(`\n${diffs.length} difference(s) in ${Object.keys(byPage).length} page(s)`)
