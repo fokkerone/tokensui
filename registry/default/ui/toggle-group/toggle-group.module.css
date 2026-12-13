@@ -1,0 +1,24 @@
+/* toggle-group: styles driven by --c-toggle-group-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .toggleGroup {
+    gap: var(--c-toggle-group-gap);
+    border-radius: var(--c-toggle-group-radius);
+  }
+
+  .item[data-variant="outline"] {
+    border-radius: 0;
+  }
+
+  .item[data-variant="outline"]:first-child {
+    border-start-start-radius: var(--c-toggle-group-radius);
+    border-end-start-radius: var(--c-toggle-group-radius);
+  }
+
+  .item[data-variant="outline"]:last-child {
+    border-start-end-radius: var(--c-toggle-group-radius);
+    border-end-end-radius: var(--c-toggle-group-radius);
+  }
+}
+/* tokens-to-module: end */

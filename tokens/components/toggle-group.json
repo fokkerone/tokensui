@@ -1,6 +1,14 @@
 {
   "toggle-group": {
-    "gap": { "$type": "dimension", "$value": "var(--components-gap-xs)", "$description": "0.25rem — gap-1 between items (default variant)" },
-    "radius": { "$type": "dimension", "$value": "var(--components-radius-md)", "$description": "rounded-md — group and outline end items" }
+    "gap": {
+      "$type": "dimension",
+      "$value": "var(--components-gap-xs)",
+      "$description": "0.25rem — gap-1 between items (default variant)"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "var(--components-radius-md)",
+      "$description": "rounded-md — group and outline end items"
+    }
   }
 }
