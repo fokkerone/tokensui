@@ -16,5 +16,21 @@
     --c-radio-radius: var(--radio-radius, var(--components-radius-full));
     --c-radio-border-width: var(--radio-border-width, 1px);
     --c-radio-gap: var(--radio-gap, var(--components-gap-md));
+    --c-radio-item-span-bg: var(--radio-item-span-bg, var(--primary-foreground));
+    --c-radio-item-border: var(--radio-item-border, var(--input));
+    --c-radio-item-border-focus: var(--radio-item-border-focus, var(--ring));
+    --c-radio-item-ring-focus: var(--radio-item-ring-focus, color-mix(in oklab, var(--ring) 50%, transparent));
+    --c-radio-item-border-invalid: var(--radio-item-border-invalid, var(--destructive));
+    --c-radio-item-ring-invalid: var(--radio-item-ring-invalid, color-mix(in oklab, var(--destructive) 20%, transparent));
+    --c-radio-item-bg: var(--radio-item-bg, color-mix(in oklab, var(--input) 30%, transparent));
+    --c-radio-item-border-checked: var(--radio-item-border-checked, var(--primary));
+    --c-radio-item-bg-checked: var(--radio-item-bg-checked, var(--primary));
+    --c-radio-item-fg-checked: var(--radio-item-fg-checked, var(--primary-foreground));
+  }
+
+  :global(.dark) .root {
+    --c-radio-item-border-invalid: var(--radio-item-border-invalid, color-mix(in oklab, var(--destructive) 50%, transparent));
+    --c-radio-item-ring-invalid: var(--radio-item-ring-invalid, color-mix(in oklab, var(--destructive) 40%, transparent));
+    --c-radio-item-bg-checked: var(--radio-item-bg-checked, var(--primary));
   }
 }

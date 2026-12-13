@@ -1,7 +1,8 @@
 import { cva } from "class-variance-authority";
 import styles from "./tokens.module.css";
+import local from "./radio-group.module.css";
 
-const radioGroupVariants = cva(`grid w-full gap-(--c-radio-gap) ${styles.root}`, {
+const radioGroupVariants = cva(`grid w-full ${styles.root} ${local.radioGroup}`, {
   variants: {
     variant: {
       primary: "",
@@ -20,13 +21,13 @@ const radioGroupVariants = cva(`grid w-full gap-(--c-radio-gap) ${styles.root}`,
 });
 
 const radioItemVariants = cva(
-  `group/radio-group-item peer relative flex aspect-square shrink-0 rounded-(--c-radio-radius) border-(length:--c-radio-border-width) border-input outline-none after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:aria-checked:border-primary dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground dark:data-checked:bg-primary ${styles.root}`,
+  `group/radio-group-item peer relative flex aspect-square shrink-0 outline-none after:absolute after:-inset-x-3 after:-inset-y-2 disabled:cursor-not-allowed disabled:opacity-50 ${styles.root} ${local.radioItem}`,
   {
     variants: {
       size: {
-        sm: "size-(--c-radio-size-sm) [&_[data-slot=radio-group-indicator]>span]:size-(--c-radio-icon-size-sm)",
-        md: "size-(--c-radio-size-md) [&_[data-slot=radio-group-indicator]>span]:size-(--c-radio-icon-size-md)",
-        lg: "size-(--c-radio-size-lg) [&_[data-slot=radio-group-indicator]>span]:size-(--c-radio-icon-size-lg)",
+        sm: local.radioItemSizeSm,
+        md: local.radioItemSizeMd,
+        lg: local.radioItemSizeLg,
       },
     },
     defaultVariants: {
