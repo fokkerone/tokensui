@@ -7,7 +7,7 @@ import { PREVIEWS } from '@/lib/themeroller/previews.generated'
 import { selectComponent, useRoller } from '@/lib/themeroller/store'
 import type { CatalogIndex } from './catalog'
 import { CatalogContext } from './link-picker'
-import { partForSlot, setSelection, setTool, useSelection, useTool, type Tool } from './part-store'
+import { partForSlot, setSelection, setTool, useSelection, useTool, useTreeHover, type Tool } from './part-store'
 import { describe, resolvePath, slotChain, slotChildren, type Selection } from './selection'
 import { ownElements, usedTokens } from './usage'
 
@@ -87,7 +87,7 @@ export function useSlotNames() {
   return useMemo(() => [...new Set([...(index?.componentNames ?? []), ...Object.keys(PREVIEWS)])], [index])
 }
 
-const previewRoot = (frame: string) => document.querySelector(`[${PREVIEW_ATTR}="${CSS.escape(frame)}"]`)
+export const previewRoot = (frame: string) => document.querySelector(`[${PREVIEW_ATTR}="${CSS.escape(frame)}"]`)
 
 /** Select `el` inside a preview: store the selection, focus its component and token part */
 export function pick(el: Element, names: readonly string[], index: CatalogIndex | null) {
@@ -109,7 +109,7 @@ export function pick(el: Element, names: readonly string[], index: CatalogIndex 
 }
 
 /** Element of the current selection, re-found after re-renders */
-function useSelectedElement() {
+export function useSelectedElement() {
   const sel = useSelection()
   const [el, setEl] = useState<Element | null>(null)
   useEffect(() => {
@@ -238,7 +238,9 @@ export function SelectionOverlay({ box }: { box: RefObject<HTMLElement | null> }
   const sel = useSelection()
   const selected = useSelectedElement()
   const [hover, setHover] = useState<Hit | null>(null)
-  const hoverRect = useRect(tool === 'select' ? (hover?.el ?? null) : null, box)
+  const treeHover = useTreeHover()
+  const hoverEl = treeHover ?? (tool === 'select' ? (hover?.el ?? null) : null)
+  const hoverRect = useRect(hoverEl, box)
   const selectedRect = useRect(selected, box)
   const focused = useRoller().workspace.selected
 
@@ -292,8 +294,8 @@ export function SelectionOverlay({ box }: { box: RefObject<HTMLElement | null> }
   return (
     <>
       {sel && selectedRect && <Outline rect={selectedRect} label={selectionLabel(sel)} variant="selected" />}
-      {tool === 'select' && hover && hoverRect && hover.el !== selected && (
-        <Outline rect={hoverRect} label={selectionLabel(hover.sel)} variant="hover" />
+      {hoverEl && hoverRect && hoverEl !== selected && (
+        <Outline rect={hoverRect} label={treeHover?.getAttribute('data-slot') ?? (hover ? selectionLabel(hover.sel) : '')} variant="hover" />
       )}
     </>
   )

@@ -69,3 +69,24 @@ export function partForSlot(name: string, slot: string, tokens: CatalogToken[]):
       .sort((a, b) => b.length - a.length)[0] ?? null
   )
 }
+
+// Element hovered in the layers tree; the canvas outlines it in any tool
+let treeHover: Element | null = null
+const hoverListeners = new Set<() => void>()
+
+export function setTreeHover(el: Element | null) {
+  if (el === treeHover) return
+  treeHover = el
+  hoverListeners.forEach((l) => l())
+}
+
+export function useTreeHover() {
+  return useSyncExternalStore(
+    (cb) => {
+      hoverListeners.add(cb)
+      return () => hoverListeners.delete(cb)
+    },
+    () => treeHover,
+    () => null,
+  )
+}
