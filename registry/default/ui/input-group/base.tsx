@@ -9,6 +9,7 @@ import { Input } from "@/registry/default/ui/input/base";
 import { Textarea } from "@/registry/default/ui/textarea/base";
 import tokenStyles from "./tokens.module.css";
 import { inputGroupAddonVariants, inputGroupButtonVariants } from "./variants";
+import local from "./input-group.module.css";
 
 function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -16,7 +17,7 @@ function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="input-group"
       role="group"
       className={cn(
-        "border-(--c-input-group-border) bg-(--c-input-group-bg) has-[[data-slot=input-group-control]:focus-visible]:border-(--c-input-group-border-focus) has-[[data-slot=input-group-control]:focus-visible]:ring-(--c-input-group-ring) has-[[data-slot][aria-invalid=true]]:ring-(--c-input-group-ring-invalid) has-[[data-slot][aria-invalid=true]]:border-(--c-input-group-border-invalid) has-disabled:bg-(--c-input-group-bg-disabled) h-(--c-input-group-height) rounded-(--c-input-group-radius) border transition-colors in-data-[slot=combobox-content]:focus-within:border-inherit in-data-[slot=combobox-content]:focus-within:ring-0 has-disabled:opacity-(--c-input-group-opacity-disabled) has-[[data-slot=input-group-control]:focus-visible]:ring-(length:--c-input-group-ring-width) has-[[data-slot][aria-invalid=true]]:ring-(length:--c-input-group-ring-width) has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5 group/input-group relative flex w-full min-w-0 items-center outline-none has-[>textarea]:h-auto",
+        `border transition-colors in-data-[slot=combobox-content]:focus-within:border-inherit in-data-[slot=combobox-content]:focus-within:ring-0 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5 group/input-group relative flex w-full min-w-0 items-center outline-none has-[>textarea]:h-auto ${local.inputGroup}`,
         tokenStyles.root,
         className,
       )}
@@ -73,7 +74,7 @@ function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       className={cn(
-        "text-(--c-input-group-addon-fg) gap-(--c-input-group-addon-gap) text-(length:--c-input-group-addon-text) leading-(--c-input-group-addon-leading) [&_svg:not([class*='size-'])]:size-(--c-input-group-addon-icon-size) flex items-center [&_svg]:pointer-events-none",
+        `flex items-center [&_svg]:pointer-events-none ${local.textSpan}`,
         className,
       )}
       {...props}
