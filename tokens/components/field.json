@@ -1,0 +1,41 @@
+{
+  "field": {
+    "fg-invalid": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "label-bg-checked": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--primary) 5%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--primary) 10%, transparent)"
+        }
+      }
+    },
+    "label-border-checked": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "description-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "description-link-fg-hover": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "separator-content-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "separator-content-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "error-fg": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    }
+  }
+}
