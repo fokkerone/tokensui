@@ -2,6 +2,9 @@
    Source: tokens/components/textarea.json
    Run: npm run tokens:build */
 
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 @layer component-tokens {
   .root {
     --c-textarea-px-sm: var(--textarea-px-sm, calc(var(--spacing) * 2.5));
@@ -15,5 +18,19 @@
     --c-textarea-text-lg: var(--textarea-text-lg, var(--components-text-md));
     --c-textarea-radius: var(--textarea-radius, var(--components-radius-md));
     --c-textarea-border-width: var(--textarea-border-width, 1px);
+    --c-textarea-bg: var(--textarea-bg, var(--background));
+    --c-textarea-border: var(--textarea-border, var(--input));
+    --c-textarea-shadow-color: var(--textarea-shadow-color, color-mix(in oklab, var(--black) 5%, transparent));
+    --c-textarea-fg: var(--textarea-fg, var(--foreground));
+    --c-textarea-placeholder-fg: var(--textarea-placeholder-fg, color-mix(in oklab, var(--muted-foreground) 80%, transparent));
+    --c-textarea-border-focus: var(--textarea-border-focus, var(--ring));
+    --c-textarea-ring-focus: var(--textarea-ring-focus, color-mix(in oklab, var(--ring) 30%, transparent));
+    --c-textarea-border-invalid: var(--textarea-border-invalid, color-mix(in oklab, var(--destructive) 60%, transparent));
+    --c-textarea-ring-invalid: var(--textarea-ring-invalid, color-mix(in oklab, var(--destructive) 10%, transparent));
+  }
+
+  :global(.dark) .root {
+    --c-textarea-border-invalid: var(--textarea-border-invalid, var(--destructive));
+    --c-textarea-ring-invalid: var(--textarea-ring-invalid, color-mix(in oklab, var(--destructive) 20%, transparent));
   }
 }
