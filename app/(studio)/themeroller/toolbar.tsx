@@ -71,8 +71,8 @@ function IconBtn({
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        'flex size-8 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40',
-        active && 'bg-muted text-foreground',
+        'flex size-8 cursor-pointer items-center justify-center rounded-md text-(--studio-muted-fg) transition-colors hover:bg-(--studio-muted) hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40',
+        active && 'bg-(--studio-muted) text-foreground',
       )}
     >
       {children}
@@ -172,7 +172,7 @@ export function Toolbar({ index, viewport, onViewport, zoom, onZoom }: Props) {
       <Picker
         triggerLabel="Switch theme"
         trigger={<span className="max-w-32 truncate font-medium">{theme?.name}</span>}
-        triggerClassName="h-8 border border-border bg-background px-2.5 text-xs"
+        triggerClassName="h-8 border border-(--studio-line) bg-(--studio-field) px-2.5 text-xs"
         items={Object.values(themes).map((t) => ({
           id: t.id,
           label: t.name,
@@ -189,7 +189,7 @@ export function Toolbar({ index, viewport, onViewport, zoom, onZoom }: Props) {
         aria-label="Theme name"
         value={theme?.name ?? ''}
         onChange={(e) => renameTheme(e.target.value)}
-        className="h-8 w-32 rounded-md border border-transparent bg-transparent px-2 text-xs outline-none hover:border-border focus-visible:border-border focus-visible:ring-2 focus-visible:ring-ring"
+        className="h-8 w-32 rounded-md border border-transparent bg-transparent px-2 text-xs outline-none hover:border-(--studio-line) focus-visible:border-(--studio-line) focus-visible:ring-2 focus-visible:ring-ring"
       />
       <IconBtn label="New empty theme" onClick={() => addTheme(createTheme('Untitled'))}>
         <PlusIcon className="size-4" />
@@ -200,7 +200,7 @@ export function Toolbar({ index, viewport, onViewport, zoom, onZoom }: Props) {
       <Picker
         triggerLabel="New theme from shipped theme"
         trigger={<span className="text-[11px]">From…</span>}
-        triggerClassName="h-8 px-2 text-muted-foreground hover:bg-muted hover:text-foreground"
+        triggerClassName="h-8 px-2 text-(--studio-muted-fg) hover:bg-(--studio-muted) hover:text-foreground"
         items={[...index.shipped.keys()].map((n) => ({ id: n, label: n }))}
         onPick={fromShipped}
         placeholder="Shipped theme…"
@@ -224,7 +224,7 @@ export function Toolbar({ index, viewport, onViewport, zoom, onZoom }: Props) {
         aria-label="Zoom"
         value={zoom}
         onChange={(e) => onZoom(Number(e.target.value))}
-        className="h-8 cursor-pointer rounded-md border border-transparent bg-transparent px-1 text-xs text-muted-foreground hover:border-border focus-visible:ring-2 focus-visible:ring-ring"
+        className="h-8 cursor-pointer rounded-md border border-transparent bg-transparent px-1 text-xs text-(--studio-muted-fg) hover:border-(--studio-line) focus-visible:ring-2 focus-visible:ring-ring"
       >
         {[50, 75, 100, 125, 150].map((z) => (
           <option key={z} value={z}>

@@ -69,7 +69,7 @@ const TokenNode = memo(function TokenNode({ data, selected }: NodeProps<Node<Tok
   return (
     <div
       className={cn(
-        'rounded-md border bg-card px-2.5 py-2 text-[10px] text-card-foreground shadow-sm',
+        'rounded-md border bg-(--studio-field) px-2.5 py-2 text-[10px] text-card-foreground shadow-sm',
         tier.border,
         own ? 'ring-1 ring-emerald-400/30' : 'opacity-95',
         used && !selected && styles.used,
@@ -82,7 +82,7 @@ const TokenNode = memo(function TokenNode({ data, selected }: NodeProps<Node<Tok
       )}
       <div className="mb-1 flex items-center gap-1.5">
         <span className={cn('size-1.5 shrink-0 rounded-full', tier.dot)} />
-        <span className="truncate text-[8px] font-medium uppercase tracking-wide text-muted-foreground">
+        <span className="truncate text-[8px] font-medium uppercase tracking-wide text-(--studio-muted-fg)">
           {token.set} · {token.type}
         </span>
         {removable && (
@@ -90,7 +90,7 @@ const TokenNode = memo(function TokenNode({ data, selected }: NodeProps<Node<Tok
             type="button"
             aria-label={`Remove ${token.cssVar} from graph`}
             onClick={() => onRemove(token.cssVar)}
-            className="nodrag ml-auto cursor-pointer text-muted-foreground hover:text-destructive"
+            className="nodrag ml-auto cursor-pointer text-(--studio-muted-fg) hover:text-destructive"
           >
             <XIcon className="size-3" />
           </button>
@@ -105,7 +105,7 @@ const TokenNode = memo(function TokenNode({ data, selected }: NodeProps<Node<Tok
             type="button"
             aria-label={`Edit colour ${token.cssVar}`}
             onClick={() => editorWindow.open(id)}
-            className="relative size-5 shrink-0 cursor-pointer overflow-hidden rounded border border-border focus-visible:ring-2 focus-visible:ring-ring"
+            className="relative size-5 shrink-0 cursor-pointer overflow-hidden rounded border border-(--studio-line) focus-visible:ring-2 focus-visible:ring-ring"
           >
             <span className="absolute inset-0" style={{ background: override ?? fallback }} />
           </button>
@@ -117,8 +117,8 @@ const TokenNode = memo(function TokenNode({ data, selected }: NodeProps<Node<Tok
           aria-label={`Value of ${token.cssVar}`}
           onChange={(e) => onChange(token.cssVar, e.target.value === '' ? undefined : e.target.value)}
           className={cn(
-            'h-6 min-w-0 flex-1 rounded border bg-background px-1.5 font-mono text-[10px] outline-none placeholder:text-muted-foreground/60 focus-visible:ring-2 focus-visible:ring-ring',
-            modified ? 'border-primary/50' : 'border-border',
+            'h-6 min-w-0 flex-1 rounded border bg-(--studio-field) px-1.5 font-mono text-[10px] outline-none placeholder:text-(--studio-muted-fg)/60 focus-visible:ring-2 focus-visible:ring-ring',
+            modified ? 'border-primary/50' : 'border-(--studio-line)',
           )}
         />
         <button
@@ -126,7 +126,7 @@ const TokenNode = memo(function TokenNode({ data, selected }: NodeProps<Node<Tok
           aria-label={`Open editor for ${token.cssVar}`}
           title="Open editor"
           onClick={() => editorWindow.open(id)}
-          className="flex size-5 shrink-0 cursor-pointer items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex size-5 shrink-0 cursor-pointer items-center justify-center rounded text-(--studio-muted-fg) hover:bg-(--studio-muted) hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
         >
           <Maximize2Icon className="size-3" />
         </button>
@@ -385,12 +385,12 @@ export function TokenGraph({ index, name, mode }: { index: CatalogIndex; name: s
     })
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-card">
-      <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-border px-3 py-1.5 text-[11px]">
-        <span className="font-semibold uppercase tracking-wide text-muted-foreground">Token graph</span>
-        <span className="text-muted-foreground">{name}</span>
+    <div className="flex h-full min-h-0 flex-col bg-(--studio-panel)">
+      <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-(--studio-line) px-3 py-1.5 text-[11px]">
+        <span className="font-semibold uppercase tracking-wide text-(--studio-muted-fg)">Token graph</span>
+        <span className="text-(--studio-muted-fg)">{name}</span>
         {usage && (
-          <div role="radiogroup" aria-label="Graph view" className="ml-2 inline-flex rounded-md bg-muted p-0.5">
+          <div role="radiogroup" aria-label="Graph view" className="ml-2 inline-flex rounded-md bg-(--studio-muted) p-0.5">
             {(['used', 'all'] as const).map((v) => (
               <button
                 key={v}
@@ -400,7 +400,7 @@ export function TokenGraph({ index, name, mode }: { index: CatalogIndex; name: s
                 onClick={() => setView(v)}
                 className={cn(
                   'h-5 cursor-pointer rounded px-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                  view === v ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground',
+                  view === v ? 'bg-(--studio-field) text-foreground shadow-sm' : 'text-(--studio-muted-fg) hover:text-foreground',
                 )}
               >
                 {v === 'used' ? 'Used' : 'All'}
@@ -416,8 +416,8 @@ export function TokenGraph({ index, name, mode }: { index: CatalogIndex; name: s
               aria-pressed={activeTypes.has(t)}
               onClick={() => toggleType(t)}
               className={cn(
-                'cursor-pointer rounded-full px-2 py-0.5 ring-1 ring-border focus-visible:ring-2 focus-visible:ring-ring',
-                activeTypes.has(t) ? 'bg-primary/15 text-foreground' : 'text-muted-foreground opacity-60',
+                'cursor-pointer rounded-full px-2 py-0.5 ring-1 ring-(--studio-line) focus-visible:ring-2 focus-visible:ring-ring',
+                activeTypes.has(t) ? 'bg-primary/15 text-foreground' : 'text-(--studio-muted-fg) opacity-60',
               )}
             >
               {t}
@@ -428,7 +428,7 @@ export function TokenGraph({ index, name, mode }: { index: CatalogIndex; name: s
           aria-label="Token family"
           value={fam}
           onChange={(e) => setFam(e.target.value)}
-          className="h-6 cursor-pointer rounded border border-border bg-background px-1 text-[11px] focus-visible:ring-2 focus-visible:ring-ring"
+          className="h-6 cursor-pointer rounded border border-(--studio-line) bg-(--studio-field) px-1 text-[11px] focus-visible:ring-2 focus-visible:ring-ring"
         >
           <option value="">All families</option>
           {families.map((f) => (
@@ -444,19 +444,19 @@ export function TokenGraph({ index, name, mode }: { index: CatalogIndex; name: s
               <PlusIcon className="size-3" /> Add token
             </>
           }
-          triggerClassName="h-6 gap-1 rounded border border-border bg-background px-2 text-[11px]"
+          triggerClassName="h-6 gap-1 rounded border border-(--studio-line) bg-(--studio-field) px-2 text-[11px]"
           items={addable}
           placeholder="Search tokens…"
           onPick={(id) => setExtra((x) => [...x, id])}
         />
         {usage && (
-          <span className="flex items-center gap-1.5 text-muted-foreground">
+          <span className="flex items-center gap-1.5 text-(--studio-muted-fg)">
             <span className="size-2 rounded-full" style={{ background: PICK }} aria-hidden />
             {own.filter((t) => usage.used.has(t.cssVar)).length} of {own.length} used by{' '}
             <code className="font-mono text-foreground">{usage.scope === 'preview' ? `${name} preview` : usage.scope}</code>
           </span>
         )}
-        <span className="ml-auto text-muted-foreground">
+        <span className="ml-auto text-(--studio-muted-fg)">
           {nodes.length} nodes · {edges.length} links · drag a handle to link, select a link + ⌫ to detach
         </span>
       </div>
@@ -477,6 +477,7 @@ export function TokenGraph({ index, name, mode }: { index: CatalogIndex; name: s
           deleteKeyCode={['Backspace', 'Delete']}
           proOptions={{ hideAttribution: true }}
           colorMode={mode}
+          style={{ background: 'var(--studio-canvas)' }}
         >
           <Background gap={20} size={1} />
           <Controls showInteractive={false} />

@@ -47,13 +47,13 @@ function Section({
 }) {
   const [open, setOpen] = useState(defaultOpen)
   return (
-    <section className="border-b border-border">
+    <section className="border-b border-(--studio-line)">
       <div className="flex items-center">
         <button
           type="button"
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
-          className="flex h-8 flex-1 cursor-pointer items-center gap-1.5 px-3 text-left text-[11px] font-semibold uppercase tracking-wide text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+          className="flex h-8 flex-1 cursor-pointer items-center gap-1.5 px-3 text-left text-[11px] font-semibold uppercase tracking-wide text-(--studio-muted-fg) hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
         >
           <ChevronRightIcon className={cn('size-3 transition-transform', open && 'rotate-90')} />
           {title}
@@ -69,13 +69,13 @@ function Section({
 function SearchBox({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return (
     <div className="relative px-3 py-2">
-      <SearchIcon className="absolute left-5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+      <SearchIcon className="absolute left-5 top-1/2 size-3.5 -translate-y-1/2 text-(--studio-muted-fg)" />
       <input
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder="Filter tokens…"
         aria-label="Filter tokens"
-        className="h-8 w-full rounded-md border border-border bg-background pl-7 pr-2 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="h-8 w-full rounded-md border border-(--studio-line) bg-(--studio-field) pl-7 pr-2 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring"
       />
     </div>
   )
@@ -147,7 +147,7 @@ function ThemeTab({ index, mode }: { index: CatalogIndex; mode: Mode }) {
           <Picker
             triggerLabel="Add semantic token to theme"
             trigger={<PlusIcon className="size-3.5" />}
-            triggerClassName="size-6 justify-center text-muted-foreground hover:bg-muted hover:text-foreground"
+            triggerClassName="size-6 justify-center text-(--studio-muted-fg) hover:bg-(--studio-muted) hover:text-foreground"
             items={semanticPicks}
             placeholder="Add semantic token…"
             align="right"
@@ -156,7 +156,7 @@ function ThemeTab({ index, mode }: { index: CatalogIndex; mode: Mode }) {
         }
       >
         {Object.keys(theme.vars).length === 0 && (
-          <p className="px-3 py-2 text-xs text-muted-foreground">
+          <p className="px-3 py-2 text-xs text-(--studio-muted-fg)">
             No semantic overrides yet. Use + to add tokens like <code>primary</code> or <code>radius</code>.
           </p>
         )}
@@ -182,7 +182,7 @@ function ThemeTab({ index, mode }: { index: CatalogIndex; mode: Mode }) {
       </Section>
 
       <div className="flex items-center justify-between px-3 pb-1 pt-3">
-        <h3 className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+        <h3 className="text-[11px] font-semibold uppercase tracking-wide text-(--studio-muted-fg)">
           Component overrides
         </h3>
         <Picker
@@ -193,7 +193,7 @@ function ThemeTab({ index, mode }: { index: CatalogIndex; mode: Mode }) {
               Component
             </>
           }
-          triggerClassName="h-6 px-2 text-[11px] text-muted-foreground hover:bg-muted hover:text-foreground"
+          triggerClassName="h-6 px-2 text-[11px] text-(--studio-muted-fg) hover:bg-(--studio-muted) hover:text-foreground"
           items={compPicks}
           placeholder="Add component…"
           align="right"
@@ -202,7 +202,7 @@ function ThemeTab({ index, mode }: { index: CatalogIndex; mode: Mode }) {
       </div>
 
       {Object.keys(theme.comps).length === 0 && (
-        <p className="px-3 py-2 text-xs text-muted-foreground">
+        <p className="px-3 py-2 text-xs text-(--studio-muted-fg)">
           Add a component to override its tokens for this theme only (<code>comp.&lt;name&gt;.&lt;token&gt;</code>).
         </p>
       )}
@@ -223,7 +223,7 @@ function ThemeTab({ index, mode }: { index: CatalogIndex; mode: Mode }) {
                 <Picker
                   triggerLabel={`Add ${name} token`}
                   trigger={<PlusIcon className="size-3.5" />}
-                  triggerClassName="size-6 justify-center text-muted-foreground hover:bg-muted hover:text-foreground"
+                  triggerClassName="size-6 justify-center text-(--studio-muted-fg) hover:bg-(--studio-muted) hover:text-foreground"
                   items={available}
                   placeholder={`Add ${name} token…`}
                   align="right"
@@ -234,7 +234,7 @@ function ThemeTab({ index, mode }: { index: CatalogIndex; mode: Mode }) {
                   aria-label={`Remove ${name} from theme`}
                   title="Remove component from theme"
                   onClick={() => removeThemeComponent(name)}
-                  className="flex size-6 cursor-pointer items-center justify-center rounded text-muted-foreground hover:bg-destructive/10 hover:text-destructive focus-visible:ring-2 focus-visible:ring-ring"
+                  className="flex size-6 cursor-pointer items-center justify-center rounded text-(--studio-muted-fg) hover:bg-destructive/10 hover:text-destructive focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <Trash2Icon className="size-3.5" />
                 </button>
@@ -242,7 +242,7 @@ function ThemeTab({ index, mode }: { index: CatalogIndex; mode: Mode }) {
             }
           >
             {Object.keys(tokens).length === 0 && (
-              <p className="px-3 py-1 text-xs text-muted-foreground">Pick tokens with +.</p>
+              <p className="px-3 py-1 text-xs text-(--studio-muted-fg)">Pick tokens with +.</p>
             )}
             {Object.entries(tokens)
               .filter(([k]) => !needle || k.includes(needle))
@@ -326,10 +326,10 @@ function ComponentTab({ index, mode, focused }: { index: CatalogIndex; mode: Mod
           trigger={
             <>
               <span className="truncate font-medium">{name ?? 'Choose component'}</span>
-              <ChevronRightIcon className="size-3 rotate-90 text-muted-foreground" />
+              <ChevronRightIcon className="size-3 rotate-90 text-(--studio-muted-fg)" />
             </>
           }
-          triggerClassName="h-8 flex-1 justify-between border border-border bg-background px-2.5 text-xs"
+          triggerClassName="h-8 flex-1 justify-between border border-(--studio-line) bg-(--studio-field) px-2.5 text-xs"
           items={index.componentNames.map((n) => ({ id: n, label: n, hint: `${index.components.get(n)?.length} tokens` }))}
           onPick={(n) => selectComponent(n)}
         />
@@ -337,7 +337,7 @@ function ComponentTab({ index, mode, focused }: { index: CatalogIndex; mode: Mod
           <button
             type="button"
             onClick={() => modified.forEach((t) => resetStandard(t.cssVar))}
-            className="h-8 cursor-pointer rounded-md px-2 text-[11px] text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            className="h-8 cursor-pointer rounded-md px-2 text-[11px] text-(--studio-muted-fg) hover:bg-(--studio-muted) hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           >
             Reset {modified.length}
           </button>
@@ -345,7 +345,7 @@ function ComponentTab({ index, mode, focused }: { index: CatalogIndex; mode: Mod
       </div>
       <SelectionPath />
       {!name ? (
-        <p className="px-3 py-4 text-xs text-muted-foreground">
+        <p className="px-3 py-4 text-xs text-(--studio-muted-fg)">
           Select a component on the canvas or in the layers list to edit all its tokens.
         </p>
       ) : (
@@ -359,8 +359,8 @@ function ComponentTab({ index, mode, focused }: { index: CatalogIndex; mode: Mod
                   aria-pressed={part === p}
                   onClick={() => setPart(name, p)}
                   className={cn(
-                    'cursor-pointer rounded-full px-2 py-0.5 text-[11px] ring-1 ring-border focus-visible:ring-2 focus-visible:ring-ring',
-                    part === p ? 'bg-primary/15 text-foreground' : 'text-muted-foreground hover:text-foreground',
+                    'cursor-pointer rounded-full px-2 py-0.5 text-[11px] ring-1 ring-(--studio-line) focus-visible:ring-2 focus-visible:ring-ring',
+                    part === p ? 'bg-primary/15 text-foreground' : 'text-(--studio-muted-fg) hover:text-foreground',
                   )}
                 >
                   {p ?? 'All parts'}
@@ -369,7 +369,7 @@ function ComponentTab({ index, mode, focused }: { index: CatalogIndex; mode: Mod
             </div>
           )}
           {borrowed && (
-            <p className="px-3 pt-2 text-[11px] text-muted-foreground">
+            <p className="px-3 pt-2 text-[11px] text-(--studio-muted-fg)">
               <code className="font-mono">{scoped.slot}</code> has no own tokens. Showing{' '}
               {part ? (
                 <>
@@ -384,18 +384,18 @@ function ComponentTab({ index, mode, focused }: { index: CatalogIndex; mode: Mod
             </p>
           )}
           {scoped?.context && (
-            <section aria-label={`${name} in ${scoped.context}`} className="mx-3 mt-2 rounded-md border border-dashed border-border px-2.5 py-2">
-              <h3 className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+            <section aria-label={`${name} in ${scoped.context}`} className="mx-3 mt-2 rounded-md border border-dashed border-(--studio-line) px-2.5 py-2">
+              <h3 className="text-[11px] font-semibold uppercase tracking-wide text-(--studio-muted-fg)">
                 {name} in {scoped.context}
               </h3>
-              <p className="mt-1 text-[11px] text-muted-foreground">
+              <p className="mt-1 text-[11px] text-(--studio-muted-fg)">
                 No context tokens for {name} in {scoped.context} yet. Changes below apply to every {name}.
               </p>
             </section>
           )}
           <SearchBox value={q} onChange={setQ} />
           {scoped?.context && (
-            <h3 className="px-3 pt-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{name} everywhere</h3>
+            <h3 className="px-3 pt-1 text-[11px] font-semibold uppercase tracking-wide text-(--studio-muted-fg)">{name} everywhere</h3>
           )}
           {groups.map(([fam, list]) => (
             <Section key={fam + (part ?? '')} title={fam} count={list.length} defaultOpen={groups.length <= 4 || !!q || !!part}>
@@ -437,14 +437,14 @@ export function Inspector({ index, mode, tab, onTab }: { index: CatalogIndex; mo
   const focused = workspace.selected
   if (focused) {
     return (
-      <aside aria-label="Inspector" className="flex h-full min-h-0 w-[22rem] shrink-0 flex-col overflow-hidden border-l border-border bg-card">
-        <div className="flex h-9 shrink-0 items-center gap-2 border-b border-border px-3">
+      <aside aria-label="Inspector" className="flex h-full min-h-0 w-[22rem] shrink-0 flex-col overflow-hidden border-l border-(--studio-line) bg-(--studio-panel)">
+        <div className="flex h-9 shrink-0 items-center gap-2 border-b border-(--studio-line) px-3">
           <span className="min-w-0 flex-1 truncate text-xs font-semibold">{focused}</span>
-          <span className="rounded bg-muted px-1.5 py-0.5 text-[11px] font-medium uppercase text-muted-foreground">{mode}</span>
+          <span className="rounded bg-(--studio-muted) px-1.5 py-0.5 text-[11px] font-medium uppercase text-(--studio-muted-fg)">{mode}</span>
           <button
             type="button"
             onClick={() => selectComponent(null)}
-            className="h-6 cursor-pointer rounded px-2 text-[11px] text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            className="h-6 cursor-pointer rounded px-2 text-[11px] text-(--studio-muted-fg) hover:bg-(--studio-muted) hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           >
             All tokens
           </button>
@@ -456,8 +456,8 @@ export function Inspector({ index, mode, tab, onTab }: { index: CatalogIndex; mo
     )
   }
   return (
-    <aside aria-label="Inspector" className="flex h-full min-h-0 w-[22rem] shrink-0 flex-col overflow-hidden border-l border-border bg-card">
-      <div role="tablist" aria-label="Token layer" className="grid shrink-0 grid-cols-3 border-b border-border">
+    <aside aria-label="Inspector" className="flex h-full min-h-0 w-[22rem] shrink-0 flex-col overflow-hidden border-l border-(--studio-line) bg-(--studio-panel)">
+      <div role="tablist" aria-label="Token layer" className="grid shrink-0 grid-cols-3 border-b border-(--studio-line)">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -469,16 +469,16 @@ export function Inspector({ index, mode, tab, onTab }: { index: CatalogIndex; mo
               'h-9 cursor-pointer border-b-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
               tab === t.id
                 ? 'border-primary text-foreground'
-                : 'border-transparent text-muted-foreground hover:text-foreground',
+                : 'border-transparent text-(--studio-muted-fg) hover:text-foreground',
             )}
           >
             {t.label}
           </button>
         ))}
       </div>
-      <div className="flex items-center justify-between border-b border-border px-3 py-1.5 text-[11px] text-muted-foreground">
+      <div className="flex items-center justify-between border-b border-(--studio-line) px-3 py-1.5 text-[11px] text-(--studio-muted-fg)">
         <span>{TABS.find((t) => t.id === tab)?.hint}</span>
-        <span className="rounded bg-muted px-1.5 py-0.5 font-medium uppercase">{mode}</span>
+        <span className="rounded bg-(--studio-muted) px-1.5 py-0.5 font-medium uppercase">{mode}</span>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto">
         {tab === 'standard' && <StandardTab index={index} mode={mode} />}

@@ -123,7 +123,7 @@ export function LayerTree({ frame }: { frame: string }) {
     e.stopPropagation()
   }
 
-  if (!nodes.length) return <p className="py-1 pl-9 text-[11px] text-muted-foreground">No elements with data-slot.</p>
+  if (!nodes.length) return <p className="py-1 pl-9 text-[11px] text-(--studio-muted-fg)">No elements with data-slot.</p>
 
   return (
     <ul
@@ -150,7 +150,7 @@ export function LayerTree({ frame }: { frame: string }) {
             onClick={() => pick(n.el, names, index)}
             className={cn(
               'flex h-6 cursor-pointer items-center gap-1 rounded pr-2 font-mono text-[11px] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
-              isSelected ? 'bg-primary/10 text-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+              isSelected ? 'bg-primary/10 text-foreground' : 'text-(--studio-muted-fg) hover:bg-(--studio-muted) hover:text-foreground',
             )}
             style={{ paddingLeft: 20 + n.depth * 12 }}
           >

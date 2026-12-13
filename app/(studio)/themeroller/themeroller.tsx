@@ -81,10 +81,10 @@ export function Themeroller({ catalog }: { catalog: CatalogToken[] }) {
       <LayersPanel available={index.componentNames.filter((n) => n in PREVIEWS)} />
 
       <div ref={column} className="flex min-w-0 flex-1 flex-col">
-        <div className="relative flex h-10 shrink-0 items-center justify-center border-b border-border bg-card px-3">
+        <div className="relative flex h-10 shrink-0 items-center justify-center border-b border-(--studio-line) bg-(--studio-panel) px-3">
           <ToolSwitch />
           {tool === 'select' && (
-            <p className="absolute right-3 hidden text-[11px] text-muted-foreground xl:block">
+            <p className="absolute right-3 hidden text-[11px] text-(--studio-muted-fg) xl:block">
               Click selects · Alt+click parent · arrows move · Esc ends
             </p>
           )}
@@ -92,7 +92,7 @@ export function Themeroller({ catalog }: { catalog: CatalogToken[] }) {
         <div
           ref={canvas}
           className={cn(
-            'relative min-h-0 min-w-0 flex-1 overflow-auto bg-muted/40',
+            'relative min-h-0 min-w-0 flex-1 overflow-auto bg-(--studio-canvas)',
             tool === 'select' && 'cursor-crosshair [&_*]:cursor-crosshair!',
           )}
           style={{
@@ -104,10 +104,10 @@ export function Themeroller({ catalog }: { catalog: CatalogToken[] }) {
           <SelectionOverlay box={canvas} />
           <div
             data-theme={CUSTOM_THEME_NAME}
-            className={cn('mx-auto my-6 rounded-xl bg-background font-sans text-foreground shadow-xl ring-1 ring-border transition-[width] duration-200')}
-            style={{ width: WIDTH[viewport], maxWidth: '100%', zoom: zoom / 100 }}
+            className={cn('mx-auto my-6 rounded-xl bg-background font-sans text-foreground shadow-xl ring-1 ring-(--studio-line) transition-[width] duration-200')}
+            style={{ width: WIDTH[viewport], maxWidth: 'calc(100% - 3rem)', zoom: zoom / 100 }}
           >
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(26rem,1fr))] gap-4 p-4">
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(24rem,1fr))] gap-4 p-4">
               {visible.map((name) => (
                 <PreviewFrame
                   key={name}
@@ -118,7 +118,7 @@ export function Themeroller({ catalog }: { catalog: CatalogToken[] }) {
                 />
               ))}
               {visible.length === 0 && (
-                <p className="col-span-full py-24 text-center text-sm text-muted-foreground">
+                <p className="col-span-full py-24 text-center text-sm text-(--studio-muted-fg)">
                   Nothing on the canvas. Add components in the left panel.
                 </p>
               )}
@@ -137,7 +137,7 @@ export function Themeroller({ catalog }: { catalog: CatalogToken[] }) {
                 if (e.key === 'ArrowUp') setGraphH((h) => h + 24)
                 if (e.key === 'ArrowDown') setGraphH((h) => Math.max(120, h - 24))
               }}
-              className="group/sep relative z-10 h-1.5 shrink-0 cursor-row-resize touch-none border-y border-border bg-muted hover:bg-primary/30 focus-visible:bg-primary/40 focus-visible:outline-none"
+              className="group/sep relative z-10 h-1.5 shrink-0 cursor-row-resize touch-none border-y border-(--studio-line) bg-(--studio-muted) hover:bg-primary/30 focus-visible:bg-primary/40 focus-visible:outline-none"
             >
               <span className="absolute left-1/2 top-1/2 h-0.5 w-10 -translate-x-1/2 -translate-y-1/2 rounded bg-muted-foreground/40" />
             </div>

@@ -90,12 +90,12 @@ export function Picker({
       {open && (
         <div
           className={cn(
-            'absolute top-full z-50 mt-1 w-64 overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground shadow-lg',
+            'absolute top-full z-50 mt-1 w-64 overflow-hidden rounded-lg border border-(--studio-line) bg-popover text-popover-foreground shadow-lg',
             align === 'right' ? 'right-0' : 'left-0',
           )}
         >
-          <div className="flex items-center gap-2 border-b border-border px-2.5">
-            <SearchIcon className="size-3.5 text-muted-foreground" />
+          <div className="flex items-center gap-2 border-b border-(--studio-line) px-2.5">
+            <SearchIcon className="size-3.5 text-(--studio-muted-fg)" />
             <input
               autoFocus
               role="combobox"
@@ -117,11 +117,11 @@ export function Picker({
                   setIndex((i) => Math.max(i - 1, 0))
                 } else if (e.key === 'Enter' && filtered[index]) pick(filtered[index].id)
               }}
-              className="h-9 flex-1 bg-transparent text-xs outline-none placeholder:text-muted-foreground"
+              className="h-9 flex-1 bg-transparent text-xs outline-none placeholder:text-(--studio-muted-fg)"
             />
           </div>
           <ul id={listId} role="listbox" className="max-h-64 overflow-y-auto p-1">
-            {filtered.length === 0 && <li className="px-2 py-3 text-center text-xs text-muted-foreground">{empty}</li>}
+            {filtered.length === 0 && <li className="px-2 py-3 text-center text-xs text-(--studio-muted-fg)">{empty}</li>}
             {filtered.slice(0, 200).map((item, i) => (
               <li
                 key={item.id}
@@ -131,12 +131,12 @@ export function Picker({
                 onClick={() => pick(item.id)}
                 className={cn(
                   'flex cursor-pointer items-center justify-between gap-2 rounded px-2 py-1.5 text-xs',
-                  i === index && 'bg-muted',
+                  i === index && 'bg-(--studio-muted)',
                 )}
               >
                 <span className="truncate">{item.label}</span>
                 <span className="flex shrink-0 items-center gap-1.5">
-                  {item.hint && <span className="text-[10px] text-muted-foreground">{item.hint}</span>}
+                  {item.hint && <span className="text-[10px] text-(--studio-muted-fg)">{item.hint}</span>}
                   {onDelete && item.deletable && (
                     <button
                       type="button"
@@ -146,7 +146,7 @@ export function Picker({
                         e.stopPropagation()
                         onDelete(item.id)
                       }}
-                      className="-my-1 grid size-5 cursor-pointer place-items-center rounded text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="-my-1 grid size-5 cursor-pointer place-items-center rounded text-(--studio-muted-fg) transition-colors hover:bg-destructive/10 hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <Trash2Icon className="size-3" />
                     </button>

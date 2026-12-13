@@ -126,7 +126,7 @@ export function EditorWindow(props: EditorWindowProps) {
       role="dialog"
       aria-label={`Edit ${props.cssVar}`}
       style={style}
-      className="fixed z-[60] flex w-[34rem] max-w-[calc(100vw-2rem)] flex-col rounded-xl border border-border bg-card text-card-foreground shadow-2xl"
+      className="fixed z-[60] flex w-[34rem] max-w-[calc(100vw-2rem)] flex-col rounded-xl border border-(--studio-line) bg-(--studio-panel) text-card-foreground shadow-2xl"
     >
       <div
         onPointerDown={(e) => {
@@ -135,16 +135,16 @@ export function EditorWindow(props: EditorWindowProps) {
           drag.current = { dx: e.clientX - r.left, dy: e.clientY - r.top }
           setPos({ x: r.left, y: r.top })
         }}
-        className="flex h-9 cursor-grab touch-none select-none items-center gap-2 rounded-t-xl border-b border-border bg-muted/50 px-3 active:cursor-grabbing"
+        className="flex h-9 cursor-grab touch-none select-none items-center gap-2 rounded-t-xl border-b border-(--studio-line) bg-(--studio-muted)/50 px-3 active:cursor-grabbing"
       >
-        <GripHorizontalIcon className="size-3.5 text-muted-foreground" />
+        <GripHorizontalIcon className="size-3.5 text-(--studio-muted-fg)" />
         <span className="min-w-0 flex-1 truncate font-mono text-xs">--{props.cssVar}</span>
         <button
           type="button"
           aria-label="Close editor"
           onPointerDown={(e) => e.stopPropagation()}
           onClick={editorWindow.close}
-          className="flex size-6 cursor-pointer items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex size-6 cursor-pointer items-center justify-center rounded text-(--studio-muted-fg) hover:bg-(--studio-muted) hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
         >
           <XIcon className="size-3.5" />
         </button>
@@ -160,7 +160,7 @@ function ScopeNote({ scope }: { scope: TokenScope }) {
   const n = scope.components.length
   const global = scope.kind === 'global'
   return (
-    <div className="flex items-start gap-2 border-b border-border px-3 py-2 text-[11px] text-muted-foreground">
+    <div className="flex items-start gap-2 border-b border-(--studio-line) px-3 py-2 text-[11px] text-(--studio-muted-fg)">
       <span
         className={
           'mt-px shrink-0 rounded px-1.5 py-0.5 font-semibold uppercase tracking-wide ' +
@@ -247,7 +247,7 @@ function ColorBody({ cssVar, override, fallback, onChange }: EditorWindowProps) 
       </div>
 
       <div className="flex min-w-0 flex-col gap-3">
-        <div role="tablist" aria-label="Colour format" className="flex gap-1 rounded-md bg-muted p-0.5">
+        <div role="tablist" aria-label="Colour format" className="flex gap-1 rounded-md bg-(--studio-muted) p-0.5">
           {FORMATS.map((f) => (
             <button
               key={f}
@@ -255,21 +255,21 @@ function ColorBody({ cssVar, override, fallback, onChange }: EditorWindowProps) 
               role="tab"
               aria-selected={format === f}
               onClick={() => setFormat(f)}
-              className={`h-6 flex-1 cursor-pointer rounded text-[11px] font-medium uppercase focus-visible:ring-2 focus-visible:ring-ring ${format === f ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}
+              className={`h-6 flex-1 cursor-pointer rounded text-[11px] font-medium uppercase focus-visible:ring-2 focus-visible:ring-ring ${format === f ? 'bg-(--studio-field) text-foreground shadow-sm' : 'text-(--studio-muted-fg) hover:text-foreground'}`}
             >
               {f}
             </button>
           ))}
         </div>
         <Inputs colorValue={colorValue} onChange={applyString} />
-        <label className="flex flex-col gap-1 text-[11px] text-muted-foreground">
+        <label className="flex flex-col gap-1 text-[11px] text-(--studio-muted-fg)">
           CSS value
           <input
             value={text}
             placeholder={fallback}
             spellCheck={false}
             onChange={(e) => commitText(e.target.value)}
-            className="h-8 rounded border border-border bg-background px-2 font-mono text-xs text-foreground outline-none placeholder:text-muted-foreground/60 focus-visible:ring-2 focus-visible:ring-ring"
+            className="h-8 rounded border border-(--studio-line) bg-(--studio-field) px-2 font-mono text-xs text-foreground outline-none placeholder:text-(--studio-muted-fg)/60 focus-visible:ring-2 focus-visible:ring-ring"
           />
         </label>
         <DefaultRow fallback={fallback} active={override === undefined} onUse={() => onChange(fallback)} />
@@ -288,7 +288,7 @@ function ValueBody({ cssVar, override, fallback, suggestions, onChange }: Editor
   const value = override ?? ''
   return (
     <div className="flex flex-col gap-3 p-4">
-      <label className="flex flex-col gap-1 text-[11px] text-muted-foreground">
+      <label className="flex flex-col gap-1 text-[11px] text-(--studio-muted-fg)">
         Value
         <input
           autoFocus
@@ -304,7 +304,7 @@ function ValueBody({ cssVar, override, fallback, suggestions, onChange }: Editor
               onChange(next)
             }
           }}
-          className="h-9 rounded border border-border bg-background px-2 font-mono text-sm text-foreground outline-none placeholder:text-muted-foreground/60 focus-visible:ring-2 focus-visible:ring-ring"
+          className="h-9 rounded border border-(--studio-line) bg-(--studio-field) px-2 font-mono text-sm text-foreground outline-none placeholder:text-(--studio-muted-fg)/60 focus-visible:ring-2 focus-visible:ring-ring"
         />
       </label>
       {suggestions?.length ? (
@@ -314,14 +314,14 @@ function ValueBody({ cssVar, override, fallback, suggestions, onChange }: Editor
               key={s}
               type="button"
               onClick={() => onChange(s)}
-              className="cursor-pointer rounded border border-border px-2 py-0.5 font-mono text-[11px] hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+              className="cursor-pointer rounded border border-(--studio-line) px-2 py-0.5 font-mono text-[11px] hover:bg-(--studio-muted) focus-visible:ring-2 focus-visible:ring-ring"
             >
               {s}
             </button>
           ))}
         </div>
       ) : null}
-      <p className="text-[11px] text-muted-foreground">↑/↓ nudges numbers, Shift for larger steps.</p>
+      <p className="text-[11px] text-(--studio-muted-fg)">↑/↓ nudges numbers, Shift for larger steps.</p>
       <DefaultRow fallback={fallback} active={override === undefined} onUse={() => onChange(fallback)} />
       <div className="mt-auto flex items-center gap-2">
         <LinkPicker cssVar={cssVar} onLink={onChange} />
@@ -333,15 +333,15 @@ function ValueBody({ cssVar, override, fallback, suggestions, onChange }: Editor
 
 export function DefaultRow({ fallback, active, onUse }: { fallback: string; active: boolean; onUse: () => void }) {
   return (
-    <div className="flex items-center gap-2 rounded border border-dashed border-border px-2 py-1.5 text-[11px]">
-      <span className="text-muted-foreground">Default</span>
+    <div className="flex items-center gap-2 rounded border border-dashed border-(--studio-line) px-2 py-1.5 text-[11px]">
+      <span className="text-(--studio-muted-fg)">Default</span>
       <code className="min-w-0 flex-1 truncate font-mono text-foreground" title={fallback}>
         {fallback}
       </code>
       <button
         type="button"
         onClick={onUse}
-        className="shrink-0 cursor-pointer rounded border border-border px-2 py-0.5 text-[11px] hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+        className="shrink-0 cursor-pointer rounded border border-(--studio-line) px-2 py-0.5 text-[11px] hover:bg-(--studio-muted) focus-visible:ring-2 focus-visible:ring-ring"
       >
         {active ? 'Set explicitly' : 'Use default'}
       </button>
@@ -355,7 +355,7 @@ function ResetButton({ disabled, onClick }: { disabled: boolean; onClick: () => 
       type="button"
       disabled={disabled}
       onClick={onClick}
-      className="inline-flex h-8 w-fit cursor-pointer items-center gap-1.5 rounded border border-border px-2.5 text-xs text-muted-foreground hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-ring"
+      className="inline-flex h-8 w-fit cursor-pointer items-center gap-1.5 rounded border border-(--studio-line) px-2.5 text-xs text-(--studio-muted-fg) hover:bg-(--studio-muted) hover:text-foreground disabled:pointer-events-none disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-ring"
     >
       <RotateCcwIcon className="size-3" /> Reset to default
     </button>

@@ -42,7 +42,7 @@ export function ToolSwitch() {
     <div
       role="radiogroup"
       aria-label="Canvas tool"
-      className="inline-flex items-center gap-0.5 rounded-lg border border-border bg-background/95 p-0.5 shadow-sm backdrop-blur"
+      className="inline-flex items-center gap-0.5 rounded-lg border border-(--studio-line) bg-(--studio-field)/95 p-0.5 shadow-sm backdrop-blur"
     >
       {TOOLS.map(({ id, label, key, icon: Icon }) => (
         <button
@@ -54,7 +54,7 @@ export function ToolSwitch() {
           title={`${label} (${key})`}
           onClick={() => setTool(id)}
           className={cn(
-            'flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+            'flex size-7 cursor-pointer items-center justify-center rounded-md text-(--studio-muted-fg) transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
             tool === id && 'bg-primary/10 text-primary hover:text-primary',
           )}
         >
@@ -312,7 +312,7 @@ export function SelectionPath() {
   const chain = el && root ? slotChain(el, root) : []
   return (
     <nav aria-label="Selected element" className="px-3 pt-2">
-      <ol className="flex flex-wrap items-center gap-0.5 font-mono text-[11px] text-muted-foreground">
+      <ol className="flex flex-wrap items-center gap-0.5 font-mono text-[11px] text-(--studio-muted-fg)">
         {chain.map((node, i) => {
           const slot = node.getAttribute('data-slot')
           const last = i === chain.length - 1
@@ -324,8 +324,8 @@ export function SelectionPath() {
                 aria-current={last ? 'true' : undefined}
                 onClick={() => pick(node, names, index)}
                 className={cn(
-                  'cursor-pointer rounded px-1 py-0.5 hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                  last && 'bg-muted font-medium text-foreground',
+                  'cursor-pointer rounded px-1 py-0.5 hover:bg-(--studio-muted) hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  last && 'bg-(--studio-muted) font-medium text-foreground',
                 )}
               >
                 {slot}

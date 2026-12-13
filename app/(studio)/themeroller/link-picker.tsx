@@ -35,8 +35,8 @@ export function LinkPicker({ cssVar, onLink, compact }: { cssVar: string; onLink
       }
       triggerClassName={
         compact
-          ? 'nodrag size-6 justify-center text-muted-foreground hover:bg-muted hover:text-foreground'
-          : 'h-8 gap-1.5 rounded border border-border px-2.5 text-xs text-muted-foreground hover:bg-muted hover:text-foreground'
+          ? 'nodrag size-6 justify-center text-(--studio-muted-fg) hover:bg-(--studio-muted) hover:text-foreground'
+          : 'h-8 gap-1.5 rounded border border-(--studio-line) px-2.5 text-xs text-(--studio-muted-fg) hover:bg-(--studio-muted) hover:text-foreground'
       }
       items={items}
       placeholder="Search tokens…"

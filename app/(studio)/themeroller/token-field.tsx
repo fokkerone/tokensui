@@ -38,7 +38,7 @@ export function TokenField({ token, override, fallback, onChange, onRemove, labe
       <label
         htmlFor={id}
         title={`--${token.cssVar}`}
-        className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground"
+        className="flex min-w-0 items-center gap-1.5 text-xs text-(--studio-muted-fg)"
       >
         {scope?.kind === 'global' && scope.components.length > 1 && (
           <span title={`Global: affects ${scope.components.length} components`} className="shrink-0 rounded bg-amber-500/15 px-1 text-[9px] font-semibold uppercase text-amber-700 dark:text-amber-400">
@@ -56,7 +56,7 @@ export function TokenField({ token, override, fallback, onChange, onRemove, labe
             aria-label={`Edit colour ${token.cssVar}`}
             title="Open colour editor"
             onClick={() => editorWindow.open(id)}
-            className="relative size-6 shrink-0 cursor-pointer overflow-hidden rounded border border-border focus-visible:ring-2 focus-visible:ring-ring"
+            className="relative size-6 shrink-0 cursor-pointer overflow-hidden rounded border border-(--studio-line) focus-visible:ring-2 focus-visible:ring-ring"
           >
             <span className="absolute inset-0" style={{ background: override ?? fallback }} />
           </button>
@@ -77,8 +77,8 @@ export function TokenField({ token, override, fallback, onChange, onRemove, labe
             }
           }}
           className={cn(
-            'h-7 min-w-0 flex-1 rounded border bg-background px-2 font-mono text-[11px] outline-none transition-colors placeholder:text-muted-foreground/60 focus-visible:ring-2 focus-visible:ring-ring',
-            modified ? 'border-primary/50' : 'border-border',
+            'h-7 min-w-0 flex-1 rounded border bg-(--studio-field) px-2 font-mono text-[11px] outline-none transition-colors placeholder:text-(--studio-muted-fg)/60 focus-visible:ring-2 focus-visible:ring-ring',
+            modified ? 'border-primary/50' : 'border-(--studio-line)',
           )}
         />
         {suggestions?.length ? (
@@ -94,7 +94,7 @@ export function TokenField({ token, override, fallback, onChange, onRemove, labe
             aria-label={`Open editor for ${token.cssVar}`}
             title="Open editor"
             onClick={() => editorWindow.open(id)}
-            className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded text-(--studio-muted-fg) hover:bg-(--studio-muted) hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Maximize2Icon className="size-3" />
           </button>
@@ -105,7 +105,7 @@ export function TokenField({ token, override, fallback, onChange, onRemove, labe
             aria-label={`Use default value of ${token.cssVar}`}
             title={`Use default: ${fallback}`}
             onClick={() => onChange(fallback)}
-            className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded text-muted-foreground opacity-0 transition-opacity hover:bg-muted hover:text-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring group-hover/field:opacity-100"
+            className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded text-(--studio-muted-fg) opacity-0 transition-opacity hover:bg-(--studio-muted) hover:text-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring group-hover/field:opacity-100"
           >
             <ArrowDownToLineIcon className="size-3" />
           </button>
@@ -116,7 +116,7 @@ export function TokenField({ token, override, fallback, onChange, onRemove, labe
           title="Reset"
           disabled={!modified}
           onClick={() => onChange(undefined)}
-          className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded text-muted-foreground transition-opacity hover:bg-muted hover:text-foreground disabled:hidden focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded text-(--studio-muted-fg) transition-opacity hover:bg-(--studio-muted) hover:text-foreground disabled:hidden focus-visible:ring-2 focus-visible:ring-ring"
         >
           <RotateCcwIcon className="size-3" />
         </button>
@@ -126,7 +126,7 @@ export function TokenField({ token, override, fallback, onChange, onRemove, labe
             aria-label={`Remove ${token.cssVar} from theme`}
             title="Remove from theme"
             onClick={onRemove}
-            className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded text-muted-foreground hover:bg-destructive/10 hover:text-destructive focus-visible:ring-2 focus-visible:ring-ring"
+            className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded text-(--studio-muted-fg) hover:bg-destructive/10 hover:text-destructive focus-visible:ring-2 focus-visible:ring-ring"
           >
             <XIcon className="size-3" />
           </button>

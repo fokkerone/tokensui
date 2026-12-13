@@ -21,17 +21,17 @@ export function StudioNav() {
   const isDark = useIsDark()
 
   return (
-    <header className="flex h-11 shrink-0 items-center gap-3 border-b border-border bg-card px-2 text-[13px]">
+    <header className="flex h-11 shrink-0 items-center gap-3 border-b border-(--studio-line) bg-(--studio-panel) px-2 text-[13px]">
       <Link
         href="/"
         aria-label="Back to site"
         title="Back to site"
-        className="flex size-8 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="flex size-8 cursor-pointer items-center justify-center rounded-md text-(--studio-muted-fg) transition-colors hover:bg-(--studio-muted) hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <ArrowLeftIcon className="size-4" />
       </Link>
 
-      <nav aria-label="Studio" className="flex items-center gap-0.5 rounded-lg bg-muted p-0.5">
+      <nav aria-label="Studio" className="flex items-center gap-0.5 rounded-lg bg-(--studio-muted) p-0.5">
         {TABS.map(({ href, label, icon: Icon }) => {
           const active = pathname === href
           return (
@@ -42,8 +42,8 @@ export function StudioNav() {
               className={cn(
                 'flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-3 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                 active
-                  ? 'bg-background text-foreground shadow-sm'
-                  : 'text-muted-foreground hover:text-foreground',
+                  ? 'bg-(--studio-field) text-foreground shadow-sm'
+                  : 'text-(--studio-muted-fg) hover:text-foreground',
               )}
             >
               <Icon className="size-3.5" />
@@ -60,7 +60,7 @@ export function StudioNav() {
         aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
         title={isDark ? 'Light mode' : 'Dark mode'}
         onClick={() => setTheme(isDark ? 'light' : 'dark')}
-        className="flex size-8 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="flex size-8 cursor-pointer items-center justify-center rounded-md text-(--studio-muted-fg) transition-colors hover:bg-(--studio-muted) hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         {isDark ? <SunIcon className="size-4" /> : <MoonIcon className="size-4" />}
       </button>
