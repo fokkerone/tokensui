@@ -205,6 +205,41 @@
           }
         }
       }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "transparent",
+      "$description": "Border of every appearance without its own border colour"
+    },
+    "ring-offset": {
+      "$type": "color",
+      "$value": "var(--background)",
+      "$description": "Gap colour between badge and focus ring"
+    },
+    "outline-bg": {
+      "$type": "color",
+      "$value": "transparent",
+      "$description": "Fill of the outline appearance"
+    },
+    "ghost-bg": {
+      "$type": "color",
+      "$value": "transparent",
+      "$description": "Fill of the ghost appearance"
+    },
+    "ghost-border": {
+      "$type": "color",
+      "$value": "transparent",
+      "$description": "Border of the ghost appearance"
+    },
+    "button-destructive-bg": {
+      "$type": "color",
+      "$value": "var(--destructive)",
+      "$description": "Remove button, destructive variant"
+    },
+    "button-destructive-fg": {
+      "$type": "color",
+      "$value": "var(--destructive-foreground)",
+      "$description": "Remove button, destructive variant"
     }
   }
 }

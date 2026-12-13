@@ -46,6 +46,13 @@
     --c-badge-destructive-bg: var(--badge-destructive-bg, var(--color-destructive));
     --c-badge-destructive-fg: var(--badge-destructive-fg, var(--color-destructive-foreground));
     --c-badge-destructive-tint: var(--badge-destructive-tint, var(--color-red-700));
+    --c-badge-border: var(--badge-border, transparent);
+    --c-badge-ring-offset: var(--badge-ring-offset, var(--background));
+    --c-badge-outline-bg: var(--badge-outline-bg, transparent);
+    --c-badge-ghost-bg: var(--badge-ghost-bg, transparent);
+    --c-badge-ghost-border: var(--badge-ghost-border, transparent);
+    --c-badge-button-destructive-bg: var(--badge-button-destructive-bg, var(--destructive));
+    --c-badge-button-destructive-fg: var(--badge-button-destructive-fg, var(--destructive-foreground));
   }
 
   :global(.dark) .root {

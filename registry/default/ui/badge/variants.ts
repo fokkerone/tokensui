@@ -9,14 +9,13 @@ import tokenStyles from "./tokens.module.css";
  *
  * How it works:
  *  1. `variant` (module class) sets colour slot vars: --badge-bg, --badge-text
- *  2. `appearance` consumes those slots: bg-(--badge-bg), text-(--badge-text)
+ *  2. `appearance` (module class) consumes those slots
  *  3. colour slots and sizes come from badge.module.css (--c-badge-* tokens).
  *  4. Themes/contexts override the public --badge-* vars; this file stays untouched.
  */
 export const badgeVariants = cva(
   `inline-flex items-center whitespace-nowrap justify-center
-   border-solid border-transparent
-   focus:ring-(--badge-bg)/50 focus:ring-offset-2 ring-offset-background
+   border-solid focus:ring-offset-2
    [&_svg]:-ms-px [&_svg]:shrink-0 ${tokenStyles.root} ${styles.badge}`,
   {
     variants: {
@@ -29,34 +28,16 @@ export const badgeVariants = cva(
         info: styles.info,
         destructive: styles.destructive,
         // Legacy alias: outline = secondary colour + outline appearance
-        outline: [
-          styles.secondary,
-          "bg-transparent border-[color-mix(in_oklch,var(--badge-bg)_60%,transparent)] text-[--badge-text-light,var(--badge-bg)]",
-        ].join(" "),
+        outline: `${styles.secondary} ${styles.outline}`,
       },
 
       // ── Appearance (consumes colour slots) ────────────────────────────
       appearance: {
-        // Solid fill: directly use the slot vars
-        default: "bg-(--badge-bg) text-(--badge-text)",
-
-        // Tinted fill: 20% tint of bg, fg = the bg colour itself
-        light: [
-          "bg-[color-mix(in_oklch,var(--badge-bg)_20%,transparent)]",
-          "border-[color-mix(in_oklch,var(--badge-bg)_30%,transparent)]",
-          "text-[--badge-text-light,var(--badge-bg)]",
-        ].join(" "),
-
-        // Transparent with coloured border + text
-        outline: [
-          "bg-transparent",
-          "border-[color-mix(in_oklch,var(--badge-bg)_60%,transparent)]",
-          "text-[--badge-text-light,var(--badge-bg)]",
-        ].join(" "),
-
-        // Fully transparent, just coloured text
-        ghost:
-          "bg-transparent border-transparent text-[--badge-text-light,var(--badge-bg)]",
+        // badge.module.css: solid fill, 20 % tint, coloured border, transparent
+        default: styles.appearanceDefault,
+        light: styles.appearanceLight,
+        outline: styles.appearanceOutline,
+        ghost: styles.appearanceGhost,
       },
 
       // ── Size (consumes --badge-* sizing tokens from :root) ────────────
@@ -93,12 +74,12 @@ export const badgeVariants = cva(
 
 export const badgeButtonVariants = cva(
   `cursor-pointer transition-all inline-flex items-center justify-center leading-none
-   [&>svg]:opacity-100! p-0 rounded-md -me-0.5 opacity-60 hover:opacity-100`,
+   [&>svg]:opacity-100! p-0 rounded-md -me-0.5 opacity-60 hover:opacity-100 ${tokenStyles.root}`,
   {
     variants: {
       variant: {
         default: "",
-        destructive: "bg-destructive text-destructive-foreground",
+        destructive: styles.buttonDestructive,
       },
       size: {
         sm: "size-4 [&>svg]:size-3",

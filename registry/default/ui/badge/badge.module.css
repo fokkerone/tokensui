@@ -13,6 +13,20 @@
     font-weight: var(--c-badge-font-weight);
   }
 
+  /* base: transparent border, focus ring in the badge colour */
+  .badge {
+    border-color: var(--c-badge-border);
+    --tw-ring-offset-color: var(--c-badge-ring-offset);
+  }
+  .badge:focus {
+    --tw-ring-color: var(--badge-bg);
+  }
+  @supports (color: color-mix(in lab, red, red)) {
+    .badge:focus {
+      --tw-ring-color: color-mix(in oklab, var(--badge-bg) 50%, transparent);
+    }
+  }
+
   /* ── Colour slots: appearance classes consume --badge-bg/-text/-text-light ── */
   .primary {
     --badge-bg: var(--c-badge-primary-bg);
@@ -84,5 +98,50 @@
   .lg svg {
     width: var(--c-badge-icon-lg);
     height: var(--c-badge-icon-lg);
+  }
+
+  /* ── Appearance: consumes the colour slots (after the slots so it wins like before) ── */
+  /* legacy variant="outline" = secondary slots + outline look */
+  .outline {
+    background-color: var(--c-badge-outline-bg);
+    border-color: var(--badge-bg);
+  }
+  @supports (color: color-mix(in lab, red, red)) {
+    .outline {
+      border-color: color-mix(in oklch, var(--badge-bg) 60%, transparent);
+    }
+  }
+  .appearanceDefault {
+    background-color: var(--badge-bg);
+    color: var(--badge-text);
+  }
+  .appearanceLight {
+    background-color: var(--badge-bg);
+    border-color: var(--badge-bg);
+  }
+  @supports (color: color-mix(in lab, red, red)) {
+    .appearanceLight {
+      background-color: color-mix(in oklch, var(--badge-bg) 20%, transparent);
+      border-color: color-mix(in oklch, var(--badge-bg) 30%, transparent);
+    }
+  }
+  .appearanceOutline {
+    background-color: var(--c-badge-outline-bg);
+    border-color: var(--badge-bg);
+  }
+  @supports (color: color-mix(in lab, red, red)) {
+    .appearanceOutline {
+      border-color: color-mix(in oklch, var(--badge-bg) 60%, transparent);
+    }
+  }
+  .appearanceGhost {
+    background-color: var(--c-badge-ghost-bg);
+    border-color: var(--c-badge-ghost-border);
+  }
+
+  /* ── BadgeButton ── */
+  .buttonDestructive {
+    background-color: var(--c-badge-button-destructive-bg);
+    color: var(--c-badge-button-destructive-fg);
   }
 }
