@@ -2,10 +2,16 @@
    Source: tokens/components/breadcrumb.json
    Run: npm run tokens:build */
 
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 @layer component-tokens {
   .root {
     --c-breadcrumb-text: var(--breadcrumb-text, var(--components-text-md));
     --c-breadcrumb-separator-size: var(--breadcrumb-separator-size, calc(var(--spacing) * 3.5));
     --c-breadcrumb-gap: var(--breadcrumb-gap, calc(var(--spacing) * 1.5));
+    --c-breadcrumb-page-fg: var(--breadcrumb-page-fg, var(--foreground));
+    --c-breadcrumb-list-fg: var(--breadcrumb-list-fg, var(--muted-foreground));
+    --c-breadcrumb-link-fg-hover: var(--breadcrumb-link-fg-hover, var(--foreground));
   }
 }

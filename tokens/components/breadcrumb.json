@@ -1,8 +1,34 @@
 {
   "breadcrumb": {
-    "$parts": ["separator"],
-    "text":           { "$type": "dimension", "$value": "var(--components-text-md)", "$description": "Font size" },
-    "separator-size": { "$type": "dimension", "$value": "calc(var(--spacing) * 3.5)", "$description": "14px — separator icon size" },
-    "gap":            { "$type": "dimension", "$value": "calc(var(--spacing) * 1.5)", "$description": "Gap between items and separators" }
+    "$parts": [
+      "separator"
+    ],
+    "text": {
+      "$type": "dimension",
+      "$value": "var(--components-text-md)",
+      "$description": "Font size"
+    },
+    "separator-size": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 3.5)",
+      "$description": "14px — separator icon size"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 1.5)",
+      "$description": "Gap between items and separators"
+    },
+    "page-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "list-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "link-fg-hover": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    }
   }
 }
