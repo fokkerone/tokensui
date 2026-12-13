@@ -1,0 +1,196 @@
+/* menu: styles driven by --c-menu-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .popup {
+    min-width: var(--c-menu-content-min-width);
+  }
+
+  :where(.popup > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--c-menu-content-gap) * var(--tw-space-y-reverse));
+    margin-block-end: calc(var(--c-menu-content-gap) * calc(1 - var(--tw-space-y-reverse)));
+  }
+
+  .popup {
+    border-radius: var(--c-menu-content-radius);
+    border-color: var(--c-menu-content-border);
+    background-color: var(--c-menu-content-bg);
+    padding: var(--c-menu-content-padding);
+    color: var(--c-menu-content-fg);
+    --tw-shadow: var(--c-menu-content-shadow);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+
+  .item {
+    gap: var(--c-menu-item-gap);
+    border-radius: var(--c-menu-item-radius);
+    padding-inline: var(--c-menu-item-px);
+    padding-block: var(--c-menu-item-py);
+    font-size: var(--c-menu-item-text);
+    line-height: var(--c-menu-item-leading);
+    color: var(--c-menu-item-fg);
+  }
+
+  .item:focus {
+    background-color: var(--c-menu-item-bg-focus);
+    color: var(--c-menu-item-fg-focus);
+  }
+
+  .item[data-disabled] {
+    opacity: var(--c-menu-item-opacity-disabled);
+  }
+
+  .item[data-highlighted="true"] {
+    background-color: var(--c-menu-item-bg-hover);
+    color: var(--c-menu-item-fg-hover);
+  }
+
+  .item svg:not([class*="size-"]) {
+    width: var(--c-menu-item-icon-size);
+    height: var(--c-menu-item-icon-size);
+  }
+
+  .item svg:not([role="img"]):not([class*="text-"]) {
+    opacity: var(--c-menu-item-icon-opacity);
+  }
+
+  .itemInset {
+    padding-inline-start: var(--c-menu-item-inset-ps);
+  }
+
+  .itemDestructive {
+    color: var(--c-menu-item-destructive-fg);
+  }
+
+  @media (hover: hover) {
+    .itemDestructive:hover {
+      background-color: var(--c-menu-item-destructive-bg-hover);
+      color: var(--c-menu-item-destructive-fg);
+    }
+  }
+
+  .itemDestructive:focus {
+    background-color: var(--c-menu-item-destructive-bg-hover);
+    color: var(--c-menu-item-destructive-fg);
+  }
+
+  .itemDestructive[data-active="true"] {
+    background-color: var(--c-menu-item-destructive-bg-hover);
+  }
+
+  .separator {
+    margin-inline: calc(var(--c-menu-content-padding) * -1);
+    margin-block: var(--c-menu-separator-my);
+    background-color: var(--c-menu-separator-bg);
+  }
+
+  .groupLabel {
+    padding-inline: var(--c-menu-item-px);
+    padding-block: var(--c-menu-item-py);
+    font-size: var(--c-menu-label-text);
+    line-height: var(--c-menu-label-leading);
+    font-weight: var(--c-menu-label-weight);
+    color: var(--c-menu-label-fg);
+  }
+
+  .groupLabelInset {
+    padding-inline-start: var(--c-menu-item-inset-ps);
+  }
+
+  .radioItem {
+    border-radius: var(--c-menu-item-radius);
+    padding-block: var(--c-menu-item-py);
+    font-size: var(--c-menu-item-text);
+    line-height: var(--c-menu-item-leading);
+    padding-inline-end: var(--c-menu-item-px);
+  }
+
+  .radioItem:focus {
+    background-color: var(--c-menu-item-bg-hover);
+    color: var(--c-menu-item-fg-hover);
+  }
+
+  .radioItem[data-disabled] {
+    opacity: var(--c-menu-item-opacity-disabled);
+  }
+
+  .circle {
+    fill: var(--c-menu-item-indicator-fg);
+    stroke: var(--c-menu-item-indicator-fg);
+  }
+
+  .checkboxItem {
+    gap: var(--c-menu-item-gap);
+    border-radius: var(--c-menu-item-radius);
+    padding-block: var(--c-menu-item-py);
+    font-size: var(--c-menu-item-text);
+    line-height: var(--c-menu-item-leading);
+    padding-inline-start: var(--c-menu-item-inset-ps);
+    padding-inline-end: var(--c-menu-item-px);
+  }
+
+  .checkboxItem:focus {
+    background-color: var(--c-menu-item-bg-hover);
+    color: var(--c-menu-item-fg-hover);
+  }
+
+  .checkboxItem[data-disabled] {
+    opacity: var(--c-menu-item-opacity-disabled);
+  }
+
+  .checkboxItemSpan {
+    color: var(--c-menu-item-indicator-muted-fg);
+  }
+
+  .check {
+    width: var(--c-menu-item-icon-size);
+    height: var(--c-menu-item-icon-size);
+    color: var(--c-menu-item-indicator-fg);
+  }
+
+  .submenuTrigger {
+    gap: var(--c-menu-item-gap);
+    border-radius: var(--c-menu-item-radius);
+    padding-inline: var(--c-menu-item-px);
+    padding-block: var(--c-menu-item-py);
+    font-size: var(--c-menu-item-text);
+    line-height: var(--c-menu-item-leading);
+  }
+
+  .submenuTrigger:focus {
+    background-color: var(--c-menu-item-bg-focus);
+    color: var(--c-menu-item-fg-focus);
+  }
+
+  .submenuTrigger svg:not([role="img"]):not([class*="text-"]) {
+    opacity: var(--c-menu-item-icon-opacity);
+  }
+
+  .submenuTrigger > svg:not([class*="size-"]) {
+    width: var(--c-menu-item-icon-size);
+    height: var(--c-menu-item-icon-size);
+  }
+
+  .submenuTrigger[data-popup-open] {
+    background-color: var(--c-menu-item-bg-open);
+    color: var(--c-menu-item-fg-open);
+  }
+
+  .submenuTriggerInset {
+    padding-inline-start: var(--c-menu-item-inset-ps);
+  }
+
+  .submenuTriggerIndicator {
+    width: var(--c-menu-item-chevron-size) !important;
+    height: var(--c-menu-item-chevron-size) !important;
+  }
+
+  .shortcut {
+    font-size: var(--c-menu-shortcut-text);
+    line-height: var(--c-menu-shortcut-leading);
+    letter-spacing: var(--c-menu-shortcut-tracking);
+    opacity: var(--c-menu-shortcut-opacity);
+  }
+}
+/* tokens-to-module: end */
