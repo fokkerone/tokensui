@@ -29,7 +29,10 @@ Plan und Begründungen: `PLAN-TOKENS-V2.md`. Auswahl-Werkzeug: `PLAN-THEMEROLLER
 ## Offen
 
 ### Phase 2: Regeln und Werkzeuge
-- [x] 2.4 Einheitlicher Styling-Weg, entschieden 13.12.2026 nach dem Pilot: Modul-CSS nur, wo es Wiederholung spart (Varianten × Größen); Zustände bleiben Tailwind mit `-(--c-*)` (siehe `PLAN-TOKENS-V2.md`, „Ergebnis Pilot“, Punkt 1).
+- [x] 2.4 Einheitlicher Styling-Weg, entschieden 13.12.2026: alles, was über Komponenten-Tokens überschreibbar ist, in `<name>.module.css`; reine Tailwind-Klassen ohne Token bleiben Tailwind. Ring und Schatten gemeinsam im Modul (Regel: `PLAN-TOKENS-V2.md`, 2.4).
+- [ ] Pilot-Komponenten nachziehen: `-(--c-*)` aus den Klassen ins Modul (button 8, input/input-group 25, card 28, menu 74 Stellen), Regression 0.
+- [ ] Checker: Info-Metrik „`(--c-*)` in Klassen“ (Start: 524), Fehler nach Phase 4.
+- [ ] `scripts/new-component.mjs` an die Regel anpassen.
 - [x] `$contexts` im Generator (`sd.config.mjs`), gehört zu Phase 5.
 
 ### Phase 3: Pilot (mit deiner Abnahme je Komponente)

@@ -100,9 +100,11 @@ Ursprünglicher Entwurf:
 
 Heute zwei Wege: 5 Komponenten mit `<name>.module.css` (button, badge, input, button-group, autocomplete), ~40 nur mit Tailwind-Arbitrary-Werten.
 
-Regel ab v2:
-- **Farben und Zustände** (bg/fg/border/shadow × hover/active/focus/disabled) → `<name>.module.css` in `@layer components`. Grund: Zustandsmatrizen in Tailwind (`hover:bg-(--c-x-default-bg-hover) data-[selected]:…`) sind unlesbar und fehleranfällig.
-- **Layout und Maße** (flex, gap, px, height, radius) → Tailwind mit `(--c-*)`.
+Regel ab v2 (**entschieden 13.12.2026**, ersetzt die frühere Regel und das Pilot-Ergebnis Punkt 1):
+- **Alles, was über Komponenten-Tokens überschreibbar ist** (jede Nutzung von `--c-*`, egal ob Farbe, Zustand, Maß oder Layout) → `<name>.module.css` in `@layer components`. Keine `-(--c-*)`-Werte mehr in Tailwind-Klassen.
+- **Alles, was mit normalen Tailwind-Klassen gestylt ist** (kein Token, z. B. `flex`, `items-center`, `truncate`, `sr-only`) → bleibt Tailwind.
+- Fokus-Ring und Schatten: Tailwind setzt beide gemeinsam als `box-shadow` (`--tw-ring-shadow` + `--tw-shadow`). Sobald einer der beiden ein Token ist, gehören **beide** ins Modul und werden dort zusammengesetzt (`box-shadow: var(--c-…-shadow), 0 0 0 3px var(--c-…-ring)`); am Element dann keine `ring-*`/`shadow-*`-Klassen. Sonst überschreibt der eine den anderen (gesehen bei `button-dashed-shadow`).
+- Folge: Die Pilot-Komponenten nutzen `--c-*` noch in Tailwind-Klassen (button 8, input/input-group 25, card 28, menu 74; alle Komponenten 524 Stellen) und werden nachgezogen. Der Checker bekommt eine Info-Metrik „`(--c-*)` in Klassen“, die nach Phase 4 Fehler wird.
 - Das Gerüst `scripts/new-component.mjs` erzeugt beides schon so.
 
 ### 2.5 Generator- und Checker-Erweiterungen
@@ -129,7 +131,7 @@ Abnahme Pilot: Danach entscheiden wir gemeinsam, ob Grammatik und Weg so tragen,
 **Ergebnis Pilot (13.12.2026):** alle fünf ohne feste Farbklassen, Regression 0 (plus Vorher/Nachher-Messung offener Menüs, Fokus, Invalid, Disabled, Hell/Dunkel).
 
 Erkenntnisse und offene Entscheidungen:
-1. **Styling-Weg (2.4):** Modul-CSS nur, wo es Wiederholung spart (Varianten × Größen in button/input). Zustände bleiben Tailwind mit `-(--c-*)` (`focus-visible:ring-(--c-…)`, `has-[…]:border-(--c-…)`), weil Tailwind den Ring über `--tw-ring-shadow` mit `shadow-*` kombiniert: ein `box-shadow` im Modul wird vom Fokus-Ring ersetzt (gesehen bei `button-dashed-shadow`). **Entschieden 13.12.2026: so festgeschrieben.**
+1. **Styling-Weg (2.4):** Modul-CSS nur, wo es Wiederholung spart (Varianten × Größen in button/input). Zustände bleiben Tailwind mit `-(--c-*)` (`focus-visible:ring-(--c-…)`, `has-[…]:border-(--c-…)`), weil Tailwind den Ring über `--tw-ring-shadow` mit `shadow-*` kombiniert: ein `box-shadow` im Modul wird vom Fokus-Ring ersetzt (gesehen bei `button-dashed-shadow`). ~~Vorschlag: so als Regel festschreiben.~~ **Verworfen 13.12.2026**, neue Regel siehe 2.4: alles Token-Überschreibbare ins Modul, Ring und Schatten dort gemeinsam.
 2. **Zustand `highlighted`** (Base UI, Menü-Items) ist kein Grammatik-Zustand. Abgebildet als `hover` (Zeiger *und* Tastatur), `focus` bleibt `:focus`. **Entschieden 13.12.2026: so lassen.**
 3. **Alte Namen außerhalb der Grammatik** nicht umbenannt (öffentliche Tokens, Themes könnten sie setzen): button 16 (`letter-spacing-*`, `px-icon-*`, `icon-only-*`, `text-transform`), input 2 (`bg-readonly`, `placeholder`), card 2 (`accent-p`, `content-p`), menu 1 (`content-padding`). Ausnahme: `menu-icon-size` → `menu-item-icon-size` (nirgends gesetzt). Entscheidung: umbenennen mit Alias oder Grammatik erweitern (`p`, `padding`, `letter-spacing`, `placeholder`).
 4. **Bewusste Änderung:** input in Dark Mode, gleichzeitig fokussiert und invalid: vorher gewann Invalid (nur Dark, Nebeneffekt von `dark:`), jetzt wie in Hell der Fokus-Rahmen.
