@@ -17,5 +17,29 @@
     --c-select-text-md: var(--select-text-md, var(--components-text-md));
     --c-select-radius: var(--select-radius, var(--components-radius-md));
     --c-select-border-width: var(--select-border-width, 1px);
+    --c-select-value-fg: var(--select-value-fg, var(--muted-foreground));
+    --c-select-content-bg: var(--select-content-bg, var(--popover));
+    --c-select-content-fg: var(--select-content-fg, var(--popover-foreground));
+    --c-select-label-fg: var(--select-label-fg, var(--muted-foreground));
+    --c-select-item-bg-focus: var(--select-item-bg-focus, var(--accent));
+    --c-select-item-fg-focus: var(--select-item-fg-focus, var(--accent-foreground));
+    --c-select-item-icon-fg: var(--select-item-icon-fg, var(--muted-foreground));
+    --c-select-scroll-down-button-bg: var(--select-scroll-down-button-bg, var(--popover));
+    --c-select-trigger-border: var(--select-trigger-border, var(--input));
+    --c-select-trigger-placeholder-fg: var(--select-trigger-placeholder-fg, var(--muted-foreground));
+    --c-select-trigger-icon-fg: var(--select-trigger-icon-fg, var(--muted-foreground));
+    --c-select-trigger-border-focus: var(--select-trigger-border-focus, var(--ring));
+    --c-select-trigger-ring-focus: var(--select-trigger-ring-focus, color-mix(in oklab, var(--ring) 50%, transparent));
+    --c-select-trigger-ring-invalid: var(--select-trigger-ring-invalid, color-mix(in oklab, var(--destructive) 20%, transparent));
+    --c-select-trigger-border-invalid: var(--select-trigger-border-invalid, var(--destructive));
+    --c-select-trigger-bg: var(--select-trigger-bg, transparent);
+    --c-select-trigger-bg-hover: var(--select-trigger-bg-hover, color-mix(in oklab, var(--input) 50%, transparent));
+    --c-select-separator-bg: var(--select-separator-bg, var(--border));
+    --c-select-scroll-up-button-bg: var(--select-scroll-up-button-bg, var(--popover));
+  }
+
+  :global(.dark) .root {
+    --c-select-trigger-ring-invalid: var(--select-trigger-ring-invalid, color-mix(in oklab, var(--destructive) 40%, transparent));
+    --c-select-trigger-bg: var(--select-trigger-bg, color-mix(in oklab, var(--input) 30%, transparent));
   }
 }
