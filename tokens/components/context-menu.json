@@ -1,0 +1,113 @@
+{
+  "context-menu": {
+    "check-icon-fg": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "circle-icon-fg": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "item-bg-focus": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "item-fg-focus": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "item-destructive-fg": {
+      "$type": "color",
+      "$value": "var(--destructive-foreground)"
+    },
+    "item-destructive-bg-focus": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 10%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--destructive) 20%, transparent)"
+        }
+      }
+    },
+    "item-destructive-fg-focus": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "item-icon-destructive-fg": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "item-icon-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "content-bg": {
+      "$type": "color",
+      "$value": "var(--popover)"
+    },
+    "content-fg": {
+      "$type": "color",
+      "$value": "var(--popover-foreground)"
+    },
+    "popup-bg": {
+      "$type": "color",
+      "$value": "var(--popover)"
+    },
+    "popup-fg": {
+      "$type": "color",
+      "$value": "var(--popover-foreground)"
+    },
+    "sub-menu-trigger-bg-focus": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "sub-menu-trigger-fg-focus": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "sub-menu-trigger-bg-open": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "sub-menu-trigger-fg-open": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "checkbox-item-bg-focus": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "checkbox-item-fg-focus": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "sub-menu-bg": {
+      "$type": "color",
+      "$value": "var(--popover)"
+    },
+    "sub-menu-fg": {
+      "$type": "color",
+      "$value": "var(--popover-foreground)"
+    },
+    "label-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "radio-bg-focus": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "radio-fg-focus": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "separtor-bg": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "shortcut-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    }
+  }
+}

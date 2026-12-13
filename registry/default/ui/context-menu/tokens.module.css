@@ -1,0 +1,41 @@
+/* context-menu tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/context-menu.json
+   Run: npm run tokens:build */
+
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+@layer component-tokens {
+  .root {
+    --c-context-menu-check-icon-fg: var(--context-menu-check-icon-fg, var(--primary));
+    --c-context-menu-circle-icon-fg: var(--context-menu-circle-icon-fg, var(--primary));
+    --c-context-menu-item-bg-focus: var(--context-menu-item-bg-focus, var(--accent));
+    --c-context-menu-item-fg-focus: var(--context-menu-item-fg-focus, var(--accent-foreground));
+    --c-context-menu-item-destructive-fg: var(--context-menu-item-destructive-fg, var(--destructive-foreground));
+    --c-context-menu-item-destructive-bg-focus: var(--context-menu-item-destructive-bg-focus, color-mix(in oklab, var(--destructive) 10%, transparent));
+    --c-context-menu-item-destructive-fg-focus: var(--context-menu-item-destructive-fg-focus, var(--destructive));
+    --c-context-menu-item-icon-destructive-fg: var(--context-menu-item-icon-destructive-fg, var(--destructive));
+    --c-context-menu-item-icon-fg: var(--context-menu-item-icon-fg, var(--muted-foreground));
+    --c-context-menu-content-bg: var(--context-menu-content-bg, var(--popover));
+    --c-context-menu-content-fg: var(--context-menu-content-fg, var(--popover-foreground));
+    --c-context-menu-popup-bg: var(--context-menu-popup-bg, var(--popover));
+    --c-context-menu-popup-fg: var(--context-menu-popup-fg, var(--popover-foreground));
+    --c-context-menu-sub-menu-trigger-bg-focus: var(--context-menu-sub-menu-trigger-bg-focus, var(--accent));
+    --c-context-menu-sub-menu-trigger-fg-focus: var(--context-menu-sub-menu-trigger-fg-focus, var(--accent-foreground));
+    --c-context-menu-sub-menu-trigger-bg-open: var(--context-menu-sub-menu-trigger-bg-open, var(--accent));
+    --c-context-menu-sub-menu-trigger-fg-open: var(--context-menu-sub-menu-trigger-fg-open, var(--accent-foreground));
+    --c-context-menu-checkbox-item-bg-focus: var(--context-menu-checkbox-item-bg-focus, var(--accent));
+    --c-context-menu-checkbox-item-fg-focus: var(--context-menu-checkbox-item-fg-focus, var(--accent-foreground));
+    --c-context-menu-sub-menu-bg: var(--context-menu-sub-menu-bg, var(--popover));
+    --c-context-menu-sub-menu-fg: var(--context-menu-sub-menu-fg, var(--popover-foreground));
+    --c-context-menu-label-fg: var(--context-menu-label-fg, var(--muted-foreground));
+    --c-context-menu-radio-bg-focus: var(--context-menu-radio-bg-focus, var(--accent));
+    --c-context-menu-radio-fg-focus: var(--context-menu-radio-fg-focus, var(--accent-foreground));
+    --c-context-menu-separtor-bg: var(--context-menu-separtor-bg, var(--border));
+    --c-context-menu-shortcut-fg: var(--context-menu-shortcut-fg, var(--muted-foreground));
+  }
+
+  :global(.dark) .root {
+    --c-context-menu-item-destructive-bg-focus: var(--context-menu-item-destructive-bg-focus, color-mix(in oklab, var(--destructive) 20%, transparent));
+  }
+}
