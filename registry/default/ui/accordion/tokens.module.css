@@ -8,5 +8,10 @@
     --c-accordion-py: var(--accordion-py, 1rem);
     --c-accordion-gap: var(--accordion-gap, var(--components-gap-md));
     --c-accordion-radius: var(--accordion-radius, var(--components-radius-md));
+    --c-accordion-item-default-border: var(--accordion-item-default-border, var(--border));
+    --c-accordion-item-outline-border: var(--accordion-item-outline-border, var(--border));
+    --c-accordion-item-solid-bg: var(--accordion-item-solid-bg, color-mix(in oklab, var(--accent) 70%, transparent));
+    --c-accordion-trigger-fg: var(--accordion-trigger-fg, var(--foreground));
+    --c-accordion-content-fg: var(--accordion-content-fg, var(--accent-foreground));
   }
 }
