@@ -20,5 +20,31 @@
     --c-combobox-item-py: var(--combobox-item-py, var(--components-gap-xs));
     --c-combobox-item-gap: var(--combobox-item-gap, var(--components-gap-md));
     --c-combobox-item-text: var(--combobox-item-text, var(--components-text-md));
+    --c-combobox-chevron-down-icon-fg: var(--combobox-chevron-down-icon-fg, var(--muted-foreground));
+    --c-combobox-input-group-button-bg-selected: var(--combobox-input-group-button-bg-selected, transparent);
+    --c-combobox-content-variants-base-bg: var(--combobox-content-variants-base-bg, var(--popover));
+    --c-combobox-content-variants-base-fg: var(--combobox-content-variants-base-fg, var(--popover-foreground));
+    --c-combobox-content-variants-base-ring: var(--combobox-content-variants-base-ring, color-mix(in oklab, var(--foreground) 10%, transparent));
+    --c-combobox-content-variants-base-input-group-bg: var(--combobox-content-variants-base-input-group-bg, color-mix(in oklab, var(--input) 30%, transparent));
+    --c-combobox-content-variants-base-input-group-border: var(--combobox-content-variants-base-input-group-border, color-mix(in oklab, var(--input) 30%, transparent));
+    --c-combobox-item-bg-hover: var(--combobox-item-bg-hover, var(--accent));
+    --c-combobox-item-fg-hover: var(--combobox-item-fg-hover, var(--accent-foreground));
+    --c-combobox-label-fg: var(--combobox-label-fg, var(--muted-foreground));
+    --c-combobox-empty-fg: var(--combobox-empty-fg, var(--muted-foreground));
+    --c-combobox-separator-bg: var(--combobox-separator-bg, var(--border));
+    --c-combobox-chips-bg: var(--combobox-chips-bg, transparent);
+    --c-combobox-chips-border: var(--combobox-chips-border, var(--input));
+    --c-combobox-chips-border-focus: var(--combobox-chips-border-focus, var(--ring));
+    --c-combobox-chips-ring-focus: var(--combobox-chips-ring-focus, color-mix(in oklab, var(--ring) 50%, transparent));
+    --c-combobox-chips-ring-invalid: var(--combobox-chips-ring-invalid, color-mix(in oklab, var(--destructive) 20%, transparent));
+    --c-combobox-chips-border-invalid: var(--combobox-chips-border-invalid, var(--destructive));
+    --c-combobox-chip-bg: var(--combobox-chip-bg, var(--muted));
+    --c-combobox-chip-fg: var(--combobox-chip-fg, var(--foreground));
+  }
+
+  :global(.dark) .root {
+    --c-combobox-chips-bg: var(--combobox-chips-bg, color-mix(in oklab, var(--input) 30%, transparent));
+    --c-combobox-chips-ring-invalid: var(--combobox-chips-ring-invalid, color-mix(in oklab, var(--destructive) 40%, transparent));
+    --c-combobox-chips-border-invalid: var(--combobox-chips-border-invalid, color-mix(in oklab, var(--destructive) 50%, transparent));
   }
 }
