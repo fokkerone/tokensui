@@ -79,6 +79,7 @@
         "@toui/avatar-base",
         "@toui/navigation-menu",
         "@toui/breadcrumb-base",
+        "@toui/float-base",
         "@toui/progress-base",
         "@toui/sidebar-base",
         "@toui/separator-base",
@@ -100,6 +101,7 @@
       ],
       "registryDependencies": [
         "@toui/button-base",
+        "@toui/float-base",
         "@toui/progress-base",
         "@toui/card-base",
         "@toui/avatar-base",
@@ -132,6 +134,7 @@
         "@toui/collapsible-base",
         "@toui/breadcrumb-base",
         "@toui/navigation-menu",
+        "@toui/float-base",
         "@toui/progress-base",
         "@toui/sidebar-base",
         "@toui/resizeable-base"
@@ -158,6 +161,7 @@
         "@toui/sidebar-base",
         "@toui/navigation-menu",
         "@toui/breadcrumb-base",
+        "@toui/float-base",
         "@toui/progress-base",
         "@toui/scroll-area-base"
       ]
@@ -182,6 +186,7 @@
         "@toui/avatar-base",
         "@toui/navigation-menu",
         "@toui/breadcrumb-base",
+        "@toui/float-base",
         "@toui/progress-base",
         "@toui/separator-base",
         "@toui/scroll-area-base",
@@ -209,6 +214,7 @@
         "@toui/avatar-base",
         "@toui/navigation-menu",
         "@toui/breadcrumb-base",
+        "@toui/float-base",
         "@toui/progress-base",
         "@toui/scroll-area-base",
         "@toui/collapsible-base"
@@ -2217,7 +2223,8 @@
       ],
       "registryDependencies": [
         "@toui/badge-base",
-        "@toui/button-base"
+        "@toui/button-base",
+        "@toui/float-base"
       ]
     },
     {
@@ -3831,7 +3838,8 @@
       ],
       "registryDependencies": [
         "@toui/alert-base",
-        "@toui/button-base"
+        "@toui/button-base",
+        "@toui/float-base"
       ]
     },
     {
@@ -3847,6 +3855,7 @@
       "registryDependencies": [
         "@toui/alert-base",
         "@toui/button-base",
+        "@toui/float-base",
         "@toui/tooltip-base"
       ]
     },
@@ -3862,7 +3871,8 @@
       ],
       "registryDependencies": [
         "@toui/alert-base",
-        "@toui/button-base"
+        "@toui/button-base",
+        "@toui/float-base"
       ]
     },
     {
@@ -8050,6 +8060,21 @@
       ]
     },
     {
+      "name": "avatar-base.test",
+      "type": "registry:ui",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/ui/avatar/base.test.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/avatar/base.test.tsx"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/avatar-base"
+      ]
+    },
+    {
       "name": "avatar-base",
       "type": "registry:ui",
       "dependencies": [
@@ -8063,6 +8088,7 @@
         }
       ],
       "registryDependencies": [
+        "@toui/float-base",
         "@toui/avatar-variants"
       ]
     },
