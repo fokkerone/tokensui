@@ -19,11 +19,15 @@ interface TokenFieldProps {
   onRemove?: () => void
   label?: string
   suggestions?: string[]
+  /** Only the value controls, no label column (table cells); `label` becomes the accessible name */
+  bare?: boolean
+  /** Resolved colour for the swatch, when the value is an alias the page can't resolve for this mode */
+  swatch?: string
 }
 
 const isColor = (t: CatalogToken) => t.type === 'color'
 
-export function TokenField({ token, override, fallback, onChange, onRemove, label, suggestions }: TokenFieldProps) {
+export function TokenField({ token, override, fallback, onChange, onRemove, label, suggestions, bare, swatch }: TokenFieldProps) {
   const id = useId()
   const listId = `${id}-list`
   const modified = override !== undefined
@@ -34,7 +38,8 @@ export function TokenField({ token, override, fallback, onChange, onRemove, labe
   const scope = useMemo(() => (index ? scopeOf(index, token.cssVar) : undefined), [index, token.cssVar])
 
   return (
-    <div className="group/field grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] items-center gap-2 px-3 py-1">
+    <div className={cn('group/field', bare ? 'flex w-full min-w-0 items-center' : 'grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] items-center gap-2 px-3 py-1')}>
+      {!bare && (
       <label
         htmlFor={id}
         title={`--${token.cssVar}`}
@@ -48,6 +53,7 @@ export function TokenField({ token, override, fallback, onChange, onRemove, labe
         {modified && <span aria-label="modified" className="size-1.5 shrink-0 rounded-full bg-primary" />}
         <span className={cn('truncate', modified && 'text-foreground')}>{label ?? token.cssVar}</span>
       </label>
+      )}
 
       <div className="flex min-w-0 items-center gap-1">
         {color && (
@@ -58,11 +64,12 @@ export function TokenField({ token, override, fallback, onChange, onRemove, labe
             onClick={() => editorWindow.open(id)}
             className="relative size-6 shrink-0 cursor-pointer overflow-hidden rounded border border-(--studio-line) focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <span className="absolute inset-0" style={{ background: override ?? fallback }} />
+            <span className="absolute inset-0" style={{ background: swatch ?? override ?? fallback }} />
           </button>
         )}
         <input
           id={id}
+          aria-label={bare ? (label ?? token.cssVar) : undefined}
           list={suggestions?.length ? listId : undefined}
           value={shown}
           placeholder={fallback}

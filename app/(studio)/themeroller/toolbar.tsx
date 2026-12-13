@@ -93,13 +93,16 @@ function download(name: string, text: string, type: string) {
 
 interface Props {
   index: CatalogIndex
-  viewport: Viewport
-  onViewport: (v: Viewport) => void
-  zoom: number
-  onZoom: (z: number) => void
+  /** Canvas controls, Themeroller only */
+  canvas?: {
+    viewport: Viewport
+    onViewport: (v: Viewport) => void
+    zoom: number
+    onZoom: (z: number) => void
+  }
 }
 
-export function Toolbar({ index, viewport, onViewport, zoom, onZoom }: Props) {
+export function Toolbar({ index, canvas }: Props) {
   const [slot, setSlot] = useState<HTMLElement | null>(null)
   const { themes, activeThemeId, persist } = useRoller()
   const { canUndo, canRedo } = useHistoryFlags()
@@ -214,24 +217,28 @@ export function Toolbar({ index, viewport, onViewport, zoom, onZoom }: Props) {
         <Trash2Icon className="size-4" />
       </IconBtn>
 
-      <Divider />
-      {VIEWPORTS.map(({ id, icon: Icon, label }) => (
-        <IconBtn key={id} label={label} active={viewport === id} onClick={() => onViewport(id)}>
-          <Icon className="size-4" />
-        </IconBtn>
-      ))}
-      <select
-        aria-label="Zoom"
-        value={zoom}
-        onChange={(e) => onZoom(Number(e.target.value))}
-        className="h-8 cursor-pointer rounded-md border border-transparent bg-transparent px-1 text-xs text-(--studio-muted-fg) hover:border-(--studio-line) focus-visible:ring-2 focus-visible:ring-ring"
-      >
-        {[50, 75, 100, 125, 150].map((z) => (
-          <option key={z} value={z}>
-            {z}%
-          </option>
-        ))}
-      </select>
+      {canvas && (
+        <>
+          <Divider />
+          {VIEWPORTS.map(({ id, icon: Icon, label }) => (
+            <IconBtn key={id} label={label} active={canvas.viewport === id} onClick={() => canvas.onViewport(id)}>
+              <Icon className="size-4" />
+            </IconBtn>
+          ))}
+          <select
+            aria-label="Zoom"
+            value={canvas.zoom}
+            onChange={(e) => canvas.onZoom(Number(e.target.value))}
+            className="h-8 cursor-pointer rounded-md border border-transparent bg-transparent px-1 text-xs text-(--studio-muted-fg) hover:border-(--studio-line) focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {[50, 75, 100, 125, 150].map((z) => (
+              <option key={z} value={z}>
+                {z}%
+              </option>
+            ))}
+          </select>
+        </>
+      )}
 
       <Divider />
       <IconBtn label="Undo (⌘Z)" disabled={!canUndo} onClick={undo}>

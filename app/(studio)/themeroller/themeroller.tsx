@@ -77,7 +77,7 @@ export function Themeroller({ catalog }: { catalog: CatalogToken[] }) {
     <ToastProvider>
     <CatalogContext.Provider value={index}>
     <div className="absolute inset-0 flex min-h-0">
-      <Toolbar index={index} viewport={viewport} onViewport={setViewport} zoom={zoom} onZoom={setZoom} />
+      <Toolbar index={index} canvas={{ viewport, onViewport: setViewport, zoom, onZoom: setZoom }} />
       <LayersPanel available={index.componentNames.filter((n) => n in PREVIEWS)} />
 
       <div ref={column} className="flex min-w-0 flex-1 flex-col">
