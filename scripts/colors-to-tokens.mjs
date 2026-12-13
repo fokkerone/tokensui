@@ -44,14 +44,14 @@ const STATE_RULES = [
   [/^(group-|peer-)?(focus|focus-visible|focus-within)$/, 'focus'],
   [/^active$/, 'active'],
   [/^(data-disabled|data-\[disabled(=true)?\]|disabled|aria-disabled|has-disabled|group-data-\[disabled(=true)?\])$/, 'disabled'],
-  [/^(data-indeterminate|data-\[indeterminate\]|data-checked|data-\[checked\]|data-\[state=checked\]|aria-checked|has-checked|data-\[checked=true\]|peer-data-checked|group-data-checked)$/, 'checked'],
+  [/^(data-indeterminate|data-\[indeterminate\]|data-checked|data-\[checked\]|data-\[state=checked\]|aria-checked|has-checked|has-data-checked|has-data-\[checked\]|data-\[checked=true\]|peer-data-checked|group-data-checked)$/, 'checked'],
   [/^(data-highlighted|data-\[highlighted\])$/, 'hover'],
   [/^(data-\[state=on\]|data-pressed|data-\[pressed\]|aria-pressed|aria-selected|data-selected|data-\[selected(=true|='true')?\]|data-\[state=active\]|data-active|data-\[active(=true)?\]|aria-current|aria-\[current=page\]|data-\[active=true\])$/, 'selected'],
   [/^(data-\[state=open\]|data-open|aria-expanded|data-popup-open|data-\[popup-open\]|data-\[open\]|group-data-\[state=open\])$/, 'open'],
-  [/^(has-aria-invalid|aria-invalid|data-invalid|data-\[invalid(=true)?\]|in-data-\[invalid=true\]|aria-\[invalid=true\]|group-data-\[invalid=true\])$/, 'invalid'],
+  [/^(data-\[error=true\]|has-aria-invalid|aria-invalid|data-invalid|data-\[invalid(=true)?\]|in-data-\[invalid=true\]|aria-\[invalid=true\]|group-data-\[invalid=true\])$/, 'invalid'],
   [/^(data-unchecked|data-\[unchecked\]|data-\[state=unchecked\])$/, ''],
 ]
-const NEUTRAL = /^(before|after|not-[\w-]+|not-data-\[[^\]]*\]|rtl|ltr|not-disabled|not-data-disabled|not-\[[^\]]*\]|\*|\[&[^\]]*\]|sm|md|lg|xl|motion-safe|print)$/
+const NEUTRAL = /^(not-[\w-]+|not-data-\[[^\]]*\]|rtl|ltr|not-disabled|not-data-disabled|not-\[[^\]]*\]|\*|\[&[^\]]*\]|sm|md|lg|xl|motion-safe|print)$/
 
 const camelSplit = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
 
@@ -180,7 +180,7 @@ function splitVariants(cls) {
 
 /** a variant that targets a child: `[&_[data-slot=alert-icon]]` → icon, `[&_svg]` → icon */
 function childPart(v) {
-  const slot = v.match(/^(?:\[&(?:_|>)\[data-slot=['"]?([\w-]+)['"]?\]\]|\*{1,2}:?data-\[slot=([\w-]+)\])$/)
+  const slot = v.match(/^(?:\[&(?:_|>)\*?\[data-slot=['"]?([\w-]+)['"]?\]\]|\*{1,2}:?data-\[slot=([\w-]+)\])$/)
   if (slot) {
     const s = slot[1] ?? slot[2]
     return s.startsWith(`${name}-`) ? s.slice(name.length + 1) : s
@@ -269,6 +269,15 @@ for (const x of found) {
       if (gp) {
         const st = { hover: 'hover', focus: 'focus', 'focus-visible': 'focus', active: 'active', disabled: 'disabled', 'data-active': 'selected', 'data-disabled': 'disabled' }[gp[1]]
         if (state === null || state === '') state = st
+        continue
+      }
+      if (c === 'before' || c === 'after') {
+        sub.push(c)
+        continue
+      }
+      const inState = c.match(/^in-(focus-visible|focus|hover)$/)?.[1] ?? (/^(in|group|peer)-data-\[(selected|active)(=true)?\]/.test(c) ? 'selected' : null)
+      if (inState) {
+        if (state === null || state === '') state = { 'focus-visible': 'focus', focus: 'focus', hover: 'hover', selected: 'selected' }[inState] ?? inState
         continue
       }
       const gd = c.match(/^(?:group|peer|has|in)-data-\[([\w-]+)=([\w-]+)\](?:\/[\w-]+)?$/)
