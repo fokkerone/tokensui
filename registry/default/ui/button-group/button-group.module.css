@@ -42,3 +42,11 @@
   position: relative;
   z-index: 1;
 }
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .buttonGroupAttachedFalse {
+    gap: var(--c-button-group-gap);
+  }
+}
+/* tokens-to-module: end */
