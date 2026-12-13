@@ -2,6 +2,9 @@
    Source: tokens/components/tabs.json
    Run: npm run tokens:build */
 
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 @layer component-tokens {
   .root {
     --c-tabs-px-xs: var(--tabs-px-xs, 0.5rem);
@@ -48,5 +51,28 @@
     --c-tabs-radius-sm: var(--tabs-radius-sm, var(--radius-sm));
     --c-tabs-radius-md: var(--tabs-radius-md, var(--radius-md));
     --c-tabs-radius-lg: var(--tabs-radius-lg, var(--radius-lg));
+    --c-tabs-content-ring-focus: var(--tabs-content-ring-focus, var(--ring));
+    --c-tabs-list-default-bg: var(--tabs-list-default-bg, var(--muted));
+    --c-tabs-list-line-border: var(--tabs-list-line-border, var(--border));
+    --c-tabs-trigger-ring-offset: var(--tabs-trigger-ring-offset, var(--background));
+    --c-tabs-trigger-ring-focus: var(--tabs-trigger-ring-focus, var(--ring));
+    --c-tabs-trigger-icon-fg: var(--tabs-trigger-icon-fg, var(--muted-foreground));
+    --c-tabs-trigger-fg: var(--tabs-trigger-fg, var(--primary));
+    --c-tabs-trigger-icon-fg-selected: var(--tabs-trigger-icon-fg-selected, var(--primary));
+    --c-tabs-trigger-default-fg: var(--tabs-trigger-default-fg, var(--muted-foreground));
+    --c-tabs-trigger-default-bg-selected: var(--tabs-trigger-default-bg-selected, var(--background));
+    --c-tabs-trigger-default-fg-hover: var(--tabs-trigger-default-fg-hover, var(--foreground));
+    --c-tabs-trigger-default-fg-selected: var(--tabs-trigger-default-fg-selected, var(--foreground));
+    --c-tabs-trigger-default-shadow-color-selected: var(--tabs-trigger-default-shadow-color-selected, color-mix(in oklab, var(--black) 5%, transparent));
+    --c-tabs-trigger-button-ring-focus: var(--tabs-trigger-button-ring-focus, var(--ring));
+    --c-tabs-trigger-button-fg: var(--tabs-trigger-button-fg, var(--accent-foreground));
+    --c-tabs-trigger-button-fg-hover: var(--tabs-trigger-button-fg-hover, var(--foreground));
+    --c-tabs-trigger-button-bg-selected: var(--tabs-trigger-button-bg-selected, var(--accent));
+    --c-tabs-trigger-button-fg-selected: var(--tabs-trigger-button-fg-selected, var(--foreground));
+    --c-tabs-trigger-line-fg: var(--tabs-trigger-line-fg, var(--muted-foreground));
+    --c-tabs-trigger-line-border: var(--tabs-trigger-line-border, transparent);
+    --c-tabs-trigger-line-border-selected: var(--tabs-trigger-line-border-selected, var(--primary));
+    --c-tabs-trigger-line-fg-hover: var(--tabs-trigger-line-fg-hover, var(--primary));
+    --c-tabs-trigger-line-fg-selected: var(--tabs-trigger-line-fg-selected, var(--primary));
   }
 }

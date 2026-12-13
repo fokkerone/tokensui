@@ -1,0 +1,250 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* tabs: styles driven by --c-tabs-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .content:focus-visible {
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-color: var(--c-tabs-content-ring-focus);
+  }
+
+  .listDefault {
+    background-color: var(--c-tabs-list-default-bg);
+  }
+
+  .listLine {
+    border-color: var(--c-tabs-list-line-border);
+  }
+
+  .listSizeXs {
+    padding: var(--c-tabs-list-p-xs);
+  }
+
+  .listSizeSm {
+    padding: var(--c-tabs-list-p-sm);
+  }
+
+  .listSizeMd {
+    padding: var(--c-tabs-list-p-md);
+  }
+
+  .listSizeLg {
+    padding: var(--c-tabs-list-p-lg);
+  }
+
+  .listCompound {
+    border-radius: var(--c-tabs-list-radius-xs);
+  }
+
+  .listCompound2 {
+    border-radius: var(--c-tabs-list-radius-sm);
+  }
+
+  .listCompound3 {
+    border-radius: var(--c-tabs-list-radius-md);
+    padding: var(--c-tabs-list-p-default-md);
+  }
+
+  .listCompound4 {
+    border-radius: var(--c-tabs-list-radius-lg);
+  }
+
+  .listCompound5 {
+    gap: var(--c-tabs-list-gap-xs);
+  }
+
+  .listCompound6 {
+    gap: var(--c-tabs-list-gap-sm);
+  }
+
+  .listCompound7 {
+    gap: var(--c-tabs-list-gap-md);
+  }
+
+  .listCompound8 {
+    gap: var(--c-tabs-list-gap-lg);
+  }
+
+  .trigger {
+    --tw-ring-offset-color: var(--c-tabs-trigger-ring-offset);
+  }
+
+  .trigger:focus-visible {
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-color: var(--c-tabs-trigger-ring-focus);
+  }
+
+  .trigger svg {
+    color: var(--c-tabs-trigger-icon-fg);
+  }
+
+  .trigger[data-active] svg {
+    color: var(--c-tabs-trigger-icon-fg-selected);
+  }
+
+  .trigger:hover svg {
+    color: var(--c-tabs-trigger-fg);
+  }
+
+  .triggerDefault {
+    color: var(--c-tabs-trigger-default-fg);
+  }
+
+  @media (hover: hover) {
+    .triggerDefault:hover {
+      color: var(--c-tabs-trigger-default-fg-hover);
+    }
+  }
+
+  .triggerDefault[data-active] {
+    background-color: var(--c-tabs-trigger-default-bg-selected);
+    color: var(--c-tabs-trigger-default-fg-selected);
+    --tw-shadow: 0 1px 2px 0 var(--tw-shadow-color, #0000000d);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-shadow-color: var(--c-tabs-trigger-default-shadow-color-selected);
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .triggerDefault[data-active] {
+      --tw-shadow-color: color-mix(in oklab, var(--c-tabs-trigger-default-shadow-color-selected) var(--tw-shadow-alpha), transparent);
+    }
+  }
+
+  .triggerButton {
+    color: var(--c-tabs-trigger-button-fg);
+  }
+
+  @media (hover: hover) {
+    .triggerButton:hover {
+      color: var(--c-tabs-trigger-button-fg-hover);
+    }
+  }
+
+  .triggerButton:focus-visible {
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-color: var(--c-tabs-trigger-button-ring-focus);
+  }
+
+  .triggerButton[data-active] {
+    background-color: var(--c-tabs-trigger-button-bg-selected);
+    color: var(--c-tabs-trigger-button-fg-selected);
+  }
+
+  .triggerLine {
+    border-color: var(--c-tabs-trigger-line-border);
+    color: var(--c-tabs-trigger-line-fg);
+  }
+
+  @media (hover: hover) {
+    .triggerLine:hover {
+      color: var(--c-tabs-trigger-line-fg-hover);
+    }
+  }
+
+  .triggerLine[data-active] {
+    border-color: var(--c-tabs-trigger-line-border-selected);
+    color: var(--c-tabs-trigger-line-fg-selected);
+  }
+
+  .triggerSizeXs {
+    gap: var(--c-tabs-gap-xs);
+    padding-inline: var(--c-tabs-px-xs);
+    padding-block: var(--c-tabs-py-xs);
+    font-size: var(--c-tabs-text-xs);
+  }
+
+  .triggerSizeXs svg {
+    width: var(--c-tabs-icon-size-xs);
+    height: var(--c-tabs-icon-size-xs);
+  }
+
+  .triggerSizeSm {
+    gap: var(--c-tabs-gap-sm);
+    padding-inline: var(--c-tabs-px-sm);
+    padding-block: var(--c-tabs-py-sm);
+    font-size: var(--c-tabs-text-sm);
+  }
+
+  .triggerSizeSm svg {
+    width: var(--c-tabs-icon-size-sm);
+    height: var(--c-tabs-icon-size-sm);
+  }
+
+  .triggerSizeMd {
+    gap: var(--c-tabs-gap-md);
+    padding-inline: var(--c-tabs-px-md);
+    padding-block: var(--c-tabs-py-md);
+    font-size: var(--c-tabs-text-md);
+  }
+
+  .triggerSizeMd svg {
+    width: var(--c-tabs-icon-size-md);
+    height: var(--c-tabs-icon-size-md);
+  }
+
+  .triggerSizeLg {
+    gap: var(--c-tabs-gap-lg);
+    padding-inline: var(--c-tabs-px-lg);
+    padding-block: var(--c-tabs-py-lg);
+    font-size: var(--c-tabs-text-lg);
+  }
+
+  .triggerSizeLg svg {
+    width: var(--c-tabs-icon-size-lg);
+    height: var(--c-tabs-icon-size-lg);
+  }
+
+  .triggerCompound {
+    border-radius: var(--c-tabs-radius-md);
+    padding-block: var(--c-tabs-py-default-lg);
+  }
+
+  .triggerCompound2 {
+    border-radius: var(--c-tabs-radius-md);
+    padding-block: var(--c-tabs-py-default-md);
+  }
+
+  .triggerCompound3 {
+    border-radius: var(--c-tabs-radius-sm);
+    padding-block: var(--c-tabs-py-default-sm);
+  }
+
+  .triggerCompound4 {
+    border-radius: var(--c-tabs-radius-sm);
+    padding-block: var(--c-tabs-py-default-xs);
+  }
+
+  .triggerCompound5, .triggerCompound6 {
+    border-radius: var(--c-tabs-radius-lg);
+  }
+
+  .triggerCompound7, .triggerCompound8 {
+    border-radius: var(--c-tabs-radius-md);
+  }
+
+  .triggerCompound9 {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: var(--c-tabs-border-width-lg);
+  }
+
+  .triggerCompound10 {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: var(--c-tabs-border-width-md);
+  }
+
+  .triggerCompound11 {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: var(--c-tabs-border-width-sm);
+  }
+
+  .triggerCompound12 {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: var(--c-tabs-border-width-xs);
+  }
+}
+/* tokens-to-module: end */

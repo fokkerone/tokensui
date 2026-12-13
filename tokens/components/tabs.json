@@ -1,6 +1,8 @@
 {
   "tabs": {
-    "$parts": ["list"],
+    "$parts": [
+      "list"
+    ],
     "px": {
       "xs": {
         "$type": "dimension",
@@ -212,6 +214,98 @@
       "$type": "dimension",
       "$value": "var(--radius-lg)",
       "$description": "Trigger radius, large"
+    },
+    "content-ring-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
+    },
+    "list-default-bg": {
+      "$type": "color",
+      "$value": "var(--muted)"
+    },
+    "list-line-border": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "trigger-ring-offset": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "trigger-ring-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
+    },
+    "trigger-icon-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "trigger-fg": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "trigger-icon-fg-selected": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "trigger-default-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "trigger-default-bg-selected": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "trigger-default-fg-hover": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "trigger-default-fg-selected": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "trigger-default-shadow-color-selected": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--black) 5%, transparent)"
+    },
+    "trigger-button-ring-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
+    },
+    "trigger-button-fg": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "trigger-button-fg-hover": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "trigger-button-bg-selected": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "trigger-button-fg-selected": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "trigger-line-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "trigger-line-border": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "trigger-line-border-selected": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "trigger-line-fg-hover": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "trigger-line-fg-selected": {
+      "$type": "color",
+      "$value": "var(--primary)"
     }
   }
 }
