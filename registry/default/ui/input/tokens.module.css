@@ -22,6 +22,8 @@
     --c-input-placeholder: var(--input-placeholder, var(--muted-foreground));
     --c-input-shadow: var(--input-shadow, none);
     --c-input-bg-readonly: var(--input-bg-readonly, var(--muted));
+    --c-input-file-fg: var(--input-file-fg, var(--foreground));
+    --c-input-file-border: var(--input-file-border, var(--input));
     --c-input-ring: var(--input-ring, color-mix(in oklab, var(--ring) 30%, transparent));
     --c-input-ring-width: var(--input-ring-width, 3px);
     --c-input-border-focus: var(--input-border-focus, var(--ring));

@@ -3895,6 +3895,11 @@
       "$value": "var(--primary)",
       "$description": "Check and radio indicator colour"
     },
+    "menu-item-indicator-muted-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)",
+      "$description": "Colour of the checkbox indicator slot"
+    },
     "menu-item-chevron-size": {
       "$type": "dimension",
       "$value": "calc(var(--spacing) * 3.5)",

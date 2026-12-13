@@ -8,8 +8,8 @@ const inputVariants = cva(
   focus-visible:ring-(--c-input-ring) focus-visible:border-(--c-input-border-focus) focus-visible:outline-none focus-visible:ring-(length:--c-input-ring-width)
   disabled:cursor-not-allowed disabled:opacity-(--c-input-opacity-disabled)
   [[readonly]]:cursor-not-allowed
-  file:h-full [[type=file]]:py-0 file:border-solid file:border-input file:bg-transparent
-  file:font-medium file:not-italic file:text-foreground file:p-0 file:border-0 file:border-e
+  file:h-full [[type=file]]:py-0 file:border-solid file:border-(--c-input-file-border) file:bg-transparent
+  file:font-medium file:not-italic file:text-(--c-input-file-fg) file:p-0 file:border-0 file:border-e
   aria-invalid:border-(--c-input-border-invalid) aria-invalid:ring-(--c-input-ring-invalid) ${tokenStyles.root} ${styles.input}`,
   {
     variants: {

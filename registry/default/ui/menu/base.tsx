@@ -238,7 +238,7 @@ function MenuCheckboxItem({
         className,
       )}
     >
-      <span className="absolute start-2 flex h-3.5 w-3.5 items-center text-muted-foreground justify-center">
+      <span className="absolute start-2 flex h-3.5 w-3.5 items-center text-(--c-menu-item-indicator-muted-fg) justify-center">
         <MenuPrimitive.CheckboxItemIndicator>
           <Check className="size-(--c-menu-item-icon-size) text-(--c-menu-item-indicator-fg)" />
         </MenuPrimitive.CheckboxItemIndicator>

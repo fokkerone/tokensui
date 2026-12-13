@@ -31,6 +31,7 @@
     --c-menu-item-destructive-fg: var(--menu-item-destructive-fg, var(--destructive));
     --c-menu-item-destructive-bg-hover: var(--menu-item-destructive-bg-hover, color-mix(in oklab, var(--destructive) 5%, transparent));
     --c-menu-item-indicator-fg: var(--menu-item-indicator-fg, var(--primary));
+    --c-menu-item-indicator-muted-fg: var(--menu-item-indicator-muted-fg, var(--muted-foreground));
     --c-menu-item-chevron-size: var(--menu-item-chevron-size, calc(var(--spacing) * 3.5));
     --c-menu-item-icon-size: var(--menu-item-icon-size, calc(var(--spacing) * 4));
     --c-menu-label-text: var(--menu-label-text, var(--components-text-sm));

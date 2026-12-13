@@ -93,6 +93,18 @@
       "$type": "color",
       "$value": "var(--muted)"
     },
+    "file": {
+      "fg": {
+        "$type": "color",
+        "$value": "var(--foreground)",
+        "$description": "Text colour of the file button"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "var(--input)",
+        "$description": "Divider after the file button"
+      }
+    },
     "ring": {
       "$type": "color",
       "$value": "color-mix(in oklab, var(--ring) 30%, transparent)",
