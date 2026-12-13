@@ -11,5 +11,16 @@
     --c-command-item-px: var(--command-item-px, 0.5rem);
     --c-command-item-py: var(--command-item-py, 0.375rem);
     --c-command-group-p: var(--command-group-p, 0.25rem);
+    --c-command-command-group-heading-fg: var(--command-command-group-heading-fg, var(--muted-foreground));
+    --c-command-input-bg: var(--command-input-bg, transparent);
+    --c-command-input-placeholder-fg: var(--command-input-placeholder-fg, var(--muted-foreground));
+    --c-command-bg: var(--command-bg, var(--popover));
+    --c-command-fg: var(--command-fg, var(--popover-foreground));
+    --c-command-item-bg-selected: var(--command-item-bg-selected, var(--accent));
+    --c-command-item-fg-selected: var(--command-item-fg-selected, var(--accent-foreground));
+    --c-command-group-fg: var(--command-group-fg, var(--foreground));
+    --c-command-group-group-heading-fg: var(--command-group-group-heading-fg, var(--muted-foreground));
+    --c-command-separator-bg: var(--command-separator-bg, var(--border));
+    --c-command-shortcut-fg: var(--command-shortcut-fg, var(--muted-foreground));
   }
 }

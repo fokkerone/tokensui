@@ -1,0 +1,54 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* command: styles driven by --c-command-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .command [cmdk-group-heading] {
+    color: var(--c-command-command-group-heading-fg);
+  }
+
+  .input {
+    background-color: var(--c-command-input-bg);
+  }
+
+  .input::placeholder {
+    color: var(--c-command-input-placeholder-fg);
+  }
+
+  .command2 {
+    border-radius: var(--c-command-radius);
+    background-color: var(--c-command-bg);
+    color: var(--c-command-fg);
+  }
+
+  .item {
+    padding-inline: var(--c-command-item-px);
+    padding-block: var(--c-command-item-py);
+  }
+
+  .item[data-selected="true"] {
+    background-color: var(--c-command-item-bg-selected);
+    color: var(--c-command-item-fg-selected);
+  }
+
+  .group {
+    padding: var(--c-command-group-p);
+    color: var(--c-command-group-fg);
+  }
+
+  .group [cmdk-group-heading] {
+    color: var(--c-command-group-group-heading-fg);
+  }
+
+  .separator {
+    margin-inline: calc(var(--c-command-group-p) * -1);
+    background-color: var(--c-command-separator-bg);
+  }
+
+  .shortcut {
+    color: var(--c-command-shortcut-fg);
+  }
+}
+/* tokens-to-module: end */
