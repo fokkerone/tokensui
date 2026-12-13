@@ -24,6 +24,22 @@
       "$type": "dimension",
       "$value": "var(--components-radius-md)",
       "$description": "Grip corner radius (rounded-lg)"
+    },
+    "handle-bg": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "handle-ring-offset": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "handle-ring-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
+    },
+    "grip-bg": {
+      "$type": "color",
+      "$value": "var(--border)"
     }
   }
 }
