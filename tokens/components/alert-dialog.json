@@ -1,8 +1,52 @@
 {
   "alert-dialog": {
-    "px": { "$type": "dimension", "$value": "var(--components-px-md)", "$description": "1rem — Base UI content & footer inline padding (p-4)" },
-    "py": { "$type": "dimension", "$value": "var(--components-px-md)", "$description": "1rem — Base UI content & footer block padding (p-4)" },
-    "gap": { "$type": "dimension", "$value": "var(--components-gap-xl)", "$description": "1rem — content section gap (gap-4), shared by both designs" },
-    "radius": { "$type": "dimension", "$value": "var(--components-radius-lg)", "$description": "rounded-xl — Base UI content corner radius" }
+    "px": {
+      "$type": "dimension",
+      "$value": "var(--components-px-md)",
+      "$description": "1rem — Base UI content & footer inline padding (p-4)"
+    },
+    "py": {
+      "$type": "dimension",
+      "$value": "var(--components-px-md)",
+      "$description": "1rem — Base UI content & footer block padding (p-4)"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "var(--components-gap-xl)",
+      "$description": "1rem — content section gap (gap-4), shared by both designs"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "var(--components-radius-lg)",
+      "$description": "rounded-xl — Base UI content corner radius"
+    },
+    "overlay-bg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--black) 10%, transparent)"
+    },
+    "media-bg": {
+      "$type": "color",
+      "$value": "var(--muted)"
+    },
+    "description-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "description-link-fg-hover": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "content-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "content-ring": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--foreground) 10%, transparent)"
+    },
+    "footer-bg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--muted) 50%, transparent)"
+    }
   }
 }

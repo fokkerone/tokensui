@@ -1,22 +1,15 @@
 import { cva } from 'class-variance-authority'
 import styles from './tokens.module.css'
+import local from './alert-dialog.module.css'
 
 /* ── Base UI (base.tsx) — grid / media design ───────────────────────────── */
 
 const alertDialogContentVariants = cva(
-  `data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0
-  data-closed:zoom-out-95 data-open:zoom-in-95 bg-background ring-foreground/10
-  group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2
-  gap-(--c-alert-dialog-gap) rounded-(--c-alert-dialog-radius) p-(--c-alert-dialog-py)
-  ring-1 duration-100 outline-none
-  data-[size=md]:max-w-xs data-[size=sm]:max-w-xs data-[size=md]:sm:max-w-sm ${styles.root}`,
+  `data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 duration-100 outline-none data-[size=md]:max-w-xs data-[size=sm]:max-w-xs data-[size=md]:sm:max-w-sm ${styles.root} ${local.content}`,
 )
 
 const alertDialogFooterVariants = cva(
-  `bg-muted/50 -mx-(--c-alert-dialog-px) -mb-(--c-alert-dialog-py) flex flex-col-reverse gap-2
-  rounded-b-(--c-alert-dialog-radius) border-t p-(--c-alert-dialog-py)
-  group-data-[size=sm]/alert-dialog-content:grid group-data-[size=sm]/alert-dialog-content:grid-cols-2
-  sm:flex-row sm:justify-end ${styles.root}`,
+  `flex flex-col-reverse gap-2 border-t group-data-[size=sm]/alert-dialog-content:grid group-data-[size=sm]/alert-dialog-content:grid-cols-2 sm:flex-row sm:justify-end ${styles.root} ${local.footer}`,
 )
 
 export {
