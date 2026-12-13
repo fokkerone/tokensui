@@ -1,5 +1,124 @@
 {
   "input-group": {
+    "$parts": [
+      "addon"
+    ],
+    "height": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 8)",
+      "$description": "Group height (single-line)"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "var(--radius-lg)",
+      "$description": "Corner radius"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "var(--input)",
+      "$description": "Border colour"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "transparent",
+      "$description": "Background",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--input) 30%, transparent)"
+        }
+      }
+    },
+    "bg-disabled": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--input) 50%, transparent)",
+      "$description": "Background when the control is disabled",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--input) 80%, transparent)"
+        }
+      }
+    },
+    "opacity-disabled": {
+      "$type": "number",
+      "$value": 0.5,
+      "$description": "Opacity when the control is disabled"
+    },
+    "ring": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--ring) 50%, transparent)",
+      "$description": "Focus ring colour"
+    },
+    "ring-width": {
+      "$type": "dimension",
+      "$value": "3px",
+      "$description": "Focus and invalid ring width"
+    },
+    "border-focus": {
+      "$type": "color",
+      "$value": "var(--ring)",
+      "$description": "Border colour when the control has keyboard focus"
+    },
+    "border-invalid": {
+      "$type": "color",
+      "$value": "var(--destructive)",
+      "$description": "Border colour when the control is aria-invalid"
+    },
+    "ring-invalid": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 20%, transparent)",
+      "$description": "Ring colour when the control is aria-invalid",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--destructive) 40%, transparent)"
+        }
+      }
+    },
+    "addon": {
+      "fg": {
+        "$type": "color",
+        "$value": "var(--muted-foreground)",
+        "$description": "Addon and text colour"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 2)"
+      },
+      "px": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 2)",
+        "$description": "Inline padding (inline-start / inline-end)"
+      },
+      "block-px": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 2.5)",
+        "$description": "Inline padding (block-start / block-end)"
+      },
+      "py": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 1.5)"
+      },
+      "text": {
+        "$type": "dimension",
+        "$value": "var(--text-sm)"
+      },
+      "leading": {
+        "$type": "number",
+        "$value": "var(--text-sm--line-height)"
+      },
+      "weight": {
+        "$type": "number",
+        "$value": "var(--font-weight-medium)"
+      },
+      "icon-size": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 4)"
+      },
+      "opacity-disabled": {
+        "$type": "number",
+        "$value": 0.5,
+        "$description": "Addon opacity when the group is disabled"
+      }
+    },
     "$contexts": {
       "button": {
         "height": {
