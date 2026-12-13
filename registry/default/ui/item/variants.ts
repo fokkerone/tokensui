@@ -1,5 +1,6 @@
 import { cva } from 'class-variance-authority'
 import styles from './tokens.module.css'
+import local from './item.module.css'
 
 /**
  * Item variants — shared between the Base UI (`base.tsx`) and Radix
@@ -10,18 +11,18 @@ import styles from './tokens.module.css'
  */
 
 const itemVariants = cva(
-  `[a]:hover:bg-muted rounded-(--c-item-radius) border text-sm w-full group/item focus-visible:border-ring focus-visible:ring-ring/50 flex items-center flex-wrap outline-none transition-colors duration-100 focus-visible:ring-[3px] [a]:transition-colors ${styles.root}`,
+  `border text-sm w-full group/item flex items-center flex-wrap outline-none transition-colors duration-100 [a]:transition-colors ${styles.root} ${local.item}`,
   {
     variants: {
       variant: {
-        default: 'border-transparent',
-        outline: 'border-border',
-        muted: 'bg-muted/50 border-transparent',
+        default: local.itemDefault,
+        outline: local.itemOutline,
+        muted: local.itemMuted,
       },
       size: {
-        md: 'gap-(--c-item-gap-md) px-(--c-item-px-md) py-(--c-item-py-md)',
-        sm: 'gap-(--c-item-gap-md) px-(--c-item-px-md) py-(--c-item-py-md)',
-        xs: 'gap-(--c-item-gap-xs) px-(--c-item-px-xs) py-(--c-item-py-xs) in-data-[slot=dropdown-menu-content]:p-0',
+        md: local.itemSizeMd,
+        sm: local.itemSizeSm,
+        xs: `in-data-[slot=dropdown-menu-content]:p-0 ${local.itemSizeXs}`,
       },
     },
     defaultVariants: {
@@ -36,7 +37,7 @@ const itemMediaVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-transparent',
+        default: `${styles.root} ${local.mediaDefault}`,
         icon: "[&_svg:not([class*='size-'])]:size-4",
         image:
           'size-10 overflow-hidden rounded-sm group-data-[size=sm]/item:size-8 group-data-[size=xs]/item:size-6 [&_img]:size-full [&_img]:object-cover',

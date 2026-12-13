@@ -6,6 +6,8 @@ import { type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import { Separator } from "@/registry/default/ui/separator/base";
 import { itemVariants, itemMediaVariants } from "./variants";
+import tokenStyles from "./tokens.module.css";
+import local from "./item.module.css";
 
 function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -105,7 +107,7 @@ function ItemDescription({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="item-description"
       className={cn(
-        "text-muted-foreground text-left text-sm leading-normal group-data-[size=xs]/item:text-xs [&>a:hover]:text-primary line-clamp-2 font-normal [&>a]:underline [&>a]:underline-offset-4",
+        `text-left text-sm leading-normal group-data-[size=xs]/item:text-xs line-clamp-2 font-normal [&>a]:underline [&>a]:underline-offset-4 ${tokenStyles.root} ${local.description}`,
         className,
       )}
       {...props}
