@@ -4,6 +4,8 @@ import { Progress as BaseProgress } from "@base-ui/react";
 import { ProgressCircle } from "./circular";
 import { progressTrackVariants, progressIndicatorVariants } from "./variants";
 import type { VariantProps } from "class-variance-authority";
+import tokenStyles from "./tokens.module.css";
+import local from "./progress.module.css";
 
 function Progress({
   className,
@@ -42,7 +44,7 @@ function ProgressValue({
     <BaseProgress.Value
       data-slot="progress-value"
       className={cn(
-        "text-foreground mt-1.5 flex justify-end text-sm font-medium",
+        `mt-1.5 flex justify-end text-sm font-medium ${tokenStyles.root} ${local.value}`,
         className,
       )}
       {...props}

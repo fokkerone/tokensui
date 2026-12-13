@@ -2,6 +2,9 @@
    Source: tokens/components/progress.json
    Run: npm run tokens:build */
 
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 @layer component-tokens {
   .root {
     --c-progress-color-main: var(--progress-color-main, var(--primary));
@@ -10,5 +13,12 @@
     --c-progress-height-md: var(--progress-height-md, 0.375rem);
     --c-progress-height-lg: var(--progress-height-lg, 0.5rem);
     --c-progress-radius: var(--progress-radius, 9999px);
+    --c-progress-value-fg: var(--progress-value-fg, var(--foreground));
+    --c-progress-circle-track-fg: var(--progress-circle-track-fg, var(--secondary));
+    --c-progress-circle-indicator-fg: var(--progress-circle-indicator-fg, var(--primary));
+    --c-progress-circle-fg: var(--progress-circle-fg, color-mix(in oklab, var(--primary) 25%, transparent));
+    --c-progress-circle-border: var(--progress-circle-border, var(--primary));
+    --c-progress-track-appearance-light-bg: var(--progress-track-appearance-light-bg, color-mix(in oklch,var(--progress-color) 15%,transparent));
+    --c-progress-indicator-bg: var(--progress-indicator-bg, var(--progress-color));
   }
 }
