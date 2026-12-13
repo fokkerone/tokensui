@@ -17,7 +17,7 @@ import {
 } from '@/lib/themeroller/store'
 import { family, type CatalogIndex, type CatalogToken } from './catalog'
 import { Picker } from './picker'
-import { setPart, usePart } from './part-store'
+import { partForSlot, setPart, usePart, useSelection } from './part-store'
 import { SelectionPath } from './select-tool'
 import { TokenField } from './token-field'
 
@@ -299,6 +299,10 @@ function ComponentTab({ index, mode, focused }: { index: CatalogIndex; mode: Mod
   const part = usePart(name)
   const parts = useMemo(() => [...new Set(tokens.map(family))], [tokens])
   const used = useMemo(() => (focused ? usedSemantic(index, tokens) : []), [focused, index, tokens])
+  const sel = useSelection()
+  const scoped = sel && sel.component === name ? sel : null
+  // Element without own tokens, e.g. `avatar-image`: the inspector falls back to the nearest part or the whole component
+  const borrowed = scoped && scoped.slot !== name && !partForSlot(scoped.component, scoped.slot, tokens)
 
   const groups = useMemo(() => {
     const needle = q.trim().toLowerCase()
@@ -364,7 +368,35 @@ function ComponentTab({ index, mode, focused }: { index: CatalogIndex; mode: Mod
               ))}
             </div>
           )}
+          {borrowed && (
+            <p className="px-3 pt-2 text-[11px] text-muted-foreground">
+              <code className="font-mono">{scoped.slot}</code> has no own tokens. Showing{' '}
+              {part ? (
+                <>
+                  part <code className="font-mono">{part}</code>
+                </>
+              ) : (
+                <>
+                  all of <code className="font-mono">{name}</code>
+                </>
+              )}
+              .
+            </p>
+          )}
+          {scoped?.context && (
+            <section aria-label={`${name} in ${scoped.context}`} className="mx-3 mt-2 rounded-md border border-dashed border-border px-2.5 py-2">
+              <h3 className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                {name} in {scoped.context}
+              </h3>
+              <p className="mt-1 text-[11px] text-muted-foreground">
+                No context tokens for {name} in {scoped.context} yet. Changes below apply to every {name}.
+              </p>
+            </section>
+          )}
           <SearchBox value={q} onChange={setQ} />
+          {scoped?.context && (
+            <h3 className="px-3 pt-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{name} everywhere</h3>
+          )}
           {groups.map(([fam, list]) => (
             <Section key={fam + (part ?? '')} title={fam} count={list.length} defaultOpen={groups.length <= 4 || !!q || !!part}>
               {list.map((t) => (

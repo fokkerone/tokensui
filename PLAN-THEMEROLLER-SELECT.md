@@ -75,7 +75,7 @@ Menüs, Auswahllisten und Tooltips werden außerhalb der Vorschau ins Dokument g
 1. ✅ Slot → Komponente und erweiterter Auswahl-Speicher, ohne sichtbare Änderung. Tests für die Zuordnung.
 2. ✅ Modus-Umschalter, Hover-Rahmen mit Schild. Feste Werkzeugfarbe `oklch(0.55 0.19 255)` (Weiß darauf 4,9:1), unabhängig vom bearbeiteten Theme.
 3. ✅ Klick-Auswahl, Auswahl-Rahmen, Pfad über dem Inspector, Tastatur `↑ ↓ ← →`, `Alt`+Klick.
-4. Inspector filtert auf das gewählte Element, inklusive Komponente in Komponente (Abschnitt „überall“).
+4. ✅ Inspector filtert auf das gewählte Element, inklusive Komponente in Komponente (Abschnitt „überall“).
 5. Ebenenbaum im linken Panel.
 6. Popups.
 7. Abschnitt „in Komponente“ mit Kontext-Tokens, sobald Phase 5 steht.
