@@ -105,6 +105,46 @@ function describeIn(el: Element, r: Root, names: readonly string[]): Selection |
   return sel && r.popup !== undefined ? { ...sel, popup: r.popup } : sel
 }
 
+/**
+ * Modal popups (menus) lay a backdrop over the page and mark everything else as outside, so a click
+ * in the inspector would close them. In select mode, keep the backdrop click-through and drop the
+ * outside marks, so the popup stays open while its tokens are edited.
+ */
+function useUnblockedPopups(active: boolean) {
+  useEffect(() => {
+    if (!active) return
+    const MARKS = ['data-base-ui-inert', 'aria-hidden']
+    const unblock = () => {
+      for (const el of document.body.children) {
+        if (el.hasAttribute(POPUP_ATTR)) {
+          for (const c of el.children) {
+            if (c.hasAttribute('data-base-ui-inert') && c instanceof HTMLElement) c.style.pointerEvents = 'none'
+          }
+        } else if (el.querySelector(`[${PREVIEW_ATTR}]`)) {
+          MARKS.forEach((m) => el.hasAttribute(m) && el.removeAttribute(m))
+        }
+      }
+    }
+    // Focus moving from the popup into the studio would close it (focus-out dismissal)
+    const keepOpen = (e: FocusEvent) => {
+      const from = e.target instanceof Element && e.target.closest(`[${POPUP_ATTR}]`)
+      const to = e.relatedTarget instanceof Element ? e.relatedTarget : null
+      if (from && to && !to.closest(`[${POPUP_ATTR}]`) && !rootOf(to)) e.stopPropagation()
+    }
+    window.addEventListener('focusout', keepOpen, true)
+    unblock()
+    const mo = new MutationObserver(unblock)
+    mo.observe(document.body, { childList: true, subtree: false, attributes: true, attributeFilter: MARKS })
+    // Marks are set on the app root, a direct body child; watch those too
+    for (const el of document.body.children) mo.observe(el, { attributes: true, attributeFilter: MARKS })
+    return () => {
+      mo.disconnect()
+      window.removeEventListener('focusout', keepOpen, true)
+      document.querySelectorAll<HTMLElement>(`[${POPUP_ATTR}] > [data-base-ui-inert]`).forEach((c) => (c.style.pointerEvents = ''))
+    }
+  }, [active])
+}
+
 /** Find the selectable element under a pointer event inside a preview or one of its popups */
 export function hitTest(target: EventTarget | null, names: readonly string[]): Hit | null {
   if (!(target instanceof Element)) return null
@@ -345,6 +385,7 @@ export function SelectionOverlay({ box }: { box: RefObject<HTMLElement | null> }
   }, [focused, sel])
 
   usePopupTagger()
+  useUnblockedPopups(tool === 'select')
 
   useEffect(() => {
     if (tool !== 'select') return setHover(null)
