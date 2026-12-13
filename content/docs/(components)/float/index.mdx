@@ -1,0 +1,112 @@
+---
+title: Float
+description: Pins a small element such as a count badge, status dot or remove button to a corner or edge of its parent, centred on that spot so half of it hangs outside.
+component: true
+---
+
+<ExamplePreview path="float/default" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+  <CliCommands name="float" />
+</TabsContent>
+
+<TabsContent value="manual">
+<Steps>
+
+<Step>
+Install the following dependencies:
+
+```bash
+npm i @base-ui/react
+```
+
+</Step>
+
+<Step>
+Copy and paste the following code into your project’s `components/ui/float/base.tsx` file.
+
+<ComponentPreview name="float/base" />
+
+</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+Put Float inside the element it marks. The parent needs `relative` and should be sized to that element (`inline-flex` or `w-fit`), otherwise the marker lands on the corner of a card, dialog or row instead.
+
+```tsx
+<div className="relative inline-flex">
+  <Button aria-label="Notifications, 9+ unread" size="icon-lg" variant="outline">
+    <BellIcon />
+  </Button>
+  <Float aria-hidden="true">
+    <Badge shape="circle" size="sm">9+</Badge>
+  </Float>
+</div>
+```
+
+- Float only positions. For the count use a [Badge](/docs/badge), for hints a [Tooltip](/docs/tooltip).
+- A decorative marker gets `aria-hidden="true"`; put the information into the parent's label instead.
+- A button inside a Float needs its own accessible name and at least 24px. Leave out `aria-hidden`.
+- If the parent has `overflow-hidden`, the outer half is clipped. Move the Float to a wrapper around the clipping element, or keep it inside with `translate-0`.
+- Several Floats on one parent are fine. Two with the same placement overlap, the later one on top.
+- `start`/`end` follow the reading direction; centred placements look the same in RTL.
+
+## Examples
+
+### Default
+
+<ExamplePreview path="float/default" />
+
+### Placement
+
+All nine placements. `top-end` (default) suits a count, `bottom-end` a status dot.
+
+<ExamplePreview path="float/placement" />
+
+### Dot
+
+<ExamplePreview path="float/dot" />
+
+### Avatar status
+
+`translate-0` keeps the dot inside the avatar's corner.
+
+<ExamplePreview path="float/avatar-status" />
+
+### Remove button
+
+With `asChild` the button itself becomes the Float, so it keeps its own name and focus.
+
+<ExamplePreview path="float/remove" />
+
+## Tokens
+
+<ComponentTokens component="float" />
+
+## API Reference
+
+### Float
+
+Renders a `div` with `data-slot="float"` and `data-placement`.
+
+| **Prop** | **Type** | **Default** |
+| --- | --- | --- |
+| `placement` <PopoverInfo>Corner or edge of the positioned parent the element is centred on.</PopoverInfo> | ~enum~ <PopoverInfo> "top-start" \| "top-center" \| "top-end" \| "middle-start" \| "middle-center" \| "middle-end" \| "bottom-start" \| "bottom-center" \| "bottom-end" </PopoverInfo> | `top-end` |
+| `asChild` <PopoverInfo>Renders the child element instead of a div, merging props and classes.</PopoverInfo> | ~boolean~ | `false` |
+| `render` <PopoverInfo>Base UI render prop, an alternative to asChild.</PopoverInfo> | ~ReactElement \| function~ | <Na/> |
+| `className` <PopoverInfo>Merged with the placement classes.</PopoverInfo> | ~string~ | <Na/> |

@@ -1,0 +1,36 @@
+/* float: the shift that lets the element hang outside its parent is the --c-float-offset token.
+   Insets (top-0, end-0 …) stay Tailwind in variants.ts. A consumer's `translate-0` (utility layer)
+   still wins and keeps the element fully inside. */
+@layer components {
+  .float {
+    --_x: 0px;
+    --_y: 0px;
+    translate: var(--_x) var(--_y);
+  }
+
+  .top {
+    --_y: calc(var(--c-float-offset) * -1);
+  }
+  .middle {
+    --_y: -50%;
+  }
+  .bottom {
+    --_y: var(--c-float-offset);
+  }
+
+  .start {
+    --_x: calc(var(--c-float-offset) * -1);
+  }
+  .start:where(:dir(rtl), [dir='rtl'], [dir='rtl'] *) {
+    --_x: var(--c-float-offset);
+  }
+  .center {
+    --_x: -50%;
+  }
+  .end {
+    --_x: var(--c-float-offset);
+  }
+  .end:where(:dir(rtl), [dir='rtl'], [dir='rtl'] *) {
+    --_x: calc(var(--c-float-offset) * -1);
+  }
+}

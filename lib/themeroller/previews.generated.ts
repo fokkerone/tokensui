@@ -140,6 +140,13 @@ export const PREVIEWS: Record<string, PreviewExample[]> = {
     { id: 'no-overlay', label: 'No overlay', load: () => import('@/registry/default/components/dialog/no-overlay') },
     { id: 'scroll', label: 'Scroll', load: () => import('@/registry/default/components/dialog/scroll') },
   ],
+  'float': [
+    { id: 'default', label: 'Default', load: () => import('@/registry/default/components/float/default') },
+    { id: 'avatar-status', label: 'Avatar status', load: () => import('@/registry/default/components/float/avatar-status') },
+    { id: 'dot', label: 'Dot', load: () => import('@/registry/default/components/float/dot') },
+    { id: 'placement', label: 'Placement', load: () => import('@/registry/default/components/float/placement') },
+    { id: 'remove', label: 'Remove', load: () => import('@/registry/default/components/float/remove') },
+  ],
   'hover-card': [
     { id: 'default', label: 'Default', load: () => import('@/registry/default/components/hover-card/default') },
   ],

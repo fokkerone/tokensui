@@ -1,0 +1,9 @@
+/* float tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/float.json
+   Run: npm run tokens:build */
+
+@layer component-tokens {
+  .root {
+    --c-float-offset: var(--float-offset, 50%);
+  }
+}
