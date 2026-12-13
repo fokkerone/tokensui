@@ -17,6 +17,7 @@ import {
   navbarMainItemsBaseVariants,
   navbarItemActiveBaseVariants,
 } from "./variants";
+import local from "./navbar.module.css";
 
 interface NavbarItemProps {
   children: React.ReactNode;
@@ -42,7 +43,7 @@ const NavbarItem = ({
               <span className="sr-only">{label}</span>
             </div>
           ) : (
-            <Button variant="icon" className="h-(--c-navbar-item-height)">
+            <Button variant="icon" className={local.button}>
               <span>
                 {children}
                 <span className="sr-only">{label}</span>

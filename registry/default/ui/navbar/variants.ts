@@ -1,26 +1,27 @@
 import { cva } from 'class-variance-authority'
 import styles from './tokens.module.css'
+import local from './navbar.module.css'
 
 // Root rail — shared
 export const navbarVariants = cva(
-  'flex fixed top-0 left-0 h-screen w-(--c-navbar-width) flex-col border-r border-sand-600/40 dark:border-sand-700/20 bg-sand-400 dark:bg-black/40 ' + styles.root,
+  `flex fixed top-0 left-0 h-screen flex-col border-r border-sand-600/40 dark:border-sand-700/20 bg-sand-400 ${local.navbar} ` + styles.root,
 )
 
 // App logo wrapper + inner — shared
-export const appLogoVariants = cva('flex h-(--c-navbar-item-height) items-center justify-center')
+export const appLogoVariants = cva(`flex items-center justify-center ${local.appLogo}`)
 export const appLogoInnerVariants = cva(
-  'flex pt-3 items-center justify-center text-primary-foreground size-7',
+  `flex pt-3 items-center justify-center size-7 ${styles.root} ${local.appLogoInner}`,
 )
 
 // Content column — shared
-export const navbarContentVariants = cva('flex flex-1 flex-col justify-between py-(--c-navbar-py)')
+export const navbarContentVariants = cva(`flex flex-1 flex-col justify-between ${local.content}`)
 
 // Bottom items — shared
-export const bottomNavItemsVariants = cva('flex flex-col gap-(--c-navbar-gap) px-(--c-navbar-px)')
+export const bottomNavItemsVariants = cva(`flex flex-col ${local.bottomNavItems}`)
 
 // Main items — diverge (base: gap-4, radix: gap-2)
-export const navbarMainItemsBaseVariants = cva('flex flex-col gap-(--c-navbar-main-gap) px-(--c-navbar-px) py-(--c-navbar-py)')
+export const navbarMainItemsBaseVariants = cva(`flex flex-col ${local.mainItemsBase}`)
 // Active item pill — diverge (different dark bg/text tokens; radix adds box-content)
 export const navbarItemActiveBaseVariants = cva(
-  "dark:bg-neutral-600/30 dark:text-primary rounded-full inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm [&_svg:not([class*='size-'])]:size-4 p-4",
+  `rounded-full inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm [&_svg:not([class*='size-'])]:size-4 p-4 ${styles.root} ${local.itemActiveBase}`,
 )
