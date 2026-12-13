@@ -5,5 +5,6 @@
 @layer component-tokens {
   .root {
     --c-label-text: var(--label-text, var(--components-text-md));
+    --c-label-fg: var(--label-fg, var(--foreground));
   }
 }

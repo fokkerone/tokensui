@@ -1,5 +1,13 @@
 {
   "label": {
-    "text": { "$type": "dimension", "$value": "var(--components-text-md)", "$description": "text-sm — label font size" }
+    "text": {
+      "$type": "dimension",
+      "$value": "var(--components-text-md)",
+      "$description": "text-sm — label font size"
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    }
   }
 }
