@@ -1,13 +1,13 @@
 # Stand Tokens v2
 
-Stand: 12.12.2026, Branch `feat/tokens-v2`, letzter Commit `ac210e24`.
+Stand: 13.12.2026, Branch `feat/tokens-v2`, letzter Commit `c88882a0`.
 Plan und Begründungen: `PLAN-TOKENS-V2.md`. Auswahl-Werkzeug: `PLAN-THEMEROLLER-SELECT.md`.
 
 ## Kurzfassung
 
 - **Fertig:** Phase 0 (Regressions-Check), Phase 1 (Aufräumen, Punkte 1–9), aus Phase 2 die Prüfregeln und die Unterteile (`$parts`).
-- **Noch keine Komponente ist komplett auf v2.** Der Pilot (Phase 3) hat noch nicht begonnen.
-- 47 von 56 Komponenten haben eine Token-Datei. 67 Token-Namen passen nicht zur Namensregel, 578 feste Farbklassen stecken noch in den Komponenten.
+- **Pilot (Phase 3) technisch fertig:** button, input, input-group, card, menu haben keine festen Farbklassen mehr, Regression 0. Es fehlt deine Abnahme (Namensregel und Styling-Weg, siehe `PLAN-TOKENS-V2.md`, Phase 3, „Ergebnis Pilot“).
+- 48 von 56 Komponenten haben eine Token-Datei. 67 Token-Namen passen nicht zur Namensregel (21 davon im Pilot, absichtlich nicht umbenannt), 495 feste Farbklassen stecken noch in den Komponenten.
 
 ## Erledigt
 
@@ -19,18 +19,24 @@ Plan und Begründungen: `PLAN-TOKENS-V2.md`. Auswahl-Werkzeug: `PLAN-THEMEROLLER
 | Checker: undefinierte `var()` sind Fehler (fand 2 echte Fehler) | `657e660d` |
 | Checker: Zähler für Namensregel und feste Farbklassen | `bc88af8e` |
 | Phase 2.3: `$parts` in 12 Komponenten, `styles.root` an allen Unterteilen, Themeroller ordnet Unterteile über JSON zu | `ac210e24` |
+| Phase 5: `$contexts` (input-group → button), im Themeroller bearbeitbar | `15c63125` |
+| Pilot `button`: Fokus-/Invalid-Ring, Disabled-Deckkraft, Varianten link/icon/dashed | `569359f4` |
+| Pilot `input`: Ring, Disabled, Parts `addon` und `wrapper`, doppelte cva aus `base.tsx` entfernt | `fef4e939`, `c88882a0` |
+| Pilot `input-group`: Höhe, Radius, Hintergrund, Ring, Disabled, Part `addon` | `0ad996d5` |
+| Pilot `card`: Parts `heading`, `toolbar`, Titel-Zeilenhöhe/-Laufweite, Accent-Abstand | `1d1193e1` |
+| Pilot `menu`: Popup, Item-Zustände (inkl. destructive), Gruppen-Label, Separator, Shortcut | `5db22d7e`, `c88882a0` |
 
 ## Offen
 
 ### Phase 2: Regeln und Werkzeuge
 - [ ] 2.4 Einheitlicher Styling-Weg: Farben und Zustände in `<name>.module.css`, Layout per Tailwind. Wird im Pilot umgesetzt.
-- [ ] `$contexts` im Generator (`sd.config.mjs`), gehört zu Phase 5.
+- [x] `$contexts` im Generator (`sd.config.mjs`), gehört zu Phase 5.
 
 ### Phase 3: Pilot (mit deiner Abnahme je Komponente)
-- [ ] `button`
-- [ ] `input` + `input-group`
-- [ ] `card`
-- [ ] `menu`
+- [x] `button` (Abnahme fehlt)
+- [x] `input` + `input-group` (Abnahme fehlt)
+- [x] `card` (Abnahme fehlt)
+- [x] `menu` (Abnahme fehlt)
 - [ ] Gemeinsame Entscheidung: tragen Namensregel und Styling-Weg?
 
 ### Phase 4: Rollout
@@ -73,9 +79,9 @@ Spalten:
 | `avatar` | ja | 22 | 3 | badge, status | – | 6 | teilweise (Namen, Farben) |
 | `badge` | ja | 39 | 9 | – | ja | 2 | teilweise (Namen, Farben) |
 | `breadcrumb` | ja | 3 | – | separator | – | 3 | teilweise (Farben) |
-| `button` | ja | 92 | 16 | – | ja | 15 | teilweise (Namen, Farben) |
+| `button` | ja | 112 | 16 | – | ja | – | Pilot, Abnahme fehlt (Namen) |
 | `button-group` | ja | 1 | – | – | ja | – | fast fertig (Abnahme fehlt) |
-| `card` | ja | 21 | 2 | header, title, description, content, footer | – | – | teilweise (Namen) |
+| `card` | ja | 26 | 2 | header, title, description, content, footer, heading, toolbar | – | – | Pilot, Abnahme fehlt (Namen) |
 | `carousel` | ja | 3 | 1 | – | – | – | teilweise (Namen) |
 | `checkbox` | ja | 8 | – | – | – | 18 | teilweise (Farben) |
 | `checkbox-group` | – | – | – | – | – | – | offen: kein Token-JSON |
@@ -88,11 +94,11 @@ Spalten:
 | `fieldset` | – | – | – | – | – | 1 | offen: kein Token-JSON |
 | `form` | – | – | – | – | – | 6 | bleibt Radix, nur Komposition |
 | `hover-card` | ja | 5 | 2 | – | – | 1 | teilweise (Namen, Farben) |
-| `input` | ja | 18 | 2 | – | ja | 29 | teilweise (Namen, Farben) |
-| `input-group` | – | – | – | – | – | 11 | offen: kein Token-JSON |
+| `input` | ja | 44 | 2 | addon, wrapper | ja | – | Pilot, Abnahme fehlt (Namen) |
+| `input-group` | ja | 21 | – | addon | – | – | Pilot, Abnahme fehlt |
 | `item` | ja | 7 | – | – | – | 7 | teilweise (Farben) |
 | `label` | ja | 1 | – | – | – | 1 | teilweise (Farben) |
-| `menu` | ja | 9 | 1 | item, separator | – | 28 | teilweise (Namen, Farben) |
+| `menu` | ja | 40 | 1 | item, separator, popup, group-label, shortcut | – | – | Pilot, Abnahme fehlt (Namen) |
 | `menubar` | ja | 5 | – | item | – | 27 | teilweise (Farben) |
 | `meter` | ja | 2 | – | – | – | 2 | teilweise (Farben) |
 | `navbar` | ja | 6 | – | – | – | 2 | teilweise (Farben) |

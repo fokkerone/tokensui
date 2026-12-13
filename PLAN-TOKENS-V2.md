@@ -126,6 +126,18 @@ Pro Komponente:
 
 Abnahme Pilot: Danach entscheiden wir gemeinsam, ob Grammatik und Weg so tragen, bevor 40 Komponenten folgen.
 
+**Ergebnis Pilot (13.12.2026):** alle fünf ohne feste Farbklassen, Regression 0 (plus Vorher/Nachher-Messung offener Menüs, Fokus, Invalid, Disabled, Hell/Dunkel).
+
+Erkenntnisse und offene Entscheidungen:
+1. **Styling-Weg (2.4):** Modul-CSS nur, wo es Wiederholung spart (Varianten × Größen in button/input). Zustände bleiben Tailwind mit `-(--c-*)` (`focus-visible:ring-(--c-…)`, `has-[…]:border-(--c-…)`), weil Tailwind den Ring über `--tw-ring-shadow` mit `shadow-*` kombiniert: ein `box-shadow` im Modul wird vom Fokus-Ring ersetzt (gesehen bei `button-dashed-shadow`). Vorschlag: so als Regel festschreiben.
+2. **Zustand `highlighted`** (Base UI, Menü-Items) ist kein Grammatik-Zustand. Abgebildet als `hover` (Zeiger *und* Tastatur), `focus` bleibt `:focus`. Vorschlag: so lassen.
+3. **Alte Namen außerhalb der Grammatik** nicht umbenannt (öffentliche Tokens, Themes könnten sie setzen): button 16 (`letter-spacing-*`, `px-icon-*`, `icon-only-*`, `text-transform`), input 2 (`bg-readonly`, `placeholder`), card 2 (`accent-p`, `content-p`), menu 1 (`content-padding`). Ausnahme: `menu-icon-size` → `menu-item-icon-size` (nirgends gesetzt). Entscheidung: umbenennen mit Alias oder Grammatik erweitern (`p`, `padding`, `letter-spacing`, `placeholder`).
+4. **Bewusste Änderung:** input in Dark Mode, gleichzeitig fokussiert und invalid: vorher gewann Invalid (nur Dark, Nebeneffekt von `dark:`), jetzt wie in Hell der Fokus-Rahmen.
+5. **Doppelte Definitionen:** `input/base.tsx` hatte eigene Kopien von `inputGroupVariants`/`inputWrapperVariants`, die von `variants.ts` abwichen. Jetzt nur noch `variants.ts` (Inhalt der genutzten Fassung).
+6. **Kontexte:** `kbd` hat kein Token-JSON, daher noch kein Kontext input-group → kbd (`[&>kbd]:rounded-[calc(var(--radius)-5px)]` bleibt). Icons laufen bis zur globalen `--icon-size`-Familie über Part-Tokens (`addon-icon-size`).
+7. **Themeroller:** Popups sind in der Vorschau geschlossen, deshalb zeigt menu „0 of 40 used“. Braucht die Zustands-Vorschau aus Phase 6 (Popup offen erzwingen).
+8. Checker: `styles.root` wird jetzt auch unter anderem Importnamen erkannt (`tokenStyles.root`).
+
 ## Phase 4: Rollout nach Klassen
 
 Reihenfolge nach Anzahl harter Werte und Sichtbarkeit: sidebar, menubar, navigation-menu, select, combobox, context-menu, command, alert, switch, tabs, autocomplete, checkbox, radio-group, field, item, sheet, dialog, popover, tooltip, toast, … (Liste aus `REPORT-TOKEN-SYSTEM.md`, Abschnitt 2). Je Komponente ein Commit, je Commit Regression 0.
