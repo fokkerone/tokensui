@@ -20,7 +20,8 @@
  *   error    the element rendering a part slot does not carry styles.root
  *            (directly or via a cva whose base contains ${styles.root})
  *   info     token names outside the grammar  --{comp}[-{part}][-{variant}]-{property}[-{state}][-{size}]
- *   info     hard semantic colour classes (bg-primary, text-muted-foreground, …)
+ *   error    fixed colour classes (bg-primary, text-muted-foreground, …) and token classes
+ *            (bg-(--c-x)) in a tokenised component: rule 2.4, colours are tokens, tokens live in the module
  *            in components that have a token JSON — progress metrics for v2
  *   warning  a token is defined but never consumed as --c-… (nothing reacts to it)
  *
@@ -236,13 +237,20 @@ if (offGrammar.length) infos.push(`${offGrammar.length} token name(s) outside th
 
 const SEMANTIC = 'primary|secondary|muted|accent|destructive|foreground|background|card|popover|border|input|ring|success|warning|info|sidebar'
 const HARD = new RegExp(`(?<![\\w-])(?:bg|text|border(?:-[trblxyse])?|ring|outline|fill|stroke|divide|placeholder|caret|from|via|to|shadow)-(?:${SEMANTIC})(?:-foreground|-accent|-primary|-border|-ring)?(?:-foreground)?(?![\\w-])`, 'g')
-let hard = 0
+// Rule 2.4 (phase 4 done): in a tokenised component, colours are tokens and every token
+// is consumed in <name>.module.css. Comment lines don't count.
+const TOKEN_CLASS = /[\w:\[\]&=!./-]*[\w\])!]-\((?:[\w-]+:)?--c-[\w-]+\)/
 for (const { name } of components) {
   for (const [file, text] of contents) {
-    if (file.startsWith(`registry/default/ui/${name}/`) && /\.tsx?$/.test(file)) hard += (text.match(HARD) || []).length
+    if (!file.startsWith(`registry/default/ui/${name}/`) || !/\.tsx?$/.test(file)) continue
+    text.split('\n').forEach((line, i) => {
+      if (/^\s*(\/\/|\*|\/\*)/.test(line)) return
+      for (const m of line.match(HARD) ?? []) errors.push(`${file}:${i + 1}  fixed colour class ${m}; make it a token (scripts/colors-to-tokens.mjs)`)
+      const t = line.match(TOKEN_CLASS)
+      if (t) errors.push(`${file}:${i + 1}  token class ${t[0]} in Tailwind; move it to ${name}.module.css (scripts/tokens-to-module.mjs)`)
+    })
   }
 }
-infos.push(`${hard} hard semantic colour class(es) in tokenised components`)
 
 if (JSON_OUT) {
   console.log(JSON.stringify({ errors, warnings, infos, fixed }, null, 2))
