@@ -102,7 +102,9 @@ function tokens(body) {
   return out
 }
 
-const isTokenClass = (t) => t.includes('--c-') && !t.startsWith('var(') && !t.startsWith('${') && !t.includes('${')
+// --also=text-sm,… : plain classes to move as well (when another component's classes must be able to beat them)
+const also = new Set((flags.find((f) => f.startsWith('--also='))?.slice(7) ?? '').split(',').filter(Boolean))
+const isTokenClass = (t) => also.has(t) || (t.includes('--c-') && !t.startsWith('var(') && !t.startsWith('${') && !t.includes('${'))
 
 // ── where a literal sits → module class name ────────────────────────────────
 function contextName(src, lit) {
@@ -205,7 +207,7 @@ const allCandidates = new Set()
 for (const f of files) {
   const src = readFileSync(path.join(dir, f), 'utf8')
   for (const lit of literals(src)) {
-    if (!lit.body.includes('--c-')) continue
+    if (!lit.body.includes('--c-') && ![...also].some((a) => lit.body.includes(a))) continue
     const toks = tokens(lit.body)
     const moved = toks.filter(isTokenClass)
     if (!moved.length) continue

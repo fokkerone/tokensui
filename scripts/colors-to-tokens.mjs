@@ -131,7 +131,7 @@ function where(src, lit) {
         }
       }
       const variant = group === 'variant' ? key : null
-      let other = key && group && group !== 'variant' && group !== 'variants' ? `${group}-${key}` : null
+      let other = key && group && group !== 'variant' && group !== 'variants' ? (key === 'true' ? camelSplit(group) : `${camelSplit(group)}-${camelSplit(key)}`) : null
       if (key === 'className' || key === 'class') {
         // compoundVariants entry: { variant: "primary", appearance: "solid", className: "…" }
         const obj = seg.slice(seg.lastIndexOf('{'))
@@ -157,7 +157,8 @@ function where(src, lit) {
   const key = before.match(/["']?([\w-]+)["']?\s*:\s*$/)?.[1]
   const fn = [...before.matchAll(/function\s+(\w+)/g)].pop()?.[1]
   const fromFn = fn ? camelSplit(fn).replace(new RegExp(`^${name}-?`), '') : ''
-  return { part: [fromFn, key && key !== 'className' ? key : ''].filter(Boolean).join('-'), variant: null, other: null }
+  const htmlTag = tag && /^[a-z]/.test(tag) ? tag : ''
+  return { part: [fromFn, key && key !== 'className' ? key : '', htmlTag].filter(Boolean).join('-'), variant: null, other: null }
 }
 
 /** `hover:[&_svg]:bg-x` → ['hover', '[&_svg]', 'bg-x'], colons inside [] and () kept */
@@ -230,6 +231,9 @@ function valueOf(util) {
   const bare = prop === '--tw-shadow-color' && v.trim().match(/^color-mix\(in oklab, (.*) var\(--tw-shadow-alpha\), transparent\)$/)
   return bare ? bare[1] : v.trim()
 }
+
+// token prefix: the JSON's own top-level key (radio-group.json uses `radio`)
+const prefix = existsSync(jsonPath) ? Object.keys(JSON.parse(readFileSync(jsonPath, 'utf8')))[0] ?? name : name
 
 // ── types of the tokens already in the JSON ──────────────────────────────────
 const existingTypes = new Map()
@@ -307,7 +311,8 @@ for (const x of found) {
       problems.push(`? ${x.file} ${h.cls}${!prop ? ` (no grammar property for ${h.utilName})` : unknown ? ` (variant ${unknown})` : ' (no part found)'}`)
       continue
     }
-    const segs = [name, x.at.part, ...sub, x.at.variant ?? variantFromData, x.at.other, prop, state].filter(Boolean)
+    const part = x.at.part?.startsWith(`${prefix}-`) ? x.at.part.slice(prefix.length + 1) : x.at.part
+    const segs = [prefix, part, ...sub, x.at.variant ?? variantFromData, x.at.other, prop, state].filter(Boolean)
     let token = segs.join('-')
     // an existing non-colour token of that name (e.g. a border *width* called `thumb-border`)
     // keeps its name; the colour gets a -color suffix
@@ -347,8 +352,10 @@ for (const p of plan) {
   const bang = p.h.util.startsWith('!') ? '!' : ''
   const typed = TYPED[p.h.utilName] ?? 'color:'
   const newUtil = `${bang}${p.h.utilName}-(${typed}--c-${p.token})`
-  const chain = t.light ? p.h.chain.filter((c) => c !== 'dark') : p.h.chain
-  p.drop = p.dark && Boolean(t.light)
+  // dark: classes stay (pointing at the token, which carries the dark value): a
+  // `dark:data-checked:` class can outrank another dark class in Tailwind's order
+  const chain = p.h.chain
+  p.drop = false
   p.newCls = [...chain, newUtil].join(':')
   if (!t.light) {
     t.light = t.dark
@@ -365,10 +372,10 @@ if (dry) process.exit(0)
 
 // ── write JSON ───────────────────────────────────────────────────────────────
 const json = existsSync(jsonPath) ? JSON.parse(readFileSync(jsonPath, 'utf8')) : { [name]: {} }
-const root = json[name]
+const root = json[prefix]
 const has = (o, p) => p.reduce((a, k) => a?.[k], o)
 for (const [k, t] of tokens) {
-  const rest = k.slice(name.length + 1)
+  const rest = k.slice(prefix.length + 1)
   // nest by part/variant when such a group exists already, otherwise flat
   const parts = rest.split('-')
   let node = root
