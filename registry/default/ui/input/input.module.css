@@ -13,6 +13,11 @@
   .input::placeholder {
     color: var(--c-input-placeholder);
   }
+  .addon {
+    background-color: var(--c-input-addon-bg);
+    border-color: var(--c-input-addon-border);
+    color: var(--c-input-addon-fg);
+  }
   .input[readonly] {
     background-color: var(--c-input-bg-readonly);
   }
@@ -49,18 +54,21 @@
   }
 
   .addonSm {
+    min-width: var(--c-input-addon-min-width-sm);
     height: var(--c-input-height-sm);
     padding-inline: var(--c-input-px-sm);
     font-size: var(--c-input-text-sm);
     border-radius: var(--c-input-radius-sm);
   }
   .addonMd {
+    min-width: var(--c-input-addon-min-width-md);
     height: var(--c-input-height-md);
     padding-inline: var(--c-input-px-md);
     font-size: var(--c-input-text-md);
     border-radius: var(--c-input-radius-md);
   }
   .addonLg {
+    min-width: var(--c-input-addon-min-width-lg);
     height: var(--c-input-height-lg);
     padding-inline: var(--c-input-px-lg);
     font-size: var(--c-input-text-lg);

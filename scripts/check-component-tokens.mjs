@@ -172,7 +172,7 @@ for (const f of readdirSync(path.join(ROOT, 'tokens/components')).filter((x) => 
     const decls = [...text.matchAll(/^(?:export\s+)?const\s+(\w+)\s*=/gm)]
     decls.forEach((m, i) => {
       const chunk = text.slice(m.index, decls[i + 1]?.index)
-      if (chunk.includes('styles.root')) rooted.add(m[1])
+      if (/styles\.root/i.test(chunk)) rooted.add(m[1])
     })
   }
   for (const [, text] of own) {
@@ -190,7 +190,7 @@ for (const f of readdirSync(path.join(ROOT, 'tokens/components')).filter((x) => 
         const end = text.indexOf('\nfunction ', at)
         const body = text.slice(start < 0 ? 0 : start, end < 0 ? undefined : end)
         const usesRooted = [...rooted].some((c) => new RegExp(`\\b${c}\\b`).test(body))
-        if (!body.includes('styles.root') && !usesRooted) {
+        if (!/styles\.root/i.test(body) && !usesRooted) {
           errors.push(`${file}:${text.slice(0, at).split('\n').length}  part "${part}" (${slot}) does not carry styles.root`)
         }
         break
