@@ -6,6 +6,8 @@ import { type VariantProps } from "class-variance-authority";
 import {
   cardVariants,
   cardHeaderVariants,
+  cardHeadingVariants,
+  cardToolbarVariants,
   cardContentVariants,
   cardTableVariants,
   cardFooterVariants,
@@ -117,7 +119,7 @@ function CardHeading({
   return (
     <div
       data-slot="card-heading"
-      className={cn("space-y-1", className)}
+      className={cn(cardHeadingVariants(), className)}
       {...props}
     />
   );
@@ -130,7 +132,7 @@ function CardToolbar({
   return (
     <div
       data-slot="card-toolbar"
-      className={cn("flex items-center gap-2.5", className)}
+      className={cn(cardToolbarVariants(), className)}
       {...props}
     />
   );

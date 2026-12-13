@@ -37,6 +37,12 @@ export const cardHeaderVariants = cva(
   },
 );
 
+export const cardHeadingVariants = cva(`space-y-(--c-card-heading-gap) ${styles.root}`);
+
+export const cardToolbarVariants = cva(
+  `flex items-center gap-(--c-card-toolbar-gap) ${styles.root}`,
+);
+
 export const cardContentVariants = cva(`grow p-(--c-card-content-p) ${styles.root}`, {
   variants: {
     variant: {
@@ -68,7 +74,7 @@ export const cardFooterVariants = cva(
     variants: {
       variant: {
         default: "border-t border-(--c-card-footer-border)",
-        accent: "bg-(--c-card-bg) rounded-b-(--c-card-radius) mt-[2px]",
+        accent: "bg-(--c-card-bg) rounded-b-(--c-card-radius) mt-(--c-card-accent-gap)",
       },
     },
     defaultVariants: {
@@ -78,7 +84,7 @@ export const cardFooterVariants = cva(
 );
 
 export const cardTitleVariants = cva(
-  `text-(length:--c-card-title-size) font-(weight:--c-card-title-weight) text-(color:--c-card-title-fg) leading-none tracking-tight ${styles.root}`,
+  `text-(length:--c-card-title-size) font-(weight:--c-card-title-weight) text-(color:--c-card-title-fg) leading-(--c-card-title-leading) tracking-(--c-card-title-tracking) ${styles.root}`,
 );
 
 export const cardDescriptionVariants = cva(

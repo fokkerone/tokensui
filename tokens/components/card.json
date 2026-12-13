@@ -1,38 +1,151 @@
 {
   "card": {
-    "$parts": ["header", "title", "description", "content", "footer"],
-    "radius": { "$type": "dimension", "$value": "var(--radius-xl)", "$description": "Card corner radius" },
-    "bg": { "$type": "color", "$value": "var(--card)", "$description": "Card surface" },
-    "fg": { "$type": "color", "$value": "var(--card-foreground)", "$description": "Card text" },
-    "border": { "$type": "color", "$value": "var(--border)", "$description": "Outline (variant default)" },
-    "shadow": { "$type": "shadow", "$value": "0 1px 2px 0 rgb(0 0 0 / 0.05)", "$description": "Elevation (variant default)" },
+    "$parts": [
+      "header",
+      "title",
+      "description",
+      "content",
+      "footer",
+      "heading",
+      "toolbar"
+    ],
+    "radius": {
+      "$type": "dimension",
+      "$value": "var(--radius-xl)",
+      "$description": "Card corner radius"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "var(--card)",
+      "$description": "Card surface"
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "var(--card-foreground)",
+      "$description": "Card text"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "var(--border)",
+      "$description": "Outline (variant default)"
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+      "$description": "Elevation (variant default)"
+    },
     "accent": {
-      "bg": { "$type": "color", "$value": "var(--muted)", "$description": "Frame behind the content (variant accent)" },
-      "p": { "$type": "dimension", "$value": "0.25rem", "$description": "Frame width (variant accent)" }
+      "bg": {
+        "$type": "color",
+        "$value": "var(--muted)",
+        "$description": "Frame behind the content (variant accent)"
+      },
+      "p": {
+        "$type": "dimension",
+        "$value": "0.25rem",
+        "$description": "Frame width (variant accent)"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "2px",
+        "$description": "Gap above the footer (accent variant)"
+      }
     },
     "header": {
-      "px": { "$type": "dimension", "$value": "1.25rem", "$description": "Inline padding" },
-      "min-height": { "$type": "dimension", "$value": "3.5rem" },
-      "gap": { "$type": "dimension", "$value": "0.625rem", "$description": "Gap between heading and toolbar" },
-      "border": { "$type": "color", "$value": "var(--border)", "$description": "Divider below the header" }
+      "px": {
+        "$type": "dimension",
+        "$value": "1.25rem",
+        "$description": "Inline padding"
+      },
+      "min-height": {
+        "$type": "dimension",
+        "$value": "3.5rem"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "0.625rem",
+        "$description": "Gap between heading and toolbar"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "var(--border)",
+        "$description": "Divider below the header"
+      }
+    },
+    "heading": {
+      "gap": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 1)",
+        "$description": "Space between title and description"
+      }
+    },
+    "toolbar": {
+      "gap": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 2.5)",
+        "$description": "Gap between toolbar items"
+      }
     },
     "title": {
-      "size": { "$type": "dimension", "$value": "var(--text-base)" },
-      "weight": { "$type": "fontWeight", "$value": "600" },
-      "fg": { "$type": "color", "$value": "currentcolor", "$description": "Inherits the card text color" }
+      "size": {
+        "$type": "dimension",
+        "$value": "var(--text-base)"
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "600"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "currentcolor",
+        "$description": "Inherits the card text color"
+      },
+      "leading": {
+        "$type": "number",
+        "$value": 1,
+        "$description": "Line height of the title"
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": "var(--tracking-tight)",
+        "$description": "Letter spacing of the title"
+      }
     },
     "description": {
-      "size": { "$type": "dimension", "$value": "var(--text-sm)" },
-      "leading": { "$type": "dimension", "$value": "var(--text-sm--line-height)" },
-      "fg": { "$type": "color", "$value": "var(--muted-foreground)" }
+      "size": {
+        "$type": "dimension",
+        "$value": "var(--text-sm)"
+      },
+      "leading": {
+        "$type": "dimension",
+        "$value": "var(--text-sm--line-height)"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "var(--muted-foreground)"
+      }
     },
     "content": {
-      "p": { "$type": "dimension", "$value": "1.25rem" }
+      "p": {
+        "$type": "dimension",
+        "$value": "1.25rem"
+      }
     },
     "footer": {
-      "px": { "$type": "dimension", "$value": "1.25rem", "$description": "Inline padding" },
-      "min-height": { "$type": "dimension", "$value": "3.5rem" },
-      "border": { "$type": "color", "$value": "var(--border)", "$description": "Divider above the footer" }
+      "px": {
+        "$type": "dimension",
+        "$value": "1.25rem",
+        "$description": "Inline padding"
+      },
+      "min-height": {
+        "$type": "dimension",
+        "$value": "3.5rem"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "var(--border)",
+        "$description": "Divider above the footer"
+      }
     }
   }
 }

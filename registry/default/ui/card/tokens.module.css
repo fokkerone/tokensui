@@ -11,13 +11,18 @@
     --c-card-shadow: var(--card-shadow, 0 1px 2px 0 rgb(0 0 0 / 0.05));
     --c-card-accent-bg: var(--card-accent-bg, var(--muted));
     --c-card-accent-p: var(--card-accent-p, 0.25rem);
+    --c-card-accent-gap: var(--card-accent-gap, 2px);
     --c-card-header-px: var(--card-header-px, 1.25rem);
     --c-card-header-min-height: var(--card-header-min-height, 3.5rem);
     --c-card-header-gap: var(--card-header-gap, 0.625rem);
     --c-card-header-border: var(--card-header-border, var(--border));
+    --c-card-heading-gap: var(--card-heading-gap, calc(var(--spacing) * 1));
+    --c-card-toolbar-gap: var(--card-toolbar-gap, calc(var(--spacing) * 2.5));
     --c-card-title-size: var(--card-title-size, var(--text-base));
     --c-card-title-weight: var(--card-title-weight, 600);
     --c-card-title-fg: var(--card-title-fg, currentcolor);
+    --c-card-title-leading: var(--card-title-leading, 1);
+    --c-card-title-tracking: var(--card-title-tracking, var(--tracking-tight));
     --c-card-description-size: var(--card-description-size, var(--text-sm));
     --c-card-description-leading: var(--card-description-leading, var(--text-sm--line-height));
     --c-card-description-fg: var(--card-description-fg, var(--muted-foreground));
