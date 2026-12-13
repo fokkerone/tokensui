@@ -19,5 +19,24 @@
     --c-number-field-radius: var(--number-field-radius, var(--components-radius-md));
     --c-number-field-border-width: var(--number-field-border-width, 1px);
     --c-number-field-gap: var(--number-field-gap, var(--components-gap-xs));
+    --c-number-field-input-border: var(--number-field-input-border, var(--input));
+    --c-number-field-input-ring-focus: var(--number-field-input-ring-focus, color-mix(in oklab, var(--ring) 30%, transparent));
+    --c-number-field-input-border-focus: var(--number-field-input-border-focus, var(--ring));
+    --c-number-field-input-border-invalid: var(--number-field-input-border-invalid, color-mix(in oklab, var(--destructive) 60%, transparent));
+    --c-number-field-input-ring-invalid: var(--number-field-input-ring-invalid, color-mix(in oklab, var(--destructive) 10%, transparent));
+    --c-number-field-button-fg: var(--number-field-button-fg, var(--foreground));
+    --c-number-field-button-border: var(--number-field-button-border, var(--input));
+    --c-number-field-button-ring-focus: var(--number-field-button-ring-focus, color-mix(in oklab, var(--ring) 30%, transparent));
+    --c-number-field-button-border-focus: var(--number-field-button-border-focus, var(--ring));
+    --c-number-field-button-bg-hover: var(--number-field-button-bg-hover, var(--muted));
+    --c-number-field-button-ring-offset: var(--number-field-button-ring-offset, var(--background));
+    --c-number-field-group-shadow-color: var(--number-field-group-shadow-color, color-mix(in oklab, var(--black) 5%, transparent));
+    --c-number-field-group-fg: var(--number-field-group-fg, var(--foreground));
+    --c-number-field-label-fg: var(--number-field-label-fg, var(--foreground));
+  }
+
+  :global(.dark) .root {
+    --c-number-field-input-border-invalid: var(--number-field-input-border-invalid, var(--destructive));
+    --c-number-field-input-ring-invalid: var(--number-field-input-ring-invalid, color-mix(in oklab, var(--destructive) 20%, transparent));
   }
 }

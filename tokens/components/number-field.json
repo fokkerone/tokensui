@@ -1,22 +1,136 @@
 {
   "number-field": {
     "height": {
-      "sm": { "$type": "dimension", "$value": "var(--components-height-sm)", "$description": "2rem — h-8, also stepper button size" },
-      "md": { "$type": "dimension", "$value": "var(--components-height-md)", "$description": "2.25rem — h-9" },
-      "lg": { "$type": "dimension", "$value": "var(--components-height-lg)", "$description": "2.5rem — h-10" }
+      "sm": {
+        "$type": "dimension",
+        "$value": "var(--components-height-sm)",
+        "$description": "2rem — h-8, also stepper button size"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "var(--components-height-md)",
+        "$description": "2.25rem — h-9"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "var(--components-height-lg)",
+        "$description": "2.5rem — h-10"
+      }
     },
     "text": {
-      "sm": { "$type": "dimension", "$value": "var(--components-text-md)", "$description": "text-sm" },
-      "md": { "$type": "dimension", "$value": "var(--components-text-md)", "$description": "text-sm" },
-      "lg": { "$type": "dimension", "$value": "var(--components-text-lg)", "$description": "text-base" }
+      "sm": {
+        "$type": "dimension",
+        "$value": "var(--components-text-md)",
+        "$description": "text-sm"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "var(--components-text-md)",
+        "$description": "text-sm"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "var(--components-text-lg)",
+        "$description": "text-base"
+      }
     },
     "icon-size": {
-      "sm": { "$type": "dimension", "$value": "calc(var(--spacing) * 3)",   "$description": "0.75rem — stepper icon" },
-      "md": { "$type": "dimension", "$value": "calc(var(--spacing) * 3.5)", "$description": "0.875rem" },
-      "lg": { "$type": "dimension", "$value": "calc(var(--spacing) * 4)",   "$description": "1rem" }
+      "sm": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 3)",
+        "$description": "0.75rem — stepper icon"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 3.5)",
+        "$description": "0.875rem"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 4)",
+        "$description": "1rem"
+      }
     },
-    "radius": { "$type": "dimension", "$value": "var(--components-radius-md)", "$description": "rounded-md — group and stepper outer corners" },
-    "border-width": { "$type": "dimension", "$value": "1px", "$description": "Input and stepper border width" },
-    "gap": { "$type": "dimension", "$value": "var(--components-gap-xs)", "$description": "0.25rem — gap between label and group" }
+    "radius": {
+      "$type": "dimension",
+      "$value": "var(--components-radius-md)",
+      "$description": "rounded-md — group and stepper outer corners"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$description": "Input and stepper border width"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "var(--components-gap-xs)",
+      "$description": "0.25rem — gap between label and group"
+    },
+    "input-border": {
+      "$type": "color",
+      "$value": "var(--input)"
+    },
+    "input-ring-focus": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--ring) 30%, transparent)"
+    },
+    "input-border-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
+    },
+    "input-border-invalid": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 60%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--destructive)"
+        }
+      }
+    },
+    "input-ring-invalid": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 10%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--destructive) 20%, transparent)"
+        }
+      }
+    },
+    "button-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "button-border": {
+      "$type": "color",
+      "$value": "var(--input)"
+    },
+    "button-ring-focus": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--ring) 30%, transparent)"
+    },
+    "button-border-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
+    },
+    "button-bg-hover": {
+      "$type": "color",
+      "$value": "var(--muted)"
+    },
+    "button-ring-offset": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "group-shadow-color": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--black) 5%, transparent)"
+    },
+    "group-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "label-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    }
   }
 }
