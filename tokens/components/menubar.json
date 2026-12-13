@@ -1,10 +1,136 @@
 {
   "menubar": {
-    "$parts": ["item"],
-    "height":       { "$type": "dimension", "$value": "2.25rem" },
-    "item-px":      { "$type": "dimension", "$value": "0.5rem" },
-    "item-py":      { "$type": "dimension", "$value": "0.25rem" },
-    "item-radius":  { "$type": "dimension", "$value": "var(--components-radius-xs)" },
-    "item-text":    { "$type": "dimension", "$value": "var(--components-text-sm)" }
+    "$parts": [
+      "item"
+    ],
+    "height": {
+      "$type": "dimension",
+      "$value": "2.25rem"
+    },
+    "item-px": {
+      "$type": "dimension",
+      "$value": "0.5rem"
+    },
+    "item-py": {
+      "$type": "dimension",
+      "$value": "0.25rem"
+    },
+    "item-radius": {
+      "$type": "dimension",
+      "$value": "var(--components-radius-xs)"
+    },
+    "item-text": {
+      "$type": "dimension",
+      "$value": "var(--components-text-sm)"
+    },
+    "check-icon-fg": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "circle-icon-fg": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "variants-base-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "trigger-variants-base-bg-focus": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "trigger-variants-base-fg-focus": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "trigger-variants-base-bg-open": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "trigger-variants-base-fg-open": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "popup-variants-base-bg": {
+      "$type": "color",
+      "$value": "var(--popover)"
+    },
+    "popup-variants-base-fg": {
+      "$type": "color",
+      "$value": "var(--popover-foreground)"
+    },
+    "item-variants-base-bg-focus": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "item-variants-base-fg-focus": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "item-variants-base-destructive-fg": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "item-variants-base-destructive-bg-focus": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 10%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--destructive) 20%, transparent)"
+        }
+      }
+    },
+    "item-variants-base-destructive-fg-focus": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "item-variants-base-icon-destructive-fg": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "item-variants-base-icon-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "checkbox-item-variants-base-bg-focus": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "checkbox-item-variants-base-fg-focus": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "radio-item-variants-base-bg-focus": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "radio-item-variants-base-fg-focus": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "separator-variants-base-bg": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "shortcut-variants-base-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "sub-trigger-variants-base-bg-focus": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "sub-trigger-variants-base-fg-focus": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "sub-trigger-variants-base-bg-open": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "sub-trigger-variants-base-fg-open": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    }
   }
 }
