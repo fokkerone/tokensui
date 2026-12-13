@@ -20,12 +20,13 @@ export interface FloatProps extends useRender.ComponentProps<'div'> {
  * A positioned div and nothing more: no state, nothing to open.
  */
 function Float({ placement = 'top-end', asChild = false, render, className, children, ...props }: FloatProps) {
+  const child = asChild && React.isValidElement(children) ? (children as React.ReactElement<Record<string, unknown>>) : null
+  // with asChild the child keeps its own data-slot (themes and tokens target it)
   const own = {
-    'data-slot': 'float',
+    ...(child ? {} : { 'data-slot': 'float' }),
     'data-placement': placement,
     className: cn(floatVariants({ placement }), className),
   }
-  const child = asChild && React.isValidElement(children) ? (children as React.ReactElement<Record<string, unknown>>) : null
 
   return useRender({
     render: child ?? render ?? <div />,

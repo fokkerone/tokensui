@@ -1,58 +1,50 @@
 import { test, expect, type Locator } from '@playwright/test'
 
-const centre = async (l: Locator) => {
+/** distance between the element's centre and a point of its parent, measured once layout settles */
+async function offset(l: Locator, at: { h: 'start' | 'center' | 'end'; v: 'top' | 'middle' | 'bottom' }) {
   const b = (await l.boundingBox())!
-  return { x: b.x + b.width / 2, y: b.y + b.height / 2 }
+  const p = (await l.locator('xpath=..').boundingBox())!
+  const x = at.h === 'start' ? p.x : at.h === 'end' ? p.x + p.width : p.x + p.width / 2
+  const y = at.v === 'top' ? p.y : at.v === 'bottom' ? p.y + p.height : p.y + p.height / 2
+  return Math.max(Math.abs(b.x + b.width / 2 - x), Math.abs(b.y + b.height / 2 - y))
 }
 
-test('float centres its child on the chosen corner or edge of the parent', async ({ page }) => {
-  await page.goto('/docs/float')
-  const floats = page.locator('main [data-slot="float"][data-placement]')
-  await expect(floats.first()).toBeVisible()
+const marker = (page: import('@playwright/test').Page, placement: string) =>
+  page.locator(`main [data-slot="float"][data-placement="${placement}"]`).filter({ hasText: '3' }).first()
 
-  // placement example: nine boxes, one float each
+test.beforeEach(async ({ page }) => {
+  await page.goto('/docs/float')
+  await expect(marker(page, 'top-end')).toBeVisible()
+})
+
+test('float centres its child on the chosen corner or edge of the parent', async ({ page }) => {
   for (const placement of ['top-start', 'top-end', 'middle-center', 'bottom-start', 'bottom-end']) {
-    const f = page.locator(`main [data-slot="float"][data-placement="${placement}"]`).filter({ hasText: '3' }).first()
-    const parent = f.locator('xpath=..')
-    const p = (await parent.boundingBox())!
-    const c = await centre(f)
-    const [v, h] = placement.split('-')
-    const want = {
-      x: h === 'start' ? p.x : h === 'end' ? p.x + p.width : p.x + p.width / 2,
-      y: v === 'top' ? p.y : v === 'bottom' ? p.y + p.height : p.y + p.height / 2,
-    }
-    expect(Math.abs(c.x - want.x), `${placement} x`).toBeLessThan(1.5)
-    expect(Math.abs(c.y - want.y), `${placement} y`).toBeLessThan(1.5)
+    const [v, h] = placement.split('-') as ['top' | 'middle' | 'bottom', 'start' | 'center' | 'end']
+    await expect.poll(() => offset(marker(page, placement), { h, v }), { message: placement }).toBeLessThan(1.5)
   }
 })
 
 test('start and end flip in right-to-left', async ({ page }) => {
-  await page.goto('/docs/float')
-  const f = page.locator('main [data-slot="float"][data-placement="top-end"]').filter({ hasText: '3' }).first()
+  const f = marker(page, 'top-end')
   await f.evaluate((el) => el.parentElement!.setAttribute('dir', 'rtl'))
-  const p = (await f.locator('xpath=..').boundingBox())!
-  const c = await centre(f)
-  expect(Math.abs(c.x - p.x)).toBeLessThan(1.5)
-  expect(Math.abs(c.y - p.y)).toBeLessThan(1.5)
+  await expect.poll(() => offset(f, { h: 'start', v: 'top' })).toBeLessThan(1.5)
 })
 
-test('a remove button rendered with asChild keeps its name and sits on the corner', async ({ page }) => {
-  await page.goto('/docs/float')
+test('a remove button rendered with asChild keeps its slot and sits on the corner', async ({ page }) => {
   const btn = page.getByRole('button', { name: 'Remove @shadcn' })
-  await expect(btn).toHaveAttribute('data-slot', 'float')
+  await expect(btn).toHaveAttribute('data-slot', 'button')
   await expect(btn).toHaveAttribute('data-placement', 'top-end')
-  const p = (await btn.locator('xpath=..').boundingBox())!
-  const c = await centre(btn)
-  expect(Math.abs(c.x - (p.x + p.width))).toBeLessThan(1.5)
-  expect(Math.abs(c.y - p.y)).toBeLessThan(1.5)
+  await expect.poll(() => offset(btn, { h: 'end', v: 'top' })).toBeLessThan(1.5)
 })
 
 test('the --float-offset token pulls the marker inside', async ({ page }) => {
-  await page.goto('/docs/float')
-  const f = page.locator('main [data-slot="float"][data-placement="top-end"]').filter({ hasText: '3' }).first()
+  const f = marker(page, 'top-end')
   await f.evaluate((el) => (el as HTMLElement).style.setProperty('--float-offset', '0%'))
-  const p = (await f.locator('xpath=..').boundingBox())!
-  const b = (await f.boundingBox())!
-  expect(Math.abs(b.x + b.width - (p.x + p.width))).toBeLessThan(1.5)
-  expect(Math.abs(b.y - p.y)).toBeLessThan(1.5)
+  await expect
+    .poll(async () => {
+      const b = (await f.boundingBox())!
+      const p = (await f.locator('xpath=..').boundingBox())!
+      return Math.max(Math.abs(b.x + b.width - (p.x + p.width)), Math.abs(b.y - p.y))
+    })
+    .toBeLessThan(1.5)
 })

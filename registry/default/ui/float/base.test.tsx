@@ -1,6 +1,10 @@
+import type * as React from 'react'
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { Float } from './base'
+
+// like ui/button: sets its own slot, then spreads incoming props over it
+const SlotButton = (props: React.ComponentProps<'button'>) => <button type="button" data-slot="button" {...props} />
 
 describe('Float', () => {
   it('renders a div pinned top-end by default', () => {
@@ -20,11 +24,12 @@ describe('Float', () => {
   it('renders the child element with asChild and keeps its own props', () => {
     render(
       <Float asChild placement="top-end">
-        <button type="button" aria-label="Remove @shadcn" />
+        <SlotButton aria-label="Remove @shadcn" />
       </Float>,
     )
     const btn = screen.getByRole('button', { name: 'Remove @shadcn' })
-    expect(btn).toHaveAttribute('data-slot', 'float')
+    // the child keeps its slot (themes target it); Float only adds the placement
+    expect(btn).toHaveAttribute('data-slot', 'button')
     expect(btn).toHaveAttribute('data-placement', 'top-end')
   })
 
