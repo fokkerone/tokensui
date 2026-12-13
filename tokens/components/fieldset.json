@@ -1,0 +1,8 @@
+{
+  "fieldset": {
+    "legend-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    }
+  }
+}
