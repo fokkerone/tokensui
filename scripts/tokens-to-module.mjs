@@ -158,6 +158,8 @@ function contextName(src, lit) {
     const rest = slot === name ? '' : slot.startsWith(`${name}-`) ? slot.slice(name.length + 1) : slot
     return rest ? camel(rest) : camel(name)
   }
+  const constName = before.match(/(?:const|let)\s+(\w+)\s*=\s*$/)?.[1]
+  if (constName) return camel(constName.replace(/(Classes|Class|Styles)$/, '').replace(new RegExp(`^${camel(name)}`, 'i'), '') || constName).replace(/^./, (c) => c.toLowerCase())
   const fnName = [...before.matchAll(/function\s+(\w+)/g)].pop()?.[1]
   const fn = fnName ? camel(fnName.replace(new RegExp(`^${pascal(name)}`), '') || fnName) : camel(name)
   const fnBase = fn[0].toLowerCase() + fn.slice(1)
@@ -215,7 +217,8 @@ for (const f of files) {
 // ── compile with Tailwind ─────────────────────────────────────────────────────
 const globals = readFileSync(path.join(ROOT, 'styles/globals.css'), 'utf8')
 const compiler = await twn.compile(globals, { base: path.join(ROOT, 'styles'), onDependency() {} })
-const built = compiler.build([...allCandidates])
+const plainCandidates = new Set(edits.flatMap((e) => e.toks.filter((t) => !t.includes('${') && !e.moved.includes(t))))
+const built = compiler.build([...allCandidates, ...plainCandidates])
 const layer = built.slice(built.indexOf('@layer utilities'))
 
 /** top-level rules inside `@layer utilities { … }`, in Tailwind order */
@@ -248,10 +251,47 @@ const esc = (c) => '.' + c.replace(/[^\w-]/g, (m) => '\\' + m).replace(/^(\d)/, 
 const compiled = (c) => ruleOf.get(esc(c))
 
 const unknown = [...allCandidates].filter((c) => !compiled(c))
+const rank = (c) => order.indexOf(esc(c))
+/** property families a utility sets: `rounded-s-2` → border-radius, `px-2` → padding */
+function families(c) {
+  const r = compiled(c)
+  if (!r) return new Set()
+  const out = new Set()
+  for (const [, p] of r.matchAll(/(?:^|[\s{;])([\w-]+)\s*:(?![^{]*\{)/g)) {
+    if (p.startsWith('--tw-') && !/^--tw-(ring|shadow|inset)/.test(p)) continue
+    const f = /radius$/.test(p) ? 'border-radius'
+      : /^border.*color$/.test(p) ? 'border-color'
+      : /^border.*width$/.test(p) ? 'border-width'
+      : /^(padding|margin|inset)/.test(p) ? p.split('-')[0]
+      : /gap$/.test(p) ? 'gap'
+      : /^--tw-(ring|shadow|inset)|^box-shadow$/.test(p) ? 'box-shadow'
+      : /^(width|height|size)$/.test(p) ? p
+      : p
+    out.add(f)
+  }
+  return out
+}
+
+// components from other ui folders: classes passed to them must beat their own module rules
+const foreignTags = new Set()
+for (const f of files) {
+  const src = readFileSync(path.join(dir, f), 'utf8')
+  for (const m of src.matchAll(/import\s*\{([^}]+)\}\s*from\s*["']@\/registry\/default\/ui\/([\w-]+)\//g))
+    if (m[2] !== name) m[1].split(',').map((x) => x.trim().split(/\s+as\s+/).pop()).filter(Boolean).forEach((t) => foreignTags.add(t))
+}
+function onForeign(src, lit) {
+  const before = src.slice(0, lit.start)
+  const tagStart = before.lastIndexOf('<')
+  if (tagStart < 0) return false
+  const tag = src.slice(tagStart).match(/^<([\w.]+)/)?.[1]
+  const closed = before.slice(tagStart).includes('>') && !/=\{[^}]*$/.test(before.slice(tagStart))
+  return Boolean(tag && foreignTags.has(tag) && !closed)
+}
 
 // ── names, replacements ──────────────────────────────────────────────────────
 const used = new Map() // cls → signature (to keep names unique)
 const keeps = new Map() // cls → plain classes left on the element
+const foreign = new Set() // classes set on another component's element
 const warnings = []
 for (const e of edits) {
   e.moved = e.moved.filter((c) => compiled(c))
@@ -271,22 +311,37 @@ for (const e of edits) {
     e.cls = cls
     groups.set(cls, e.moved)
   }
-  const rest = e.toks.filter((t) => !e.moved.includes(t))
-  keeps.set(cls, [...(keeps.get(cls) ?? []), ...rest])
-  // a remaining plain class that tailwind-merge would have dropped in favour of a token class
-  for (const c of e.moved) {
-    for (const r of rest) {
-      if (r.startsWith('${')) continue
-      if (twMerge(`${r} ${c}`) === c) warnings.push(`${cls}: "${r}" used to lose against "${c}" — check the cascade`)
+  // plain classes tailwind-merge drops in this string never applied; once the token class has
+  // moved to the module they would start to win, so they go (`leading-none text-(length:--c-x)`)
+  const plain = e.toks.filter((t) => !t.includes('${'))
+  const survivors = new Set(twMerge(plain.join(' ')).split(' '))
+  e.dead = plain.filter((t) => !e.moved.includes(t) && !survivors.has(t))
+  for (const d of e.dead) warnings.push(`${cls}: dropped "${d}" (tailwind-merge removed it before)`)
+  // a plain class that sets the same property and came earlier in Tailwind's order used to lose
+  // against the token class; as a utility it would now always win, so it moves along
+  for (let changed = true; changed; ) {
+    changed = false
+    for (const p of e.toks) {
+      if (p.includes('${') || e.moved.includes(p) || e.dead.includes(p) || !compiled(p)) continue
+      const fp = families(p)
+      const loses = e.moved.some((t) => rank(p) < rank(t) && [...families(t)].some((f) => fp.has(f)))
+      if (loses) {
+        e.moved.push(p)
+        if (!groups.get(cls).includes(p)) groups.get(cls).push(p)
+        warnings.push(`${cls}: moved "${p}" along (same property, used to lose against a token class)`)
+        changed = true
+      }
     }
   }
+  if (onForeign(e.src, e.lit)) foreign.add(cls)
+  const rest = e.toks.filter((t) => !e.moved.includes(t) && !e.dead.includes(t))
+  keeps.set(cls, [...(keeps.get(cls) ?? []), ...rest])
 }
 const live = edits.filter((e) => e.cls)
 
 // ── CSS ──────────────────────────────────────────────────────────────────────
 let nested = ''
 for (const [cls, cands] of groups) {
-  const rank = (c) => order.indexOf(esc(c))
   for (const c of [...cands].sort((a, b) => rank(a) - rank(b))) {
     let r = compiled(c)
     // Tailwind's helper vars leak into utilities that read them: `text-xs` uses --tw-leading,
@@ -295,10 +350,22 @@ for (const [cls, cands] of groups) {
     const ownSize = (keeps.get(cls) ?? []).some((k) => /^text-(xs|sm|base|lg|xl|\dxl)$/.test(k))
     r = r.replace(/\n\s*--tw-font-weight:[^;]+;/g, '')
     if (!ownSize) r = r.replace(/\n\s*--tw-(leading|tracking):[^;]+;/g, '')
-    nested += `.${cls}` + r.slice(r.indexOf('{')) + '\n'
+    // doubled selector: beats the other component's own module rules (same layer)
+    nested += (foreign.has(cls) ? `.${cls}.${cls}` : `.${cls}`) + r.slice(r.indexOf('{')) + '\n'
   }
 }
-const flat = twn.optimize(nested, { minify: false }).code.trim()
+// classes in variant selectors (.dark, .group/x, .peer) are global, not this module's
+const locals = new Set(groups.keys())
+const flat = twn
+  .optimize(nested, { minify: false })
+  .code.trim()
+  .split('\n')
+  .map((line) =>
+    /\{\s*$/.test(line) && !/^\s*@/.test(line)
+      ? line.replace(/(:global\()?\.((?:\\.|[\w-])+)/g, (m, g, n) => (g || locals.has(n) ? m : `:global(.${n})`))
+      : line,
+  )
+  .join('\n')
 const indent = flat
   .split('\n')
   .map((l) => (l ? '  ' + l : l))
@@ -323,7 +390,7 @@ for (const [f, list] of Object.entries(byFile)) {
     id = /\blocal\b/.test(src) ? `${camel(name)}Css` : 'local'
   }
   for (const e of [...list].sort((a, b) => b.lit.start - a.lit.start)) {
-    const keep = e.toks.filter((t) => !e.moved.includes(t))
+    const keep = e.toks.filter((t) => !e.moved.includes(t) && !(e.dead ?? []).includes(t))
     const body = [...keep, e.merged ? null : `\${${id}.${e.cls}}`].filter(Boolean).join(' ')
     const jsxAttr = /=\s*$/.test(src.slice(0, e.lit.start))
     if (!body && !jsxAttr) {
@@ -336,8 +403,13 @@ for (const [f, list] of Object.entries(byFile)) {
         : src.slice(0, e.lit.start) + src.slice(e.lit.end + after.length)
       continue
     }
-    const only = body === `\${${id}.${e.cls}}`
-    const expr = only ? `${id}.${e.cls}` : `\`${body}\``
+    // `'… ' + styles.root`: keep the spaces that separate concatenated class strings
+    const concatAfter = /^\s*\+/.test(src.slice(e.lit.end))
+    const concatBefore = /\+\s*$/.test(src.slice(0, e.lit.start))
+    const lead = concatBefore ? e.lit.body.match(/^\s*/)[0] || ' ' : ''
+    const trail = concatAfter ? e.lit.body.match(/\s*$/)[0] || ' ' : ''
+    const only = body === `\${${id}.${e.cls}}` && !lead && !trail
+    const expr = only ? `${id}.${e.cls}` : `\`${lead}${body}${trail}\``
     const repl = jsxAttr ? `{${expr}}` : expr
     src = src.slice(0, e.lit.start) + repl + src.slice(e.lit.end)
   }

@@ -29,7 +29,7 @@ const files = readdirSync(dir, { recursive: true })
   .filter((f) => /\.tsx?$/.test(f) && !/\.(stories|test)\.tsx?$/.test(f))
 
 const SEMANTIC = 'primary|secondary|muted|accent|destructive|foreground|background|card|popover|input|border|ring|sidebar|chart|success|warning|info|white|black'
-const COLOR = /^()(bg|text|border|border-[trblxyse]|ring|ring-offset|outline|fill|stroke|divide|caret|decoration|accent|from|via|to|shadow)-(.+)$/
+const COLOR = /^()(bg|text|border-[trblxyse]|border|ring-offset|ring|outline|fill|stroke|divide|caret|decoration|accent|from|via|to|shadow)-(.+)$/
 /** CSS properties that carry the colour of a utility */
 const COLOR_PROP = /^(color|background-color|border(-(top|right|bottom|left|inline|block|inline-start|inline-end))?-color|outline-color|fill|stroke|caret-color|accent-color|text-decoration-color|--tw-(ring|ring-offset|shadow)-color)$/
 const PROP = {
@@ -46,7 +46,7 @@ const STATE_RULES = [
   [/^(data-disabled|data-\[disabled(=true)?\]|disabled|aria-disabled|has-disabled|group-data-\[disabled(=true)?\])$/, 'disabled'],
   [/^(data-checked|data-\[checked\]|data-\[state=checked\]|aria-checked|has-checked|data-\[checked=true\]|peer-data-checked|group-data-checked)$/, 'checked'],
   [/^(data-highlighted|data-\[highlighted\])$/, 'hover'],
-  [/^(aria-selected|data-selected|data-\[selected(=true)?\]|data-\[state=active\]|data-active|data-\[active(=true)?\]|aria-current|aria-\[current=page\]|data-\[active=true\])$/, 'selected'],
+  [/^(data-\[state=on\]|data-pressed|data-\[pressed\]|aria-pressed|aria-selected|data-selected|data-\[selected(=true)?\]|data-\[state=active\]|data-active|data-\[active(=true)?\]|aria-current|aria-\[current=page\]|data-\[active=true\])$/, 'selected'],
   [/^(data-\[state=open\]|data-open|aria-expanded|data-popup-open|data-\[popup-open\]|data-\[open\]|group-data-\[state=open\])$/, 'open'],
   [/^(aria-invalid|data-invalid|data-\[invalid(=true)?\]|in-data-\[invalid=true\]|aria-\[invalid=true\]|group-data-\[invalid=true\])$/, 'invalid'],
   [/^(data-unchecked|data-\[unchecked\]|data-\[state=unchecked\])$/, ''],
@@ -145,7 +145,19 @@ function where(src, lit) {
   const tagText = src.slice(tagStart, src.indexOf('>', lit.end) + 1)
   const slot = tagText.match(/data-slot=["']([\w-]+)["']/)?.[1]
   if (slot) return { part: slot === name ? '' : slot.startsWith(`${name}-`) ? slot.slice(name.length + 1) : slot, variant: null, other: null }
-  return { part: '', variant: null, other: '?' }
+  // `const sliderTrackClasses = "…"` → track
+  const constName = before.match(/(?:const|let)\s+(\w+)\s*=\s*$/)?.[1]
+  if (constName) {
+    const part = camelSplit(constName).replace(/-(classes|class|styles|variants)$/, '').replace(new RegExp(`^${name}(-|$)`), '')
+    return { part, variant: null, other: null }
+  }
+  // no data-slot: an icon component → its name, otherwise the object key or the function
+  const tag = tagStart >= 0 && /^<[\w.]+/.test(tagText) ? tagText.match(/^<([\w.]+)/)[1].split('.').pop() : null
+  if (tag && /^[A-Z]/.test(tag)) return { part: camelSplit(tag[0].toLowerCase() + tag.slice(1)), variant: null, other: null }
+  const key = before.match(/["']?([\w-]+)["']?\s*:\s*$/)?.[1]
+  const fn = [...before.matchAll(/function\s+(\w+)/g)].pop()?.[1]
+  const fromFn = fn ? camelSplit(fn).replace(new RegExp(`^${name}-?`), '') : ''
+  return { part: [fromFn, key && key !== 'className' ? key : ''].filter(Boolean).join('-'), variant: null, other: null }
 }
 
 /** `hover:[&_svg]:bg-x` → ['hover', '[&_svg]', 'bg-x'], colons inside [] and () kept */
@@ -173,6 +185,8 @@ function childPart(v) {
     return s.startsWith(`${name}-`) ? s.slice(name.length + 1) : s
   }
   if (/^\[&(?:_|>)svg(?::not\([^)]*\))*\]$/.test(v)) return 'icon'
+  if (/^\[&(?:_|>)a(?::hover)?\]$/.test(v)) return 'link'
+  if (v === 'placeholder') return 'placeholder'
   return null
 }
 
@@ -209,7 +223,10 @@ function valueOf(util) {
   // only utilities that set nothing but a colour; the colour-mix (@supports) version is the one browsers use
   const decls = [...body.matchAll(/(?:^|\n)\s*([\w-]+):\s*([^;]+);/g)]
   if (!decls.length || decls.some(([, p]) => !COLOR_PROP.test(p))) return null
-  return decls.at(-1)[2].trim()
+  const [, prop, v] = decls.at(-1)
+  // shadow colours: the utility wraps the token in color-mix(… var(--tw-shadow-alpha) …) itself
+  const bare = prop === '--tw-shadow-color' && v.trim().match(/^color-mix\(in oklab, (.*) var\(--tw-shadow-alpha\), transparent\)$/)
+  return bare ? bare[1] : v.trim()
 }
 
 // ── name every hit ───────────────────────────────────────────────────────────
@@ -220,13 +237,29 @@ for (const x of found) {
   for (const h of x.hits) {
     const value = valueOf(h.util.replace(/^!/, ''))
     if (!value) continue // not a colour (text-sm, ring-2, border-0 …)
-    const prop = PROP[h.utilName]
+    // svg shapes (arrows): fill is the surface, stroke the outline
+    const svgShape = /arrow/.test(x.at.part ?? '')
+    const prop = svgShape && h.utilName === 'fill' ? 'bg' : svgShape && h.utilName === 'stroke' ? 'border' : PROP[h.utilName]
     const dark = h.chain.includes('dark')
     const chain = h.chain.filter((c) => c !== 'dark')
     let state = null
     let unknown = null
     const sub = []
+    let star = false
     for (const c of chain) {
+      if (c === '*' || c === '**') {
+        star = true
+        continue
+      }
+      if (star) {
+        // `*:data-[slot=avatar]:…`, `*:[a]:…` — the children
+        const s = c.match(/^data-\[slot=([\w-]+)\]$/)?.[1]
+        sub.push(s ? (s.startsWith(`${name}-`) ? s.slice(name.length + 1) : s) : c === '[a]' ? 'link' : 'children')
+        star = false
+        if (s || c === '[a]') continue
+      }
+      if (/^\[&(?:_|>)a:hover\]$/.test(c)) state = 'hover'
+      if (c === '[a]') continue
       const rule = STATE_RULES.find(([re]) => re.test(c))
       const child = childPart(c)
       if (child) sub.push(child)
@@ -248,6 +281,16 @@ for (const x of found) {
       }
       t.dark = value
     } else {
+      if (t.light && t.light !== value && (h.utilName === 'fill' || h.utilName === 'stroke')) {
+        const alt = token.replace(/-fg(-|$)/, `-${h.utilName === 'fill' ? 'bg' : 'border'}$1`)
+        const ta = tokens.get(alt) ?? { $type: 'color' }
+        if (!ta.light || ta.light === value) {
+          ta.light = value
+          tokens.set(alt, ta)
+          plan.push({ x, h, token: alt, dark })
+          continue
+        }
+      }
       if (t.light && t.light !== value) {
         problems.push(`? ${x.file} ${h.cls}: ${token} already has value ${t.light}`)
         continue
@@ -303,6 +346,53 @@ for (const f of files) {
   const mine = plan.filter((p) => p.x.file === f)
   if (!mine.length) continue
   let src = readFileSync(path.join(dir, f), 'utf8')
+  let rootId = src.match(/import\s+(\w+)\s+from\s+['"]\.\/tokens\.module\.css['"]/)?.[1]
+  const ensureTokenImport = () => {
+    // inserted at the top later (positions below stay valid while we edit back to front)
+    addImport = true
+    return 'tokenStyles'
+  }
+  let addImport = false
+  /** cva(…) / cn(…) call or JSX tag around the literal already carries <id>.root */
+  const hasRoot = (src, lit) => {
+    if (!rootId) return false
+    const re = new RegExp(`\\b${rootId}\\.root\\b`)
+    let depth = 0
+    let from = 0
+    for (let i = lit.start - 1; i >= 0; i--) {
+      if (src[i] === ')') depth++
+      else if (src[i] === '(' && depth-- === 0) {
+        from = i
+        break
+      }
+    }
+    // the outermost cva( … ) if the literal sits in one
+    const cvaStart = [...src.slice(0, lit.start).matchAll(/cva\(/g)].pop()?.index
+    if (cvaStart !== undefined) {
+      let d = 0
+      let end = cvaStart
+      for (let i = cvaStart + 3; i < src.length; i++) {
+        if (src[i] === '(') d++
+        else if (src[i] === ')' && --d === 0) {
+          end = i
+          break
+        }
+      }
+      if (end > lit.start) return re.test(src.slice(cvaStart, end))
+    }
+    let d = 0
+    let end = src.length
+    for (let i = from; i < src.length; i++) {
+      if (src[i] === '(') d++
+      else if (src[i] === ')' && --d === 0) {
+        end = i
+        break
+      }
+    }
+    if (from && /\b(cn|clsx|cx)\s*$/.test(src.slice(Math.max(0, from - 6), from))) return re.test(src.slice(from, end))
+    const tagStart = src.lastIndexOf('<', lit.start)
+    return re.test(src.slice(tagStart, src.indexOf('>', lit.end) + 1))
+  }
   const byLit = Map.groupBy(mine, (p) => p.x.lit.start)
   for (const start of [...byLit.keys()].sort((a, b) => b - a)) {
     const list = byLit.get(start)
@@ -313,7 +403,23 @@ for (const f of files) {
       body = body.replace(re, p.drop ? '$1' : `$1${p.newCls}`)
     }
     body = body.replace(/[ \t]{2,}/g, ' ')
+    // the element needs the token class (.root) so --c-* resolves on it
+    if (!hasRoot(src, lit)) {
+      rootId ??= ensureTokenImport()
+      body = body.replace(/\s*$/, (ws) => ` \${${rootId}.root}${ws}`)
+      const jsxAttr = /=\s*$/.test(src.slice(0, lit.start))
+      const tpl = '`' + body.replace(/`/g, '\\`') + '`'
+      src = src.slice(0, lit.start) + (jsxAttr ? `{${tpl}}` : tpl) + src.slice(lit.end)
+      continue
+    }
     src = src.slice(0, lit.start + 1) + body + src.slice(lit.end - 1)
+  }
+  if (addImport) {
+    const imports = [...src.matchAll(/^import[^;]*?from\s+['"][^'"]+['"];?[ \t]*$/gm)]
+    const at = imports.length ? imports.at(-1).index + imports.at(-1)[0].length : 0
+    const q = src.includes("from '") ? "'" : '"'
+    const semi = /from\s+['"][^'"]+['"];/.test(src) ? ';' : ''
+    src = src.slice(0, at) + `\nimport tokenStyles from ${q}./tokens.module.css${q}${semi}` + src.slice(at)
   }
   writeFileSync(path.join(dir, f), src)
 }
