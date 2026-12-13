@@ -6,7 +6,7 @@ Plan und Begründungen: `PLAN-TOKENS-V2.md`. Auswahl-Werkzeug: `PLAN-THEMEROLLER
 ## Kurzfassung
 
 - **Fertig:** Phase 0 (Regressions-Check), Phase 1 (Aufräumen, Punkte 1–9), aus Phase 2 die Prüfregeln und die Unterteile (`$parts`).
-- **Pilot (Phase 3) technisch fertig:** button, input, input-group, card, menu haben keine festen Farbklassen mehr, Regression 0. Es fehlt deine Abnahme (Namensregel und Styling-Weg, siehe `PLAN-TOKENS-V2.md`, Phase 3, „Ergebnis Pilot“).
+- **Pilot (Phase 3) technisch fertig:** button, input, input-group, card, menu haben keine festen Farbklassen mehr, Regression 0. Abgenommen am 13.12.2026: Namensregel und Styling-Weg tragen.
 - 48 von 56 Komponenten haben eine Token-Datei. 67 Token-Namen passen nicht zur Namensregel (21 davon im Pilot, absichtlich nicht umbenannt), 495 feste Farbklassen stecken noch in den Komponenten.
 
 ## Erledigt
@@ -29,15 +29,16 @@ Plan und Begründungen: `PLAN-TOKENS-V2.md`. Auswahl-Werkzeug: `PLAN-THEMEROLLER
 ## Offen
 
 ### Phase 2: Regeln und Werkzeuge
-- [ ] 2.4 Einheitlicher Styling-Weg: Farben und Zustände in `<name>.module.css`, Layout per Tailwind. Wird im Pilot umgesetzt.
+- [x] 2.4 Einheitlicher Styling-Weg, entschieden 13.12.2026 nach dem Pilot: Modul-CSS nur, wo es Wiederholung spart (Varianten × Größen); Zustände bleiben Tailwind mit `-(--c-*)` (siehe `PLAN-TOKENS-V2.md`, „Ergebnis Pilot“, Punkt 1).
 - [x] `$contexts` im Generator (`sd.config.mjs`), gehört zu Phase 5.
 
 ### Phase 3: Pilot (mit deiner Abnahme je Komponente)
-- [x] `button` (Abnahme fehlt)
-- [x] `input` + `input-group` (Abnahme fehlt)
-- [x] `card` (Abnahme fehlt)
-- [x] `menu` (Abnahme fehlt)
-- [ ] Gemeinsame Entscheidung: tragen Namensregel und Styling-Weg?
+- [x] `button` (abgenommen 13.12.2026)
+- [x] `input` + `input-group` (abgenommen 13.12.2026)
+- [x] `card` (abgenommen 13.12.2026)
+- [x] `menu` (abgenommen 13.12.2026)
+- [x] Gemeinsame Entscheidung: Namensregel und Styling-Weg tragen (13.12.2026: ja).
+- [ ] Offen: alte Namen außerhalb der Grammatik umbenennen (mit Alias) oder Grammatik erweitern (`PLAN-TOKENS-V2.md`, „Ergebnis Pilot“, Punkt 3).
 
 ### Phase 4: Rollout
 - [ ] Alle übrigen Komponenten (Tabelle unten), je Komponente ein Commit, Regression 0.
