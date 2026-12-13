@@ -9,6 +9,7 @@
     --c-hover-card-padding: var(--hover-card-padding, 0.625rem);
     --c-hover-card-bg: var(--hover-card-bg, var(--popover));
     --c-hover-card-text-color: var(--hover-card-text-color, var(--popover-foreground));
+    --c-hover-card-popup-ring: var(--hover-card-popup-ring, color-mix(in oklab, var(--foreground) 10%, transparent));
   }
 
   :global(.dark) .root {
