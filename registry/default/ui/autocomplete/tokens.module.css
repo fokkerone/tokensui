@@ -28,5 +28,33 @@
     --c-autocomplete-border-width: var(--autocomplete-border-width, 1px);
     --c-autocomplete-item-text: var(--autocomplete-item-text, var(--components-text-md));
     --c-autocomplete-section-text: var(--autocomplete-section-text, var(--components-text-sm));
+    --c-autocomplete-input-bg: var(--autocomplete-input-bg, var(--background));
+    --c-autocomplete-input-border: var(--autocomplete-input-border, var(--input));
+    --c-autocomplete-input-shadow-color: var(--autocomplete-input-shadow-color, color-mix(in oklab, var(--black) 5%, transparent));
+    --c-autocomplete-input-fg: var(--autocomplete-input-fg, var(--foreground));
+    --c-autocomplete-input-placeholder-fg: var(--autocomplete-input-placeholder-fg, color-mix(in oklab, var(--muted-foreground) 80%, transparent));
+    --c-autocomplete-input-ring-focus: var(--autocomplete-input-ring-focus, color-mix(in oklab, var(--ring) 30%, transparent));
+    --c-autocomplete-input-border-focus: var(--autocomplete-input-border-focus, var(--ring));
+    --c-autocomplete-input-border-invalid: var(--autocomplete-input-border-invalid, color-mix(in oklab, var(--destructive) 60%, transparent));
+    --c-autocomplete-input-ring-invalid: var(--autocomplete-input-ring-invalid, color-mix(in oklab, var(--destructive) 10%, transparent));
+    --c-autocomplete-popup-bg: var(--autocomplete-popup-bg, var(--popover));
+    --c-autocomplete-popup-border: var(--autocomplete-popup-border, var(--border));
+    --c-autocomplete-popup-fg: var(--autocomplete-popup-fg, var(--popover-foreground));
+    --c-autocomplete-popup-shadow-color: var(--autocomplete-popup-shadow-color, color-mix(in oklab, var(--black) 5%, transparent));
+    --c-autocomplete-item-fg: var(--autocomplete-item-fg, var(--foreground));
+    --c-autocomplete-item-fg-hover: var(--autocomplete-item-fg-hover, var(--foreground));
+    --c-autocomplete-item-bg-hover: var(--autocomplete-item-bg-hover, var(--accent));
+    --c-autocomplete-status-fg: var(--autocomplete-status-fg, var(--muted-foreground));
+    --c-autocomplete-group-label-fg: var(--autocomplete-group-label-fg, var(--muted-foreground));
+    --c-autocomplete-empty-fg: var(--autocomplete-empty-fg, var(--muted-foreground));
+    --c-autocomplete-clear-ring-offset: var(--autocomplete-clear-ring-offset, var(--background));
+    --c-autocomplete-clear-ring-focus: var(--autocomplete-clear-ring-focus, var(--ring));
+    --c-autocomplete-separator-bg: var(--autocomplete-separator-bg, var(--muted));
+    --c-autocomplete-input-bg-readonly: var(--autocomplete-input-bg-readonly, color-mix(in oklab, var(--muted) 80%, transparent));
+  }
+
+  :global(.dark) .root {
+    --c-autocomplete-input-border-invalid: var(--autocomplete-input-border-invalid, var(--destructive));
+    --c-autocomplete-input-ring-invalid: var(--autocomplete-input-ring-invalid, color-mix(in oklab, var(--destructive) 20%, transparent));
   }
 }

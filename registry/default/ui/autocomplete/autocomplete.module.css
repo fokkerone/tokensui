@@ -9,3 +9,159 @@
  --semantic-size-xl: calc(var(--spacing)* 18);
 
 }
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .input {
+    border-style: var(--tw-border-style);
+    border-width: var(--c-autocomplete-border-width);
+    border-color: var(--c-autocomplete-input-border);
+    background-color: var(--c-autocomplete-input-bg);
+    color: var(--c-autocomplete-input-fg);
+    --tw-shadow: 0 1px 2px 0 var(--tw-shadow-color, #0000000d);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-shadow-color: var(--c-autocomplete-input-shadow-color);
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .input {
+      --tw-shadow-color: color-mix(in oklab, var(--c-autocomplete-input-shadow-color) var(--tw-shadow-alpha), transparent);
+    }
+  }
+
+  .input::placeholder {
+    color: var(--c-autocomplete-input-placeholder-fg);
+  }
+
+  .input:focus-visible {
+    border-color: var(--c-autocomplete-input-border-focus);
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-color: var(--c-autocomplete-input-ring-focus);
+  }
+
+  .input[aria-invalid="true"] {
+    border-color: var(--c-autocomplete-input-border-invalid);
+    --tw-ring-color: var(--c-autocomplete-input-ring-invalid);
+  }
+
+  .input[readonly] {
+    background-color: var(--c-autocomplete-input-bg-readonly);
+  }
+
+  .inputLg {
+    height: var(--c-autocomplete-input-height-lg);
+    border-radius: var(--c-autocomplete-radius);
+    padding-inline: var(--c-autocomplete-input-px-lg);
+    font-size: var(--c-autocomplete-input-text-lg);
+  }
+
+  .inputMd {
+    height: var(--c-autocomplete-input-height-md);
+    border-radius: var(--c-autocomplete-radius);
+    padding-inline: var(--c-autocomplete-input-px-md);
+    font-size: var(--c-autocomplete-input-text-md);
+  }
+
+  .inputSm {
+    height: var(--c-autocomplete-input-height-sm);
+    border-radius: var(--c-autocomplete-radius);
+    padding-inline: var(--c-autocomplete-input-px-sm);
+    font-size: var(--c-autocomplete-input-text-sm);
+  }
+
+  .popup {
+    max-height: min(var(--available-height), var(--c-autocomplete-popup-max-height));
+    border-radius: var(--c-autocomplete-radius);
+    border-style: var(--tw-border-style);
+    border-width: var(--c-autocomplete-border-width);
+    border-color: var(--c-autocomplete-popup-border);
+    background-color: var(--c-autocomplete-popup-bg);
+    padding-block: var(--c-autocomplete-popup-py);
+    color: var(--c-autocomplete-popup-fg);
+    --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color, #0000001a), 0 2px 4px -2px var(--tw-shadow-color, #0000001a);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-shadow-color: var(--c-autocomplete-popup-shadow-color);
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .popup {
+      --tw-shadow-color: color-mix(in oklab, var(--c-autocomplete-popup-shadow-color) var(--tw-shadow-alpha), transparent);
+    }
+  }
+
+  :where(.list > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--c-autocomplete-list-gap) * var(--tw-space-y-reverse));
+    margin-block-end: calc(var(--c-autocomplete-list-gap) * calc(1 - var(--tw-space-y-reverse)));
+  }
+
+  .row {
+    gap: var(--c-autocomplete-item-gap);
+  }
+
+  .item {
+    gap: var(--c-autocomplete-item-gap);
+    border-radius: var(--c-autocomplete-radius);
+    padding-inline: var(--c-autocomplete-item-px);
+    padding-block: var(--c-autocomplete-item-py);
+    font-size: var(--c-autocomplete-item-text);
+    color: var(--c-autocomplete-item-fg);
+    position: relative;
+  }
+
+  .item[data-highlighted] {
+    z-index: 0;
+    color: var(--c-autocomplete-item-fg-hover);
+    position: relative;
+  }
+
+  .item[data-highlighted]:before {
+    content: var(--tw-content);
+    content: var(--tw-content);
+    inset-inline: calc(var(--spacing) * 1);
+    content: var(--tw-content);
+    inset-block: calc(var(--spacing) * 0);
+    content: var(--tw-content);
+    z-index: -1;
+    content: var(--tw-content);
+    border-radius: var(--radius-sm);
+    content: var(--tw-content);
+    background-color: var(--c-autocomplete-item-bg-hover);
+    position: absolute;
+  }
+
+  .status {
+    padding-inline: var(--c-autocomplete-section-px);
+    padding-block: var(--c-autocomplete-section-py);
+    color: var(--c-autocomplete-status-fg);
+  }
+
+  .groupLabel {
+    padding-inline: var(--c-autocomplete-section-px);
+    padding-block: var(--c-autocomplete-section-py);
+    font-size: var(--c-autocomplete-section-text);
+    color: var(--c-autocomplete-group-label-fg);
+  }
+
+  .empty {
+    padding-inline: var(--c-autocomplete-section-px);
+    padding-block: var(--c-autocomplete-section-py);
+    color: var(--c-autocomplete-empty-fg);
+  }
+
+  .clear {
+    --tw-ring-offset-color: var(--c-autocomplete-clear-ring-offset);
+  }
+
+  .clear:focus {
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-color: var(--c-autocomplete-clear-ring-focus);
+  }
+
+  .separator {
+    background-color: var(--c-autocomplete-separator-bg);
+  }
+}
+/* tokens-to-module: end */
