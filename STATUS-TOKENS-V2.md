@@ -58,7 +58,7 @@ Plan und Begründungen: `PLAN-TOKENS-V2.md`. Auswahl-Werkzeug: `PLAN-THEMEROLLER
 - [ ] Scope-Badge berücksichtigt Kontexte.
 
 ### Offene Entscheidungen
-- [ ] Layer `theme-overrides` behalten (Empfehlung: ja).
+- [x] Layer `theme-overrides` behalten — entschieden 13.12.2026: ja.
 - [ ] Reihenfolge: zuerst Auswahl-Werkzeug oder zuerst Pilot?
 
 ## Komponenten

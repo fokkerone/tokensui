@@ -213,4 +213,4 @@ Nach jedem Commit: `pnpm tokens:all`, `tsc`, `pnpm regression:check`.
 1. ~~Größe `default` abschaffen?~~ **Entschieden:** `default` entfällt als Größe, in Tokens **und** in CVA heißt die mittlere Größe immer `md`.
 2. `$parts`/`$contexts` als Marker im JSON oder eigene Dateien `tokens/contexts/*.json`? (Empfehlung: im Eltern-JSON, dann liegt alles zu einer Komponente an einer Stelle.)
 3. ~~Palette-Farben behalten?~~ **Entschieden:** Alle Tailwind-Basis-Tokens bleiben.
-4. Layer `theme-overrides` behalten? Nach Phase 5 braucht ihn nur noch der Kontext-Block der Themes. (Empfehlung: behalten, kostet nichts.)
+4. Layer `theme-overrides` behalten? Nach Phase 5 braucht ihn nur noch der Kontext-Block der Themes. **Entschieden 13.12.2026: behalten.**
