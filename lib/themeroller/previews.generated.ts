@@ -134,11 +134,17 @@ export const PREVIEWS: Record<string, PreviewExample[]> = {
     { id: 'default', label: 'Default', load: () => import('@/registry/default/components/command/default') },
     { id: 'dialog', label: 'Dialog', load: () => import('@/registry/default/components/command/dialog') },
   ],
+  'context-menu': [
+    { id: 'default', label: 'Default', load: () => import('@/registry/default/components/context-menu/default') },
+  ],
   'dialog': [
     { id: 'default', label: 'Default', load: () => import('@/registry/default/components/dialog/default') },
     { id: 'fullscreen', label: 'Fullscreen', load: () => import('@/registry/default/components/dialog/fullscreen') },
     { id: 'no-overlay', label: 'No overlay', load: () => import('@/registry/default/components/dialog/no-overlay') },
     { id: 'scroll', label: 'Scroll', load: () => import('@/registry/default/components/dialog/scroll') },
+  ],
+  'field': [
+    { id: 'default', label: 'Default', load: () => import('@/registry/default/components/field/default') },
   ],
   'float': [
     { id: 'default', label: 'Default', load: () => import('@/registry/default/components/float/default') },
@@ -207,10 +213,18 @@ export const PREVIEWS: Record<string, PreviewExample[]> = {
     { id: 'default', label: 'Default', load: () => import('@/registry/default/components/number-field/default') },
     { id: 'size', label: 'Size', load: () => import('@/registry/default/components/number-field/size') },
   ],
+  'phone-input': [
+    { id: 'default', label: 'Default', load: () => import('@/registry/default/components/phone-input/default') },
+    { id: 'form', label: 'Form', load: () => import('@/registry/default/components/phone-input/form') },
+    { id: 'size', label: 'Size', load: () => import('@/registry/default/components/phone-input/size') },
+  ],
   'popover': [
     { id: 'default', label: 'Default', load: () => import('@/registry/default/components/popover/default') },
     { id: 'position', label: 'Position', load: () => import('@/registry/default/components/popover/position') },
     { id: 'without-arrow', label: 'Without arrow', load: () => import('@/registry/default/components/popover/without-arrow') },
+  ],
+  'preview-card': [
+    { id: 'default', label: 'Default', load: () => import('@/registry/default/components/preview-card/default') },
   ],
   'progress': [
     { id: 'default', label: 'Default', load: () => import('@/registry/default/components/progress/default') },
@@ -324,6 +338,9 @@ export const PREVIEWS: Record<string, PreviewExample[]> = {
     { id: 'outline', label: 'Outline', load: () => import('@/registry/default/components/toggle-group/outline') },
     { id: 'single', label: 'Single', load: () => import('@/registry/default/components/toggle-group/single') },
     { id: 'size', label: 'Size', load: () => import('@/registry/default/components/toggle-group/size') },
+  ],
+  'toolbar': [
+    { id: 'default', label: 'Default', load: () => import('@/registry/default/components/toolbar/default') },
   ],
   'tooltip': [
     { id: 'default', label: 'Default', load: () => import('@/registry/default/components/tooltip/default') },

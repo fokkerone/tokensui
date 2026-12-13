@@ -17,8 +17,12 @@ import checkbox from '@/tokens/components/checkbox.json'
 import collapsible from '@/tokens/components/collapsible.json'
 import combobox from '@/tokens/components/combobox.json'
 import command from '@/tokens/components/command.json'
+import contextMenu from '@/tokens/components/context-menu.json'
 import dialog from '@/tokens/components/dialog.json'
+import field from '@/tokens/components/field.json'
+import fieldset from '@/tokens/components/fieldset.json'
 import float from '@/tokens/components/float.json'
+import form from '@/tokens/components/form.json'
 import hoverCard from '@/tokens/components/hover-card.json'
 import input from '@/tokens/components/input.json'
 import inputGroup from '@/tokens/components/input-group.json'
@@ -30,7 +34,9 @@ import meter from '@/tokens/components/meter.json'
 import navbar from '@/tokens/components/navbar.json'
 import navigationMenu from '@/tokens/components/navigation-menu.json'
 import numberField from '@/tokens/components/number-field.json'
+import phoneInput from '@/tokens/components/phone-input.json'
 import popover from '@/tokens/components/popover.json'
+import previewCard from '@/tokens/components/preview-card.json'
 import progress from '@/tokens/components/progress.json'
 import radioGroup from '@/tokens/components/radio-group.json'
 import resizeable from '@/tokens/components/resizeable.json'
@@ -48,6 +54,7 @@ import textarea from '@/tokens/components/textarea.json'
 import toast from '@/tokens/components/toast.json'
 import toggle from '@/tokens/components/toggle.json'
 import toggleGroup from '@/tokens/components/toggle-group.json'
+import toolbar from '@/tokens/components/toolbar.json'
 import tooltip from '@/tokens/components/tooltip.json'
 import tree from '@/tokens/components/tree.json'
 
@@ -68,8 +75,12 @@ export const COMPONENT_TOKEN_DATA: Record<string, Record<string, unknown>> = {
   'collapsible': collapsible as Record<string, unknown>,
   'combobox': combobox as Record<string, unknown>,
   'command': command as Record<string, unknown>,
+  'context-menu': contextMenu as Record<string, unknown>,
   'dialog': dialog as Record<string, unknown>,
+  'field': field as Record<string, unknown>,
+  'fieldset': fieldset as Record<string, unknown>,
   'float': float as Record<string, unknown>,
+  'form': form as Record<string, unknown>,
   'hover-card': hoverCard as Record<string, unknown>,
   'input': input as Record<string, unknown>,
   'input-group': inputGroup as Record<string, unknown>,
@@ -81,7 +92,9 @@ export const COMPONENT_TOKEN_DATA: Record<string, Record<string, unknown>> = {
   'navbar': navbar as Record<string, unknown>,
   'navigation-menu': navigationMenu as Record<string, unknown>,
   'number-field': numberField as Record<string, unknown>,
+  'phone-input': phoneInput as Record<string, unknown>,
   'popover': popover as Record<string, unknown>,
+  'preview-card': previewCard as Record<string, unknown>,
   'progress': progress as Record<string, unknown>,
   'radio-group': radioGroup as Record<string, unknown>,
   'resizeable': resizeable as Record<string, unknown>,
@@ -99,6 +112,7 @@ export const COMPONENT_TOKEN_DATA: Record<string, Record<string, unknown>> = {
   'toast': toast as Record<string, unknown>,
   'toggle': toggle as Record<string, unknown>,
   'toggle-group': toggleGroup as Record<string, unknown>,
+  'toolbar': toolbar as Record<string, unknown>,
   'tooltip': tooltip as Record<string, unknown>,
   'tree': tree as Record<string, unknown>,
 }
