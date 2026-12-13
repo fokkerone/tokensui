@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/registry/default/ui/button/base";
+import { Float } from "@/registry/default/ui/float/base";
 import { Progress } from "@/registry/default/ui/progress/base";
 import { Card, CardContent } from "@/registry/default/ui/card/base";
 import {
@@ -426,7 +427,7 @@ const ApplicationShell = () => {
                   trigger={
                     <Button variant="outline" size="icon" className="relative">
                       <BellIcon />
-                      <span className="bg-destructive absolute -top-0.5 -right-0.5 size-2 rounded-full" />
+                      <Float aria-hidden="true" className="bg-destructive size-2 rounded-full" />
                     </Button>
                   }
                 />

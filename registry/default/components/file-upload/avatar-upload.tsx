@@ -13,6 +13,7 @@ import {
   AlertTitle,
 } from "@/registry/default/ui/alert/base";
 import { Button } from "@/registry/default/ui/button/base";
+import { Float } from "@/registry/default/ui/float/base";
 import { TriangleAlert, User, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -94,15 +95,17 @@ export default function AvatarUpload({
 
         {/* Remove Button - only show when file is uploaded */}
         {currentFile && (
-          <Button
-            size="icon"
-            variant="outline"
-            onClick={handleRemove}
-            className="size-6 absolute end-0 top-0 rounded-full"
-            aria-label="Remove avatar"
-          >
-            <X className="size-3.5" />
-          </Button>
+          <Float asChild className="translate-0">
+            <Button
+              size="icon"
+              variant="outline"
+              onClick={handleRemove}
+              className="size-6 rounded-full"
+              aria-label="Remove avatar"
+            >
+              <X className="size-3.5" />
+            </Button>
+          </Float>
         )}
       </div>
 

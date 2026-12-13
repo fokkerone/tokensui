@@ -262,7 +262,7 @@ export default function DataGridDemo() {
                   alt={row.original.name}
                 />
                 <AvatarFallback>N</AvatarFallback>
-                <AvatarBadge className="-end-2 -bottom-2">
+                <AvatarBadge placement="bottom-end" className="translate-0">
                   <AvatarStatus variant={availability} className="size-2.5" />
                 </AvatarBadge>
               </Avatar>
