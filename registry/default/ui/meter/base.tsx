@@ -2,6 +2,7 @@ import * as React from 'react';
 import { cn } from '@/registry/default/lib/utils';
 import { Meter as BaseMeter } from '@base-ui/react';
 import styles from './tokens.module.css';
+import local from './meter.module.css';
 
 function Meter({ className, children, ...props }: React.ComponentProps<typeof BaseMeter.Root>) {
   return (
@@ -9,10 +10,10 @@ function Meter({ className, children, ...props }: React.ComponentProps<typeof Ba
       {children}
       <BaseMeter.Track
         data-slot="meter-track"
-        className={cn('bg-primary/20 h-(--c-meter-height) w-full overflow-hidden rounded-(--c-meter-radius)', className)}
+        className={cn(`w-full overflow-hidden ${styles.root} ${local.track}`, className)}
         {...props}
       >
-        <BaseMeter.Indicator data-slot="meter-indicator" className="bg-primary" />
+        <BaseMeter.Indicator data-slot="meter-indicator" className={`${styles.root} ${local.indicator}`} />
       </BaseMeter.Track>
     </BaseMeter.Root>
   );

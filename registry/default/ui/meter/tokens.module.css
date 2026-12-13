@@ -6,5 +6,7 @@
   .root {
     --c-meter-height: var(--meter-height, var(--components-gap-md));
     --c-meter-radius: var(--meter-radius, var(--components-radius-md));
+    --c-meter-track-bg: var(--meter-track-bg, color-mix(in oklab, var(--primary) 20%, transparent));
+    --c-meter-indicator-bg: var(--meter-indicator-bg, var(--primary));
   }
 }

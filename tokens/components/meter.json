@@ -1,6 +1,22 @@
 {
   "meter": {
-    "height": { "$type": "dimension", "$value": "var(--components-gap-md)", "$description": "0.5rem — h-2, track height" },
-    "radius": { "$type": "dimension", "$value": "var(--components-radius-md)", "$description": "rounded-md — track corners" }
+    "height": {
+      "$type": "dimension",
+      "$value": "var(--components-gap-md)",
+      "$description": "0.5rem — h-2, track height"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "var(--components-radius-md)",
+      "$description": "rounded-md — track corners"
+    },
+    "track-bg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--primary) 20%, transparent)"
+    },
+    "indicator-bg": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    }
   }
 }

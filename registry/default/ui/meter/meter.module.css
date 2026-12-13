@@ -1,0 +1,15 @@
+/* meter: styles driven by --c-meter-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .track {
+    height: var(--c-meter-height);
+    border-radius: var(--c-meter-radius);
+    background-color: var(--c-meter-track-bg);
+  }
+
+  .indicator {
+    background-color: var(--c-meter-indicator-bg);
+  }
+}
+/* tokens-to-module: end */
