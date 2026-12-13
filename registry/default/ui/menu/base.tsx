@@ -90,7 +90,7 @@ function MenuPopup({
       {...props}
       className={cn(
         styles.root,
-        "space-y-0.5 z-50 min-w-(--c-menu-content-min-width) overflow-hidden rounded-md border border-border bg-popover p-(--c-menu-content-padding) text-popover-foreground shadow-md shadow-black/5",
+        "space-y-(--c-menu-content-gap) z-50 min-w-(--c-menu-content-min-width) overflow-hidden rounded-(--c-menu-content-radius) border border-(--c-menu-content-border) bg-(--c-menu-content-bg) p-(--c-menu-content-padding) text-(--c-menu-content-fg) shadow-(--c-menu-content-shadow)",
         "origin-[var(--transform-origin)] transition-[transform,scale,opacity] data-[ending-style]:scale-90 data-[ending-style]:opacity-0 data-[starting-style]:scale-90 data-[starting-style]:opacity-0",
         props.className,
       )}
@@ -120,14 +120,14 @@ function MenuItem({
       data-slot="menu-item"
       {...props}
       className={cn(
-        "text-foreground relative flex cursor-default select-none items-center gap-2 rounded-(--c-menu-item-radius) px-(--c-menu-item-px) py-(--c-menu-item-py) text-(length:--c-menu-item-text) leading-5 outline-hidden transition-colors data-disabled:pointer-events-none data-disabled:opacity-50",
-        "[&_svg]:pointer-events-none [&_svg:not([role=img]):not([class*=text-])]:opacity-60 [&_svg:not([class*=size-])]:size-(--c-menu-icon-size) [&_svg]:shrink-0",
-        "focus:bg-accent focus:text-foreground",
-        "data-[highlighted=true]:bg-accent data-[highlighted=true]:text-accent-foreground",
-        inset && "ps-7",
+        "text-(--c-menu-item-fg) relative flex cursor-default select-none items-center gap-(--c-menu-item-gap) rounded-(--c-menu-item-radius) px-(--c-menu-item-px) py-(--c-menu-item-py) text-(length:--c-menu-item-text) leading-(--c-menu-item-leading) outline-hidden transition-colors data-disabled:pointer-events-none data-disabled:opacity-(--c-menu-item-opacity-disabled)",
+        "[&_svg]:pointer-events-none [&_svg:not([role=img]):not([class*=text-])]:opacity-(--c-menu-item-icon-opacity) [&_svg:not([class*=size-])]:size-(--c-menu-item-icon-size) [&_svg]:shrink-0",
+        "focus:bg-(--c-menu-item-bg-focus) focus:text-(--c-menu-item-fg-focus)",
+        "data-[highlighted=true]:bg-(--c-menu-item-bg-hover) data-[highlighted=true]:text-(--c-menu-item-fg-hover)",
+        inset && "ps-(--c-menu-item-inset-ps)",
         styles.root,
         variant === "destructive" &&
-          "text-destructive hover:text-destructive focus:text-destructive hover:bg-destructive/5 focus:bg-destructive/5 data-[active=true]:bg-destructive/5",
+          "text-(--c-menu-item-destructive-fg) hover:text-(--c-menu-item-destructive-fg) focus:text-(--c-menu-item-destructive-fg) hover:bg-(--c-menu-item-destructive-bg-hover) focus:bg-(--c-menu-item-destructive-bg-hover) data-[active=true]:bg-(--c-menu-item-destructive-bg-hover)",
         className,
       )}
     />
@@ -143,7 +143,7 @@ function MenuSeparator({
     <MenuPrimitive.Separator
       data-slot="menu-separator"
       {...props}
-      className={cn("-mx-(--c-menu-content-padding) my-(--c-menu-separator-my) h-px bg-muted", styles.root, className)}
+      className={cn("-mx-(--c-menu-content-padding) my-(--c-menu-separator-my) h-px bg-(--c-menu-separator-bg)", styles.root, className)}
     />
   );
 }
@@ -168,8 +168,9 @@ function MenuGroupLabel({
       data-slot="menu-group-label"
       {...props}
       className={cn(
-        "px-(--c-menu-item-px) py-(--c-menu-item-py) text-(length:--c-menu-label-text) leading-4 text-muted-foreground font-medium",
-        inset && "ps-7",
+        "px-(--c-menu-item-px) py-(--c-menu-item-py) text-(length:--c-menu-label-text) leading-(--c-menu-label-leading) text-(--c-menu-label-fg) font-(--c-menu-label-weight)",
+        styles.root,
+        inset && "ps-(--c-menu-item-inset-ps)",
         className,
       )}
     />
@@ -194,13 +195,13 @@ function MenuRadioItem({
       data-slot="menu-radio-item"
       {...props}
       className={cn(
-        "relative flex cursor-default select-none items-center rounded-(--c-menu-item-radius) py-(--c-menu-item-py) ps-6 pe-(--c-menu-item-px) text-(length:--c-menu-item-text) leading-5 outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50",
+        "relative flex cursor-default select-none items-center rounded-(--c-menu-item-radius) py-(--c-menu-item-py) ps-6 pe-(--c-menu-item-px) text-(length:--c-menu-item-text) leading-(--c-menu-item-leading) outline-hidden transition-colors focus:bg-(--c-menu-item-bg-hover) focus:text-(--c-menu-item-fg-hover) data-disabled:pointer-events-none data-disabled:opacity-(--c-menu-item-opacity-disabled)",
         className,
       )}
     >
       <span className="absolute start-1.5 flex h-3.5 w-3.5 items-center justify-center">
         <MenuPrimitive.RadioItemIndicator>
-          <Circle className="h-1.5 w-1.5 fill-primary stroke-primary" />
+          <Circle className="h-1.5 w-1.5 fill-(--c-menu-item-indicator-fg) stroke-(--c-menu-item-indicator-fg)" />
         </MenuPrimitive.RadioItemIndicator>
       </span>
       {children}
@@ -233,13 +234,13 @@ function MenuCheckboxItem({
       checked={checked}
       {...props}
       className={cn(
-        "relative flex gap-2 cursor-default select-none items-center rounded-(--c-menu-item-radius) py-(--c-menu-item-py) ps-7 pe-(--c-menu-item-px) text-(length:--c-menu-item-text) leading-5 outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50",
+        "relative flex gap-(--c-menu-item-gap) cursor-default select-none items-center rounded-(--c-menu-item-radius) py-(--c-menu-item-py) ps-(--c-menu-item-inset-ps) pe-(--c-menu-item-px) text-(length:--c-menu-item-text) leading-(--c-menu-item-leading) outline-hidden transition-colors focus:bg-(--c-menu-item-bg-hover) focus:text-(--c-menu-item-fg-hover) data-disabled:pointer-events-none data-disabled:opacity-(--c-menu-item-opacity-disabled)",
         className,
       )}
     >
       <span className="absolute start-2 flex h-3.5 w-3.5 items-center text-muted-foreground justify-center">
         <MenuPrimitive.CheckboxItemIndicator>
-          <Check className="size-(--c-menu-icon-size) text-primary" />
+          <Check className="size-(--c-menu-item-icon-size) text-(--c-menu-item-indicator-fg)" />
         </MenuPrimitive.CheckboxItemIndicator>
       </span>
       {children}
@@ -280,18 +281,18 @@ function MenuSubmenuTrigger({
       data-slot="menu-submenu-trigger"
       {...props}
       className={cn(
-        "flex cursor-default gap-2 select-none items-center rounded-(--c-menu-item-radius) px-(--c-menu-item-px) py-(--c-menu-item-py) text-(length:--c-menu-item-text) leading-5 outline-hidden",
-        "focus:bg-accent focus:text-foreground",
-        "[&[data-popup-open]]:bg-accent [&[data-popup-open]]:text-foreground",
-        "[&>svg]:pointer-events-none [&_svg:not([role=img]):not([class*=text-])]:opacity-60 [&>svg:not([class*=size-])]:size-(--c-menu-icon-size) [&>svg]:shrink-0",
-        inset && "ps-7",
+        "flex cursor-default gap-(--c-menu-item-gap) select-none items-center rounded-(--c-menu-item-radius) px-(--c-menu-item-px) py-(--c-menu-item-py) text-(length:--c-menu-item-text) leading-(--c-menu-item-leading) outline-hidden",
+        "focus:bg-(--c-menu-item-bg-focus) focus:text-(--c-menu-item-fg-focus)",
+        "[&[data-popup-open]]:bg-(--c-menu-item-bg-open) [&[data-popup-open]]:text-(--c-menu-item-fg-open)",
+        "[&>svg]:pointer-events-none [&_svg:not([role=img]):not([class*=text-])]:opacity-(--c-menu-item-icon-opacity) [&>svg:not([class*=size-])]:size-(--c-menu-item-icon-size) [&>svg]:shrink-0",
+        inset && "ps-(--c-menu-item-inset-ps)",
         className,
       )}
     >
       {children}
       <ChevronRight
         data-slot="menu-submenu-trigger-indicator"
-        className="ms-auto size-3.5! rtl:rotate-180"
+        className="ms-auto size-(--c-menu-item-chevron-size)! rtl:rotate-180"
       />
     </MenuPrimitive.SubmenuTrigger>
   );
@@ -306,7 +307,11 @@ function MenuShortcut({
     <span
       data-slot="menu-shortcut"
       {...props}
-      className={cn("ms-auto text-xs tracking-widest opacity-60", className)}
+      className={cn(
+        "ms-auto text-(length:--c-menu-shortcut-text) leading-(--c-menu-shortcut-leading) tracking-(--c-menu-shortcut-tracking) opacity-(--c-menu-shortcut-opacity)",
+        styles.root,
+        className,
+      )}
     />
   );
 }

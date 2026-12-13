@@ -6,12 +6,42 @@
   .root {
     --c-menu-content-min-width: var(--menu-content-min-width, 8rem);
     --c-menu-content-padding: var(--menu-content-padding, calc(var(--spacing) * 2));
+    --c-menu-content-bg: var(--menu-content-bg, var(--popover));
+    --c-menu-content-fg: var(--menu-content-fg, var(--popover-foreground));
+    --c-menu-content-border: var(--menu-content-border, var(--border));
+    --c-menu-content-radius: var(--menu-content-radius, var(--radius-md));
+    --c-menu-content-shadow: var(--menu-content-shadow, 0 4px 6px -1px color-mix(in oklab, var(--color-black) 5%, transparent), 0 2px 4px -2px color-mix(in oklab, var(--color-black) 5%, transparent));
+    --c-menu-content-gap: var(--menu-content-gap, calc(var(--spacing) * 0.5));
     --c-menu-item-px: var(--menu-item-px, calc(var(--spacing) * 2));
     --c-menu-item-py: var(--menu-item-py, calc(var(--spacing) * 1.5));
     --c-menu-item-radius: var(--menu-item-radius, var(--components-radius-md));
     --c-menu-item-text: var(--menu-item-text, var(--components-text-md));
+    --c-menu-item-fg: var(--menu-item-fg, var(--foreground));
+    --c-menu-item-gap: var(--menu-item-gap, calc(var(--spacing) * 2));
+    --c-menu-item-leading: var(--menu-item-leading, calc(var(--spacing) * 5));
+    --c-menu-item-inset-ps: var(--menu-item-inset-ps, calc(var(--spacing) * 7));
+    --c-menu-item-bg-hover: var(--menu-item-bg-hover, var(--accent));
+    --c-menu-item-fg-hover: var(--menu-item-fg-hover, var(--accent-foreground));
+    --c-menu-item-bg-focus: var(--menu-item-bg-focus, var(--accent));
+    --c-menu-item-fg-focus: var(--menu-item-fg-focus, var(--foreground));
+    --c-menu-item-bg-open: var(--menu-item-bg-open, var(--accent));
+    --c-menu-item-fg-open: var(--menu-item-fg-open, var(--foreground));
+    --c-menu-item-opacity-disabled: var(--menu-item-opacity-disabled, 0.5);
+    --c-menu-item-icon-opacity: var(--menu-item-icon-opacity, 0.6);
+    --c-menu-item-destructive-fg: var(--menu-item-destructive-fg, var(--destructive));
+    --c-menu-item-destructive-bg-hover: var(--menu-item-destructive-bg-hover, color-mix(in oklab, var(--destructive) 5%, transparent));
+    --c-menu-item-indicator-fg: var(--menu-item-indicator-fg, var(--primary));
+    --c-menu-item-chevron-size: var(--menu-item-chevron-size, calc(var(--spacing) * 3.5));
+    --c-menu-item-icon-size: var(--menu-item-icon-size, calc(var(--spacing) * 4));
     --c-menu-label-text: var(--menu-label-text, var(--components-text-sm));
+    --c-menu-label-fg: var(--menu-label-fg, var(--muted-foreground));
+    --c-menu-label-weight: var(--menu-label-weight, var(--font-weight-medium));
+    --c-menu-label-leading: var(--menu-label-leading, calc(var(--spacing) * 4));
     --c-menu-separator-my: var(--menu-separator-my, calc(var(--spacing) * 1.5));
-    --c-menu-icon-size: var(--menu-icon-size, calc(var(--spacing) * 4));
+    --c-menu-separator-bg: var(--menu-separator-bg, var(--muted));
+    --c-menu-shortcut-text: var(--menu-shortcut-text, var(--text-xs));
+    --c-menu-shortcut-leading: var(--menu-shortcut-leading, var(--text-xs--line-height));
+    --c-menu-shortcut-tracking: var(--menu-shortcut-tracking, var(--tracking-widest));
+    --c-menu-shortcut-opacity: var(--menu-shortcut-opacity, 0.6);
   }
 }
