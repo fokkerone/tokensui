@@ -22,7 +22,7 @@ import { cn } from '@/lib/utils'
 import { overrideOf, setEffective, useRoller } from '@/lib/themeroller/store'
 import type { CatalogIndex, CatalogToken, TokenScope } from './catalog'
 import { family, scopeOf } from './catalog'
-import { usePart } from './part-store'
+import { PICK, useUsage } from './select-tool'
 import { EditorWindow, editorWindow, useIsEditorOpen } from './editor-window'
 import { Picker } from './picker'
 
@@ -50,13 +50,15 @@ interface TokenNodeData extends Record<string, unknown> {
   fallback: string
   own: boolean
   removable: boolean
+  /** Whether the selected element (or the preview) consumes this token; undefined when not measured */
+  usage?: 'used' | 'unused'
   scope: TokenScope
   onChange: (cssVar: string, value: string | undefined) => void
   onRemove: (cssVar: string) => void
 }
 
 const TokenNode = memo(function TokenNode({ data, selected }: NodeProps<Node<TokenNodeData>>) {
-  const { token, override, fallback, own, removable, scope, onChange, onRemove } = data
+  const { token, override, fallback, own, removable, usage, scope, onChange, onRemove } = data
   const id = `graph-${token.cssVar}`
   const open = useIsEditorOpen(id)
   const isColor = token.type === 'color'
@@ -69,9 +71,10 @@ const TokenNode = memo(function TokenNode({ data, selected }: NodeProps<Node<Tok
         'rounded-md border bg-card px-2.5 py-2 text-[10px] text-card-foreground shadow-sm',
         tier.border,
         own ? 'ring-1 ring-emerald-400/30' : 'opacity-95',
+        usage === 'unused' && 'opacity-40 transition-opacity hover:opacity-100 focus-within:opacity-100',
         selected && 'ring-2 ring-primary',
       )}
-      style={{ width: NODE_W }}
+      style={{ width: NODE_W, ...(usage === 'used' && !selected ? { boxShadow: `0 0 0 2px ${PICK}` } : {}) }}
     >
       {token.set !== 'base' && (
         <Handle type="target" position={Position.Left} className="!size-2.5 !border-border !bg-muted-foreground" />
@@ -184,7 +187,7 @@ export function TokenGraph({ index, name, mode }: { index: CatalogIndex; name: s
 
   const [activeTypes, setActiveTypes] = useState<Set<string>>(() => new Set(['color']))
   const [fam, setFam] = useState('')
-  const part = usePart(name)
+  const usage = useUsage(name)
   const [extra, setExtra] = useState<string[]>([])
 
   useEffect(() => {
@@ -193,9 +196,15 @@ export function TokenGraph({ index, name, mode }: { index: CatalogIndex; name: s
     setExtra([])
   }, [name, types])
 
+  // A canvas selection shows the token types it uses, across all families
+  const scope = usage?.scope
   useEffect(() => {
-    setFam(part ?? '')
-  }, [part])
+    if (!scope || scope === 'preview' || !usage) return
+    const used = new Set(own.filter((t) => usage.used.has(t.cssVar)).map((t) => t.type))
+    if (used.size) setActiveTypes(used)
+    setFam('')
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scope, own])
 
   const valueOf = useCallback(
     (t: CatalogToken) => {
@@ -204,7 +213,7 @@ export function TokenGraph({ index, name, mode }: { index: CatalogIndex; name: s
     [roller, mode],
   )
 
-  const { tokenSet, edges, ownIds } = useMemo(() => {
+  const { tokenSet, edges, ownIds, lit } = useMemo(() => {
     const set = new Map<string, CatalogToken>()
     const ownIds = new Set<string>()
     for (const t of own) {
@@ -241,8 +250,26 @@ export function TokenGraph({ index, name, mode }: { index: CatalogIndex; name: s
         }
       }
     }
-    return { tokenSet: set, edges, ownIds }
-  }, [own, activeTypes, fam, extra, index, valueOf, roller, mode])
+    // Used tokens plus everything they reference
+    let lit: Set<string> | null = null
+    if (usage) {
+      const hit = new Set<string>()
+      const queue = [...usage.used].filter((id) => set.has(id))
+      while (queue.length) {
+        const id = queue.pop()!
+        if (hit.has(id)) continue
+        hit.add(id)
+        const t = set.get(id)
+        if (t) queue.push(...refsOf(valueOf(t)).filter((r) => set.has(r)))
+      }
+      lit = hit
+      for (const e of edges) {
+        if (!hit.has(e.source) || !hit.has(e.target)) e.style = { ...e.style, opacity: 0.25 }
+        else e.style = { ...e.style, stroke: PICK }
+      }
+    }
+    return { tokenSet: set, edges, ownIds, lit }
+  }, [own, activeTypes, fam, extra, index, valueOf, roller, mode, usage])
 
   const onChange = useCallback(
     (cssVar: string, v: string | undefined) => setEffective(cssVar, mode, v),
@@ -270,13 +297,14 @@ export function TokenGraph({ index, name, mode }: { index: CatalogIndex; name: s
             fallback: mode === 'dark' ? (t.darkValue ?? t.value) : t.value,
             own: ownIds.has(t.cssVar),
             removable: extra.includes(t.cssVar),
+            usage: lit ? (lit.has(t.cssVar) ? 'used' : 'unused') : undefined,
             scope: scopeOf(index, t.cssVar),
             onChange,
             onRemove,
           },
         }
       }),
-    [tokenSet, roller, mode, positions, ownIds, extra, onChange, onRemove],
+    [tokenSet, roller, mode, positions, ownIds, extra, lit, onChange, onRemove],
   )
 
   const lastLayout = useRef<Map<string, { x: number; y: number }>>(new Map())
@@ -407,6 +435,13 @@ export function TokenGraph({ index, name, mode }: { index: CatalogIndex; name: s
           placeholder="Search tokens…"
           onPick={(id) => setExtra((x) => [...x, id])}
         />
+        {usage && (
+          <span className="flex items-center gap-1.5 text-muted-foreground">
+            <span className="size-2 rounded-full" style={{ background: PICK }} aria-hidden />
+            {own.filter((t) => usage.used.has(t.cssVar)).length} of {own.length} used by{' '}
+            <code className="font-mono text-foreground">{usage.scope === 'preview' ? `${name} preview` : usage.scope}</code>
+          </span>
+        )}
         <span className="ml-auto text-muted-foreground">
           {nodes.length} nodes · {edges.length} links · drag a handle to link, select a link + ⌫ to detach
         </span>

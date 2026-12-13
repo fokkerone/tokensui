@@ -9,12 +9,13 @@ import type { CatalogIndex } from './catalog'
 import { CatalogContext } from './link-picker'
 import { partForSlot, setSelection, setTool, useSelection, useTool, type Tool } from './part-store'
 import { describe, resolvePath, slotChain, slotChildren, type Selection } from './selection'
+import { ownElements, usedTokens } from './usage'
 
 /** Preview roots carry `data-roller-preview="<component>"` (see PreviewFrame) */
 export const PREVIEW_ATTR = 'data-roller-preview'
 
 /** Fixed tool colour, independent of the theme being edited (like Figma / DevTools) */
-const PICK = 'oklch(0.55 0.19 255)'
+export const PICK = 'oklch(0.55 0.19 255)'
 
 const TOOLS: { id: Tool; label: string; key: string; icon: typeof HandIcon }[] = [
   { id: 'interact', label: 'Interact', key: 'Esc', icon: HandIcon },
@@ -121,6 +122,45 @@ function useSelectedElement() {
     return () => mo.disconnect()
   }, [sel])
   return el
+}
+
+export interface Usage {
+  /** Public tokens of the component the scope consumes */
+  used: Set<string>
+  /** What was measured: the selected slot, or the whole preview */
+  scope: string
+}
+
+/** Tokens of `name` used by the selected element (and its own sub-elements), else by its whole preview */
+export function useUsage(name: string): Usage | null {
+  const names = useSlotNames()
+  const sel = useSelection()
+  const el = useSelectedElement()
+  const [usage, setUsage] = useState<Usage | null>(null)
+  const scoped = sel?.component === name ? el : null
+  useEffect(() => {
+    const root = previewRoot(name)
+    const scope = scoped ?? root
+    if (!scope) return setUsage(null)
+    let frame = 0
+    const measure = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() =>
+        setUsage({
+          used: usedTokens(ownElements(scope, name, names), name),
+          scope: scoped?.getAttribute('data-slot') ?? 'preview',
+        }),
+      )
+    }
+    measure()
+    const mo = new MutationObserver(measure)
+    mo.observe(scope, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'style'] })
+    return () => {
+      cancelAnimationFrame(frame)
+      mo.disconnect()
+    }
+  }, [name, names, scoped])
+  return usage
 }
 
 /** Neighbour for keyboard navigation: parent, first child or sibling among `data-slot` elements */
