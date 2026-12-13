@@ -115,6 +115,8 @@ Regel ab v2 (**entschieden 13.12.2026**, ersetzt die frühere Regel und das Pilo
 - [x] `$parts`: `sd.config.mjs` braucht keine Änderung (Liste wird ignoriert, Ausgabe identisch); Auswertung in Checker und Themeroller.
 - [x] `$contexts` (Phase 5) in `sd.config.mjs` auswerten.
 
+**Umsetzung (13.12.2026):** alle Komponenten umgestellt, Werkzeuge `scripts/colors-to-tokens.mjs` und `scripts/tokens-to-module.mjs`. Die Modul-Regeln kompiliert Tailwind selbst, deshalb bleiben Werte identisch; Ring und Schatten setzen weiter die `--tw-*`-Variablen, damit sie sich kombinieren. Klassen, die einer Token-Klasse vorher unterlagen, wandern mit; Klassen für fremde Komponenten (`<Button className=…>`) bekommen einen verdoppelten Selektor.
+
 ## Phase 3: Pilot (je eine Komponente pro Klasse)
 
 `button` (Control, hat schon das meiste), `input` + `input-group` (Control + Komposition), `card` (Surface mit Parts), `menu` (Popup + Listen-Items, Portal).

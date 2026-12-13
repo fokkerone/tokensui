@@ -1,13 +1,14 @@
 # Stand Tokens v2
 
-Stand: 13.12.2026, Branch `feat/tokens-v2`, letzter Commit `c88882a0`.
+Stand: 13.12.2026, Branch `feat/tokens-v2`.
 Plan und Begründungen: `PLAN-TOKENS-V2.md`. Auswahl-Werkzeug: `PLAN-THEMEROLLER-SELECT.md`.
 
 ## Kurzfassung
 
 - **Fertig:** Phase 0 (Regressions-Check), Phase 1 (Aufräumen, Punkte 1–9), aus Phase 2 die Prüfregeln und die Unterteile (`$parts`).
 - **Pilot (Phase 3) technisch fertig:** button, input, input-group, card, menu haben keine festen Farbklassen mehr, Regression 0. Abgenommen am 13.12.2026: Namensregel und Styling-Weg tragen.
-- 48 von 56 Komponenten haben eine Token-Datei. 67 Token-Namen passen nicht zur Namensregel (21 davon im Pilot, absichtlich nicht umbenannt), 495 feste Farbklassen stecken noch in den Komponenten.
+- **Rollout (Phase 4) fertig, 13.12.2026:** alle 56 Komponenten (plus neu `float`) folgen Regel 2.4. 0 feste Farbklassen, 0 Token-Klassen in Tailwind-Syntax; der Checker meldet beides jetzt als Fehler. Regression nach jedem Schub: 0 Unterschiede auf 91 Seiten.
+- 55 Komponenten haben eine Token-Datei; `checkbox-group` ist reine Komposition (keine Farben, keine Tokens). 106 Token-Namen liegen außerhalb der Namensregel, offen bis zur Entscheidung „umbenennen mit Alias oder Grammatik erweitern“.
 
 ## Erledigt
 
@@ -30,9 +31,11 @@ Plan und Begründungen: `PLAN-TOKENS-V2.md`. Auswahl-Werkzeug: `PLAN-THEMEROLLER
 
 ### Phase 2: Regeln und Werkzeuge
 - [x] 2.4 Einheitlicher Styling-Weg, entschieden 13.12.2026: alles, was über Komponenten-Tokens überschreibbar ist, in `<name>.module.css`; reine Tailwind-Klassen ohne Token bleiben Tailwind. Ring und Schatten gemeinsam im Modul (Regel: `PLAN-TOKENS-V2.md`, 2.4).
-- [ ] Pilot-Komponenten nachziehen: `-(--c-*)` aus den Klassen ins Modul (button 8, input/input-group 25, card 28, menu 74 Stellen), Regression 0.
-- [ ] Checker: Info-Metrik „`(--c-*)` in Klassen“ (Start: 524), Fehler nach Phase 4.
-- [ ] `scripts/new-component.mjs` an die Regel anpassen.
+- [x] Pilot-Komponenten nachgezogen (`3f7fc26c` … `4ef4c308`).
+- [x] Checker: feste Farbklassen und Token-Klassen in Tailwind-Syntax sind Fehler (`a6293c99`).
+- [x] `scripts/new-component.mjs` folgt der Regel (`29a5c56a`).
+- [x] Werkzeuge: `scripts/colors-to-tokens.mjs` (feste Farbe → Token im JSON, dunkler Wert aus `dark:`) und `scripts/tokens-to-module.mjs` (Token-Klasse → Regel im Modul, von Tailwind selbst kompiliert, Kaskade bleibt erhalten).
+- [x] Jede `*.module.css` und jede generierte `tokens.module.css` wiederholt die Layer-Reihenfolge aus `globals.css` (`f3e96967`). Grund: der Bundler lädt Modul-CSS teils vor `globals.css` (Tooltip im Layout), dann landete `components` unter `base`.
 - [x] `$contexts` im Generator (`sd.config.mjs`), gehört zu Phase 5.
 
 ### Phase 3: Pilot (mit deiner Abnahme je Komponente)
@@ -44,9 +47,17 @@ Plan und Begründungen: `PLAN-TOKENS-V2.md`. Auswahl-Werkzeug: `PLAN-THEMEROLLER
 - [ ] Offen: alte Namen außerhalb der Grammatik umbenennen (mit Alias) oder Grammatik erweitern (`PLAN-TOKENS-V2.md`, „Ergebnis Pilot“, Punkt 3).
 
 ### Phase 4: Rollout
-- [ ] Alle übrigen Komponenten (Tabelle unten), je Komponente ein Commit, Regression 0.
-- [ ] Komponenten ohne Token-JSON: JSON anlegen oder als „nur Komposition“ markieren.
-- [ ] Danach: Namensregel und feste Farbklassen werden im Checker von Info zu Fehler.
+- [x] Alle übrigen Komponenten, je Komponente ein Commit, Regression 0 (13.12.2026).
+- [x] Komponenten ohne Token-JSON: context-menu, field, form, toolbar, phone-input, preview-card, fieldset haben jetzt eine; `checkbox-group` ist „nur Komposition“.
+- [x] Feste Farbklassen und Token-Klassen im Checker als Fehler.
+- [ ] Namensregel im Checker als Fehler: erst nach der Entscheidung zu den 106 alten Namen.
+
+#### Befunde beim Rollout (Verhalten, nicht nur Code)
+- **Folge von Regel 2.4:** eine schlichte `className`-Utility von außen (z. B. `bg-transparent`) schlägt jetzt die Zustands-Styles der Komponente (`data-active`, `hover` …), weil diese im Modul-Layer liegen. Vorher gewann je nach Tailwind-Sortierung mal die eine, mal die andere. Wer einen Zustand überschreiben will, schreibt den Zustand mit (`data-active:bg-…`). Betroffen war nur die Docs-Seite (Preview/Code-Tabs, `2e2c7374`).
+- **Badge:** `text-[--badge-text-light,var(--badge-bg)]` war ungültiges CSS, die Textfarbe von light/outline/ghost war nie die Tönung. Nicht mitgenommen (Regression 0). Wenn gewünscht: `color: var(--badge-text-light, var(--badge-bg))` im Modul.
+- **phone-input:** `style-vega:` … `style-mira:` sind in diesem Projekt nicht definiert und erzeugen kein CSS.
+- **Docs-Tabs:** die Unterstrich-Klassen nutzen Radix-Syntax (`data-[state=active]`) und greifen bei Base UI nie.
+- **navigation-menu:** ein Link mit `navigationMenuTriggerStyle()` braucht die Link-Regeln vor den Trigger-Regeln (Reihenfolge in `variants.ts`).
 
 ### Phase 5: Kompositionen (Kontext-Tokens)
 - [ ] `$contexts` im Eltern-JSON, Generator schreibt `.root :where([data-slot=…])`.
