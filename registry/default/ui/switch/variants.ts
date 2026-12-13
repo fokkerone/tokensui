@@ -1,5 +1,6 @@
 import { cva } from "class-variance-authority";
 import styles from "./tokens.module.css";
+import local from "./switch.module.css";
 
 // Define classes for variants
 // const switchVariants = cva(
@@ -24,14 +25,7 @@ import styles from "./tokens.module.css";
 //);
 
 const switchVariants = cva(
-  `
-    relative peer inline-flex shrink-0 cursor-pointer items-center rounded-full transition-all 
-    focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background 
-    disabled:cursor-not-allowed disabled:opacity-50 data-[unchecked]:bg-input
-    aria-invalid:border aria-invalid:border-destructive/60 aria-invalid:ring-destructive/10 dark:aria-invalid:border-destructive dark:aria-invalid:ring-destructive/20
-    in-data-[invalid=true]:border in-data-[invalid=true]:border-destructive/60 in-data-[invalid=true]:ring-destructive/10  dark:in-data-[invalid=true]:border-destructive dark:in-data-[invalid=true]:ring-destructive/20
-    ${styles.root}
-  `,
+  `relative peer inline-flex shrink-0 cursor-pointer items-center rounded-full transition-all focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border in-data-[invalid=true]:border ${styles.root} ${local.switch}`,
   {
     variants: {
       shape: {
@@ -39,14 +33,14 @@ const switchVariants = cva(
         square: "rounded-md",
       },
       size: {
-        sm: 'h-(--c-switch-height-sm) w-(--c-switch-width-sm)',
-        md: 'h-(--c-switch-height-md) w-(--c-switch-width-md)',
-        lg: 'h-(--c-switch-height-lg) w-(--c-switch-width-lg)',
-        xl: 'h-(--c-switch-height-xl) w-(--c-switch-width-xl)',
+        sm: local.switchSizeSm,
+        md: local.switchSizeMd,
+        lg: local.switchSizeLg,
+        xl: local.switchSizeXl,
       },
       permanent: {
-        true: "bg-input",
-        false: "data-checked:bg-primary",
+        true: local.switchPermanentTrue,
+        false: local.switchPermanentFalse,
       },
     },
     defaultVariants: {
@@ -58,11 +52,7 @@ const switchVariants = cva(
 );
 
 const switchThumbVariants = cva(
-  `pointer-events-none block bg-white w-1/2 h-[calc(100%-4px)] shadow-lg ring-0 transition-transform start-0 
-  data-unchecked:translate-x-0.5 
-  data-checked:translate-x-[calc(100%-2px)] 
-  rtl:data-unchecked:-translate-x-0.5 
-  rtl:data-checked:-translate-x-[calc(100%-2px)]`,
+  `pointer-events-none block w-1/2 h-[calc(100%-4px)] shadow-lg ring-0 transition-transform start-0 data-unchecked:translate-x-0.5 data-checked:translate-x-[calc(100%-2px)] rtl:data-unchecked:-translate-x-0.5 rtl:data-checked:-translate-x-[calc(100%-2px)] ${styles.root} ${local.thumb}`,
   {
     variants: {
       shape: {
