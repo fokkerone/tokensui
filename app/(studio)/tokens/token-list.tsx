@@ -11,6 +11,7 @@ import { CatalogContext } from '../themeroller/link-picker'
 import { Picker } from '../themeroller/picker'
 import { TokenField } from '../themeroller/token-field'
 import { Toolbar } from '../themeroller/toolbar'
+import { GroupIcon, TokenTypeIcon } from './type-icon'
 
 type Mode = 'light' | 'dark'
 type Tier = 'base' | 'semantic' | 'component'
@@ -33,7 +34,7 @@ const COLUMNS: { key: SortKey; label: string }[] = [
   { key: 'light', label: 'Light' },
   { key: 'dark', label: 'Dark' },
 ]
-const GRID = 'grid grid-cols-[minmax(14rem,1.3fr)_5.5rem_minmax(7rem,0.6fr)_6rem_minmax(13rem,1fr)_minmax(13rem,1fr)] gap-3 px-3'
+const GRID = 'grid grid-cols-[minmax(14rem,1.3fr)_5.5rem_minmax(9rem,0.7fr)_7.5rem_minmax(13rem,1fr)_minmax(13rem,1fr)] gap-3 px-3'
 const ROW_H = 40
 
 const shipped = (t: CatalogToken, mode: Mode) => (mode === 'dark' ? (t.darkValue ?? t.value) : t.value)
@@ -289,11 +290,20 @@ function Row({ t, index, roller }: { t: CatalogToken; index: CatalogIndex; rolle
         <span aria-hidden className={cn('size-1.5 rounded-full', TIER_DOT[t.set])} />
         {t.set}
       </div>
-      <div role="cell" className="min-w-0 truncate text-xs text-(--studio-muted-fg)">
-        {t.subset}
-        {t.context ? <span className="opacity-70"> · {t.context}</span> : t.part ? <span className="opacity-70"> · {t.part}</span> : null}
+      <div role="cell" className="flex min-w-0 items-center gap-1 text-xs text-(--studio-muted-fg)">
+        <GroupIcon />
+        <span className="truncate">{t.subset}</span>
+        {(t.context ?? t.part) && (
+          <>
+            <GroupIcon nested className="ml-1 opacity-70" />
+            <span className="truncate opacity-70">{t.context ?? t.part}</span>
+          </>
+        )}
       </div>
-      <div role="cell" className="truncate font-mono text-[11px] text-(--studio-muted-fg)">{t.type}</div>
+      <div role="cell" className="flex min-w-0 items-center gap-1.5 font-mono text-[11px] text-(--studio-muted-fg)">
+        <TokenTypeIcon type={t.type} />
+        <span className="truncate">{t.type}</span>
+      </div>
       {(['light', 'dark'] as const).map((mode) => (
         <div key={mode} role="cell" className="min-w-0">
           <TokenField

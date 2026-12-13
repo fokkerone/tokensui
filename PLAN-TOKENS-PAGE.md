@@ -28,3 +28,36 @@ Stand: 13.12.2026. Wunsch des Nutzers, umgesetzt nach Phase 5.
 - [x] Schritte 1–6 umgesetzt (`app/(studio)/tokens/token-list.tsx`). Geprüft im Browser: Filter, Sortierung, Bearbeiten im Default-Theme legt „My theme“ an, der Themeroller zeigt danach dasselbe Theme, Farb-Editor öffnet in der Zelle.
 - Hinweis: Ein Wert nur für Light gilt laut Theme-CSS auch in Dark und erscheint deshalb in beiden Spalten als geändert.
 - `GET /api/tokens/download` (Build-`tokens.css`) bleibt bestehen, wird aber von der Seite nicht mehr verlinkt.
+
+## Korrektur (13.12.2026, Rückmeldung des Nutzers)
+
+Zwei Punkte aus Schritt 6 waren **nicht** vom Nutzer gewünscht. Gewünscht war nur: Graph/Diagramm entfernen.
+
+1. **Bearbeiten in der Sidebar fehlt.** Commit `4fe1f4c2` hat Edit-Sheet (`token-edit-sheet.tsx`), Detail-Panel (`token-detail-panel.tsx`) und Set-Sidebar (`token-sets-sidebar.tsx`) entfernt und durch Inline-Bearbeitung in den Zellen ersetzt. Niemand hat gesagt, dass das Bearbeiten nicht mehr in der Sidebar erfolgen soll.
+   - [ ] Offen: Bearbeiten wieder in einer Sidebar (Klick auf eine Zeile öffnet sie), geschrieben wie bisher über `setEffective` ins aktive Theme. Ob die Inline-Bearbeitung zusätzlich bleibt, entscheidet der Nutzer.
+2. **Icons für die Token-Typen fehlen.** Entfernt wurden `TypeBadge` und `TypePreview` aus `tokens-table.tsx` (die Spalte „Type“ zeigte danach nur noch Text).
+   - [x] Wieder eingeführt, diesmal nach der DTCG-Spezifikation ([Design Tokens Format Module 2025.10](https://www.designtokens.org/TR/2025.10/format/)): `app/(studio)/tokens/type-icon.tsx`.
+
+### Typ-Icons nach DTCG 2025.10
+
+| Art | `$type` | Icon (lucide) |
+|---|---|---|
+| primitiv (§8) | `color` | Palette |
+| | `dimension` | Ruler |
+| | `fontFamily` | Type |
+| | `fontWeight` | Bold |
+| | `duration` | Timer |
+| | `cubicBezier` | Spline |
+| | `number` | Hash |
+| zusammengesetzt (§9) | `strokeStyle` | SquareDashed |
+| | `border` | Square |
+| | `transition` | ArrowRightLeft |
+| | `shadow` | Layers |
+| | `gradient` | Blend |
+| | `typography` | CaseSensitive |
+| nicht in der Spec (Repo) | `string` | Quote |
+| | `other` / unbekannt | Braces |
+| Gruppe (§6, Objekt ohne `$value`) | – | Folder |
+| Untergruppe (verschachtelte Gruppe; hier `part`/`context`) | – | FolderTree |
+
+Primitive Typen sind blau, zusammengesetzte violett, eigene grau eingefärbt. Jedes Icon hat einen zugänglichen Namen, z. B. „Shadow (composite)“.
