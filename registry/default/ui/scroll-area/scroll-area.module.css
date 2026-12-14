@@ -12,7 +12,7 @@
   }
 
   .scrollbar {
-    padding: var(--c-scroll-area-padding);
+    padding: var(--c-scroll-area-p);
   }
 
   .scrollbarOrientationVertical {

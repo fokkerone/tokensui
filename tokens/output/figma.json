@@ -2852,7 +2852,7 @@
       "$type": "color",
       "$value": "var(--color-info-foreground,var(--color-violet-600))"
     },
-    "aspect-ratio-default": {
+    "aspect-ratio-ratio": {
       "$type": "number",
       "$value": "16 / 9",
       "$description": "Fallback aspect ratio when the --ratio custom property is not set"
@@ -3089,19 +3089,6 @@
       "$value": "calc(var(--spacing) * 18)",
       "$description": "4.5rem  — 72px"
     },
-    "avatar-radius-circle": {
-      "$type": "dimension",
-      "$value": "9999px",
-      "$description": "Pill/circle shape"
-    },
-    "avatar-radius-square": {
-      "$type": "dimension",
-      "$value": "0px"
-    },
-    "avatar-radius-rounded": {
-      "$type": "dimension",
-      "$value": "var(--radius-md)"
-    },
     "avatar-text-xs": {
       "$type": "dimension",
       "$value": "var(--text-xs)",
@@ -3210,6 +3197,19 @@
       "$type": "color",
       "$value": "var(--yellow-500)"
     },
+    "avatar-circle-radius": {
+      "$type": "dimension",
+      "$value": "9999px",
+      "$description": "Pill/circle shape"
+    },
+    "avatar-square-radius": {
+      "$type": "dimension",
+      "$value": "0px"
+    },
+    "avatar-rounded-radius": {
+      "$type": "dimension",
+      "$value": "var(--radius-md)"
+    },
     "badge-height-sm": {
       "$type": "dimension",
       "$value": "calc(var(--spacing) * 4.5)",
@@ -3268,20 +3268,6 @@
       "$value": "calc(var(--spacing) * 3.5)",
       "$description": "0.875rem — 14px — für 24px Badge"
     },
-    "badge-icon-sm": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 3)",
-      "$description": "0.75rem — 12px"
-    },
-    "badge-icon-md": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 3)"
-    },
-    "badge-icon-lg": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 3.5)",
-      "$description": "0.875rem — 14px"
-    },
     "badge-min-width-sm": {
       "$type": "dimension",
       "$value": "calc(var(--spacing) * 5)",
@@ -3313,7 +3299,7 @@
       "$type": "color",
       "$value": "var(--color-primary-foreground)"
     },
-    "badge-primary-tint": {
+    "badge-primary-light-fg": {
       "$type": "color",
       "$value": "var(--color-primary)"
     },
@@ -3325,7 +3311,7 @@
       "$type": "color",
       "$value": "var(--color-secondary-foreground)"
     },
-    "badge-secondary-tint": {
+    "badge-secondary-light-fg": {
       "$type": "color",
       "$value": "var(--color-secondary)"
     },
@@ -3337,7 +3323,7 @@
       "$type": "color",
       "$value": "var(--color-success-foreground)"
     },
-    "badge-success-tint": {
+    "badge-success-light-fg": {
       "$type": "color",
       "$value": "var(--color-success-foreground-inverse)"
     },
@@ -3349,7 +3335,7 @@
       "$type": "color",
       "$value": "var(--color-warning-foreground)"
     },
-    "badge-warning-tint": {
+    "badge-warning-light-fg": {
       "$type": "color",
       "$value": "var(--color-amber-700)",
       "$extensions": {
@@ -3366,7 +3352,7 @@
       "$type": "color",
       "$value": "var(--color-info-foreground)"
     },
-    "badge-info-tint": {
+    "badge-info-light-fg": {
       "$type": "color",
       "$value": "var(--color-blue-800)",
       "$extensions": {
@@ -3383,7 +3369,7 @@
       "$type": "color",
       "$value": "var(--color-destructive-foreground)"
     },
-    "badge-destructive-tint": {
+    "badge-destructive-light-fg": {
       "$type": "color",
       "$value": "var(--color-red-700)",
       "$extensions": {
@@ -3426,6 +3412,20 @@
       "$type": "color",
       "$value": "var(--destructive-foreground)",
       "$description": "Remove button, destructive variant"
+    },
+    "badge-icon-size-sm": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 3)",
+      "$description": "0.75rem — 12px"
+    },
+    "badge-icon-size-md": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 3)"
+    },
+    "badge-icon-size-lg": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 3.5)",
+      "$description": "0.875rem — 14px"
     },
     "breadcrumb-text": {
       "$type": "dimension",
@@ -3790,27 +3790,6 @@
       "$type": "fontWeight",
       "$value": "var(--button-font-weight, 500)"
     },
-    "button-letter-spacing-xs": {
-      "$type": "dimension",
-      "$value": "var(--button-letter-spacing, normal)",
-      "$description": "--button-letter-spacing sets all sizes"
-    },
-    "button-letter-spacing-sm": {
-      "$type": "dimension",
-      "$value": "var(--button-letter-spacing, normal)"
-    },
-    "button-letter-spacing-md": {
-      "$type": "dimension",
-      "$value": "var(--button-letter-spacing, normal)"
-    },
-    "button-letter-spacing-lg": {
-      "$type": "dimension",
-      "$value": "var(--button-letter-spacing, normal)"
-    },
-    "button-letter-spacing-xl": {
-      "$type": "dimension",
-      "$value": "var(--button-letter-spacing, normal)"
-    },
     "button-min-width-xs": {
       "$type": "dimension",
       "$value": "var(--button-min-width, 0px)",
@@ -3852,56 +3831,6 @@
     "button-line-height-xl": {
       "$type": "dimension",
       "$value": "var(--button-line-height, 1)"
-    },
-    "button-px-icon-xs": {
-      "$type": "dimension",
-      "$value": "calc(calc(var(--spacing) * 2) - var(--c-button-border-width-xs))",
-      "$description": "Padding on the side that holds an icon"
-    },
-    "button-px-icon-sm": {
-      "$type": "dimension",
-      "$value": "calc(calc(var(--spacing) * 2) - var(--c-button-border-width-sm))",
-      "$description": "Padding on the side that holds an icon"
-    },
-    "button-px-icon-md": {
-      "$type": "dimension",
-      "$value": "calc(calc(var(--spacing) * 2.5) - var(--c-button-border-width-md))",
-      "$description": "Padding on the side that holds an icon"
-    },
-    "button-px-icon-lg": {
-      "$type": "dimension",
-      "$value": "calc(calc(var(--spacing) * 3) - var(--c-button-border-width-lg))",
-      "$description": "Padding on the side that holds an icon"
-    },
-    "button-px-icon-xl": {
-      "$type": "dimension",
-      "$value": "calc(calc(var(--spacing) * 4) - var(--c-button-border-width-xl))",
-      "$description": "Padding on the side that holds an icon"
-    },
-    "button-icon-only-xs": {
-      "$type": "dimension",
-      "$value": "var(--c-button-height-xs)",
-      "$description": "Square size of icon-only buttons"
-    },
-    "button-icon-only-sm": {
-      "$type": "dimension",
-      "$value": "var(--c-button-height-sm)",
-      "$description": "Square size of icon-only buttons"
-    },
-    "button-icon-only-md": {
-      "$type": "dimension",
-      "$value": "var(--c-button-height-md)",
-      "$description": "Square size of icon-only buttons"
-    },
-    "button-icon-only-lg": {
-      "$type": "dimension",
-      "$value": "var(--c-button-height-lg)",
-      "$description": "Square size of icon-only buttons"
-    },
-    "button-icon-only-xl": {
-      "$type": "dimension",
-      "$value": "var(--c-button-height-xl)",
-      "$description": "Square size of icon-only buttons"
     },
     "button-link-fg": {
       "$type": "color",
@@ -3988,6 +3917,77 @@
       "$type": "number",
       "$value": 0.5,
       "$description": "Opacity of a disabled button"
+    },
+    "button-tracking-xs": {
+      "$type": "dimension",
+      "$value": "var(--button-tracking, normal)",
+      "$description": "--button-tracking sets all sizes"
+    },
+    "button-tracking-sm": {
+      "$type": "dimension",
+      "$value": "var(--button-tracking, normal)"
+    },
+    "button-tracking-md": {
+      "$type": "dimension",
+      "$value": "var(--button-tracking, normal)"
+    },
+    "button-tracking-lg": {
+      "$type": "dimension",
+      "$value": "var(--button-tracking, normal)"
+    },
+    "button-tracking-xl": {
+      "$type": "dimension",
+      "$value": "var(--button-tracking, normal)"
+    },
+    "button-icon-px-xs": {
+      "$type": "dimension",
+      "$value": "calc(calc(var(--spacing) * 2) - var(--c-button-border-width-xs))",
+      "$description": "Padding on the side that holds an icon"
+    },
+    "button-icon-px-sm": {
+      "$type": "dimension",
+      "$value": "calc(calc(var(--spacing) * 2) - var(--c-button-border-width-sm))",
+      "$description": "Padding on the side that holds an icon"
+    },
+    "button-icon-px-md": {
+      "$type": "dimension",
+      "$value": "calc(calc(var(--spacing) * 2.5) - var(--c-button-border-width-md))",
+      "$description": "Padding on the side that holds an icon"
+    },
+    "button-icon-px-lg": {
+      "$type": "dimension",
+      "$value": "calc(calc(var(--spacing) * 3) - var(--c-button-border-width-lg))",
+      "$description": "Padding on the side that holds an icon"
+    },
+    "button-icon-px-xl": {
+      "$type": "dimension",
+      "$value": "calc(calc(var(--spacing) * 4) - var(--c-button-border-width-xl))",
+      "$description": "Padding on the side that holds an icon"
+    },
+    "button-icon-only-size-xs": {
+      "$type": "dimension",
+      "$value": "var(--c-button-height-xs)",
+      "$description": "Square size of icon-only buttons"
+    },
+    "button-icon-only-size-sm": {
+      "$type": "dimension",
+      "$value": "var(--c-button-height-sm)",
+      "$description": "Square size of icon-only buttons"
+    },
+    "button-icon-only-size-md": {
+      "$type": "dimension",
+      "$value": "var(--c-button-height-md)",
+      "$description": "Square size of icon-only buttons"
+    },
+    "button-icon-only-size-lg": {
+      "$type": "dimension",
+      "$value": "var(--c-button-height-lg)",
+      "$description": "Square size of icon-only buttons"
+    },
+    "button-icon-only-size-xl": {
+      "$type": "dimension",
+      "$value": "var(--c-button-height-xl)",
+      "$description": "Square size of icon-only buttons"
     },
     "carousel-gap": {
       "$type": "dimension",
@@ -4574,11 +4574,6 @@
       "$value": "var(--components-radius-md)",
       "$description": "rounded-lg — Base UI ring popup"
     },
-    "hover-card-padding": {
-      "$type": "dimension",
-      "$value": "0.625rem",
-      "$description": "10px — p-2.5, Base UI ring popup"
-    },
     "hover-card-bg": {
       "$type": "color",
       "$value": "var(--popover)",
@@ -4588,7 +4583,16 @@
         }
       }
     },
-    "hover-card-text-color": {
+    "hover-card-popup-ring": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--foreground) 10%, transparent)"
+    },
+    "hover-card-p": {
+      "$type": "dimension",
+      "$value": "0.625rem",
+      "$description": "10px — p-2.5, Base UI ring popup"
+    },
+    "hover-card-fg": {
       "$type": "color",
       "$value": "var(--popover-foreground)",
       "$extensions": {
@@ -4596,10 +4600,6 @@
           "dark": "var(--popover-foreground)"
         }
       }
-    },
-    "hover-card-popup-ring": {
-      "$type": "color",
-      "$value": "color-mix(in oklab, var(--foreground) 10%, transparent)"
     },
     "input-group-height": {
       "$type": "dimension",
@@ -4804,11 +4804,6 @@
       "$value": "8rem",
       "$description": "Minimum popup width"
     },
-    "menu-content-padding": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 2)",
-      "$description": "Popup inner padding"
-    },
     "menu-content-bg": {
       "$type": "color",
       "$value": "var(--popover)",
@@ -4998,6 +4993,11 @@
       "$type": "number",
       "$value": 0.6,
       "$description": "Shortcut opacity"
+    },
+    "menu-content-p": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 2)",
+      "$description": "Popup inner padding"
     },
     "menubar-height": {
       "$type": "dimension",
@@ -5221,10 +5221,6 @@
       "$type": "dimension",
       "$value": "var(--components-radius-xs)"
     },
-    "navigation-menu-link-padding": {
-      "$type": "dimension",
-      "$value": "0.5rem"
-    },
     "navigation-menu-arrow-svg-path-bg": {
       "$type": "color",
       "$value": "var(--popover)"
@@ -5313,6 +5309,10 @@
     "navigation-menu-link-base-bg-selected": {
       "$type": "color",
       "$value": "color-mix(in oklab, var(--accent) 50%, transparent)"
+    },
+    "navigation-menu-link-p": {
+      "$type": "dimension",
+      "$value": "0.5rem"
     },
     "number-field-height-sm": {
       "$type": "dimension",
@@ -5493,16 +5493,6 @@
       "$value": "var(--border)",
       "$description": "Outline path of the arrow"
     },
-    "progress-color-main": {
-      "$type": "color",
-      "$value": "var(--primary)",
-      "$description": "Primary color for the progress bar"
-    },
-    "progress-color-secondary": {
-      "$type": "color",
-      "$value": "var(--secondary)",
-      "$description": "Muted background color for the progress track"
-    },
     "progress-height-sm": {
       "$type": "dimension",
       "$value": "1px",
@@ -5550,6 +5540,16 @@
     "progress-indicator-bg": {
       "$type": "color",
       "$value": "var(--progress-color)"
+    },
+    "progress-main-bg": {
+      "$type": "color",
+      "$value": "var(--primary)",
+      "$description": "Primary color for the progress bar"
+    },
+    "progress-track-bg": {
+      "$type": "color",
+      "$value": "var(--secondary)",
+      "$description": "Muted background color for the progress track"
     },
     "radio-size-sm": {
       "$type": "dimension",
@@ -5656,11 +5656,6 @@
       "$value": "1px",
       "$description": "Separator line thickness (w-px / h-px)"
     },
-    "resizeable-hit-area": {
-      "$type": "dimension",
-      "$value": "var(--components-gap-xs)",
-      "$description": "0.25rem — invisible pointer hit region around the separator (after:w-1 / after:h-1)"
-    },
     "resizeable-handle-length": {
       "$type": "dimension",
       "$value": "var(--components-height-xs)",
@@ -5692,15 +5687,15 @@
       "$type": "color",
       "$value": "var(--border)"
     },
+    "resizeable-hit-area-thickness": {
+      "$type": "dimension",
+      "$value": "var(--components-gap-xs)",
+      "$description": "0.25rem — invisible pointer hit region around the separator (after:w-1 / after:h-1)"
+    },
     "scroll-area-size": {
       "$type": "dimension",
       "$value": "var(--components-gap-md)",
       "$description": "0.5rem — scrollbar track thickness (w-2 / h-2)"
-    },
-    "scroll-area-padding": {
-      "$type": "dimension",
-      "$value": "1px",
-      "$description": "Inner padding between scrollbar track and thumb (p-px)"
     },
     "scroll-area-thumb-radius": {
       "$type": "dimension",
@@ -5722,6 +5717,11 @@
     "scroll-area-thumb-bg": {
       "$type": "color",
       "$value": "var(--border)"
+    },
+    "scroll-area-p": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$description": "Inner padding between scrollbar track and thumb (p-px)"
     },
     "select-height-sm": {
       "$type": "dimension",
@@ -5973,11 +5973,6 @@
       "$value": "calc(var(--spacing) * 4)",
       "$description": "1rem — thumb diameter"
     },
-    "slider-thumb-border": {
-      "$type": "dimension",
-      "$value": "1px",
-      "$description": "Thumb border width"
-    },
     "slider-indicator-bg": {
       "$type": "color",
       "$value": "var(--primary)"
@@ -5986,10 +5981,6 @@
       "$type": "color",
       "$value": "var(--accent)"
     },
-    "slider-thumb-border-color": {
-      "$type": "color",
-      "$value": "var(--primary)"
-    },
     "slider-thumb-bg": {
       "$type": "color",
       "$value": "var(--background)"
@@ -5997,6 +5988,15 @@
     "slider-thumb-ring": {
       "$type": "color",
       "$value": "color-mix(in oklab, var(--ring) 20%, transparent)"
+    },
+    "slider-thumb-border-width": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$description": "Thumb border width"
+    },
+    "slider-thumb-border": {
+      "$type": "color",
+      "$value": "var(--primary)"
     },
     "spinner-size-xs": {
       "$type": "dimension",
@@ -6139,23 +6139,6 @@
       "$type": "dimension",
       "$value": "0.75rem"
     },
-    "tabs-py-default-xs": {
-      "$type": "dimension",
-      "$value": "0.25rem",
-      "$description": "Trigger vertical padding (default variant)"
-    },
-    "tabs-py-default-sm": {
-      "$type": "dimension",
-      "$value": "0.375rem"
-    },
-    "tabs-py-default-md": {
-      "$type": "dimension",
-      "$value": "0.375rem"
-    },
-    "tabs-py-default-lg": {
-      "$type": "dimension",
-      "$value": "0.625rem"
-    },
     "tabs-gap-xs": {
       "$type": "dimension",
       "$value": "var(--components-gap-xs)",
@@ -6223,11 +6206,6 @@
     "tabs-list-p-lg": {
       "$type": "dimension",
       "$value": "0.5rem"
-    },
-    "tabs-list-p-default-md": {
-      "$type": "dimension",
-      "$value": "0.125rem",
-      "$description": "List padding for default variant at md"
     },
     "tabs-list-gap-xs": {
       "$type": "dimension",
@@ -6387,6 +6365,28 @@
       "$type": "color",
       "$value": "var(--primary)"
     },
+    "tabs-default-py-xs": {
+      "$type": "dimension",
+      "$value": "0.25rem",
+      "$description": "Trigger vertical padding (default variant)"
+    },
+    "tabs-default-py-sm": {
+      "$type": "dimension",
+      "$value": "0.375rem"
+    },
+    "tabs-default-py-md": {
+      "$type": "dimension",
+      "$value": "0.375rem"
+    },
+    "tabs-default-py-lg": {
+      "$type": "dimension",
+      "$value": "0.625rem"
+    },
+    "tabs-list-default-p-md": {
+      "$type": "dimension",
+      "$value": "0.125rem",
+      "$description": "List padding for default variant at md"
+    },
     "textarea-px-sm": {
       "$type": "dimension",
       "$value": "calc(var(--spacing) * 2.5)",
@@ -6488,11 +6488,6 @@
         }
       }
     },
-    "toast-padding": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 4)",
-      "$description": "Inner padding"
-    },
     "toast-gap": {
       "$type": "dimension",
       "$value": "calc(var(--spacing) * 2.5)",
@@ -6507,16 +6502,6 @@
       "$type": "dimension",
       "$value": "24rem",
       "$description": "Toast width from sm breakpoint (sm:w-sm)"
-    },
-    "toast-text-title": {
-      "$type": "dimension",
-      "$value": "var(--components-text-md)",
-      "$description": "Title font size"
-    },
-    "toast-text-desc": {
-      "$type": "dimension",
-      "$value": "var(--components-text-sm)",
-      "$description": "Description font size"
     },
     "toast-close-size": {
       "$type": "dimension",
@@ -6578,6 +6563,21 @@
     "toast-type-type-warning-fg": {
       "$type": "color",
       "$value": "var(--color-warning-foreground,var(--color-white))"
+    },
+    "toast-p": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 4)",
+      "$description": "Inner padding"
+    },
+    "toast-title-text": {
+      "$type": "dimension",
+      "$value": "var(--components-text-md)",
+      "$description": "Title font size"
+    },
+    "toast-description-text": {
+      "$type": "dimension",
+      "$value": "var(--components-text-sm)",
+      "$description": "Description font size"
     },
     "toggle-group-gap": {
       "$type": "dimension",
@@ -6786,16 +6786,6 @@
       },
       "$description": "Default variant background and arrow fill (zinc-950)"
     },
-    "tooltip-text-color": {
-      "$type": "color",
-      "$value": "#fff",
-      "$extensions": {
-        "mode": {
-          "dark": "#000"
-        }
-      },
-      "$description": "Default variant text color"
-    },
     "tooltip-light-border": {
       "$type": "color",
       "$value": "var(--border)"
@@ -6815,6 +6805,16 @@
     "tooltip-arrow-stroke-light-border": {
       "$type": "color",
       "$value": "var(--border)"
+    },
+    "tooltip-fg": {
+      "$type": "color",
+      "$value": "#fff",
+      "$extensions": {
+        "mode": {
+          "dark": "#000"
+        }
+      },
+      "$description": "Default variant text color"
     },
     "tree-indent": {
       "$type": "dimension",

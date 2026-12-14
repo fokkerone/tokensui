@@ -1,22 +1,5 @@
 {
   "sidebar": {
-    "width": {
-      "collapsed": {
-        "$type": "dimension",
-        "$value": "3rem",
-        "$description": "48px — icon-only"
-      },
-      "default": {
-        "$type": "dimension",
-        "$value": "16rem",
-        "$description": "256px — desktop default"
-      },
-      "mobile": {
-        "$type": "dimension",
-        "$value": "18rem",
-        "$description": "288px — mobile sheet"
-      }
-    },
     "px": {
       "$type": "dimension",
       "$value": "calc(var(--spacing) * 2)",
@@ -264,6 +247,21 @@
     "menu-sub-button-fg-selected": {
       "$type": "color",
       "$value": "var(--sidebar-accent-foreground)"
+    },
+    "collapsed-width": {
+      "$type": "dimension",
+      "$value": "3rem",
+      "$description": "48px — icon-only"
+    },
+    "default-width": {
+      "$type": "dimension",
+      "$value": "16rem",
+      "$description": "256px — desktop default"
+    },
+    "mobile-width": {
+      "$type": "dimension",
+      "$value": "18rem",
+      "$description": "288px — mobile sheet"
     }
   }
 }

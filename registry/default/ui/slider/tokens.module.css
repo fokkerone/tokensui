@@ -10,11 +10,11 @@
     --c-slider-track-height: var(--slider-track-height, calc(var(--spacing) * 1.5));
     --c-slider-track-width: var(--slider-track-width, calc(var(--spacing) * 1.5));
     --c-slider-thumb-size: var(--slider-thumb-size, calc(var(--spacing) * 4));
-    --c-slider-thumb-border: var(--slider-thumb-border, 1px);
     --c-slider-indicator-bg: var(--slider-indicator-bg, var(--primary));
     --c-slider-track-bg: var(--slider-track-bg, var(--accent));
-    --c-slider-thumb-border-color: var(--slider-thumb-border-color, var(--primary));
     --c-slider-thumb-bg: var(--slider-thumb-bg, var(--background));
     --c-slider-thumb-ring: var(--slider-thumb-ring, color-mix(in oklab, var(--ring) 20%, transparent));
+    --c-slider-thumb-border-width: var(--slider-thumb-border-width, 1px);
+    --c-slider-thumb-border: var(--slider-thumb-border, var(--primary));
   }
 }

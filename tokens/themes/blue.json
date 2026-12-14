@@ -246,7 +246,7 @@
         "$type": "fontWeight",
         "$value": "600"
       },
-      "letter-spacing": {
+      "tracking": {
         "$type": "dimension",
         "$value": "0.04em"
       },

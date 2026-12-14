@@ -5,11 +5,6 @@
       "$value": "1px",
       "$description": "Separator line thickness (w-px / h-px)"
     },
-    "hit-area": {
-      "$type": "dimension",
-      "$value": "var(--components-gap-xs)",
-      "$description": "0.25rem — invisible pointer hit region around the separator (after:w-1 / after:h-1)"
-    },
     "handle-length": {
       "$type": "dimension",
       "$value": "var(--components-height-xs)",
@@ -40,6 +35,11 @@
     "grip-bg": {
       "$type": "color",
       "$value": "var(--border)"
+    },
+    "hit-area-thickness": {
+      "$type": "dimension",
+      "$value": "var(--components-gap-xs)",
+      "$description": "0.25rem — invisible pointer hit region around the separator (after:w-1 / after:h-1)"
     }
   }
 }

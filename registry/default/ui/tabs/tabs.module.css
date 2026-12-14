@@ -45,7 +45,7 @@
 
   .listCompound3 {
     border-radius: var(--c-tabs-list-radius-md);
-    padding: var(--c-tabs-list-p-default-md);
+    padding: var(--c-tabs-list-default-p-md);
   }
 
   .listCompound4 {
@@ -201,22 +201,22 @@
 
   .triggerCompound {
     border-radius: var(--c-tabs-radius-md);
-    padding-block: var(--c-tabs-py-default-lg);
+    padding-block: var(--c-tabs-default-py-lg);
   }
 
   .triggerCompound2 {
     border-radius: var(--c-tabs-radius-md);
-    padding-block: var(--c-tabs-py-default-md);
+    padding-block: var(--c-tabs-default-py-md);
   }
 
   .triggerCompound3 {
     border-radius: var(--c-tabs-radius-sm);
-    padding-block: var(--c-tabs-py-default-sm);
+    padding-block: var(--c-tabs-default-py-sm);
   }
 
   .triggerCompound4 {
     border-radius: var(--c-tabs-radius-sm);
-    padding-block: var(--c-tabs-py-default-xs);
+    padding-block: var(--c-tabs-default-py-xs);
   }
 
   .triggerCompound5, .triggerCompound6 {

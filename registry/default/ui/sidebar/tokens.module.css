@@ -7,9 +7,6 @@
 
 @layer component-tokens {
   .root {
-    --c-sidebar-width-collapsed: var(--sidebar-width-collapsed, 3rem);
-    --c-sidebar-width-default: var(--sidebar-width-default, 16rem);
-    --c-sidebar-width-mobile: var(--sidebar-width-mobile, 18rem);
     --c-sidebar-px: var(--sidebar-px, calc(var(--spacing) * 2));
     --c-sidebar-py: var(--sidebar-py, calc(var(--spacing) * 2));
     --c-sidebar-gap: var(--sidebar-gap, calc(var(--spacing) * 2));
@@ -70,5 +67,8 @@
     --c-sidebar-menu-sub-button-icon-fg: var(--sidebar-menu-sub-button-icon-fg, var(--sidebar-accent-foreground));
     --c-sidebar-menu-sub-button-bg-selected: var(--sidebar-menu-sub-button-bg-selected, var(--sidebar-accent));
     --c-sidebar-menu-sub-button-fg-selected: var(--sidebar-menu-sub-button-fg-selected, var(--sidebar-accent-foreground));
+    --c-sidebar-collapsed-width: var(--sidebar-collapsed-width, 3rem);
+    --c-sidebar-default-width: var(--sidebar-default-width, 16rem);
+    --c-sidebar-mobile-width: var(--sidebar-mobile-width, 18rem);
   }
 }

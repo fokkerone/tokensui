@@ -52,7 +52,7 @@
   }
 
   .wrapper {
-    padding: var(--c-toast-padding);
+    padding: var(--c-toast-p);
   }
 
   .listDiv {
@@ -60,11 +60,11 @@
   }
 
   .title {
-    font-size: var(--c-toast-text-title);
+    font-size: var(--c-toast-title-text);
   }
 
   .description {
-    font-size: var(--c-toast-text-desc);
+    font-size: var(--c-toast-description-text);
   }
 
   .action svg {

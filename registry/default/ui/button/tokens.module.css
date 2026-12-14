@@ -76,11 +76,6 @@
     --c-button-font-weight-md: var(--button-font-weight-md, var(--button-font-weight, 500));
     --c-button-font-weight-lg: var(--button-font-weight-lg, var(--button-font-weight, 500));
     --c-button-font-weight-xl: var(--button-font-weight-xl, var(--button-font-weight, 500));
-    --c-button-letter-spacing-xs: var(--button-letter-spacing-xs, var(--button-letter-spacing, normal));
-    --c-button-letter-spacing-sm: var(--button-letter-spacing-sm, var(--button-letter-spacing, normal));
-    --c-button-letter-spacing-md: var(--button-letter-spacing-md, var(--button-letter-spacing, normal));
-    --c-button-letter-spacing-lg: var(--button-letter-spacing-lg, var(--button-letter-spacing, normal));
-    --c-button-letter-spacing-xl: var(--button-letter-spacing-xl, var(--button-letter-spacing, normal));
     --c-button-min-width-xs: var(--button-min-width-xs, var(--button-min-width, 0px));
     --c-button-min-width-sm: var(--button-min-width-sm, var(--button-min-width, 0px));
     --c-button-min-width-md: var(--button-min-width-md, var(--button-min-width, 0px));
@@ -91,16 +86,6 @@
     --c-button-line-height-md: var(--button-line-height-md, var(--button-line-height, 1));
     --c-button-line-height-lg: var(--button-line-height-lg, var(--button-line-height, 1));
     --c-button-line-height-xl: var(--button-line-height-xl, var(--button-line-height, 1));
-    --c-button-px-icon-xs: var(--button-px-icon-xs, calc(calc(var(--spacing) * 2) - var(--c-button-border-width-xs)));
-    --c-button-px-icon-sm: var(--button-px-icon-sm, calc(calc(var(--spacing) * 2) - var(--c-button-border-width-sm)));
-    --c-button-px-icon-md: var(--button-px-icon-md, calc(calc(var(--spacing) * 2.5) - var(--c-button-border-width-md)));
-    --c-button-px-icon-lg: var(--button-px-icon-lg, calc(calc(var(--spacing) * 3) - var(--c-button-border-width-lg)));
-    --c-button-px-icon-xl: var(--button-px-icon-xl, calc(calc(var(--spacing) * 4) - var(--c-button-border-width-xl)));
-    --c-button-icon-only-xs: var(--button-icon-only-xs, var(--c-button-height-xs));
-    --c-button-icon-only-sm: var(--button-icon-only-sm, var(--c-button-height-sm));
-    --c-button-icon-only-md: var(--button-icon-only-md, var(--c-button-height-md));
-    --c-button-icon-only-lg: var(--button-icon-only-lg, var(--c-button-height-lg));
-    --c-button-icon-only-xl: var(--button-icon-only-xl, var(--c-button-height-xl));
     --c-button-link-fg: var(--button-link-fg, var(--primary));
     --c-button-icon-bg: var(--button-icon-bg, transparent);
     --c-button-icon-fg: var(--button-icon-fg, inherit);
@@ -119,6 +104,21 @@
     --c-button-border-invalid: var(--button-border-invalid, var(--destructive));
     --c-button-ring-invalid: var(--button-ring-invalid, color-mix(in oklab, var(--destructive) 20%, transparent));
     --c-button-opacity-disabled: var(--button-opacity-disabled, 0.5);
+    --c-button-tracking-xs: var(--button-tracking-xs, var(--button-tracking, normal));
+    --c-button-tracking-sm: var(--button-tracking-sm, var(--button-tracking, normal));
+    --c-button-tracking-md: var(--button-tracking-md, var(--button-tracking, normal));
+    --c-button-tracking-lg: var(--button-tracking-lg, var(--button-tracking, normal));
+    --c-button-tracking-xl: var(--button-tracking-xl, var(--button-tracking, normal));
+    --c-button-icon-px-xs: var(--button-icon-px-xs, calc(calc(var(--spacing) * 2) - var(--c-button-border-width-xs)));
+    --c-button-icon-px-sm: var(--button-icon-px-sm, calc(calc(var(--spacing) * 2) - var(--c-button-border-width-sm)));
+    --c-button-icon-px-md: var(--button-icon-px-md, calc(calc(var(--spacing) * 2.5) - var(--c-button-border-width-md)));
+    --c-button-icon-px-lg: var(--button-icon-px-lg, calc(calc(var(--spacing) * 3) - var(--c-button-border-width-lg)));
+    --c-button-icon-px-xl: var(--button-icon-px-xl, calc(calc(var(--spacing) * 4) - var(--c-button-border-width-xl)));
+    --c-button-icon-only-size-xs: var(--button-icon-only-size-xs, var(--c-button-height-xs));
+    --c-button-icon-only-size-sm: var(--button-icon-only-size-sm, var(--c-button-height-sm));
+    --c-button-icon-only-size-md: var(--button-icon-only-size-md, var(--c-button-height-md));
+    --c-button-icon-only-size-lg: var(--button-icon-only-size-lg, var(--c-button-height-lg));
+    --c-button-icon-only-size-xl: var(--button-icon-only-size-xl, var(--c-button-height-xl));
   }
 
   :global(.dark) .root {

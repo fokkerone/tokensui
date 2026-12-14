@@ -18,7 +18,7 @@
     inset-block: calc(var(--spacing) * 0);
     content: var(--tw-content);
     content: var(--tw-content);
-    width: var(--c-resizeable-hit-area);
+    width: var(--c-resizeable-hit-area-thickness);
     content: var(--tw-content);
     --tw-translate-x: calc(calc(1 / 2 * 100%) * -1);
     translate: var(--tw-translate-x) var(--tw-translate-y);
@@ -40,7 +40,7 @@
     content: var(--tw-content);
     left: calc(var(--spacing) * 0);
     content: var(--tw-content);
-    height: var(--c-resizeable-hit-area);
+    height: var(--c-resizeable-hit-area-thickness);
   }
 
   .grip {

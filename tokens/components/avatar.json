@@ -34,21 +34,6 @@
         "$description": "4.5rem  — 72px"
       }
     },
-    "radius": {
-      "circle": {
-        "$type": "dimension",
-        "$value": "9999px",
-        "$description": "Pill/circle shape"
-      },
-      "square": {
-        "$type": "dimension",
-        "$value": "0px"
-      },
-      "rounded": {
-        "$type": "dimension",
-        "$value": "var(--radius-md)"
-      }
-    },
     "text": {
       "xs": {
         "$type": "dimension",
@@ -162,6 +147,19 @@
     "status-away-bg": {
       "$type": "color",
       "$value": "var(--yellow-500)"
+    },
+    "circle-radius": {
+      "$type": "dimension",
+      "$value": "9999px",
+      "$description": "Pill/circle shape"
+    },
+    "square-radius": {
+      "$type": "dimension",
+      "$value": "0px"
+    },
+    "rounded-radius": {
+      "$type": "dimension",
+      "$value": "var(--radius-md)"
     }
   }
 }

@@ -58,9 +58,9 @@ import local from "./sidebar.module.css";
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state";
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
-const SIDEBAR_WIDTH = "var(--c-sidebar-width-default)";
-const SIDEBAR_WIDTH_MOBILE = "var(--c-sidebar-width-mobile)";
-const SIDEBAR_WIDTH_ICON = "var(--c-sidebar-width-collapsed)";
+const SIDEBAR_WIDTH = "var(--c-sidebar-default-width)";
+const SIDEBAR_WIDTH_MOBILE = "var(--c-sidebar-mobile-width)";
+const SIDEBAR_WIDTH_ICON = "var(--c-sidebar-collapsed-width)";
 const SIDEBAR_KEYBOARD_SHORTCUT = "b";
 
 type SidebarContextProps = {

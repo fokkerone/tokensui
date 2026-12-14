@@ -19,7 +19,7 @@
  *   error    a $contexts token sets a --<child>-<token> the child does not define
  *   error    the element rendering a part slot does not carry styles.root
  *            (directly or via a cva whose base contains ${styles.root})
- *   info     token names outside the grammar  --{comp}[-{part}][-{variant}]-{property}[-{state}][-{size}]
+ *   error    token names outside the grammar  --{comp}[-{part}][-{variant}]-{property}[-{state}][-{size}]
  *   error    fixed colour classes (bg-primary, text-muted-foreground, …) and token classes
  *            (bg-(--c-x)) in a tokenised component: rule 2.4, colours are tokens, tokens live in the module
  *            in components that have a token JSON — progress metrics for v2
@@ -225,15 +225,26 @@ for (const f of readdirSync(path.join(ROOT, 'tokens/components')).filter((x) => 
   if (!imported) errors.push(`${dir}: tokens.module.css carries $contexts but is never imported (add styles.root to the component)`)
 }
 
-// ── v2 progress metrics (info only, never fail) ─────────────────────────────
-const PROPS = 'height|width|min-width|max-width|min-height|max-height|size|px|py|pt|pb|ps|pe|mx|my|mt|mb|gap|radius|border-width|border|bg|fg|muted-fg|ring|shadow|text|weight|leading|tracking|icon-size|opacity|duration'
-const STATES = 'hover|active|focus|disabled|selected|open|invalid|checked'
+// ── naming grammar (error): --{comp}[-{part}][-{variant}]-{property}[-{state}…][-{size}] ─
+// property list = the CSS concepts tokens set; states may chain (bg-open-hover)
+const PROPS = [
+  'height', 'width', 'min-width', 'max-width', 'min-height', 'max-height', 'size', 'thickness', 'length',
+  'p', 'px', 'py', 'pt', 'pb', 'ps', 'pe', 'mx', 'my', 'mt', 'mb', 'gap', 'offset', 'indent',
+  'radius', 'border-width', 'border', 'bg', 'fg', 'muted-fg', 'placeholder-fg', 'ring', 'ring-offset',
+  'shadow', 'shadow-color', 'text', 'weight', 'leading', 'tracking', 'text-transform', 'icon-size',
+  'opacity', 'duration', 'ratio',
+].join('|')
+const STATES = 'hover|active|focus|disabled|readonly|selected|open|invalid|checked'
 const SIZES = '2xs|xs|sm|md|lg|xl|2xl'
-const GRAMMAR = new RegExp(`^(?:[a-z0-9]+-)*?(?:${PROPS})(?:-(?:${STATES}))?(?:-(?:${SIZES}))?$`)
-const offGrammar = components.flatMap(({ name, names }) =>
-  names.filter((n) => !GRAMMAR.test(n.slice(name.length + 1))),
-)
-if (offGrammar.length) infos.push(`${offGrammar.length} token name(s) outside the grammar (${offGrammar.slice(0, 8).join(', ')}, …)`)
+const GRAMMAR = new RegExp(`^(?:[a-z0-9]+-)*?(?:${PROPS})(?:-(?:${STATES}))*(?:-(?:${SIZES}))?$`)
+for (const { name, names } of components) {
+  // the JSON's top-level key is the CSS prefix (radio-group.json → --radio-*)
+  const top = Object.keys(JSON.parse(readFileSync(path.join(ROOT, 'tokens/components', `${name}.json`), 'utf8')))[0]
+  for (const n of names) {
+    if (!GRAMMAR.test(n.slice(top.length + 1)))
+      errors.push(`tokens/components/${name}.json: --${n} is outside the naming grammar --{comp}[-{part}][-{variant}]-{property}[-{state}][-{size}]`)
+  }
+}
 
 const SEMANTIC = 'primary|secondary|muted|accent|destructive|foreground|background|card|popover|border|input|ring|success|warning|info|sidebar'
 const HARD = new RegExp(`(?<![\\w-])(?:bg|text|border(?:-[trblxyse])?|ring|outline|fill|stroke|divide|placeholder|caret|from|via|to|shadow)-(?:${SEMANTIC})(?:-foreground|-accent|-primary|-border|-ring)?(?:-foreground)?(?![\\w-])`, 'g')

@@ -6,7 +6,7 @@
 /* tokens-to-module: start (generated, rerun the script instead of editing) */
 @layer components {
   .image {
-    border-radius: var(--c-avatar-radius-circle);
+    border-radius: var(--c-avatar-circle-radius);
   }
 
   :is(.group > *)[data-slot="avatar"] {
@@ -52,15 +52,15 @@
   }
 
   .image2, .imageShapeCircle {
-    border-radius: var(--c-avatar-radius-circle);
+    border-radius: var(--c-avatar-circle-radius);
   }
 
   .imageShapeSquare {
-    border-radius: var(--c-avatar-radius-square);
+    border-radius: var(--c-avatar-square-radius);
   }
 
   .imageShapeRounded {
-    border-radius: var(--c-avatar-radius-rounded);
+    border-radius: var(--c-avatar-rounded-radius);
   }
 
   .fallback {
@@ -70,15 +70,15 @@
   }
 
   .fallbackShapeCircle {
-    border-radius: var(--c-avatar-radius-circle);
+    border-radius: var(--c-avatar-circle-radius);
   }
 
   .fallbackShapeSquare {
-    border-radius: var(--c-avatar-radius-square);
+    border-radius: var(--c-avatar-square-radius);
   }
 
   .fallbackShapeRounded {
-    border-radius: var(--c-avatar-radius-rounded);
+    border-radius: var(--c-avatar-rounded-radius);
   }
 
   .fallbackSizeXs {

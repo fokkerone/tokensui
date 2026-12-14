@@ -16,11 +16,6 @@
       "$value": "8rem",
       "$description": "Minimum popup width"
     },
-    "content-padding": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 2)",
-      "$description": "Popup inner padding"
-    },
     "content-bg": {
       "$type": "color",
       "$value": "var(--popover)",
@@ -210,6 +205,11 @@
       "$type": "number",
       "$value": 0.6,
       "$description": "Shortcut opacity"
+    },
+    "content-p": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 2)",
+      "$description": "Popup inner padding"
     }
   }
 }

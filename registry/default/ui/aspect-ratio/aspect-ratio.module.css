@@ -6,7 +6,7 @@
 /* tokens-to-module: start (generated, rerun the script instead of editing) */
 @layer components {
   .aspectRatio {
-    aspect-ratio: var(--ratio, var(--c-aspect-ratio-default));
+    aspect-ratio: var(--ratio, var(--c-aspect-ratio-ratio));
   }
 }
 /* tokens-to-module: end */

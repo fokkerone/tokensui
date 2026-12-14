@@ -4,17 +4,17 @@
       "sm": {
         "$type": "dimension",
         "$value": "calc(var(--spacing) * 4.5)",
-        "$description": "1.125rem \u2014 18px"
+        "$description": "1.125rem — 18px"
       },
       "md": {
         "$type": "dimension",
         "$value": "calc(var(--spacing) * 5)",
-        "$description": "1.25rem  \u2014 20px"
+        "$description": "1.25rem  — 20px"
       },
       "lg": {
         "$type": "dimension",
         "$value": "calc(var(--spacing) * 6)",
-        "$description": "1.5rem   \u2014 24px"
+        "$description": "1.5rem   — 24px"
       }
     },
     "radius": {
@@ -53,33 +53,17 @@
       "sm": {
         "$type": "dimension",
         "$value": "calc(var(--spacing) * 3)",
-        "$description": "0.75rem \u2014 12px \u2014 f\u00fcr 18px Badge"
+        "$description": "0.75rem — 12px — für 18px Badge"
       },
       "md": {
         "$type": "dimension",
         "$value": "calc(var(--spacing) * 3)",
-        "$description": "0.75rem \u2014 12px \u2014 f\u00fcr 20px Badge"
+        "$description": "0.75rem — 12px — für 20px Badge"
       },
       "lg": {
         "$type": "dimension",
         "$value": "calc(var(--spacing) * 3.5)",
-        "$description": "0.875rem \u2014 14px \u2014 f\u00fcr 24px Badge"
-      }
-    },
-    "icon": {
-      "sm": {
-        "$type": "dimension",
-        "$value": "calc(var(--spacing) * 3)",
-        "$description": "0.75rem \u2014 12px"
-      },
-      "md": {
-        "$type": "dimension",
-        "$value": "calc(var(--spacing) * 3)"
-      },
-      "lg": {
-        "$type": "dimension",
-        "$value": "calc(var(--spacing) * 3.5)",
-        "$description": "0.875rem \u2014 14px"
+        "$description": "0.875rem — 14px — für 24px Badge"
       }
     },
     "min-width": {
@@ -116,7 +100,7 @@
         "$type": "color",
         "$value": "var(--color-primary-foreground)"
       },
-      "tint": {
+      "light-fg": {
         "$type": "color",
         "$value": "var(--color-primary)"
       }
@@ -130,7 +114,7 @@
         "$type": "color",
         "$value": "var(--color-secondary-foreground)"
       },
-      "tint": {
+      "light-fg": {
         "$type": "color",
         "$value": "var(--color-secondary)"
       }
@@ -144,7 +128,7 @@
         "$type": "color",
         "$value": "var(--color-success-foreground)"
       },
-      "tint": {
+      "light-fg": {
         "$type": "color",
         "$value": "var(--color-success-foreground-inverse)"
       }
@@ -158,7 +142,7 @@
         "$type": "color",
         "$value": "var(--color-warning-foreground)"
       },
-      "tint": {
+      "light-fg": {
         "$type": "color",
         "$value": "var(--color-amber-700)",
         "$extensions": {
@@ -177,7 +161,7 @@
         "$type": "color",
         "$value": "var(--color-info-foreground)"
       },
-      "tint": {
+      "light-fg": {
         "$type": "color",
         "$value": "var(--color-blue-800)",
         "$extensions": {
@@ -196,7 +180,7 @@
         "$type": "color",
         "$value": "var(--color-destructive-foreground)"
       },
-      "tint": {
+      "light-fg": {
         "$type": "color",
         "$value": "var(--color-red-700)",
         "$extensions": {
@@ -240,6 +224,22 @@
       "$type": "color",
       "$value": "var(--destructive-foreground)",
       "$description": "Remove button, destructive variant"
+    },
+    "icon-size": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 3)",
+        "$description": "0.75rem — 12px"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 3)"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 3.5)",
+        "$description": "0.875rem — 14px"
+      }
     }
   }
 }

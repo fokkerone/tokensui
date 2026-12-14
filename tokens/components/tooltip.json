@@ -35,16 +35,6 @@
         }
       }
     },
-    "text-color": {
-      "$type": "color",
-      "$value": "#fff",
-      "$description": "Default variant text color",
-      "$extensions": {
-        "mode": {
-          "dark": "#000"
-        }
-      }
-    },
     "light-border": {
       "$type": "color",
       "$value": "var(--border)"
@@ -64,6 +54,16 @@
     "arrow-stroke-light-border": {
       "$type": "color",
       "$value": "var(--border)"
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "#fff",
+      "$description": "Default variant text color",
+      "$extensions": {
+        "mode": {
+          "dark": "#000"
+        }
+      }
     }
   }
 }

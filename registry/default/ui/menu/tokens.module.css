@@ -8,7 +8,6 @@
 @layer component-tokens {
   .root {
     --c-menu-content-min-width: var(--menu-content-min-width, 8rem);
-    --c-menu-content-padding: var(--menu-content-padding, calc(var(--spacing) * 2));
     --c-menu-content-bg: var(--menu-content-bg, var(--popover));
     --c-menu-content-fg: var(--menu-content-fg, var(--popover-foreground));
     --c-menu-content-border: var(--menu-content-border, var(--border));
@@ -47,5 +46,6 @@
     --c-menu-shortcut-leading: var(--menu-shortcut-leading, var(--text-xs--line-height));
     --c-menu-shortcut-tracking: var(--menu-shortcut-tracking, var(--tracking-widest));
     --c-menu-shortcut-opacity: var(--menu-shortcut-opacity, 0.6);
+    --c-menu-content-p: var(--menu-content-p, calc(var(--spacing) * 2));
   }
 }

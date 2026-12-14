@@ -15,7 +15,7 @@
 
   .linkBase {
     border-radius: var(--c-navigation-menu-link-radius);
-    padding: var(--c-navigation-menu-link-padding);
+    padding: var(--c-navigation-menu-link-p);
     font-size: var(--text-sm);
     line-height: var(--tw-leading, var(--text-sm--line-height));
   }

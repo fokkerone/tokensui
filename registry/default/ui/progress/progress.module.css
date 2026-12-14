@@ -30,11 +30,11 @@
   }
 
   .trackPrimary {
-    --progress-color: var(--c-progress-color-main);
+    --progress-color: var(--c-progress-main-bg);
   }
 
   .trackAppearanceDefault {
-    background-color: var(--c-progress-color-secondary);
+    background-color: var(--c-progress-track-bg);
   }
 
   .trackAppearanceLight {

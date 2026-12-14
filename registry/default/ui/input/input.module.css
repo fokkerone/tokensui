@@ -14,7 +14,7 @@
     box-shadow: var(--c-input-shadow);
   }
   .input::placeholder {
-    color: var(--c-input-placeholder);
+    color: var(--c-input-placeholder-fg);
   }
   .addon {
     background-color: var(--c-input-addon-bg);
@@ -141,7 +141,7 @@
   }
 
   .wrapper [data-slot="input"]::placeholder {
-    color: var(--c-input-placeholder);
+    color: var(--c-input-placeholder-fg);
   }
 
   .wrapper [data-slot="input"]:disabled {

@@ -1,17 +1,5 @@
 {
   "progress": {
-    "color": {
-      "main": {
-        "$type": "color",
-        "$value": "var(--primary)",
-        "$description": "Primary color for the progress bar"
-      },
-      "secondary": {
-        "$type": "color",
-        "$value": "var(--secondary)",
-        "$description": "Muted background color for the progress track"
-      }
-    },
     "height": {
       "sm": {
         "$type": "dimension",
@@ -61,6 +49,16 @@
     "indicator-bg": {
       "$type": "color",
       "$value": "var(--progress-color)"
+    },
+    "main-bg": {
+      "$type": "color",
+      "$value": "var(--primary)",
+      "$description": "Primary color for the progress bar"
+    },
+    "track-bg": {
+      "$type": "color",
+      "$value": "var(--secondary)",
+      "$description": "Muted background color for the progress track"
     }
   }
 }

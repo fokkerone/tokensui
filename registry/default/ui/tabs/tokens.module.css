@@ -15,10 +15,6 @@
     --c-tabs-py-sm: var(--tabs-py-sm, 0.5rem);
     --c-tabs-py-md: var(--tabs-py-md, 0.625rem);
     --c-tabs-py-lg: var(--tabs-py-lg, 0.75rem);
-    --c-tabs-py-default-xs: var(--tabs-py-default-xs, 0.25rem);
-    --c-tabs-py-default-sm: var(--tabs-py-default-sm, 0.375rem);
-    --c-tabs-py-default-md: var(--tabs-py-default-md, 0.375rem);
-    --c-tabs-py-default-lg: var(--tabs-py-default-lg, 0.625rem);
     --c-tabs-gap-xs: var(--tabs-gap-xs, var(--components-gap-xs));
     --c-tabs-gap-sm: var(--tabs-gap-sm, var(--components-gap-sm));
     --c-tabs-gap-md: var(--tabs-gap-md, var(--components-gap-sm));
@@ -35,7 +31,6 @@
     --c-tabs-list-p-sm: var(--tabs-list-p-sm, 0.5rem);
     --c-tabs-list-p-md: var(--tabs-list-p-md, 0.5rem);
     --c-tabs-list-p-lg: var(--tabs-list-p-lg, 0.5rem);
-    --c-tabs-list-p-default-md: var(--tabs-list-p-default-md, 0.125rem);
     --c-tabs-list-gap-xs: var(--tabs-list-gap-xs, 1rem);
     --c-tabs-list-gap-sm: var(--tabs-list-gap-sm, 1rem);
     --c-tabs-list-gap-md: var(--tabs-list-gap-md, 2rem);
@@ -74,5 +69,10 @@
     --c-tabs-trigger-line-border-selected: var(--tabs-trigger-line-border-selected, var(--primary));
     --c-tabs-trigger-line-fg-hover: var(--tabs-trigger-line-fg-hover, var(--primary));
     --c-tabs-trigger-line-fg-selected: var(--tabs-trigger-line-fg-selected, var(--primary));
+    --c-tabs-default-py-xs: var(--tabs-default-py-xs, 0.25rem);
+    --c-tabs-default-py-sm: var(--tabs-default-py-sm, 0.375rem);
+    --c-tabs-default-py-md: var(--tabs-default-py-md, 0.375rem);
+    --c-tabs-default-py-lg: var(--tabs-default-py-lg, 0.625rem);
+    --c-tabs-list-default-p-md: var(--tabs-list-default-p-md, 0.125rem);
   }
 }

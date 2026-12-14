@@ -20,9 +20,6 @@
     --c-badge-text-sm: var(--badge-text-sm, calc(var(--spacing) * 3));
     --c-badge-text-md: var(--badge-text-md, calc(var(--spacing) * 3));
     --c-badge-text-lg: var(--badge-text-lg, calc(var(--spacing) * 3.5));
-    --c-badge-icon-sm: var(--badge-icon-sm, calc(var(--spacing) * 3));
-    --c-badge-icon-md: var(--badge-icon-md, calc(var(--spacing) * 3));
-    --c-badge-icon-lg: var(--badge-icon-lg, calc(var(--spacing) * 3.5));
     --c-badge-min-width-sm: var(--badge-min-width-sm, calc(var(--spacing) * 5));
     --c-badge-min-width-md: var(--badge-min-width-md, calc(var(--spacing) * 6));
     --c-badge-min-width-lg: var(--badge-min-width-lg, calc(var(--spacing) * 7));
@@ -30,22 +27,22 @@
     --c-badge-font-weight: var(--badge-font-weight, 500);
     --c-badge-primary-bg: var(--badge-primary-bg, var(--color-primary));
     --c-badge-primary-fg: var(--badge-primary-fg, var(--color-primary-foreground));
-    --c-badge-primary-tint: var(--badge-primary-tint, var(--color-primary));
+    --c-badge-primary-light-fg: var(--badge-primary-light-fg, var(--color-primary));
     --c-badge-secondary-bg: var(--badge-secondary-bg, var(--color-secondary));
     --c-badge-secondary-fg: var(--badge-secondary-fg, var(--color-secondary-foreground));
-    --c-badge-secondary-tint: var(--badge-secondary-tint, var(--color-secondary));
+    --c-badge-secondary-light-fg: var(--badge-secondary-light-fg, var(--color-secondary));
     --c-badge-success-bg: var(--badge-success-bg, var(--color-success));
     --c-badge-success-fg: var(--badge-success-fg, var(--color-success-foreground));
-    --c-badge-success-tint: var(--badge-success-tint, var(--color-success-foreground-inverse));
+    --c-badge-success-light-fg: var(--badge-success-light-fg, var(--color-success-foreground-inverse));
     --c-badge-warning-bg: var(--badge-warning-bg, var(--color-warning));
     --c-badge-warning-fg: var(--badge-warning-fg, var(--color-warning-foreground));
-    --c-badge-warning-tint: var(--badge-warning-tint, var(--color-amber-700));
+    --c-badge-warning-light-fg: var(--badge-warning-light-fg, var(--color-amber-700));
     --c-badge-info-bg: var(--badge-info-bg, var(--color-info));
     --c-badge-info-fg: var(--badge-info-fg, var(--color-info-foreground));
-    --c-badge-info-tint: var(--badge-info-tint, var(--color-blue-800));
+    --c-badge-info-light-fg: var(--badge-info-light-fg, var(--color-blue-800));
     --c-badge-destructive-bg: var(--badge-destructive-bg, var(--color-destructive));
     --c-badge-destructive-fg: var(--badge-destructive-fg, var(--color-destructive-foreground));
-    --c-badge-destructive-tint: var(--badge-destructive-tint, var(--color-red-700));
+    --c-badge-destructive-light-fg: var(--badge-destructive-light-fg, var(--color-red-700));
     --c-badge-border: var(--badge-border, transparent);
     --c-badge-ring-offset: var(--badge-ring-offset, var(--background));
     --c-badge-outline-bg: var(--badge-outline-bg, transparent);
@@ -53,11 +50,14 @@
     --c-badge-ghost-border: var(--badge-ghost-border, transparent);
     --c-badge-button-destructive-bg: var(--badge-button-destructive-bg, var(--destructive));
     --c-badge-button-destructive-fg: var(--badge-button-destructive-fg, var(--destructive-foreground));
+    --c-badge-icon-size-sm: var(--badge-icon-size-sm, calc(var(--spacing) * 3));
+    --c-badge-icon-size-md: var(--badge-icon-size-md, calc(var(--spacing) * 3));
+    --c-badge-icon-size-lg: var(--badge-icon-size-lg, calc(var(--spacing) * 3.5));
   }
 
   :global(.dark) .root {
-    --c-badge-warning-tint: var(--badge-warning-tint, var(--color-amber-400));
-    --c-badge-info-tint: var(--badge-info-tint, var(--color-blue-400));
-    --c-badge-destructive-tint: var(--badge-destructive-tint, var(--color-rose-400));
+    --c-badge-warning-light-fg: var(--badge-warning-light-fg, var(--color-amber-400));
+    --c-badge-info-light-fg: var(--badge-info-light-fg, var(--color-blue-400));
+    --c-badge-destructive-light-fg: var(--badge-destructive-light-fg, var(--color-rose-400));
   }
 }

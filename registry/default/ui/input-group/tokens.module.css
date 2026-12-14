@@ -40,7 +40,7 @@
   .root {
     --button-height-xs: var(--input-group-button-height-xs, var(--components-height-xs));
     --button-px-xs: var(--input-group-button-px-xs, calc(var(--spacing) * 1.5));
-    --button-px-icon-xs: var(--input-group-button-px-icon-xs, calc(var(--spacing) * 1.5));
+    --button-icon-px-xs: var(--input-group-button-icon-px-xs, calc(var(--spacing) * 1.5));
     --button-radius-xs: var(--input-group-button-radius-xs, calc(var(--radius) - 3px));
     --button-text-xs: var(--input-group-button-text-xs, var(--text-sm));
     --button-icon-size-xs: var(--input-group-button-icon-size-xs, calc(var(--spacing) * 3.5));

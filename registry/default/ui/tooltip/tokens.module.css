@@ -13,16 +13,16 @@
     --c-tooltip-radius: var(--tooltip-radius, var(--components-radius-md));
     --c-tooltip-max-width: var(--tooltip-max-width, 18rem);
     --c-tooltip-bg: var(--tooltip-bg, oklch(0.141 0.005 285.823));
-    --c-tooltip-text-color: var(--tooltip-text-color, #fff);
     --c-tooltip-light-border: var(--tooltip-light-border, var(--border));
     --c-tooltip-light-bg: var(--tooltip-light-bg, var(--background));
     --c-tooltip-light-fg: var(--tooltip-light-fg, var(--foreground));
     --c-tooltip-arrow-background-light-bg: var(--tooltip-arrow-background-light-bg, var(--background));
     --c-tooltip-arrow-stroke-light-border: var(--tooltip-arrow-stroke-light-border, var(--border));
+    --c-tooltip-fg: var(--tooltip-fg, #fff);
   }
 
   :global(.dark) .root {
     --c-tooltip-bg: var(--tooltip-bg, oklch(0.871 0.006 286.286));
-    --c-tooltip-text-color: var(--tooltip-text-color, #000);
+    --c-tooltip-fg: var(--tooltip-fg, #000);
   }
 }

@@ -11,7 +11,7 @@ import local from './hover-card.module.css'
  *  - Base UI: ring + tight padding (p-2.5) + larger radius (rounded-lg)
  *  - Radix:   border + wide padding (p-4) + smaller radius (rounded-md)
  *
- * Shared vars (`--hover-card-width`, `--hover-card-bg`, `--hover-card-text-color`)
+ * Shared vars (`--hover-card-width`, `--hover-card-bg`, `--hover-card-fg`)
  * are consumed by both; divergent padding/radius use dedicated token vars.
  */
 

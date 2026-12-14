@@ -31,32 +31,32 @@
   .primary {
     --badge-bg: var(--c-badge-primary-bg);
     --badge-text: var(--c-badge-primary-fg);
-    --badge-text-light: var(--c-badge-primary-tint);
+    --badge-text-light: var(--c-badge-primary-light-fg);
   }
   .secondary {
     --badge-bg: var(--c-badge-secondary-bg);
     --badge-text: var(--c-badge-secondary-fg);
-    --badge-text-light: var(--c-badge-secondary-tint);
+    --badge-text-light: var(--c-badge-secondary-light-fg);
   }
   .success {
     --badge-bg: var(--c-badge-success-bg);
     --badge-text: var(--c-badge-success-fg);
-    --badge-text-light: var(--c-badge-success-tint);
+    --badge-text-light: var(--c-badge-success-light-fg);
   }
   .warning {
     --badge-bg: var(--c-badge-warning-bg);
     --badge-text: var(--c-badge-warning-fg);
-    --badge-text-light: var(--c-badge-warning-tint);
+    --badge-text-light: var(--c-badge-warning-light-fg);
   }
   .info {
     --badge-bg: var(--c-badge-info-bg);
     --badge-text: var(--c-badge-info-fg);
-    --badge-text-light: var(--c-badge-info-tint);
+    --badge-text-light: var(--c-badge-info-light-fg);
   }
   .destructive {
     --badge-bg: var(--c-badge-destructive-bg);
     --badge-text: var(--c-badge-destructive-fg);
-    --badge-text-light: var(--c-badge-destructive-tint);
+    --badge-text-light: var(--c-badge-destructive-light-fg);
   }
 
   /* ── Sizes ──────────────────────────────────────────────── */
@@ -68,8 +68,8 @@
     min-width: var(--c-badge-min-width-sm);
   }
   .sm svg {
-    width: var(--c-badge-icon-sm);
-    height: var(--c-badge-icon-sm);
+    width: var(--c-badge-icon-size-sm);
+    height: var(--c-badge-icon-size-sm);
   }
   .md {
     height: var(--c-badge-height-md);
@@ -79,8 +79,8 @@
     min-width: var(--c-badge-min-width-md);
   }
   .md svg {
-    width: var(--c-badge-icon-md);
-    height: var(--c-badge-icon-md);
+    width: var(--c-badge-icon-size-md);
+    height: var(--c-badge-icon-size-md);
   }
   .md:has([data-icon='inline-start']) {
     padding-left: var(--c-badge-px-sm);
@@ -96,8 +96,8 @@
     min-width: var(--c-badge-min-width-lg);
   }
   .lg svg {
-    width: var(--c-badge-icon-lg);
-    height: var(--c-badge-icon-lg);
+    width: var(--c-badge-icon-size-lg);
+    height: var(--c-badge-icon-size-lg);
   }
 
   /* ── Appearance: consumes the colour slots (after the slots so it wins like before) ── */

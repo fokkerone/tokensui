@@ -33,10 +33,6 @@
       "$type": "dimension",
       "$value": "var(--components-radius-xs)"
     },
-    "link-padding": {
-      "$type": "dimension",
-      "$value": "0.5rem"
-    },
     "arrow-svg-path-bg": {
       "$type": "color",
       "$value": "var(--popover)"
@@ -125,6 +121,10 @@
     "link-base-bg-selected": {
       "$type": "color",
       "$value": "color-mix(in oklab, var(--accent) 50%, transparent)"
+    },
+    "link-p": {
+      "$type": "dimension",
+      "$value": "0.5rem"
     }
   }
 }

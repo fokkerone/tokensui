@@ -1,10 +1,5 @@
 {
   "toast": {
-    "padding": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 4)",
-      "$description": "Inner padding"
-    },
     "gap": {
       "$type": "dimension",
       "$value": "calc(var(--spacing) * 2.5)",
@@ -19,16 +14,6 @@
       "$type": "dimension",
       "$value": "24rem",
       "$description": "Toast width from sm breakpoint (sm:w-sm)"
-    },
-    "text-title": {
-      "$type": "dimension",
-      "$value": "var(--components-text-md)",
-      "$description": "Title font size"
-    },
-    "text-desc": {
-      "$type": "dimension",
-      "$value": "var(--components-text-sm)",
-      "$description": "Description font size"
     },
     "close-size": {
       "$type": "dimension",
@@ -90,6 +75,21 @@
     "type-type-warning-fg": {
       "$type": "color",
       "$value": "var(--color-warning-foreground,var(--color-white))"
+    },
+    "p": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 4)",
+      "$description": "Inner padding"
+    },
+    "title-text": {
+      "$type": "dimension",
+      "$value": "var(--components-text-md)",
+      "$description": "Title font size"
+    },
+    "description-text": {
+      "$type": "dimension",
+      "$value": "var(--components-text-sm)",
+      "$description": "Description font size"
     }
   }
 }

@@ -90,15 +90,15 @@
     border-radius: var(--c-button-radius-xs);
     font-size: var(--c-button-text-xs);
     font-weight: var(--c-button-font-weight-xs);
-    letter-spacing: var(--c-button-letter-spacing-xs);
+    letter-spacing: var(--c-button-tracking-xs);
     line-height: var(--c-button-line-height-xs);
   }
   
   .xs:has([data-icon="inline-end"]) {
-    padding-right: var(--c-button-px-icon-xs);
+    padding-right: var(--c-button-icon-px-xs);
   }
   .xs:has([data-icon="inline-start"]) {
-    padding-left: var(--c-button-px-icon-xs);
+    padding-left: var(--c-button-icon-px-xs);
   }
   .xs svg:not([class*="size-"]) {
     width: var(--c-button-icon-size-xs);
@@ -113,14 +113,14 @@
     border-radius: var(--c-button-radius-sm);
     font-size: var(--c-button-text-sm);
     font-weight: var(--c-button-font-weight-sm);
-    letter-spacing: var(--c-button-letter-spacing-sm);
+    letter-spacing: var(--c-button-tracking-sm);
     line-height: var(--c-button-line-height-sm);
   }
   .sm:has([data-icon="inline-end"]) {
-    padding-right: var(--c-button-px-icon-sm);
+    padding-right: var(--c-button-icon-px-sm);
   }
   .sm:has([data-icon="inline-start"]) {
-    padding-left: var(--c-button-px-icon-sm);
+    padding-left: var(--c-button-icon-px-sm);
   }
   .sm svg:not([class*="size-"]) {
     width: var(--c-button-icon-size-sm);
@@ -135,14 +135,14 @@
     border-radius: var(--c-button-radius-md);
     font-size: var(--c-button-text-md);
     font-weight: var(--c-button-font-weight-md);
-    letter-spacing: var(--c-button-letter-spacing-md);
+    letter-spacing: var(--c-button-tracking-md);
     line-height: var(--c-button-line-height-md);
   }
   .md:has([data-icon="inline-end"]) {
-    padding-right: var(--c-button-px-icon-md);
+    padding-right: var(--c-button-icon-px-md);
   }
   .md:has([data-icon="inline-start"]) {
-    padding-left: var(--c-button-px-icon-md);
+    padding-left: var(--c-button-icon-px-md);
   }
   .md svg:not([class*="size-"]) {
     width: var(--c-button-icon-size-md);
@@ -157,14 +157,14 @@
     border-radius: var(--c-button-radius-lg);
     font-size: var(--c-button-text-lg);
     font-weight: var(--c-button-font-weight-lg);
-    letter-spacing: var(--c-button-letter-spacing-lg);
+    letter-spacing: var(--c-button-tracking-lg);
     line-height: var(--c-button-line-height-lg);
   }
   .lg:has([data-icon="inline-end"]) {
-    padding-right: var(--c-button-px-icon-lg);
+    padding-right: var(--c-button-icon-px-lg);
   }
   .lg:has([data-icon="inline-start"]) {
-    padding-left: var(--c-button-px-icon-lg);
+    padding-left: var(--c-button-icon-px-lg);
   }
   .lg svg:not([class*="size-"]) {
     width: var(--c-button-icon-size-lg);
@@ -179,14 +179,14 @@
     border-radius: var(--c-button-radius-xl);
     font-size: var(--c-button-text-xl);
     font-weight: var(--c-button-font-weight-xl);
-    letter-spacing: var(--c-button-letter-spacing-xl);
+    letter-spacing: var(--c-button-tracking-xl);
     line-height: var(--c-button-line-height-xl);
   }
   .xl:has([data-icon="inline-end"]) {
-    padding-right: var(--c-button-px-icon-xl);
+    padding-right: var(--c-button-icon-px-xl);
   }
   .xl:has([data-icon="inline-start"]) {
-    padding-left: var(--c-button-px-icon-xl);
+    padding-left: var(--c-button-icon-px-xl);
   }
   .xl svg:not([class*="size-"]) {
     width: var(--c-button-icon-size-xl);
@@ -195,8 +195,8 @@
 
   /* Icon-only sizes (also reachable as size="icon", = md) */
   .iconXs {
-    width: var(--c-button-icon-only-xs);
-    height: var(--c-button-icon-only-xs);
+    width: var(--c-button-icon-only-size-xs);
+    height: var(--c-button-icon-only-size-xs);
     border-width: var(--c-button-border-width-xs);
     border-radius: var(--c-button-radius-xs);
   }
@@ -205,8 +205,8 @@
     height: var(--c-button-icon-size-xs);
   }
   .iconSm {
-    width: var(--c-button-icon-only-sm);
-    height: var(--c-button-icon-only-sm);
+    width: var(--c-button-icon-only-size-sm);
+    height: var(--c-button-icon-only-size-sm);
     border-width: var(--c-button-border-width-sm);
     border-radius: var(--c-button-radius-sm);
   }
@@ -215,8 +215,8 @@
     height: var(--c-button-icon-size-sm);
   }
   .iconMd {
-    width: var(--c-button-icon-only-md);
-    height: var(--c-button-icon-only-md);
+    width: var(--c-button-icon-only-size-md);
+    height: var(--c-button-icon-only-size-md);
     border-width: var(--c-button-border-width-md);
     border-radius: var(--c-button-radius-md);
   }
@@ -225,8 +225,8 @@
     height: var(--c-button-icon-size-md);
   }
   .iconLg {
-    width: var(--c-button-icon-only-lg);
-    height: var(--c-button-icon-only-lg);
+    width: var(--c-button-icon-only-size-lg);
+    height: var(--c-button-icon-only-size-lg);
     border-width: var(--c-button-border-width-lg);
     border-radius: var(--c-button-radius-lg);
   }
@@ -235,8 +235,8 @@
     height: var(--c-button-icon-size-lg);
   }
   .iconXl {
-    width: var(--c-button-icon-only-xl);
-    height: var(--c-button-icon-only-xl);
+    width: var(--c-button-icon-only-size-xl);
+    height: var(--c-button-icon-only-size-xl);
     border-width: var(--c-button-border-width-xl);
     border-radius: var(--c-button-radius-xl);
   }

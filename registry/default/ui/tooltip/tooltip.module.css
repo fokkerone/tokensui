@@ -15,7 +15,7 @@
 
   .tooltipDefault {
     background-color: var(--c-tooltip-bg);
-    color: var(--c-tooltip-text-color);
+    color: var(--c-tooltip-fg);
   }
 
   .tooltipLight {

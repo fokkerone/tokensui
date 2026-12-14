@@ -8,51 +8,51 @@
       "sm": {
         "$type": "dimension",
         "$value": "var(--components-height-sm)",
-        "$description": "2rem    \u2014 shadcn h-8"
+        "$description": "2rem    — shadcn h-8"
       },
       "md": {
         "$type": "dimension",
         "$value": "var(--components-height-md)",
-        "$description": "2.25rem \u2014 shadcn h-9 default"
+        "$description": "2.25rem — shadcn h-9 default"
       },
       "lg": {
         "$type": "dimension",
         "$value": "var(--components-height-lg)",
-        "$description": "2.5rem  \u2014 shadcn h-10"
+        "$description": "2.5rem  — shadcn h-10"
       }
     },
     "px": {
       "sm": {
         "$type": "dimension",
         "$value": "var(--components-px-xs)",
-        "$description": "0.75rem \u2014 px-3"
+        "$description": "0.75rem — px-3"
       },
       "md": {
         "$type": "dimension",
         "$value": "var(--components-px-sm)",
-        "$description": "1rem    \u2014 px-4"
+        "$description": "1rem    — px-4"
       },
       "lg": {
         "$type": "dimension",
         "$value": "var(--components-px-sm)",
-        "$description": "1rem    \u2014 px-4"
+        "$description": "1rem    — px-4"
       }
     },
     "text": {
       "sm": {
         "$type": "dimension",
         "$value": "var(--components-text-sm)",
-        "$description": "0.75rem  \u2014 text-xs"
+        "$description": "0.75rem  — text-xs"
       },
       "md": {
         "$type": "dimension",
         "$value": "var(--components-text-md)",
-        "$description": "0.875rem \u2014 shadcn text-sm"
+        "$description": "0.875rem — shadcn text-sm"
       },
       "lg": {
         "$type": "dimension",
         "$value": "var(--components-text-md)",
-        "$description": "0.875rem \u2014 text-sm"
+        "$description": "0.875rem — text-sm"
       }
     },
     "radius": {
@@ -80,10 +80,6 @@
     "fg": {
       "$type": "color",
       "$value": "var(--foreground)"
-    },
-    "placeholder": {
-      "$type": "color",
-      "$value": "var(--muted-foreground)"
     },
     "shadow": {
       "$type": "shadow",
@@ -224,6 +220,10 @@
         "$type": "dimension",
         "$value": "calc(var(--spacing) * 4)"
       }
+    },
+    "placeholder-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
     }
   }
 }

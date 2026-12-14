@@ -8,7 +8,7 @@ Plan und Begründungen: `PLAN-TOKENS-V2.md`. Auswahl-Werkzeug: `PLAN-THEMEROLLER
 - **Fertig:** Phase 0 (Regressions-Check), Phase 1 (Aufräumen, Punkte 1–9), aus Phase 2 die Prüfregeln und die Unterteile (`$parts`).
 - **Pilot (Phase 3) technisch fertig:** button, input, input-group, card, menu haben keine festen Farbklassen mehr, Regression 0. Abgenommen am 13.12.2026: Namensregel und Styling-Weg tragen.
 - **Rollout (Phase 4) fertig, 13.12.2026:** alle 56 Komponenten (plus neu `float`) folgen Regel 2.4. 0 feste Farbklassen, 0 Token-Klassen in Tailwind-Syntax; der Checker meldet beides jetzt als Fehler. Regression nach jedem Schub: 0 Unterschiede auf 91 Seiten.
-- 55 Komponenten haben eine Token-Datei; `checkbox-group` ist reine Komposition (keine Farben, keine Tokens). 106 Token-Namen liegen außerhalb der Namensregel, offen bis zur Entscheidung „umbenennen mit Alias oder Grammatik erweitern“.
+- 55 Komponenten haben eine Token-Datei; `checkbox-group` ist reine Komposition (keine Farben, keine Tokens). Namensregel (14.12.2026, Entscheidung A ohne Alias): 51 Token umbenannt (`scripts/rename-tokens.mjs`), die alten Namen funktionieren nicht mehr. 17 der 106 waren ein Checker-Fehler (radio-group.json hat den Präfix `radio`). Die Grammatik kennt jetzt zusätzlich die CSS-Eigenschaften `p`, `offset`, `indent`, `thickness`, `length`, `ring-offset`, `shadow-color`, `placeholder-fg`, `text-transform`, `ratio`, den Zustand `readonly` und verkettete Zustände (`bg-open-hover`).
 
 ## Erledigt
 
@@ -50,7 +50,7 @@ Plan und Begründungen: `PLAN-TOKENS-V2.md`. Auswahl-Werkzeug: `PLAN-THEMEROLLER
 - [x] Alle übrigen Komponenten, je Komponente ein Commit, Regression 0 (13.12.2026).
 - [x] Komponenten ohne Token-JSON: context-menu, field, form, toolbar, phone-input, preview-card, fieldset haben jetzt eine; `checkbox-group` ist „nur Komposition“.
 - [x] Feste Farbklassen und Token-Klassen im Checker als Fehler.
-- [ ] Namensregel im Checker als Fehler: erst nach der Entscheidung zu den 106 alten Namen.
+- [x] Namensregel im Checker als Fehler (14.12.2026), 0 Verstöße, Regression 0.
 
 #### Befunde beim Rollout (Verhalten, nicht nur Code)
 - **Folge von Regel 2.4:** eine schlichte `className`-Utility von außen (z. B. `bg-transparent`) schlägt jetzt die Zustands-Styles der Komponente (`data-active`, `hover` …), weil diese im Modul-Layer liegen. Vorher gewann je nach Tailwind-Sortierung mal die eine, mal die andere. Wer einen Zustand überschreiben will, schreibt den Zustand mit (`data-active:bg-…`). Betroffen war nur die Docs-Seite (Preview/Code-Tabs, `2e2c7374`).

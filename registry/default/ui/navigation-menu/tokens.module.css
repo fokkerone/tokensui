@@ -14,7 +14,6 @@
     --c-navigation-menu-trigger-text: var(--navigation-menu-trigger-text, var(--components-text-sm));
     --c-navigation-menu-popup-radius: var(--navigation-menu-popup-radius, var(--components-radius-md));
     --c-navigation-menu-link-radius: var(--navigation-menu-link-radius, var(--components-radius-xs));
-    --c-navigation-menu-link-padding: var(--navigation-menu-link-padding, 0.5rem);
     --c-navigation-menu-arrow-svg-path-bg: var(--navigation-menu-arrow-svg-path-bg, var(--popover));
     --c-navigation-menu-link-base-fg-selected: var(--navigation-menu-link-base-fg-selected, var(--accent-foreground));
     --c-navigation-menu-link-base-bg-hover: var(--navigation-menu-link-base-bg-hover, var(--accent));
@@ -37,5 +36,6 @@
     --c-navigation-menu-trigger-style-base-bg-open: var(--navigation-menu-trigger-style-base-bg-open, color-mix(in oklab, var(--accent) 50%, transparent));
     --c-navigation-menu-link-base-bg-selected-hover: var(--navigation-menu-link-base-bg-selected-hover, var(--accent));
     --c-navigation-menu-link-base-bg-selected: var(--navigation-menu-link-base-bg-selected, color-mix(in oklab, var(--accent) 50%, transparent));
+    --c-navigation-menu-link-p: var(--navigation-menu-link-p, 0.5rem);
   }
 }

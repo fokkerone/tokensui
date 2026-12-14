@@ -12,9 +12,6 @@
     --c-avatar-size-md: var(--avatar-size-md, calc(var(--spacing) * 10));
     --c-avatar-size-lg: var(--avatar-size-lg, calc(var(--spacing) * 12));
     --c-avatar-size-xl: var(--avatar-size-xl, calc(var(--spacing) * 18));
-    --c-avatar-radius-circle: var(--avatar-radius-circle, 9999px);
-    --c-avatar-radius-square: var(--avatar-radius-square, 0px);
-    --c-avatar-radius-rounded: var(--avatar-radius-rounded, var(--radius-md));
     --c-avatar-text-xs: var(--avatar-text-xs, var(--text-xs));
     --c-avatar-text-sm: var(--avatar-text-sm, var(--text-xs));
     --c-avatar-text-md: var(--avatar-text-md, inherit);
@@ -41,5 +38,8 @@
     --c-avatar-status-offline-bg: var(--avatar-status-offline-bg, var(--gray-400));
     --c-avatar-status-busy-bg: var(--avatar-status-busy-bg, var(--red-500));
     --c-avatar-status-away-bg: var(--avatar-status-away-bg, var(--yellow-500));
+    --c-avatar-circle-radius: var(--avatar-circle-radius, 9999px);
+    --c-avatar-square-radius: var(--avatar-square-radius, 0px);
+    --c-avatar-rounded-radius: var(--avatar-rounded-radius, var(--radius-md));
   }
 }

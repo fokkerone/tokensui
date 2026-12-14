@@ -19,7 +19,7 @@
     border-radius: var(--c-menu-content-radius);
     border-color: var(--c-menu-content-border);
     background-color: var(--c-menu-content-bg);
-    padding: var(--c-menu-content-padding);
+    padding: var(--c-menu-content-p);
     color: var(--c-menu-content-fg);
     --tw-shadow: var(--c-menu-content-shadow);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -83,7 +83,7 @@
   }
 
   .separator {
-    margin-inline: calc(var(--c-menu-content-padding) * -1);
+    margin-inline: calc(var(--c-menu-content-p) * -1);
     margin-block: var(--c-menu-separator-my);
     background-color: var(--c-menu-separator-bg);
   }

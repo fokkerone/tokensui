@@ -7,12 +7,9 @@
 
 @layer component-tokens {
   .root {
-    --c-toast-padding: var(--toast-padding, calc(var(--spacing) * 4));
     --c-toast-gap: var(--toast-gap, calc(var(--spacing) * 2.5));
     --c-toast-radius: var(--toast-radius, var(--components-radius-lg));
     --c-toast-width-sm: var(--toast-width-sm, 24rem);
-    --c-toast-text-title: var(--toast-text-title, var(--components-text-md));
-    --c-toast-text-desc: var(--toast-text-desc, var(--components-text-sm));
     --c-toast-close-size: var(--toast-close-size, calc(var(--spacing) * 3.5));
     --c-toast-type-type-loading-bg: var(--toast-type-type-loading-bg, var(--popover));
     --c-toast-type-type-loading-fg: var(--toast-type-type-loading-fg, var(--popover-foreground));
@@ -28,5 +25,8 @@
     --c-toast-type-type-info-fg: var(--toast-type-type-info-fg, var(--color-info-foreground,var(--color-white)));
     --c-toast-type-type-warning-bg: var(--toast-type-type-warning-bg, var(--color-warning,var(--color-yellow-500)));
     --c-toast-type-type-warning-fg: var(--toast-type-type-warning-fg, var(--color-warning-foreground,var(--color-white)));
+    --c-toast-p: var(--toast-p, calc(var(--spacing) * 4));
+    --c-toast-title-text: var(--toast-title-text, var(--components-text-md));
+    --c-toast-description-text: var(--toast-description-text, var(--components-text-sm));
   }
 }
