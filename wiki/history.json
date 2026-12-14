@@ -479,6 +479,12 @@
   ],
   "aspect-ratio": [
     {
+      "hash": "3405d4ca70743bc82f407c3a739be0c9b533384f",
+      "date": "2026-12-14",
+      "author": "Volker Chartier",
+      "subject": "refactor(tokens): rename component tokens to the naming grammar, checker enforces it"
+    },
+    {
       "hash": "73c31de9fc97a3764b4100b2ef92bc915311cc39",
       "date": "2026-12-13",
       "author": "Volker Chartier",
@@ -662,6 +668,12 @@
     }
   ],
   "avatar": [
+    {
+      "hash": "3405d4ca70743bc82f407c3a739be0c9b533384f",
+      "date": "2026-12-14",
+      "author": "Volker Chartier",
+      "subject": "refactor(tokens): rename component tokens to the naming grammar, checker enforces it"
+    },
     {
       "hash": "19b4f65b7a5a499420f79b062fcd024260986baf",
       "date": "2026-12-13",
@@ -882,6 +894,12 @@
     }
   ],
   "badge": [
+    {
+      "hash": "3405d4ca70743bc82f407c3a739be0c9b533384f",
+      "date": "2026-12-14",
+      "author": "Volker Chartier",
+      "subject": "refactor(tokens): rename component tokens to the naming grammar, checker enforces it"
+    },
     {
       "hash": "cc24192598427bf0b658ab0fc93579d24f88a858",
       "date": "2026-12-13",
@@ -1174,6 +1192,18 @@
     }
   ],
   "button": [
+    {
+      "hash": "17ecb2e0cd13d7e0c5a9e53c1bc7aa80bb7987bc",
+      "date": "2026-12-14",
+      "author": "Volker Chartier",
+      "subject": "feat(button): long press pattern, hold to confirm"
+    },
+    {
+      "hash": "3405d4ca70743bc82f407c3a739be0c9b533384f",
+      "date": "2026-12-14",
+      "author": "Volker Chartier",
+      "subject": "refactor(tokens): rename component tokens to the naming grammar, checker enforces it"
+    },
     {
       "hash": "3f7fc26c30f73d77bda20c566797c4782c22ffc4",
       "date": "2026-12-13",
@@ -3535,6 +3565,12 @@
   ],
   "hover-card": [
     {
+      "hash": "3405d4ca70743bc82f407c3a739be0c9b533384f",
+      "date": "2026-12-14",
+      "author": "Volker Chartier",
+      "subject": "refactor(tokens): rename component tokens to the naming grammar, checker enforces it"
+    },
+    {
       "hash": "a7f65b8b5516e69dd92c8db873850256667ed5c8",
       "date": "2026-12-13",
       "author": "Volker Chartier",
@@ -3644,6 +3680,12 @@
     }
   ],
   "input": [
+    {
+      "hash": "3405d4ca70743bc82f407c3a739be0c9b533384f",
+      "date": "2026-12-14",
+      "author": "Volker Chartier",
+      "subject": "refactor(tokens): rename component tokens to the naming grammar, checker enforces it"
+    },
     {
       "hash": "9d6f886816d066e62ee63bf4c0e615eb74690182",
       "date": "2026-12-13",
@@ -3820,6 +3862,12 @@
     }
   ],
   "input-group": [
+    {
+      "hash": "3405d4ca70743bc82f407c3a739be0c9b533384f",
+      "date": "2026-12-14",
+      "author": "Volker Chartier",
+      "subject": "refactor(tokens): rename component tokens to the naming grammar, checker enforces it"
+    },
     {
       "hash": "b9e1a26193dc44dad3d556a01e4e202f05dcc2be",
       "date": "2026-12-13",
@@ -4279,6 +4327,12 @@
   ],
   "menu": [
     {
+      "hash": "3405d4ca70743bc82f407c3a739be0c9b533384f",
+      "date": "2026-12-14",
+      "author": "Volker Chartier",
+      "subject": "refactor(tokens): rename component tokens to the naming grammar, checker enforces it"
+    },
+    {
       "hash": "4ef4c3082fd761bb1689823bbc36768b8977d77e",
       "date": "2026-12-13",
       "author": "Volker Chartier",
@@ -4684,6 +4738,12 @@
     }
   ],
   "navigation-menu": [
+    {
+      "hash": "3405d4ca70743bc82f407c3a739be0c9b533384f",
+      "date": "2026-12-14",
+      "author": "Volker Chartier",
+      "subject": "refactor(tokens): rename component tokens to the naming grammar, checker enforces it"
+    },
     {
       "hash": "464593ecda9ba9cafff138c3b6cfd25965f8e9bf",
       "date": "2026-12-13",
@@ -5141,6 +5201,12 @@
   ],
   "progress": [
     {
+      "hash": "3405d4ca70743bc82f407c3a739be0c9b533384f",
+      "date": "2026-12-14",
+      "author": "Volker Chartier",
+      "subject": "refactor(tokens): rename component tokens to the naming grammar, checker enforces it"
+    },
+    {
       "hash": "f7318c0d029284f341dbdaff58974eb1acc5b2b1",
       "date": "2026-12-13",
       "author": "Volker Chartier",
@@ -5471,6 +5537,12 @@
   ],
   "resizeable": [
     {
+      "hash": "3405d4ca70743bc82f407c3a739be0c9b533384f",
+      "date": "2026-12-14",
+      "author": "Volker Chartier",
+      "subject": "refactor(tokens): rename component tokens to the naming grammar, checker enforces it"
+    },
+    {
       "hash": "40f6d302cd27971aead01ae7a02f5cf28088f477",
       "date": "2026-12-13",
       "author": "Volker Chartier",
@@ -5562,6 +5634,12 @@
     }
   ],
   "scroll-area": [
+    {
+      "hash": "3405d4ca70743bc82f407c3a739be0c9b533384f",
+      "date": "2026-12-14",
+      "author": "Volker Chartier",
+      "subject": "refactor(tokens): rename component tokens to the naming grammar, checker enforces it"
+    },
     {
       "hash": "198700081202124db192acfe746b3a3332fcc966",
       "date": "2026-12-13",
@@ -6157,6 +6235,18 @@
   ],
   "sidebar": [
     {
+      "hash": "1058116d47cb4a5514b6d2dfbb3a939b4ca3e5ab",
+      "date": "2026-12-14",
+      "author": "Volker Chartier",
+      "subject": "feat(sidebar): primary menu button wires --sidebar-primary"
+    },
+    {
+      "hash": "3405d4ca70743bc82f407c3a739be0c9b533384f",
+      "date": "2026-12-14",
+      "author": "Volker Chartier",
+      "subject": "refactor(tokens): rename component tokens to the naming grammar, checker enforces it"
+    },
+    {
       "hash": "3cb2025f7c8f08c4a23a6a8fa2d988a0d525302d",
       "date": "2026-12-13",
       "author": "Volker Chartier",
@@ -6396,6 +6486,12 @@
     }
   ],
   "slider": [
+    {
+      "hash": "3405d4ca70743bc82f407c3a739be0c9b533384f",
+      "date": "2026-12-14",
+      "author": "Volker Chartier",
+      "subject": "refactor(tokens): rename component tokens to the naming grammar, checker enforces it"
+    },
     {
       "hash": "a2be3f0859caf9778a07d2cd1ec75cbadbadd804",
       "date": "2026-12-13",
@@ -7075,6 +7171,12 @@
   ],
   "tabs": [
     {
+      "hash": "3405d4ca70743bc82f407c3a739be0c9b533384f",
+      "date": "2026-12-14",
+      "author": "Volker Chartier",
+      "subject": "refactor(tokens): rename component tokens to the naming grammar, checker enforces it"
+    },
+    {
       "hash": "2602fad96329f3794c264fb7321408408421ed7f",
       "date": "2026-12-13",
       "author": "Volker Chartier",
@@ -7406,6 +7508,12 @@
     }
   ],
   "toast": [
+    {
+      "hash": "3405d4ca70743bc82f407c3a739be0c9b533384f",
+      "date": "2026-12-14",
+      "author": "Volker Chartier",
+      "subject": "refactor(tokens): rename component tokens to the naming grammar, checker enforces it"
+    },
     {
       "hash": "3317bdb8efe07bd5bc79f56be978bee785051113",
       "date": "2026-12-13",
@@ -7750,6 +7858,12 @@
     }
   ],
   "tooltip": [
+    {
+      "hash": "3405d4ca70743bc82f407c3a739be0c9b533384f",
+      "date": "2026-12-14",
+      "author": "Volker Chartier",
+      "subject": "refactor(tokens): rename component tokens to the naming grammar, checker enforces it"
+    },
     {
       "hash": "05f0a374664ed7b12e14691182fc38e7edf827cc",
       "date": "2026-12-13",

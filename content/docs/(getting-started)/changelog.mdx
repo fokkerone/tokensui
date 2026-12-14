@@ -3,6 +3,37 @@ title: Changelog
 description: Latest updates and announcements.
 ---
 
+## v1.1.0 — 14 December, 2026
+
+**Token UI MCP server**
+
+- feat(mcp): public, read-only MCP server at `https://toui.dev/api/mcp` with components, design tokens, themes, docs, wiki and `llms.txt`
+- feat(mcp): tools for components, token search by naming grammar, design system, themes, examples, docs search and install
+- feat(mcp): resources and prompts for documenting components, writing examples, explaining tokens and drafting themes
+- docs(mcp): setup for remote and local MCP clients
+
+**Design token system v2**
+
+- feat(tokens): every component styled through public tokens with private `--c-*` copies; no hard colour classes left
+- feat(tokens): naming grammar `--{comp}[-{part}][-{variant}]-{property}[-{state}][-{size}]`, checked by the token checker
+- feat(tokens): `$parts` for sub-elements and `$contexts` for restyling child components (input-group → button)
+- feat(tokens): token-overridable styles live in module CSS (`@layer components`); checker enforces it
+- fix(tokens): `--components-*` scale vars everywhere; checker flags undefined custom properties
+
+**Themeroller and studio**
+
+- feat(themeroller): fullscreen themeroller with oklch colour editor, token graph, layers tree and select tool
+- feat(themeroller): inspector scoped to the selected element, with context and global sections
+- feat(studio): `/tokens` edits the active theme, with a sortable, filterable token list
+
+**Components**
+
+- feat(sidebar): `SidebarMenuButton variant="primary"` uses `--sidebar-primary`
+- feat(button): long press pattern, hold to confirm
+- feat(float): pin a badge, dot or button to a corner or edge of its parent
+- fix(ui): Base UI state attributes and CSS variables instead of Radix ones; `nativeButton` for `asChild` triggers
+- fix(alert): position `alert-action` relative to the alert
+
 ## v2026.02.20 — merge new features — 20 February, 2026.
 
 - feat: Add Base UI variants for carousel, command, tree, sidebar, and label components

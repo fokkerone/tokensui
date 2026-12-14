@@ -87,6 +87,7 @@ export const PREVIEWS: Record<string, PreviewExample[]> = {
     { id: 'icon', label: 'Icon', load: () => import('@/registry/default/components/button/icon') },
     { id: 'link', label: 'Link', load: () => import('@/registry/default/components/button/link') },
     { id: 'loading', label: 'Loading', load: () => import('@/registry/default/components/button/loading') },
+    { id: 'long-press', label: 'Long press', load: () => import('@/registry/default/components/button/long-press') },
     { id: 'other-tag', label: 'Other tag', load: () => import('@/registry/default/components/button/other-tag') },
     { id: 'outline', label: 'Outline', load: () => import('@/registry/default/components/button/outline') },
     { id: 'radius-full', label: 'Radius full', load: () => import('@/registry/default/components/button/radius-full') },
