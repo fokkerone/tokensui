@@ -3,9 +3,12 @@
 import { useState } from "react";
 import { Button } from "@/registry/default/ui/button/base";
 import { Calendar } from "@/registry/default/ui/calendar";
-import { Popover, PopoverContent } from "@/registry/default/ui/popover";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/registry/default/ui/popover";
 import { ScrollArea } from "@/registry/default/ui/scroll-area";
-import { PopoverTrigger } from "@radix-ui/react-popover";
 import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 
