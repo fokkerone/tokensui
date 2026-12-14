@@ -19,30 +19,35 @@
     },
     "radius": {
       "$type": "dimension",
-      "$value": "var(--components-radius-sm)",
-      "$description": "calc(var(--radius) - 2px)"
+      "$value": "var(--badge-radius, var(--radius-4xl))"
     },
     "px": {
       "sm": {
         "$type": "dimension",
-        "$value": "var(--components-px-xs)",
-        "$description": "0.5rem — px-2"
+        "$value": "calc(calc(var(--spacing) * 1.5) - var(--c-badge-border-width))"
       },
       "md": {
         "$type": "dimension",
-        "$value": "var(--components-px-sm)",
-        "$description": "0.75rem — px-3"
+        "$value": "calc(calc(var(--spacing) * 2) - var(--c-badge-border-width))"
       },
       "lg": {
         "$type": "dimension",
-        "$value": "var(--components-px-md)",
-        "$description": "1rem — px-4"
+        "$value": "calc(calc(var(--spacing) * 3) - var(--c-badge-border-width))"
       }
     },
     "gap": {
-      "sm": { "$type": "dimension", "$value": "var(--components-gap-xs)" },
-      "md": { "$type": "dimension", "$value": "var(--components-gap-xs)" },
-      "lg": { "$type": "dimension", "$value": "var(--components-gap-sm)" }
+      "sm": {
+        "$type": "dimension",
+        "$value": "var(--components-gap-xs)"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "var(--components-gap-xs)"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "var(--components-gap-sm)"
+      }
     },
     "text": {
       "sm": {
@@ -61,23 +66,6 @@
         "$description": "0.875rem — 14px — für 24px Badge"
       }
     },
-    "icon": {
-      "sm": {
-        "$type": "dimension",
-        "$value": "calc(var(--spacing) * 3)",
-        "$description": "0.75rem — 12px"
-      },
-      "md": {
-        "$type": "dimension",
-        "$value": "calc(var(--spacing) * 3.5)",
-        "$description": "0.875rem — 14px"
-      },
-      "lg": {
-        "$type": "dimension",
-        "$value": "calc(var(--spacing) * 3.5)",
-        "$description": "0.875rem — 14px"
-      }
-    },
     "min-width": {
       "sm": {
         "$type": "dimension",
@@ -93,6 +81,164 @@
         "$type": "dimension",
         "$value": "calc(var(--spacing) * 7)",
         "$description": "1.75rem"
+      }
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "var(--badge-border-width, var(--border-width))"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "500"
+    },
+    "primary": {
+      "bg": {
+        "$type": "color",
+        "$value": "var(--color-primary)"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "var(--color-primary-foreground)"
+      },
+      "light-fg": {
+        "$type": "color",
+        "$value": "var(--color-primary)"
+      }
+    },
+    "secondary": {
+      "bg": {
+        "$type": "color",
+        "$value": "var(--color-secondary)"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "var(--color-secondary-foreground)"
+      },
+      "light-fg": {
+        "$type": "color",
+        "$value": "var(--color-secondary)"
+      }
+    },
+    "success": {
+      "bg": {
+        "$type": "color",
+        "$value": "var(--color-success)"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "var(--color-success-foreground)"
+      },
+      "light-fg": {
+        "$type": "color",
+        "$value": "var(--color-success-foreground-inverse)"
+      }
+    },
+    "warning": {
+      "bg": {
+        "$type": "color",
+        "$value": "var(--color-warning)"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "var(--color-warning-foreground)"
+      },
+      "light-fg": {
+        "$type": "color",
+        "$value": "var(--color-amber-700)",
+        "$extensions": {
+          "mode": {
+            "dark": "var(--color-amber-400)"
+          }
+        }
+      }
+    },
+    "info": {
+      "bg": {
+        "$type": "color",
+        "$value": "var(--color-info)"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "var(--color-info-foreground)"
+      },
+      "light-fg": {
+        "$type": "color",
+        "$value": "var(--color-blue-800)",
+        "$extensions": {
+          "mode": {
+            "dark": "var(--color-blue-400)"
+          }
+        }
+      }
+    },
+    "destructive": {
+      "bg": {
+        "$type": "color",
+        "$value": "var(--color-destructive)"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "var(--color-destructive-foreground)"
+      },
+      "light-fg": {
+        "$type": "color",
+        "$value": "var(--color-red-700)",
+        "$extensions": {
+          "mode": {
+            "dark": "var(--color-rose-400)"
+          }
+        }
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "transparent",
+      "$description": "Border of every appearance without its own border colour"
+    },
+    "ring-offset": {
+      "$type": "color",
+      "$value": "var(--background)",
+      "$description": "Gap colour between badge and focus ring"
+    },
+    "outline-bg": {
+      "$type": "color",
+      "$value": "transparent",
+      "$description": "Fill of the outline appearance"
+    },
+    "ghost-bg": {
+      "$type": "color",
+      "$value": "transparent",
+      "$description": "Fill of the ghost appearance"
+    },
+    "ghost-border": {
+      "$type": "color",
+      "$value": "transparent",
+      "$description": "Border of the ghost appearance"
+    },
+    "button-destructive-bg": {
+      "$type": "color",
+      "$value": "var(--destructive)",
+      "$description": "Remove button, destructive variant"
+    },
+    "button-destructive-fg": {
+      "$type": "color",
+      "$value": "var(--destructive-foreground)",
+      "$description": "Remove button, destructive variant"
+    },
+    "icon-size": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 3)",
+        "$description": "0.75rem — 12px"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 3)"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 3.5)",
+        "$description": "0.875rem — 14px"
       }
     }
   }

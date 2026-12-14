@@ -8,7 +8,7 @@ import {
   CardHeading,
   CardTitle,
   CardToolbar,
-} from "@/registry/default/ui/card/radix";
+} from "@/registry/default/ui/card/base";
 import {
   ChartConfig,
   ChartContainer,
@@ -17,12 +17,12 @@ import {
 import {
   ToggleGroup,
   ToggleGroupItem,
-} from "@/registry/default/ui/toggle-group/radix";
+} from "@/registry/default/ui/toggle-group/base";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/registry/default/ui/tooltip/radix";
+} from "@/registry/default/ui/tooltip/base";
 import { ChartNoAxesCombined, Info, TrendingUp } from "lucide-react";
 import { Area, AreaChart, XAxis } from "recharts";
 
@@ -166,10 +166,9 @@ export default function AreaChart3() {
 
               {/* Toggle Group */}
               <ToggleGroup
-                type="single"
-                value={selectedPeriod}
+                value={[selectedPeriod]}
                 onValueChange={(value) =>
-                  value && setSelectedPeriod(value as PeriodKey)
+                  value[0] && setSelectedPeriod(value[0] as PeriodKey)
                 }
                 variant="outline"
                 className="w-full shadow-none!"

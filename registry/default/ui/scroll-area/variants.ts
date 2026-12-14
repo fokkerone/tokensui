@@ -1,13 +1,14 @@
 import { cva } from 'class-variance-authority'
 import styles from './tokens.module.css'
+import local from './scroll-area.module.css'
 
 const scrollAreaScrollbarVariants = cva(
-  `flex touch-none p-(--scroll-area-padding) select-none ${styles.root}`,
+  `flex touch-none select-none ${styles.root} ${local.scrollbar}`,
   {
     variants: {
       orientation: {
-        vertical:   'h-full w-(--scroll-area-size) border-l border-l-transparent',
-        horizontal: 'h-(--scroll-area-size) flex-col border-t border-t-transparent',
+        vertical:   `h-full border-l ${local.scrollbarOrientationVertical}`,
+        horizontal: `flex-col border-t ${local.scrollbarOrientationHorizontal}`,
       },
     },
     defaultVariants: {
@@ -17,7 +18,7 @@ const scrollAreaScrollbarVariants = cva(
 )
 
 const scrollAreaThumbVariants = cva(
-  `bg-border relative flex-1 rounded-(--scroll-area-thumb-radius) ${styles.root}`,
+  `relative flex-1 ${styles.root} ${local.thumb}`,
 )
 
 export { scrollAreaScrollbarVariants, scrollAreaThumbVariants }

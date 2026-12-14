@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { withAsChild, type AsChildProp } from "@/registry/default/lib/as-child";
 import { cn } from '@/registry/default/lib/utils';
 import { buttonVariants } from '@/registry/default/ui/button/base';
 import { Dialog as SheetPrimitive } from '@base-ui/react';
@@ -18,8 +19,8 @@ function Sheet({ ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />;
 }
 
-function SheetTrigger({ ...props }: React.ComponentProps<typeof SheetPrimitive.Trigger>) {
-  return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} />;
+function SheetTrigger({ ...props }: React.ComponentProps<typeof SheetPrimitive.Trigger> & AsChildProp) {
+  return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...withAsChild(props, { nativeButton: true })} />;
 }
 
 function SheetClose({ className, ...props }: React.ComponentProps<typeof SheetPrimitive.Close>) {
@@ -60,9 +61,11 @@ function SheetContent({
   className,
   children,
   side = 'right',
+  showCloseButton = true,
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Popup> & {
   side?: 'top' | 'right' | 'bottom' | 'left';
+  showCloseButton?: boolean;
 }) {
   return (
     <SheetPortal>
@@ -73,10 +76,12 @@ function SheetContent({
         {...props}
       >
         {children}
-        <SheetPrimitive.Close className={sheetCloseBaseVariants()}>
-          <XIcon className="size-4" />
-          <span className="sr-only">Close</span>
-        </SheetPrimitive.Close>
+        {showCloseButton && (
+          <SheetPrimitive.Close className={sheetCloseBaseVariants()}>
+            <XIcon className="size-4" />
+            <span className="sr-only">Close</span>
+          </SheetPrimitive.Close>
+        )}
       </SheetPrimitive.Popup>
     </SheetPortal>
   );

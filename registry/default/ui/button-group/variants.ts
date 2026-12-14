@@ -1,4 +1,5 @@
 import { cva } from "class-variance-authority";
+import local from "./button-group.module.css";
 
 export const buttonGroupVariants = cva(
   "inline-flex items-stretch",
@@ -10,7 +11,7 @@ export const buttonGroupVariants = cva(
       },
       attached: {
         true: "",
-        false: "gap-1",
+        false: local.buttonGroupAttachedFalse,
       },
     },
     defaultVariants: {

@@ -1,7 +1,6 @@
 import { cva } from "class-variance-authority";
-import { tokens } from "@/lib/utils";
-import { progressColors, progressSizes } from "./tokens";
 import styles from "./tokens.module.css";
+import local from "./progress.module.css";
 
 /**
  * Progress variants — uses the CSS-var token pattern (same as badge).
@@ -16,29 +15,29 @@ import styles from "./tokens.module.css";
  */
 
 export const progressTrackVariants = cva(
-  `relative w-full overflow-hidden rounded-(--progress-radius) ${styles.root}`,
+  `relative w-full overflow-hidden ${styles.root} ${local.track}`,
   {
     variants: {
       // ── Colour slot (sets --progress-color) ──────────────────────────
       variant: {
-        primary: tokens(progressColors, "primary"),
-        secondary: tokens(progressColors, "secondary"),
+        primary: local.trackPrimary,
+        secondary: "[--progress-color:var(--color-secondary-foreground)]",
       },
 
       // ── Appearance (controls track background) ────────────────────────
       appearance: {
         // Neutral track — solid muted background
-        default: "bg-secondary",
+        default: local.trackAppearanceDefault,
 
         // Tinted track — 15% tint of the indicator colour
-        light: "bg-[color-mix(in_oklch,var(--progress-color)_15%,transparent)]",
+        light: local.trackAppearanceLight,
       },
 
       // ── Size (consumes --progress-height-* sizing tokens from :root) ──
       size: {
-        sm: tokens(progressSizes, "sm"),
-        md: tokens(progressSizes, "md"),
-        lg: tokens(progressSizes, "lg"),
+        sm: local.trackSizeSm,
+        md: local.trackSizeMd,
+        lg: local.trackSizeLg,
       },
     },
 
@@ -53,5 +52,5 @@ export const progressTrackVariants = cva(
 // The indicator always just fills with the colour slot.
 // Kept as a cva so it can be extended later (e.g. striped, animated).
 export const progressIndicatorVariants = cva(
-  `h-full w-full flex-1 bg-(--progress-color) transition-all ${styles.root}`,
+  `h-full w-full flex-1 transition-all ${styles.root} ${local.indicator}`,
 );

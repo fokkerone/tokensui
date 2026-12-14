@@ -1,0 +1,60 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* progress: styles driven by --c-progress-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .value {
+    color: var(--c-progress-value-fg);
+  }
+
+  .circleTrack {
+    color: var(--c-progress-circle-track-fg);
+  }
+
+  .circleIndicator {
+    color: var(--c-progress-circle-indicator-fg);
+  }
+
+  .circleCircle {
+    stroke: var(--c-progress-circle-fg);
+  }
+
+  .circleCircle2 {
+    stroke: var(--c-progress-circle-border);
+  }
+
+  .track {
+    border-radius: var(--c-progress-radius);
+  }
+
+  .trackPrimary {
+    --progress-color: var(--c-progress-main-bg);
+  }
+
+  .trackAppearanceDefault {
+    background-color: var(--c-progress-track-bg);
+  }
+
+  .trackAppearanceLight {
+    background-color: var(--c-progress-track-appearance-light-bg);
+  }
+
+  .trackSizeSm {
+    height: var(--c-progress-height-sm);
+  }
+
+  .trackSizeMd {
+    height: var(--c-progress-height-md);
+  }
+
+  .trackSizeLg {
+    height: var(--c-progress-height-lg);
+  }
+
+  .indicator {
+    background-color: var(--c-progress-indicator-bg);
+  }
+}
+/* tokens-to-module: end */

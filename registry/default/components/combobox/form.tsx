@@ -3,7 +3,7 @@
 import { FormEvent } from "react";
 import { toast } from "sonner";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/registry/default/ui/button/base";
 import {
   Combobox,
   ComboboxContent,

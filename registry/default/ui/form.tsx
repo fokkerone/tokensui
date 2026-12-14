@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/registry/default/lib/utils";
-import { Label } from "@/registry/default/ui/label/radix";
+import { Label } from "@/registry/default/ui/label/base";
 import { Label as LabelPrimitive } from "@radix-ui/react-label";
 import { Slot } from "@radix-ui/react-slot";
 import {

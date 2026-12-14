@@ -43,4 +43,4 @@ function CollapsiblePanel({ className, children, ...props }: React.ComponentProp
   );
 }
 
-export { Collapsible, CollapsiblePanel, CollapsibleTrigger };
+export { Collapsible, CollapsiblePanel, CollapsiblePanel as CollapsibleContent, CollapsibleTrigger };

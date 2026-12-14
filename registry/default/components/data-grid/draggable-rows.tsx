@@ -4,7 +4,7 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/registry/default/ui/avatar/radix";
+} from "@/registry/default/ui/avatar/base";
 import { DataGrid, DataGridContainer } from "@/registry/default/ui/data-grid";
 import {
   DataGridTableDndRowHandle,

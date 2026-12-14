@@ -11,8 +11,8 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from "@/registry/default/ui/command/radix";
-import { type DialogProps } from "@radix-ui/react-dialog";
+} from "@/registry/default/ui/command/base";
+type DialogProps = { open?: boolean; onOpenChange?: (open: boolean) => void };
 import { File, Search, Undo2 } from "lucide-react";
 import { sitemapConfig } from "@/config/sitemap";
 import { trackEvent } from "@/lib/analytics";

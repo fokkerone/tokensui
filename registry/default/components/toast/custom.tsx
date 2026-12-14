@@ -6,7 +6,7 @@ import {
   AlertIcon,
   AlertTitle,
   AlertToolbar,
-} from "@/registry/default/ui/alert/radix";
+} from "@/registry/default/ui/alert/base";
 import { Button } from "@/registry/default/ui/button/base";
 import { CircleAlert } from "lucide-react";
 

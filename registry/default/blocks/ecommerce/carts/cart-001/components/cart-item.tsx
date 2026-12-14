@@ -1,5 +1,5 @@
-import { Badge } from "@/registry/default/ui/badge/radix";
-import { Button } from "@/registry/default/ui/button/radix";
+import { Badge } from "@/registry/default/ui/badge/base";
+import { Button } from "@/registry/default/ui/button/base";
 import { Minus, Plus, Trash2 } from "lucide-react";
 
 interface CartItemProps {

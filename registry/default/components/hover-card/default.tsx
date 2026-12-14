@@ -2,13 +2,13 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/registry/default/ui/avatar/radix";
+} from "@/registry/default/ui/avatar/base";
 import { Button } from "@/registry/default/ui/button/base";
 import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-} from "@/registry/default/ui/hover-card/radix";
+} from "@/registry/default/ui/hover-card/base";
 
 export default function Component() {
   return (

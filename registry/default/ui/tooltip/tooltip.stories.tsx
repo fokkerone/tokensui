@@ -11,21 +11,13 @@ import {
   TooltipTrigger as RadixTooltipTrigger,
   TooltipContent as RadixTooltipContent,
   TooltipProvider as RadixTooltipProvider,
-} from "./radix";
+} from "./base";
 
 const meta = {
   title: "UI/Tooltip",
   component: RadixTooltip,
   tags: ["autodocs"],
   parameters: { layout: "centered" },
-  argTypes: {
-    delayDuration: {
-      control: { type: "number", min: 0, max: 2000, step: 100 },
-    },
-  },
-  args: {
-    delayDuration: 200,
-  },
 } satisfies Meta<typeof RadixTooltip>;
 
 export default meta;

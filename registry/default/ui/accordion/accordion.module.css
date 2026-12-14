@@ -1,0 +1,34 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* accordion: styles driven by --c-accordion-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .itemDefault {
+    border-color: var(--c-accordion-item-default-border);
+  }
+
+  .itemOutline {
+    border-radius: var(--c-accordion-radius);
+    border-color: var(--c-accordion-item-outline-border);
+    padding-inline: var(--c-accordion-px);
+  }
+
+  .itemSolid {
+    border-radius: var(--c-accordion-radius);
+    background-color: var(--c-accordion-item-solid-bg);
+    padding-inline: var(--c-accordion-px);
+  }
+
+  .trigger {
+    gap: var(--c-accordion-gap);
+    padding-block: var(--c-accordion-py);
+    color: var(--c-accordion-trigger-fg);
+  }
+
+  .content {
+    color: var(--c-accordion-content-fg);
+  }
+}
+/* tokens-to-module: end */

@@ -17,7 +17,7 @@ import {
   CardHeading,
   CardTitle,
   CardToolbar,
-} from "@/registry/default/ui/card/radix";
+} from "@/registry/default/ui/card/base";
 import { Settings } from "lucide-react";
 
 // User data

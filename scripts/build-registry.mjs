@@ -84,8 +84,39 @@ async function getFilesRecursive(dir, base = "") {
   return files;
 }
 
+// Token foundation: the global token layer every component reads
+// (semantic colours, palettes, --components-* scales, --border-width, sidebar colours).
+// shadcn merges cssVars into the user's globals.css and keeps existing values.
+const readVars = (css, selector) => {
+  const start = css.indexOf(`${selector} {`);
+  if (start < 0) return {};
+  const body = css.slice(start, css.indexOf("\n}", start));
+  return Object.fromEntries(
+    [...body.matchAll(/^\s*--([\w-]+):\s*([^;]+);/gm)].map((m) => [m[1], m[2].trim()]),
+  );
+};
+
+async function buildTokensItem() {
+  const out = path.resolve(process.cwd(), "tokens/output");
+  const tokens = await fs.readFile(path.join(out, "tokens.css"), "utf8");
+  const theme = await fs.readFile(path.join(out, "tokens.theme.css"), "utf8");
+  return {
+    name: "tokens",
+    type: "registry:theme",
+    title: "Token UI design tokens",
+    description:
+      "Global design tokens of Token UI: semantic colours (light and dark), palettes, component scales, radii, typography and shadows. Every Token UI component depends on it.",
+    files: [],
+    cssVars: {
+      theme: { ...readVars(theme, "@theme inline"), ...readVars(theme, "@theme") },
+      light: readVars(tokens, ":root"),
+      dark: readVars(tokens, ".dark"),
+    },
+  };
+}
+
 async function buildRegistry() {
-  const items = [];
+  const items = [await buildTokensItem()];
   // Read package.json dependencies
   const pkgJsonPath = path.resolve(process.cwd(), "package.json");
   const pkgJson = JSON.parse(await fs.readFile(pkgJsonPath, "utf8"));
@@ -277,6 +308,27 @@ async function buildRegistry() {
                 type: "registry:ui",
                 target: cssTarget,
               });
+
+              // composes: x from "./other.module.css" → Datei mitliefern
+              const cssContent = await fs.readFile(cssAbsPath, "utf8");
+              const composesRegex =
+                /composes:[^;]*\sfrom\s+['"]\.\/([^'"]+\.module\.css)['"]/g;
+              for (const cm of cssContent.matchAll(composesRegex)) {
+                const composedName = cm[1];
+                if (item.files.some((f) => f.path.endsWith(`/${composedName}`)))
+                  continue;
+                const composedAbs = path.join(absFolder, fileDir, composedName);
+                try {
+                  await fs.access(composedAbs);
+                  item.files.push({
+                    path: `registry/default/${folder}/${fileDir}/${composedName}`,
+                    type: "registry:ui",
+                    target: cssTarget.replace(cssFileName, composedName),
+                  });
+                } catch {
+                  console.log(`[DEBUG] composed CSS not found: ${composedAbs}`);
+                }
+              }
               console.log(
                 `[DEBUG] CSS file added: ${cssRelPath} -> type: registry:ui, target: ${cssTarget}`,
               );
@@ -298,6 +350,22 @@ async function buildRegistry() {
           }
         }
 
+        // Relative Geschwister-Imports (./variants) → eigenes Registry-Item
+        const siblingDeps = [];
+        if (folder === "ui") {
+          const dirParts = path.dirname(file).split(path.sep).filter((p) => p !== ".");
+          const relRegex = /from\s+['"]\.\/([\w-]+)['"]/g;
+          for (const m of fileContent.matchAll(relRegex)) {
+            const exists = await Promise.all(
+              [".ts", ".tsx"].map((ext) =>
+                fs.access(path.join(absFolder, ...dirParts, m[1] + ext)).then(() => true, () => false),
+              ),
+            );
+            if (exists.some(Boolean))
+              siblingDeps.push(`${REGISTRY_URL}/${[...dirParts, m[1]].join("-")}`);
+          }
+        }
+
         // Assign registryDependencies dynamically from REGISTRY_DEPENDENCIES
         const registryDeps = REGISTRY_DEPENDENCIES[folder]?.[name];
         if (registryDeps) {
@@ -306,6 +374,16 @@ async function buildRegistry() {
           item.registryDependencies = allRegistryDeps;
         } else if (type === "registry:component") {
           item.registryDependencies = [];
+        }
+        if (siblingDeps.length > 0) {
+          item.registryDependencies = [
+            ...new Set([...(item.registryDependencies ?? []), ...siblingDeps]),
+          ];
+        }
+        if (folder === "ui") {
+          item.registryDependencies = [
+            ...new Set([`${REGISTRY_URL}/tokens`, ...(item.registryDependencies ?? [])]),
+          ];
         }
 
         // Für Blöcke: Durchsuche auch Unterordner nach zusätzlichen Dateien und UI-Imports
@@ -374,7 +452,7 @@ async function buildRegistry() {
     const uiImportRegex = /['"]@\/registry\/default\/ui\/([\w-]+)['"]/g;
 
     // Lese die Datei nochmal um UI-Imports zu finden
-    const mainFile = item.files[0];
+    const mainFile = item.files?.[0];
     if (mainFile && mainFile.path) {
       try {
         const absPath = path.join(process.cwd(), mainFile.path);

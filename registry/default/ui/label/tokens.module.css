@@ -2,10 +2,12 @@
    Source: tokens/components/label.json
    Run: npm run tokens:build */
 
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 @layer component-tokens {
   .root {
-    --label-text: var(--component-text-sm);
-    --label-helper-text: var(--component-text-xs);
-    --label-gap: var(--component-gap-xs);
+    --c-label-text: var(--label-text, var(--components-text-md));
+    --c-label-fg: var(--label-fg, var(--foreground));
   }
 }

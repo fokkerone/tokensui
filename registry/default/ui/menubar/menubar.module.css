@@ -1,0 +1,121 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* menubar: styles driven by --c-menubar-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .checkIcon {
+    color: var(--c-menubar-check-icon-fg);
+  }
+
+  .circleIcon {
+    fill: var(--c-menubar-circle-icon-fg);
+  }
+
+  .variantsBase {
+    height: var(--c-menubar-height);
+    background-color: var(--c-menubar-variants-base-bg);
+  }
+
+  .triggerVariantsBase {
+    border-radius: var(--c-menubar-item-radius);
+    padding-inline: var(--c-menubar-item-px);
+    padding-block: var(--c-menubar-item-py);
+    font-size: var(--c-menubar-item-text);
+  }
+
+  .triggerVariantsBase:focus {
+    background-color: var(--c-menubar-trigger-variants-base-bg-focus);
+    color: var(--c-menubar-trigger-variants-base-fg-focus);
+  }
+
+  .triggerVariantsBase[data-open] {
+    color: var(--c-menubar-trigger-variants-base-fg-open);
+  }
+
+  .triggerVariantsBase[data-popup-open] {
+    background-color: var(--c-menubar-trigger-variants-base-bg-open);
+  }
+
+  .popupVariantsBase {
+    background-color: var(--c-menubar-popup-variants-base-bg);
+    color: var(--c-menubar-popup-variants-base-fg);
+  }
+
+  .itemVariantsBase {
+    border-radius: var(--c-menubar-item-radius);
+    padding-inline: var(--c-menubar-item-px);
+    font-size: var(--c-menubar-item-text);
+  }
+
+  .itemVariantsBase:focus {
+    background-color: var(--c-menubar-item-variants-base-bg-focus);
+    color: var(--c-menubar-item-variants-base-fg-focus);
+  }
+
+  .itemVariantsBase[data-variant="destructive"] {
+    color: var(--c-menubar-item-variants-base-destructive-fg);
+  }
+
+  .itemVariantsBase[data-variant="destructive"]:focus {
+    background-color: var(--c-menubar-item-variants-base-destructive-bg-focus);
+    color: var(--c-menubar-item-variants-base-destructive-fg-focus);
+  }
+
+  .itemVariantsBase svg:not([class*="text-"]) {
+    color: var(--c-menubar-item-variants-base-icon-fg);
+  }
+
+  :is(.itemVariantsBase[data-variant="destructive"] > *):is(svg) {
+    color: var(--c-menubar-item-variants-base-icon-destructive-fg) !important;
+  }
+
+  .checkboxItemVariantsBase {
+    font-size: var(--c-menubar-item-text);
+  }
+
+  .checkboxItemVariantsBase:focus {
+    background-color: var(--c-menubar-checkbox-item-variants-base-bg-focus);
+    color: var(--c-menubar-checkbox-item-variants-base-fg-focus);
+  }
+
+  .radioItemVariantsBase {
+    font-size: var(--c-menubar-item-text);
+  }
+
+  .radioItemVariantsBase:focus {
+    background-color: var(--c-menubar-radio-item-variants-base-bg-focus);
+    color: var(--c-menubar-radio-item-variants-base-fg-focus);
+  }
+
+  .labelVariantsBase {
+    padding-inline: var(--c-menubar-item-px);
+    font-size: var(--c-menubar-item-text);
+  }
+
+  .separatorVariantsBase {
+    background-color: var(--c-menubar-separator-variants-base-bg);
+  }
+
+  .shortcutVariantsBase {
+    color: var(--c-menubar-shortcut-variants-base-fg);
+  }
+
+  .subTriggerVariantsBase {
+    border-radius: var(--c-menubar-item-radius);
+    padding-inline: var(--c-menubar-item-px);
+    font-size: var(--c-menubar-item-text);
+  }
+
+  .subTriggerVariantsBase:focus {
+    background-color: var(--c-menubar-sub-trigger-variants-base-bg-focus);
+    color: var(--c-menubar-sub-trigger-variants-base-fg-focus);
+  }
+
+  .subTriggerVariantsBase[data-open] {
+    background-color: var(--c-menubar-sub-trigger-variants-base-bg-open);
+    color: var(--c-menubar-sub-trigger-variants-base-fg-open);
+  }
+}
+/* tokens-to-module: end */

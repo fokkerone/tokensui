@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/registry/default/lib/utils";
-import { inputVariants } from "@/registry/default/ui/input/radix";
+import { inputVariants } from "@/registry/default/ui/input/base";
 import type { VariantProps } from "class-variance-authority";
 import {
   composeRenderProps,
@@ -79,19 +79,18 @@ const dateInputStyles = `
 interface DateInputProps
   extends DateInputPropsRa, VariantProps<typeof inputVariants> {
   className?: string;
-  variant?: VariantProps<typeof inputVariants>["variant"];
 }
 
 function DateInput({
   className,
-  variant = "md",
+  inputSize = "md",
   ...props
 }: Omit<DateInputProps, "children">) {
   return (
     <DateInputRa
       data-slot="input"
       className={composeRenderProps(className, (className) =>
-        cn(inputVariants({ variant }), dateInputStyles, className),
+        cn(inputVariants({ inputSize }), dateInputStyles, className),
       )}
       {...props}
     >

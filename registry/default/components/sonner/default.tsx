@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/registry/default/ui/button/radix";
+import { Button } from "@/registry/default/ui/button/base";
 import { toast } from "sonner";
 
 export default function SonnerDemo() {

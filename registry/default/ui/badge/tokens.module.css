@@ -2,26 +2,62 @@
    Source: tokens/components/badge.json
    Run: npm run tokens:build */
 
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 @layer component-tokens {
   .root {
-    --badge-height-sm: calc(var(--spacing) * 4.5);
-    --badge-height-md: calc(var(--spacing) * 5);
-    --badge-height-lg: calc(var(--spacing) * 6);
-    --badge-radius: var(--components-radius-sm);
-    --badge-px-sm: var(--components-px-xs);
-    --badge-px-md: var(--components-px-sm);
-    --badge-px-lg: var(--components-px-md);
-    --badge-gap-sm: var(--components-gap-xs);
-    --badge-gap-md: var(--components-gap-xs);
-    --badge-gap-lg: var(--components-gap-sm);
-    --badge-text-sm: calc(var(--spacing) * 3);
-    --badge-text-md: calc(var(--spacing) * 3);
-    --badge-text-lg: calc(var(--spacing) * 3.5);
-    --badge-icon-sm: calc(var(--spacing) * 3);
-    --badge-icon-md: calc(var(--spacing) * 3.5);
-    --badge-icon-lg: calc(var(--spacing) * 3.5);
-    --badge-min-width-sm: calc(var(--spacing) * 5);
-    --badge-min-width-md: calc(var(--spacing) * 6);
-    --badge-min-width-lg: calc(var(--spacing) * 7);
+    --c-badge-height-sm: var(--badge-height-sm, calc(var(--spacing) * 4.5));
+    --c-badge-height-md: var(--badge-height-md, calc(var(--spacing) * 5));
+    --c-badge-height-lg: var(--badge-height-lg, calc(var(--spacing) * 6));
+    --c-badge-radius: var(--badge-radius, var(--radius-4xl));
+    --c-badge-px-sm: var(--badge-px-sm, calc(calc(var(--spacing) * 1.5) - var(--c-badge-border-width)));
+    --c-badge-px-md: var(--badge-px-md, calc(calc(var(--spacing) * 2) - var(--c-badge-border-width)));
+    --c-badge-px-lg: var(--badge-px-lg, calc(calc(var(--spacing) * 3) - var(--c-badge-border-width)));
+    --c-badge-gap-sm: var(--badge-gap-sm, var(--components-gap-xs));
+    --c-badge-gap-md: var(--badge-gap-md, var(--components-gap-xs));
+    --c-badge-gap-lg: var(--badge-gap-lg, var(--components-gap-sm));
+    --c-badge-text-sm: var(--badge-text-sm, calc(var(--spacing) * 3));
+    --c-badge-text-md: var(--badge-text-md, calc(var(--spacing) * 3));
+    --c-badge-text-lg: var(--badge-text-lg, calc(var(--spacing) * 3.5));
+    --c-badge-min-width-sm: var(--badge-min-width-sm, calc(var(--spacing) * 5));
+    --c-badge-min-width-md: var(--badge-min-width-md, calc(var(--spacing) * 6));
+    --c-badge-min-width-lg: var(--badge-min-width-lg, calc(var(--spacing) * 7));
+    --c-badge-border-width: var(--badge-border-width, var(--border-width));
+    --c-badge-font-weight: var(--badge-font-weight, 500);
+    --c-badge-primary-bg: var(--badge-primary-bg, var(--color-primary));
+    --c-badge-primary-fg: var(--badge-primary-fg, var(--color-primary-foreground));
+    --c-badge-primary-light-fg: var(--badge-primary-light-fg, var(--color-primary));
+    --c-badge-secondary-bg: var(--badge-secondary-bg, var(--color-secondary));
+    --c-badge-secondary-fg: var(--badge-secondary-fg, var(--color-secondary-foreground));
+    --c-badge-secondary-light-fg: var(--badge-secondary-light-fg, var(--color-secondary));
+    --c-badge-success-bg: var(--badge-success-bg, var(--color-success));
+    --c-badge-success-fg: var(--badge-success-fg, var(--color-success-foreground));
+    --c-badge-success-light-fg: var(--badge-success-light-fg, var(--color-success-foreground-inverse));
+    --c-badge-warning-bg: var(--badge-warning-bg, var(--color-warning));
+    --c-badge-warning-fg: var(--badge-warning-fg, var(--color-warning-foreground));
+    --c-badge-warning-light-fg: var(--badge-warning-light-fg, var(--color-amber-700));
+    --c-badge-info-bg: var(--badge-info-bg, var(--color-info));
+    --c-badge-info-fg: var(--badge-info-fg, var(--color-info-foreground));
+    --c-badge-info-light-fg: var(--badge-info-light-fg, var(--color-blue-800));
+    --c-badge-destructive-bg: var(--badge-destructive-bg, var(--color-destructive));
+    --c-badge-destructive-fg: var(--badge-destructive-fg, var(--color-destructive-foreground));
+    --c-badge-destructive-light-fg: var(--badge-destructive-light-fg, var(--color-red-700));
+    --c-badge-border: var(--badge-border, transparent);
+    --c-badge-ring-offset: var(--badge-ring-offset, var(--background));
+    --c-badge-outline-bg: var(--badge-outline-bg, transparent);
+    --c-badge-ghost-bg: var(--badge-ghost-bg, transparent);
+    --c-badge-ghost-border: var(--badge-ghost-border, transparent);
+    --c-badge-button-destructive-bg: var(--badge-button-destructive-bg, var(--destructive));
+    --c-badge-button-destructive-fg: var(--badge-button-destructive-fg, var(--destructive-foreground));
+    --c-badge-icon-size-sm: var(--badge-icon-size-sm, calc(var(--spacing) * 3));
+    --c-badge-icon-size-md: var(--badge-icon-size-md, calc(var(--spacing) * 3));
+    --c-badge-icon-size-lg: var(--badge-icon-size-lg, calc(var(--spacing) * 3.5));
+  }
+
+  :global(.dark) .root {
+    --c-badge-warning-light-fg: var(--badge-warning-light-fg, var(--color-amber-400));
+    --c-badge-info-light-fg: var(--badge-info-light-fg, var(--color-blue-400));
+    --c-badge-destructive-light-fg: var(--badge-destructive-light-fg, var(--color-rose-400));
   }
 }

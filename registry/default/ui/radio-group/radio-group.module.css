@@ -1,0 +1,89 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* radio-group: styles driven by --c-radio-group-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .itemSpan {
+    background-color: var(--c-radio-item-span-bg);
+  }
+
+  .radioGroup {
+    gap: var(--c-radio-gap);
+  }
+
+  .radioItem {
+    border-radius: var(--c-radio-radius);
+    border-style: var(--tw-border-style);
+    border-width: var(--c-radio-border-width);
+    border-color: var(--c-radio-item-border);
+  }
+
+  .radioItem:focus-visible {
+    border-color: var(--c-radio-item-border-focus);
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-color: var(--c-radio-item-ring-focus);
+  }
+
+  .radioItem[aria-invalid="true"] {
+    border-color: var(--c-radio-item-border-invalid);
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-color: var(--c-radio-item-ring-invalid);
+  }
+
+  .radioItem[aria-invalid="true"][aria-checked="true"], .radioItem[data-checked] {
+    border-color: var(--c-radio-item-border-checked);
+  }
+
+  .radioItem[data-checked] {
+    background-color: var(--c-radio-item-bg-checked);
+    color: var(--c-radio-item-fg-checked);
+  }
+
+  .radioItem:is(:global(.dark) *) {
+    background-color: var(--c-radio-item-bg);
+  }
+
+  .radioItem:is(:global(.dark) *)[aria-invalid="true"] {
+    border-color: var(--c-radio-item-border-invalid);
+    --tw-ring-color: var(--c-radio-item-ring-invalid);
+  }
+
+  .radioItem:is(:global(.dark) *)[data-checked] {
+    background-color: var(--c-radio-item-bg-checked);
+  }
+
+  .radioItemSizeSm {
+    width: var(--c-radio-size-sm);
+    height: var(--c-radio-size-sm);
+  }
+
+  .radioItemSizeSm [data-slot="radio-group-indicator"] > span {
+    width: var(--c-radio-icon-size-sm);
+    height: var(--c-radio-icon-size-sm);
+  }
+
+  .radioItemSizeMd {
+    width: var(--c-radio-size-md);
+    height: var(--c-radio-size-md);
+  }
+
+  .radioItemSizeMd [data-slot="radio-group-indicator"] > span {
+    width: var(--c-radio-icon-size-md);
+    height: var(--c-radio-icon-size-md);
+  }
+
+  .radioItemSizeLg {
+    width: var(--c-radio-size-lg);
+    height: var(--c-radio-size-lg);
+  }
+
+  .radioItemSizeLg [data-slot="radio-group-indicator"] > span {
+    width: var(--c-radio-icon-size-lg);
+    height: var(--c-radio-icon-size-lg);
+  }
+}
+/* tokens-to-module: end */

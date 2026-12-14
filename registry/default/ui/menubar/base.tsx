@@ -14,6 +14,8 @@ import {
   menubarShortcutVariantsBase,
   menubarSubTriggerVariantsBase,
 } from './variants';
+import tokenStyles from './tokens.module.css';
+import local from './menubar.module.css';
 
 function Menubar({ className, ...props }: React.ComponentProps<typeof MenubarPrimitive>) {
   return (
@@ -143,7 +145,7 @@ function MenubarCheckboxItem({
     >
       <span className="pointer-events-none absolute start-2 flex size-3.5 items-center justify-center">
         <MenuPrimitive.CheckboxItemIndicator>
-          <CheckIcon className="size-4 text-primary" />
+          <CheckIcon className={`size-4 ${tokenStyles.root} ${local.checkIcon}`} />
         </MenuPrimitive.CheckboxItemIndicator>
       </span>
       {children}
@@ -160,7 +162,7 @@ function MenubarRadioItem({ className, children, ...props }: React.ComponentProp
     >
       <span className="pointer-events-none absolute start-2 flex size-3.5 items-center justify-center">
         <MenuPrimitive.RadioItemIndicator>
-          <CircleIcon className="size-1.5 fill-primary" />
+          <CircleIcon className={`size-1.5 ${tokenStyles.root} ${local.circleIcon}`} />
         </MenuPrimitive.RadioItemIndicator>
       </span>
       {children}

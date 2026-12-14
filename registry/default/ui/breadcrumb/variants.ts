@@ -1,9 +1,11 @@
-const breadcrumbItemClasses = "inline-flex items-center gap-1.5";
-const breadcrumbListClasses =
-  "flex flex-wrap items-center gap-1.5 wrap-break-word text-sm text-muted-foreground";
+import styles from "./tokens.module.css";
+import local from "./breadcrumb.module.css";
 
-const breadcrumbLinkClasses = "transition-colors hover:text-foreground";
-const breadcrumbSeparatorClasses = "[&>svg]:w-3.5 [&>svg]:h-3.5";
+const breadcrumbItemClasses = `inline-flex items-center ${local.item}`;
+const breadcrumbListClasses = `flex flex-wrap items-center wrap-break-word leading-5 ${styles.root} ${local.list}`;
+
+const breadcrumbLinkClasses = `transition-colors ${styles.root} ${local.link}`;
+const breadcrumbSeparatorClasses = `${styles.root} ${local.separator}`;
 
 export {
   breadcrumbItemClasses,

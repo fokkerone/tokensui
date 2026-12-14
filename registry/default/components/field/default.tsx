@@ -1,5 +1,5 @@
-import { Button } from "@/registry/default/ui/button/radix";
-import { Checkbox } from "@/registry/default/ui/checkbox/radix";
+import { Button } from "@/registry/default/ui/button/base";
+import { Checkbox } from "@/registry/default/ui/checkbox/base";
 import {
   Field,
   FieldDescription,
@@ -8,7 +8,7 @@ import {
   FieldLegend,
   FieldSeparator,
   FieldSet,
-} from "@/registry/default/ui/field/radix";
+} from "@/registry/default/ui/field/base";
 
 import {
   Select,

@@ -4,6 +4,9 @@
   "dependencies": [
     "motion"
   ],
+  "registryDependencies": [
+    "@toui/tokens"
+  ],
   "files": [
     {
       "path": "registry/default/ui/counting-number.tsx",

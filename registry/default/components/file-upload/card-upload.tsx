@@ -13,13 +13,14 @@ import {
   AlertDescription,
   AlertIcon,
   AlertTitle,
-} from "@/registry/default/ui/alert/radix";
-import { Button } from "@/registry/default/ui/button/radix";
+} from "@/registry/default/ui/alert/base";
+import { Button } from "@/registry/default/ui/button/base";
+import { Float } from "@/registry/default/ui/float/base";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/registry/default/ui/tooltip/radix";
+} from "@/registry/default/ui/tooltip/base";
 import {
   CloudUpload,
   FileArchiveIcon,
@@ -298,14 +299,17 @@ export default function CardUpload({
             {uploadFiles.map((fileItem) => (
               <div key={fileItem.id} className="relative group">
                 {/* Remove button */}
-                <Button
-                  onClick={() => removeUploadFile(fileItem.id)}
-                  variant="outline"
-                  size="icon"
-                  className="absolute -end-2 -top-2 z-10 size-6 rounded-full opacity-0 transition-opacity group-hover:opacity-100"
-                >
-                  <XIcon className="size-3" />
-                </Button>
+                <Float asChild>
+                  <Button
+                    onClick={() => removeUploadFile(fileItem.id)}
+                    variant="outline"
+                    size="icon"
+                    aria-label="Remove file"
+                    className="size-6 rounded-full opacity-0 transition-opacity group-hover:opacity-100"
+                  >
+                    <XIcon className="size-3" />
+                  </Button>
+                </Float>
 
                 {/* Wrapper */}
                 <div className="relative overflow-hidden rounded-lg border bg-card transition-colors">

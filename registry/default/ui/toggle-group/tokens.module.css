@@ -2,10 +2,12 @@
    Source: tokens/components/toggle-group.json
    Run: npm run tokens:build */
 
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 @layer component-tokens {
   .root {
-    --toggle-group-gap-sm: 0.125rem;
-    --toggle-group-gap-md: 0.25rem;
-    --toggle-group-gap-lg: 0.25rem;
+    --c-toggle-group-gap: var(--toggle-group-gap, var(--components-gap-xs));
+    --c-toggle-group-radius: var(--toggle-group-radius, var(--components-radius-md));
   }
 }

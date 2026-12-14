@@ -12,7 +12,7 @@ import {
   SelectValue as RadixSelectValue,
   SelectContent as RadixSelectContent,
   SelectItem as RadixSelectItem,
-} from "./radix";
+} from "./base";
 
 const meta = {
   title: "UI/Select",

@@ -1,19 +1,38 @@
 {
   "scroll-area": {
+    "$parts": [
+      "thumb"
+    ],
     "size": {
       "$type": "dimension",
-      "$value": "var(--component-gap-md)",
+      "$value": "var(--components-gap-md)",
       "$description": "0.5rem — scrollbar track thickness (w-2 / h-2)"
-    },
-    "padding": {
-      "$type": "dimension",
-      "$value": "1px",
-      "$description": "Inner padding between scrollbar track and thumb (p-px)"
     },
     "thumb-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-full)",
+      "$value": "var(--components-radius-full)",
       "$description": "Thumb corner radius (rounded-full)"
+    },
+    "viewport-ring-focus": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--ring) 50%, transparent)"
+    },
+    "scrollbar-orientation-vertical-border": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "scrollbar-orientation-horizontal-border": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "thumb-bg": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "p": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$description": "Inner padding between scrollbar track and thumb (p-px)"
     }
   }
 }

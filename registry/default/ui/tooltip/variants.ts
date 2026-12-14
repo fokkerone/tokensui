@@ -1,47 +1,19 @@
 import { cva } from "class-variance-authority";
-import { tokens } from "@/lib/utils";
 import styles from "./tokens.module.css";
-//import {  } from "./tokens";
+import local from "./tooltip.module.css";
 
 /**
- *  variants — uses the CSS-var token pattern.
- *
- * How it works:
- *  1. `variant` sets colour slot vars: --badge-bg, --badge-text
- *  2. `appearance` consumes those slots: bg-(--badge-bg), text-(--badge-text)
- *  3. `size` applies sizing vars from :root (compiled from tokens/components/badge.json):
- *     h-(--badge-height-sm), px-(--badge-px-sm), etc.
- *  4. Themes can override --badge-* or --brand-primary in .theme-X { }
- *     without touching this file.
+ * Tooltip variants — Tier 3
+ * Token vars come from ./tokens.module.css (generated from tokens/components/tooltip.json).
  */
 
-// const tooltipVariants = cva(
-//   "
-//   {
-//     variants: {
-//       variant: {
-//         default:
-//           "dark:border dark:border-border bg-zinc-950 text-white dark:bg-zinc-300 dark:text-black shadow-md shadow-black/5",
-//         light:
-//           "border border-border bg-background text-foreground shadow-md shadow-black/5",
-//       },
-//     },
-//     defaultVariants: {
-//       variant: "default",
-//     },
-//   },
-// );
 export const TooltipVariants = cva(
-  `z-55 animate-in fade-in-0 zoom-in-95 data-closed:animate-out data-[closed]:fade-out-0
-   data-closed:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2
-   data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 w-fit
-   max-w-(--tooltip-max-width) rounded-(--tooltip-radius)
-   px-(--tooltip-px) py-(--tooltip-py) text-sm text-balance ${styles.root}`,
+  `z-55 animate-in fade-in-0 zoom-in-95 data-closed:animate-out data-[closed]:fade-out-0 data-closed:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 w-fit leading-5 text-balance ${styles.root} ${local.tooltip}`,
   {
     variants: {
       variant: {
-        default: "bg-zinc-950 text-white dark:bg-zinc-300 dark:text-black shadow-md",
-        light: "border border-border bg-background text-foreground shadow-md",
+        default: `shadow-md ${local.tooltipDefault}`,
+        light: `border shadow-md ${local.tooltipLight}`,
       },
     },
     defaultVariants: {
@@ -53,8 +25,8 @@ export const TooltipVariants = cva(
 export const tooltipArrowBackgroundVariants = cva("", {
   variants: {
     variant: {
-      default: "fill-zinc-950 dark:fill-zinc-300 p-24",
-      light: "fill-background",
+      default: `p-24 ${local.arrowBackgroundDefault}`,
+      light: `${styles.root} ${local.arrowBackgroundLight}`,
     },
   },
   defaultVariants: {
@@ -66,7 +38,7 @@ export const tooltipArrowStrokeVariants = cva("", {
   variants: {
     variant: {
       default: "",
-      light: "stroke-background stroke-border",
+      light: `${styles.root} ${local.arrowStrokeLight}`,
     },
   },
   defaultVariants: {

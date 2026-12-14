@@ -1,4 +1,4 @@
-import { Badge } from '@/registry/default/ui/badge/radix';
+import { Badge } from '@/registry/default/ui/badge/base';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/registry/default/ui/tabs/base';
 import { Bell, ShieldCheck, UserRound } from 'lucide-react';
 import { useComponentPreview } from '@/components/component-preview';

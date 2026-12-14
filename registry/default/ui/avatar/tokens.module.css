@@ -2,15 +2,44 @@
    Source: tokens/components/avatar.json
    Run: npm run tokens:build */
 
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 @layer component-tokens {
   .root {
-    --avatar-size-xs: calc(var(--spacing) * 6);
-    --avatar-size-sm: calc(var(--spacing) * 8);
-    --avatar-size-md: calc(var(--spacing) * 10);
-    --avatar-size-lg: calc(var(--spacing) * 12);
-    --avatar-size-xl: calc(var(--spacing) * 18);
-    --avatar-radius-circle: 9999px;
-    --avatar-radius-square: 0px;
-    --avatar-radius-rounded: var(--component-radius-sm);
+    --c-avatar-size-xs: var(--avatar-size-xs, calc(var(--spacing) * 6));
+    --c-avatar-size-sm: var(--avatar-size-sm, calc(var(--spacing) * 8));
+    --c-avatar-size-md: var(--avatar-size-md, calc(var(--spacing) * 10));
+    --c-avatar-size-lg: var(--avatar-size-lg, calc(var(--spacing) * 12));
+    --c-avatar-size-xl: var(--avatar-size-xl, calc(var(--spacing) * 18));
+    --c-avatar-text-xs: var(--avatar-text-xs, var(--text-xs));
+    --c-avatar-text-sm: var(--avatar-text-sm, var(--text-xs));
+    --c-avatar-text-md: var(--avatar-text-md, inherit);
+    --c-avatar-text-lg: var(--avatar-text-lg, var(--text-lg));
+    --c-avatar-text-xl: var(--avatar-text-xl, var(--text-lg));
+    --c-avatar-badge-size-xs: var(--avatar-badge-size-xs, calc(var(--spacing) * 5));
+    --c-avatar-badge-size-sm: var(--avatar-badge-size-sm, calc(var(--spacing) * 5));
+    --c-avatar-badge-size-md: var(--avatar-badge-size-md, calc(var(--spacing) * 3));
+    --c-avatar-badge-size-lg: var(--avatar-badge-size-lg, auto);
+    --c-avatar-badge-size-xl: var(--avatar-badge-size-xl, calc(var(--spacing) * 5));
+    --c-avatar-status-size-sm: var(--avatar-status-size-sm, calc(var(--spacing) * 1.5));
+    --c-avatar-status-size-md: var(--avatar-status-size-md, calc(var(--spacing) * 2));
+    --c-avatar-status-size-lg: var(--avatar-status-size-lg, calc(var(--spacing) * 2.5));
+    --c-avatar-status-size-xl: var(--avatar-status-size-xl, calc(var(--spacing) * 3.5));
+    --c-avatar-group-avatar-ring: var(--avatar-group-avatar-ring, var(--background));
+    --c-avatar-group-count-ring: var(--avatar-group-count-ring, var(--background));
+    --c-avatar-root-appearance-ghost-border: var(--avatar-root-appearance-ghost-border, transparent);
+    --c-avatar-root-appearance-ghost-bg: var(--avatar-root-appearance-ghost-bg, transparent);
+    --c-avatar-fallback-border: var(--avatar-fallback-border, var(--border));
+    --c-avatar-fallback-bg: var(--avatar-fallback-bg, var(--accent));
+    --c-avatar-fallback-fg: var(--avatar-fallback-fg, var(--accent-foreground));
+    --c-avatar-status-ring: var(--avatar-status-ring, var(--background));
+    --c-avatar-status-online-bg: var(--avatar-status-online-bg, var(--green-500));
+    --c-avatar-status-offline-bg: var(--avatar-status-offline-bg, var(--gray-400));
+    --c-avatar-status-busy-bg: var(--avatar-status-busy-bg, var(--red-500));
+    --c-avatar-status-away-bg: var(--avatar-status-away-bg, var(--yellow-500));
+    --c-avatar-circle-radius: var(--avatar-circle-radius, 9999px);
+    --c-avatar-square-radius: var(--avatar-square-radius, 0px);
+    --c-avatar-rounded-radius: var(--avatar-rounded-radius, var(--radius-md));
   }
 }

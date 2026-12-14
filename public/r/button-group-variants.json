@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-group-variants",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@toui/tokens"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/button-group/variants.ts",
+      "content": "import { cva } from \"class-variance-authority\";\nimport local from \"./button-group.module.css\";\n\nexport const buttonGroupVariants = cva(\n  \"inline-flex items-stretch\",\n  {\n    variants: {\n      orientation: {\n        horizontal: \"flex-row\",\n        vertical: \"flex-col\",\n      },\n      attached: {\n        true: \"\",\n        false: local.buttonGroupAttachedFalse,\n      },\n    },\n    defaultVariants: {\n      orientation: \"horizontal\",\n      attached: true,\n    },\n  },\n);\n",
+      "type": "registry:ui",
+      "target": "components/ui/button-group/variants.ts"
+    },
+    {
+      "path": "registry/default/ui/button-group/button-group.module.css",
+      "content": "/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */\n@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;\n\n/* Horizontal: inner buttons */\n.root[data-orientation=\"horizontal\"][data-attached=\"true\"] > [data-slot=\"button\"]:not(:first-child):not(:last-child) {\n  border-radius: 0;\n}\n\n.root[data-orientation=\"horizontal\"][data-attached=\"true\"] > [data-slot=\"button\"]:first-child {\n  border-start-end-radius: 0;\n  border-end-end-radius: 0;\n}\n\n.root[data-orientation=\"horizontal\"][data-attached=\"true\"] > [data-slot=\"button\"]:last-child {\n  border-start-start-radius: 0;\n  border-end-start-radius: 0;\n}\n\n.root[data-orientation=\"horizontal\"][data-attached=\"true\"] > [data-slot=\"button\"]:not(:first-child) {\n  margin-inline-start: -1px;\n}\n\n/* Vertical attached */\n.root[data-orientation=\"vertical\"][data-attached=\"true\"] > [data-slot=\"button\"]:not(:first-child):not(:last-child) {\n  border-radius: 0;\n}\n\n.root[data-orientation=\"vertical\"][data-attached=\"true\"] > [data-slot=\"button\"]:first-child {\n  border-end-start-radius: 0;\n  border-end-end-radius: 0;\n}\n\n.root[data-orientation=\"vertical\"][data-attached=\"true\"] > [data-slot=\"button\"]:last-child {\n  border-start-start-radius: 0;\n  border-start-end-radius: 0;\n}\n\n.root[data-orientation=\"vertical\"][data-attached=\"true\"] > [data-slot=\"button\"]:not(:first-child) {\n  margin-block-start: -1px;\n}\n\n/* Z-index fix: active button border shows on top */\n.root[data-attached=\"true\"] > [data-slot=\"button\"]:hover,\n.root[data-attached=\"true\"] > [data-slot=\"button\"]:focus-visible {\n  position: relative;\n  z-index: 1;\n}\n\n/* tokens-to-module: start (generated, rerun the script instead of editing) */\n@layer components {\n  .buttonGroupAttachedFalse {\n    gap: var(--c-button-group-gap);\n  }\n}\n/* tokens-to-module: end */\n",
+      "type": "registry:ui",
+      "target": "components/ui/button-group/button-group.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

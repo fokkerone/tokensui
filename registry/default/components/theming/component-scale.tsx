@@ -6,41 +6,41 @@ export default function ComponentScale() {
   const sizes = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl'] as const
 
   const heightMap: Record<string, string> = {
-    '2xs': 'h-(--component-height-2xs)',
-    'xs':  'h-(--component-height-xs)',
-    'sm':  'h-(--component-height-sm)',
-    'md':  'h-(--component-height-md)',
-    'lg':  'h-(--component-height-lg)',
-    'xl':  'h-(--component-height-xl)',
+    '2xs': 'h-(--components-height-2xs)',
+    'xs':  'h-(--components-height-xs)',
+    'sm':  'h-(--components-height-sm)',
+    'md':  'h-(--components-height-md)',
+    'lg':  'h-(--components-height-lg)',
+    'xl':  'h-(--components-height-xl)',
   }
   const paddingMap: Record<string, string> = {
-    '2xs': 'px-(--component-px-2xs)',
-    'xs':  'px-(--component-px-xs)',
-    'sm':  'px-(--component-px-sm)',
-    'md':  'px-(--component-px-md)',
-    'lg':  'px-(--component-px-lg)',
-    'xl':  'px-(--component-px-xl)',
+    '2xs': 'px-(--components-px-2xs)',
+    'xs':  'px-(--components-px-xs)',
+    'sm':  'px-(--components-px-sm)',
+    'md':  'px-(--components-px-md)',
+    'lg':  'px-(--components-px-lg)',
+    'xl':  'px-(--components-px-xl)',
   }
   const radiusMap: Record<string, string> = {
-    '2xs': 'rounded-(--component-radius-xs)',
-    'xs':  'rounded-(--component-radius-xs)',
-    'sm':  'rounded-(--component-radius-sm)',
-    'md':  'rounded-(--component-radius-md)',
-    'lg':  'rounded-(--component-radius-lg)',
-    'xl':  'rounded-(--component-radius-xl)',
+    '2xs': 'rounded-(--components-radius-xs)',
+    'xs':  'rounded-(--components-radius-xs)',
+    'sm':  'rounded-(--components-radius-sm)',
+    'md':  'rounded-(--components-radius-md)',
+    'lg':  'rounded-(--components-radius-lg)',
+    'xl':  'rounded-(--components-radius-xl)',
   }
 
   return (
     <div className="space-y-6 text-sm">
       <div>
         <h4 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          Component Heights — <code className="font-mono normal-case">--component-height-*</code>
+          Component Heights — <code className="font-mono normal-case">--components-height-*</code>
         </h4>
         <div className="flex flex-wrap items-end gap-3">
           {sizes.map((size) => (
             <div key={size} className="flex flex-col items-center gap-1">
               <div
-                className={`w-16 bg-primary rounded-(--component-radius-md) flex items-center justify-center text-primary-foreground font-mono text-xs ${heightMap[size]}`}
+                className={`w-16 bg-primary rounded-(--components-radius-md) flex items-center justify-center text-primary-foreground font-mono text-xs ${heightMap[size]}`}
               >
                 {size}
               </div>
@@ -52,13 +52,13 @@ export default function ComponentScale() {
 
       <div>
         <h4 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          Component Radii — <code className="font-mono normal-case">--component-radius-*</code>
+          Component Radii — <code className="font-mono normal-case">--components-radius-*</code>
         </h4>
         <div className="flex flex-wrap gap-3">
           {['xs', 'sm', 'md', 'lg', 'xl', 'full'].map((size) => (
             <div key={size} className="flex flex-col items-center gap-1">
               <div
-                className={`h-10 w-24 bg-secondary border border-border flex items-center justify-center text-secondary-foreground font-mono text-xs rounded-(--component-radius-${size})`}
+                className={`h-10 w-24 bg-secondary border border-border flex items-center justify-center text-secondary-foreground font-mono text-xs rounded-(--components-radius-${size})`}
               >
                 {size}
               </div>
@@ -70,14 +70,14 @@ export default function ComponentScale() {
 
       <div>
         <h4 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          Horizontal Padding — <code className="font-mono normal-case">--component-px-*</code>
+          Horizontal Padding — <code className="font-mono normal-case">--components-px-*</code>
         </h4>
         <div className="space-y-2">
           {sizes.map((size) => (
             <div key={size} className="flex items-center gap-3">
               <span className="w-6 text-xs text-muted-foreground font-mono">{size}</span>
               <div
-                className={`h-8 bg-accent border border-border rounded-(--component-radius-md) flex items-center text-accent-foreground font-mono text-xs ${paddingMap[size]}`}
+                className={`h-8 bg-accent border border-border rounded-(--components-radius-md) flex items-center text-accent-foreground font-mono text-xs ${paddingMap[size]}`}
               >
                 <span className="whitespace-nowrap">px-{size}</span>
               </div>

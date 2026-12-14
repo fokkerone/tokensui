@@ -13,6 +13,8 @@ import {
   contextMenuSepartorClasses,
   contextMenuShortcutClasses,
 } from "./variants";
+import tokenStyles from "./tokens.module.css";
+import local from "./context-menu.module.css";
 
 function ContextMenu({
   ...props
@@ -199,7 +201,7 @@ function ContextMenuCheckboxItem({
     >
       <span className="pointer-events-none absolute start-2 flex size-3.5 items-center justify-center">
         <ContextMenuPrimitive.CheckboxItemIndicator>
-          <CheckIcon className="size-4 text-primary" />
+          <CheckIcon className={`size-4 ${tokenStyles.root} ${local.checkIcon}`} />
         </ContextMenuPrimitive.CheckboxItemIndicator>
       </span>
       {children}
@@ -220,7 +222,7 @@ function ContextMenuRadioItem({
     >
       <span className="pointer-events-none absolute start-2 flex size-3.5 items-center justify-center">
         <ContextMenuPrimitive.RadioItemIndicator>
-          <CircleIcon className="size-1.5 fill-primary" />
+          <CircleIcon className={`size-1.5 ${tokenStyles.root} ${local.circleIcon}`} />
         </ContextMenuPrimitive.RadioItemIndicator>
       </span>
       {children}

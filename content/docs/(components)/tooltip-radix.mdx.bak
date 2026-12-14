@@ -56,4 +56,4 @@ Copy and paste the following code into your project’s `components/ui/tooltip.t
 
 ## Credits
 
-- Used [Radix UI](https://www.radix-ui.com/primitives/docs/components/tooltip) for the tooltip component.
+- Used [Base UI](https://www.radix-ui.com/primitives/docs/components/tooltip) for the tooltip component.

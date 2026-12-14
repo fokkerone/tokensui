@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Switch as BaseSwitch } from "./base";
-import { Switch as RadixSwitch } from "./radix";
+import { Switch as RadixSwitch } from "./base";
 
 const meta = {
   title: "UI/Switch",

@@ -1,6 +1,5 @@
-.root {
-  /* Horizontal attached: collapse duplicate borders */
-}
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
 
 /* Horizontal: inner buttons */
 .root[data-orientation="horizontal"][data-attached="true"] > [data-slot="button"]:not(:first-child):not(:last-child) {
@@ -46,3 +45,11 @@
   position: relative;
   z-index: 1;
 }
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .buttonGroupAttachedFalse {
+    gap: var(--c-button-group-gap);
+  }
+}
+/* tokens-to-module: end */

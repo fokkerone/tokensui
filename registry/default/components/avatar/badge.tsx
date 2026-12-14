@@ -4,7 +4,7 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@/registry/default/ui/avatar/base";
-import { Badge } from "@/registry/default/ui/badge/radix";
+import { Badge } from "@/registry/default/ui/badge/base";
 
 export default function AvatarDemo() {
   return (
@@ -16,7 +16,7 @@ export default function AvatarDemo() {
           alt="@maxim.chartier"
         />
         <AvatarFallback>CH</AvatarFallback>
-        <AvatarBadge className="-end-2 -top-2">
+        <AvatarBadge placement="top-end">
           <Badge
             variant="primary"
             size="sm"
@@ -35,7 +35,7 @@ export default function AvatarDemo() {
           alt="@toui"
         />
         <AvatarFallback>CH</AvatarFallback>
-        <AvatarBadge className="-end-2 -bottom-2">
+        <AvatarBadge placement="bottom-end">
           <Badge
             variant="destructive"
             size="sm"

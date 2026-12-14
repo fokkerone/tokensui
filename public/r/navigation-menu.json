@@ -2,10 +2,14 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "navigation-menu",
   "dependencies": [],
+  "registryDependencies": [
+    "@toui/tokens",
+    "@toui/navigation-menu-base"
+  ],
   "files": [
     {
       "path": "registry/default/ui/navigation-menu/index.tsx",
-      "content": "export * from './radix'\n",
+      "content": "export * from './base'\n",
       "type": "registry:ui",
       "target": "components/ui/navigation-menu/index.tsx"
     }

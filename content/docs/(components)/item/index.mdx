@@ -62,6 +62,8 @@ Copy and paste the following code into your project's `components/ui/item/base.t
 
 ## Tokens
 
+<ComponentTokens component="item" />
+
 ## API Reference
 
 This component provides a flexible way to display inline code snippets with optional copy functionality.
@@ -71,7 +73,7 @@ This component provides a flexible way to display inline code snippets with opti
 | **Prop**                                                                                              | **Type**                                                                    | **Default** |
 | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ----------- |
 | `variant` <PopoverInfo>Specifies the code's theme variant.</PopoverInfo>                              | ~enum~ <PopoverInfo> "default" \| "destructive" \| "outline" </PopoverInfo> | `default`   |
-| `size` <PopoverInfo>Sets the size of the code component.</PopoverInfo>                                | ~enum~ <PopoverInfo> "sm" \| "default" \| "lg" </PopoverInfo>               | `default`   |
+| `size` <PopoverInfo>Sets the size of the item.</PopoverInfo>                                          | ~enum~ <PopoverInfo> "xs" \| "sm" \| "md" </PopoverInfo>                     | `md`        |
 | `showCopyButton` <PopoverInfo>Whether to show a copy button next to the code.</PopoverInfo>           | ~boolean~                                                                   | `false`     |
 | `copyText` <PopoverInfo>Custom text to copy when the copy button is clicked.</PopoverInfo>            | ~string~                                                                    | <Na/>       |
 | `asChild` <PopoverInfo>Renders the code as a child element, using the `Slot` component.</PopoverInfo> | ~boolean~                                                                   | `false`     |

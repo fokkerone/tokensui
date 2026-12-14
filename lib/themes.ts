@@ -4,8 +4,8 @@
  * Each entry maps to a `[data-theme="X"]` CSS block in
  * tokens/output/themes/<name>.css which overrides:
  *   • --primary / --ring / sidebar colors
- *   • --radius (cascades into all --radius-* and --component-radius-*)
- *   • --component-height-* / --component-px-* / --component-gap-*
+ *   • --radius (cascades into all --radius-* and --components-radius-*)
+ *   • --components-height-* / --components-px-* / --components-gap-*
  *
  * Dark mode is handled separately by next-themes via the `.dark` class.
  *
@@ -63,6 +63,13 @@ export const COLOR_THEMES: ColorTheme[] = [
     description: 'Playful · pill · energetic',
     primary: 'oklch(0.769 0.188 70.08)',
     primaryDark: 'oklch(0.828 0.189 84.429)',
+  },
+  {
+    name: 'custom',
+    label: 'Custom',
+    description: 'Your theme from the Themeroller',
+    primary: 'var(--primary)',
+    primaryDark: 'var(--primary)',
   },
 ]
 

@@ -1,14 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import { Button } from "@/registry/default/ui/button/radix";
+import { Button } from "@/registry/default/ui/button/base";
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle,
   CardToolbar,
-} from "@/registry/default/ui/card/radix";
+} from "@/registry/default/ui/card/base";
 import {
   ChartConfig,
   ChartContainer,
@@ -129,10 +129,9 @@ export default function LineChart7() {
         <CardContent className="px-6 pb-6 space-y-6">
           {/* Toggle Period Selector */}
           <ToggleGroup
-            type="single"
-            value={selectedPeriod}
+            value={[selectedPeriod]}
             onValueChange={(value) =>
-              value && setSelectedPeriod(value as PeriodKey)
+              value[0] && setSelectedPeriod(value[0] as PeriodKey)
             }
             className="w-full rounded-2xl border border-slate-700/80 p-1.5"
           >

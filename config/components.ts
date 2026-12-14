@@ -351,6 +351,11 @@ export const componentsConfig: DocsConfig = {
           update: true,
         },
         {
+          title: "Float",
+          href: "/docs/float",
+          new: true,
+        },
+        {
           title: "Hover Card",
           href: "/docs/hover-card",
         },

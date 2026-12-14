@@ -1,5 +1,6 @@
 import { Badge } from '@/registry/default/ui/badge/base';
 import { Button } from '@/registry/default/ui/button/base';
+import { Float } from '@/registry/default/ui/float/base';
 import { Bell, CircleCheckBig, MailCheck } from 'lucide-react';
 
 export default function Component() {
@@ -7,32 +8,26 @@ export default function Component() {
     <div className="flex flex-col items-center gap-10">
       <Button variant="outline" className="relative">
         <Bell />
-        <span className="border-2 border-background rounded-full size-3 bg-primary absolute -top-1 -end-1 animate-bounce" />
+        <Float aria-hidden="true" className="border-2 border-background rounded-full size-3 bg-primary animate-bounce" />
       </Button>
 
       <Button variant="outline" size="icon" className="relative">
         <MailCheck />
-        <Badge
-          variant="primary"
-          shape="circle"
-          size="sm"
-          className="absolute top-0 start-full -translate-y-1/2 -translate-x-1/2 rtl:translate-x-1/2"
-        >
-          5
-        </Badge>
+        <Float>
+          <Badge variant="primary" shape="circle" size="sm">
+            5
+          </Badge>
+        </Float>
       </Button>
 
       <Button variant="outline" className="relative">
         <MailCheck />
         Messages
-        <Badge
-          variant="destructive"
-          shape="circle"
-          size="sm"
-          className="absolute top-0 start-full -translate-y-1/2 -translate-x-1/2 rtl:translate-x-1/2"
-        >
-          5
-        </Badge>
+        <Float>
+          <Badge variant="destructive" shape="circle" size="sm">
+            5
+          </Badge>
+        </Float>
       </Button>
 
       <Button variant="outline">

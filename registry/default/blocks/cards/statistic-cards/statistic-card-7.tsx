@@ -1,5 +1,5 @@
-import { Badge } from "@/registry/default/ui/badge/radix";
-import { Card, CardContent } from "@/registry/default/ui/card/radix";
+import { Badge } from "@/registry/default/ui/badge/base";
+import { Card, CardContent } from "@/registry/default/ui/card/base";
 import { ArrowUpRight, TrendingDown, UserPlus } from "lucide-react";
 
 const cards = [

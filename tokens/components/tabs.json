@@ -1,95 +1,311 @@
 {
   "tabs": {
-    "line": {
+    "$parts": [
+      "list"
+    ],
+    "px": {
       "xs": {
         "$type": "dimension",
-        "$value": "0.25rem",
-        "$description": "4px"
+        "$value": "0.5rem",
+        "$description": "Trigger horizontal padding"
       },
       "sm": {
         "$type": "dimension",
-        "$value": "0.25rem",
-        "$description": "4px"
-      },
-      "md": { "$type": "dimension", "$value": "0.5rem", "$description": "8px" },
-      "lg": {
-        "$type": "dimension",
-        "$value": "0.625rem",
-        "$description": "10px"
-      }
-    },
-    "px": {
-      "xs": { "$type": "dimension", "$value": "0.5rem", "$description": "8px" },
-      "sm": {
-        "$type": "dimension",
-        "$value": "0.625rem",
-        "$description": "10px"
+        "$value": "0.625rem"
       },
       "md": {
         "$type": "dimension",
-        "$value": "0.75rem",
-        "$description": "12px"
+        "$value": "0.75rem"
       },
-      "lg": { "$type": "dimension", "$value": "1rem", "$description": "16px" }
+      "lg": {
+        "$type": "dimension",
+        "$value": "1rem"
+      }
     },
     "py": {
       "xs": {
         "$type": "dimension",
         "$value": "0.375rem",
-        "$description": "6px"
+        "$description": "Trigger vertical padding (button/line variants)"
       },
-      "sm": { "$type": "dimension", "$value": "0.5rem", "$description": "8px" },
+      "sm": {
+        "$type": "dimension",
+        "$value": "0.5rem"
+      },
       "md": {
         "$type": "dimension",
-        "$value": "0.625rem",
-        "$description": "10px"
+        "$value": "0.625rem"
       },
       "lg": {
         "$type": "dimension",
-        "$value": "0.625rem",
-        "$description": "10px"
+        "$value": "0.75rem"
       }
     },
     "gap": {
-      "xs": { "$type": "dimension", "$value": "var(--component-gap-xs)" },
-      "sm": { "$type": "dimension", "$value": "var(--component-gap-sm)" },
-      "md": { "$type": "dimension", "$value": "var(--component-gap-sm)" },
-      "lg": { "$type": "dimension", "$value": "var(--component-gap-md)" }
+      "xs": {
+        "$type": "dimension",
+        "$value": "var(--components-gap-xs)",
+        "$description": "Gap between trigger icon and label"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "var(--components-gap-sm)"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "var(--components-gap-sm)"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "var(--components-gap-md)"
+      }
     },
     "text": {
-      "xs": { "$type": "dimension", "$value": "var(--component-text-xs)" },
-      "sm": { "$type": "dimension", "$value": "var(--component-text-xs)" },
-      "md": { "$type": "dimension", "$value": "var(--component-text-sm)" },
-      "lg": { "$type": "dimension", "$value": "var(--component-text-sm)" }
+      "xs": {
+        "$type": "dimension",
+        "$value": "var(--components-text-xs)",
+        "$description": "Trigger font size"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "var(--components-text-xs)"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "var(--components-text-sm)"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "var(--components-text-sm)"
+      }
     },
     "icon-size": {
       "xs": {
         "$type": "dimension",
         "$value": "0.875rem",
-        "$description": "14px"
+        "$description": "Trigger icon size"
       },
       "sm": {
         "$type": "dimension",
-        "$value": "0.875rem",
-        "$description": "14px"
+        "$value": "0.875rem"
       },
-      "md": { "$type": "dimension", "$value": "1rem", "$description": "16px" },
+      "md": {
+        "$type": "dimension",
+        "$value": "1rem"
+      },
       "lg": {
         "$type": "dimension",
-        "$value": "1.25rem",
-        "$description": "20px"
+        "$value": "1.25rem"
       }
     },
     "list-p": {
       "xs": {
         "$type": "dimension",
         "$value": "0.25rem",
-        "$description": "4px — container padding"
+        "$description": "List container padding"
       },
-      "sm": { "$type": "dimension", "$value": "0.25rem" },
-      "md": { "$type": "dimension", "$value": "0.25rem" },
-      "lg": { "$type": "dimension", "$value": "0.375rem" }
+      "sm": {
+        "$type": "dimension",
+        "$value": "0.5rem"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "0.5rem"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "0.5rem"
+      }
     },
-    "radius": { "$type": "dimension", "$value": "var(--component-radius-md)" }
+    "list-gap": {
+      "xs": {
+        "$type": "dimension",
+        "$value": "1rem",
+        "$description": "Gap between triggers in line variant"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "1rem"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "2rem"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "2.25rem"
+      }
+    },
+    "list-radius": {
+      "xs": {
+        "$type": "dimension",
+        "$value": "var(--radius-sm)",
+        "$description": "List container radius (default variant)"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "0px"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "var(--radius-sm)"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "var(--radius-xl)"
+      }
+    },
+    "border-width": {
+      "xs": {
+        "$type": "dimension",
+        "$value": "1px",
+        "$description": "Trigger underline width (line variant)"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "1px"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "2px"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "2px"
+      }
+    },
+    "radius-sm": {
+      "$type": "dimension",
+      "$value": "var(--radius-sm)",
+      "$description": "Trigger radius, small"
+    },
+    "radius-md": {
+      "$type": "dimension",
+      "$value": "var(--radius-md)",
+      "$description": "Trigger radius, medium"
+    },
+    "radius-lg": {
+      "$type": "dimension",
+      "$value": "var(--radius-lg)",
+      "$description": "Trigger radius, large"
+    },
+    "content-ring-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
+    },
+    "list-default-bg": {
+      "$type": "color",
+      "$value": "var(--muted)"
+    },
+    "list-line-border": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "trigger-ring-offset": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "trigger-ring-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
+    },
+    "trigger-icon-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "trigger-fg": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "trigger-icon-fg-selected": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "trigger-default-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "trigger-default-bg-selected": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "trigger-default-fg-hover": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "trigger-default-fg-selected": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "trigger-default-shadow-color-selected": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--black) 5%, transparent)"
+    },
+    "trigger-button-ring-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
+    },
+    "trigger-button-fg": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "trigger-button-fg-hover": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "trigger-button-bg-selected": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "trigger-button-fg-selected": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "trigger-line-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "trigger-line-border": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "trigger-line-border-selected": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "trigger-line-fg-hover": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "trigger-line-fg-selected": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "default-py": {
+      "xs": {
+        "$type": "dimension",
+        "$value": "0.25rem",
+        "$description": "Trigger vertical padding (default variant)"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "0.375rem"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "0.375rem"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "0.625rem"
+      }
+    },
+    "list-default-p": {
+      "md": {
+        "$type": "dimension",
+        "$value": "0.125rem",
+        "$description": "List padding for default variant at md"
+      }
+    }
   }
 }

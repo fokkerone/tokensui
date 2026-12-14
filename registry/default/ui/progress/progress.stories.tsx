@@ -4,7 +4,7 @@ import {
   Progress as RadixProgress,
   // CircularProgress,
   ProgressCircle,
-} from "./radix";
+} from "./base";
 
 const meta = {
   title: "UI/Progress",

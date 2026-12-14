@@ -2,11 +2,19 @@
    Source: tokens/components/accordion.json
    Run: npm run tokens:build */
 
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 @layer component-tokens {
   .root {
-    --accordion-px: var(--component-px-lg);
-    --accordion-py: 1rem;
-    --accordion-gap: var(--component-gap-md);
-    --accordion-radius: var(--component-radius-md);
+    --c-accordion-px: var(--accordion-px, var(--components-px-lg));
+    --c-accordion-py: var(--accordion-py, 1rem);
+    --c-accordion-gap: var(--accordion-gap, var(--components-gap-md));
+    --c-accordion-radius: var(--accordion-radius, var(--components-radius-md));
+    --c-accordion-item-default-border: var(--accordion-item-default-border, var(--border));
+    --c-accordion-item-outline-border: var(--accordion-item-outline-border, var(--border));
+    --c-accordion-item-solid-bg: var(--accordion-item-solid-bg, color-mix(in oklab, var(--accent) 70%, transparent));
+    --c-accordion-trigger-fg: var(--accordion-trigger-fg, var(--foreground));
+    --c-accordion-content-fg: var(--accordion-content-fg, var(--accent-foreground));
   }
 }

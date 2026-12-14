@@ -4,7 +4,7 @@ import {
   Alert,
   AlertIcon,
   AlertTitle,
-} from "@/registry/default/ui/alert/radix";
+} from "@/registry/default/ui/alert/base";
 import { Button } from "@/registry/default/ui/button/base";
 import {
   Form,
@@ -15,7 +15,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/registry/default/ui/form";
-import { Textarea } from "@/registry/default/ui/textarea/radix";
+import { Textarea } from "@/registry/default/ui/textarea/base";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { RiCheckboxCircleFill } from "@remixicon/react";
 import { useForm } from "react-hook-form";

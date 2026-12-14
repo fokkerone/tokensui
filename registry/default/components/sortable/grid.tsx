@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { cn } from "@/registry/default/lib/utils";
-import { Badge } from "@/registry/default/ui/badge/radix";
+import { Badge } from "@/registry/default/ui/badge/base";
 import {
   Sortable,
   SortableItem,

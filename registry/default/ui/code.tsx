@@ -1,7 +1,7 @@
 import * as React from "react";
 import { useCopyToClipboard } from "@/registry/default/hooks/use-copy-to-clipboard";
 import { cn } from "@/registry/default/lib/utils";
-import { Button } from "@/registry/default/ui/button/radix";
+import { Button } from "@/registry/default/ui/button/base";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Check, Copy } from "lucide-react";
 import { Slot as SlotPrimitive } from "radix-ui";
@@ -23,14 +23,14 @@ const codeVariants = cva(
         outline: "border border-border bg-background text-foreground",
       },
       size: {
-        default: "text-sm px-2.5 py-1.5",
+        md: "text-sm px-2.5 py-1.5",
         sm: "text-xs px-2 py-1.5",
         lg: "text-base px-3 py-1.5",
       },
     },
     defaultVariants: {
       variant: "default",
-      size: "default",
+      size: "md",
     },
   },
 );

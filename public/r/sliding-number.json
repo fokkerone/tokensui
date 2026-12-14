@@ -4,6 +4,9 @@
   "dependencies": [
     "framer-motion"
   ],
+  "registryDependencies": [
+    "@toui/tokens"
+  ],
   "files": [
     {
       "path": "registry/default/ui/sliding-number.tsx",

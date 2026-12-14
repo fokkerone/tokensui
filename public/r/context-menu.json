@@ -2,10 +2,14 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "context-menu",
   "dependencies": [],
+  "registryDependencies": [
+    "@toui/tokens",
+    "@toui/context-menu-base"
+  ],
   "files": [
     {
       "path": "registry/default/ui/context-menu/index.tsx",
-      "content": "export * from './radix'\n",
+      "content": "export * from './base'\n",
       "type": "registry:ui",
       "target": "components/ui/context-menu/index.tsx"
     }

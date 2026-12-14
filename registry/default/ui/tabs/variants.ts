@@ -1,60 +1,43 @@
 import { cva } from "class-variance-authority";
-import { tokens } from "@/lib/utils";
-import { tabsTriggerSizes } from "./tokens";
 import styles from "./tokens.module.css";
+import local from "./tabs.module.css";
 
 // ── Tabs List ─────────────────────────────────────────────────────────────────
 
-export const tabsListVariants = cva("flex items-center shrink-0", {
+export const tabsListVariants = cva(`flex items-center shrink-0 ${styles.root}`, {
   variants: {
     variant: {
-      default: "bg-muted",
+      default: local.listDefault,
       button: "",
-      line: "border-b border-border",
+      line: `border-b ${local.listLine}`,
     },
     shape: {
       default: "",
       pill: "rounded-full",
     },
     size: {
-      xs: "p-1",
-      sm: "p-2",
-      md: "p-2",
-      lg: "p-2",
+      xs: local.listSizeXs,
+      sm: local.listSizeSm,
+      md: local.listSizeMd,
+      lg: local.listSizeLg,
     },
   },
   compoundVariants: [
     // Rounded container
-
-    {
-      variant: "default",
-      shape: "default",
-      size: "xs",
-      className: "rounded-sm",
-    },
-    {
-      variant: "default",
-      shape: "default",
-      size: "sm",
-      className: "rounded-(--trulla)",
-    },
+    { variant: "default", shape: "default", size: "xs", className: local.listCompound },
+    { variant: "default", shape: "default", size: "sm", className: local.listCompound2 },
     {
       variant: "default",
       shape: "default",
       size: "md",
-      className: "rounded-sm p-0.5",
+      className: local.listCompound3,
     },
-    {
-      variant: "default",
-      shape: "default",
-      size: "lg",
-      className: "rounded-xl",
-    },
+    { variant: "default", shape: "default", size: "lg", className: local.listCompound4 },
     // Line — wider gaps
-    { variant: "line", size: "xs", className: "gap-4 py-0" },
-    { variant: "line", size: "sm", className: "gap-4 py-0" },
-    { variant: "line", size: "md", className: "gap-8 py-0" },
-    { variant: "line", size: "lg", className: "gap-9 py-0" },
+    { variant: "line", size: "xs", className: `py-0 ${local.listCompound5}` },
+    { variant: "line", size: "sm", className: `py-0 ${local.listCompound6}` },
+    { variant: "line", size: "md", className: `py-0 ${local.listCompound7}` },
+    { variant: "line", size: "lg", className: `py-0 ${local.listCompound8}` },
     // Pill shape
     {
       variant: "default",
@@ -79,54 +62,38 @@ export const tabsListVariants = cva("flex items-center shrink-0", {
 
 // Variants for TabsTrigger
 export const tabsTriggerVariants = cva(
-  `shrink-0 cursor-pointer whitespace-nowrap inline-flex justify-center items-center font-medium ring-offset-background transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:shrink-0 [&_svg]:text-muted-foreground [&:hover_svg]:text-primary [&[data-state=active]_svg]:text-primary ${styles.root}`,
+  `shrink-0 cursor-pointer whitespace-nowrap inline-flex justify-center items-center font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:shrink-0 ${styles.root} ${local.trigger}`,
   {
     variants: {
       variant: {
         default:
-          "text-muted-foreground data-active:bg-background data-active:text-foreground data-[state=active]:bg-background hover:text-foreground data-active:text-foreground data-[state=active]:text-foreground data-[state=active]:shadow-xs data-[state=active]:shadow-black/5",
+          local.triggerDefault,
         button:
-          "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-lg text-accent-foreground hover:text-foreground data-active:bg-accent data-[state=active]:bg-accent data-active:text-foreground data-[state=active]:text-foreground",
-        line: "text-muted-foreground border-transparent data-active:border-primary data-[state=active]:border-primary hover:text-primary data-[state=active]:text-primary data-[state=active]:border-primary data-[state=active]:text-primary",
+          `focus-visible:ring-offset-2 ${local.triggerButton}`,
+        line: local.triggerLine,
       },
       size: {
-        xs: tokens(tabsTriggerSizes, "xs"),
-        sm: tokens(tabsTriggerSizes, "sm"),
-        md: tokens(tabsTriggerSizes, "md"),
-        lg: tokens(tabsTriggerSizes, "lg"),
+        xs: local.triggerSizeXs,
+        sm: local.triggerSizeSm,
+        md: local.triggerSizeMd,
+        lg: local.triggerSizeLg,
       },
     },
     compoundVariants: [
-      { variant: "default", size: "lg", className: "py-2.5 px-4 rounded-md" },
-      { variant: "default", size: "md", className: "py-1.5 px-3 rounded-md" },
-      { variant: "default", size: "sm", className: "py-1.5 px-2.5 rounded-sm" },
-      { variant: "default", size: "xs", className: "py-1 px-2 rounded-sm" },
+      { variant: "default", size: "lg", className: local.triggerCompound },
+      { variant: "default", size: "md", className: local.triggerCompound2 },
+      { variant: "default", size: "sm", className: local.triggerCompound3 },
+      { variant: "default", size: "xs", className: local.triggerCompound4 },
 
-      { variant: "button", size: "lg", className: "py-3 px-4 rounded-lg" },
-      { variant: "button", size: "md", className: "py-2.5 px-3 rounded-lg" },
-      { variant: "button", size: "sm", className: "py-2 px-2.5 rounded-md" },
-      { variant: "button", size: "xs", className: "py-1.5 px-2 rounded-md" },
+      { variant: "button", size: "lg", className: local.triggerCompound5 },
+      { variant: "button", size: "md", className: local.triggerCompound6 },
+      { variant: "button", size: "sm", className: local.triggerCompound7 },
+      { variant: "button", size: "xs", className: local.triggerCompound8 },
 
-      {
-        variant: "line",
-        size: "lg",
-        className: "py-3 border-b-2",
-      },
-      {
-        variant: "line",
-        size: "md",
-        className: "py-2.5 border-b-2",
-      },
-      {
-        variant: "line",
-        size: "sm",
-        className: "py-2 border-b",
-      },
-      {
-        variant: "line",
-        size: "xs",
-        className: "py-1.5 border-b",
-      },
+      { variant: "line", size: "lg", className: local.triggerCompound9 },
+      { variant: "line", size: "md", className: local.triggerCompound10 },
+      { variant: "line", size: "sm", className: local.triggerCompound11 },
+      { variant: "line", size: "xs", className: local.triggerCompound12 },
     ],
     defaultVariants: {
       variant: "default",

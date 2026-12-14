@@ -2,14 +2,21 @@
    Source: tokens/components/hover-card.json
    Run: npm run tokens:build */
 
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 @layer component-tokens {
   .root {
-    --hover-card-width: 16rem;
-    --hover-card-radius: var(--component-radius-md);
-    --hover-card-padding: 0.625rem;
-    --hover-card-radius-bordered: var(--component-radius-sm);
-    --hover-card-padding-bordered: var(--component-px-md);
-    --hover-card-bg: var(--popover);
-    --hover-card-text-color: var(--popover-foreground);
+    --c-hover-card-width: var(--hover-card-width, 16rem);
+    --c-hover-card-radius: var(--hover-card-radius, var(--components-radius-md));
+    --c-hover-card-bg: var(--hover-card-bg, var(--popover));
+    --c-hover-card-popup-ring: var(--hover-card-popup-ring, color-mix(in oklab, var(--foreground) 10%, transparent));
+    --c-hover-card-p: var(--hover-card-p, 0.625rem);
+    --c-hover-card-fg: var(--hover-card-fg, var(--popover-foreground));
+  }
+
+  :global(.dark) .root {
+    --c-hover-card-bg: var(--hover-card-bg, var(--popover));
+    --c-hover-card-fg: var(--hover-card-fg, var(--popover-foreground));
   }
 }

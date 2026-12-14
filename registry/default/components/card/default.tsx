@@ -67,13 +67,11 @@ const users = [
 export default function CardDemo() {
   return (
     <Card className="w-[400px]">
-      <CardHeader className="border-b">
-        <div className="flex items-center justify-between">
-          <CardTitle>Recent Users</CardTitle>
-          <Button size="icon-sm" variant="outline">
-            <Settings />
-          </Button>
-        </div>
+      <CardHeader>
+        <CardTitle>Recent Users</CardTitle>
+        <Button size="icon-sm" variant="outline">
+          <Settings />
+        </Button>
       </CardHeader>
       <CardContent className="py-1">
         {users.map((user) => {

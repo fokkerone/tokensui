@@ -10,7 +10,7 @@ import {
   NavigationMenuList as RadixNavigationMenuList,
   NavigationMenuItem as RadixNavigationMenuItem,
   NavigationMenuLink as RadixNavigationMenuLink,
-} from "./radix";
+} from "./base";
 
 const meta = {
   title: "UI/Navigation Menu",

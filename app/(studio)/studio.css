@@ -1,0 +1,19 @@
+/* Studio chrome colours (namespaced, on :root so portaled popups get them too). Separate from the semantic tokens so the theme under edit
+   (and swatches that show var(--border) etc.) never pick up chrome values. */
+:root {
+  --studio-panel: oklch(0.945 0.005 260);
+  --studio-field: oklch(1 0 0);
+  --studio-muted: oklch(0.895 0.006 260);
+  --studio-line: oklch(0.82 0.008 260);
+  --studio-muted-fg: oklch(0.42 0.012 260);
+  --studio-canvas: oklch(0.88 0.008 260);
+}
+
+.dark {
+  --studio-panel: var(--card);
+  --studio-field: var(--background);
+  --studio-muted: var(--muted);
+  --studio-line: var(--border);
+  --studio-muted-fg: var(--muted-foreground);
+  --studio-canvas: color-mix(in oklab, var(--muted) 40%, transparent);
+}

@@ -1,9 +1,9 @@
 'use client';
 
-import { DirectionProvider as RadixDirectionProvider } from '@radix-ui/react-direction';
+import { DirectionProvider as BaseDirectionProvider } from '@base-ui/react/direction-provider';
 
 const DirectionProvider = ({ children }: { children: React.ReactNode }) => {
-  return <RadixDirectionProvider dir="ltr">{children}</RadixDirectionProvider>;
+  return <BaseDirectionProvider direction="ltr">{children}</BaseDirectionProvider>;
 };
 
 export { DirectionProvider };

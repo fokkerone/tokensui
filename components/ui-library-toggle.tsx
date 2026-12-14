@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/registry/default/lib/utils";
-import { Tabs, TabsList, TabsTrigger } from "@/registry/default/ui/tabs/radix";
+import { Tabs, TabsList, TabsTrigger } from "@/registry/default/ui/tabs/base";
 
 interface UiLibraryToggleProps {
   className?: string;

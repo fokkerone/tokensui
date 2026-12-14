@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { ScrollArea as BaseScrollArea } from "./base";
-import { ScrollArea as RadixScrollArea } from "./radix";
+import { ScrollArea as RadixScrollArea } from "./base";
 
 const meta = {
   title: "UI/Scroll Area",

@@ -2,24 +2,44 @@
    Source: tokens/components/select.json
    Run: npm run tokens:build */
 
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 @layer component-tokens {
   .root {
-    --select-height-xs: var(--component-height-xs);
-    --select-height-sm: var(--component-height-sm);
-    --select-height-md: var(--component-height-md);
-    --select-height-lg: var(--component-height-lg);
-    --select-px-xs: var(--component-px-xs);
-    --select-px-sm: var(--component-px-sm);
-    --select-px-md: var(--component-px-md);
-    --select-px-lg: var(--component-px-md);
-    --select-gap-xs: var(--component-gap-xs);
-    --select-gap-sm: var(--component-gap-xs);
-    --select-gap-md: var(--component-gap-xs);
-    --select-gap-lg: var(--component-gap-sm);
-    --select-text-xs: var(--component-text-sm);
-    --select-text-sm: var(--component-text-sm);
-    --select-text-md: var(--component-text-md);
-    --select-text-lg: var(--component-text-md);
-    --select-radius: var(--component-radius-sm);
+    --c-select-height-sm: var(--select-height-sm, var(--components-height-sm));
+    --c-select-height-md: var(--select-height-md, var(--components-height-md));
+    --c-select-px-sm: var(--select-px-sm, var(--components-px-sm));
+    --c-select-px-md: var(--select-px-md, var(--components-px-sm));
+    --c-select-gap-sm: var(--select-gap-sm, calc(var(--spacing) * 2));
+    --c-select-gap-md: var(--select-gap-md, calc(var(--spacing) * 2));
+    --c-select-text-sm: var(--select-text-sm, var(--components-text-md));
+    --c-select-text-md: var(--select-text-md, var(--components-text-md));
+    --c-select-radius: var(--select-radius, var(--components-radius-md));
+    --c-select-border-width: var(--select-border-width, 1px);
+    --c-select-value-fg: var(--select-value-fg, var(--muted-foreground));
+    --c-select-content-bg: var(--select-content-bg, var(--popover));
+    --c-select-content-fg: var(--select-content-fg, var(--popover-foreground));
+    --c-select-label-fg: var(--select-label-fg, var(--muted-foreground));
+    --c-select-item-bg-focus: var(--select-item-bg-focus, var(--accent));
+    --c-select-item-fg-focus: var(--select-item-fg-focus, var(--accent-foreground));
+    --c-select-item-icon-fg: var(--select-item-icon-fg, var(--muted-foreground));
+    --c-select-scroll-down-button-bg: var(--select-scroll-down-button-bg, var(--popover));
+    --c-select-trigger-border: var(--select-trigger-border, var(--input));
+    --c-select-trigger-placeholder-fg: var(--select-trigger-placeholder-fg, var(--muted-foreground));
+    --c-select-trigger-icon-fg: var(--select-trigger-icon-fg, var(--muted-foreground));
+    --c-select-trigger-border-focus: var(--select-trigger-border-focus, var(--ring));
+    --c-select-trigger-ring-focus: var(--select-trigger-ring-focus, color-mix(in oklab, var(--ring) 50%, transparent));
+    --c-select-trigger-ring-invalid: var(--select-trigger-ring-invalid, color-mix(in oklab, var(--destructive) 20%, transparent));
+    --c-select-trigger-border-invalid: var(--select-trigger-border-invalid, var(--destructive));
+    --c-select-trigger-bg: var(--select-trigger-bg, transparent);
+    --c-select-trigger-bg-hover: var(--select-trigger-bg-hover, color-mix(in oklab, var(--input) 50%, transparent));
+    --c-select-separator-bg: var(--select-separator-bg, var(--border));
+    --c-select-scroll-up-button-bg: var(--select-scroll-up-button-bg, var(--popover));
+  }
+
+  :global(.dark) .root {
+    --c-select-trigger-ring-invalid: var(--select-trigger-ring-invalid, color-mix(in oklab, var(--destructive) 40%, transparent));
+    --c-select-trigger-bg: var(--select-trigger-bg, color-mix(in oklab, var(--input) 30%, transparent));
   }
 }

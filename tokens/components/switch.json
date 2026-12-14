@@ -1,16 +1,90 @@
 {
   "switch": {
     "height": {
-      "sm": { "$type": "dimension", "$value": "1.25rem", "$description": "20px" },
-      "md": { "$type": "dimension", "$value": "1.5rem",  "$description": "24px" },
-      "lg": { "$type": "dimension", "$value": "2rem",    "$description": "32px" },
-      "xl": { "$type": "dimension", "$value": "2.25rem", "$description": "36px" }
+      "sm": {
+        "$type": "dimension",
+        "$value": "1.25rem",
+        "$description": "20px"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "1.5rem",
+        "$description": "24px"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "2rem",
+        "$description": "32px"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "2.25rem",
+        "$description": "36px"
+      }
     },
     "width": {
-      "sm": { "$type": "dimension", "$value": "2rem",    "$description": "32px" },
-      "md": { "$type": "dimension", "$value": "2.5rem",  "$description": "40px" },
-      "lg": { "$type": "dimension", "$value": "3.5rem",  "$description": "56px" },
-      "xl": { "$type": "dimension", "$value": "4rem",    "$description": "64px" }
+      "sm": {
+        "$type": "dimension",
+        "$value": "2rem",
+        "$description": "32px"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "2.5rem",
+        "$description": "40px"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "3.5rem",
+        "$description": "56px"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "4rem",
+        "$description": "64px"
+      }
+    },
+    "ring-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
+    },
+    "ring-offset-focus": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "var(--input)"
+    },
+    "border-invalid": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 60%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--destructive)"
+        }
+      }
+    },
+    "ring-invalid": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 10%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--destructive) 20%, transparent)"
+        }
+      }
+    },
+    "permanent-true-bg": {
+      "$type": "color",
+      "$value": "var(--input)"
+    },
+    "permanent-false-bg-checked": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "thumb-bg": {
+      "$type": "color",
+      "$value": "var(--white)"
     }
   }
 }

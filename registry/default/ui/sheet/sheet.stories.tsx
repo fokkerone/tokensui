@@ -15,7 +15,7 @@ import {
   SheetHeader as RadixSheetHeader,
   SheetTitle as RadixSheetTitle,
   SheetDescription as RadixSheetDescription,
-} from "./radix";
+} from "./base";
 
 const meta = {
   title: "UI/Sheet",

@@ -4,8 +4,8 @@ import React, { ReactNode, useEffect, useRef, useState } from "react";
 import { useCopyToClipboard } from "@/registry/default/hooks/use-copy-to-clipboard";
 import { cn } from "@/registry/default/lib/utils";
 import { Button } from "@/registry/default/ui/button/base";
-import { Tabs, TabsList, TabsTrigger } from "@/registry/default/ui/tabs/radix";
-import { DirectionProvider } from "@radix-ui/react-direction";
+import { Tabs, TabsList, TabsTrigger } from "@/registry/default/ui/tabs/base";
+import { DirectionProvider } from "@base-ui/react/direction-provider";
 import {
   Check,
   Copy,
@@ -22,7 +22,7 @@ import {
 } from "@/lib/analytics";
 import { useUiLibrary } from "@/providers/ui-library-provider";
 import { CliCodeCopyButton } from "./cli-code-copy-button";
-import { OpenInV0Button } from "./open-in-v0-button";
+import { OpenInThemerollerButton } from "./open-in-themeroller-button";
 
 type themeType = "dark" | "light" | "";
 
@@ -233,7 +233,7 @@ function ComponentPreviewToolbar() {
           <ReloadButton />
           <PreviewCopyCodeButton />
 
-          {path && <OpenInV0Button name={path.replaceAll("/", "-")} />}
+          <OpenInThemerollerButton name={path?.split("/")[0]} />
         </div>
       </div>
     </div>
@@ -284,13 +284,7 @@ function ComponentPreviewDemo() {
         // Clear the component first to show loading state
         setComponent(null);
 
-        // Adjust path based on UI library
-        // For Base UI: button/default → button/default (unchanged, base is default)
-        // For Radix UI: button/default → button-radix/default
-        const componentPath =
-          uiLibrary === "radix" && !path.split("/")[0].endsWith("-radix")
-            ? path.replace(/^([^/]+)/, "$1-radix")
-            : path;
+        const componentPath = path;
 
         const ComponentModule = await import(
           `@/registry/default/components/${componentPath}`
@@ -341,7 +335,7 @@ function ComponentPreviewDemo() {
 
   // Direct render mode
   return (
-    <DirectionProvider dir={rtl ? "rtl" : "ltr"}>
+    <DirectionProvider direction={rtl ? "rtl" : "ltr"}>
       <div
         className={cn(
           `flex lg:min-h-87.5 grow justify-center items-start bg-border/20 border

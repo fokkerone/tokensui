@@ -5,7 +5,7 @@ import Link from "next/link";
 //import dynamic from "next/dynamic";
 import { useCopyToClipboard } from "@/registry/default/hooks/use-copy-to-clipboard";
 import { cn } from "@/registry/default/lib/utils";
-import { Button } from "@/registry/default/ui/button/radix";
+import { Button } from "@/registry/default/ui/button/base";
 import {
   ResizableHandle,
   ResizablePanel,

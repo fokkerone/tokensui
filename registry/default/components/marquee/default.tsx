@@ -2,8 +2,8 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/registry/default/ui/avatar/radix";
-import { Card, CardContent } from "@/registry/default/ui/card/radix";
+} from "@/registry/default/ui/avatar/base";
+import { Card, CardContent } from "@/registry/default/ui/card/base";
 import { Marquee } from "@/registry/default/ui/marquee";
 
 // Unique reviews data

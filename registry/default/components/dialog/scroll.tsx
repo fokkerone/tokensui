@@ -9,7 +9,7 @@ import {
   DialogTrigger,
 } from '@/registry/default/ui/dialog/base';
 import { ScrollArea } from '@/registry/default/ui/scroll-area/base';
-import { Button } from '@/registry/default/ui/button/radix';
+import { Button } from '@/registry/default/ui/button/base';
 
 export default function BaseDialogScroll() {
   const faqSections = [

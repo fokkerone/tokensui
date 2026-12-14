@@ -1,0 +1,7 @@
+{
+  "border-width": {
+    "$type": "dimension",
+    "$value": "1px",
+    "$description": "Base border width. Components read it via their border-width-<size> tokens; themes change it to restyle every border."
+  }
+}

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { ChevronLeft, ChevronRight, AlignLeft, AlignCenter, AlignRight } from "lucide-react";
-import { Button } from "@/registry/default/ui/button/radix";
-import { ButtonGroup } from "./radix";
+import { Button } from "@/registry/default/ui/button/base";
+import { ButtonGroup } from "./base";
 
 const meta = {
   title: "UI/Button Group",

@@ -17,20 +17,20 @@ import {
   TrendingUpIcon,
 } from "lucide-react";
 
-import { Button } from "@/registry/default/ui/button/radix";
-import { Separator } from "@/registry/default/ui/separator/radix";
-import { ScrollArea } from "@/registry/default/ui/scroll-area/radix";
-import { Card, CardContent } from "@/registry/default/ui/card/radix";
+import { Button } from "@/registry/default/ui/button/base";
+import { Separator } from "@/registry/default/ui/separator/base";
+import { ScrollArea } from "@/registry/default/ui/scroll-area/base";
+import { Card, CardContent } from "@/registry/default/ui/card/base";
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/registry/default/ui/avatar/radix";
+} from "@/registry/default/ui/avatar/base";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/registry/default/ui/collapsible/radix";
+} from "@/registry/default/ui/collapsible/base";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -38,7 +38,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/registry/default/ui/breadcrumb/radix";
+} from "@/registry/default/ui/breadcrumb/base";
 import {
   Sidebar,
   SidebarContent,
@@ -56,7 +56,7 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
-} from "@/components/ui/sidebar";
+} from "@/registry/default/ui/sidebar/base";
 
 import LogoSvg from "@/assets/svg/logo";
 // import SearchDialog from "@/components/shadcn-studio/blocks/dialog-search";

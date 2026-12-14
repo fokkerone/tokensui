@@ -2,11 +2,19 @@
    Source: tokens/components/popover.json
    Run: npm run tokens:build */
 
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 @layer component-tokens {
   .root {
-    --popover-px: var(--components-px-lg);
-    --popover-py: var(--components-px-md);
-    --popover-radius: var(--components-radius-lg);
-    --popover-max-width: 24rem;
+    --c-popover-px: var(--popover-px, var(--components-px-lg));
+    --c-popover-py: var(--popover-py, var(--components-px-md));
+    --c-popover-radius: var(--popover-radius, var(--components-radius-lg));
+    --c-popover-max-width: var(--popover-max-width, 24rem);
+    --c-popover-arrow-bg: var(--popover-arrow-bg, var(--popover));
+    --c-popover-content-base-bg: var(--popover-content-base-bg, var(--popover));
+    --c-popover-content-base-fg: var(--popover-content-base-fg, var(--popover-foreground));
+    --c-popover-content-base-shadow-color: var(--popover-content-base-shadow-color, color-mix(in oklab, var(--black) 5%, transparent));
+    --c-popover-arrow-border: var(--popover-arrow-border, var(--border));
   }
 }

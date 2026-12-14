@@ -2,25 +2,115 @@
    Source: tokens/components/alert.json
    Run: npm run tokens:build */
 
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 @layer component-tokens {
   .root {
-    --alert-px-sm: var(--component-px-md);
-    --alert-px-md: var(--component-px-md);
-    --alert-px-lg: var(--component-px-lg);
-    --alert-py-sm: 0.625rem;
-    --alert-py-md: 0.875rem;
-    --alert-py-lg: 1rem;
-    --alert-gap-sm: var(--component-gap-sm);
-    --alert-gap-md: var(--component-gap-md);
-    --alert-gap-lg: var(--component-gap-md);
-    --alert-text: inherit;
-    --alert-icon-size-sm: 1rem;
-    --alert-icon-size-md: 1.25rem;
-    --alert-icon-size-lg: 1.5rem;
-    --alert-radius-sm: var(--component-radius-sm);
-    --alert-radius-md: var(--component-radius-md);
-    --alert-radius-lg: var(--component-radius-md);
-    --alert-bg: transparent;
-    --alert-border: transparent;
+    --c-alert-px-sm: var(--alert-px-sm, var(--components-px-sm));
+    --c-alert-px-md: var(--alert-px-md, calc(var(--spacing) * 3.5));
+    --c-alert-px-lg: var(--alert-px-lg, var(--components-px-md));
+    --c-alert-py-sm: var(--alert-py-sm, calc(var(--spacing) * 2.5));
+    --c-alert-py-md: var(--alert-py-md, calc(var(--spacing) * 3.5));
+    --c-alert-py-lg: var(--alert-py-lg, var(--components-px-md));
+    --c-alert-gap-sm: var(--alert-gap-sm, var(--components-gap-md));
+    --c-alert-gap-md: var(--alert-gap-md, calc(var(--spacing) * 2.5));
+    --c-alert-gap-lg: var(--alert-gap-lg, var(--components-gap-lg));
+    --c-alert-text-sm: var(--alert-text-sm, var(--components-text-sm));
+    --c-alert-text-md: var(--alert-text-md, var(--components-text-md));
+    --c-alert-text-lg: var(--alert-text-lg, var(--components-text-lg));
+    --c-alert-icon-size-sm: var(--alert-icon-size-sm, calc(var(--spacing) * 4));
+    --c-alert-icon-size-md: var(--alert-icon-size-md, calc(var(--spacing) * 5));
+    --c-alert-icon-size-lg: var(--alert-icon-size-lg, calc(var(--spacing) * 6));
+    --c-alert-radius-sm: var(--alert-radius-sm, var(--components-radius-md));
+    --c-alert-radius-md: var(--alert-radius-md, var(--components-radius-lg));
+    --c-alert-radius-lg: var(--alert-radius-lg, var(--components-radius-lg));
+    --c-alert-border-width: var(--alert-border-width, 1px);
+    --c-alert-appearance-stroke-fg: var(--alert-appearance-stroke-fg, var(--foreground));
+    --c-alert-secondary-solid-bg: var(--alert-secondary-solid-bg, var(--muted));
+    --c-alert-secondary-solid-fg: var(--alert-secondary-solid-fg, var(--foreground));
+    --c-alert-primary-solid-bg: var(--alert-primary-solid-bg, var(--primary));
+    --c-alert-primary-solid-fg: var(--alert-primary-solid-fg, var(--primary-foreground));
+    --c-alert-destructive-solid-bg: var(--alert-destructive-solid-bg, var(--destructive));
+    --c-alert-destructive-solid-fg: var(--alert-destructive-solid-fg, var(--destructive-foreground));
+    --c-alert-success-solid-bg: var(--alert-success-solid-bg, var(--color-success,var(--color-green-500)));
+    --c-alert-success-solid-fg: var(--alert-success-solid-fg, var(--color-success-foreground,var(--color-white)));
+    --c-alert-info-solid-bg: var(--alert-info-solid-bg, var(--color-info,var(--color-violet-600)));
+    --c-alert-info-solid-fg: var(--alert-info-solid-fg, var(--color-info-foreground,var(--color-white)));
+    --c-alert-warning-solid-bg: var(--alert-warning-solid-bg, var(--color-warning,var(--color-yellow-500)));
+    --c-alert-warning-solid-fg: var(--alert-warning-solid-fg, var(--color-warning-foreground,var(--color-white)));
+    --c-alert-mono-solid-bg: var(--alert-mono-solid-bg, var(--zinc-950));
+    --c-alert-mono-solid-fg: var(--alert-mono-solid-fg, var(--white));
+    --c-alert-secondary-outline-border: var(--alert-secondary-outline-border, var(--border));
+    --c-alert-secondary-outline-bg: var(--alert-secondary-outline-bg, var(--background));
+    --c-alert-secondary-outline-fg: var(--alert-secondary-outline-fg, var(--foreground));
+    --c-alert-close-secondary-outline-fg: var(--alert-close-secondary-outline-fg, var(--foreground));
+    --c-alert-primary-outline-border: var(--alert-primary-outline-border, var(--border));
+    --c-alert-primary-outline-bg: var(--alert-primary-outline-bg, var(--background));
+    --c-alert-primary-outline-fg: var(--alert-primary-outline-fg, var(--primary));
+    --c-alert-close-primary-outline-fg: var(--alert-close-primary-outline-fg, var(--foreground));
+    --c-alert-destructive-outline-border: var(--alert-destructive-outline-border, var(--border));
+    --c-alert-destructive-outline-bg: var(--alert-destructive-outline-bg, var(--background));
+    --c-alert-destructive-outline-fg: var(--alert-destructive-outline-fg, var(--destructive));
+    --c-alert-close-destructive-outline-fg: var(--alert-close-destructive-outline-fg, var(--foreground));
+    --c-alert-success-outline-border: var(--alert-success-outline-border, var(--border));
+    --c-alert-success-outline-bg: var(--alert-success-outline-bg, var(--background));
+    --c-alert-success-outline-fg: var(--alert-success-outline-fg, var(--color-success,var(--color-green-500)));
+    --c-alert-close-success-outline-fg: var(--alert-close-success-outline-fg, var(--foreground));
+    --c-alert-info-outline-border: var(--alert-info-outline-border, var(--border));
+    --c-alert-info-outline-bg: var(--alert-info-outline-bg, var(--background));
+    --c-alert-info-outline-fg: var(--alert-info-outline-fg, var(--color-info,var(--color-violet-600)));
+    --c-alert-close-info-outline-fg: var(--alert-close-info-outline-fg, var(--foreground));
+    --c-alert-warning-outline-border: var(--alert-warning-outline-border, var(--border));
+    --c-alert-warning-outline-bg: var(--alert-warning-outline-bg, var(--background));
+    --c-alert-warning-outline-fg: var(--alert-warning-outline-fg, var(--color-warning,var(--color-yellow-500)));
+    --c-alert-close-warning-outline-fg: var(--alert-close-warning-outline-fg, var(--foreground));
+    --c-alert-mono-outline-border: var(--alert-mono-outline-border, var(--border));
+    --c-alert-mono-outline-bg: var(--alert-mono-outline-bg, var(--background));
+    --c-alert-mono-outline-fg: var(--alert-mono-outline-fg, var(--foreground));
+    --c-alert-close-mono-outline-fg: var(--alert-close-mono-outline-fg, var(--foreground));
+    --c-alert-secondary-light-bg: var(--alert-secondary-light-bg, var(--muted));
+    --c-alert-secondary-light-border: var(--alert-secondary-light-border, var(--border));
+    --c-alert-secondary-light-fg: var(--alert-secondary-light-fg, var(--foreground));
+    --c-alert-primary-light-fg: var(--alert-primary-light-fg, var(--foreground));
+    --c-alert-primary-light-bg: var(--alert-primary-light-bg, var(--color-primary-soft,var(--color-blue-50)));
+    --c-alert-primary-light-border: var(--alert-primary-light-border, var(--color-primary-alpha,var(--color-blue-100)));
+    --c-alert-icon-primary-light-fg: var(--alert-icon-primary-light-fg, var(--primary));
+    --c-alert-destructive-light-bg: var(--alert-destructive-light-bg, var(--color-destructive-soft,var(--color-red-50)));
+    --c-alert-destructive-light-border: var(--alert-destructive-light-border, var(--color-destructive-alpha,var(--color-red-100)));
+    --c-alert-destructive-light-fg: var(--alert-destructive-light-fg, var(--foreground));
+    --c-alert-icon-destructive-light-fg: var(--alert-icon-destructive-light-fg, var(--destructive));
+    --c-alert-success-light-bg: var(--alert-success-light-bg, var(--color-success-soft,var(--color-green-50)));
+    --c-alert-success-light-border: var(--alert-success-light-border, var(--color-success-alpha,var(--color-green-200)));
+    --c-alert-success-light-fg: var(--alert-success-light-fg, var(--foreground));
+    --c-alert-icon-success-light-fg: var(--alert-icon-success-light-fg, var(--color-success-foreground,var(--color-green-600)));
+    --c-alert-info-light-bg: var(--alert-info-light-bg, var(--color-info-soft,var(--color-violet-50)));
+    --c-alert-info-light-border: var(--alert-info-light-border, var(--color-info-alpha,var(--color-violet-100)));
+    --c-alert-info-light-fg: var(--alert-info-light-fg, var(--foreground));
+    --c-alert-icon-info-light-fg: var(--alert-icon-info-light-fg, var(--color-info-foreground,var(--color-violet-600)));
+    --c-alert-warning-light-bg: var(--alert-warning-light-bg, var(--color-warning-soft,var(--color-yellow-50)));
+    --c-alert-warning-light-border: var(--alert-warning-light-border, var(--color-warning-alpha,var(--color-yellow-200)));
+    --c-alert-warning-light-fg: var(--alert-warning-light-fg, var(--foreground));
+    --c-alert-icon-warning-light-fg: var(--alert-icon-warning-light-fg, var(--color-warning-foreground,var(--color-yellow-600)));
+    --c-alert-icon-mono-primary-fg: var(--alert-icon-mono-primary-fg, var(--primary));
+    --c-alert-icon-mono-warning-fg: var(--alert-icon-mono-warning-fg, var(--color-warning-foreground,var(--color-yellow-600)));
+    --c-alert-icon-mono-success-fg: var(--alert-icon-mono-success-fg, var(--color-success-foreground,var(--color-green-600)));
+    --c-alert-icon-mono-destructive-fg: var(--alert-icon-mono-destructive-fg, var(--destructive));
+    --c-alert-icon-mono-info-fg: var(--alert-icon-mono-info-fg, var(--color-info-foreground,var(--color-violet-600)));
+  }
+
+  :global(.dark) .root {
+    --c-alert-mono-solid-bg: var(--alert-mono-solid-bg, var(--zinc-300));
+    --c-alert-mono-solid-fg: var(--alert-mono-solid-fg, var(--black));
+    --c-alert-primary-light-bg: var(--alert-primary-light-bg, var(--color-primary-soft,var(--color-blue-950)));
+    --c-alert-primary-light-border: var(--alert-primary-light-border, var(--color-primary-alpha,var(--color-blue-900)));
+    --c-alert-destructive-light-bg: var(--alert-destructive-light-bg, var(--color-destructive-soft,var(--color-red-950)));
+    --c-alert-destructive-light-border: var(--alert-destructive-light-border, var(--color-destructive-alpha,var(--color-red-900)));
+    --c-alert-success-light-bg: var(--alert-success-light-bg, var(--color-success-soft,var(--color-green-950)));
+    --c-alert-success-light-border: var(--alert-success-light-border, var(--color-success-alpha,var(--color-green-900)));
+    --c-alert-info-light-bg: var(--alert-info-light-bg, var(--color-info-soft,var(--color-violet-950)));
+    --c-alert-info-light-border: var(--alert-info-light-border, var(--color-info-alpha,var(--color-violet-900)));
+    --c-alert-warning-light-bg: var(--alert-warning-light-bg, var(--color-warning-soft,var(--color-yellow-950)));
+    --c-alert-warning-light-border: var(--alert-warning-light-border, var(--color-warning-alpha,var(--color-yellow-900)));
   }
 }

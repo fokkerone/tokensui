@@ -1,4 +1,5 @@
 import * as React from "react";
+import { withAsChild, type AsChildProp } from "@/registry/default/lib/as-child";
 import { Tooltip as TooltipPrimitive } from "@base-ui/react";
 
 import { cn } from "@/lib/utils";
@@ -11,12 +12,13 @@ import type { VariantProps } from "class-variance-authority";
 
 function TooltipProvider({
   delay = 0,
+  delayDuration,
   ...props
-}: React.ComponentProps<typeof TooltipPrimitive.Provider>) {
+}: React.ComponentProps<typeof TooltipPrimitive.Provider> & { delayDuration?: number }) {
   return (
     <TooltipPrimitive.Provider
       data-slot="tooltip-provider"
-      delay={delay}
+      delay={delayDuration ?? delay}
       {...props}
     />
   );
@@ -30,8 +32,8 @@ function Tooltip({
 
 function TooltipTrigger({
   ...props
-}: React.ComponentProps<typeof TooltipPrimitive.Trigger>) {
-  return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />;
+}: React.ComponentProps<typeof TooltipPrimitive.Trigger> & AsChildProp) {
+  return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...withAsChild(props)} />;
 }
 
 export interface TooltipContentProps

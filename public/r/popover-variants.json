@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover-variants",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@toui/tokens"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/popover/variants.ts",
+      "content": "import { cva } from 'class-variance-authority'\nimport styles from './tokens.module.css'\nimport local from './popover.module.css'\n\n/**\n * Popover variants — Tier 3 token wiring.\n */\n\n// Base UI popup (Popover.Popup)\nexport const popoverContentBaseVariants = cva(\n  `z-50 border outline-hidden data-[open]:animate-in data-[closed]:animate-out data-[closed]:fade-out-0 data-[open]:fade-in-0 data-[closed]:zoom-out-95 data-[open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 origin-(--transform-origin) ${styles.root} ${local.contentBase}`,\n)\n\n// Base UI arrow (Popover.Arrow)\nexport const popoverArrowVariants = cva(\n  'z-50 data-[side=bottom]:top-[-8px] data-[side=left]:right-[-13px] data-[side=left]:rotate-90 data-[side=right]:left-[-13px] data-[side=right]:-rotate-90 data-[side=top]:bottom-[-8px] data-[side=top]:rotate-180',\n)\n",
+      "type": "registry:ui",
+      "target": "components/ui/popover/variants.ts"
+    },
+    {
+      "path": "registry/default/ui/popover/tokens.module.css",
+      "content": "/* popover tokens — AUTO-GENERATED, do not edit\n   Source: tokens/components/popover.json\n   Run: npm run tokens:build */\n\n/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */\n@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;\n\n@layer component-tokens {\n  .root {\n    --c-popover-px: var(--popover-px, var(--components-px-lg));\n    --c-popover-py: var(--popover-py, var(--components-px-md));\n    --c-popover-radius: var(--popover-radius, var(--components-radius-lg));\n    --c-popover-max-width: var(--popover-max-width, 24rem);\n    --c-popover-arrow-bg: var(--popover-arrow-bg, var(--popover));\n    --c-popover-content-base-bg: var(--popover-content-base-bg, var(--popover));\n    --c-popover-content-base-fg: var(--popover-content-base-fg, var(--popover-foreground));\n    --c-popover-content-base-shadow-color: var(--popover-content-base-shadow-color, color-mix(in oklab, var(--black) 5%, transparent));\n    --c-popover-arrow-border: var(--popover-arrow-border, var(--border));\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/popover/tokens.module.css"
+    },
+    {
+      "path": "registry/default/ui/popover/popover.module.css",
+      "content": "/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */\n@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;\n\n/* popover: styles driven by --c-popover-* tokens. Plain Tailwind classes stay in the components. */\n\n/* tokens-to-module: start (generated, rerun the script instead of editing) */\n@layer components {\n  .arrowPath {\n    fill: var(--c-popover-arrow-bg);\n  }\n\n  .arrowPath2 {\n    fill: var(--c-popover-arrow-border);\n  }\n\n  .contentBase {\n    max-width: var(--c-popover-max-width);\n    border-radius: var(--c-popover-radius);\n    background-color: var(--c-popover-content-base-bg);\n    padding-inline: var(--c-popover-px);\n    padding-block: var(--c-popover-py);\n    color: var(--c-popover-content-base-fg);\n    --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color, #0000001a), 0 2px 4px -2px var(--tw-shadow-color, #0000001a);\n    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);\n    --tw-shadow-color: var(--c-popover-content-base-shadow-color);\n  }\n\n  @supports (color: color-mix(in lab, red, red)) {\n    .contentBase {\n      --tw-shadow-color: color-mix(in oklab, var(--c-popover-content-base-shadow-color) var(--tw-shadow-alpha), transparent);\n    }\n  }\n}\n/* tokens-to-module: end */\n",
+      "type": "registry:ui",
+      "target": "components/ui/popover/popover.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -2,10 +2,17 @@
    Source: tokens/components/scroll-area.json
    Run: npm run tokens:build */
 
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 @layer component-tokens {
   .root {
-    --scroll-area-size: var(--component-gap-md);
-    --scroll-area-padding: 1px;
-    --scroll-area-thumb-radius: var(--component-radius-full);
+    --c-scroll-area-size: var(--scroll-area-size, var(--components-gap-md));
+    --c-scroll-area-thumb-radius: var(--scroll-area-thumb-radius, var(--components-radius-full));
+    --c-scroll-area-viewport-ring-focus: var(--scroll-area-viewport-ring-focus, color-mix(in oklab, var(--ring) 50%, transparent));
+    --c-scroll-area-scrollbar-orientation-vertical-border: var(--scroll-area-scrollbar-orientation-vertical-border, transparent);
+    --c-scroll-area-scrollbar-orientation-horizontal-border: var(--scroll-area-scrollbar-orientation-horizontal-border, transparent);
+    --c-scroll-area-thumb-bg: var(--scroll-area-thumb-bg, var(--border));
+    --c-scroll-area-p: var(--scroll-area-p, 1px);
   }
 }

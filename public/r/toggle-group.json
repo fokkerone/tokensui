@@ -2,10 +2,14 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "toggle-group",
   "dependencies": [],
+  "registryDependencies": [
+    "@toui/tokens",
+    "@toui/toggle-group-base"
+  ],
   "files": [
     {
       "path": "registry/default/ui/toggle-group/index.tsx",
-      "content": "export * from './radix'\n",
+      "content": "export * from './base'\n",
       "type": "registry:ui",
       "target": "components/ui/toggle-group/index.tsx"
     }

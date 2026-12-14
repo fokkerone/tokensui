@@ -1,9 +1,43 @@
 {
   "dialog": {
-    "px": { "$type": "dimension", "$value": "var(--components-px-xl)", "$description": "22px" },
-    "py": { "$type": "dimension", "$value": "var(--components-px-xl)" },
-    "gap": { "$type": "dimension", "$value": "var(--components-gap-lg)", "$description": "12px — section gap" },
-    "radius": { "$type": "dimension", "$value": "var(--components-radius-lg)" },
-    "max-width": { "$type": "dimension", "$value": "32rem", "$description": "512px — sm breakpoint" }
+    "px": {
+      "$type": "dimension",
+      "$value": "var(--components-px-xl)",
+      "$description": "22px"
+    },
+    "py": {
+      "$type": "dimension",
+      "$value": "var(--components-px-xl)"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "var(--components-gap-lg)",
+      "$description": "12px — section gap"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "var(--components-radius-lg)"
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": "32rem",
+      "$description": "512px — sm breakpoint"
+    },
+    "description-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "backdrop-bg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--black) 30%, transparent)"
+    },
+    "popup-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "popup-shadow-color": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--black) 5%, transparent)"
+    }
   }
 }

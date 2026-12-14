@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "as-child",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/default/lib/as-child.ts",
+      "content": "import * as React from \"react\";\n\nexport type AsChildProp = { asChild?: boolean };\n\nconst isButtonLike = (el: React.ReactElement) => {\n  const t = el.type as { displayName?: string; name?: string } | string;\n  return typeof t === \"string\" ? t === \"button\" : /Button$/.test(t.displayName ?? t.name ?? \"\");\n};\n\n/**\n * Maps the Radix-style `asChild` prop to Base UI's `render` prop.\n * With `nativeButton`, also tells Base UI whether the child is a real button.\n */\nexport function withAsChild<P extends { children?: React.ReactNode }>(\n  props: P & AsChildProp,\n  options?: { nativeButton?: boolean },\n): P {\n  const { asChild, children, ...rest } = props;\n  if (asChild && React.isValidElement(children)) {\n    const extra = options?.nativeButton ? { nativeButton: isButtonLike(children) } : {};\n    return { ...extra, ...rest, render: children } as unknown as P;\n  }\n  return { ...rest, children } as unknown as P;\n}\n",
+      "type": "registry:lib",
+      "target": ""
+    }
+  ],
+  "type": "registry:lib"
+}

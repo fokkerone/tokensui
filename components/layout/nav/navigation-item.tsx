@@ -20,7 +20,6 @@ export const NavigationItem = forwardRef<HTMLAnchorElement, NavigationItemProps>
       setHoveredIndex,
       openMegaMenu,
       closeMegaMenu,
-      toggleMegaMenu,
     } = useNavigation();
 
     const isHovered = hoveredIndex === index;
@@ -34,11 +33,8 @@ export const NavigationItem = forwardRef<HTMLAnchorElement, NavigationItemProps>
       }
     };
 
-    const handleClick = (e: React.MouseEvent) => {
-      if (hasMegaMenu) {
-        e.preventDefault();
-        toggleMegaMenu();
-      }
+    const handleClick = () => {
+      if (hasMegaMenu) closeMegaMenu();
     };
 
     return (

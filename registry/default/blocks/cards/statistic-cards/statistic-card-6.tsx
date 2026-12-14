@@ -1,7 +1,7 @@
 "use client";
 
-import { Badge } from "@/registry/default/ui/badge/radix";
-import { Button } from "@/registry/default/ui/button/radix";
+import { Badge } from "@/registry/default/ui/badge/base";
+import { Button } from "@/registry/default/ui/button/base";
 import {
   Card,
   CardContent,
@@ -9,7 +9,7 @@ import {
   CardHeader,
   CardTitle,
   CardToolbar,
-} from "@/registry/default/ui/card/radix";
+} from "@/registry/default/ui/card/base";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -17,8 +17,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/registry/default/ui/dropdown-menu";
-import { Progress } from "@/registry/default/ui/progress/radix";
-import { Separator } from "@/registry/default/ui/separator/radix";
+import { Progress } from "@/registry/default/ui/progress/base";
+import { Separator } from "@/registry/default/ui/separator/base";
 import {
   BadgeAlertIcon,
   CheckCircle,

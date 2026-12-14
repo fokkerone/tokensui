@@ -1,0 +1,23 @@
+/* field tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/field.json
+   Run: npm run tokens:build */
+
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+@layer component-tokens {
+  .root {
+    --c-field-fg-invalid: var(--field-fg-invalid, var(--destructive));
+    --c-field-label-bg-checked: var(--field-label-bg-checked, color-mix(in oklab, var(--primary) 5%, transparent));
+    --c-field-label-border-checked: var(--field-label-border-checked, var(--primary));
+    --c-field-description-fg: var(--field-description-fg, var(--muted-foreground));
+    --c-field-description-link-fg-hover: var(--field-description-link-fg-hover, var(--primary));
+    --c-field-separator-content-bg: var(--field-separator-content-bg, var(--background));
+    --c-field-separator-content-fg: var(--field-separator-content-fg, var(--muted-foreground));
+    --c-field-error-fg: var(--field-error-fg, var(--destructive));
+  }
+
+  :global(.dark) .root {
+    --c-field-label-bg-checked: var(--field-label-bg-checked, color-mix(in oklab, var(--primary) 10%, transparent));
+  }
+}

@@ -5,7 +5,7 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "@/registry/default/ui/tooltip/radix";
+} from "@/registry/default/ui/tooltip/base";
 import { Check } from "lucide-react";
 import { trackBlockCliCopy } from "@/lib/analytics";
 import { useConfig } from "@/hooks/use-config";

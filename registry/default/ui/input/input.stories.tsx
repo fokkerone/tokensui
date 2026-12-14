@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Input as BaseInput } from "./base";
-import { Input as RadixInput } from "./radix";
+import { Input as RadixInput } from "./base";
 
 const meta = {
   title: "UI/Input",
@@ -9,11 +9,11 @@ const meta = {
   argTypes: {
     placeholder: { control: "text" },
     disabled: { control: "boolean" },
-    size: { control: "select", options: ["sm", "md", "lg"] },
+    inputSize: { control: "select", options: ["sm", "md", "lg"] },
   },
   args: {
     placeholder: "Enter text...",
-    size: "md",
+    inputSize: "md",
     disabled: false,
   },
 } satisfies Meta<typeof RadixInput>;
@@ -26,19 +26,19 @@ type Story = StoryObj<typeof RadixInput>;
 export const Playground: Story = {};
 
 export const Base: Story = {
-  render: ({ size }) => (
+  render: ({ inputSize }) => (
     <div className="flex flex-col gap-4 w-full max-w-sm">
-      <BaseInput placeholder="Base UI Input" size={size} />
-      <BaseInput placeholder="Disabled" size={size} disabled />
+      <BaseInput placeholder="Base UI Input" inputSize={inputSize} />
+      <BaseInput placeholder="Disabled" inputSize={inputSize} disabled />
     </div>
   ),
 };
 
 export const Radix: Story = {
-  render: ({ size }) => (
+  render: ({ inputSize }) => (
     <div className="flex flex-col gap-4 w-full max-w-sm">
-      <RadixInput placeholder="Radix UI Input" size={size} />
-      <RadixInput placeholder="Disabled" size={size} disabled />
+      <RadixInput placeholder="Radix UI Input" inputSize={inputSize} />
+      <RadixInput placeholder="Disabled" inputSize={inputSize} disabled />
     </div>
   ),
 };

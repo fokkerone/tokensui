@@ -6,12 +6,27 @@
     "clsx",
     "tailwind-merge"
   ],
+  "registryDependencies": [
+    "@toui/tokens"
+  ],
   "files": [
     {
       "path": "registry/default/ui/meter/base.tsx",
-      "content": "import * as React from 'react';\nimport { cn } from '@/registry/default/lib/utils';\nimport { Meter as BaseMeter } from '@base-ui/react';\n\nfunction Meter({ className, children, ...props }: React.ComponentProps<typeof BaseMeter.Root>) {\n  return (\n    <BaseMeter.Root data-slot=\"meter\" className={cn('w-full space-y-1.5', className)} {...props}>\n      {children}\n      <BaseMeter.Track\n        data-slot=\"meter-track\"\n        className={cn('bg-primary/20 h-2 w-full overflow-hidden rounded-md', className)}\n        {...props}\n      >\n        <BaseMeter.Indicator data-slot=\"meter-indicator\" className=\"bg-primary\" />\n      </BaseMeter.Track>\n    </BaseMeter.Root>\n  );\n}\n\nfunction MeterLabel({ className, ...props }: React.ComponentProps<typeof BaseMeter.Label>) {\n  return <BaseMeter.Label data-slot=\"meter-label\" className={cn('text-sm font-medium', className)} {...props} />;\n}\n\nfunction MeterValue({ className, ...props }: React.ComponentProps<typeof BaseMeter.Value>) {\n  return <BaseMeter.Value data-slot=\"meter-value\" className={cn('text-sm', className)} {...props} />;\n}\n\nexport { Meter, MeterLabel, MeterValue };\n",
+      "content": "import * as React from 'react';\nimport { cn } from '@/registry/default/lib/utils';\nimport { Meter as BaseMeter } from '@base-ui/react';\nimport styles from './tokens.module.css';\nimport local from './meter.module.css';\n\nfunction Meter({ className, children, ...props }: React.ComponentProps<typeof BaseMeter.Root>) {\n  return (\n    <BaseMeter.Root data-slot=\"meter\" className={cn('w-full space-y-1.5', styles.root, className)} {...props}>\n      {children}\n      <BaseMeter.Track\n        data-slot=\"meter-track\"\n        className={cn(`w-full overflow-hidden ${styles.root} ${local.track}`, className)}\n        {...props}\n      >\n        <BaseMeter.Indicator data-slot=\"meter-indicator\" className={`${styles.root} ${local.indicator}`} />\n      </BaseMeter.Track>\n    </BaseMeter.Root>\n  );\n}\n\nfunction MeterLabel({ className, ...props }: React.ComponentProps<typeof BaseMeter.Label>) {\n  return <BaseMeter.Label data-slot=\"meter-label\" className={cn('text-sm font-medium', className)} {...props} />;\n}\n\nfunction MeterValue({ className, ...props }: React.ComponentProps<typeof BaseMeter.Value>) {\n  return <BaseMeter.Value data-slot=\"meter-value\" className={cn('text-sm', className)} {...props} />;\n}\n\nexport { Meter, MeterLabel, MeterValue };\n",
       "type": "registry:ui",
       "target": "components/ui/meter/base.tsx"
+    },
+    {
+      "path": "registry/default/ui/meter/tokens.module.css",
+      "content": "/* meter tokens — AUTO-GENERATED, do not edit\n   Source: tokens/components/meter.json\n   Run: npm run tokens:build */\n\n/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */\n@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;\n\n@layer component-tokens {\n  .root {\n    --c-meter-height: var(--meter-height, var(--components-gap-md));\n    --c-meter-radius: var(--meter-radius, var(--components-radius-md));\n    --c-meter-track-bg: var(--meter-track-bg, color-mix(in oklab, var(--primary) 20%, transparent));\n    --c-meter-indicator-bg: var(--meter-indicator-bg, var(--primary));\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/meter/tokens.module.css"
+    },
+    {
+      "path": "registry/default/ui/meter/meter.module.css",
+      "content": "/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */\n@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;\n\n/* meter: styles driven by --c-meter-* tokens. Plain Tailwind classes stay in the components. */\n\n/* tokens-to-module: start (generated, rerun the script instead of editing) */\n@layer components {\n  .track {\n    height: var(--c-meter-height);\n    border-radius: var(--c-meter-radius);\n    background-color: var(--c-meter-track-bg);\n  }\n\n  .indicator {\n    background-color: var(--c-meter-indicator-bg);\n  }\n}\n/* tokens-to-module: end */\n",
+      "type": "registry:ui",
+      "target": "components/ui/meter/meter.module.css"
     },
     {
       "path": "registry/default/lib/utils.ts",

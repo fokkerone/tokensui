@@ -6,7 +6,7 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react";
 import { useIsMobile } from "@/registry/default/hooks/use-mobile";
-import { buttonVariants } from "@/registry/default/ui/button/radix";
+import { buttonVariants } from "@/registry/default/ui/button/base";
 import LogoSvg from "@/assets/svg/logo";
 import {
   NavigationMenu,
@@ -15,7 +15,7 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-} from "@/registry/default/ui/navigation-menu/radix";
+} from "@/registry/default/ui/navigation-menu/base";
 
 const navItems = [
   { label: "Home", href: "#" },
@@ -99,7 +99,6 @@ function NavbarNavigationLinks({ className }: { className?: string }) {
       className={className}
       role="navigation"
       aria-label="Primary Navigation"
-      viewport={isMobile}
     >
       <NavigationMenuList className="flex-col items-start lg:flex-row">
         {navItems.map((item) =>

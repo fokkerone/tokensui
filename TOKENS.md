@@ -1,151 +1,121 @@
 # Design Token System
 
-A 3-tier DTCG-first token pipeline for `toui.dev`. The JSON files are the **single source of truth** — they drive both CSS output and Figma import.
+A 3-tier DTCG token pipeline for `toui.dev`. The JSON files in `tokens/` are the single source of truth. Style Dictionary (`sd.config.mjs`) turns them into CSS, CSS Modules and a Figma export.
 
-## Architecture
+Roadmap and open work: `PLAN-TOKENS-V2.md`. Analysis and numbers: `REPORT-TOKEN-SYSTEM.md`.
+
+## Layout
 
 ```
 tokens/
-├── base/           # Tier 1 — raw values (palette, brand, motion, typography)
-├── semantic/       # Tier 2 — semantic aliases (colors, scale, radii, spacing)
-├── components/     # Tier 3 — per-component tokens
-├── themes/default/ # light.json + dark.json overrides
-└── output/         # AUTO-GENERATED — do not edit
-    ├── tokens.css        → :root {} + .dark {} CSS vars
-    ├── tokens.theme.css  → @theme inline {} for Tailwind v4
-    └── figma.json        → Token Studio import
+├── base/           Tier 1: raw values (palette, brand, motion)
+├── semantic/       Tier 2: meaning (colors, scale, radii, spacing, typography, shadows, borders, effects)
+├── components/     Tier 3: one <name>.json per component
+├── themes/         [data-theme='x'] overrides (blue, green, orange, rose)
+└── output/         GENERATED, do not edit
+    ├── tokens.css          :root + .dark  (base + semantic)
+    ├── tokens.theme.css    @theme / @theme inline for Tailwind v4
+    ├── themes/<name>.css   one file per theme
+    └── figma.json          Token Studio import
+
+registry/default/ui/<name>/
+├── tokens.module.css   GENERATED from tokens/components/<name>.json
+├── variants.ts         CVA, consumes --c-<name>-* only
+├── <name>.module.css   optional: colours and states (@layer components)
+└── base.tsx            the component
 ```
 
-## Theming Principle
+## Public and private component tokens
 
-Based on **shadcn/ui default theme**. The same CSS variable names are used, so any shadcn-compatible theme preset drops in directly.
+Every component token exists twice:
 
-| Semantic var          | Light                   | Dark                    |
-|-----------------------|-------------------------|-------------------------|
-| `--background`        | `oklch(1 0 0)`          | `oklch(0.145 0 0)`      |
-| `--foreground`        | `oklch(0.145 0 0)`      | `oklch(0.985 0 0)`      |
-| `--primary`           | `oklch(0.205 0 0)`      | `oklch(0.985 0 0)`      |
-| `--primary-foreground`| `oklch(0.985 0 0)`      | `oklch(0.205 0 0)`      |
-| `--secondary`         | `oklch(0.97 0 0)`       | `oklch(0.269 0 0)`      |
-| `--muted`             | `oklch(0.97 0 0)`       | `oklch(0.269 0 0)`      |
-| `--accent`            | `oklch(0.97 0 0)`       | `oklch(0.269 0 0)`      |
-| `--destructive`       | `oklch(0.577 0.245 27)` | `oklch(0.396 0.141 26)` |
-| `--border`            | `oklch(0.922 0 0)`      | `oklch(1 0 0 / 10%)`    |
-| `--radius`            | `0.625rem`              | —                       |
-
-To apply a different shadcn theme preset, edit `tokens/semantic/colors.json` and `tokens/semantic/radii.json`, then run `npm run tokens:build`.
-
-## Build
-
-```bash
-npm run tokens:build   # regenerates tokens/output/*.css + figma.json
-```
-
-Powered by **Style Dictionary v5** (`sd.config.mjs`). The pipeline auto-scans all files in `tokens/components/` — adding a new `.json` file there is all that is needed.
-
-## Import Order (globals.css)
+| Name | Set by | Read by |
+| --- | --- | --- |
+| `--<name>-<token>` (public) | themes, sections, context rules, `className="[--button-bg:…]"` | `tokens.module.css` only |
+| `--c-<name>-<token>` (private) | `tokens.module.css` on `.root` | the component (`variants.ts`, `<name>.module.css`) |
 
 ```css
-@import "../tokens/output/tokens.theme.css";  /* MUST be before tailwindcss */
-@import "tailwindcss";
-@import "../tokens/output/tokens.css";
+/* registry/default/ui/button/tokens.module.css (generated) */
+@layer component-tokens {
+  .root {
+    --c-button-height-md: var(--button-height-md, var(--components-height-md));
+  }
+}
 ```
 
-`tokens.theme.css` must come first so Tailwind v4 `@theme inline` resolves before the utility layer is built.
+The public token is never defined on the component, only read. So a value set on any ancestor (theme on `<html>`, a sidebar, a parent component) inherits down and wins over the JSON default. The private token is recomputed on every element that carries `styles.root`.
 
-## Component Token Pattern
+Rules (enforced by `pnpm tokens:check`):
+- Components use `--c-*` only, never the public name.
+- Every element that reads `--c-*` carries `styles.root` (via `variants.ts`).
+- No `composes` in CSS Modules (it creates empty rules in DevTools).
+- Every `var(--x)` without a fallback must be defined somewhere (project, Tailwind, Base UI runtime vars, sonner).
+- Every `--c-*` token must have a consumer (`--strict`).
 
-Each component has three files:
+## Styling split
 
-### 1. `tokens/components/<name>.json` — DTCG source
+- **Layout and sizes**: Tailwind classes with token values, e.g. `h-(--c-button-height-md) px-(--c-button-px-md)`.
+- **Colours and states**: `<name>.module.css` in `@layer components`, e.g. `.solid:hover { background: var(--c-button-bg-hover) }`.
 
-```json
+Beware of `tailwind-merge`: a font-size class like `text-(length:--x)` removes an earlier `leading-*`. Put `leading-*` after the size class.
+
+## Sizes
+
+Size steps are `2xs xs sm md lg xl 2xl`. The middle size is always `md` (there is no `default` size, neither in JSON nor in CVA). The shared scale lives in `tokens/semantic/scale.json`:
+
+| Scale var | Default | Note |
+| --- | --- | --- |
+| `--components-height-{sm,md,lg}` | `2rem`, `2.25rem`, `2.5rem` | |
+| `--components-px-{sm,md,lg}` | `0.75rem`, `1rem`, `1.25rem` | |
+| `--components-text-{sm,md}` | `var(--text-xs)`, `var(--text-sm)` | |
+| `--components-radius-{sm,md}` | `var(--radius-sm)`, `var(--radius-md)` | |
+
+Component JSON points at the scale (`"$value": "var(--components-height-md)"`), so a theme that changes the scale changes every component.
+
+## Cascade layers
+
+Declared once in `styles/globals.css`:
+
+```css
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+```
+
+- `tokens`: `tokens/output/tokens.css` (beats Tailwind's own theme defaults).
+- `component-tokens`: the generated `.root` blocks.
+- `theme-overrides`: theme files, so a theme always beats component defaults.
+- `components`, `utilities`: last, so Tailwind classes in `className` still win.
+
+Tailwind base tokens (`--color-*` palette, `--shadow-*`, `--ease-*`, `--animate-*`, `--leading-*`, `--aspect-*`, `--perspective-*`, …) and their DTCG counterparts stay, even when unused. They are public API.
+
+## Themes
+
+`tokens/themes/<name>.json`:
+
+```jsonc
 {
-  "button": {
-    "height": {
-      "sm": { "$type": "dimension", "$value": "var(--component-height-sm)" },
-      "md": { "$type": "dimension", "$value": "var(--component-height-md)" },
-      "lg": { "$type": "dimension", "$value": "var(--component-height-lg)" }
-    }
+  "primary": { "$type": "color", "$value": "oklch(…)", "$extensions": { "mode": { "dark": "oklch(…)" } } },
+  "components-px-md": { "$type": "dimension", "$value": "calc(var(--spacing) * 5)" },
+  "comp": {
+    "input": { "px": { "sm": { "$type": "dimension", "$value": "…" } } }   // → --input-px-sm
+  },
+  "context": {
+    "card": { "comp": { "button": { "radius": { "$value": "0.75rem" } } } } // → inside [data-slot='card']
   }
 }
 ```
 
-Generates: `--button-height-sm`, `--button-height-md`, `--button-height-lg` in `:root`.
+Top-level keys override semantic variables, `comp.<name>.<token>` sets public component tokens, and `context.<slot>.comp…` scopes them to a parent component. Colours are written in oklch. The Themeroller (`/themeroller`) edits these files.
 
-### 2. `registry/default/ui/<name>/tokens.ts` — CSS var name constants
+## Commands
 
-```ts
-export const BUTTON_VARS = {
-  height: { sm: '--button-height-sm', md: '--button-height-md', lg: '--button-height-lg' },
-} as const
-
-export const buttonSizes = {
-  sm: { root: `h-[var(--button-height-sm)] px-[var(--button-px-sm)] text-[var(--button-text-sm)]` },
-  md: { root: `h-[var(--button-height-md)] px-[var(--button-px-md)] text-[var(--button-text-md)]` },
-  lg: { root: `h-[var(--button-height-lg)] px-[var(--button-px-lg)] text-[var(--button-text-lg)]` },
-}
+```bash
+pnpm tokens:all            # build + inject + previews + strict check (run after every token change)
+pnpm tokens:check          # checker only
+pnpm new:component <name>  # scaffold JSON, tokens.module.css, variants.ts, base.tsx, <name>.module.css
+pnpm regression:baseline   # capture computed styles of all component docs (light, dark, orange, forced states)
+pnpm regression:check      # capture again and diff against the baseline
 ```
 
-### 3. `registry/default/ui/<name>/variants.ts` — CVA using the token maps
+## Figma
 
-```ts
-import { buttonSizes } from './tokens'
-import { tokens } from '@/lib/utils'
-
-const buttonVariants = cva('...base...', {
-  variants: {
-    size: {
-      sm: tokens(buttonSizes, 'sm'),
-      md: tokens(buttonSizes, 'md'),
-      lg: tokens(buttonSizes, 'lg'),
-    }
-  }
-})
-```
-
-### `tokens()` helper
-
-```ts
-// lib/utils.ts
-export const tokens = (
-  tokenMap: Record<string, Record<string, string>>,
-  key: string
-): string => Object.values(tokenMap[key]).join(' ')
-```
-
-Joins all class strings from a size map entry into a single CVA-compatible string.
-
-## Semantic Scale
-
-The `--component-*` vars provide a consistent cross-component sizing scale:
-
-| Scale var                  | Value    | Usage                       |
-|----------------------------|----------|-----------------------------|
-| `--component-height-sm`    | `2rem`   | Small inputs, buttons       |
-| `--component-height-md`    | `2.5rem` | Default inputs, buttons     |
-| `--component-height-lg`    | `3rem`   | Large inputs, buttons       |
-| `--component-px-sm`        | `0.75rem`| Small horizontal padding    |
-| `--component-px-md`        | `1rem`   | Default horizontal padding  |
-| `--component-px-lg`        | `1.25rem`| Large horizontal padding    |
-| `--component-radius-xs`    | `calc(var(--radius) * 0.5)` | Tight radius |
-| `--component-radius-md`    | `calc(var(--radius) * 1.25)` | Default radius |
-| `--component-text-sm`      | `0.875rem` | Default component text    |
-
-## Migration Status
-
-| Status | Meaning |
-|--------|---------|
-| **VTJ** | `variants.ts` + `tokens.ts` + JSON — fully migrated |
-| **TJ**  | `tokens.ts` + JSON — no CVA variants (structural component) |
-| **VT**  | `variants.ts` + `tokens.ts` — uses semantic scale, no bespoke JSON needed |
-
-Fully migrated (VTJ): accordion, alert, avatar, badge, breadcrumb, button, button-group, checkbox, command, input, label, radio-group, select, separator, slider, switch, tabs, textarea, toggle
-
-TJ only: card, combobox, dialog, menu, menubar, meter, navbar, navigation-menu, number-field, popover, progress, sheet, sidebar, skeleton, spinner, toast, toggle-group, tooltip
-
-VT only: context-menu, field, input-group
-
-## Figma Workflow
-
-Run `npm run tokens:build` → import `tokens/output/figma.json` into Figma via the **Token Studio** plugin. The JSON is pre-formatted for Token Studio's expected structure.
+`pnpm tokens:build` writes `tokens/output/figma.json`. Import it with the Token Studio plugin.

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Button } from "@/registry/default/ui/button/radix";
+import { Button } from "@/registry/default/ui/button/base";
 import {
   Stepper,
   StepperContent,

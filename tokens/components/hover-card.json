@@ -1,19 +1,41 @@
 {
   "hover-card": {
-    "width": { "$type": "dimension", "$value": "16rem", "$description": "256px — w-64 floating panel width" },
-    "radius": { "$type": "dimension", "$value": "var(--component-radius-md)", "$description": "rounded-lg — Base UI ring popup" },
-    "padding": { "$type": "dimension", "$value": "0.625rem", "$description": "10px — p-2.5, Base UI ring popup" },
-    "radius-bordered": { "$type": "dimension", "$value": "var(--component-radius-sm)", "$description": "rounded-md — Radix bordered content" },
-    "padding-bordered": { "$type": "dimension", "$value": "var(--component-px-md)", "$description": "16px — p-4, Radix bordered content" },
+    "width": {
+      "$type": "dimension",
+      "$value": "16rem",
+      "$description": "256px — w-64 floating panel width"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "var(--components-radius-md)",
+      "$description": "rounded-lg — Base UI ring popup"
+    },
     "bg": {
       "$type": "color",
       "$value": "var(--popover)",
-      "$extensions": { "mode": { "dark": "var(--popover)" } }
+      "$extensions": {
+        "mode": {
+          "dark": "var(--popover)"
+        }
+      }
     },
-    "text-color": {
+    "popup-ring": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--foreground) 10%, transparent)"
+    },
+    "p": {
+      "$type": "dimension",
+      "$value": "0.625rem",
+      "$description": "10px — p-2.5, Base UI ring popup"
+    },
+    "fg": {
       "$type": "color",
       "$value": "var(--popover-foreground)",
-      "$extensions": { "mode": { "dark": "var(--popover-foreground)" } }
+      "$extensions": {
+        "mode": {
+          "dark": "var(--popover-foreground)"
+        }
+      }
     }
   }
 }

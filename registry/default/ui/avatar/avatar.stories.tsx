@@ -8,7 +8,7 @@ import {
   Avatar as RadixAvatar,
   AvatarImage as RadixAvatarImage,
   AvatarFallback as RadixAvatarFallback,
-} from "./radix";
+} from "./base";
 
 const meta = {
   title: "UI/Avatar",

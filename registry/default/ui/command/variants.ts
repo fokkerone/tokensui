@@ -1,45 +1,25 @@
 import { cva } from 'class-variance-authority'
 import styles from './tokens.module.css'
+import local from './command.module.css'
 
-export const commandVariants = cva(
-  `bg-popover text-popover-foreground
-  border border-border shadow-md rounded-(--command-radius)
-  focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2
-  dark:focus:ring-ring/40 ${styles.root}`,
-  {
-    variants: {
-      size: {
-        sm: 'w-(--command-width-sm)',
-        md: 'w-(--command-width-md)',
-        lg: 'w-(--command-width-lg)',
-      },
-    },
-    defaultVariants: {
-      size: 'md',
-    },
-  },
+const commandVariants = cva(
+  `flex h-full w-full flex-col overflow-hidden ${styles.root} ${local.command2}`,
 )
 
 const commandItemVariants = cva(
-  `data-selected:bg-muted data-selected:text-foreground data-selected:*:[svg]:text-foreground
-  relative flex cursor-default items-center gap-2 rounded-sm
-  px-(--command-item-px) py-(--command-item-py) text-sm outline-hidden
-  select-none in-data-[slot=dialog-content]:rounded-lg! [&_svg:not([class*='size-'])]:size-4
-  group/command-item data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50
-  [&_svg]:pointer-events-none [&_svg]:shrink-0 ${styles.root}`,
+  `relative flex cursor-default gap-2 select-none items-center rounded-sm text-sm outline-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 ${styles.root} ${local.item}`,
 )
 
 const commandGroupVariants = cva(
-  `overflow-hidden p-(--command-group-p) text-foreground
-  **:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:py-1.5
-  **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:font-medium
-  **:[[cmdk-group-heading]]:text-muted-foreground ${styles.root}`,
+  `overflow-hidden [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium ${styles.root} ${local.group}`,
 )
 
-const commandSeparatorVariants = cva(`-mx-(--command-group-p) h-px bg-border ${styles.root}`)
-const commandShortcutVariants  = cva(`ms-auto text-xs tracking-widest text-muted-foreground`)
+const commandSeparatorVariants = cva(`h-px ${styles.root} ${local.separator}`)
+
+const commandShortcutVariants = cva(`ml-auto text-xs tracking-widest ${styles.root} ${local.shortcut}`)
 
 export {
+  commandVariants,
   commandItemVariants,
   commandGroupVariants,
   commandSeparatorVariants,

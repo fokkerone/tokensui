@@ -5,14 +5,14 @@ import {
   Alert,
   AlertIcon,
   AlertTitle,
-} from "@/registry/default/ui/alert/radix";
+} from "@/registry/default/ui/alert/base";
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/registry/default/ui/avatar/radix";
-import { Badge } from "@/registry/default/ui/badge/radix";
-import { Button } from "@/registry/default/ui/button/radix";
+} from "@/registry/default/ui/avatar/base";
+import { Badge } from "@/registry/default/ui/badge/base";
+import { Button } from "@/registry/default/ui/button/base";
 import { DataGrid, DataGridContainer } from "@/registry/default/ui/data-grid";
 import { DataGridColumnHeader } from "@/registry/default/ui/data-grid-column-header";
 import { DataGridPagination } from "@/registry/default/ui/data-grid-pagination";

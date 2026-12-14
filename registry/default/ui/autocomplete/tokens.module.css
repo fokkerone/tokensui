@@ -2,25 +2,59 @@
    Source: tokens/components/autocomplete.json
    Run: npm run tokens:build */
 
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 @layer component-tokens {
   .root {
-    --autocomplete-input-height-sm: var(--component-height-sm);
-    --autocomplete-input-height-md: var(--component-height-md);
-    --autocomplete-input-height-lg: var(--component-height-lg);
-    --autocomplete-input-px-sm: 0.625rem;
-    --autocomplete-input-px-md: var(--component-px-sm);
-    --autocomplete-input-px-lg: var(--component-px-md);
-    --autocomplete-input-text-sm: var(--component-text-sm);
-    --autocomplete-input-text-md: var(--component-text-md);
-    --autocomplete-input-text-lg: var(--component-text-md);
-    --autocomplete-radius: var(--component-radius-sm);
-    --autocomplete-popup-py: 0.25rem;
-    --autocomplete-popup-max-height: 23rem;
-    --autocomplete-list-gap: 0.125rem;
-    --autocomplete-item-px: var(--component-px-md);
-    --autocomplete-item-py: 0.5rem;
-    --autocomplete-item-gap: var(--component-gap-md);
-    --autocomplete-section-px: var(--component-px-xs);
-    --autocomplete-section-py: 0.375rem;
+    --c-autocomplete-input-height-sm: var(--autocomplete-input-height-sm, var(--components-height-sm));
+    --c-autocomplete-input-height-md: var(--autocomplete-input-height-md, var(--components-height-md));
+    --c-autocomplete-input-height-lg: var(--autocomplete-input-height-lg, var(--components-height-lg));
+    --c-autocomplete-input-px-sm: var(--autocomplete-input-px-sm, 0.625rem);
+    --c-autocomplete-input-px-md: var(--autocomplete-input-px-md, var(--components-px-sm));
+    --c-autocomplete-input-px-lg: var(--autocomplete-input-px-lg, var(--components-px-md));
+    --c-autocomplete-input-text-sm: var(--autocomplete-input-text-sm, var(--components-text-sm));
+    --c-autocomplete-input-text-md: var(--autocomplete-input-text-md, var(--components-text-md));
+    --c-autocomplete-input-text-lg: var(--autocomplete-input-text-lg, var(--components-text-md));
+    --c-autocomplete-radius: var(--autocomplete-radius, var(--components-radius-md));
+    --c-autocomplete-popup-py: var(--autocomplete-popup-py, 0.25rem);
+    --c-autocomplete-popup-max-height: var(--autocomplete-popup-max-height, 23rem);
+    --c-autocomplete-list-gap: var(--autocomplete-list-gap, 0.125rem);
+    --c-autocomplete-item-px: var(--autocomplete-item-px, var(--components-px-md));
+    --c-autocomplete-item-py: var(--autocomplete-item-py, 0.5rem);
+    --c-autocomplete-item-gap: var(--autocomplete-item-gap, var(--components-gap-md));
+    --c-autocomplete-section-px: var(--autocomplete-section-px, var(--components-px-xs));
+    --c-autocomplete-section-py: var(--autocomplete-section-py, 0.375rem);
+    --c-autocomplete-border-width: var(--autocomplete-border-width, 1px);
+    --c-autocomplete-item-text: var(--autocomplete-item-text, var(--components-text-md));
+    --c-autocomplete-section-text: var(--autocomplete-section-text, var(--components-text-sm));
+    --c-autocomplete-input-bg: var(--autocomplete-input-bg, var(--background));
+    --c-autocomplete-input-border: var(--autocomplete-input-border, var(--input));
+    --c-autocomplete-input-shadow-color: var(--autocomplete-input-shadow-color, color-mix(in oklab, var(--black) 5%, transparent));
+    --c-autocomplete-input-fg: var(--autocomplete-input-fg, var(--foreground));
+    --c-autocomplete-input-placeholder-fg: var(--autocomplete-input-placeholder-fg, color-mix(in oklab, var(--muted-foreground) 80%, transparent));
+    --c-autocomplete-input-ring-focus: var(--autocomplete-input-ring-focus, color-mix(in oklab, var(--ring) 30%, transparent));
+    --c-autocomplete-input-border-focus: var(--autocomplete-input-border-focus, var(--ring));
+    --c-autocomplete-input-border-invalid: var(--autocomplete-input-border-invalid, color-mix(in oklab, var(--destructive) 60%, transparent));
+    --c-autocomplete-input-ring-invalid: var(--autocomplete-input-ring-invalid, color-mix(in oklab, var(--destructive) 10%, transparent));
+    --c-autocomplete-popup-bg: var(--autocomplete-popup-bg, var(--popover));
+    --c-autocomplete-popup-border: var(--autocomplete-popup-border, var(--border));
+    --c-autocomplete-popup-fg: var(--autocomplete-popup-fg, var(--popover-foreground));
+    --c-autocomplete-popup-shadow-color: var(--autocomplete-popup-shadow-color, color-mix(in oklab, var(--black) 5%, transparent));
+    --c-autocomplete-item-fg: var(--autocomplete-item-fg, var(--foreground));
+    --c-autocomplete-item-fg-hover: var(--autocomplete-item-fg-hover, var(--foreground));
+    --c-autocomplete-item-bg-hover: var(--autocomplete-item-bg-hover, var(--accent));
+    --c-autocomplete-status-fg: var(--autocomplete-status-fg, var(--muted-foreground));
+    --c-autocomplete-group-label-fg: var(--autocomplete-group-label-fg, var(--muted-foreground));
+    --c-autocomplete-empty-fg: var(--autocomplete-empty-fg, var(--muted-foreground));
+    --c-autocomplete-clear-ring-offset: var(--autocomplete-clear-ring-offset, var(--background));
+    --c-autocomplete-clear-ring-focus: var(--autocomplete-clear-ring-focus, var(--ring));
+    --c-autocomplete-separator-bg: var(--autocomplete-separator-bg, var(--muted));
+    --c-autocomplete-input-bg-readonly: var(--autocomplete-input-bg-readonly, color-mix(in oklab, var(--muted) 80%, transparent));
+  }
+
+  :global(.dark) .root {
+    --c-autocomplete-input-border-invalid: var(--autocomplete-input-border-invalid, var(--destructive));
+    --c-autocomplete-input-ring-invalid: var(--autocomplete-input-ring-invalid, color-mix(in oklab, var(--destructive) 20%, transparent));
   }
 }

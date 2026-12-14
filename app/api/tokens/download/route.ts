@@ -10,21 +10,23 @@
 import { NextResponse } from "next/server";
 import { generateTokensCSS } from "@/lib/generate-tokens-css";
 
+import brand from "@/tokens/base/brand.json";
+import palette from "@/tokens/base/palette.json";
+import motion from "@/tokens/base/motion.json";
+import borders from "@/tokens/semantic/borders.json";
 import colors from "@/tokens/semantic/colors.json";
-import spacing from "@/tokens/spacing.json";
-import sizes from "@/tokens/sizes.json";
-import breakpoints from "@/tokens/breakpoints.json";
-import palette from "@/tokens/palette.json";
-import typography from "@/tokens/typography.json";
-import shadows from "@/tokens/shadows.json";
-import motion from "@/tokens/motion.json";
-import effects from "@/tokens/effects.json";
+import effects from "@/tokens/semantic/effects.json";
+import radii from "@/tokens/semantic/radii.json";
+import scale from "@/tokens/semantic/scale.json";
+import shadows from "@/tokens/semantic/shadows.json";
+import spacing from "@/tokens/semantic/spacing.json";
+import typography from "@/tokens/semantic/typography.json";
 
 export async function GET() {
   try {
     const css = generateTokensCSS([
-      colors, spacing, sizes, breakpoints,
-      palette, typography, shadows, motion, effects,
+      brand, palette, motion,
+      borders, colors, effects, radii, scale, shadows, spacing, typography,
     ]);
 
     return new NextResponse(css, {

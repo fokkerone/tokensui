@@ -8,7 +8,7 @@ import {
   ResizablePanelGroup as RadixResizablePanelGroup,
   ResizablePanel as RadixResizablePanel,
   ResizableHandle as RadixResizableHandle,
-} from "./radix";
+} from "./base";
 
 const meta = {
   title: "UI/Resizable",

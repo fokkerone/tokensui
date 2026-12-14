@@ -1,0 +1,75 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* checkbox: styles driven by --c-checkbox-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .indicator {
+    color: var(--c-checkbox-indicator-fg);
+  }
+
+  .checkbox {
+    border-radius: var(--c-checkbox-radius);
+    border-style: var(--tw-border-style);
+    border-width: var(--c-checkbox-border-width);
+    border-color: var(--c-checkbox-border);
+    background-color: var(--c-checkbox-bg);
+    --tw-ring-offset-color: var(--c-checkbox-ring-offset);
+  }
+
+  .checkbox:focus-visible {
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-color: var(--c-checkbox-ring-focus);
+    --tw-ring-offset-width: 2px;
+    --tw-ring-offset-shadow: var(--tw-ring-inset, ) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  }
+
+  :where([data-invalid="true"]) .checkbox {
+    border-color: var(--c-checkbox-invalid-true-border);
+    --tw-ring-color: var(--c-checkbox-invalid-true-ring);
+  }
+
+  .checkbox[aria-invalid="true"] {
+    border-color: var(--c-checkbox-border-invalid);
+    --tw-ring-color: var(--c-checkbox-ring-invalid);
+  }
+
+  .checkbox[data-checked], .checkbox[data-indeterminate] {
+    border-color: var(--c-checkbox-border-checked);
+    background-color: var(--c-checkbox-bg-checked);
+    color: var(--c-checkbox-fg-checked);
+  }
+
+  .checkboxSizeSm {
+    width: var(--c-checkbox-size-sm);
+    height: var(--c-checkbox-size-sm);
+  }
+
+  .checkboxSizeSm svg {
+    width: var(--c-checkbox-icon-size-sm);
+    height: var(--c-checkbox-icon-size-sm);
+  }
+
+  .checkboxSizeMd {
+    width: var(--c-checkbox-size-md);
+    height: var(--c-checkbox-size-md);
+  }
+
+  .checkboxSizeMd svg {
+    width: var(--c-checkbox-icon-size-md);
+    height: var(--c-checkbox-icon-size-md);
+  }
+
+  .checkboxSizeLg {
+    width: var(--c-checkbox-size-lg);
+    height: var(--c-checkbox-size-lg);
+  }
+
+  .checkboxSizeLg svg {
+    width: var(--c-checkbox-icon-size-lg);
+    height: var(--c-checkbox-icon-size-lg);
+  }
+}
+/* tokens-to-module: end */

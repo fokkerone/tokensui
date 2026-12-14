@@ -1,0 +1,93 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* combobox: styles driven by --c-combobox-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .chevronDownIcon {
+    color: var(--c-combobox-chevron-down-icon-fg);
+  }
+
+  .inputGroupButton[data-pressed] {
+    background-color: var(--c-combobox-input-group-button-bg-selected);
+  }
+
+  .contentVariantsBase {
+    border-radius: var(--c-combobox-radius);
+    background-color: var(--c-combobox-content-variants-base-bg);
+    color: var(--c-combobox-content-variants-base-fg);
+    --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color, #0000001a), 0 2px 4px -2px var(--tw-shadow-color, #0000001a);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-color: var(--c-combobox-content-variants-base-ring);
+  }
+
+  :is(.contentVariantsBase > *)[data-slot="input-group"] {
+    border-color: var(--c-combobox-content-variants-base-input-group-border);
+    background-color: var(--c-combobox-content-variants-base-input-group-bg);
+  }
+
+  .item {
+    gap: var(--c-combobox-item-gap);
+    border-radius: var(--c-combobox-item-radius);
+    padding-block: var(--c-combobox-item-py);
+    font-size: var(--c-combobox-item-text);
+  }
+
+  .item[data-highlighted] {
+    background-color: var(--c-combobox-item-bg-hover);
+    color: var(--c-combobox-item-fg-hover);
+  }
+
+  :is(.item:not([data-variant="destructive"])[data-highlighted] *) {
+    color: var(--c-combobox-item-fg-hover);
+  }
+
+  .label {
+    color: var(--c-combobox-label-fg);
+  }
+
+  .empty {
+    color: var(--c-combobox-empty-fg);
+  }
+
+  .separator {
+    background-color: var(--c-combobox-separator-bg);
+  }
+
+  .chips {
+    min-height: var(--c-combobox-chips-min-height);
+    gap: var(--c-combobox-chips-gap);
+    border-radius: var(--c-combobox-radius);
+    border-color: var(--c-combobox-chips-border);
+    background-color: var(--c-combobox-chips-bg);
+    padding-inline: var(--c-combobox-chips-px);
+    padding-block: var(--c-combobox-chips-py);
+  }
+
+  .chips:focus-within {
+    border-color: var(--c-combobox-chips-border-focus);
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-color: var(--c-combobox-chips-ring-focus);
+  }
+
+  .chips:has([aria-invalid="true"]) {
+    border-color: var(--c-combobox-chips-border-invalid);
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-color: var(--c-combobox-chips-ring-invalid);
+  }
+
+  .chip {
+    height: var(--c-combobox-chip-height);
+    border-radius: var(--c-combobox-chip-radius);
+    background-color: var(--c-combobox-chip-bg);
+    padding-inline: var(--c-combobox-chip-px);
+    font-size: var(--c-combobox-chip-text);
+    color: var(--c-combobox-chip-fg);
+  }
+}
+/* tokens-to-module: end */

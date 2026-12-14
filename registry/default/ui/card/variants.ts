@@ -1,38 +1,20 @@
 import { cva } from "class-variance-authority";
 import styles from "./tokens.module.css";
+import local from "./card.module.css";
 
 /**
  * Card variants — Tier 3
- * Token vars come from ./tokens.css (see ./tokens.ts for the var name map).
+ * Token vars come from ./tokens.module.css (generated from tokens/components/card.json).
  */
 
-// ── Base UI implementation (size = default | sm, via data-[size]) ──────────
-
-export const cardVariantsBase = cva(
-  `ring-foreground/10 bg-card text-card-foreground overflow-hidden rounded-(--card-radius) py-(--card-py-default) text-sm ring-1 has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:gap-(--card-gap-sm) data-[size=sm]:py-(--card-py-sm) data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl group/card flex flex-col gap-(--card-gap-default) ${styles.root}`,
-);
-
-export const cardHeaderVariantsBase = cva(
-  `gap-1 rounded-t-xl px-(--card-px-default) group-data-[size=sm]/card:px-(--card-px-sm) [.border-b]:pb-4 group-data-[size=sm]/card:[.border-b]:pb-3 group/card-header @container/card-header grid auto-rows-min items-start has-data-[slot=card-action]:grid-cols-[1fr_auto] has-data-[slot=card-description]:grid-rows-[auto_auto] ${styles.root}`,
-);
-
-export const cardContentVariantsBase = cva(
-  `px-(--card-px-default) group-data-[size=sm]/card:px-(--card-px-sm) ${styles.root}`,
-);
-
-export const cardFooterVariantsBase = cva(
-  "bg-muted/50 rounded-b-xl border-t p-4 group-data-[size=sm]/card:p-3 flex items-center",
-);
-
-// ── Radix implementation (variant = default | accent) ──────────────────────
-
-export const cardVariantsRadix = cva(
-  `flex flex-col items-stretch text-card-foreground rounded-(--card-radius) ${styles.root}`,
+export const cardVariants = cva(
+  `flex flex-col items-stretch ${styles.root} ${local.card}`,
   {
     variants: {
       variant: {
-        default: "bg-card border border-border shadow-xs black/5",
-        accent: "bg-muted shadow-xs p-1",
+        default:
+          `border ${local.cardDefault}`,
+        accent: local.cardAccent,
       },
     },
     defaultVariants: {
@@ -41,12 +23,12 @@ export const cardVariantsRadix = cva(
   },
 );
 
-export const cardHeaderVariantsRadix = cva(
-  "flex items-center justify-between flex-wrap px-5 min-h-14 gap-2.5",
+export const cardHeaderVariants = cva(
+  `flex items-center justify-between flex-wrap ${styles.root} ${local.header}`,
   {
     variants: {
       variant: {
-        default: "border-b border-border",
+        default: `border-b ${local.headerDefault}`,
         accent: "",
       },
     },
@@ -56,11 +38,18 @@ export const cardHeaderVariantsRadix = cva(
   },
 );
 
-export const cardContentVariantsRadix = cva("grow p-5", {
+export const cardHeadingVariants = cva(`${styles.root} ${local.heading}`);
+
+export const cardToolbarVariants = cva(
+  `flex items-center ${styles.root} ${local.toolbar}`,
+);
+
+export const cardContentVariants = cva(`grow ${styles.root} ${local.content}`, {
   variants: {
     variant: {
       default: "",
-      accent: "bg-card rounded-t-xl [&:last-child]:rounded-b-xl",
+      accent:
+        local.contentAccent,
     },
   },
   defaultVariants: {
@@ -68,11 +57,11 @@ export const cardContentVariantsRadix = cva("grow p-5", {
   },
 });
 
-export const cardTableVariantsRadix = cva(`grid grow ${styles.root}`, {
+export const cardTableVariants = cva(`grid grow ${styles.root}`, {
   variants: {
     variant: {
       default: "",
-      accent: "bg-card rounded-(--card-radius)",
+      accent: local.tableAccent,
     },
   },
   defaultVariants: {
@@ -80,14 +69,25 @@ export const cardTableVariantsRadix = cva(`grid grow ${styles.root}`, {
   },
 });
 
-export const cardFooterVariantsRadix = cva("flex items-center px-5 min-h-14", {
-  variants: {
-    variant: {
-      default: "border-t border-border",
-      accent: "bg-card rounded-b-xl mt-[2px]",
+export const cardFooterVariants = cva(
+  `flex items-center ${styles.root} ${local.footer}`,
+  {
+    variants: {
+      variant: {
+        default: `border-t ${local.footerDefault}`,
+        accent: local.footerAccent,
+      },
+    },
+    defaultVariants: {
+      variant: "default",
     },
   },
-  defaultVariants: {
-    variant: "default",
-  },
-});
+);
+
+export const cardTitleVariants = cva(
+  `${styles.root} ${local.title}`,
+);
+
+export const cardDescriptionVariants = cva(
+  `${styles.root} ${local.description}`,
+);

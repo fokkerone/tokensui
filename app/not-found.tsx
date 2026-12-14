@@ -2,7 +2,7 @@
 
 import { Compass, Home } from "lucide-react";
 import { motion } from "motion/react";
-import { Button } from "@/registry/default/ui/button/radix";
+import { Button } from "@/registry/default/ui/button/base";
 import {
   Empty,
   EmptyContent,

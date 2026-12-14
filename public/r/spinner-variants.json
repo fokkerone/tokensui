@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner-variants",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@toui/tokens"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/spinner/variants.ts",
+      "content": "import { cva } from 'class-variance-authority'\nimport styles from './tokens.module.css'\nimport local from './spinner.module.css'\n\n// Spinner — size scale from tokens; default `sm` preserves current output\nexport const spinnerVariants = cva(`animate-spin ${styles.root}`, {\n  variants: {\n    size: {\n      xs: local.spinnerSizeXs,\n      sm: local.spinnerSizeSm,\n      md: local.spinnerSizeMd,\n      lg: local.spinnerSizeLg,\n      xl: local.spinnerSizeXl,\n    },\n  },\n  defaultVariants: {\n    size: 'sm',\n  },\n})\n",
+      "type": "registry:ui",
+      "target": "components/ui/spinner/variants.ts"
+    },
+    {
+      "path": "registry/default/ui/spinner/tokens.module.css",
+      "content": "/* spinner tokens — AUTO-GENERATED, do not edit\n   Source: tokens/components/spinner.json\n   Run: npm run tokens:build */\n\n/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */\n@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;\n\n@layer component-tokens {\n  .root {\n    --c-spinner-size-xs: var(--spinner-size-xs, 0.75rem);\n    --c-spinner-size-sm: var(--spinner-size-sm, 1rem);\n    --c-spinner-size-md: var(--spinner-size-md, 1.25rem);\n    --c-spinner-size-lg: var(--spinner-size-lg, 1.5rem);\n    --c-spinner-size-xl: var(--spinner-size-xl, 2rem);\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/spinner/tokens.module.css"
+    },
+    {
+      "path": "registry/default/ui/spinner/spinner.module.css",
+      "content": "/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */\n@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;\n\n/* spinner: styles driven by --c-spinner-* tokens. Plain Tailwind classes stay in the components. */\n\n/* tokens-to-module: start (generated, rerun the script instead of editing) */\n@layer components {\n  .spinnerSizeXs {\n    width: var(--c-spinner-size-xs);\n    height: var(--c-spinner-size-xs);\n  }\n\n  .spinnerSizeSm {\n    width: var(--c-spinner-size-sm);\n    height: var(--c-spinner-size-sm);\n  }\n\n  .spinnerSizeMd {\n    width: var(--c-spinner-size-md);\n    height: var(--c-spinner-size-md);\n  }\n\n  .spinnerSizeLg {\n    width: var(--c-spinner-size-lg);\n    height: var(--c-spinner-size-lg);\n  }\n\n  .spinnerSizeXl {\n    width: var(--c-spinner-size-xl);\n    height: var(--c-spinner-size-xl);\n  }\n}\n/* tokens-to-module: end */\n",
+      "type": "registry:ui",
+      "target": "components/ui/spinner/spinner.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -10,6 +10,8 @@ import {
   radioItemVariants,
   radioGroupItemIndicatorVariants,
 } from "./variants";
+import tokenStyles from "./tokens.module.css";
+import local from "./radio-group.module.css";
 
 interface RadioGroupProps
   extends
@@ -46,7 +48,7 @@ function RadioGroupItem({
         data-slot="radio-group-indicator"
         className={cn(radioGroupItemIndicatorVariants(), classNameIndicator)}
       >
-        <span className="absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-foreground" />
+        <span className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full ${tokenStyles.root} ${local.itemSpan}`} />
       </RadioPrimitive.Indicator>
     </RadioPrimitive.Root>
   );

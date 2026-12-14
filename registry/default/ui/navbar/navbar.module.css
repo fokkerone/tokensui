@@ -1,0 +1,48 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* navbar: styles driven by --c-navbar-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .button.button {
+    height: var(--c-navbar-item-height);
+  }
+
+  .navbar {
+    width: var(--c-navbar-width);
+  }
+
+  .navbar:is(:global(.dark) *) {
+    background-color: var(--c-navbar-bg);
+  }
+
+  .appLogo {
+    height: var(--c-navbar-item-height);
+  }
+
+  .appLogoInner {
+    color: var(--c-navbar-app-logo-inner-fg);
+  }
+
+  .content {
+    padding-block: var(--c-navbar-py);
+  }
+
+  .bottomNavItems {
+    gap: var(--c-navbar-gap);
+    padding-inline: var(--c-navbar-px);
+  }
+
+  .mainItemsBase {
+    gap: var(--c-navbar-main-gap);
+    padding-inline: var(--c-navbar-px);
+    padding-block: var(--c-navbar-py);
+  }
+
+  .itemActiveBase:is(:global(.dark) *) {
+    background-color: var(--c-navbar-item-active-base-bg);
+    color: var(--c-navbar-item-active-base-fg);
+  }
+}
+/* tokens-to-module: end */

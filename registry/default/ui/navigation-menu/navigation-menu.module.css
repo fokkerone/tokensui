@@ -1,0 +1,108 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* navigation-menu: styles driven by --c-navigation-menu-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .arrowSvgPath {
+    fill: var(--c-navigation-menu-arrow-svg-path-bg);
+  }
+
+  .arrowSvgPath2, .arrowSvgPath3:is(:global(.dark) *) {
+    fill: var(--c-navigation-menu-arrow-svg-path-border);
+  }
+
+  .linkBase {
+    border-radius: var(--c-navigation-menu-link-radius);
+    padding: var(--c-navigation-menu-link-p);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+
+  @media (hover: hover) {
+    .linkBase:hover {
+      background-color: var(--c-navigation-menu-link-base-bg-hover);
+      color: var(--c-navigation-menu-link-base-fg-hover);
+    }
+  }
+
+  .linkBase:focus {
+    background-color: var(--c-navigation-menu-link-base-bg-focus);
+    color: var(--c-navigation-menu-link-base-fg-focus);
+  }
+
+  .linkBase:focus-visible {
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-color: var(--c-navigation-menu-link-base-ring-focus);
+  }
+
+  .linkBase[data-active] {
+    background-color: var(--c-navigation-menu-link-base-bg-selected);
+    color: var(--c-navigation-menu-link-base-fg-selected);
+  }
+
+  @media (hover: hover) {
+    .linkBase[data-active]:hover {
+      background-color: var(--c-navigation-menu-link-base-bg-selected-hover);
+    }
+  }
+
+  .linkBase[data-active]:focus {
+    background-color: var(--c-navigation-menu-link-base-bg-selected-hover);
+  }
+
+  .linkBase svg:not([class*="text-"]) {
+    color: var(--c-navigation-menu-link-base-icon-fg);
+  }
+
+  .triggerStyleBase {
+    height: var(--c-navigation-menu-trigger-height);
+    border-radius: var(--c-navigation-menu-trigger-radius);
+    background-color: var(--c-navigation-menu-trigger-style-base-bg);
+    padding-inline: var(--c-navigation-menu-trigger-px);
+    padding-block: var(--c-navigation-menu-trigger-py);
+    font-size: var(--c-navigation-menu-trigger-text);
+  }
+
+  @media (hover: hover) {
+    .triggerStyleBase:hover {
+      background-color: var(--c-navigation-menu-trigger-style-base-bg-hover);
+      color: var(--c-navigation-menu-trigger-style-base-fg-hover);
+    }
+  }
+
+  .triggerStyleBase:focus {
+    background-color: var(--c-navigation-menu-trigger-style-base-bg-focus);
+    color: var(--c-navigation-menu-trigger-style-base-fg-focus);
+  }
+
+  .triggerStyleBase:focus-visible {
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-color: var(--c-navigation-menu-trigger-style-base-ring-focus);
+  }
+
+  .triggerStyleBase[data-popup-open] {
+    background-color: var(--c-navigation-menu-trigger-style-base-bg-open);
+    color: var(--c-navigation-menu-trigger-style-base-fg-open);
+  }
+
+  @media (hover: hover) {
+    .triggerStyleBase[data-popup-open]:hover {
+      background-color: var(--c-navigation-menu-trigger-style-base-bg-open-hover);
+    }
+  }
+
+  .triggerStyleBase[data-popup-open]:focus {
+    background-color: var(--c-navigation-menu-trigger-style-base-bg-open-hover);
+  }
+
+  .popupBase {
+    border-radius: var(--c-navigation-menu-popup-radius);
+    background-color: var(--c-navigation-menu-popup-base-bg);
+    outline-color: var(--c-navigation-menu-popup-base-ring);
+  }
+}
+/* tokens-to-module: end */

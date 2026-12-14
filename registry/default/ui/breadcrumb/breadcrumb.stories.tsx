@@ -14,7 +14,7 @@ import {
   BreadcrumbLink as RadixBreadcrumbLink,
   BreadcrumbSeparator as RadixBreadcrumbSeparator,
   BreadcrumbPage as RadixBreadcrumbPage,
-} from "./radix";
+} from "./base";
 
 const meta = {
   title: "UI/Breadcrumb",

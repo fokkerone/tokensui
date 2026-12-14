@@ -1,0 +1,17 @@
+/* toolbar tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/toolbar.json
+   Run: npm run tokens:build */
+
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+@layer component-tokens {
+  .root {
+    --c-toolbar-root-bg: var(--toolbar-root-bg, var(--popover));
+    --c-toolbar-root-ring: var(--toolbar-root-ring, var(--border));
+    --c-toolbar-separator-bg: var(--toolbar-separator-bg, var(--border));
+    --c-toolbar-link-fg: var(--toolbar-link-fg, var(--muted-foreground));
+    --c-toolbar-link-fg-hover: var(--toolbar-link-fg-hover, var(--foreground));
+    --c-toolbar-link-ring-focus: var(--toolbar-link-ring-focus, color-mix(in oklab, var(--ring) 50%, transparent));
+  }
+}

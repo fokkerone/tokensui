@@ -12,7 +12,7 @@ import {
   ContextMenuContent as RadixContextMenuContent,
   ContextMenuItem as RadixContextMenuItem,
   ContextMenuSeparator as RadixContextMenuSeparator,
-} from "./radix";
+} from "./base";
 
 const meta = {
   title: "UI/Context Menu",

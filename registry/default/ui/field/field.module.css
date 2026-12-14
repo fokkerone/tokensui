@@ -1,0 +1,42 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* field: styles driven by --c-field-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .field[data-invalid="true"] {
+    color: var(--c-field-fg-invalid);
+  }
+
+  .label.label:has([data-checked]) {
+    border-color: var(--c-field-label-border-checked);
+    background-color: var(--c-field-label-bg-checked);
+  }
+
+  .label.label:is(:global(.dark) *):has([data-checked]) {
+    background-color: var(--c-field-label-bg-checked);
+  }
+
+  .description {
+    color: var(--c-field-description-fg);
+  }
+
+  .description > a:hover {
+    color: var(--c-field-description-link-fg-hover);
+  }
+
+  .separatorContent {
+    background-color: var(--c-field-separator-content-bg);
+    color: var(--c-field-separator-content-fg);
+  }
+
+  .error {
+    color: var(--c-field-error-fg);
+  }
+
+  .field2[data-invalid="true"] {
+    color: var(--c-field-fg-invalid);
+  }
+}
+/* tokens-to-module: end */
