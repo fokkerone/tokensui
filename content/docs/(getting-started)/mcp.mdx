@@ -1,11 +1,77 @@
 ---
 title: MCP
-description: Learn how to use the shadcn/ui MCP(Model Context Protocol) with Token UI.
+description: Connect AI assistants to Token UI's components, design tokens and themes through MCP (Model Context Protocol).
 ---
 
-MCP is an open protocol that standardizes how applications provide context to LLMs.
+MCP is an open protocol that standardizes how applications provide context to LLMs. Token UI works with two MCP servers:
 
-## Configure MCP
+- **Token UI MCP** knows the design system: components, their APIs and design tokens, themes, docs and examples.
+- **shadcn MCP** installs components from the Token UI registry into your project.
+
+## Token UI MCP
+
+A public, read-only server that runs with this site:
+
+```
+https://toui.dev/api/mcp
+```
+
+It always matches the deployed version of the docs. No API key is needed.
+
+### Configure
+
+Add the server to any client that supports remote MCP servers (Streamable HTTP):
+
+```json
+{
+  "mcpServers": {
+    "toui": {
+      "url": "https://toui.dev/api/mcp"
+    }
+  }
+}
+```
+
+For clients that only start local servers, use [mcp-remote](https://www.npmjs.com/package/mcp-remote) as a bridge:
+
+```json
+{
+  "mcpServers": {
+    "toui": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://toui.dev/api/mcp"]
+    }
+  }
+}
+```
+
+### Tools
+
+| Tool | What it returns |
+| --- | --- |
+| `get_design_system` | The token tiers, naming grammar, public and private tokens, cascade layers, styling rule and themes, or the global tokens per section (colors, scales, radii, typography, …) |
+| `list_components` | All components with token and example counts, parts and install command |
+| `get_component` | API, variants, parts, tokens, docs and install; examples, source and history on request |
+| `get_component_tokens` | A component's tokens, parsed by the naming grammar and filterable by part, variant, property, state and size; also as a CSS override template |
+| `search_tokens` | Tokens across all components, e.g. every `ring` token in the `focus` state |
+| `list_themes`, `get_theme` | The built-in themes and what they override, as a table, JSON source or CSS |
+| `get_examples` | Example list or example code |
+| `search_docs` | Full-text search over the docs |
+| `get_install` | shadcn command, dependencies and files |
+| `get_llms_txt` | The site or wiki `llms.txt` |
+
+The server also offers resources (`toui://design-system`, `toui://wiki/{slug}`, `toui://tokens/{slug}`, `toui://themes/{name}`, `toui://llms.txt`) and prompts (`document-component`, `write-usage-example`, `explain-tokens`, `draft-theme`).
+
+### Usage
+
+- Explain how to theme the Sidebar with its tokens.
+- Which tokens control the focus ring of form controls?
+- Write a usage example for a Card with a header action.
+- Draft a theme with a teal primary colour and sharp corners.
+
+## shadcn MCP
+
+### Configure
 
 Run the following command to configure the mcp server:
 
@@ -15,7 +81,7 @@ pnpm dlx shadcn@latest mcp init
 
 Select your MCP client as prompted, then enable the MCP server in your client to finish setup.
 
-## Usage
+### Usage
 
 You can now ask your IDE to use any Token UI component. Here are some prompt examples:
 

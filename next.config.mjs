@@ -42,6 +42,10 @@ const nextConfig = {
     reactRemoveProperties: true,
   },
   output: "standalone",
+  // the MCP route reads its data at runtime (lib/mcp/data.ts)
+  outputFileTracingIncludes: {
+    "/api/mcp": ["./lib/mcp/index.generated.json"],
+  },
   poweredByHeader: false,
 
   // Generate static sitemap and robots.txt
