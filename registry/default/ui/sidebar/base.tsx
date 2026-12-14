@@ -514,6 +514,7 @@ function SidebarMenuButton({
       slot: "sidebar-menu-button",
       sidebar: "menu-button",
       size,
+      variant,
       active: isActive,
     },
   });

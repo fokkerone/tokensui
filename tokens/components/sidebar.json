@@ -176,6 +176,31 @@
       "$type": "color",
       "$value": "var(--sidebar-accent-foreground)"
     },
+    "menu-button-primary-bg": {
+      "$type": "color",
+      "$value": "var(--sidebar-primary)",
+      "$description": "Primary menu button (variant=\"primary\"), e.g. a call to action or the logo"
+    },
+    "menu-button-primary-fg": {
+      "$type": "color",
+      "$value": "var(--sidebar-primary-foreground)"
+    },
+    "menu-button-primary-bg-hover": {
+      "$type": "color",
+      "$value": "color-mix(in oklch, var(--sidebar-primary) 90%, transparent)"
+    },
+    "menu-button-primary-fg-hover": {
+      "$type": "color",
+      "$value": "var(--sidebar-primary-foreground)"
+    },
+    "menu-button-primary-bg-active": {
+      "$type": "color",
+      "$value": "color-mix(in oklch, var(--sidebar-primary) 80%, transparent)"
+    },
+    "menu-button-primary-fg-active": {
+      "$type": "color",
+      "$value": "var(--sidebar-primary-foreground)"
+    },
     "menu-action-fg": {
       "$type": "color",
       "$value": "var(--sidebar-foreground)"

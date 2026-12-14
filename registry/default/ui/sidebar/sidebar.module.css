@@ -207,6 +207,24 @@
     }
   }
 
+  /* :is() lifts each rule above the shared .menuButton states */
+  .menuButtonPrimary:is(*, [data-active]) {
+    background-color: var(--c-sidebar-menu-button-primary-bg);
+    color: var(--c-sidebar-menu-button-primary-fg);
+  }
+
+  @media (hover: hover) {
+    .menuButtonPrimary:is(:hover, [data-open]:hover) {
+      background-color: var(--c-sidebar-menu-button-primary-bg-hover);
+      color: var(--c-sidebar-menu-button-primary-fg-hover);
+    }
+  }
+
+  .menuButtonPrimary:is(:active, [data-open]:active) {
+    background-color: var(--c-sidebar-menu-button-primary-bg-active);
+    color: var(--c-sidebar-menu-button-primary-fg-active);
+  }
+
   .menuButtonSizeMd {
     height: var(--c-sidebar-button-height);
   }
@@ -257,6 +275,11 @@
 
   .menuBadge:is(:where(:global(.peer\/menu-button))[data-active] ~ *) {
     color: var(--c-sidebar-menu-badge-fg-selected);
+  }
+
+  .menuBadge:is(:where(:global(.peer\/menu-button))[data-variant="primary"] ~ *),
+  .menuAction:is(:where(:global(.peer\/menu-button))[data-variant="primary"] ~ *):not(:hover) {
+    color: var(--c-sidebar-menu-button-primary-fg);
   }
 
   .menuSkeleton {

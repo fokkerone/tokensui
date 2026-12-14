@@ -109,6 +109,7 @@ export const sidebarMenuButtonVariants = cva(
         default: local.menuButtonDefault,
         outline:
           `shadow-[0_0_0_1px_hsl(var(--sidebar-border))] hover:shadow-[0_0_0_1px_hsl(var(--sidebar-accent))] ${styles.root} ${local.menuButtonOutline}`,
+        primary: local.menuButtonPrimary,
       },
       size: {
         md: `text-sm ${local.menuButtonSizeMd}`,
