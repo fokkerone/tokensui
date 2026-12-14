@@ -7,6 +7,7 @@
   --studio-line: oklch(0.82 0.008 260);
   --studio-muted-fg: oklch(0.42 0.012 260);
   --studio-canvas: oklch(0.88 0.008 260);
+  --studio-ok: oklch(0.55 0.14 155);
 }
 
 .dark {
@@ -16,4 +17,5 @@
   --studio-line: var(--border);
   --studio-muted-fg: var(--muted-foreground);
   --studio-canvas: color-mix(in oklab, var(--muted) 40%, transparent);
+  --studio-ok: oklch(0.75 0.15 155);
 }
