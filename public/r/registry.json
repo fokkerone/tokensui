@@ -7472,6 +7472,50 @@
       ]
     },
     {
+      "name": "subagent-base-default",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/subagent/default.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/trace-base"
+      ]
+    },
+    {
+      "name": "subagent-base-details",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/subagent/details.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/badge-base",
+        "@toui/trace-base"
+      ]
+    },
+    {
+      "name": "subagent-base-running",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/subagent/running.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/spinner-base",
+        "@toui/trace-base"
+      ]
+    },
+    {
       "name": "svg-text-base-default",
       "type": "registry:component",
       "dependencies": [],
@@ -8381,6 +8425,66 @@
       ],
       "registryDependencies": [
         "@toui/toggle-group-base"
+      ]
+    },
+    {
+      "name": "tool-base-approval",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/tool/approval.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/button-base",
+        "@toui/item-base",
+        "@toui/trace-base"
+      ]
+    },
+    {
+      "name": "tool-base-default",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/tool/default.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/button-base",
+        "@toui/trace-base"
+      ]
+    },
+    {
+      "name": "tool-base-sheet",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/tool/sheet.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/sheet-base",
+        "@toui/trace-base"
+      ]
+    },
+    {
+      "name": "tool-base-states",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/tool/states.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/trace-base"
       ]
     },
     {
