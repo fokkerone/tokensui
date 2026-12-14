@@ -9,6 +9,9 @@
     "clsx",
     "tailwind-merge"
   ],
+  "registryDependencies": [
+    "@toui/tokens"
+  ],
   "files": [
     {
       "path": "registry/default/ui/kanban.tsx",

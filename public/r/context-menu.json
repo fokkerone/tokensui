@@ -3,12 +3,13 @@
   "name": "context-menu",
   "dependencies": [],
   "registryDependencies": [
-    "@toui/context-menu-radix"
+    "@toui/tokens",
+    "@toui/context-menu-base"
   ],
   "files": [
     {
       "path": "registry/default/ui/context-menu/index.tsx",
-      "content": "export * from './radix'\n",
+      "content": "export * from './base'\n",
       "type": "registry:ui",
       "target": "components/ui/context-menu/index.tsx"
     }

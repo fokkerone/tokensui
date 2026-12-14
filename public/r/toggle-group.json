@@ -3,12 +3,13 @@
   "name": "toggle-group",
   "dependencies": [],
   "registryDependencies": [
-    "@toui/toggle-group-radix"
+    "@toui/tokens",
+    "@toui/toggle-group-base"
   ],
   "files": [
     {
       "path": "registry/default/ui/toggle-group/index.tsx",
-      "content": "export * from './radix'\n",
+      "content": "export * from './base'\n",
       "type": "registry:ui",
       "target": "components/ui/toggle-group/index.tsx"
     }

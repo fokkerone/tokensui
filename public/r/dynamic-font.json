@@ -2,6 +2,9 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "dynamic-font",
   "dependencies": [],
+  "registryDependencies": [
+    "@toui/tokens"
+  ],
   "files": [
     {
       "path": "registry/default/ui/dynamic-font.tsx",

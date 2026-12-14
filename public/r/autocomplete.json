@@ -3,12 +3,13 @@
   "name": "autocomplete",
   "dependencies": [],
   "registryDependencies": [
-    "@toui/autocomplete-radix"
+    "@toui/tokens",
+    "@toui/autocomplete-base"
   ],
   "files": [
     {
       "path": "registry/default/ui/autocomplete/index.tsx",
-      "content": "export * from './radix';\n",
+      "content": "export * from './base';\n",
       "type": "registry:ui",
       "target": "components/ui/autocomplete/index.tsx"
     }

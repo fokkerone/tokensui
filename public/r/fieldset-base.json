@@ -6,12 +6,27 @@
     "clsx",
     "tailwind-merge"
   ],
+  "registryDependencies": [
+    "@toui/tokens"
+  ],
   "files": [
     {
       "path": "registry/default/ui/fieldset/base.tsx",
-      "content": "import { cn } from '@/registry/default/lib/utils';\nimport { Fieldset as BaseFieldset } from '@base-ui/react';\n\nfunction Fieldset({ className, ...props }: React.ComponentProps<typeof BaseFieldset.Root>) {\n  return <BaseFieldset.Root data-slot=\"fieldset\" className={cn('flex w-full flex-col gap-4', className)} {...props} />;\n}\n\nfunction FieldsetLegend({ className, ...props }: React.ComponentProps<typeof BaseFieldset.Legend>) {\n  return (\n    <BaseFieldset.Legend\n      data-slot=\"fieldset-legend\"\n      className={cn('text-sm font-medium text-foreground', className)}\n      {...props}\n    />\n  );\n}\n\nexport { Fieldset, FieldsetLegend };\n",
+      "content": "import { cn } from '@/registry/default/lib/utils';\nimport { Fieldset as BaseFieldset } from '@base-ui/react';\nimport tokenStyles from './tokens.module.css';\nimport local from './fieldset.module.css';\n\nfunction Fieldset({ className, ...props }: React.ComponentProps<typeof BaseFieldset.Root>) {\n  return <BaseFieldset.Root data-slot=\"fieldset\" className={cn('flex w-full flex-col gap-4', className)} {...props} />;\n}\n\nfunction FieldsetLegend({ className, ...props }: React.ComponentProps<typeof BaseFieldset.Legend>) {\n  return (\n    <BaseFieldset.Legend\n      data-slot=\"fieldset-legend\"\n      className={cn(`text-sm font-medium ${tokenStyles.root} ${local.legend}`, className)}\n      {...props}\n    />\n  );\n}\n\nexport { Fieldset, FieldsetLegend };\n",
       "type": "registry:ui",
       "target": "components/ui/fieldset/base.tsx"
+    },
+    {
+      "path": "registry/default/ui/fieldset/tokens.module.css",
+      "content": "/* fieldset tokens — AUTO-GENERATED, do not edit\n   Source: tokens/components/fieldset.json\n   Run: npm run tokens:build */\n\n/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */\n@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;\n\n@layer component-tokens {\n  .root {\n    --c-fieldset-legend-fg: var(--fieldset-legend-fg, var(--foreground));\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/fieldset/tokens.module.css"
+    },
+    {
+      "path": "registry/default/ui/fieldset/fieldset.module.css",
+      "content": "/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */\n@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;\n\n/* fieldset: styles driven by --c-fieldset-* tokens. Plain Tailwind classes stay in the components. */\n\n/* tokens-to-module: start (generated, rerun the script instead of editing) */\n@layer components {\n  .legend {\n    color: var(--c-fieldset-legend-fg);\n  }\n}\n/* tokens-to-module: end */\n",
+      "type": "registry:ui",
+      "target": "components/ui/fieldset/fieldset.module.css"
     },
     {
       "path": "registry/default/lib/utils.ts",

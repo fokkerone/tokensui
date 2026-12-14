@@ -3,12 +3,13 @@
   "name": "slider",
   "dependencies": [],
   "registryDependencies": [
-    "@toui/slider-radix"
+    "@toui/tokens",
+    "@toui/slider-base"
   ],
   "files": [
     {
       "path": "registry/default/ui/slider/index.tsx",
-      "content": "export * from './radix'\n",
+      "content": "export * from './base'\n",
       "type": "registry:ui",
       "target": "components/ui/slider/index.tsx"
     }

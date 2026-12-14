@@ -3,12 +3,13 @@
   "name": "scroll-area",
   "dependencies": [],
   "registryDependencies": [
-    "@toui/scroll-area-radix"
+    "@toui/tokens",
+    "@toui/scroll-area-base"
   ],
   "files": [
     {
       "path": "registry/default/ui/scroll-area/index.tsx",
-      "content": "export * from './radix'\n",
+      "content": "export * from './base'\n",
       "type": "registry:ui",
       "target": "components/ui/scroll-area/index.tsx"
     }

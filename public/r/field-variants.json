@@ -4,12 +4,27 @@
   "dependencies": [
     "class-variance-authority"
   ],
+  "registryDependencies": [
+    "@toui/tokens"
+  ],
   "files": [
     {
       "path": "registry/default/ui/field/variants.ts",
-      "content": "import { cva } from \"class-variance-authority\";\n\nconst fieldVariants = cva(\n  \"group/field data-[invalid=true]:text-destructive flex w-full gap-3\",\n  {\n    variants: {\n      orientation: {\n        vertical: [\"flex-col *:w-full [&>.sr-only]:w-auto\"],\n        horizontal: [\n          \"flex-row items-center\",\n          \"*:data-[slot=field-label]:flex-auto\",\n          \"has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px has-[>[data-slot=field-content]]:items-start\",\n        ],\n        responsive: [\n          \"@md/field-group:flex-row @md/field-group:items-center @md/field-group:[&>*]:w-auto flex-col [&>*]:w-full [&>.sr-only]:w-auto\",\n          \"@md/field-group:*:data-[slot=field-label]:flex-auto\",\n          \"@md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px\",\n        ],\n      },\n    },\n    defaultVariants: {\n      orientation: \"vertical\",\n    },\n  },\n);\n\nexport { fieldVariants };\n",
+      "content": "import { cva } from \"class-variance-authority\";\nimport tokenStyles from \"./tokens.module.css\";\nimport local from \"./field.module.css\";\n\nconst fieldVariants = cva(\n  `group/field flex w-full gap-3 ${tokenStyles.root} ${local.field2}`,\n  {\n    variants: {\n      orientation: {\n        vertical: [\"flex-col *:w-full [&>.sr-only]:w-auto\"],\n        horizontal: [\n          \"flex-row items-center\",\n          \"*:data-[slot=field-label]:flex-auto\",\n          \"has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px has-[>[data-slot=field-content]]:items-start\",\n        ],\n        responsive: [\n          \"@md/field-group:flex-row @md/field-group:items-center @md/field-group:[&>*]:w-auto flex-col [&>*]:w-full [&>.sr-only]:w-auto\",\n          \"@md/field-group:*:data-[slot=field-label]:flex-auto\",\n          \"@md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px\",\n        ],\n      },\n    },\n    defaultVariants: {\n      orientation: \"vertical\",\n    },\n  },\n);\n\nexport { fieldVariants };\n",
       "type": "registry:ui",
       "target": "components/ui/field/variants.ts"
+    },
+    {
+      "path": "registry/default/ui/field/tokens.module.css",
+      "content": "/* field tokens — AUTO-GENERATED, do not edit\n   Source: tokens/components/field.json\n   Run: npm run tokens:build */\n\n/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */\n@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;\n\n@layer component-tokens {\n  .root {\n    --c-field-fg-invalid: var(--field-fg-invalid, var(--destructive));\n    --c-field-label-bg-checked: var(--field-label-bg-checked, color-mix(in oklab, var(--primary) 5%, transparent));\n    --c-field-label-border-checked: var(--field-label-border-checked, var(--primary));\n    --c-field-description-fg: var(--field-description-fg, var(--muted-foreground));\n    --c-field-description-link-fg-hover: var(--field-description-link-fg-hover, var(--primary));\n    --c-field-separator-content-bg: var(--field-separator-content-bg, var(--background));\n    --c-field-separator-content-fg: var(--field-separator-content-fg, var(--muted-foreground));\n    --c-field-error-fg: var(--field-error-fg, var(--destructive));\n  }\n\n  :global(.dark) .root {\n    --c-field-label-bg-checked: var(--field-label-bg-checked, color-mix(in oklab, var(--primary) 10%, transparent));\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/field/tokens.module.css"
+    },
+    {
+      "path": "registry/default/ui/field/field.module.css",
+      "content": "/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */\n@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;\n\n/* field: styles driven by --c-field-* tokens. Plain Tailwind classes stay in the components. */\n\n/* tokens-to-module: start (generated, rerun the script instead of editing) */\n@layer components {\n  .field[data-invalid=\"true\"] {\n    color: var(--c-field-fg-invalid);\n  }\n\n  .label.label:has([data-checked]) {\n    border-color: var(--c-field-label-border-checked);\n    background-color: var(--c-field-label-bg-checked);\n  }\n\n  .label.label:is(:global(.dark) *):has([data-checked]) {\n    background-color: var(--c-field-label-bg-checked);\n  }\n\n  .description {\n    color: var(--c-field-description-fg);\n  }\n\n  .description > a:hover {\n    color: var(--c-field-description-link-fg-hover);\n  }\n\n  .separatorContent {\n    background-color: var(--c-field-separator-content-bg);\n    color: var(--c-field-separator-content-fg);\n  }\n\n  .error {\n    color: var(--c-field-error-fg);\n  }\n\n  .field2[data-invalid=\"true\"] {\n    color: var(--c-field-fg-invalid);\n  }\n}\n/* tokens-to-module: end */\n",
+      "type": "registry:ui",
+      "target": "components/ui/field/field.module.css"
     }
   ],
   "type": "registry:ui"

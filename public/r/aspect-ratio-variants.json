@@ -4,18 +4,27 @@
   "dependencies": [
     "class-variance-authority"
   ],
+  "registryDependencies": [
+    "@toui/tokens"
+  ],
   "files": [
     {
       "path": "registry/default/ui/aspect-ratio/variants.ts",
-      "content": "import { cva } from 'class-variance-authority'\nimport styles from './tokens.module.css'\n\n// The consumer sets the `--ratio` custom property inline; the token supplies a\n// fallback ratio when `--ratio` is absent. Behaviour is unchanged when a ratio\n// is provided.\nconst aspectRatioVariants = cva(\n  `relative aspect-[var(--ratio,var(--aspect-ratio-default))] ${styles.root}`,\n)\n\nexport { aspectRatioVariants }\n",
+      "content": "import { cva } from 'class-variance-authority'\nimport styles from './tokens.module.css'\nimport local from './aspect-ratio.module.css'\n\n// The consumer sets the `--ratio` custom property inline; the token supplies a\n// fallback ratio when `--ratio` is absent. Behaviour is unchanged when a ratio\n// is provided.\nconst aspectRatioVariants = cva(\n  `relative ${styles.root} ${local.aspectRatio}`,\n)\n\nexport { aspectRatioVariants }\n",
       "type": "registry:ui",
       "target": "components/ui/aspect-ratio/variants.ts"
     },
     {
       "path": "registry/default/ui/aspect-ratio/tokens.module.css",
-      "content": "/* aspect-ratio tokens — AUTO-GENERATED, do not edit\n   Source: tokens/components/aspect-ratio.json\n   Run: npm run tokens:build */\n\n@layer component-tokens {\n  .root {\n    --aspect-ratio-default: 16 / 9;\n  }\n}\n",
+      "content": "/* aspect-ratio tokens — AUTO-GENERATED, do not edit\n   Source: tokens/components/aspect-ratio.json\n   Run: npm run tokens:build */\n\n/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */\n@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;\n\n@layer component-tokens {\n  .root {\n    --c-aspect-ratio-ratio: var(--aspect-ratio-ratio, 16 / 9);\n  }\n}\n",
       "type": "registry:ui",
       "target": "components/ui/aspect-ratio/tokens.module.css"
+    },
+    {
+      "path": "registry/default/ui/aspect-ratio/aspect-ratio.module.css",
+      "content": "/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */\n@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;\n\n/* aspect-ratio: styles driven by --c-aspect-ratio-* tokens. Plain Tailwind classes stay in the components. */\n\n/* tokens-to-module: start (generated, rerun the script instead of editing) */\n@layer components {\n  .aspectRatio {\n    aspect-ratio: var(--ratio, var(--c-aspect-ratio-ratio));\n  }\n}\n/* tokens-to-module: end */\n",
+      "type": "registry:ui",
+      "target": "components/ui/aspect-ratio/aspect-ratio.module.css"
     }
   ],
   "type": "registry:ui"

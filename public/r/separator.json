@@ -3,13 +3,13 @@
   "name": "separator",
   "dependencies": [],
   "registryDependencies": [
-    "@toui/separator-radix",
+    "@toui/tokens",
     "@toui/separator-base"
   ],
   "files": [
     {
       "path": "registry/default/ui/separator/index.tsx",
-      "content": "export * from './radix';\n//export * from './base';\n",
+      "content": "export * from './base';\n//export * from './base';\n",
       "type": "registry:ui",
       "target": "components/ui/separator/index.tsx"
     }

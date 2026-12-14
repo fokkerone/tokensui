@@ -5,6 +5,9 @@
     "motion",
     "usehooks-ts"
   ],
+  "registryDependencies": [
+    "@toui/tokens"
+  ],
   "files": [
     {
       "path": "registry/default/ui/sidescroller.tsx",

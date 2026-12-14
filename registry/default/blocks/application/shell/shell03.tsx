@@ -56,7 +56,7 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
-} from "@/components/ui/sidebar";
+} from "@/registry/default/ui/sidebar/base";
 
 import LogoSvg from "@/assets/svg/logo";
 // import SearchDialog from "@/components/shadcn-studio/blocks/dialog-search";

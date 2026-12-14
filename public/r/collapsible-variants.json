@@ -4,12 +4,27 @@
   "dependencies": [
     "class-variance-authority"
   ],
+  "registryDependencies": [
+    "@toui/tokens"
+  ],
   "files": [
     {
       "path": "registry/default/ui/collapsible/variants.ts",
-      "content": "import { cva } from 'class-variance-authority'\n\n/**\n * Collapsible variants — shared between the Base UI (`base.tsx`) and Radix\n * (`radix.tsx`) implementations.\n *\n * Collapsible is headless: the trigger has no intrinsic styling and the panel\n * only carries overflow/animation classes. The two libraries use different\n * height/animation mechanics, so the panel is exposed as two variants that each\n * preserve the exact original class list.\n */\n\n// Trigger — no intrinsic styling (consumer-provided).\nconst collapsibleTriggerVariants = cva('')\n\n// Base UI panel: animates the CSS `height` var the library sets on the element.\nconst collapsiblePanelVariants = cva(\n  'overflow-hidden h-[var(--collapsible-panel-height)] transition-all ease-out data-[ending-style]:h-0 data-[starting-style]:h-0',\n)\n\n// Radix content: uses the keyframe animations wired up in globals.\nconst collapsibleContentVariants = cva(\n  'overflow-hidden transition-all data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down',\n)\n\nexport { collapsibleTriggerVariants, collapsiblePanelVariants, collapsibleContentVariants }\n",
+      "content": "import { cva } from 'class-variance-authority'\nimport styles from './tokens.module.css'\nimport local from './collapsible.module.css'\n\n/**\n * Collapsible variants — shared between the Base UI (`base.tsx`) and Radix\n * (`radix.tsx`) implementations.\n *\n * Collapsible is headless: the trigger has no intrinsic styling and the panel\n * only carries overflow/animation classes. The two libraries use different\n * height/animation mechanics, so the panel is exposed as two variants that each\n * preserve the exact original class list.\n */\n\n// Trigger — no intrinsic styling (consumer-provided).\nconst collapsibleTriggerVariants = cva('')\n\n// Base UI panel: animates the CSS `height` var the library sets on the element.\nconst collapsiblePanelVariants = cva(\n  `${styles.root} overflow-hidden h-[var(--collapsible-panel-height)] transition-all ease-out data-[ending-style]:h-0 data-[starting-style]:h-0 ${local.panel}`,\n)\n\nexport { collapsibleTriggerVariants, collapsiblePanelVariants }\n",
       "type": "registry:ui",
       "target": "components/ui/collapsible/variants.ts"
+    },
+    {
+      "path": "registry/default/ui/collapsible/tokens.module.css",
+      "content": "/* collapsible tokens — AUTO-GENERATED, do not edit\n   Source: tokens/components/collapsible.json\n   Run: npm run tokens:build */\n\n/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */\n@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;\n\n@layer component-tokens {\n  .root {\n    --c-collapsible-radius: var(--collapsible-radius, 0px);\n    --c-collapsible-gap: var(--collapsible-gap, 0px);\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/collapsible/tokens.module.css"
+    },
+    {
+      "path": "registry/default/ui/collapsible/collapsible.module.css",
+      "content": "/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */\n@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;\n\n/* collapsible: styles driven by --c-collapsible-* tokens. Plain Tailwind classes stay in the components. */\n\n/* tokens-to-module: start (generated, rerun the script instead of editing) */\n@layer components {\n  .panel {\n    margin-top: var(--c-collapsible-gap);\n    border-radius: var(--c-collapsible-radius);\n  }\n}\n/* tokens-to-module: end */\n",
+      "type": "registry:ui",
+      "target": "components/ui/collapsible/collapsible.module.css"
     }
   ],
   "type": "registry:ui"

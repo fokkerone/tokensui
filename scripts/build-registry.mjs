@@ -84,8 +84,39 @@ async function getFilesRecursive(dir, base = "") {
   return files;
 }
 
+// Token foundation: the global token layer every component reads
+// (semantic colours, palettes, --components-* scales, --border-width, sidebar colours).
+// shadcn merges cssVars into the user's globals.css and keeps existing values.
+const readVars = (css, selector) => {
+  const start = css.indexOf(`${selector} {`);
+  if (start < 0) return {};
+  const body = css.slice(start, css.indexOf("\n}", start));
+  return Object.fromEntries(
+    [...body.matchAll(/^\s*--([\w-]+):\s*([^;]+);/gm)].map((m) => [m[1], m[2].trim()]),
+  );
+};
+
+async function buildTokensItem() {
+  const out = path.resolve(process.cwd(), "tokens/output");
+  const tokens = await fs.readFile(path.join(out, "tokens.css"), "utf8");
+  const theme = await fs.readFile(path.join(out, "tokens.theme.css"), "utf8");
+  return {
+    name: "tokens",
+    type: "registry:theme",
+    title: "Token UI design tokens",
+    description:
+      "Global design tokens of Token UI: semantic colours (light and dark), palettes, component scales, radii, typography and shadows. Every Token UI component depends on it.",
+    files: [],
+    cssVars: {
+      theme: { ...readVars(theme, "@theme inline"), ...readVars(theme, "@theme") },
+      light: readVars(tokens, ":root"),
+      dark: readVars(tokens, ".dark"),
+    },
+  };
+}
+
 async function buildRegistry() {
-  const items = [];
+  const items = [await buildTokensItem()];
   // Read package.json dependencies
   const pkgJsonPath = path.resolve(process.cwd(), "package.json");
   const pkgJson = JSON.parse(await fs.readFile(pkgJsonPath, "utf8"));
@@ -349,6 +380,11 @@ async function buildRegistry() {
             ...new Set([...(item.registryDependencies ?? []), ...siblingDeps]),
           ];
         }
+        if (folder === "ui") {
+          item.registryDependencies = [
+            ...new Set([`${REGISTRY_URL}/tokens`, ...(item.registryDependencies ?? [])]),
+          ];
+        }
 
         // Für Blöcke: Durchsuche auch Unterordner nach zusätzlichen Dateien und UI-Imports
         if (folder === "blocks") {
@@ -416,7 +452,7 @@ async function buildRegistry() {
     const uiImportRegex = /['"]@\/registry\/default\/ui\/([\w-]+)['"]/g;
 
     // Lese die Datei nochmal um UI-Imports zu finden
-    const mainFile = item.files[0];
+    const mainFile = item.files?.[0];
     if (mainFile && mainFile.path) {
       try {
         const absPath = path.join(process.cwd(), mainFile.path);

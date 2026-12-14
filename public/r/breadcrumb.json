@@ -3,12 +3,13 @@
   "name": "breadcrumb",
   "dependencies": [],
   "registryDependencies": [
-    "@toui/breadcrumb-radix"
+    "@toui/tokens",
+    "@toui/breadcrumb-base"
   ],
   "files": [
     {
       "path": "registry/default/ui/breadcrumb/index.tsx",
-      "content": "export * from './radix'\n",
+      "content": "export * from './base'\n",
       "type": "registry:ui",
       "target": "components/ui/breadcrumb/index.tsx"
     }

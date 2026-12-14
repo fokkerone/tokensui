@@ -36,8 +36,8 @@ import {
 } from "./variants";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Button } from "@/registry/default/ui/button/base";
+import { Input } from "@/registry/default/ui/input/base";
 import { Separator } from "@/registry/default/ui/separator/base";
 import {
   Sheet,
@@ -45,13 +45,13 @@ import {
   SheetDescription,
   SheetHeader,
   SheetTitle,
-} from "@/components/ui/sheet";
-import { Skeleton } from "@/components/ui/skeleton";
+} from "@/registry/default/ui/sheet/base";
+import { Skeleton } from "@/registry/default/ui/skeleton/base";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip";
+} from "@/registry/default/ui/tooltip/base";
 import { PanelLeftIcon } from "lucide-react";
 import tokenStyles from "./tokens.module.css";
 import local from "./sidebar.module.css";

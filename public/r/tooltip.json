@@ -3,12 +3,13 @@
   "name": "tooltip",
   "dependencies": [],
   "registryDependencies": [
-    "@toui/tooltip-radix"
+    "@toui/tokens",
+    "@toui/tooltip-base"
   ],
   "files": [
     {
       "path": "registry/default/ui/tooltip/index.tsx",
-      "content": "export * from './radix'\n",
+      "content": "export * from './base'\n",
       "type": "registry:ui",
       "target": "components/ui/tooltip/index.tsx"
     }

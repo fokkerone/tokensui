@@ -34,6 +34,12 @@ description: Latest updates and announcements.
 - fix(ui): Base UI state attributes and CSS variables instead of Radix ones; `nativeButton` for `asChild` triggers
 - fix(alert): position `alert-action` relative to the alert
 
+**Registry**
+
+- feat(registry): `@toui/tokens` ships the global token layer (semantic colours, palettes, component scales, radii, typography, shadows); every component depends on it, so `npx shadcn add` brings matching sizes and colours
+- fix(registry): sidebar, carousel and blocks install their Token UI dependencies instead of site-only re-export files
+- chore(registry): rebuilt `public/r` with the token system v2 components, float, button long press and sidebar examples
+
 ## v2026.02.20 — merge new features — 20 February, 2026.
 
 - feat: Add Base UI variants for carousel, command, tree, sidebar, and label components

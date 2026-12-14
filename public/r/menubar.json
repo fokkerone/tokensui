@@ -3,12 +3,13 @@
   "name": "menubar",
   "dependencies": [],
   "registryDependencies": [
-    "@toui/menubar-radix"
+    "@toui/tokens",
+    "@toui/menubar-base"
   ],
   "files": [
     {
       "path": "registry/default/ui/menubar/index.tsx",
-      "content": "//export * from './radix'\n",
+      "content": "//export * from './base'\n",
       "type": "registry:ui",
       "target": "components/ui/menubar/index.tsx"
     }
