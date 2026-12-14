@@ -1,0 +1,38 @@
+/* trace tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/trace.json
+   Run: npm run tokens:build */
+
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+@layer component-tokens {
+  .root {
+    --c-trace-gap: var(--trace-gap, var(--components-gap-xs));
+    --c-trace-line-gap: var(--trace-line-gap, var(--components-gap-md));
+    --c-trace-line-height: var(--trace-line-height, var(--components-height-xs));
+    --c-trace-font-size: var(--trace-font-size, var(--components-text-md));
+    --c-trace-fg: var(--trace-fg, var(--muted-foreground));
+    --c-trace-fg-hover: var(--trace-fg-hover, var(--foreground));
+    --c-trace-error-fg: var(--trace-error-fg, var(--destructive));
+    --c-trace-pending-opacity: var(--trace-pending-opacity, 0.6);
+    --c-trace-shimmer-fg: var(--trace-shimmer-fg, var(--foreground));
+    --c-trace-shimmer-duration: var(--trace-shimmer-duration, 2s);
+    --c-trace-icon-size: var(--trace-icon-size, calc(var(--spacing) * 4));
+    --c-trace-description-fg: var(--trace-description-fg, color-mix(in oklab, var(--muted-foreground) 75%, transparent));
+    --c-trace-radius: var(--trace-radius, var(--components-radius-sm));
+    --c-trace-ring-focus: var(--trace-ring-focus, color-mix(in oklab, var(--ring) 50%, transparent));
+    --c-trace-content-indent: var(--trace-content-indent, calc(var(--spacing) * 2));
+    --c-trace-content-px: var(--trace-content-px, var(--components-px-sm));
+    --c-trace-content-py: var(--trace-content-py, var(--components-gap-xs));
+    --c-trace-content-border: var(--trace-content-border, var(--border));
+    --c-trace-content-fg: var(--trace-content-fg, var(--foreground));
+    --c-trace-output-bg: var(--trace-output-bg, var(--muted));
+    --c-trace-output-fg: var(--trace-output-fg, var(--foreground));
+    --c-trace-output-border: var(--trace-output-border, var(--border));
+    --c-trace-output-radius: var(--trace-output-radius, var(--components-radius-md));
+    --c-trace-output-font-size: var(--trace-output-font-size, var(--components-text-sm));
+    --c-trace-output-px: var(--trace-output-px, var(--components-px-sm));
+    --c-trace-output-py: var(--trace-output-py, var(--components-gap-md));
+    --c-trace-output-max-height: var(--trace-output-max-height, 16rem);
+  }
+}

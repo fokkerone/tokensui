@@ -349,6 +349,16 @@ export const PREVIEWS: Record<string, PreviewExample[]> = {
     { id: 'side', label: 'Side', load: () => import('@/registry/default/components/tooltip/side') },
     { id: 'without-arrow', label: 'Without arrow', load: () => import('@/registry/default/components/tooltip/without-arrow') },
   ],
+  'trace': [
+    { id: 'default', label: 'Default', load: () => import('@/registry/default/components/trace/default') },
+    { id: 'description', label: 'Description', load: () => import('@/registry/default/components/trace/description') },
+    { id: 'dialog', label: 'Dialog', load: () => import('@/registry/default/components/trace/dialog') },
+    { id: 'link', label: 'Link', load: () => import('@/registry/default/components/trace/link') },
+    { id: 'open', label: 'Open', load: () => import('@/registry/default/components/trace/open') },
+    { id: 'sources', label: 'Sources', load: () => import('@/registry/default/components/trace/sources') },
+    { id: 'status', label: 'Status', load: () => import('@/registry/default/components/trace/status') },
+    { id: 'steps', label: 'Steps', load: () => import('@/registry/default/components/trace/steps') },
+  ],
   'tree': [
     { id: 'default', label: 'Default', load: () => import('@/registry/default/components/tree/default') },
     { id: 'icon', label: 'Icon', load: () => import('@/registry/default/components/tree/icon') },
