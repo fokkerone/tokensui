@@ -2,7 +2,7 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/registry/default/ui/avatar/radix";
+} from "@/registry/default/ui/avatar/base";
 import {
   AvatarGroup,
   AvatarGroupItem,

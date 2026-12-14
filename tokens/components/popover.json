@@ -1,8 +1,44 @@
 {
   "popover": {
-    "px": { "$type": "dimension", "$value": "var(--components-px-lg)", "$description": "16px" },
-    "py": { "$type": "dimension", "$value": "var(--components-px-md)", "$description": "12px" },
-    "radius": { "$type": "dimension", "$value": "var(--components-radius-lg)" },
-    "max-width": { "$type": "dimension", "$value": "24rem", "$description": "384px" }
+    "px": {
+      "$type": "dimension",
+      "$value": "var(--components-px-lg)",
+      "$description": "16px"
+    },
+    "py": {
+      "$type": "dimension",
+      "$value": "var(--components-px-md)",
+      "$description": "12px"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "var(--components-radius-lg)"
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": "24rem",
+      "$description": "384px"
+    },
+    "arrow-bg": {
+      "$type": "color",
+      "$value": "var(--popover)"
+    },
+    "content-base-bg": {
+      "$type": "color",
+      "$value": "var(--popover)"
+    },
+    "content-base-fg": {
+      "$type": "color",
+      "$value": "var(--popover-foreground)"
+    },
+    "content-base-shadow-color": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--black) 5%, transparent)"
+    },
+    "arrow-border": {
+      "$type": "color",
+      "$value": "var(--border)",
+      "$description": "Outline path of the arrow"
+    }
   }
 }

@@ -24,13 +24,13 @@ export default function TokenResolutionTree() {
           {
             label: 'Component reads',
             var: '--button-radius',
-            resolves: 'var(--component-radius-sm)',
+            resolves: 'var(--components-radius-sm)',
             tier: 'Tier 3',
             tierColor: 'bg-primary/10 text-primary',
           },
           {
             label: '↳ which is',
-            var: '--component-radius-sm',
+            var: '--components-radius-sm',
             resolves: 'var(--radius-md)',
             tier: 'Tier 2',
             tierColor: 'bg-secondary text-secondary-foreground',

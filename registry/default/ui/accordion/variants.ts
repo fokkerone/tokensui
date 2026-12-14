@@ -1,5 +1,6 @@
 import { cva } from 'class-variance-authority'
 import styles from './tokens.module.css'
+import local from './accordion.module.css'
 
 // Variants
 const accordionRootVariants = cva('', {
@@ -18,9 +19,9 @@ const accordionRootVariants = cva('', {
 const accordionItemVariants = cva(styles.root, {
   variants: {
     variant: {
-      default: 'border-b border-border',
-      outline: 'border border-border rounded-(--accordion-radius) px-(--accordion-px)',
-      solid:   'rounded-(--accordion-radius) bg-accent/70 px-(--accordion-px)',
+      default: `border-b ${local.itemDefault}`,
+      outline: `border ${local.itemOutline}`,
+      solid:   local.itemSolid,
     },
   },
   defaultVariants: {
@@ -29,10 +30,7 @@ const accordionItemVariants = cva(styles.root, {
 })
 
 const accordionTriggerVariants = cva(
-  `flex flex-1 items-center justify-between py-(--accordion-py) gap-(--accordion-gap) text-foreground font-medium transition-all
-  [&[data-state=open]>svg]:rotate-180
-  [&[data-panel-open]>svg]:rotate-180
-  cursor-pointer ${styles.root}`,
+  `flex flex-1 items-center justify-between font-medium transition-all [&[data-state=open]>svg]:rotate-180 [&[data-panel-open]>svg]:rotate-180 cursor-pointer ${styles.root} ${local.trigger}`,
   {
     variants: {
       variant: {
@@ -54,9 +52,7 @@ const accordionTriggerVariants = cva(
 )
 
 const accordionContentVariants = cva(
-  `overflow-hidden text-sm text-accent-foreground h-[var(--accordion-panel-height)]
-  transition-[height] data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down
-  ease-out data-[ending-style]:h-0 data-[starting-style]:h-0`,
+  `overflow-hidden text-sm h-[var(--accordion-panel-height)] transition-[height] ease-out data-[ending-style]:h-0 data-[starting-style]:h-0 ${styles.root} ${local.content}`,
   {
     variants: {
       variant: {

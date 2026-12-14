@@ -2,7 +2,7 @@
   "accordion": {
     "px": {
       "$type": "dimension",
-      "$value": "var(--component-px-lg)",
+      "$value": "var(--components-px-lg)",
       "$description": "Horizontal padding for outline/solid variants"
     },
     "py": {
@@ -12,13 +12,33 @@
     },
     "gap": {
       "$type": "dimension",
-      "$value": "var(--component-gap-md)",
+      "$value": "var(--components-gap-md)",
       "$description": "Gap between trigger and icon"
     },
     "radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-md)",
+      "$value": "var(--components-radius-md)",
       "$description": "Outline/solid item border radius"
+    },
+    "item-default-border": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "item-outline-border": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "item-solid-bg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--accent) 70%, transparent)"
+    },
+    "trigger-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "content-fg": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
     }
   }
 }

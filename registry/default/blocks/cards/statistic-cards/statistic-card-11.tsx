@@ -1,12 +1,12 @@
-import { Button } from "@/registry/default/ui/button/radix";
+import { Button } from "@/registry/default/ui/button/base";
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle,
   CardToolbar,
-} from "@/registry/default/ui/card/radix";
-import { Progress } from "@/registry/default/ui/progress/radix";
+} from "@/registry/default/ui/card/base";
+import { Progress } from "@/registry/default/ui/progress/base";
 
 export default function StatisticCard11() {
   const used = 2000;

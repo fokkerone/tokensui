@@ -2,14 +2,79 @@
    Source: tokens/components/sidebar.json
    Run: npm run tokens:build */
 
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 @layer component-tokens {
   .root {
-    --sidebar-width-collapsed: 3.5rem;
-    --sidebar-width-default: 16rem;
-    --sidebar-width-wide: 20rem;
-    --sidebar-header-height: 3.5rem;
-    --sidebar-footer-height: 3.5rem;
-    --sidebar-px: var(--components-px-md);
-    --sidebar-gap: var(--components-gap-sm);
+    --c-sidebar-px: var(--sidebar-px, calc(var(--spacing) * 2));
+    --c-sidebar-py: var(--sidebar-py, calc(var(--spacing) * 2));
+    --c-sidebar-gap: var(--sidebar-gap, calc(var(--spacing) * 2));
+    --c-sidebar-radius: var(--sidebar-radius, var(--components-radius-md));
+    --c-sidebar-button-height: var(--sidebar-button-height, calc(var(--spacing) * 8));
+    --c-sidebar-button-height-sm: var(--sidebar-button-height-sm, calc(var(--spacing) * 7));
+    --c-sidebar-button-height-lg: var(--sidebar-button-height-lg, calc(var(--spacing) * 12));
+    --c-sidebar-icon-size: var(--sidebar-icon-size, calc(var(--spacing) * 4));
+    --c-sidebar-fg: var(--sidebar-fg, var(--sidebar-foreground));
+    --c-sidebar-wrapper-inset-bg: var(--sidebar-wrapper-inset-bg, var(--sidebar));
+    --c-sidebar-none-bg: var(--sidebar-none-bg, var(--sidebar));
+    --c-sidebar-none-fg: var(--sidebar-none-fg, var(--sidebar-foreground));
+    --c-sidebar-mobile-bg: var(--sidebar-mobile-bg, var(--sidebar));
+    --c-sidebar-mobile-fg: var(--sidebar-mobile-fg, var(--sidebar-foreground));
+    --c-sidebar-gap-bg: var(--sidebar-gap-bg, transparent);
+    --c-sidebar-inner-bg: var(--sidebar-inner-bg, var(--sidebar));
+    --c-sidebar-inner-floating-ring: var(--sidebar-inner-floating-ring, var(--sidebar-border));
+    --c-sidebar-rail-bg-hover: var(--sidebar-rail-bg-hover, var(--sidebar-border));
+    --c-sidebar-rail-collapsible-offcanvas-bg-hover: var(--sidebar-rail-collapsible-offcanvas-bg-hover, var(--sidebar));
+    --c-sidebar-inset-bg: var(--sidebar-inset-bg, var(--background));
+    --c-sidebar-input-bg: var(--sidebar-input-bg, var(--background));
+    --c-sidebar-separator-bg: var(--sidebar-separator-bg, var(--sidebar-border));
+    --c-sidebar-group-label-fg: var(--sidebar-group-label-fg, color-mix(in oklab, var(--sidebar-foreground) 70%, transparent));
+    --c-sidebar-group-label-ring: var(--sidebar-group-label-ring, var(--sidebar-ring));
+    --c-sidebar-group-action-fg: var(--sidebar-group-action-fg, var(--sidebar-foreground));
+    --c-sidebar-group-action-ring: var(--sidebar-group-action-ring, var(--sidebar-ring));
+    --c-sidebar-group-action-bg-hover: var(--sidebar-group-action-bg-hover, var(--sidebar-accent));
+    --c-sidebar-group-action-fg-hover: var(--sidebar-group-action-fg-hover, var(--sidebar-accent-foreground));
+    --c-sidebar-menu-button-ring: var(--sidebar-menu-button-ring, var(--sidebar-ring));
+    --c-sidebar-menu-button-bg-hover: var(--sidebar-menu-button-bg-hover, var(--sidebar-accent));
+    --c-sidebar-menu-button-fg-hover: var(--sidebar-menu-button-fg-hover, var(--sidebar-accent-foreground));
+    --c-sidebar-menu-button-bg-active: var(--sidebar-menu-button-bg-active, var(--sidebar-accent));
+    --c-sidebar-menu-button-fg-active: var(--sidebar-menu-button-fg-active, var(--sidebar-accent-foreground));
+    --c-sidebar-menu-button-bg-selected: var(--sidebar-menu-button-bg-selected, var(--sidebar-accent));
+    --c-sidebar-menu-button-fg-selected: var(--sidebar-menu-button-fg-selected, var(--sidebar-accent-foreground));
+    --c-sidebar-menu-button-bg-open: var(--sidebar-menu-button-bg-open, var(--sidebar-accent));
+    --c-sidebar-menu-button-fg-open: var(--sidebar-menu-button-fg-open, var(--sidebar-accent-foreground));
+    --c-sidebar-menu-button-default-bg-hover: var(--sidebar-menu-button-default-bg-hover, var(--sidebar-accent));
+    --c-sidebar-menu-button-default-fg-hover: var(--sidebar-menu-button-default-fg-hover, var(--sidebar-accent-foreground));
+    --c-sidebar-menu-button-outline-bg: var(--sidebar-menu-button-outline-bg, var(--background));
+    --c-sidebar-menu-button-outline-bg-hover: var(--sidebar-menu-button-outline-bg-hover, var(--sidebar-accent));
+    --c-sidebar-menu-button-outline-fg-hover: var(--sidebar-menu-button-outline-fg-hover, var(--sidebar-accent-foreground));
+    --c-sidebar-menu-button-primary-bg: var(--sidebar-menu-button-primary-bg, var(--sidebar-primary));
+    --c-sidebar-menu-button-primary-fg: var(--sidebar-menu-button-primary-fg, var(--sidebar-primary-foreground));
+    --c-sidebar-menu-button-primary-bg-hover: var(--sidebar-menu-button-primary-bg-hover, color-mix(in oklch, var(--sidebar-primary) 90%, transparent));
+    --c-sidebar-menu-button-primary-fg-hover: var(--sidebar-menu-button-primary-fg-hover, var(--sidebar-primary-foreground));
+    --c-sidebar-menu-button-primary-bg-active: var(--sidebar-menu-button-primary-bg-active, color-mix(in oklch, var(--sidebar-primary) 80%, transparent));
+    --c-sidebar-menu-button-primary-fg-active: var(--sidebar-menu-button-primary-fg-active, var(--sidebar-primary-foreground));
+    --c-sidebar-menu-action-fg: var(--sidebar-menu-action-fg, var(--sidebar-foreground));
+    --c-sidebar-menu-action-ring: var(--sidebar-menu-action-ring, var(--sidebar-ring));
+    --c-sidebar-menu-action-bg-hover: var(--sidebar-menu-action-bg-hover, var(--sidebar-accent));
+    --c-sidebar-menu-action-fg-hover: var(--sidebar-menu-action-fg-hover, var(--sidebar-accent-foreground));
+    --c-sidebar-menu-action-show-on-hover-fg-selected: var(--sidebar-menu-action-show-on-hover-fg-selected, var(--sidebar-accent-foreground));
+    --c-sidebar-menu-badge-fg: var(--sidebar-menu-badge-fg, var(--sidebar-foreground));
+    --c-sidebar-menu-badge-fg-hover: var(--sidebar-menu-badge-fg-hover, var(--sidebar-accent-foreground));
+    --c-sidebar-menu-badge-fg-selected: var(--sidebar-menu-badge-fg-selected, var(--sidebar-accent-foreground));
+    --c-sidebar-menu-sub-border: var(--sidebar-menu-sub-border, var(--sidebar-border));
+    --c-sidebar-menu-sub-button-fg: var(--sidebar-menu-sub-button-fg, var(--sidebar-foreground));
+    --c-sidebar-menu-sub-button-ring: var(--sidebar-menu-sub-button-ring, var(--sidebar-ring));
+    --c-sidebar-menu-sub-button-bg-hover: var(--sidebar-menu-sub-button-bg-hover, var(--sidebar-accent));
+    --c-sidebar-menu-sub-button-fg-hover: var(--sidebar-menu-sub-button-fg-hover, var(--sidebar-accent-foreground));
+    --c-sidebar-menu-sub-button-bg-active: var(--sidebar-menu-sub-button-bg-active, var(--sidebar-accent));
+    --c-sidebar-menu-sub-button-fg-active: var(--sidebar-menu-sub-button-fg-active, var(--sidebar-accent-foreground));
+    --c-sidebar-menu-sub-button-icon-fg: var(--sidebar-menu-sub-button-icon-fg, var(--sidebar-accent-foreground));
+    --c-sidebar-menu-sub-button-bg-selected: var(--sidebar-menu-sub-button-bg-selected, var(--sidebar-accent));
+    --c-sidebar-menu-sub-button-fg-selected: var(--sidebar-menu-sub-button-fg-selected, var(--sidebar-accent-foreground));
+    --c-sidebar-collapsed-width: var(--sidebar-collapsed-width, 3rem);
+    --c-sidebar-default-width: var(--sidebar-default-width, 16rem);
+    --c-sidebar-mobile-width: var(--sidebar-mobile-width, 18rem);
   }
 }

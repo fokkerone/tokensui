@@ -10,6 +10,7 @@ import { Button } from "@/registry/default/ui/button/base";
 import {
   Drawer,
   DrawerContent,
+  DrawerTitle,
   DrawerTrigger,
 } from "@/registry/default/ui/drawer";
 import { Menu } from "lucide-react";
@@ -40,6 +41,7 @@ export function MobileNav() {
           </Button>
         </DrawerTrigger>
         <DrawerContent className="max-h-[60svh] p-0">
+          <DrawerTitle className="sr-only">Navigation</DrawerTitle>
           <div className="overflow-auto p-6">
             <div className="flex flex-col space-y-3">
               <CommandMenu />

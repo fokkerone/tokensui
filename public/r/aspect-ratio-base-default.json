@@ -2,23 +2,41 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "aspect-ratio-base-default",
   "dependencies": [
-    "radix-ui"
+    "class-variance-authority"
   ],
   "registryDependencies": [
-    "@toui/aspect-ratio-radix"
+    "@toui/aspect-ratio-base"
   ],
   "files": [
     {
       "path": "registry/default/components/aspect-ratio/default.tsx",
-      "content": "\"use client\";\n\nimport { AspectRatio } from \"@/registry/default/ui/aspect-ratio/radix\";\nimport Image from \"next/image\";\n\nconst AspectRatioDemo = () => {\n  return (\n    <div className=\"w-full max-w-[22rem]\">\n      <AspectRatio\n        ratio={4 / 3}\n        className=\"bg-primary dark:brightness-80 rounded-lg\"\n      >\n        <Image\n          src=\"/media/ui/empty-image.svg\"\n          alt=\"Photo\"\n          fill\n          className=\"rounded-lg object-cover\"\n        />\n      </AspectRatio>\n    </div>\n  );\n};\n\nexport default AspectRatioDemo;\n",
+      "content": "\"use client\";\n\nimport { AspectRatio } from \"@/registry/default/ui/aspect-ratio/base\";\nimport Image from \"next/image\";\n\nconst AspectRatioDemo = () => {\n  return (\n    <div className=\"w-full max-w-[22rem]\">\n      <AspectRatio\n        ratio={4 / 3}\n        className=\"bg-primary dark:brightness-80 rounded-lg\"\n      >\n        <Image\n          src=\"/media/ui/empty-image.svg\"\n          alt=\"Photo\"\n          fill\n          className=\"rounded-lg object-cover\"\n        />\n      </AspectRatio>\n    </div>\n  );\n};\n\nexport default AspectRatioDemo;\n",
       "type": "registry:component",
       "target": ""
     },
     {
-      "path": "registry/default/ui/aspect-ratio/radix.tsx",
-      "content": "'use client';\n\nimport * as React from 'react';\nimport { AspectRatio as AspectRatioPrimitive } from 'radix-ui';\n\nfunction AspectRatio({ ...props }: React.ComponentProps<typeof AspectRatioPrimitive.Root>) {\n  return <AspectRatioPrimitive.Root data-slot=\"aspect-ratio\" {...props} />;\n}\n\nexport { AspectRatio };\n",
+      "path": "registry/default/ui/aspect-ratio/base.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\nimport { aspectRatioVariants } from \"./variants\";\n\nfunction AspectRatio({\n  ratio,\n  className,\n  ...props\n}: React.ComponentProps<\"div\"> & { ratio: number }) {\n  return (\n    <div\n      data-slot=\"aspect-ratio\"\n      style={\n        {\n          \"--ratio\": ratio,\n        } as React.CSSProperties\n      }\n      className={cn(aspectRatioVariants(), className)}\n      {...props}\n    />\n  );\n}\n\nexport { AspectRatio };\n",
       "type": "registry:ui",
-      "target": "components/ui/aspect-ratio/radix.tsx"
+      "target": "components/ui/aspect-ratio/base.tsx"
+    },
+    {
+      "path": "registry/default/ui/aspect-ratio/variants.ts",
+      "content": "import { cva } from 'class-variance-authority'\nimport styles from './tokens.module.css'\nimport local from './aspect-ratio.module.css'\n\n// The consumer sets the `--ratio` custom property inline; the token supplies a\n// fallback ratio when `--ratio` is absent. Behaviour is unchanged when a ratio\n// is provided.\nconst aspectRatioVariants = cva(\n  `relative ${styles.root} ${local.aspectRatio}`,\n)\n\nexport { aspectRatioVariants }\n",
+      "type": "registry:component",
+      "target": "components/ui/aspect-ratio/variants.ts"
+    },
+    {
+      "path": "registry/default/ui/aspect-ratio/tokens.module.css",
+      "content": "/* aspect-ratio tokens — AUTO-GENERATED, do not edit\n   Source: tokens/components/aspect-ratio.json\n   Run: npm run tokens:build */\n\n/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */\n@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;\n\n@layer component-tokens {\n  .root {\n    --c-aspect-ratio-ratio: var(--aspect-ratio-ratio, 16 / 9);\n  }\n}\n",
+      "type": "registry:component",
+      "target": "components/ui/aspect-ratio/tokens.module.css"
+    },
+    {
+      "path": "registry/default/ui/aspect-ratio/aspect-ratio.module.css",
+      "content": "/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */\n@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;\n\n/* aspect-ratio: styles driven by --c-aspect-ratio-* tokens. Plain Tailwind classes stay in the components. */\n\n/* tokens-to-module: start (generated, rerun the script instead of editing) */\n@layer components {\n  .aspectRatio {\n    aspect-ratio: var(--ratio, var(--c-aspect-ratio-ratio));\n  }\n}\n/* tokens-to-module: end */\n",
+      "type": "registry:component",
+      "target": "components/ui/aspect-ratio/aspect-ratio.module.css"
     }
   ],
   "type": "registry:component"

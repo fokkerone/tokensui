@@ -8,6 +8,8 @@ import {
   breadcrumbLinkClasses,
   breadcrumbSeparatorClasses,
 } from "./variants";
+import tokenStyles from "./tokens.module.css";
+import local from "./breadcrumb.module.css";
 
 export interface BreadcrumbLinkProps extends useRender.ComponentProps<"a"> {
   asChild?: boolean;
@@ -79,7 +81,7 @@ function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
       role="link"
       aria-disabled="true"
       aria-current="page"
-      className={cn("font-normal text-foreground", className)}
+      className={cn(`font-normal ${tokenStyles.root} ${local.page}`, className)}
       {...props}
     />
   );

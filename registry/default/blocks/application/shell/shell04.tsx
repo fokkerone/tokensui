@@ -39,7 +39,7 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/registry/default/ui/collapsible/radix";
+} from "@/registry/default/ui/collapsible/base";
 
 import {
   Sidebar,
@@ -59,7 +59,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
   useSidebar,
-} from "@/registry/default/ui/sidebar/radix";
+} from "@/registry/default/ui/sidebar/base";
 
 import LogoSvg from "@/assets/svg/logo";
 // import SearchDialog from "@/components/shadcn-studio/blocks/dialog-search";

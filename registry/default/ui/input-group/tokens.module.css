@@ -1,0 +1,50 @@
+/* input-group tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/input-group.json
+   Run: npm run tokens:build */
+
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+@layer component-tokens {
+  .root {
+    --c-input-group-height: var(--input-group-height, calc(var(--spacing) * 8));
+    --c-input-group-radius: var(--input-group-radius, var(--radius-lg));
+    --c-input-group-border: var(--input-group-border, var(--input));
+    --c-input-group-bg: var(--input-group-bg, transparent);
+    --c-input-group-bg-disabled: var(--input-group-bg-disabled, color-mix(in oklab, var(--input) 50%, transparent));
+    --c-input-group-opacity-disabled: var(--input-group-opacity-disabled, 0.5);
+    --c-input-group-ring: var(--input-group-ring, color-mix(in oklab, var(--ring) 50%, transparent));
+    --c-input-group-ring-width: var(--input-group-ring-width, 3px);
+    --c-input-group-border-focus: var(--input-group-border-focus, var(--ring));
+    --c-input-group-border-invalid: var(--input-group-border-invalid, var(--destructive));
+    --c-input-group-ring-invalid: var(--input-group-ring-invalid, color-mix(in oklab, var(--destructive) 20%, transparent));
+    --c-input-group-addon-fg: var(--input-group-addon-fg, var(--muted-foreground));
+    --c-input-group-addon-gap: var(--input-group-addon-gap, calc(var(--spacing) * 2));
+    --c-input-group-addon-px: var(--input-group-addon-px, calc(var(--spacing) * 2));
+    --c-input-group-addon-block-px: var(--input-group-addon-block-px, calc(var(--spacing) * 2.5));
+    --c-input-group-addon-py: var(--input-group-addon-py, calc(var(--spacing) * 1.5));
+    --c-input-group-addon-text: var(--input-group-addon-text, var(--text-sm));
+    --c-input-group-addon-leading: var(--input-group-addon-leading, var(--text-sm--line-height));
+    --c-input-group-addon-weight: var(--input-group-addon-weight, var(--font-weight-medium));
+    --c-input-group-addon-icon-size: var(--input-group-addon-icon-size, calc(var(--spacing) * 4));
+    --c-input-group-addon-opacity-disabled: var(--input-group-addon-opacity-disabled, 0.5);
+  }
+
+  :global(.dark) .root {
+    --c-input-group-bg: var(--input-group-bg, color-mix(in oklab, var(--input) 30%, transparent));
+    --c-input-group-bg-disabled: var(--input-group-bg-disabled, color-mix(in oklab, var(--input) 80%, transparent));
+    --c-input-group-ring-invalid: var(--input-group-ring-invalid, color-mix(in oklab, var(--destructive) 40%, transparent));
+  }
+
+  /* button in input-group */
+  .root {
+    --button-height-xs: var(--input-group-button-height-xs, var(--components-height-xs));
+    --button-px-xs: var(--input-group-button-px-xs, calc(var(--spacing) * 1.5));
+    --button-icon-px-xs: var(--input-group-button-icon-px-xs, calc(var(--spacing) * 1.5));
+    --button-radius-xs: var(--input-group-button-radius-xs, calc(var(--radius) - 3px));
+    --button-text-xs: var(--input-group-button-text-xs, var(--text-sm));
+    --button-icon-size-xs: var(--input-group-button-icon-size-xs, calc(var(--spacing) * 3.5));
+    --button-line-height-xs: var(--input-group-button-line-height-xs, var(--text-sm--line-height));
+    --button-line-height-sm: var(--input-group-button-line-height-sm, var(--text-sm--line-height));
+  }
+}

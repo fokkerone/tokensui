@@ -6,27 +6,27 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/registry/default/ui/accordion/radix";
+} from "@/registry/default/ui/accordion/base";
 import {
   Alert,
   AlertContent,
   AlertDescription,
   AlertIcon,
   AlertTitle,
-} from "@/registry/default/ui/alert/radix";
-import { AspectRatio } from "@/registry/default/ui/aspect-ratio/radix";
+} from "@/registry/default/ui/alert/base";
+import { AspectRatio } from "@/registry/default/ui/aspect-ratio/base";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/registry/default/ui/popover/radix";
+} from "@/registry/default/ui/popover/base";
 import {
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
-} from "@/registry/default/ui/tabs/radix";
-import { PopoverContentProps } from "@radix-ui/react-popover";
+} from "@/registry/default/ui/tabs/base";
+type PopoverContentProps = React.ComponentProps<typeof PopoverContent>;
 import { BookOpenCheck, CircleAlert, ExternalLink, Minus } from "lucide-react";
 import { useMDXComponent } from "next-contentlayer2/hooks";
 import {
@@ -390,7 +390,7 @@ const components = (
   }: React.ComponentProps<typeof TabsTrigger>) => (
     <TabsTrigger
       className={cn(
-        "relative h-9 rounded-none border-b-2 border-b-transparent bg-transparent px-4 pb-3 pt-2 font-semibold text-muted-foreground shadow-none transition-none data-[state=active]:border-b-zinc-950 dark:data-[state=active]:border-b-zinc-300 data-[state=active]:text-foreground data-[state=active]:shadow-none",
+        "relative h-9 rounded-none border-b-2 border-b-transparent bg-transparent px-4 pb-3 pt-2 font-semibold text-muted-foreground shadow-none transition-none data-[state=active]:border-b-zinc-950 dark:data-[state=active]:border-b-zinc-300 data-[state=active]:text-foreground data-[state=active]:shadow-none data-active:bg-background data-active:text-foreground data-active:shadow-xs",
         className,
       )}
       {...props}

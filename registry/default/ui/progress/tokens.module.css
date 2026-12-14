@@ -2,13 +2,23 @@
    Source: tokens/components/progress.json
    Run: npm run tokens:build */
 
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 @layer component-tokens {
   .root {
-    --progress-color-main: var(--primary);
-    --progress-color-secondary: var(--secondary);
-    --progress-height-sm: 1px;
-    --progress-height-md: 0.375rem;
-    --progress-height-lg: 0.5rem;
-    --progress-radius: 9999px;
+    --c-progress-height-sm: var(--progress-height-sm, 1px);
+    --c-progress-height-md: var(--progress-height-md, 0.375rem);
+    --c-progress-height-lg: var(--progress-height-lg, 0.5rem);
+    --c-progress-radius: var(--progress-radius, 9999px);
+    --c-progress-value-fg: var(--progress-value-fg, var(--foreground));
+    --c-progress-circle-track-fg: var(--progress-circle-track-fg, var(--secondary));
+    --c-progress-circle-indicator-fg: var(--progress-circle-indicator-fg, var(--primary));
+    --c-progress-circle-fg: var(--progress-circle-fg, color-mix(in oklab, var(--primary) 25%, transparent));
+    --c-progress-circle-border: var(--progress-circle-border, var(--primary));
+    --c-progress-track-appearance-light-bg: var(--progress-track-appearance-light-bg, color-mix(in oklch,var(--progress-color) 15%,transparent));
+    --c-progress-indicator-bg: var(--progress-indicator-bg, var(--progress-color));
+    --c-progress-main-bg: var(--progress-main-bg, var(--primary));
+    --c-progress-track-bg: var(--progress-track-bg, var(--secondary));
   }
 }

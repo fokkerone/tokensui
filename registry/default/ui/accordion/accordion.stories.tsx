@@ -10,7 +10,7 @@ import {
   AccordionItem as RadixAccordionItem,
   AccordionTrigger as RadixAccordionTrigger,
   AccordionContent as RadixAccordionContent,
-} from "./radix";
+} from "./base";
 
 const items = [
   { value: "item-1", title: "Is it accessible?", content: "Yes. It adheres to the WAI-ARIA design pattern." },
@@ -31,15 +31,10 @@ const meta = {
       control: "select",
       options: ["arrow", "plus", "none"],
     },
-    type: {
-      control: "select",
-      options: ["single", "multiple"],
-    },
   },
   args: {
     variant: "default",
     indicator: "arrow",
-    type: "single",
   },
 } satisfies Meta<typeof RadixAccordion>;
 
@@ -50,7 +45,7 @@ type Story = StoryObj<typeof RadixAccordion>;
 export const Playground: Story = {
   render: (args) => (
     <div className="w-full max-w-md">
-      <RadixAccordion {...args as any} collapsible={args.type === "single" ? true : undefined}>
+      <RadixAccordion {...args as any}>
         {items.map((item) => (
           <RadixAccordionItem key={item.value} value={item.value}>
             <RadixAccordionTrigger>{item.title}</RadixAccordionTrigger>
@@ -80,7 +75,7 @@ export const Base: Story = {
 export const Radix: Story = {
   render: () => (
     <div className="w-full max-w-md">
-      <RadixAccordion type="single" collapsible>
+      <RadixAccordion>
         {items.map((item) => (
           <RadixAccordionItem key={item.value} value={item.value}>
             <RadixAccordionTrigger>{item.title}</RadixAccordionTrigger>
@@ -98,7 +93,7 @@ export const Variants: Story = {
       {(["default", "outline", "solid"] as const).map((variant) => (
         <div key={variant}>
           <p className="text-sm font-medium text-muted-foreground mb-2 capitalize">{variant}</p>
-          <RadixAccordion type="single" collapsible variant={variant}>
+          <RadixAccordion variant={variant}>
             {items.map((item) => (
               <RadixAccordionItem key={item.value} value={item.value}>
                 <RadixAccordionTrigger>{item.title}</RadixAccordionTrigger>

@@ -1,0 +1,28 @@
+{
+  "toolbar": {
+    "root-bg": {
+      "$type": "color",
+      "$value": "var(--popover)"
+    },
+    "root-ring": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "separator-bg": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "link-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "link-fg-hover": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "link-ring-focus": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--ring) 50%, transparent)"
+    }
+  }
+}

@@ -4,6 +4,7 @@ import { blocksConfig } from '@/config/blocks';
 import { sitemapConfig } from '@/config/sitemap';
 import type { FooterNavItem, MainNavItem } from '@/config/types';
 import { getAllPatternComponents } from '@/lib/pattern';
+import { getWikiIndex } from '@/lib/wiki';
 
 function toAbsolute(urlPath: string): string {
   return urlPath.startsWith('http') ? urlPath : `https://toui.dev${urlPath}`;
@@ -54,6 +55,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
         });
       }
     }
+  }
+
+  // All LLM wiki pages
+  for (const { slug } of getWikiIndex()) {
+    entries.push({ url: toAbsolute(`/wiki/${slug}`) });
   }
 
   // All pattern detail pages

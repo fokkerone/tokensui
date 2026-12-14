@@ -1232,77 +1232,82 @@
       "$type": "color",
       "$value": "oklch(14.7% 0.004 49.3)"
     },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$description": "Base border width. Components read it via their border-width-<size> tokens; themes change it to restyle every border."
+    },
     "background": {
       "$type": "color",
-      "$value": "oklch(1 0 0)",
+      "$value": "var(--white)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.145 0 0)"
+          "dark": "var(--mist-950)"
         }
       },
       "$description": "Page background — pure white (light) / near-black (dark)"
     },
     "foreground": {
       "$type": "color",
-      "$value": "oklch(0.145 0 0)",
+      "$value": "var(--mist-950)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.985 0 0)"
+          "dark": "var(--mist-50)"
         }
       }
     },
     "card": {
       "$type": "color",
-      "$value": "oklch(1 0 0)",
+      "$value": "var(--white)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.205 0 0)"
+          "dark": "var(--mist-900)"
         }
       }
     },
     "card-foreground": {
       "$type": "color",
-      "$value": "oklch(0.145 0 0)",
+      "$value": "var(--mist-950)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.985 0 0)"
+          "dark": "var(--mist-50)"
         }
       }
     },
     "popover": {
       "$type": "color",
-      "$value": "oklch(1 0 0)",
+      "$value": "var(--white)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.205 0 0)"
+          "dark": "var(--mist-900)"
         }
       }
     },
     "popover-foreground": {
       "$type": "color",
-      "$value": "oklch(0.145 0 0)",
+      "$value": "var(--mist-950)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.985 0 0)"
+          "dark": "var(--mist-50)"
         }
       }
     },
     "primary": {
       "$type": "color",
-      "$value": "oklch(0.205 0 0)",
+      "$value": "var(--mist-900)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.985 0 0)"
+          "dark": "var(--mist-200)"
         }
       },
       "$description": "shadcn default: near-black primary"
     },
     "primary-foreground": {
       "$type": "color",
-      "$value": "oklch(0.985 0 0)",
+      "$value": "var(--mist-50)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.205 0 0)"
+          "dark": "var(--mist-900)"
         }
       }
     },
@@ -1371,66 +1376,66 @@
     },
     "secondary": {
       "$type": "color",
-      "$value": "oklch(0.97 0 0)",
+      "$value": "var(--mist-100)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.269 0 0)"
+          "dark": "var(--mist-800)"
         }
       },
       "$description": "shadcn default: very light gray"
     },
     "secondary-foreground": {
       "$type": "color",
-      "$value": "oklch(0.205 0 0)",
+      "$value": "var(--mist-900)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.985 0 0)"
+          "dark": "var(--mist-50)"
         }
       }
     },
     "muted": {
       "$type": "color",
-      "$value": "oklch(0.97 0 0)",
+      "$value": "var(--mist-100)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.269 0 0)"
+          "dark": "var(--mist-800)"
         }
       }
     },
     "muted-foreground": {
       "$type": "color",
-      "$value": "oklch(0.556 0 0)",
+      "$value": "var(--mist-500)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.708 0 0)"
+          "dark": "var(--mist-400)"
         }
       }
     },
     "accent": {
       "$type": "color",
-      "$value": "oklch(0.97 0 0)",
+      "$value": "var(--mist-100)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.269 0 0)"
+          "dark": "var(--mist-800)"
         }
       },
       "$description": "shadcn default: same as muted for hover states"
     },
     "accent-foreground": {
       "$type": "color",
-      "$value": "oklch(0.205 0 0)",
+      "$value": "var(--mist-900)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.985 0 0)"
+          "dark": "var(--mist-50)"
         }
       }
     },
     "destructive": {
       "$type": "color",
-      "$value": "oklch(0.577 0.245 27.325)",
+      "$value": "var(--red-600)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.396 0.141 25.723)"
+          "dark": "var(--red-400)"
         }
       },
       "$description": "shadcn default red"
@@ -1440,13 +1445,13 @@
       "$value": "oklch(0.985 0 0)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.637 0.237 25.331)"
+          "dark": "var(--mist-950)"
         }
       }
     },
     "border": {
       "$type": "color",
-      "$value": "oklch(0.922 0 0)",
+      "$value": "var(--mist-200)",
       "$extensions": {
         "mode": {
           "dark": "oklch(1 0 0 / 10%)"
@@ -1455,7 +1460,7 @@
     },
     "input": {
       "$type": "color",
-      "$value": "oklch(0.922 0 0)",
+      "$value": "var(--mist-200)",
       "$extensions": {
         "mode": {
           "dark": "oklch(1 0 0 / 15%)"
@@ -1464,10 +1469,10 @@
     },
     "ring": {
       "$type": "color",
-      "$value": "oklch(0.708 0 0)",
+      "$value": "var(--mist-400)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.556 0 0)"
+          "dark": "var(--mist-500)"
         }
       }
     },
@@ -1539,106 +1544,106 @@
     },
     "chart-1": {
       "$type": "color",
-      "$value": "oklch(0.646 0.222 41.116)",
+      "$value": "var(--mist-300)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.488 0.243 264.376)"
+          "dark": "var(--mist-300)"
         }
       }
     },
     "chart-2": {
       "$type": "color",
-      "$value": "oklch(0.6 0.118 184.704)",
+      "$value": "var(--mist-500)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.696 0.17 162.48)"
+          "dark": "var(--mist-500)"
         }
       }
     },
     "chart-3": {
       "$type": "color",
-      "$value": "oklch(0.398 0.07 227.392)",
+      "$value": "var(--mist-600)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.769 0.188 70.08)"
+          "dark": "var(--mist-600)"
         }
       }
     },
     "chart-4": {
       "$type": "color",
-      "$value": "oklch(0.828 0.189 84.429)",
+      "$value": "var(--mist-700)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.627 0.265 303.9)"
+          "dark": "var(--mist-700)"
         }
       }
     },
     "chart-5": {
       "$type": "color",
-      "$value": "oklch(0.769 0.188 70.08)",
+      "$value": "var(--mist-800)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.645 0.246 16.439)"
+          "dark": "var(--mist-800)"
         }
       }
     },
     "sidebar": {
       "$type": "color",
-      "$value": "oklch(0.985 0 0)",
+      "$value": "var(--mist-50)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.205 0 0)"
+          "dark": "var(--mist-900)"
         }
       }
     },
     "sidebar-foreground": {
       "$type": "color",
-      "$value": "oklch(0.145 0 0)",
+      "$value": "var(--mist-950)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.985 0 0)"
+          "dark": "var(--mist-50)"
         }
       }
     },
     "sidebar-primary": {
       "$type": "color",
-      "$value": "oklch(0.205 0 0)",
+      "$value": "var(--mist-900)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.985 0 0)"
+          "dark": "var(--blue-700)"
         }
       }
     },
     "sidebar-primary-foreground": {
       "$type": "color",
-      "$value": "oklch(0.985 0 0)",
+      "$value": "var(--mist-50)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.205 0 0)"
+          "dark": "var(--mist-50)"
         }
       }
     },
     "sidebar-accent": {
       "$type": "color",
-      "$value": "oklch(0.97 0 0)",
+      "$value": "var(--mist-100)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.269 0 0)"
+          "dark": "var(--mist-800)"
         }
       }
     },
     "sidebar-accent-foreground": {
       "$type": "color",
-      "$value": "oklch(0.205 0 0)",
+      "$value": "var(--mist-900)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.985 0 0)"
+          "dark": "var(--mist-50)"
         }
       }
     },
     "sidebar-border": {
       "$type": "color",
-      "$value": "oklch(0.922 0 0)",
+      "$value": "var(--mist-200)",
       "$extensions": {
         "mode": {
           "dark": "oklch(1 0 0 / 10%)"
@@ -1647,10 +1652,10 @@
     },
     "sidebar-ring": {
       "$type": "color",
-      "$value": "oklch(0.708 0 0)",
+      "$value": "var(--mist-400)",
       "$extensions": {
         "mode": {
-          "dark": "oklch(0.556 0 0)"
+          "dark": "var(--mist-500)"
         }
       }
     },
@@ -1919,7 +1924,7 @@
     "radius": {
       "$type": "dimension",
       "$value": "0.625rem",
-      "$description": "Base radius unit → :root as --radius. shadcn default = 0.625rem. Change here to retheme all component radii."
+      "$description": "Base radius unit (shadcn preset base-luma = 0.625rem). Scale below follows the preset multipliers."
     },
     "radius-xs": {
       "$type": "dimension",
@@ -1928,12 +1933,12 @@
     },
     "radius-sm": {
       "$type": "dimension",
-      "$value": "calc(var(--radius) - 6px)",
+      "$value": "calc(var(--radius) * 0.6)",
       "$description": "rounded-sm"
     },
     "radius-md": {
       "$type": "dimension",
-      "$value": "calc(var(--radius) - 2px)",
+      "$value": "calc(var(--radius) * 0.8)",
       "$description": "rounded-md"
     },
     "radius-lg": {
@@ -1943,22 +1948,22 @@
     },
     "radius-xl": {
       "$type": "dimension",
-      "$value": "calc(var(--radius) + 4px)",
+      "$value": "calc(var(--radius) * 1.4)",
       "$description": "rounded-xl"
     },
     "radius-2xl": {
       "$type": "dimension",
-      "$value": "calc(var(--radius) + 8px)",
+      "$value": "calc(var(--radius) * 1.8)",
       "$description": "rounded-2xl"
     },
     "radius-3xl": {
       "$type": "dimension",
-      "$value": "calc(var(--radius) + 12px)",
+      "$value": "calc(var(--radius) * 2.2)",
       "$description": "rounded-3xl"
     },
     "radius-4xl": {
       "$type": "dimension",
-      "$value": "calc(var(--radius) + 16px)",
+      "$value": "calc(var(--radius) * 2.6)",
       "$description": "rounded-4xl"
     },
     "section-2xs": {
@@ -2322,7 +2327,7 @@
     },
     "accordion-px": {
       "$type": "dimension",
-      "$value": "var(--component-px-lg)",
+      "$value": "var(--components-px-lg)",
       "$description": "Horizontal padding for outline/solid variants"
     },
     "accordion-py": {
@@ -2332,148 +2337,539 @@
     },
     "accordion-gap": {
       "$type": "dimension",
-      "$value": "var(--component-gap-md)",
+      "$value": "var(--components-gap-md)",
       "$description": "Gap between trigger and icon"
     },
     "accordion-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-md)",
+      "$value": "var(--components-radius-md)",
       "$description": "Outline/solid item border radius"
+    },
+    "accordion-item-default-border": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "accordion-item-outline-border": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "accordion-item-solid-bg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--accent) 70%, transparent)"
+    },
+    "accordion-trigger-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "accordion-content-fg": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
     },
     "alert-dialog-px": {
       "$type": "dimension",
-      "$value": "var(--component-px-md)",
+      "$value": "var(--components-px-md)",
       "$description": "1rem — Base UI content & footer inline padding (p-4)"
     },
     "alert-dialog-py": {
       "$type": "dimension",
-      "$value": "var(--component-px-md)",
+      "$value": "var(--components-px-md)",
       "$description": "1rem — Base UI content & footer block padding (p-4)"
     },
     "alert-dialog-gap": {
       "$type": "dimension",
-      "$value": "var(--component-gap-xl)",
+      "$value": "var(--components-gap-xl)",
       "$description": "1rem — content section gap (gap-4), shared by both designs"
     },
     "alert-dialog-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-lg)",
+      "$value": "var(--components-radius-lg)",
       "$description": "rounded-xl — Base UI content corner radius"
     },
-    "alert-dialog-radix-py": {
-      "$type": "dimension",
-      "$value": "var(--component-px-xl)",
-      "$description": "1.5rem — Radix (legacy) content padding (p-6)"
+    "alert-dialog-overlay-bg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--black) 10%, transparent)"
     },
-    "alert-dialog-radix-radius": {
-      "$type": "dimension",
-      "$value": "var(--component-radius-md)",
-      "$description": "rounded-lg — Radix (legacy) content corner radius"
+    "alert-dialog-media-bg": {
+      "$type": "color",
+      "$value": "var(--muted)"
     },
-    "alert-dialog-radix-max-width": {
-      "$type": "dimension",
-      "$value": "32rem",
-      "$description": "512px — Radix (legacy) content max width (max-w-lg)"
+    "alert-dialog-description-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "alert-dialog-description-link-fg-hover": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "alert-dialog-content-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "alert-dialog-content-ring": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--foreground) 10%, transparent)"
+    },
+    "alert-dialog-footer-bg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--muted) 50%, transparent)"
     },
     "alert-px-sm": {
       "$type": "dimension",
-      "$value": "var(--component-px-md)"
+      "$value": "var(--components-px-sm)",
+      "$description": "0.75rem — px-3"
     },
     "alert-px-md": {
       "$type": "dimension",
-      "$value": "var(--component-px-md)"
+      "$value": "calc(var(--spacing) * 3.5)",
+      "$description": "0.875rem — p-3.5"
     },
     "alert-px-lg": {
       "$type": "dimension",
-      "$value": "var(--component-px-lg)"
+      "$value": "var(--components-px-md)",
+      "$description": "1rem — p-4"
     },
     "alert-py-sm": {
       "$type": "dimension",
-      "$value": "0.625rem",
-      "$description": "10px"
+      "$value": "calc(var(--spacing) * 2.5)",
+      "$description": "0.625rem — py-2.5"
     },
     "alert-py-md": {
       "$type": "dimension",
-      "$value": "0.875rem",
-      "$description": "14px"
+      "$value": "calc(var(--spacing) * 3.5)",
+      "$description": "0.875rem — p-3.5"
     },
     "alert-py-lg": {
       "$type": "dimension",
-      "$value": "1rem",
-      "$description": "16px"
+      "$value": "var(--components-px-md)",
+      "$description": "1rem — p-4"
     },
     "alert-gap-sm": {
       "$type": "dimension",
-      "$value": "var(--component-gap-sm)"
+      "$value": "var(--components-gap-md)",
+      "$description": "0.5rem — gap-2"
     },
     "alert-gap-md": {
       "$type": "dimension",
-      "$value": "var(--component-gap-md)"
+      "$value": "calc(var(--spacing) * 2.5)",
+      "$description": "0.625rem — gap-2.5"
     },
     "alert-gap-lg": {
       "$type": "dimension",
-      "$value": "var(--component-gap-md)"
+      "$value": "var(--components-gap-lg)",
+      "$description": "0.75rem — gap-3"
     },
-    "alert-text": {
-      "$type": "color",
-      "$value": "inherit",
-      "$description": "Colour slot — set by variant"
+    "alert-text-sm": {
+      "$type": "dimension",
+      "$value": "var(--components-text-sm)",
+      "$description": "text-xs"
+    },
+    "alert-text-md": {
+      "$type": "dimension",
+      "$value": "var(--components-text-md)",
+      "$description": "text-sm"
+    },
+    "alert-text-lg": {
+      "$type": "dimension",
+      "$value": "var(--components-text-lg)",
+      "$description": "text-base"
     },
     "alert-icon-size-sm": {
       "$type": "dimension",
-      "$value": "1rem",
-      "$description": "16px"
+      "$value": "calc(var(--spacing) * 4)",
+      "$description": "1rem"
     },
     "alert-icon-size-md": {
       "$type": "dimension",
-      "$value": "1.25rem",
-      "$description": "20px"
+      "$value": "calc(var(--spacing) * 5)",
+      "$description": "1.25rem"
     },
     "alert-icon-size-lg": {
       "$type": "dimension",
-      "$value": "1.5rem",
-      "$description": "24px"
+      "$value": "calc(var(--spacing) * 6)",
+      "$description": "1.5rem"
     },
     "alert-radius-sm": {
       "$type": "dimension",
-      "$value": "var(--component-radius-sm)"
+      "$value": "var(--components-radius-md)",
+      "$description": "rounded-md"
     },
     "alert-radius-md": {
       "$type": "dimension",
-      "$value": "var(--component-radius-md)"
+      "$value": "var(--components-radius-lg)",
+      "$description": "rounded-lg"
     },
     "alert-radius-lg": {
       "$type": "dimension",
-      "$value": "var(--component-radius-md)"
+      "$value": "var(--components-radius-lg)",
+      "$description": "rounded-lg"
     },
-    "alert-bg": {
+    "alert-border-width": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$description": "Border width of outline / light appearances"
+    },
+    "alert-appearance-stroke-fg": {
       "$type": "color",
-      "$value": "transparent",
-      "$description": "Colour slot — set by variant"
+      "$value": "var(--foreground)"
     },
-    "alert-border": {
+    "alert-secondary-solid-bg": {
       "$type": "color",
-      "$value": "transparent",
-      "$description": "Colour slot — set by variant"
+      "$value": "var(--muted)"
     },
-    "aspect-ratio-default": {
+    "alert-secondary-solid-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "alert-primary-solid-bg": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "alert-primary-solid-fg": {
+      "$type": "color",
+      "$value": "var(--primary-foreground)"
+    },
+    "alert-destructive-solid-bg": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "alert-destructive-solid-fg": {
+      "$type": "color",
+      "$value": "var(--destructive-foreground)"
+    },
+    "alert-success-solid-bg": {
+      "$type": "color",
+      "$value": "var(--color-success,var(--color-green-500))"
+    },
+    "alert-success-solid-fg": {
+      "$type": "color",
+      "$value": "var(--color-success-foreground,var(--color-white))"
+    },
+    "alert-info-solid-bg": {
+      "$type": "color",
+      "$value": "var(--color-info,var(--color-violet-600))"
+    },
+    "alert-info-solid-fg": {
+      "$type": "color",
+      "$value": "var(--color-info-foreground,var(--color-white))"
+    },
+    "alert-warning-solid-bg": {
+      "$type": "color",
+      "$value": "var(--color-warning,var(--color-yellow-500))"
+    },
+    "alert-warning-solid-fg": {
+      "$type": "color",
+      "$value": "var(--color-warning-foreground,var(--color-white))"
+    },
+    "alert-mono-solid-bg": {
+      "$type": "color",
+      "$value": "var(--zinc-950)",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--zinc-300)"
+        }
+      }
+    },
+    "alert-mono-solid-fg": {
+      "$type": "color",
+      "$value": "var(--white)",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--black)"
+        }
+      }
+    },
+    "alert-secondary-outline-border": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "alert-secondary-outline-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "alert-secondary-outline-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "alert-close-secondary-outline-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "alert-primary-outline-border": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "alert-primary-outline-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "alert-primary-outline-fg": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "alert-close-primary-outline-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "alert-destructive-outline-border": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "alert-destructive-outline-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "alert-destructive-outline-fg": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "alert-close-destructive-outline-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "alert-success-outline-border": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "alert-success-outline-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "alert-success-outline-fg": {
+      "$type": "color",
+      "$value": "var(--color-success,var(--color-green-500))"
+    },
+    "alert-close-success-outline-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "alert-info-outline-border": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "alert-info-outline-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "alert-info-outline-fg": {
+      "$type": "color",
+      "$value": "var(--color-info,var(--color-violet-600))"
+    },
+    "alert-close-info-outline-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "alert-warning-outline-border": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "alert-warning-outline-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "alert-warning-outline-fg": {
+      "$type": "color",
+      "$value": "var(--color-warning,var(--color-yellow-500))"
+    },
+    "alert-close-warning-outline-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "alert-mono-outline-border": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "alert-mono-outline-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "alert-mono-outline-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "alert-close-mono-outline-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "alert-secondary-light-bg": {
+      "$type": "color",
+      "$value": "var(--muted)"
+    },
+    "alert-secondary-light-border": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "alert-secondary-light-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "alert-primary-light-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "alert-primary-light-bg": {
+      "$type": "color",
+      "$value": "var(--color-primary-soft,var(--color-blue-50))",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--color-primary-soft,var(--color-blue-950))"
+        }
+      }
+    },
+    "alert-primary-light-border": {
+      "$type": "color",
+      "$value": "var(--color-primary-alpha,var(--color-blue-100))",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--color-primary-alpha,var(--color-blue-900))"
+        }
+      }
+    },
+    "alert-icon-primary-light-fg": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "alert-destructive-light-bg": {
+      "$type": "color",
+      "$value": "var(--color-destructive-soft,var(--color-red-50))",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--color-destructive-soft,var(--color-red-950))"
+        }
+      }
+    },
+    "alert-destructive-light-border": {
+      "$type": "color",
+      "$value": "var(--color-destructive-alpha,var(--color-red-100))",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--color-destructive-alpha,var(--color-red-900))"
+        }
+      }
+    },
+    "alert-destructive-light-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "alert-icon-destructive-light-fg": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "alert-success-light-bg": {
+      "$type": "color",
+      "$value": "var(--color-success-soft,var(--color-green-50))",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--color-success-soft,var(--color-green-950))"
+        }
+      }
+    },
+    "alert-success-light-border": {
+      "$type": "color",
+      "$value": "var(--color-success-alpha,var(--color-green-200))",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--color-success-alpha,var(--color-green-900))"
+        }
+      }
+    },
+    "alert-success-light-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "alert-icon-success-light-fg": {
+      "$type": "color",
+      "$value": "var(--color-success-foreground,var(--color-green-600))"
+    },
+    "alert-info-light-bg": {
+      "$type": "color",
+      "$value": "var(--color-info-soft,var(--color-violet-50))",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--color-info-soft,var(--color-violet-950))"
+        }
+      }
+    },
+    "alert-info-light-border": {
+      "$type": "color",
+      "$value": "var(--color-info-alpha,var(--color-violet-100))",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--color-info-alpha,var(--color-violet-900))"
+        }
+      }
+    },
+    "alert-info-light-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "alert-icon-info-light-fg": {
+      "$type": "color",
+      "$value": "var(--color-info-foreground,var(--color-violet-600))"
+    },
+    "alert-warning-light-bg": {
+      "$type": "color",
+      "$value": "var(--color-warning-soft,var(--color-yellow-50))",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--color-warning-soft,var(--color-yellow-950))"
+        }
+      }
+    },
+    "alert-warning-light-border": {
+      "$type": "color",
+      "$value": "var(--color-warning-alpha,var(--color-yellow-200))",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--color-warning-alpha,var(--color-yellow-900))"
+        }
+      }
+    },
+    "alert-warning-light-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "alert-icon-warning-light-fg": {
+      "$type": "color",
+      "$value": "var(--color-warning-foreground,var(--color-yellow-600))"
+    },
+    "alert-icon-mono-primary-fg": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "alert-icon-mono-warning-fg": {
+      "$type": "color",
+      "$value": "var(--color-warning-foreground,var(--color-yellow-600))"
+    },
+    "alert-icon-mono-success-fg": {
+      "$type": "color",
+      "$value": "var(--color-success-foreground,var(--color-green-600))"
+    },
+    "alert-icon-mono-destructive-fg": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "alert-icon-mono-info-fg": {
+      "$type": "color",
+      "$value": "var(--color-info-foreground,var(--color-violet-600))"
+    },
+    "aspect-ratio-ratio": {
       "$type": "number",
       "$value": "16 / 9",
       "$description": "Fallback aspect ratio when the --ratio custom property is not set"
     },
     "autocomplete-input-height-sm": {
       "$type": "dimension",
-      "$value": "var(--component-height-sm)",
+      "$value": "var(--components-height-sm)",
       "$description": "2rem — h-8"
     },
     "autocomplete-input-height-md": {
       "$type": "dimension",
-      "$value": "var(--component-height-md)",
+      "$value": "var(--components-height-md)",
       "$description": "2.25rem — h-9 (default)"
     },
     "autocomplete-input-height-lg": {
       "$type": "dimension",
-      "$value": "var(--component-height-lg)",
+      "$value": "var(--components-height-lg)",
       "$description": "2.5rem — h-10"
     },
     "autocomplete-input-px-sm": {
@@ -2483,32 +2879,32 @@
     },
     "autocomplete-input-px-md": {
       "$type": "dimension",
-      "$value": "var(--component-px-sm)",
+      "$value": "var(--components-px-sm)",
       "$description": "0.75rem — px-3 (default)"
     },
     "autocomplete-input-px-lg": {
       "$type": "dimension",
-      "$value": "var(--component-px-md)",
+      "$value": "var(--components-px-md)",
       "$description": "1rem — px-4"
     },
     "autocomplete-input-text-sm": {
       "$type": "dimension",
-      "$value": "var(--component-text-sm)",
+      "$value": "var(--components-text-sm)",
       "$description": "0.75rem — text-xs"
     },
     "autocomplete-input-text-md": {
       "$type": "dimension",
-      "$value": "var(--component-text-md)",
+      "$value": "var(--components-text-md)",
       "$description": "0.875rem — text-sm (default)"
     },
     "autocomplete-input-text-lg": {
       "$type": "dimension",
-      "$value": "var(--component-text-md)",
+      "$value": "var(--components-text-md)",
       "$description": "0.875rem — text-sm"
     },
     "autocomplete-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-sm)",
+      "$value": "var(--components-radius-md)",
       "$description": "rounded-md — input + popup + item"
     },
     "autocomplete-popup-py": {
@@ -2528,7 +2924,7 @@
     },
     "autocomplete-item-px": {
       "$type": "dimension",
-      "$value": "var(--component-px-md)",
+      "$value": "var(--components-px-md)",
       "$description": "1rem — px-4"
     },
     "autocomplete-item-py": {
@@ -2538,18 +2934,135 @@
     },
     "autocomplete-item-gap": {
       "$type": "dimension",
-      "$value": "var(--component-gap-md)",
+      "$value": "var(--components-gap-md)",
       "$description": "0.5rem — gap-2 (item + row)"
     },
     "autocomplete-section-px": {
       "$type": "dimension",
-      "$value": "var(--component-px-xs)",
+      "$value": "var(--components-px-xs)",
       "$description": "0.5rem — px-2 (status/empty/group-label)"
     },
     "autocomplete-section-py": {
       "$type": "dimension",
       "$value": "0.375rem",
       "$description": "py-1.5 (status/empty/group-label)"
+    },
+    "autocomplete-border-width": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$description": "Input and popup border width"
+    },
+    "autocomplete-item-text": {
+      "$type": "dimension",
+      "$value": "var(--components-text-md)",
+      "$description": "text-sm — item text"
+    },
+    "autocomplete-section-text": {
+      "$type": "dimension",
+      "$value": "var(--components-text-sm)",
+      "$description": "text-xs — group label text"
+    },
+    "autocomplete-input-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "autocomplete-input-border": {
+      "$type": "color",
+      "$value": "var(--input)"
+    },
+    "autocomplete-input-shadow-color": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--black) 5%, transparent)"
+    },
+    "autocomplete-input-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "autocomplete-input-placeholder-fg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--muted-foreground) 80%, transparent)"
+    },
+    "autocomplete-input-ring-focus": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--ring) 30%, transparent)"
+    },
+    "autocomplete-input-border-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
+    },
+    "autocomplete-input-border-invalid": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 60%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--destructive)"
+        }
+      }
+    },
+    "autocomplete-input-ring-invalid": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 10%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--destructive) 20%, transparent)"
+        }
+      }
+    },
+    "autocomplete-popup-bg": {
+      "$type": "color",
+      "$value": "var(--popover)"
+    },
+    "autocomplete-popup-border": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "autocomplete-popup-fg": {
+      "$type": "color",
+      "$value": "var(--popover-foreground)"
+    },
+    "autocomplete-popup-shadow-color": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--black) 5%, transparent)"
+    },
+    "autocomplete-item-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "autocomplete-item-fg-hover": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "autocomplete-item-bg-hover": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "autocomplete-status-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "autocomplete-group-label-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "autocomplete-empty-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "autocomplete-clear-ring-offset": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "autocomplete-clear-ring-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
+    },
+    "autocomplete-separator-bg": {
+      "$type": "color",
+      "$value": "var(--muted)"
+    },
+    "autocomplete-input-bg-readonly": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--muted) 80%, transparent)"
     },
     "avatar-size-xs": {
       "$type": "dimension",
@@ -2576,17 +3089,126 @@
       "$value": "calc(var(--spacing) * 18)",
       "$description": "4.5rem  — 72px"
     },
-    "avatar-radius-circle": {
+    "avatar-text-xs": {
       "$type": "dimension",
-      "$value": "9999px"
+      "$value": "var(--text-xs)",
+      "$description": "Fallback initials font size"
     },
-    "avatar-radius-square": {
+    "avatar-text-sm": {
+      "$type": "dimension",
+      "$value": "var(--text-xs)"
+    },
+    "avatar-text-md": {
+      "$type": "dimension",
+      "$value": "inherit",
+      "$description": "Inherits font size (previous class was a no-op)"
+    },
+    "avatar-text-lg": {
+      "$type": "dimension",
+      "$value": "var(--text-lg)"
+    },
+    "avatar-text-xl": {
+      "$type": "dimension",
+      "$value": "var(--text-lg)"
+    },
+    "avatar-badge-size-xs": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 5)",
+      "$description": "Badge indicator size"
+    },
+    "avatar-badge-size-sm": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 5)"
+    },
+    "avatar-badge-size-md": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 3)"
+    },
+    "avatar-badge-size-lg": {
+      "$type": "dimension",
+      "$value": "auto"
+    },
+    "avatar-badge-size-xl": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 5)"
+    },
+    "avatar-status-size-sm": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 1.5)",
+      "$description": "Status dot size"
+    },
+    "avatar-status-size-md": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 2)"
+    },
+    "avatar-status-size-lg": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 2.5)"
+    },
+    "avatar-status-size-xl": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 3.5)"
+    },
+    "avatar-group-avatar-ring": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "avatar-group-count-ring": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "avatar-root-appearance-ghost-border": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "avatar-root-appearance-ghost-bg": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "avatar-fallback-border": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "avatar-fallback-bg": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "avatar-fallback-fg": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "avatar-status-ring": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "avatar-status-online-bg": {
+      "$type": "color",
+      "$value": "var(--green-500)"
+    },
+    "avatar-status-offline-bg": {
+      "$type": "color",
+      "$value": "var(--gray-400)"
+    },
+    "avatar-status-busy-bg": {
+      "$type": "color",
+      "$value": "var(--red-500)"
+    },
+    "avatar-status-away-bg": {
+      "$type": "color",
+      "$value": "var(--yellow-500)"
+    },
+    "avatar-circle-radius": {
+      "$type": "dimension",
+      "$value": "9999px",
+      "$description": "Pill/circle shape"
+    },
+    "avatar-square-radius": {
       "$type": "dimension",
       "$value": "0px"
     },
-    "avatar-radius-rounded": {
+    "avatar-rounded-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-sm)"
+      "$value": "var(--radius-md)"
     },
     "badge-height-sm": {
       "$type": "dimension",
@@ -2605,23 +3227,19 @@
     },
     "badge-radius": {
       "$type": "dimension",
-      "$value": "var(--components-radius-sm)",
-      "$description": "calc(var(--radius) - 2px)"
+      "$value": "var(--badge-radius, var(--radius-4xl))"
     },
     "badge-px-sm": {
       "$type": "dimension",
-      "$value": "var(--components-px-xs)",
-      "$description": "0.5rem — px-2"
+      "$value": "calc(calc(var(--spacing) * 1.5) - var(--c-badge-border-width))"
     },
     "badge-px-md": {
       "$type": "dimension",
-      "$value": "var(--components-px-sm)",
-      "$description": "0.75rem — px-3"
+      "$value": "calc(calc(var(--spacing) * 2) - var(--c-badge-border-width))"
     },
     "badge-px-lg": {
       "$type": "dimension",
-      "$value": "var(--components-px-md)",
-      "$description": "1rem — px-4"
+      "$value": "calc(calc(var(--spacing) * 3) - var(--c-badge-border-width))"
     },
     "badge-gap-sm": {
       "$type": "dimension",
@@ -2650,21 +3268,6 @@
       "$value": "calc(var(--spacing) * 3.5)",
       "$description": "0.875rem — 14px — für 24px Badge"
     },
-    "badge-icon-sm": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 3)",
-      "$description": "0.75rem — 12px"
-    },
-    "badge-icon-md": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 3.5)",
-      "$description": "0.875rem — 14px"
-    },
-    "badge-icon-lg": {
-      "$type": "dimension",
-      "$value": "calc(var(--spacing) * 3.5)",
-      "$description": "0.875rem — 14px"
-    },
     "badge-min-width-sm": {
       "$type": "dimension",
       "$value": "calc(var(--spacing) * 5)",
@@ -2680,22 +3283,180 @@
       "$value": "calc(var(--spacing) * 7)",
       "$description": "1.75rem"
     },
+    "badge-border-width": {
+      "$type": "dimension",
+      "$value": "var(--badge-border-width, var(--border-width))"
+    },
+    "badge-font-weight": {
+      "$type": "fontWeight",
+      "$value": "500"
+    },
+    "badge-primary-bg": {
+      "$type": "color",
+      "$value": "var(--color-primary)"
+    },
+    "badge-primary-fg": {
+      "$type": "color",
+      "$value": "var(--color-primary-foreground)"
+    },
+    "badge-primary-light-fg": {
+      "$type": "color",
+      "$value": "var(--color-primary)"
+    },
+    "badge-secondary-bg": {
+      "$type": "color",
+      "$value": "var(--color-secondary)"
+    },
+    "badge-secondary-fg": {
+      "$type": "color",
+      "$value": "var(--color-secondary-foreground)"
+    },
+    "badge-secondary-light-fg": {
+      "$type": "color",
+      "$value": "var(--color-secondary)"
+    },
+    "badge-success-bg": {
+      "$type": "color",
+      "$value": "var(--color-success)"
+    },
+    "badge-success-fg": {
+      "$type": "color",
+      "$value": "var(--color-success-foreground)"
+    },
+    "badge-success-light-fg": {
+      "$type": "color",
+      "$value": "var(--color-success-foreground-inverse)"
+    },
+    "badge-warning-bg": {
+      "$type": "color",
+      "$value": "var(--color-warning)"
+    },
+    "badge-warning-fg": {
+      "$type": "color",
+      "$value": "var(--color-warning-foreground)"
+    },
+    "badge-warning-light-fg": {
+      "$type": "color",
+      "$value": "var(--color-amber-700)",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--color-amber-400)"
+        }
+      }
+    },
+    "badge-info-bg": {
+      "$type": "color",
+      "$value": "var(--color-info)"
+    },
+    "badge-info-fg": {
+      "$type": "color",
+      "$value": "var(--color-info-foreground)"
+    },
+    "badge-info-light-fg": {
+      "$type": "color",
+      "$value": "var(--color-blue-800)",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--color-blue-400)"
+        }
+      }
+    },
+    "badge-destructive-bg": {
+      "$type": "color",
+      "$value": "var(--color-destructive)"
+    },
+    "badge-destructive-fg": {
+      "$type": "color",
+      "$value": "var(--color-destructive-foreground)"
+    },
+    "badge-destructive-light-fg": {
+      "$type": "color",
+      "$value": "var(--color-red-700)",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--color-rose-400)"
+        }
+      }
+    },
+    "badge-border": {
+      "$type": "color",
+      "$value": "transparent",
+      "$description": "Border of every appearance without its own border colour"
+    },
+    "badge-ring-offset": {
+      "$type": "color",
+      "$value": "var(--background)",
+      "$description": "Gap colour between badge and focus ring"
+    },
+    "badge-outline-bg": {
+      "$type": "color",
+      "$value": "transparent",
+      "$description": "Fill of the outline appearance"
+    },
+    "badge-ghost-bg": {
+      "$type": "color",
+      "$value": "transparent",
+      "$description": "Fill of the ghost appearance"
+    },
+    "badge-ghost-border": {
+      "$type": "color",
+      "$value": "transparent",
+      "$description": "Border of the ghost appearance"
+    },
+    "badge-button-destructive-bg": {
+      "$type": "color",
+      "$value": "var(--destructive)",
+      "$description": "Remove button, destructive variant"
+    },
+    "badge-button-destructive-fg": {
+      "$type": "color",
+      "$value": "var(--destructive-foreground)",
+      "$description": "Remove button, destructive variant"
+    },
+    "badge-icon-size-sm": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 3)",
+      "$description": "0.75rem — 12px"
+    },
+    "badge-icon-size-md": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 3)"
+    },
+    "badge-icon-size-lg": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 3.5)",
+      "$description": "0.875rem — 14px"
+    },
     "breadcrumb-text": {
       "$type": "dimension",
-      "$value": "var(--component-text-sm)"
+      "$value": "var(--components-text-md)",
+      "$description": "Font size"
     },
     "breadcrumb-separator-size": {
       "$type": "dimension",
-      "$value": "0.875rem",
+      "$value": "calc(var(--spacing) * 3.5)",
       "$description": "14px — separator icon size"
     },
     "breadcrumb-gap": {
       "$type": "dimension",
-      "$value": "var(--component-gap-sm)"
+      "$value": "calc(var(--spacing) * 1.5)",
+      "$description": "Gap between items and separators"
+    },
+    "breadcrumb-page-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "breadcrumb-list-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "breadcrumb-link-fg-hover": {
+      "$type": "color",
+      "$value": "var(--foreground)"
     },
     "button-group-gap": {
       "$type": "dimension",
-      "$value": "var(--component-gap-xs)",
+      "$value": "calc(var(--spacing) * 1)",
       "$description": "Gap between buttons when not attached"
     },
     "button-height-xs": {
@@ -2725,27 +3486,27 @@
     },
     "button-px-xs": {
       "$type": "dimension",
-      "$value": "var(--components-px-xs)",
+      "$value": "calc(calc(var(--spacing) * 2.5) - var(--c-button-border-width-xs))",
       "$description": "0.5rem — compact"
     },
     "button-px-sm": {
       "$type": "dimension",
-      "$value": "var(--components-px-sm)",
+      "$value": "calc(calc(var(--spacing) * 3) - var(--c-button-border-width-sm))",
       "$description": "0.75rem — shadcn px-3"
     },
     "button-px-md": {
       "$type": "dimension",
-      "$value": "var(--components-px-md)",
+      "$value": "calc(calc(var(--spacing) * 3) - var(--c-button-border-width-md))",
       "$description": "1rem    — shadcn px-4"
     },
     "button-px-lg": {
       "$type": "dimension",
-      "$value": "var(--components-px-xl)",
+      "$value": "calc(calc(var(--spacing) * 4) - var(--c-button-border-width-lg))",
       "$description": "1.5rem  — shadcn px-6"
     },
     "button-px-xl": {
       "$type": "dimension",
-      "$value": "var(--components-px-2xl)",
+      "$value": "calc(calc(var(--spacing) * 5) - var(--c-button-border-width-xl))",
       "$description": "2rem    — xl"
     },
     "button-gap-xs": {
@@ -2800,7 +3561,7 @@
     },
     "button-icon-size-sm": {
       "$type": "dimension",
-      "$value": "calc(var(--spacing) * 3.5)",
+      "$value": "calc(var(--spacing) * 4)",
       "$description": "0.875rem — 14px"
     },
     "button-icon-size-md": {
@@ -2818,14 +3579,419 @@
       "$value": "calc(var(--spacing) * 4.5)",
       "$description": "1.125rem — 18px"
     },
-    "button-radius": {
+    "button-border-width-xs": {
       "$type": "dimension",
-      "$value": "var(--components-radius-sm)",
-      "$description": "var(--radius-md) = calc(var(--radius) - 2px)"
+      "$value": "var(--button-border-width, var(--border-width))",
+      "$description": "Public knob --button-border-width sets all sizes; --button-border-width-<size> sets one"
+    },
+    "button-border-width-sm": {
+      "$type": "dimension",
+      "$value": "var(--button-border-width, var(--border-width))"
+    },
+    "button-border-width-md": {
+      "$type": "dimension",
+      "$value": "var(--button-border-width, var(--border-width))"
+    },
+    "button-border-width-lg": {
+      "$type": "dimension",
+      "$value": "var(--button-border-width, var(--border-width))"
+    },
+    "button-border-width-xl": {
+      "$type": "dimension",
+      "$value": "var(--button-border-width, var(--border-width))"
+    },
+    "button-default-bg": {
+      "$type": "color",
+      "$value": "var(--primary)",
+      "$description": "Slot: variant=default background"
+    },
+    "button-default-fg": {
+      "$type": "color",
+      "$value": "var(--primary-foreground)"
+    },
+    "button-default-border": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "button-default-bg-hover": {
+      "$type": "color",
+      "$value": "color-mix(in oklch, var(--primary) 80%, transparent)"
+    },
+    "button-default-shadow": {
+      "$type": "shadow",
+      "$value": "none"
+    },
+    "button-destructive-bg": {
+      "$type": "color",
+      "$value": "color-mix(in oklch, var(--destructive) 10%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklch, var(--destructive) 20%, transparent)"
+        }
+      }
+    },
+    "button-destructive-fg": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "button-destructive-border": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "button-destructive-bg-hover": {
+      "$type": "color",
+      "$value": "color-mix(in oklch, var(--destructive) 20%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklch, var(--destructive) 30%, transparent)"
+        }
+      }
+    },
+    "button-destructive-shadow": {
+      "$type": "shadow",
+      "$value": "none"
+    },
+    "button-destructive-border-focus": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 40%, transparent)"
+    },
+    "button-destructive-ring": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 20%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--destructive) 40%, transparent)"
+        }
+      },
+      "$description": "Focus ring of the destructive variant"
+    },
+    "button-secondary-bg": {
+      "$type": "color",
+      "$value": "var(--secondary)"
+    },
+    "button-secondary-fg": {
+      "$type": "color",
+      "$value": "var(--secondary-foreground)"
+    },
+    "button-secondary-border": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "button-secondary-bg-hover": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--secondary), var(--foreground) 5%)"
+    },
+    "button-secondary-shadow": {
+      "$type": "shadow",
+      "$value": "none"
+    },
+    "button-outline-bg": {
+      "$type": "color",
+      "$value": "var(--background)",
+      "$extensions": {
+        "mode": {
+          "dark": "transparent"
+        }
+      }
+    },
+    "button-outline-fg": {
+      "$type": "color",
+      "$value": "inherit"
+    },
+    "button-outline-border": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "button-outline-bg-hover": {
+      "$type": "color",
+      "$value": "var(--muted)",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklch, var(--input) 30%, transparent)"
+        }
+      }
+    },
+    "button-outline-fg-hover": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "button-outline-shadow": {
+      "$type": "shadow",
+      "$value": "none"
+    },
+    "button-ghost-bg": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "button-ghost-fg": {
+      "$type": "color",
+      "$value": "inherit"
+    },
+    "button-ghost-border": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "button-ghost-bg-hover": {
+      "$type": "color",
+      "$value": "var(--muted)",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklch, var(--muted) 50%, transparent)"
+        }
+      }
+    },
+    "button-ghost-fg-hover": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "button-text-transform": {
+      "$type": "other",
+      "$value": "none"
+    },
+    "button-radius-xs": {
+      "$type": "dimension",
+      "$value": "var(--button-radius, var(--radius-4xl))",
+      "$description": "--button-radius sets all sizes"
+    },
+    "button-radius-sm": {
+      "$type": "dimension",
+      "$value": "var(--button-radius, var(--radius-4xl))"
+    },
+    "button-radius-md": {
+      "$type": "dimension",
+      "$value": "var(--button-radius, var(--radius-4xl))"
+    },
+    "button-radius-lg": {
+      "$type": "dimension",
+      "$value": "var(--button-radius, var(--radius-4xl))"
+    },
+    "button-radius-xl": {
+      "$type": "dimension",
+      "$value": "var(--button-radius, var(--radius-4xl))"
+    },
+    "button-font-weight-xs": {
+      "$type": "fontWeight",
+      "$value": "var(--button-font-weight, 500)",
+      "$description": "--button-font-weight sets all sizes"
+    },
+    "button-font-weight-sm": {
+      "$type": "fontWeight",
+      "$value": "var(--button-font-weight, 500)"
+    },
+    "button-font-weight-md": {
+      "$type": "fontWeight",
+      "$value": "var(--button-font-weight, 500)"
+    },
+    "button-font-weight-lg": {
+      "$type": "fontWeight",
+      "$value": "var(--button-font-weight, 500)"
+    },
+    "button-font-weight-xl": {
+      "$type": "fontWeight",
+      "$value": "var(--button-font-weight, 500)"
+    },
+    "button-min-width-xs": {
+      "$type": "dimension",
+      "$value": "var(--button-min-width, 0px)",
+      "$description": "--button-min-width sets all sizes"
+    },
+    "button-min-width-sm": {
+      "$type": "dimension",
+      "$value": "var(--button-min-width, 0px)"
+    },
+    "button-min-width-md": {
+      "$type": "dimension",
+      "$value": "var(--button-min-width, 0px)"
+    },
+    "button-min-width-lg": {
+      "$type": "dimension",
+      "$value": "var(--button-min-width, 0px)"
+    },
+    "button-min-width-xl": {
+      "$type": "dimension",
+      "$value": "var(--button-min-width, 0px)"
+    },
+    "button-line-height-xs": {
+      "$type": "dimension",
+      "$value": "var(--button-line-height, 1)",
+      "$description": "--button-line-height sets all sizes"
+    },
+    "button-line-height-sm": {
+      "$type": "dimension",
+      "$value": "var(--button-line-height, 1)"
+    },
+    "button-line-height-md": {
+      "$type": "dimension",
+      "$value": "var(--button-line-height, 1)"
+    },
+    "button-line-height-lg": {
+      "$type": "dimension",
+      "$value": "var(--button-line-height, 1)"
+    },
+    "button-line-height-xl": {
+      "$type": "dimension",
+      "$value": "var(--button-line-height, 1)"
+    },
+    "button-link-fg": {
+      "$type": "color",
+      "$value": "var(--primary)",
+      "$description": "Slot: variant=link text"
+    },
+    "button-icon-bg": {
+      "$type": "color",
+      "$value": "transparent",
+      "$description": "Slot: variant=icon background"
+    },
+    "button-icon-fg": {
+      "$type": "color",
+      "$value": "inherit"
+    },
+    "button-icon-border": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "button-icon-bg-hover": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "button-icon-fg-hover": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "button-dashed-bg": {
+      "$type": "color",
+      "$value": "var(--background)",
+      "$description": "Slot: variant=dashed background"
+    },
+    "button-dashed-fg": {
+      "$type": "color",
+      "$value": "inherit"
+    },
+    "button-dashed-border": {
+      "$type": "color",
+      "$value": "var(--input)"
+    },
+    "button-dashed-bg-hover": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "button-dashed-fg-hover": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "button-dashed-shadow": {
+      "$type": "shadow",
+      "$value": "0 1px 2px 0 rgb(0 0 0 / 0.05)"
+    },
+    "button-ring": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--ring) 30%, transparent)",
+      "$description": "Focus ring colour"
+    },
+    "button-ring-width": {
+      "$type": "dimension",
+      "$value": "3px",
+      "$description": "Focus and invalid ring width"
+    },
+    "button-border-focus": {
+      "$type": "color",
+      "$value": "var(--ring)",
+      "$description": "Border colour on keyboard focus"
+    },
+    "button-border-invalid": {
+      "$type": "color",
+      "$value": "var(--destructive)",
+      "$description": "Border colour when aria-invalid"
+    },
+    "button-ring-invalid": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 20%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--destructive) 40%, transparent)"
+        }
+      },
+      "$description": "Ring colour when aria-invalid"
+    },
+    "button-opacity-disabled": {
+      "$type": "number",
+      "$value": 0.5,
+      "$description": "Opacity of a disabled button"
+    },
+    "button-tracking-xs": {
+      "$type": "dimension",
+      "$value": "var(--button-tracking, normal)",
+      "$description": "--button-tracking sets all sizes"
+    },
+    "button-tracking-sm": {
+      "$type": "dimension",
+      "$value": "var(--button-tracking, normal)"
+    },
+    "button-tracking-md": {
+      "$type": "dimension",
+      "$value": "var(--button-tracking, normal)"
+    },
+    "button-tracking-lg": {
+      "$type": "dimension",
+      "$value": "var(--button-tracking, normal)"
+    },
+    "button-tracking-xl": {
+      "$type": "dimension",
+      "$value": "var(--button-tracking, normal)"
+    },
+    "button-icon-px-xs": {
+      "$type": "dimension",
+      "$value": "calc(calc(var(--spacing) * 2) - var(--c-button-border-width-xs))",
+      "$description": "Padding on the side that holds an icon"
+    },
+    "button-icon-px-sm": {
+      "$type": "dimension",
+      "$value": "calc(calc(var(--spacing) * 2) - var(--c-button-border-width-sm))",
+      "$description": "Padding on the side that holds an icon"
+    },
+    "button-icon-px-md": {
+      "$type": "dimension",
+      "$value": "calc(calc(var(--spacing) * 2.5) - var(--c-button-border-width-md))",
+      "$description": "Padding on the side that holds an icon"
+    },
+    "button-icon-px-lg": {
+      "$type": "dimension",
+      "$value": "calc(calc(var(--spacing) * 3) - var(--c-button-border-width-lg))",
+      "$description": "Padding on the side that holds an icon"
+    },
+    "button-icon-px-xl": {
+      "$type": "dimension",
+      "$value": "calc(calc(var(--spacing) * 4) - var(--c-button-border-width-xl))",
+      "$description": "Padding on the side that holds an icon"
+    },
+    "button-icon-only-size-xs": {
+      "$type": "dimension",
+      "$value": "var(--c-button-height-xs)",
+      "$description": "Square size of icon-only buttons"
+    },
+    "button-icon-only-size-sm": {
+      "$type": "dimension",
+      "$value": "var(--c-button-height-sm)",
+      "$description": "Square size of icon-only buttons"
+    },
+    "button-icon-only-size-md": {
+      "$type": "dimension",
+      "$value": "var(--c-button-height-md)",
+      "$description": "Square size of icon-only buttons"
+    },
+    "button-icon-only-size-lg": {
+      "$type": "dimension",
+      "$value": "var(--c-button-height-lg)",
+      "$description": "Square size of icon-only buttons"
+    },
+    "button-icon-only-size-xl": {
+      "$type": "dimension",
+      "$value": "var(--c-button-height-xl)",
+      "$description": "Square size of icon-only buttons"
     },
     "carousel-gap": {
       "$type": "dimension",
-      "$value": "var(--component-gap-xl)",
+      "$value": "var(--components-gap-xl)",
       "$description": "1rem — slide gap (-ml-4 offset / pl-4 inset)"
     },
     "carousel-nav-offset": {
@@ -2835,13 +4001,13 @@
     },
     "carousel-nav-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-full)",
+      "$value": "var(--components-radius-full)",
       "$description": "pill — prev/next button radius (rounded-full)"
     },
     "checkbox-size-sm": {
       "$type": "dimension",
       "$value": "calc(var(--spacing) * 4)",
-      "$description": "1rem   — 16px"
+      "$description": "1rem — 16px"
     },
     "checkbox-size-md": {
       "$type": "dimension",
@@ -2870,80 +4036,424 @@
     },
     "checkbox-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-xs)",
-      "$description": "var(--radius-sm)"
+      "$value": "var(--components-radius-xs)",
+      "$description": "Box corner radius"
+    },
+    "checkbox-border-width": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$description": "Box border width"
+    },
+    "checkbox-indicator-fg": {
+      "$type": "color",
+      "$value": "currentcolor"
+    },
+    "checkbox-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "checkbox-border": {
+      "$type": "color",
+      "$value": "var(--input)"
+    },
+    "checkbox-ring-offset": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "checkbox-ring-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
+    },
+    "checkbox-border-invalid": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 60%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--destructive)"
+        }
+      }
+    },
+    "checkbox-ring-invalid": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 10%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--destructive) 20%, transparent)"
+        }
+      }
+    },
+    "checkbox-invalid-true-border": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 60%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--destructive)"
+        }
+      }
+    },
+    "checkbox-invalid-true-ring": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 10%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--destructive) 20%, transparent)"
+        }
+      }
+    },
+    "checkbox-bg-checked": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "checkbox-border-checked": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "checkbox-fg-checked": {
+      "$type": "color",
+      "$value": "var(--primary-foreground)"
     },
     "collapsible-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-md)",
-      "$description": "Optional corner radius for consumers wrapping the panel — headless by default"
+      "$value": "0px",
+      "$description": "Panel corner radius — headless by default"
     },
     "collapsible-gap": {
       "$type": "dimension",
-      "$value": "var(--component-gap-md)",
-      "$description": "Optional gap between trigger and panel for consumers — headless by default"
-    },
-    "combobox-height-sm": {
-      "$type": "dimension",
-      "$value": "var(--components-height-sm)"
-    },
-    "combobox-height-md": {
-      "$type": "dimension",
-      "$value": "var(--components-height-md)"
-    },
-    "combobox-height-lg": {
-      "$type": "dimension",
-      "$value": "var(--components-height-lg)"
-    },
-    "combobox-px-sm": {
-      "$type": "dimension",
-      "$value": "var(--components-px-sm)"
-    },
-    "combobox-px-md": {
-      "$type": "dimension",
-      "$value": "var(--components-px-md)"
-    },
-    "combobox-px-lg": {
-      "$type": "dimension",
-      "$value": "var(--components-px-lg)"
+      "$value": "0px",
+      "$description": "Space between trigger and panel — headless by default"
     },
     "combobox-radius": {
       "$type": "dimension",
-      "$value": "var(--components-radius-md)"
+      "$value": "var(--components-radius-lg)",
+      "$description": "Popup and chips corner radius — rounded-lg"
     },
-    "command-width-sm": {
+    "combobox-chips-min-height": {
       "$type": "dimension",
-      "$value": "16rem",
-      "$description": "256px"
+      "$value": "var(--components-height-sm)",
+      "$description": "2rem — min-h-8, multi-select chips container"
     },
-    "command-width-md": {
+    "combobox-chips-px": {
       "$type": "dimension",
-      "$value": "20rem",
-      "$description": "320px"
+      "$value": "calc(var(--spacing) * 2.5)",
+      "$description": "0.625rem — px-2.5"
     },
-    "command-width-lg": {
+    "combobox-chips-py": {
       "$type": "dimension",
-      "$value": "24rem",
-      "$description": "384px"
+      "$value": "var(--components-gap-xs)",
+      "$description": "0.25rem — py-1"
+    },
+    "combobox-chips-gap": {
+      "$type": "dimension",
+      "$value": "var(--components-gap-xs)",
+      "$description": "0.25rem — gap-1"
+    },
+    "combobox-chip-height": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 5.25)",
+      "$description": "1.3125rem — single chip height"
+    },
+    "combobox-chip-radius": {
+      "$type": "dimension",
+      "$value": "var(--components-radius-sm)",
+      "$description": "rounded-sm"
+    },
+    "combobox-chip-px": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 1.5)",
+      "$description": "0.375rem — px-1.5"
+    },
+    "combobox-chip-text": {
+      "$type": "dimension",
+      "$value": "var(--components-text-sm)",
+      "$description": "text-xs"
+    },
+    "combobox-item-radius": {
+      "$type": "dimension",
+      "$value": "var(--components-radius-md)",
+      "$description": "rounded-md"
+    },
+    "combobox-item-py": {
+      "$type": "dimension",
+      "$value": "var(--components-gap-xs)",
+      "$description": "0.25rem — py-1"
+    },
+    "combobox-item-gap": {
+      "$type": "dimension",
+      "$value": "var(--components-gap-md)",
+      "$description": "0.5rem — gap-2"
+    },
+    "combobox-item-text": {
+      "$type": "dimension",
+      "$value": "var(--components-text-md)",
+      "$description": "text-sm"
+    },
+    "combobox-chevron-down-icon-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "combobox-input-group-button-bg-selected": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "combobox-content-variants-base-bg": {
+      "$type": "color",
+      "$value": "var(--popover)"
+    },
+    "combobox-content-variants-base-fg": {
+      "$type": "color",
+      "$value": "var(--popover-foreground)"
+    },
+    "combobox-content-variants-base-ring": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--foreground) 10%, transparent)"
+    },
+    "combobox-content-variants-base-input-group-bg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--input) 30%, transparent)"
+    },
+    "combobox-content-variants-base-input-group-border": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--input) 30%, transparent)"
+    },
+    "combobox-item-bg-hover": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "combobox-item-fg-hover": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "combobox-label-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "combobox-empty-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "combobox-separator-bg": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "combobox-chips-bg": {
+      "$type": "color",
+      "$value": "transparent",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--input) 30%, transparent)"
+        }
+      }
+    },
+    "combobox-chips-border": {
+      "$type": "color",
+      "$value": "var(--input)"
+    },
+    "combobox-chips-border-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
+    },
+    "combobox-chips-ring-focus": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--ring) 50%, transparent)"
+    },
+    "combobox-chips-ring-invalid": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 20%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--destructive) 40%, transparent)"
+        }
+      }
+    },
+    "combobox-chips-border-invalid": {
+      "$type": "color",
+      "$value": "var(--destructive)",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--destructive) 50%, transparent)"
+        }
+      }
+    },
+    "combobox-chip-bg": {
+      "$type": "color",
+      "$value": "var(--muted)"
+    },
+    "combobox-chip-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "command-radius": {
+      "$type": "dimension",
+      "$value": "var(--components-radius-md)",
+      "$description": "rounded-md"
     },
     "command-item-px": {
       "$type": "dimension",
       "$value": "0.5rem",
-      "$description": "8px"
+      "$description": "8px — px-2"
     },
     "command-item-py": {
       "$type": "dimension",
       "$value": "0.375rem",
-      "$description": "6px"
+      "$description": "6px — py-1.5"
     },
     "command-group-p": {
       "$type": "dimension",
-      "$value": "0.375rem",
-      "$description": "6px"
+      "$value": "0.25rem",
+      "$description": "4px — p-1"
     },
-    "command-radius": {
-      "$type": "dimension",
-      "$value": "var(--component-radius-md)"
+    "command-command-group-heading-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "command-input-bg": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "command-input-placeholder-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "command-bg": {
+      "$type": "color",
+      "$value": "var(--popover)"
+    },
+    "command-fg": {
+      "$type": "color",
+      "$value": "var(--popover-foreground)"
+    },
+    "command-item-bg-selected": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "command-item-fg-selected": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "command-group-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "command-group-group-heading-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "command-separator-bg": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "command-shortcut-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "context-menu-check-icon-fg": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "context-menu-circle-icon-fg": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "context-menu-item-bg-focus": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "context-menu-item-fg-focus": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "context-menu-item-destructive-fg": {
+      "$type": "color",
+      "$value": "var(--destructive-foreground)"
+    },
+    "context-menu-item-destructive-bg-focus": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 10%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--destructive) 20%, transparent)"
+        }
+      }
+    },
+    "context-menu-item-destructive-fg-focus": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "context-menu-item-icon-destructive-fg": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "context-menu-item-icon-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "context-menu-content-bg": {
+      "$type": "color",
+      "$value": "var(--popover)"
+    },
+    "context-menu-content-fg": {
+      "$type": "color",
+      "$value": "var(--popover-foreground)"
+    },
+    "context-menu-popup-bg": {
+      "$type": "color",
+      "$value": "var(--popover)"
+    },
+    "context-menu-popup-fg": {
+      "$type": "color",
+      "$value": "var(--popover-foreground)"
+    },
+    "context-menu-sub-menu-trigger-bg-focus": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "context-menu-sub-menu-trigger-fg-focus": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "context-menu-sub-menu-trigger-bg-open": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "context-menu-sub-menu-trigger-fg-open": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "context-menu-checkbox-item-bg-focus": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "context-menu-checkbox-item-fg-focus": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "context-menu-sub-menu-bg": {
+      "$type": "color",
+      "$value": "var(--popover)"
+    },
+    "context-menu-sub-menu-fg": {
+      "$type": "color",
+      "$value": "var(--popover-foreground)"
+    },
+    "context-menu-label-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "context-menu-radio-bg-focus": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "context-menu-radio-fg-focus": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "context-menu-separtor-bg": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "context-menu-shortcut-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
     },
     "dialog-px": {
       "$type": "dimension",
@@ -2968,6 +4478,92 @@
       "$value": "32rem",
       "$description": "512px — sm breakpoint"
     },
+    "dialog-description-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "dialog-backdrop-bg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--black) 30%, transparent)"
+    },
+    "dialog-popup-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "dialog-popup-shadow-color": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--black) 5%, transparent)"
+    },
+    "field-fg-invalid": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "field-label-bg-checked": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--primary) 5%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--primary) 10%, transparent)"
+        }
+      }
+    },
+    "field-label-border-checked": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "field-description-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "field-description-link-fg-hover": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "field-separator-content-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "field-separator-content-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "field-error-fg": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "fieldset-legend-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "float-offset": {
+      "$type": "dimension",
+      "$value": "50%",
+      "$description": "How far the element is shifted past the corner, in % of its own size: 50% centres it on the corner, 0% keeps it fully inside"
+    },
+    "form-field-label-fg-invalid": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "form-field-description-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "form-field-message-fg": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "form-label-fg-invalid": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "form-description-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "form-message-fg": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
     "hover-card-width": {
       "$type": "dimension",
       "$value": "16rem",
@@ -2975,23 +4571,8 @@
     },
     "hover-card-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-md)",
+      "$value": "var(--components-radius-md)",
       "$description": "rounded-lg — Base UI ring popup"
-    },
-    "hover-card-padding": {
-      "$type": "dimension",
-      "$value": "0.625rem",
-      "$description": "10px — p-2.5, Base UI ring popup"
-    },
-    "hover-card-radius-bordered": {
-      "$type": "dimension",
-      "$value": "var(--component-radius-sm)",
-      "$description": "rounded-md — Radix bordered content"
-    },
-    "hover-card-padding-bordered": {
-      "$type": "dimension",
-      "$value": "var(--component-px-md)",
-      "$description": "16px — p-4, Radix bordered content"
     },
     "hover-card-bg": {
       "$type": "color",
@@ -3002,7 +4583,16 @@
         }
       }
     },
-    "hover-card-text-color": {
+    "hover-card-popup-ring": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--foreground) 10%, transparent)"
+    },
+    "hover-card-p": {
+      "$type": "dimension",
+      "$value": "0.625rem",
+      "$description": "10px — p-2.5, Base UI ring popup"
+    },
+    "hover-card-fg": {
       "$type": "color",
       "$value": "var(--popover-foreground)",
       "$extensions": {
@@ -3011,14 +4601,128 @@
         }
       }
     },
+    "input-group-height": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 8)",
+      "$description": "Group height (single-line)"
+    },
+    "input-group-radius": {
+      "$type": "dimension",
+      "$value": "var(--radius-lg)",
+      "$description": "Corner radius"
+    },
+    "input-group-border": {
+      "$type": "color",
+      "$value": "var(--input)",
+      "$description": "Border colour"
+    },
+    "input-group-bg": {
+      "$type": "color",
+      "$value": "transparent",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--input) 30%, transparent)"
+        }
+      },
+      "$description": "Background"
+    },
+    "input-group-bg-disabled": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--input) 50%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--input) 80%, transparent)"
+        }
+      },
+      "$description": "Background when the control is disabled"
+    },
+    "input-group-opacity-disabled": {
+      "$type": "number",
+      "$value": 0.5,
+      "$description": "Opacity when the control is disabled"
+    },
+    "input-group-ring": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--ring) 50%, transparent)",
+      "$description": "Focus ring colour"
+    },
+    "input-group-ring-width": {
+      "$type": "dimension",
+      "$value": "3px",
+      "$description": "Focus and invalid ring width"
+    },
+    "input-group-border-focus": {
+      "$type": "color",
+      "$value": "var(--ring)",
+      "$description": "Border colour when the control has keyboard focus"
+    },
+    "input-group-border-invalid": {
+      "$type": "color",
+      "$value": "var(--destructive)",
+      "$description": "Border colour when the control is aria-invalid"
+    },
+    "input-group-ring-invalid": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 20%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--destructive) 40%, transparent)"
+        }
+      },
+      "$description": "Ring colour when the control is aria-invalid"
+    },
+    "input-group-addon-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)",
+      "$description": "Addon and text colour"
+    },
+    "input-group-addon-gap": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 2)"
+    },
+    "input-group-addon-px": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 2)",
+      "$description": "Inline padding (inline-start / inline-end)"
+    },
+    "input-group-addon-block-px": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 2.5)",
+      "$description": "Inline padding (block-start / block-end)"
+    },
+    "input-group-addon-py": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 1.5)"
+    },
+    "input-group-addon-text": {
+      "$type": "dimension",
+      "$value": "var(--text-sm)"
+    },
+    "input-group-addon-leading": {
+      "$type": "number",
+      "$value": "var(--text-sm--line-height)"
+    },
+    "input-group-addon-weight": {
+      "$type": "number",
+      "$value": "var(--font-weight-medium)"
+    },
+    "input-group-addon-icon-size": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 4)"
+    },
+    "input-group-addon-opacity-disabled": {
+      "$type": "number",
+      "$value": 0.5,
+      "$description": "Addon opacity when the group is disabled"
+    },
     "item-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-md)",
+      "$value": "var(--components-radius-md)",
       "$description": "rounded-lg — item shell corner radius"
     },
-    "item-px-default": {
+    "item-px-md": {
       "$type": "dimension",
-      "$value": "var(--component-px-sm)",
+      "$value": "var(--components-px-sm)",
       "$description": "12px — px-3 (default/sm)"
     },
     "item-px-xs": {
@@ -3026,76 +4730,274 @@
       "$value": "0.625rem",
       "$description": "10px — px-2.5 (xs)"
     },
-    "item-py-default": {
+    "item-py-md": {
       "$type": "dimension",
       "$value": "0.625rem",
       "$description": "10px — py-2.5 (default/sm)"
     },
     "item-py-xs": {
       "$type": "dimension",
-      "$value": "var(--component-px-xs)",
+      "$value": "var(--components-px-xs)",
       "$description": "8px — py-2 (xs)"
     },
-    "item-gap-default": {
+    "item-gap-md": {
       "$type": "dimension",
       "$value": "0.625rem",
       "$description": "10px — gap-2.5 (default/sm)"
     },
     "item-gap-xs": {
       "$type": "dimension",
-      "$value": "var(--component-gap-md)",
+      "$value": "var(--components-gap-md)",
       "$description": "8px — gap-2 (xs)"
+    },
+    "item-description-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "item-description-link-fg-hover": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "item-bg-hover": {
+      "$type": "color",
+      "$value": "var(--muted)"
+    },
+    "item-border-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
+    },
+    "item-ring-focus": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--ring) 50%, transparent)"
+    },
+    "item-default-border": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "item-outline-border": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "item-muted-bg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--muted) 50%, transparent)"
+    },
+    "item-muted-border": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "item-media-default-bg": {
+      "$type": "color",
+      "$value": "transparent"
     },
     "label-text": {
       "$type": "dimension",
-      "$value": "var(--component-text-sm)",
-      "$description": "12px — default label size"
+      "$value": "var(--components-text-md)",
+      "$description": "text-sm — label font size"
     },
-    "label-helper-text": {
-      "$type": "dimension",
-      "$value": "var(--component-text-xs)",
-      "$description": "10px — helper/description text"
-    },
-    "label-gap": {
-      "$type": "dimension",
-      "$value": "var(--component-gap-xs)",
-      "$description": "Gap between label and required indicator"
+    "label-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
     },
     "menu-content-min-width": {
       "$type": "dimension",
-      "$value": "8rem"
+      "$value": "8rem",
+      "$description": "Minimum popup width"
     },
-    "menu-content-padding": {
+    "menu-content-bg": {
+      "$type": "color",
+      "$value": "var(--popover)",
+      "$description": "Popup background"
+    },
+    "menu-content-fg": {
+      "$type": "color",
+      "$value": "var(--popover-foreground)",
+      "$description": "Popup text colour"
+    },
+    "menu-content-border": {
+      "$type": "color",
+      "$value": "var(--border)",
+      "$description": "Popup border colour"
+    },
+    "menu-content-radius": {
       "$type": "dimension",
-      "$value": "0.5rem"
+      "$value": "var(--radius-md)",
+      "$description": "Popup corner radius"
+    },
+    "menu-content-shadow": {
+      "$type": "shadow",
+      "$value": "0 4px 6px -1px color-mix(in oklab, var(--color-black) 5%, transparent), 0 2px 4px -2px color-mix(in oklab, var(--color-black) 5%, transparent)",
+      "$description": "Popup shadow"
+    },
+    "menu-content-gap": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 0.5)",
+      "$description": "Space between items"
     },
     "menu-item-px": {
       "$type": "dimension",
-      "$value": "0.5rem"
+      "$value": "calc(var(--spacing) * 2)",
+      "$description": "Item horizontal padding"
     },
     "menu-item-py": {
       "$type": "dimension",
-      "$value": "0.375rem"
+      "$value": "calc(var(--spacing) * 1.5)",
+      "$description": "Item vertical padding"
     },
     "menu-item-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-xs)"
+      "$value": "var(--components-radius-md)",
+      "$description": "Item corner radius"
     },
     "menu-item-text": {
       "$type": "dimension",
-      "$value": "var(--component-text-sm)"
+      "$value": "var(--components-text-md)",
+      "$description": "Item font size"
+    },
+    "menu-item-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)",
+      "$description": "Item text colour"
+    },
+    "menu-item-gap": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 2)",
+      "$description": "Gap between icon, label and shortcut"
+    },
+    "menu-item-leading": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 5)",
+      "$description": "Item line height"
+    },
+    "menu-item-inset-ps": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 7)",
+      "$description": "Start padding of inset, checkbox and radio items"
+    },
+    "menu-item-bg-hover": {
+      "$type": "color",
+      "$value": "var(--accent)",
+      "$description": "Highlighted item background (pointer or keyboard)"
+    },
+    "menu-item-fg-hover": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)",
+      "$description": "Highlighted item text colour"
+    },
+    "menu-item-bg-focus": {
+      "$type": "color",
+      "$value": "var(--accent)",
+      "$description": "Focused item background"
+    },
+    "menu-item-fg-focus": {
+      "$type": "color",
+      "$value": "var(--foreground)",
+      "$description": "Focused item text colour"
+    },
+    "menu-item-bg-open": {
+      "$type": "color",
+      "$value": "var(--accent)",
+      "$description": "Submenu trigger background while its submenu is open"
+    },
+    "menu-item-fg-open": {
+      "$type": "color",
+      "$value": "var(--foreground)",
+      "$description": "Submenu trigger text colour while its submenu is open"
+    },
+    "menu-item-opacity-disabled": {
+      "$type": "number",
+      "$value": 0.5,
+      "$description": "Opacity of a disabled item"
+    },
+    "menu-item-icon-opacity": {
+      "$type": "number",
+      "$value": 0.6,
+      "$description": "Opacity of uncoloured item icons"
+    },
+    "menu-item-destructive-fg": {
+      "$type": "color",
+      "$value": "var(--destructive)",
+      "$description": "Destructive item text colour"
+    },
+    "menu-item-destructive-bg-hover": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 5%, transparent)",
+      "$description": "Destructive item background on hover, focus and active"
+    },
+    "menu-item-indicator-fg": {
+      "$type": "color",
+      "$value": "var(--primary)",
+      "$description": "Check and radio indicator colour"
+    },
+    "menu-item-indicator-muted-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)",
+      "$description": "Colour of the checkbox indicator slot"
+    },
+    "menu-item-chevron-size": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 3.5)",
+      "$description": "Submenu chevron size"
+    },
+    "menu-item-icon-size": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 4)",
+      "$description": "Icon size inside items"
     },
     "menu-label-text": {
       "$type": "dimension",
-      "$value": "var(--component-text-xs)"
+      "$value": "var(--components-text-sm)",
+      "$description": "Group label font size"
+    },
+    "menu-label-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)",
+      "$description": "Group label text colour"
+    },
+    "menu-label-weight": {
+      "$type": "number",
+      "$value": "var(--font-weight-medium)",
+      "$description": "Group label font weight"
+    },
+    "menu-label-leading": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 4)",
+      "$description": "Group label line height"
     },
     "menu-separator-my": {
       "$type": "dimension",
-      "$value": "0.375rem"
+      "$value": "calc(var(--spacing) * 1.5)",
+      "$description": "Separator vertical margin"
     },
-    "menu-icon-size": {
+    "menu-separator-bg": {
+      "$type": "color",
+      "$value": "var(--muted)",
+      "$description": "Separator colour"
+    },
+    "menu-shortcut-text": {
       "$type": "dimension",
-      "$value": "1rem"
+      "$value": "var(--text-xs)",
+      "$description": "Shortcut font size"
+    },
+    "menu-shortcut-leading": {
+      "$type": "number",
+      "$value": "var(--text-xs--line-height)",
+      "$description": "Shortcut line height"
+    },
+    "menu-shortcut-tracking": {
+      "$type": "dimension",
+      "$value": "var(--tracking-widest)",
+      "$description": "Shortcut letter spacing"
+    },
+    "menu-shortcut-opacity": {
+      "$type": "number",
+      "$value": 0.6,
+      "$description": "Shortcut opacity"
+    },
+    "menu-content-p": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 2)",
+      "$description": "Popup inner padding"
     },
     "menubar-height": {
       "$type": "dimension",
@@ -3117,29 +5019,178 @@
       "$type": "dimension",
       "$value": "var(--components-text-sm)"
     },
+    "menubar-check-icon-fg": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "menubar-circle-icon-fg": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "menubar-variants-base-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "menubar-trigger-variants-base-bg-focus": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "menubar-trigger-variants-base-fg-focus": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "menubar-trigger-variants-base-bg-open": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "menubar-trigger-variants-base-fg-open": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "menubar-popup-variants-base-bg": {
+      "$type": "color",
+      "$value": "var(--popover)"
+    },
+    "menubar-popup-variants-base-fg": {
+      "$type": "color",
+      "$value": "var(--popover-foreground)"
+    },
+    "menubar-item-variants-base-bg-focus": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "menubar-item-variants-base-fg-focus": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "menubar-item-variants-base-destructive-fg": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "menubar-item-variants-base-destructive-bg-focus": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 10%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--destructive) 20%, transparent)"
+        }
+      }
+    },
+    "menubar-item-variants-base-destructive-fg-focus": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "menubar-item-variants-base-icon-destructive-fg": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "menubar-item-variants-base-icon-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "menubar-checkbox-item-variants-base-bg-focus": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "menubar-checkbox-item-variants-base-fg-focus": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "menubar-radio-item-variants-base-bg-focus": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "menubar-radio-item-variants-base-fg-focus": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "menubar-separator-variants-base-bg": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "menubar-shortcut-variants-base-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "menubar-sub-trigger-variants-base-bg-focus": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "menubar-sub-trigger-variants-base-fg-focus": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "menubar-sub-trigger-variants-base-bg-open": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "menubar-sub-trigger-variants-base-fg-open": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
     "meter-height": {
       "$type": "dimension",
-      "$value": "0.5rem",
-      "$description": "8px — track height"
+      "$value": "var(--components-gap-md)",
+      "$description": "0.5rem — h-2, track height"
     },
     "meter-radius": {
       "$type": "dimension",
-      "$value": "9999px",
-      "$description": "Pill"
+      "$value": "var(--components-radius-md)",
+      "$description": "rounded-md — track corners"
     },
-    "navbar-height": {
+    "meter-track-bg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--primary) 20%, transparent)"
+    },
+    "meter-indicator-bg": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "navbar-width": {
       "$type": "dimension",
-      "$value": "3.5rem",
-      "$description": "56px — default navbar height"
+      "$value": "calc(var(--spacing) * 16)",
+      "$description": "Rail width (w-16)"
+    },
+    "navbar-item-height": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 12)",
+      "$description": "Logo and item height (h-12)"
     },
     "navbar-px": {
       "$type": "dimension",
-      "$value": "var(--components-px-xl)",
-      "$description": "22px"
+      "$value": "calc(var(--spacing) * 2)",
+      "$description": "Horizontal padding of item groups"
+    },
+    "navbar-py": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 4)",
+      "$description": "Vertical padding of content and main items"
     },
     "navbar-gap": {
       "$type": "dimension",
-      "$value": "var(--components-gap-md)"
+      "$value": "calc(var(--spacing) * 2)",
+      "$description": "Gap between bottom items"
+    },
+    "navbar-main-gap": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 4)",
+      "$description": "Gap between main items (Base UI)"
+    },
+    "navbar-bg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--black) 40%, transparent)"
+    },
+    "navbar-app-logo-inner-fg": {
+      "$type": "color",
+      "$value": "var(--primary-foreground)"
+    },
+    "navbar-item-active-base-bg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--neutral-600) 30%, transparent)"
+    },
+    "navbar-item-active-base-fg": {
+      "$type": "color",
+      "$value": "var(--primary)"
     },
     "navigation-menu-trigger-height": {
       "$type": "dimension",
@@ -3155,7 +5206,8 @@
     },
     "navigation-menu-trigger-radius": {
       "$type": "dimension",
-      "$value": "var(--components-radius-xs)"
+      "$value": "var(--components-radius-md)",
+      "$description": "Trigger corner radius"
     },
     "navigation-menu-trigger-text": {
       "$type": "dimension",
@@ -3169,47 +5221,277 @@
       "$type": "dimension",
       "$value": "var(--components-radius-xs)"
     },
-    "navigation-menu-link-padding": {
+    "navigation-menu-arrow-svg-path-bg": {
+      "$type": "color",
+      "$value": "var(--popover)"
+    },
+    "navigation-menu-link-base-fg-selected": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "navigation-menu-link-base-bg-hover": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "navigation-menu-link-base-fg-hover": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "navigation-menu-link-base-bg-focus": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "navigation-menu-link-base-fg-focus": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "navigation-menu-link-base-ring-focus": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--ring) 50%, transparent)"
+    },
+    "navigation-menu-link-base-icon-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "navigation-menu-trigger-style-base-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "navigation-menu-trigger-style-base-bg-hover": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "navigation-menu-trigger-style-base-fg-hover": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "navigation-menu-trigger-style-base-bg-focus": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "navigation-menu-trigger-style-base-fg-focus": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "navigation-menu-trigger-style-base-fg-open": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "navigation-menu-trigger-style-base-ring-focus": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--ring) 50%, transparent)"
+    },
+    "navigation-menu-popup-base-bg": {
+      "$type": "color",
+      "$value": "var(--popover)"
+    },
+    "navigation-menu-popup-base-ring": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "navigation-menu-arrow-svg-path-border": {
+      "$type": "color",
+      "$value": "var(--border)",
+      "$description": "Outline paths of the arrow (light: path 2, dark: path 3)"
+    },
+    "navigation-menu-trigger-style-base-bg-open-hover": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "navigation-menu-trigger-style-base-bg-open": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--accent) 50%, transparent)"
+    },
+    "navigation-menu-link-base-bg-selected-hover": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "navigation-menu-link-base-bg-selected": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--accent) 50%, transparent)"
+    },
+    "navigation-menu-link-p": {
       "$type": "dimension",
       "$value": "0.5rem"
     },
     "number-field-height-sm": {
       "$type": "dimension",
-      "$value": "var(--component-height-sm)"
+      "$value": "var(--components-height-sm)",
+      "$description": "2rem — h-8, also stepper button size"
     },
     "number-field-height-md": {
       "$type": "dimension",
-      "$value": "var(--component-height-md)"
+      "$value": "var(--components-height-md)",
+      "$description": "2.25rem — h-9"
     },
     "number-field-height-lg": {
       "$type": "dimension",
-      "$value": "var(--component-height-lg)"
+      "$value": "var(--components-height-lg)",
+      "$description": "2.5rem — h-10"
     },
-    "number-field-px-sm": {
+    "number-field-text-sm": {
       "$type": "dimension",
-      "$value": "var(--component-px-sm)"
+      "$value": "var(--components-text-md)",
+      "$description": "text-sm"
     },
-    "number-field-px-md": {
+    "number-field-text-md": {
       "$type": "dimension",
-      "$value": "var(--component-px-md)"
+      "$value": "var(--components-text-md)",
+      "$description": "text-sm"
     },
-    "number-field-px-lg": {
+    "number-field-text-lg": {
       "$type": "dimension",
-      "$value": "var(--component-px-lg)"
+      "$value": "var(--components-text-lg)",
+      "$description": "text-base"
+    },
+    "number-field-icon-size-sm": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 3)",
+      "$description": "0.75rem — stepper icon"
+    },
+    "number-field-icon-size-md": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 3.5)",
+      "$description": "0.875rem"
+    },
+    "number-field-icon-size-lg": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 4)",
+      "$description": "1rem"
     },
     "number-field-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-md)"
+      "$value": "var(--components-radius-md)",
+      "$description": "rounded-md — group and stepper outer corners"
     },
-    "progress-color-main": {
-      "$type": "color",
-      "$value": "var(--primary)",
-      "$description": "Primary color for the progress bar"
+    "number-field-border-width": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$description": "Input and stepper border width"
     },
-    "progress-color-secondary": {
+    "number-field-gap": {
+      "$type": "dimension",
+      "$value": "var(--components-gap-xs)",
+      "$description": "0.25rem — gap between label and group"
+    },
+    "number-field-input-border": {
       "$type": "color",
-      "$value": "var(--secondary)",
-      "$description": "Muted background color for the progress track"
+      "$value": "var(--input)"
+    },
+    "number-field-input-ring-focus": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--ring) 30%, transparent)"
+    },
+    "number-field-input-border-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
+    },
+    "number-field-input-border-invalid": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 60%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--destructive)"
+        }
+      }
+    },
+    "number-field-input-ring-invalid": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 10%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--destructive) 20%, transparent)"
+        }
+      }
+    },
+    "number-field-button-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "number-field-button-border": {
+      "$type": "color",
+      "$value": "var(--input)"
+    },
+    "number-field-button-ring-focus": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--ring) 30%, transparent)"
+    },
+    "number-field-button-border-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
+    },
+    "number-field-button-bg-hover": {
+      "$type": "color",
+      "$value": "var(--muted)"
+    },
+    "number-field-button-ring-offset": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "number-field-group-shadow-color": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--black) 5%, transparent)"
+    },
+    "number-field-group-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "number-field-label-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "phone-input-default-combobox-trigger-border": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "phone-input-default-combobox-trigger-ring": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 50%, transparent)"
+    },
+    "phone-input-button-bg-hover": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "phone-input-button-bg-selected": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "phone-input-combobox-content-input-group-bg": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "phone-input-combobox-input-border": {
+      "$type": "color",
+      "$value": "var(--input)"
+    },
+    "phone-input-combobox-input-border-focus": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "phone-input-country-select-span-fg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--foreground) 50%, transparent)"
+    },
+    "preview-card-popup-bg": {
+      "$type": "color",
+      "$value": "var(--popover)"
+    },
+    "preview-card-popup-fg": {
+      "$type": "color",
+      "$value": "var(--popover-foreground)"
+    },
+    "preview-card-popup-ring": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "preview-card-arrow-path-bg": {
+      "$type": "color",
+      "$value": "var(--popover)"
+    },
+    "preview-card-arrow-path-border": {
+      "$type": "color",
+      "$value": "var(--border)",
+      "$description": "Outline path of the arrow"
     },
     "progress-height-sm": {
       "$type": "dimension",
@@ -3231,148 +5513,351 @@
       "$value": "9999px",
       "$description": "Pill shape"
     },
+    "progress-value-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "progress-circle-track-fg": {
+      "$type": "color",
+      "$value": "var(--secondary)"
+    },
+    "progress-circle-indicator-fg": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "progress-circle-fg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--primary) 25%, transparent)"
+    },
+    "progress-circle-border": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "progress-track-appearance-light-bg": {
+      "$type": "color",
+      "$value": "color-mix(in oklch,var(--progress-color) 15%,transparent)"
+    },
+    "progress-indicator-bg": {
+      "$type": "color",
+      "$value": "var(--progress-color)"
+    },
+    "progress-main-bg": {
+      "$type": "color",
+      "$value": "var(--primary)",
+      "$description": "Primary color for the progress bar"
+    },
+    "progress-track-bg": {
+      "$type": "color",
+      "$value": "var(--secondary)",
+      "$description": "Muted background color for the progress track"
+    },
     "radio-size-sm": {
       "$type": "dimension",
-      "$value": "1.125rem",
-      "$description": "18px"
+      "$value": "calc(var(--spacing) * 4)",
+      "$description": "1rem — 16px"
     },
     "radio-size-md": {
       "$type": "dimension",
-      "$value": "1.25rem",
-      "$description": "20px"
+      "$value": "calc(var(--spacing) * 4)",
+      "$description": "1rem — 16px"
     },
     "radio-size-lg": {
       "$type": "dimension",
-      "$value": "1.375rem",
-      "$description": "22px"
+      "$value": "calc(var(--spacing) * 4)",
+      "$description": "1rem — 16px"
     },
     "radio-icon-size-sm": {
       "$type": "dimension",
-      "$value": "0.5rem",
-      "$description": "8px"
+      "$value": "calc(var(--spacing) * 2)",
+      "$description": "0.5rem — 8px dot"
     },
     "radio-icon-size-md": {
       "$type": "dimension",
-      "$value": "0.625rem",
-      "$description": "10px"
+      "$value": "calc(var(--spacing) * 2)",
+      "$description": "0.5rem — 8px dot"
     },
     "radio-icon-size-lg": {
       "$type": "dimension",
-      "$value": "0.75rem",
-      "$description": "12px"
+      "$value": "calc(var(--spacing) * 2)",
+      "$description": "0.5rem — 8px dot"
+    },
+    "radio-radius": {
+      "$type": "dimension",
+      "$value": "var(--components-radius-full)",
+      "$description": "Fully round"
+    },
+    "radio-border-width": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$description": "Circle border width"
+    },
+    "radio-gap": {
+      "$type": "dimension",
+      "$value": "var(--components-gap-md)",
+      "$description": "Gap between items in a group — gap-2"
+    },
+    "radio-item-span-bg": {
+      "$type": "color",
+      "$value": "var(--primary-foreground)"
+    },
+    "radio-item-border": {
+      "$type": "color",
+      "$value": "var(--input)"
+    },
+    "radio-item-border-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
+    },
+    "radio-item-ring-focus": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--ring) 50%, transparent)"
+    },
+    "radio-item-border-invalid": {
+      "$type": "color",
+      "$value": "var(--destructive)",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--destructive) 50%, transparent)"
+        }
+      }
+    },
+    "radio-item-ring-invalid": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 20%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--destructive) 40%, transparent)"
+        }
+      }
+    },
+    "radio-item-bg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--input) 30%, transparent)"
+    },
+    "radio-item-border-checked": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "radio-item-bg-checked": {
+      "$type": "color",
+      "$value": "var(--primary)",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--primary)"
+        }
+      }
+    },
+    "radio-item-fg-checked": {
+      "$type": "color",
+      "$value": "var(--primary-foreground)"
     },
     "resizeable-thickness": {
       "$type": "dimension",
       "$value": "1px",
       "$description": "Separator line thickness (w-px / h-px)"
     },
-    "resizeable-hit-area": {
-      "$type": "dimension",
-      "$value": "var(--component-gap-xs)",
-      "$description": "0.25rem — invisible pointer hit region around the separator (after:w-1 / after:h-1)"
-    },
     "resizeable-handle-length": {
       "$type": "dimension",
-      "$value": "var(--component-height-xs)",
+      "$value": "var(--components-height-xs)",
       "$description": "1.5rem — grip length along the separator (h-6)"
     },
     "resizeable-handle-thickness": {
       "$type": "dimension",
-      "$value": "var(--component-gap-xs)",
+      "$value": "var(--components-gap-xs)",
       "$description": "0.25rem — grip thickness across the separator (w-1)"
     },
     "resizeable-handle-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-md)",
+      "$value": "var(--components-radius-md)",
       "$description": "Grip corner radius (rounded-lg)"
+    },
+    "resizeable-handle-bg": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "resizeable-handle-ring-offset": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "resizeable-handle-ring-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
+    },
+    "resizeable-grip-bg": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "resizeable-hit-area-thickness": {
+      "$type": "dimension",
+      "$value": "var(--components-gap-xs)",
+      "$description": "0.25rem — invisible pointer hit region around the separator (after:w-1 / after:h-1)"
     },
     "scroll-area-size": {
       "$type": "dimension",
-      "$value": "var(--component-gap-md)",
+      "$value": "var(--components-gap-md)",
       "$description": "0.5rem — scrollbar track thickness (w-2 / h-2)"
     },
-    "scroll-area-padding": {
+    "scroll-area-thumb-radius": {
+      "$type": "dimension",
+      "$value": "var(--components-radius-full)",
+      "$description": "Thumb corner radius (rounded-full)"
+    },
+    "scroll-area-viewport-ring-focus": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--ring) 50%, transparent)"
+    },
+    "scroll-area-scrollbar-orientation-vertical-border": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "scroll-area-scrollbar-orientation-horizontal-border": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "scroll-area-thumb-bg": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "scroll-area-p": {
       "$type": "dimension",
       "$value": "1px",
       "$description": "Inner padding between scrollbar track and thumb (p-px)"
     },
-    "scroll-area-thumb-radius": {
-      "$type": "dimension",
-      "$value": "var(--component-radius-full)",
-      "$description": "Thumb corner radius (rounded-full)"
-    },
-    "select-height-xs": {
-      "$type": "dimension",
-      "$value": "var(--component-height-xs)"
-    },
     "select-height-sm": {
       "$type": "dimension",
-      "$value": "var(--component-height-sm)",
+      "$value": "var(--components-height-sm)",
       "$description": "2rem — h-8"
     },
     "select-height-md": {
       "$type": "dimension",
-      "$value": "var(--component-height-md)",
-      "$description": "2.25rem — shadcn default"
-    },
-    "select-height-lg": {
-      "$type": "dimension",
-      "$value": "var(--component-height-lg)",
-      "$description": "2.5rem — h-10"
-    },
-    "select-px-xs": {
-      "$type": "dimension",
-      "$value": "var(--component-px-xs)"
+      "$value": "var(--components-height-md)",
+      "$description": "2.25rem — h-9"
     },
     "select-px-sm": {
       "$type": "dimension",
-      "$value": "var(--component-px-sm)"
+      "$value": "var(--components-px-sm)",
+      "$description": "0.75rem — px-3"
     },
     "select-px-md": {
       "$type": "dimension",
-      "$value": "var(--component-px-md)"
-    },
-    "select-px-lg": {
-      "$type": "dimension",
-      "$value": "var(--component-px-md)"
-    },
-    "select-gap-xs": {
-      "$type": "dimension",
-      "$value": "var(--component-gap-xs)"
+      "$value": "var(--components-px-sm)",
+      "$description": "0.75rem — px-3"
     },
     "select-gap-sm": {
       "$type": "dimension",
-      "$value": "var(--component-gap-xs)"
+      "$value": "calc(var(--spacing) * 2)",
+      "$description": "0.5rem — gap-2"
     },
     "select-gap-md": {
       "$type": "dimension",
-      "$value": "var(--component-gap-xs)"
-    },
-    "select-gap-lg": {
-      "$type": "dimension",
-      "$value": "var(--component-gap-sm)"
-    },
-    "select-text-xs": {
-      "$type": "dimension",
-      "$value": "var(--component-text-sm)"
+      "$value": "calc(var(--spacing) * 2)",
+      "$description": "0.5rem — gap-2"
     },
     "select-text-sm": {
       "$type": "dimension",
-      "$value": "var(--component-text-sm)"
+      "$value": "var(--components-text-md)",
+      "$description": "text-sm"
     },
     "select-text-md": {
       "$type": "dimension",
-      "$value": "var(--component-text-md)",
-      "$description": "0.875rem — text-sm"
-    },
-    "select-text-lg": {
-      "$type": "dimension",
-      "$value": "var(--component-text-md)"
+      "$value": "var(--components-text-md)",
+      "$description": "text-sm"
     },
     "select-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-sm)",
-      "$description": "calc(var(--radius) - 2px)"
+      "$value": "var(--components-radius-md)",
+      "$description": "rounded-md"
+    },
+    "select-border-width": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$description": "Trigger border width"
+    },
+    "select-value-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "select-content-bg": {
+      "$type": "color",
+      "$value": "var(--popover)"
+    },
+    "select-content-fg": {
+      "$type": "color",
+      "$value": "var(--popover-foreground)"
+    },
+    "select-label-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "select-item-bg-focus": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "select-item-fg-focus": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "select-item-icon-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "select-scroll-down-button-bg": {
+      "$type": "color",
+      "$value": "var(--popover)"
+    },
+    "select-trigger-border": {
+      "$type": "color",
+      "$value": "var(--input)"
+    },
+    "select-trigger-placeholder-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "select-trigger-icon-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "select-trigger-border-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
+    },
+    "select-trigger-ring-focus": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--ring) 50%, transparent)"
+    },
+    "select-trigger-ring-invalid": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 20%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--destructive) 40%, transparent)"
+        }
+      }
+    },
+    "select-trigger-border-invalid": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "select-trigger-bg": {
+      "$type": "color",
+      "$value": "transparent",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--input) 30%, transparent)"
+        }
+      }
+    },
+    "select-trigger-bg-hover": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--input) 50%, transparent)"
+    },
+    "select-separator-bg": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "select-scroll-up-button-bg": {
+      "$type": "color",
+      "$value": "var(--popover)"
     },
     "separator-thickness-md": {
       "$type": "dimension",
@@ -3384,67 +5869,134 @@
       "$value": "0.25rem",
       "$description": "4px — thick separator"
     },
-    "sheet-width-sm": {
+    "separator-thickness-xl": {
       "$type": "dimension",
-      "$value": "20rem",
-      "$description": "320px — narrow sheet"
+      "$value": "0.5rem",
+      "$description": "8px — hatched separator"
     },
-    "sheet-width-md": {
+    "separator-color-default-bg": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "separator-color-muted-bg": {
+      "$type": "color",
+      "$value": "var(--muted)"
+    },
+    "separator-color-primary-bg": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "separator-color-secondary-bg": {
+      "$type": "color",
+      "$value": "var(--secondary)"
+    },
+    "separator-color-success-bg": {
+      "$type": "color",
+      "$value": "var(--success)"
+    },
+    "separator-color-warning-bg": {
+      "$type": "color",
+      "$value": "var(--warning)"
+    },
+    "separator-color-info-bg": {
+      "$type": "color",
+      "$value": "var(--info)"
+    },
+    "separator-color-destructive-bg": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "sheet-max-width": {
       "$type": "dimension",
       "$value": "24rem",
-      "$description": "384px — default sheet"
-    },
-    "sheet-width-lg": {
-      "$type": "dimension",
-      "$value": "32rem",
-      "$description": "512px — wide sheet"
-    },
-    "sheet-width-xl": {
-      "$type": "dimension",
-      "$value": "40rem",
-      "$description": "640px — extra wide"
-    },
-    "sheet-width-full": {
-      "$type": "dimension",
-      "$value": "100vw",
-      "$description": "Full-width sheet"
+      "$description": "384px — max width of left/right sheets from sm breakpoint"
     },
     "sheet-px": {
       "$type": "dimension",
-      "$value": "var(--components-px-xl)"
-    },
-    "sheet-py": {
-      "$type": "dimension",
-      "$value": "var(--components-px-xl)"
+      "$value": "calc(var(--spacing) * 4)",
+      "$description": "Header/body/footer padding (Base UI)"
     },
     "sheet-gap": {
       "$type": "dimension",
-      "$value": "var(--components-gap-lg)"
+      "$value": "calc(var(--spacing) * 4)",
+      "$description": "Gap between sections"
+    },
+    "sheet-backdrop-base-bg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--black) 50%, transparent)"
+    },
+    "sheet-content-base-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "sheet-close-base-ring-offset": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "sheet-close-base-ring-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
+    },
+    "sheet-close-base-bg-open": {
+      "$type": "color",
+      "$value": "var(--secondary)"
+    },
+    "sheet-title-base-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "sheet-description-base-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
     },
     "skeleton-radius": {
       "$type": "dimension",
       "$value": "var(--components-radius-sm)",
       "$description": "Skeleton block corner radius"
     },
+    "skeleton-bg": {
+      "$type": "color",
+      "$value": "var(--muted)"
+    },
     "slider-track-height": {
       "$type": "dimension",
-      "$value": "0.375rem",
-      "$description": "6px — horizontal track thickness"
+      "$value": "calc(var(--spacing) * 1.5)",
+      "$description": "0.375rem — horizontal track thickness"
     },
     "slider-track-width": {
       "$type": "dimension",
-      "$value": "0.375rem",
-      "$description": "6px — vertical track width"
+      "$value": "calc(var(--spacing) * 1.5)",
+      "$description": "0.375rem — vertical track width"
     },
     "slider-thumb-size": {
       "$type": "dimension",
-      "$value": "1rem",
-      "$description": "16px — thumb diameter"
+      "$value": "calc(var(--spacing) * 4)",
+      "$description": "1rem — thumb diameter"
+    },
+    "slider-indicator-bg": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "slider-track-bg": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "slider-thumb-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "slider-thumb-ring": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--ring) 20%, transparent)"
+    },
+    "slider-thumb-border-width": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$description": "Thumb border width"
     },
     "slider-thumb-border": {
-      "$type": "dimension",
-      "$value": "2px",
-      "$description": "Thumb border width"
+      "$type": "color",
+      "$value": "var(--primary)"
     },
     "spinner-size-xs": {
       "$type": "dimension",
@@ -3511,285 +6063,590 @@
       "$value": "4rem",
       "$description": "64px"
     },
-    "tabs-line-xs": {
-      "$type": "dimension",
-      "$value": "0.25rem",
-      "$description": "4px"
+    "switch-ring-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
     },
-    "tabs-line-sm": {
-      "$type": "dimension",
-      "$value": "0.25rem",
-      "$description": "4px"
+    "switch-ring-offset-focus": {
+      "$type": "color",
+      "$value": "var(--background)"
     },
-    "tabs-line-md": {
-      "$type": "dimension",
-      "$value": "0.5rem",
-      "$description": "8px"
+    "switch-bg": {
+      "$type": "color",
+      "$value": "var(--input)"
     },
-    "tabs-line-lg": {
-      "$type": "dimension",
-      "$value": "0.625rem",
-      "$description": "10px"
+    "switch-border-invalid": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 60%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--destructive)"
+        }
+      }
+    },
+    "switch-ring-invalid": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 10%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--destructive) 20%, transparent)"
+        }
+      }
+    },
+    "switch-permanent-true-bg": {
+      "$type": "color",
+      "$value": "var(--input)"
+    },
+    "switch-permanent-false-bg-checked": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "switch-thumb-bg": {
+      "$type": "color",
+      "$value": "var(--white)"
     },
     "tabs-px-xs": {
       "$type": "dimension",
       "$value": "0.5rem",
-      "$description": "8px"
+      "$description": "Trigger horizontal padding"
     },
     "tabs-px-sm": {
       "$type": "dimension",
-      "$value": "0.625rem",
-      "$description": "10px"
+      "$value": "0.625rem"
     },
     "tabs-px-md": {
       "$type": "dimension",
-      "$value": "0.75rem",
-      "$description": "12px"
+      "$value": "0.75rem"
     },
     "tabs-px-lg": {
       "$type": "dimension",
-      "$value": "1rem",
-      "$description": "16px"
+      "$value": "1rem"
     },
     "tabs-py-xs": {
       "$type": "dimension",
       "$value": "0.375rem",
-      "$description": "6px"
+      "$description": "Trigger vertical padding (button/line variants)"
     },
     "tabs-py-sm": {
       "$type": "dimension",
-      "$value": "0.5rem",
-      "$description": "8px"
+      "$value": "0.5rem"
     },
     "tabs-py-md": {
       "$type": "dimension",
-      "$value": "0.625rem",
-      "$description": "10px"
+      "$value": "0.625rem"
     },
     "tabs-py-lg": {
       "$type": "dimension",
-      "$value": "0.625rem",
-      "$description": "10px"
+      "$value": "0.75rem"
     },
     "tabs-gap-xs": {
       "$type": "dimension",
-      "$value": "var(--component-gap-xs)"
+      "$value": "var(--components-gap-xs)",
+      "$description": "Gap between trigger icon and label"
     },
     "tabs-gap-sm": {
       "$type": "dimension",
-      "$value": "var(--component-gap-sm)"
+      "$value": "var(--components-gap-sm)"
     },
     "tabs-gap-md": {
       "$type": "dimension",
-      "$value": "var(--component-gap-sm)"
+      "$value": "var(--components-gap-sm)"
     },
     "tabs-gap-lg": {
       "$type": "dimension",
-      "$value": "var(--component-gap-md)"
+      "$value": "var(--components-gap-md)"
     },
     "tabs-text-xs": {
       "$type": "dimension",
-      "$value": "var(--component-text-xs)"
+      "$value": "var(--components-text-xs)",
+      "$description": "Trigger font size"
     },
     "tabs-text-sm": {
       "$type": "dimension",
-      "$value": "var(--component-text-xs)"
+      "$value": "var(--components-text-xs)"
     },
     "tabs-text-md": {
       "$type": "dimension",
-      "$value": "var(--component-text-sm)"
+      "$value": "var(--components-text-sm)"
     },
     "tabs-text-lg": {
       "$type": "dimension",
-      "$value": "var(--component-text-sm)"
+      "$value": "var(--components-text-sm)"
     },
     "tabs-icon-size-xs": {
       "$type": "dimension",
       "$value": "0.875rem",
-      "$description": "14px"
+      "$description": "Trigger icon size"
     },
     "tabs-icon-size-sm": {
       "$type": "dimension",
-      "$value": "0.875rem",
-      "$description": "14px"
+      "$value": "0.875rem"
     },
     "tabs-icon-size-md": {
       "$type": "dimension",
-      "$value": "1rem",
-      "$description": "16px"
+      "$value": "1rem"
     },
     "tabs-icon-size-lg": {
       "$type": "dimension",
-      "$value": "1.25rem",
-      "$description": "20px"
+      "$value": "1.25rem"
     },
     "tabs-list-p-xs": {
       "$type": "dimension",
       "$value": "0.25rem",
-      "$description": "4px — container padding"
+      "$description": "List container padding"
     },
     "tabs-list-p-sm": {
       "$type": "dimension",
-      "$value": "0.25rem"
+      "$value": "0.5rem"
     },
     "tabs-list-p-md": {
       "$type": "dimension",
-      "$value": "0.25rem"
+      "$value": "0.5rem"
     },
     "tabs-list-p-lg": {
       "$type": "dimension",
+      "$value": "0.5rem"
+    },
+    "tabs-list-gap-xs": {
+      "$type": "dimension",
+      "$value": "1rem",
+      "$description": "Gap between triggers in line variant"
+    },
+    "tabs-list-gap-sm": {
+      "$type": "dimension",
+      "$value": "1rem"
+    },
+    "tabs-list-gap-md": {
+      "$type": "dimension",
+      "$value": "2rem"
+    },
+    "tabs-list-gap-lg": {
+      "$type": "dimension",
+      "$value": "2.25rem"
+    },
+    "tabs-list-radius-xs": {
+      "$type": "dimension",
+      "$value": "var(--radius-sm)",
+      "$description": "List container radius (default variant)"
+    },
+    "tabs-list-radius-sm": {
+      "$type": "dimension",
+      "$value": "0px"
+    },
+    "tabs-list-radius-md": {
+      "$type": "dimension",
+      "$value": "var(--radius-sm)"
+    },
+    "tabs-list-radius-lg": {
+      "$type": "dimension",
+      "$value": "var(--radius-xl)"
+    },
+    "tabs-border-width-xs": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$description": "Trigger underline width (line variant)"
+    },
+    "tabs-border-width-sm": {
+      "$type": "dimension",
+      "$value": "1px"
+    },
+    "tabs-border-width-md": {
+      "$type": "dimension",
+      "$value": "2px"
+    },
+    "tabs-border-width-lg": {
+      "$type": "dimension",
+      "$value": "2px"
+    },
+    "tabs-radius-sm": {
+      "$type": "dimension",
+      "$value": "var(--radius-sm)",
+      "$description": "Trigger radius, small"
+    },
+    "tabs-radius-md": {
+      "$type": "dimension",
+      "$value": "var(--radius-md)",
+      "$description": "Trigger radius, medium"
+    },
+    "tabs-radius-lg": {
+      "$type": "dimension",
+      "$value": "var(--radius-lg)",
+      "$description": "Trigger radius, large"
+    },
+    "tabs-content-ring-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
+    },
+    "tabs-list-default-bg": {
+      "$type": "color",
+      "$value": "var(--muted)"
+    },
+    "tabs-list-line-border": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "tabs-trigger-ring-offset": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "tabs-trigger-ring-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
+    },
+    "tabs-trigger-icon-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "tabs-trigger-fg": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "tabs-trigger-icon-fg-selected": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "tabs-trigger-default-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "tabs-trigger-default-bg-selected": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "tabs-trigger-default-fg-hover": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "tabs-trigger-default-fg-selected": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "tabs-trigger-default-shadow-color-selected": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--black) 5%, transparent)"
+    },
+    "tabs-trigger-button-ring-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
+    },
+    "tabs-trigger-button-fg": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "tabs-trigger-button-fg-hover": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "tabs-trigger-button-bg-selected": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "tabs-trigger-button-fg-selected": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "tabs-trigger-line-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "tabs-trigger-line-border": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "tabs-trigger-line-border-selected": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "tabs-trigger-line-fg-hover": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "tabs-trigger-line-fg-selected": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "tabs-default-py-xs": {
+      "$type": "dimension",
+      "$value": "0.25rem",
+      "$description": "Trigger vertical padding (default variant)"
+    },
+    "tabs-default-py-sm": {
+      "$type": "dimension",
       "$value": "0.375rem"
     },
-    "tabs-radius": {
+    "tabs-default-py-md": {
       "$type": "dimension",
-      "$value": "var(--component-radius-md)"
+      "$value": "0.375rem"
+    },
+    "tabs-default-py-lg": {
+      "$type": "dimension",
+      "$value": "0.625rem"
+    },
+    "tabs-list-default-p-md": {
+      "$type": "dimension",
+      "$value": "0.125rem",
+      "$description": "List padding for default variant at md"
     },
     "textarea-px-sm": {
       "$type": "dimension",
-      "$value": "var(--component-px-sm)"
+      "$value": "calc(var(--spacing) * 2.5)",
+      "$description": "0.625rem — px-2.5"
     },
     "textarea-px-md": {
       "$type": "dimension",
-      "$value": "var(--component-px-md)"
+      "$value": "var(--components-px-sm)",
+      "$description": "0.75rem — px-3"
     },
     "textarea-px-lg": {
       "$type": "dimension",
-      "$value": "var(--component-px-lg)"
+      "$value": "var(--components-px-md)",
+      "$description": "1rem — px-4"
     },
     "textarea-py-sm": {
       "$type": "dimension",
-      "$value": "0.375rem",
-      "$description": "6px — compact"
+      "$value": "calc(var(--spacing) * 2.5)",
+      "$description": "0.625rem — py-2.5"
     },
     "textarea-py-md": {
       "$type": "dimension",
-      "$value": "0.5rem",
-      "$description": "8px — default"
+      "$value": "var(--components-px-sm)",
+      "$description": "0.75rem — py-3"
     },
     "textarea-py-lg": {
       "$type": "dimension",
-      "$value": "0.625rem",
-      "$description": "10px — large"
+      "$value": "var(--components-px-md)",
+      "$description": "1rem — py-4"
     },
     "textarea-text-sm": {
       "$type": "dimension",
-      "$value": "var(--component-text-xs)"
+      "$value": "var(--components-text-sm)",
+      "$description": "text-xs"
     },
     "textarea-text-md": {
       "$type": "dimension",
-      "$value": "var(--component-text-sm)"
+      "$value": "var(--components-text-md)",
+      "$description": "text-sm"
     },
     "textarea-text-lg": {
       "$type": "dimension",
-      "$value": "var(--component-text-md)"
+      "$value": "var(--components-text-md)",
+      "$description": "text-sm"
     },
     "textarea-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-md)"
+      "$value": "var(--components-radius-md)",
+      "$description": "rounded-md"
     },
-    "toast-padding": {
+    "textarea-border-width": {
       "$type": "dimension",
-      "$value": "1rem",
-      "$description": "Inner padding"
+      "$value": "1px",
+      "$description": "Border width"
+    },
+    "textarea-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "textarea-border": {
+      "$type": "color",
+      "$value": "var(--input)"
+    },
+    "textarea-shadow-color": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--black) 5%, transparent)"
+    },
+    "textarea-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "textarea-placeholder-fg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--muted-foreground) 80%, transparent)"
+    },
+    "textarea-border-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
+    },
+    "textarea-ring-focus": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--ring) 30%, transparent)"
+    },
+    "textarea-border-invalid": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 60%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--destructive)"
+        }
+      }
+    },
+    "textarea-ring-invalid": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 10%, transparent)",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--destructive) 20%, transparent)"
+        }
+      }
     },
     "toast-gap": {
       "$type": "dimension",
-      "$value": "0.625rem",
+      "$value": "calc(var(--spacing) * 2.5)",
       "$description": "Gap between icon and text"
     },
     "toast-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-md)"
+      "$value": "var(--components-radius-lg)",
+      "$description": "Corner radius"
     },
     "toast-width-sm": {
       "$type": "dimension",
       "$value": "24rem",
-      "$description": "sm:w-sm"
-    },
-    "toast-text-title": {
-      "$type": "dimension",
-      "$value": "var(--component-text-sm)"
-    },
-    "toast-text-desc": {
-      "$type": "dimension",
-      "$value": "var(--component-text-xs)"
+      "$description": "Toast width from sm breakpoint (sm:w-sm)"
     },
     "toast-close-size": {
       "$type": "dimension",
-      "$value": "0.875rem",
+      "$value": "calc(var(--spacing) * 3.5)",
       "$description": "Close icon size"
     },
-    "toggle-group-gap-sm": {
-      "$type": "dimension",
-      "$value": "0.125rem",
-      "$description": "2px"
+    "toast-type-type-loading-bg": {
+      "$type": "color",
+      "$value": "var(--popover)"
     },
-    "toggle-group-gap-md": {
-      "$type": "dimension",
-      "$value": "0.25rem",
-      "$description": "4px"
+    "toast-type-type-loading-fg": {
+      "$type": "color",
+      "$value": "var(--popover-foreground)"
     },
-    "toggle-group-gap-lg": {
+    "toast-type-type-loading-border": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "toast-type-type-default-bg": {
+      "$type": "color",
+      "$value": "var(--popover)"
+    },
+    "toast-type-type-default-fg": {
+      "$type": "color",
+      "$value": "var(--popover-foreground)"
+    },
+    "toast-type-type-default-border": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "toast-type-type-error-bg": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "toast-type-type-error-fg": {
+      "$type": "color",
+      "$value": "var(--destructive-foreground)"
+    },
+    "toast-type-type-success-bg": {
+      "$type": "color",
+      "$value": "var(--color-success,var(--color-green-500))"
+    },
+    "toast-type-type-success-fg": {
+      "$type": "color",
+      "$value": "var(--color-success-foreground,var(--color-white))"
+    },
+    "toast-type-type-info-bg": {
+      "$type": "color",
+      "$value": "var(--color-info,var(--color-violet-600))"
+    },
+    "toast-type-type-info-fg": {
+      "$type": "color",
+      "$value": "var(--color-info-foreground,var(--color-white))"
+    },
+    "toast-type-type-warning-bg": {
+      "$type": "color",
+      "$value": "var(--color-warning,var(--color-yellow-500))"
+    },
+    "toast-type-type-warning-fg": {
+      "$type": "color",
+      "$value": "var(--color-warning-foreground,var(--color-white))"
+    },
+    "toast-p": {
       "$type": "dimension",
-      "$value": "0.25rem"
+      "$value": "calc(var(--spacing) * 4)",
+      "$description": "Inner padding"
+    },
+    "toast-title-text": {
+      "$type": "dimension",
+      "$value": "var(--components-text-md)",
+      "$description": "Title font size"
+    },
+    "toast-description-text": {
+      "$type": "dimension",
+      "$value": "var(--components-text-sm)",
+      "$description": "Description font size"
+    },
+    "toggle-group-gap": {
+      "$type": "dimension",
+      "$value": "var(--components-gap-xs)",
+      "$description": "0.25rem — gap-1 between items (default variant)"
+    },
+    "toggle-group-radius": {
+      "$type": "dimension",
+      "$value": "var(--components-radius-md)",
+      "$description": "rounded-md — group and outline end items"
     },
     "toggle-height-sm": {
       "$type": "dimension",
-      "$value": "1.75rem",
-      "$description": "28px"
+      "$value": "calc(var(--spacing) * 7)",
+      "$description": "1.75rem — h-7"
     },
     "toggle-height-md": {
       "$type": "dimension",
-      "$value": "2.125rem",
-      "$description": "34px"
+      "$value": "calc(var(--spacing) * 8.5)",
+      "$description": "2.125rem — h-8.5"
     },
     "toggle-height-lg": {
       "$type": "dimension",
-      "$value": "2.5rem",
-      "$description": "40px"
+      "$value": "calc(var(--spacing) * 10)",
+      "$description": "2.5rem — h-10"
     },
     "toggle-min-width-sm": {
       "$type": "dimension",
-      "$value": "1.75rem"
+      "$value": "calc(var(--spacing) * 7)"
     },
     "toggle-min-width-md": {
       "$type": "dimension",
-      "$value": "2.125rem"
+      "$value": "calc(var(--spacing) * 8.5)"
     },
     "toggle-min-width-lg": {
       "$type": "dimension",
-      "$value": "2.5rem"
+      "$value": "calc(var(--spacing) * 10)"
     },
     "toggle-px-sm": {
       "$type": "dimension",
-      "$value": "0.3125rem",
-      "$description": "5px"
+      "$value": "calc(var(--spacing) * 1.25)",
+      "$description": "0.3125rem — px-1.25"
     },
     "toggle-px-md": {
       "$type": "dimension",
-      "$value": "0.5rem",
-      "$description": "8px"
+      "$value": "var(--components-px-xs)",
+      "$description": "0.5rem — px-2"
     },
     "toggle-px-lg": {
       "$type": "dimension",
-      "$value": "0.625rem",
-      "$description": "10px"
+      "$value": "calc(var(--spacing) * 2.5)",
+      "$description": "0.625rem — px-2.5"
     },
     "toggle-gap-sm": {
       "$type": "dimension",
-      "$value": "var(--component-gap-xs)"
+      "$value": "var(--components-gap-xs)"
     },
     "toggle-gap-md": {
       "$type": "dimension",
-      "$value": "var(--component-gap-xs)"
+      "$value": "var(--components-gap-xs)"
     },
     "toggle-gap-lg": {
       "$type": "dimension",
-      "$value": "var(--component-gap-sm)"
+      "$value": "var(--components-gap-sm)"
     },
     "toggle-text-sm": {
       "$type": "dimension",
-      "$value": "var(--component-text-xs)"
+      "$value": "var(--components-text-sm)",
+      "$description": "text-xs"
     },
     "toggle-text-md": {
       "$type": "dimension",
@@ -3798,45 +6655,121 @@
     },
     "toggle-text-lg": {
       "$type": "dimension",
-      "$value": "var(--component-text-sm)"
+      "$value": "var(--components-text-md)",
+      "$description": "text-sm"
     },
     "toggle-icon-size-sm": {
       "$type": "dimension",
-      "$value": "0.875rem",
-      "$description": "14px"
+      "$value": "calc(var(--spacing) * 3.5)",
+      "$description": "0.875rem"
     },
     "toggle-icon-size-md": {
       "$type": "dimension",
-      "$value": "1rem",
-      "$description": "16px"
+      "$value": "calc(var(--spacing) * 4)",
+      "$description": "1rem"
     },
     "toggle-icon-size-lg": {
       "$type": "dimension",
-      "$value": "1rem",
-      "$description": "16px"
+      "$value": "calc(var(--spacing) * 4)",
+      "$description": "1rem"
     },
     "toggle-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-sm)"
+      "$value": "var(--components-radius-md)",
+      "$description": "rounded-md"
+    },
+    "toggle-border-width": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$description": "Border width of the outline variant"
+    },
+    "toggle-ring-offset": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "toggle-bg-hover": {
+      "$type": "color",
+      "$value": "var(--muted)"
+    },
+    "toggle-fg-hover": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "toggle-ring-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
+    },
+    "toggle-bg-selected": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "toggle-fg-selected": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "toggle-default-bg": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "toggle-outline-border": {
+      "$type": "color",
+      "$value": "var(--input)"
+    },
+    "toggle-outline-bg": {
+      "$type": "color",
+      "$value": "transparent"
+    },
+    "toggle-outline-bg-hover": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "toggle-outline-fg-hover": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "toolbar-root-bg": {
+      "$type": "color",
+      "$value": "var(--popover)"
+    },
+    "toolbar-root-ring": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "toolbar-separator-bg": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "toolbar-link-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "toolbar-link-fg-hover": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "toolbar-link-ring-focus": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--ring) 50%, transparent)"
     },
     "tooltip-px": {
       "$type": "dimension",
-      "$value": "var(--component-px-sm)",
-      "$description": "8px"
+      "$value": "calc(var(--spacing) * 3)",
+      "$description": "Horizontal padding"
     },
     "tooltip-py": {
       "$type": "dimension",
-      "$value": "0.25rem",
-      "$description": "4px"
+      "$value": "calc(var(--spacing) * 1.5)",
+      "$description": "Vertical padding"
     },
     "tooltip-text": {
       "$type": "dimension",
-      "$value": "var(--component-text-xs)",
-      "$description": "10px"
+      "$value": "var(--components-text-md)",
+      "$description": "Font size"
     },
     "tooltip-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-sm)"
+      "$value": "var(--components-radius-md)",
+      "$description": "Corner radius"
     },
     "tooltip-max-width": {
       "$type": "dimension",
@@ -3845,21 +6778,43 @@
     },
     "tooltip-bg": {
       "$type": "color",
-      "$value": "var(--popover)",
+      "$value": "oklch(0.141 0.005 285.823)",
       "$extensions": {
         "mode": {
-          "dark": "var(--popover)"
+          "dark": "oklch(0.871 0.006 286.286)"
         }
-      }
+      },
+      "$description": "Default variant background and arrow fill (zinc-950)"
     },
-    "tooltip-text-color": {
+    "tooltip-light-border": {
       "$type": "color",
-      "$value": "var(--popover-foreground)",
+      "$value": "var(--border)"
+    },
+    "tooltip-light-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "tooltip-light-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "tooltip-arrow-background-light-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "tooltip-arrow-stroke-light-border": {
+      "$type": "color",
+      "$value": "var(--border)"
+    },
+    "tooltip-fg": {
+      "$type": "color",
+      "$value": "#fff",
       "$extensions": {
         "mode": {
-          "dark": "var(--popover-foreground)"
+          "dark": "#000"
         }
-      }
+      },
+      "$description": "Default variant text color"
     },
     "tree-indent": {
       "$type": "dimension",
@@ -3868,22 +6823,22 @@
     },
     "tree-gap": {
       "$type": "dimension",
-      "$value": "var(--component-gap-xs)",
+      "$value": "var(--components-gap-xs)",
       "$description": "0.25rem — gap between toggle icon and label (gap-1)"
     },
     "tree-px": {
       "$type": "dimension",
-      "$value": "var(--component-px-xs)",
+      "$value": "var(--components-px-xs)",
       "$description": "0.5rem — label horizontal padding (px-2)"
     },
     "tree-py": {
       "$type": "dimension",
-      "$value": "var(--component-px-2xs)",
+      "$value": "var(--components-px-2xs)",
       "$description": "0.375rem — label vertical padding (py-1.5)"
     },
     "tree-radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-xs)",
+      "$value": "var(--components-radius-xs)",
       "$description": "Label corner radius (rounded-sm)"
     },
     "tree-item-gap": {
@@ -3895,6 +6850,58 @@
       "$type": "dimension",
       "$value": "1.75rem",
       "$description": "Left inset for non-folder labels to align under the folder toggle icon (ps-7)"
+    },
+    "tree-minus-icon-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "tree-plus-icon-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "tree-chevron-down-icon-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "tree-item-label-ring-focus": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--ring) 50%, transparent)"
+    },
+    "tree-item-label-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "tree-item-label-bg-hover": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "tree-item-label-bg-selected": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "tree-item-label-fg-selected": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "tree-item-label-drag-target-true-bg": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "tree-item-label-search-match-true-bg": {
+      "$type": "color",
+      "$value": "var(--blue-50) !important"
+    },
+    "tree-drag-line-bg": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "tree-drag-line-before-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "tree-drag-line-before-border": {
+      "$type": "color",
+      "$value": "var(--primary)"
     }
   }
 }

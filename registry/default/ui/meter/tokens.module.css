@@ -2,9 +2,14 @@
    Source: tokens/components/meter.json
    Run: npm run tokens:build */
 
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 @layer component-tokens {
   .root {
-    --meter-height: 0.5rem;
-    --meter-radius: 9999px;
+    --c-meter-height: var(--meter-height, var(--components-gap-md));
+    --c-meter-radius: var(--meter-radius, var(--components-radius-md));
+    --c-meter-track-bg: var(--meter-track-bg, color-mix(in oklab, var(--primary) 20%, transparent));
+    --c-meter-indicator-bg: var(--meter-indicator-bg, var(--primary));
   }
 }

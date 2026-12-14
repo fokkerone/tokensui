@@ -1,7 +1,7 @@
 "use client";
 
 import { useFileUpload } from "@/registry/default/hooks/use-file-upload";
-import { Button } from "@/registry/default/ui/button/radix";
+import { Button } from "@/registry/default/ui/button/base";
 import { CircleUserRoundIcon } from "lucide-react";
 
 export default function Component() {

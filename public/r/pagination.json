@@ -6,6 +6,9 @@
     "tailwind-merge",
     "lucide-react"
   ],
+  "registryDependencies": [
+    "@toui/tokens"
+  ],
   "files": [
     {
       "path": "registry/default/ui/pagination.tsx",

@@ -1,13 +1,215 @@
 {
   "menu": {
-    "content-min-width": { "$type": "dimension", "$value": "8rem" },
-    "content-padding":   { "$type": "dimension", "$value": "0.5rem" },
-    "item-px":           { "$type": "dimension", "$value": "0.5rem" },
-    "item-py":           { "$type": "dimension", "$value": "0.375rem" },
-    "item-radius":       { "$type": "dimension", "$value": "var(--component-radius-xs)" },
-    "item-text":         { "$type": "dimension", "$value": "var(--component-text-sm)" },
-    "label-text":        { "$type": "dimension", "$value": "var(--component-text-xs)" },
-    "separator-my":      { "$type": "dimension", "$value": "0.375rem" },
-    "icon-size":         { "$type": "dimension", "$value": "1rem" }
+    "$parts": [
+      "item",
+      "separator",
+      {
+        "popup": "content"
+      },
+      {
+        "group-label": "label"
+      },
+      "shortcut"
+    ],
+    "content-min-width": {
+      "$type": "dimension",
+      "$value": "8rem",
+      "$description": "Minimum popup width"
+    },
+    "content-bg": {
+      "$type": "color",
+      "$value": "var(--popover)",
+      "$description": "Popup background"
+    },
+    "content-fg": {
+      "$type": "color",
+      "$value": "var(--popover-foreground)",
+      "$description": "Popup text colour"
+    },
+    "content-border": {
+      "$type": "color",
+      "$value": "var(--border)",
+      "$description": "Popup border colour"
+    },
+    "content-radius": {
+      "$type": "dimension",
+      "$value": "var(--radius-md)",
+      "$description": "Popup corner radius"
+    },
+    "content-shadow": {
+      "$type": "shadow",
+      "$value": "0 4px 6px -1px color-mix(in oklab, var(--color-black) 5%, transparent), 0 2px 4px -2px color-mix(in oklab, var(--color-black) 5%, transparent)",
+      "$description": "Popup shadow"
+    },
+    "content-gap": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 0.5)",
+      "$description": "Space between items"
+    },
+    "item-px": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 2)",
+      "$description": "Item horizontal padding"
+    },
+    "item-py": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 1.5)",
+      "$description": "Item vertical padding"
+    },
+    "item-radius": {
+      "$type": "dimension",
+      "$value": "var(--components-radius-md)",
+      "$description": "Item corner radius"
+    },
+    "item-text": {
+      "$type": "dimension",
+      "$value": "var(--components-text-md)",
+      "$description": "Item font size"
+    },
+    "item-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)",
+      "$description": "Item text colour"
+    },
+    "item-gap": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 2)",
+      "$description": "Gap between icon, label and shortcut"
+    },
+    "item-leading": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 5)",
+      "$description": "Item line height"
+    },
+    "item-inset-ps": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 7)",
+      "$description": "Start padding of inset, checkbox and radio items"
+    },
+    "item-bg-hover": {
+      "$type": "color",
+      "$value": "var(--accent)",
+      "$description": "Highlighted item background (pointer or keyboard)"
+    },
+    "item-fg-hover": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)",
+      "$description": "Highlighted item text colour"
+    },
+    "item-bg-focus": {
+      "$type": "color",
+      "$value": "var(--accent)",
+      "$description": "Focused item background"
+    },
+    "item-fg-focus": {
+      "$type": "color",
+      "$value": "var(--foreground)",
+      "$description": "Focused item text colour"
+    },
+    "item-bg-open": {
+      "$type": "color",
+      "$value": "var(--accent)",
+      "$description": "Submenu trigger background while its submenu is open"
+    },
+    "item-fg-open": {
+      "$type": "color",
+      "$value": "var(--foreground)",
+      "$description": "Submenu trigger text colour while its submenu is open"
+    },
+    "item-opacity-disabled": {
+      "$type": "number",
+      "$value": 0.5,
+      "$description": "Opacity of a disabled item"
+    },
+    "item-icon-opacity": {
+      "$type": "number",
+      "$value": 0.6,
+      "$description": "Opacity of uncoloured item icons"
+    },
+    "item-destructive-fg": {
+      "$type": "color",
+      "$value": "var(--destructive)",
+      "$description": "Destructive item text colour"
+    },
+    "item-destructive-bg-hover": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 5%, transparent)",
+      "$description": "Destructive item background on hover, focus and active"
+    },
+    "item-indicator-fg": {
+      "$type": "color",
+      "$value": "var(--primary)",
+      "$description": "Check and radio indicator colour"
+    },
+    "item-indicator-muted-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)",
+      "$description": "Colour of the checkbox indicator slot"
+    },
+    "item-chevron-size": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 3.5)",
+      "$description": "Submenu chevron size"
+    },
+    "item-icon-size": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 4)",
+      "$description": "Icon size inside items"
+    },
+    "label-text": {
+      "$type": "dimension",
+      "$value": "var(--components-text-sm)",
+      "$description": "Group label font size"
+    },
+    "label-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)",
+      "$description": "Group label text colour"
+    },
+    "label-weight": {
+      "$type": "number",
+      "$value": "var(--font-weight-medium)",
+      "$description": "Group label font weight"
+    },
+    "label-leading": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 4)",
+      "$description": "Group label line height"
+    },
+    "separator-my": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 1.5)",
+      "$description": "Separator vertical margin"
+    },
+    "separator-bg": {
+      "$type": "color",
+      "$value": "var(--muted)",
+      "$description": "Separator colour"
+    },
+    "shortcut-text": {
+      "$type": "dimension",
+      "$value": "var(--text-xs)",
+      "$description": "Shortcut font size"
+    },
+    "shortcut-leading": {
+      "$type": "number",
+      "$value": "var(--text-xs--line-height)",
+      "$description": "Shortcut line height"
+    },
+    "shortcut-tracking": {
+      "$type": "dimension",
+      "$value": "var(--tracking-widest)",
+      "$description": "Shortcut letter spacing"
+    },
+    "shortcut-opacity": {
+      "$type": "number",
+      "$value": 0.6,
+      "$description": "Shortcut opacity"
+    },
+    "content-p": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 2)",
+      "$description": "Popup inner padding"
+    }
   }
 }

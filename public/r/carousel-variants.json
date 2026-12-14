@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "carousel-variants",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@toui/tokens"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/carousel/variants.ts",
+      "content": "import { cva } from 'class-variance-authority'\nimport styles from './tokens.module.css'\nimport local from './carousel.module.css'\n\nconst carouselContentVariants = cva(`flex ${styles.root}`, {\n  variants: {\n    orientation: {\n      horizontal: local.contentOrientationHorizontal,\n      vertical:   `flex-col ${local.contentOrientationVertical}`,\n    },\n  },\n  defaultVariants: {\n    orientation: 'horizontal',\n  },\n})\n\nconst carouselItemVariants = cva(`min-w-0 shrink-0 grow-0 basis-full ${styles.root}`, {\n  variants: {\n    orientation: {\n      horizontal: local.itemOrientationHorizontal,\n      vertical:   local.itemOrientationVertical,\n    },\n  },\n  defaultVariants: {\n    orientation: 'horizontal',\n  },\n})\n\nconst carouselPreviousVariants = cva(\n  `absolute touch-manipulation ${styles.root} ${local.previous}`,\n  {\n    variants: {\n      orientation: {\n        horizontal: `top-1/2 -translate-y-1/2 ${local.previousOrientationHorizontal}`,\n        vertical:   `left-1/2 -translate-x-1/2 rotate-90 ${local.previousOrientationVertical}`,\n      },\n    },\n    defaultVariants: {\n      orientation: 'horizontal',\n    },\n  },\n)\n\nconst carouselNextVariants = cva(\n  `absolute touch-manipulation ${styles.root} ${local.next}`,\n  {\n    variants: {\n      orientation: {\n        horizontal: `top-1/2 -translate-y-1/2 ${local.nextOrientationHorizontal}`,\n        vertical:   `left-1/2 -translate-x-1/2 rotate-90 ${local.nextOrientationVertical}`,\n      },\n    },\n    defaultVariants: {\n      orientation: 'horizontal',\n    },\n  },\n)\n\nexport {\n  carouselContentVariants,\n  carouselItemVariants,\n  carouselPreviousVariants,\n  carouselNextVariants,\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/carousel/variants.ts"
+    },
+    {
+      "path": "registry/default/ui/carousel/tokens.module.css",
+      "content": "/* carousel tokens — AUTO-GENERATED, do not edit\n   Source: tokens/components/carousel.json\n   Run: npm run tokens:build */\n\n/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */\n@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;\n\n@layer component-tokens {\n  .root {\n    --c-carousel-gap: var(--carousel-gap, var(--components-gap-xl));\n    --c-carousel-nav-offset: var(--carousel-nav-offset, 3rem);\n    --c-carousel-nav-radius: var(--carousel-nav-radius, var(--components-radius-full));\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/carousel/tokens.module.css"
+    },
+    {
+      "path": "registry/default/ui/carousel/carousel.module.css",
+      "content": "/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */\n@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;\n\n/* carousel: styles driven by --c-carousel-* tokens. Plain Tailwind classes stay in the components. */\n\n/* tokens-to-module: start (generated, rerun the script instead of editing) */\n@layer components {\n  .contentOrientationHorizontal {\n    margin-left: calc(var(--c-carousel-gap) * -1);\n  }\n\n  .contentOrientationVertical {\n    margin-top: calc(var(--c-carousel-gap) * -1);\n  }\n\n  .itemOrientationHorizontal {\n    padding-left: var(--c-carousel-gap);\n  }\n\n  .itemOrientationVertical {\n    padding-top: var(--c-carousel-gap);\n  }\n\n  .previous {\n    border-radius: var(--c-carousel-nav-radius);\n  }\n\n  .previousOrientationHorizontal {\n    left: calc(var(--c-carousel-nav-offset) * -1);\n  }\n\n  .previousOrientationVertical {\n    top: calc(var(--c-carousel-nav-offset) * -1);\n  }\n\n  .next {\n    border-radius: var(--c-carousel-nav-radius);\n  }\n\n  .nextOrientationHorizontal {\n    right: calc(var(--c-carousel-nav-offset) * -1);\n  }\n\n  .nextOrientationVertical {\n    bottom: calc(var(--c-carousel-nav-offset) * -1);\n  }\n}\n/* tokens-to-module: end */\n",
+      "type": "registry:ui",
+      "target": "components/ui/carousel/carousel.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

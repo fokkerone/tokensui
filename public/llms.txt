@@ -131,3 +131,7 @@ This is the documentation for the `@toui/components` package. It contains a coll
 - [Hover Background](https://toui.dev/docs/hover-background.md): Interactive backgrounds that respond to mouse movement, hover states, and cursor position with dynamic effects.
 - [Clock Widget](https://toui.dev/docs/clock-widget.md): Interactive backgrounds that respond to mouse movement, hover states, and cursor position with dynamic effects.
 
+
+## LLM Wiki
+- [Component wiki index](https://toui.dev/wiki/llms.txt): One page per component with API, design tokens, docs, examples, full source code and change history
+- [Full component wiki](https://toui.dev/wiki/llms-full.txt): All wiki pages in a single file

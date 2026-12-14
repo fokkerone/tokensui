@@ -2,9 +2,12 @@
    Source: tokens/components/collapsible.json
    Run: npm run tokens:build */
 
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 @layer component-tokens {
   .root {
-    --collapsible-radius: var(--component-radius-md);
-    --collapsible-gap: var(--component-gap-md);
+    --c-collapsible-radius: var(--collapsible-radius, 0px);
+    --c-collapsible-gap: var(--collapsible-gap, 0px);
   }
 }

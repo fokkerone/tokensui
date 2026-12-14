@@ -1,11 +1,12 @@
 import { cva } from 'class-variance-authority'
 import styles from './tokens.module.css'
+import local from './carousel.module.css'
 
 const carouselContentVariants = cva(`flex ${styles.root}`, {
   variants: {
     orientation: {
-      horizontal: '-ml-(--carousel-gap)',
-      vertical:   '-mt-(--carousel-gap) flex-col',
+      horizontal: local.contentOrientationHorizontal,
+      vertical:   `flex-col ${local.contentOrientationVertical}`,
     },
   },
   defaultVariants: {
@@ -16,8 +17,8 @@ const carouselContentVariants = cva(`flex ${styles.root}`, {
 const carouselItemVariants = cva(`min-w-0 shrink-0 grow-0 basis-full ${styles.root}`, {
   variants: {
     orientation: {
-      horizontal: 'pl-(--carousel-gap)',
-      vertical:   'pt-(--carousel-gap)',
+      horizontal: local.itemOrientationHorizontal,
+      vertical:   local.itemOrientationVertical,
     },
   },
   defaultVariants: {
@@ -26,12 +27,12 @@ const carouselItemVariants = cva(`min-w-0 shrink-0 grow-0 basis-full ${styles.ro
 })
 
 const carouselPreviousVariants = cva(
-  `rounded-(--carousel-nav-radius) absolute touch-manipulation ${styles.root}`,
+  `absolute touch-manipulation ${styles.root} ${local.previous}`,
   {
     variants: {
       orientation: {
-        horizontal: 'top-1/2 -left-(--carousel-nav-offset) -translate-y-1/2',
-        vertical:   '-top-(--carousel-nav-offset) left-1/2 -translate-x-1/2 rotate-90',
+        horizontal: `top-1/2 -translate-y-1/2 ${local.previousOrientationHorizontal}`,
+        vertical:   `left-1/2 -translate-x-1/2 rotate-90 ${local.previousOrientationVertical}`,
       },
     },
     defaultVariants: {
@@ -41,12 +42,12 @@ const carouselPreviousVariants = cva(
 )
 
 const carouselNextVariants = cva(
-  `rounded-(--carousel-nav-radius) absolute touch-manipulation ${styles.root}`,
+  `absolute touch-manipulation ${styles.root} ${local.next}`,
   {
     variants: {
       orientation: {
-        horizontal: 'top-1/2 -right-(--carousel-nav-offset) -translate-y-1/2',
-        vertical:   '-bottom-(--carousel-nav-offset) left-1/2 -translate-x-1/2 rotate-90',
+        horizontal: `top-1/2 -translate-y-1/2 ${local.nextOrientationHorizontal}`,
+        vertical:   `left-1/2 -translate-x-1/2 rotate-90 ${local.nextOrientationVertical}`,
       },
     },
     defaultVariants: {

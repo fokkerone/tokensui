@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
+import { type AsChildProp } from "@/registry/default/lib/as-child";
 import { useRender } from "@base-ui/react/use-render";
 import { type VariantProps } from "class-variance-authority";
 
@@ -35,8 +36,8 @@ import {
 } from "./variants";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Button } from "@/registry/default/ui/button/base";
+import { Input } from "@/registry/default/ui/input/base";
 import { Separator } from "@/registry/default/ui/separator/base";
 import {
   Sheet,
@@ -44,20 +45,22 @@ import {
   SheetDescription,
   SheetHeader,
   SheetTitle,
-} from "@/components/ui/sheet";
-import { Skeleton } from "@/components/ui/skeleton";
+} from "@/registry/default/ui/sheet/base";
+import { Skeleton } from "@/registry/default/ui/skeleton/base";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip";
+} from "@/registry/default/ui/tooltip/base";
 import { PanelLeftIcon } from "lucide-react";
+import tokenStyles from "./tokens.module.css";
+import local from "./sidebar.module.css";
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state";
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
-const SIDEBAR_WIDTH = "16rem";
-const SIDEBAR_WIDTH_MOBILE = "18rem";
-const SIDEBAR_WIDTH_ICON = "3rem";
+const SIDEBAR_WIDTH = "var(--c-sidebar-default-width)";
+const SIDEBAR_WIDTH_MOBILE = "var(--c-sidebar-mobile-width)";
+const SIDEBAR_WIDTH_ICON = "var(--c-sidebar-collapsed-width)";
 const SIDEBAR_KEYBOARD_SHORTCUT = "b";
 
 type SidebarContextProps = {
@@ -229,7 +232,7 @@ function Sidebar({
 
   return (
     <div
-      className="group peer text-sidebar-foreground hidden md:block"
+      className={`group peer hidden md:block ${tokenStyles.root} ${local.sidebar}`}
       data-state={state}
       data-collapsible={state === "collapsed" ? collapsible : ""}
       data-variant={variant}
@@ -393,9 +396,14 @@ function SidebarGroup({ className, ...props }: React.ComponentProps<"div">) {
 
 function SidebarGroupLabel({
   className,
-  render,
+  render: renderProp,
+  asChild,
   ...props
-}: useRender.ComponentProps<"div"> & React.ComponentProps<"div">) {
+}: AsChildProp & useRender.ComponentProps<"div"> & React.ComponentProps<"div">) {
+  const asChildEl =
+    asChild && React.isValidElement(props.children) ? props.children : undefined;
+  if (asChildEl) delete props.children;
+  const render = asChildEl ?? renderProp;
   return useRender({
     defaultTagName: "div",
     props: mergeProps<"div">(
@@ -414,9 +422,14 @@ function SidebarGroupLabel({
 
 function SidebarGroupAction({
   className,
-  render,
+  render: renderProp,
+  asChild,
   ...props
-}: useRender.ComponentProps<"button"> & React.ComponentProps<"button">) {
+}: AsChildProp & useRender.ComponentProps<"button"> & React.ComponentProps<"button">) {
+  const asChildEl =
+    asChild && React.isValidElement(props.children) ? props.children : undefined;
+  if (asChildEl) delete props.children;
+  const render = asChildEl ?? renderProp;
   return useRender({
     defaultTagName: "button",
     props: mergeProps<"button">(
@@ -470,18 +483,23 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
 }
 
 function SidebarMenuButton({
-  render,
+  render: renderProp,
+  asChild,
   isActive = false,
   variant = "default",
-  size = "default",
+  size = "md",
   tooltip,
   className,
   ...props
-}: useRender.ComponentProps<"button"> &
+}: AsChildProp & useRender.ComponentProps<"button"> &
   React.ComponentProps<"button"> & {
     isActive?: boolean;
     tooltip?: string | React.ComponentProps<typeof TooltipContent>;
   } & VariantProps<typeof sidebarMenuButtonVariants>) {
+  const asChildEl =
+    asChild && React.isValidElement(props.children) ? props.children : undefined;
+  if (asChildEl) delete props.children;
+  const render = asChildEl ?? renderProp;
   const { isMobile, state } = useSidebar();
   const comp = useRender({
     defaultTagName: "button",
@@ -496,6 +514,7 @@ function SidebarMenuButton({
       slot: "sidebar-menu-button",
       sidebar: "menu-button",
       size,
+      variant,
       active: isActive,
     },
   });
@@ -525,13 +544,18 @@ function SidebarMenuButton({
 
 function SidebarMenuAction({
   className,
-  render,
+  render: renderProp,
+  asChild,
   showOnHover = false,
   ...props
-}: useRender.ComponentProps<"button"> &
+}: AsChildProp & useRender.ComponentProps<"button"> &
   React.ComponentProps<"button"> & {
     showOnHover?: boolean;
   }) {
+  const asChildEl =
+    asChild && React.isValidElement(props.children) ? props.children : undefined;
+  if (asChildEl) delete props.children;
+  const render = asChildEl ?? renderProp;
   return useRender({
     defaultTagName: "button",
     props: mergeProps<"button">(
@@ -583,7 +607,7 @@ function SidebarMenuSkeleton({
     >
       {showIcon && (
         <Skeleton
-          className="size-4 rounded-md"
+          className={local.skeleton}
           data-sidebar="menu-skeleton-icon"
         />
       )}
@@ -626,16 +650,21 @@ function SidebarMenuSubItem({
 }
 
 function SidebarMenuSubButton({
-  render,
+  render: renderProp,
+  asChild,
   size = "md",
   isActive = false,
   className,
   ...props
-}: useRender.ComponentProps<"a"> &
+}: AsChildProp & useRender.ComponentProps<"a"> &
   React.ComponentProps<"a"> & {
     size?: "sm" | "md";
     isActive?: boolean;
   }) {
+  const asChildEl =
+    asChild && React.isValidElement(props.children) ? props.children : undefined;
+  if (asChildEl) delete props.children;
+  const render = asChildEl ?? renderProp;
   return useRender({
     defaultTagName: "a",
     props: mergeProps<"a">(

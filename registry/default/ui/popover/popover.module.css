@@ -1,0 +1,34 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* popover: styles driven by --c-popover-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .arrowPath {
+    fill: var(--c-popover-arrow-bg);
+  }
+
+  .arrowPath2 {
+    fill: var(--c-popover-arrow-border);
+  }
+
+  .contentBase {
+    max-width: var(--c-popover-max-width);
+    border-radius: var(--c-popover-radius);
+    background-color: var(--c-popover-content-base-bg);
+    padding-inline: var(--c-popover-px);
+    padding-block: var(--c-popover-py);
+    color: var(--c-popover-content-base-fg);
+    --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color, #0000001a), 0 2px 4px -2px var(--tw-shadow-color, #0000001a);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-shadow-color: var(--c-popover-content-base-shadow-color);
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .contentBase {
+      --tw-shadow-color: color-mix(in oklab, var(--c-popover-content-base-shadow-color) var(--tw-shadow-alpha), transparent);
+    }
+  }
+}
+/* tokens-to-module: end */

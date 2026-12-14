@@ -1,6 +1,6 @@
 import { HTMLAttributes, ReactNode } from "react";
 import { cn } from "@/registry/default/lib/utils";
-import { Button } from "@/registry/default/ui/button/radix";
+import { Button } from "@/registry/default/ui/button/base";
 import { useDataGrid } from "@/registry/default/ui/data-grid";
 import {
   DropdownMenu,

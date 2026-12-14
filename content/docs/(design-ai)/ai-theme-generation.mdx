@@ -120,7 +120,7 @@ Keep defaults — Inter Variable already loaded.
 
 ## 6. Component overrides
 button:
-  radius: var(--component-radius-md)   ← rounder default
+  radius: var(--components-radius-md)   ← rounder default
 badge:
   radius: var(--radius-full)           ← pill badges feel botanical
 card:
@@ -153,7 +153,7 @@ any registry/** files, styles/globals.css
 - [ ] All OKLCH C values between 0.0 and 0.40
 - [ ] Dark values in $extensions.mode.dark only
 - [ ] No hard-coded px in Tier 2/3 — use calc(var(--spacing) * N)
-- [ ] button.radius = var(--component-radius-md)
+- [ ] button.radius = var(--components-radius-md)
 - [ ] badge.radius = var(--radius-full)
 - [ ] verdant theme CSS uses [data-theme='verdant'] selector
 - [ ] lib/themes.ts entry has correct OKLCH swatch values
@@ -282,7 +282,7 @@ The AI should return these files. Below is the exact expected output for the Ver
   "button": {
     "radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-md)",
+      "$value": "var(--components-radius-md)",
       "$description": "Verdant: rounder button"
     }
   }
@@ -321,8 +321,8 @@ The AI should return these files. Below is the exact expected output for the Ver
 
   --radius: 0.875rem;
 
-  --component-px-md: calc(var(--spacing) * 5);
-  --component-px-lg: calc(var(--spacing) * 7);
+  --components-px-md: calc(var(--spacing) * 5);
+  --components-px-lg: calc(var(--spacing) * 7);
 }
 
 [data-theme='verdant'].dark {
@@ -416,7 +416,7 @@ Run these checks to confirm the output is correct:
 node -e "
 const fs = require('fs');
 const css = fs.readFileSync('./tokens/output/tokens.css', 'utf-8');
-['--primary','--background','--radius','--component-px-md'].forEach(v => {
+['--primary','--background','--radius','--components-px-md'].forEach(v => {
   console.log(v, css.includes(v) ? '✓' : '✗ MISSING');
 });
 "
@@ -443,7 +443,7 @@ console.log('[data-theme verdant].dark exists:', css.includes('[data-theme=\\'ve
 | Symptom | Cause | Fix |
 |---|---|---|
 | Dark mode has no color changes | AI forgot `$extensions.mode.dark` | Add dark values to each token in `colors.json` |
-| Buttons ignore theme radius | AI used hard-coded `0.5rem` instead of `var(--radius-sm)` | Change to `var(--component-radius-sm)` |
+| Buttons ignore theme radius | AI used hard-coded `0.5rem` instead of `var(--radius-sm)` | Change to `var(--components-radius-sm)` |
 | Theme CSS not applied | Import missing from `globals.css` | Add `@import` line |
 | Padding too tight after build | AI put px overrides in theme CSS but not in `scale.json` | Merge into `scale.json` so the build propagates them |
 | OKLCH chroma > 0.4 | AI hallucinated vivid values | Clamp to 0.35 max for primary colors |

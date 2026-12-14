@@ -1,0 +1,97 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* card: styles driven by --c-card-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .card {
+    border-radius: var(--c-card-radius);
+    color: var(--c-card-fg);
+  }
+
+  .cardDefault {
+    border-color: var(--c-card-border);
+    background-color: var(--c-card-bg);
+    --tw-shadow: var(--c-card-shadow);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+
+  .cardAccent {
+    background-color: var(--c-card-accent-bg);
+    padding: var(--c-card-accent-p);
+    --tw-shadow: var(--c-card-shadow);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+
+  .header {
+    min-height: var(--c-card-header-min-height);
+    gap: var(--c-card-header-gap);
+    padding-inline: var(--c-card-header-px);
+  }
+
+  .headerDefault {
+    border-color: var(--c-card-header-border);
+  }
+
+  :where(.heading > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--c-card-heading-gap) * var(--tw-space-y-reverse));
+    margin-block-end: calc(var(--c-card-heading-gap) * calc(1 - var(--tw-space-y-reverse)));
+  }
+
+  .toolbar {
+    gap: var(--c-card-toolbar-gap);
+  }
+
+  .content {
+    padding: var(--c-card-content-p);
+  }
+
+  .contentAccent {
+    border-top-left-radius: var(--c-card-radius);
+    border-top-right-radius: var(--c-card-radius);
+    background-color: var(--c-card-bg);
+  }
+
+  .contentAccent:last-child {
+    border-bottom-right-radius: var(--c-card-radius);
+    border-bottom-left-radius: var(--c-card-radius);
+  }
+
+  .tableAccent {
+    border-radius: var(--c-card-radius);
+    background-color: var(--c-card-bg);
+  }
+
+  .footer {
+    min-height: var(--c-card-footer-min-height);
+    padding-inline: var(--c-card-footer-px);
+  }
+
+  .footerDefault {
+    border-color: var(--c-card-footer-border);
+  }
+
+  .footerAccent {
+    margin-top: var(--c-card-accent-gap);
+    border-bottom-right-radius: var(--c-card-radius);
+    border-bottom-left-radius: var(--c-card-radius);
+    background-color: var(--c-card-bg);
+  }
+
+  .title {
+    font-size: var(--c-card-title-size);
+    line-height: var(--c-card-title-leading);
+    font-weight: var(--c-card-title-weight);
+    letter-spacing: var(--c-card-title-tracking);
+    color: var(--c-card-title-fg);
+  }
+
+  .description {
+    font-size: var(--c-card-description-size);
+    line-height: var(--c-card-description-leading);
+    color: var(--c-card-description-fg);
+  }
+}
+/* tokens-to-module: end */

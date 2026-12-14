@@ -12,8 +12,9 @@ import {
   AlertDescription,
   AlertIcon,
   AlertTitle,
-} from "@/registry/default/ui/alert/radix";
-import { Button } from "@/registry/default/ui/button/radix";
+} from "@/registry/default/ui/alert/base";
+import { Button } from "@/registry/default/ui/button/base";
+import { Float } from "@/registry/default/ui/float/base";
 import { FileIcon, PlusIcon, TriangleAlert, XIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -113,14 +114,17 @@ export default function FileUploadCompact({
                   )}
 
                   {/* Remove Button */}
-                  <Button
-                    onClick={() => removeFile(fileItem.id)}
-                    variant="destructive"
-                    size="icon"
-                    className="size-5 border-2 border-background absolute -right-2 -top-2 rounded-full opacity-0 transition-opacity group-hover:opacity-100"
-                  >
-                    <XIcon className="size-3" />
-                  </Button>
+                  <Float asChild>
+                    <Button
+                      onClick={() => removeFile(fileItem.id)}
+                      variant="destructive"
+                      size="icon"
+                      aria-label="Remove file"
+                      className="size-5 border-2 border-background rounded-full opacity-0 transition-opacity group-hover:opacity-100"
+                    >
+                      <XIcon className="size-3" />
+                    </Button>
+                  </Float>
                 </div>
               </div>
             ))

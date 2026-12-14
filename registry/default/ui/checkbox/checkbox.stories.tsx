@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Checkbox as BaseCheckbox } from "./base";
-import { Checkbox as RadixCheckbox } from "./radix";
+import { Checkbox as RadixCheckbox } from "./base";
 
 const meta = {
   title: "UI/Checkbox",

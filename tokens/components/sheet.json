@@ -1,14 +1,47 @@
 {
   "sheet": {
-    "width": {
-      "sm":  { "$type": "dimension", "$value": "20rem",  "$description": "320px — narrow sheet" },
-      "md":  { "$type": "dimension", "$value": "24rem",  "$description": "384px — default sheet" },
-      "lg":  { "$type": "dimension", "$value": "32rem",  "$description": "512px — wide sheet" },
-      "xl":  { "$type": "dimension", "$value": "40rem",  "$description": "640px — extra wide" },
-      "full":{ "$type": "dimension", "$value": "100vw",  "$description": "Full-width sheet" }
+    "max-width": {
+      "$type": "dimension",
+      "$value": "24rem",
+      "$description": "384px — max width of left/right sheets from sm breakpoint"
     },
-    "px": { "$type": "dimension", "$value": "var(--components-px-xl)" },
-    "py": { "$type": "dimension", "$value": "var(--components-px-xl)" },
-    "gap": { "$type": "dimension", "$value": "var(--components-gap-lg)" }
+    "px": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 4)",
+      "$description": "Header/body/footer padding (Base UI)"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 4)",
+      "$description": "Gap between sections"
+    },
+    "backdrop-base-bg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--black) 50%, transparent)"
+    },
+    "content-base-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "close-base-ring-offset": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "close-base-ring-focus": {
+      "$type": "color",
+      "$value": "var(--ring)"
+    },
+    "close-base-bg-open": {
+      "$type": "color",
+      "$value": "var(--secondary)"
+    },
+    "title-base-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "description-base-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    }
   }
 }

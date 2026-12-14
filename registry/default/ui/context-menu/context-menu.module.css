@@ -1,0 +1,89 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* context-menu: styles driven by --c-context-menu-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .checkIcon {
+    color: var(--c-context-menu-check-icon-fg);
+  }
+
+  .circleIcon {
+    fill: var(--c-context-menu-circle-icon-fg);
+  }
+
+  .item:focus {
+    background-color: var(--c-context-menu-item-bg-focus);
+    color: var(--c-context-menu-item-fg-focus);
+  }
+
+  .item[data-variant="destructive"] {
+    color: var(--c-context-menu-item-destructive-fg);
+  }
+
+  .item[data-variant="destructive"]:focus {
+    background-color: var(--c-context-menu-item-destructive-bg-focus);
+    color: var(--c-context-menu-item-destructive-fg-focus);
+  }
+
+  .item:is(:global(.dark) *)[data-variant="destructive"]:focus {
+    background-color: var(--c-context-menu-item-destructive-bg-focus);
+  }
+
+  .item svg:not([class*="text-"]) {
+    color: var(--c-context-menu-item-icon-fg);
+  }
+
+  :is(.item[data-variant="destructive"] > *):is(svg) {
+    color: var(--c-context-menu-item-icon-destructive-fg) !important;
+  }
+
+  .content {
+    background-color: var(--c-context-menu-content-bg);
+    color: var(--c-context-menu-content-fg);
+  }
+
+  .popup {
+    background-color: var(--c-context-menu-popup-bg);
+    color: var(--c-context-menu-popup-fg);
+  }
+
+  .subMenuTrigger:focus {
+    background-color: var(--c-context-menu-sub-menu-trigger-bg-focus);
+    color: var(--c-context-menu-sub-menu-trigger-fg-focus);
+  }
+
+  .subMenuTrigger[data-popup-open] {
+    background-color: var(--c-context-menu-sub-menu-trigger-bg-open);
+    color: var(--c-context-menu-sub-menu-trigger-fg-open);
+  }
+
+  .checkboxItem:focus {
+    background-color: var(--c-context-menu-checkbox-item-bg-focus);
+    color: var(--c-context-menu-checkbox-item-fg-focus);
+  }
+
+  .subMenu {
+    background-color: var(--c-context-menu-sub-menu-bg);
+    color: var(--c-context-menu-sub-menu-fg);
+  }
+
+  .label {
+    color: var(--c-context-menu-label-fg);
+  }
+
+  .radio:focus {
+    background-color: var(--c-context-menu-radio-bg-focus);
+    color: var(--c-context-menu-radio-fg-focus);
+  }
+
+  .separtor {
+    background-color: var(--c-context-menu-separtor-bg);
+  }
+
+  .shortcut {
+    color: var(--c-context-menu-shortcut-fg);
+  }
+}
+/* tokens-to-module: end */

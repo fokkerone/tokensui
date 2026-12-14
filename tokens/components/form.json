@@ -1,0 +1,28 @@
+{
+  "form": {
+    "field-label-fg-invalid": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "field-description-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "field-message-fg": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "label-fg-invalid": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    },
+    "description-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "message-fg": {
+      "$type": "color",
+      "$value": "var(--destructive)"
+    }
+  }
+}

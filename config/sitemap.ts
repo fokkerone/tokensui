@@ -33,6 +33,12 @@ export const sitemapConfig: SitemapConfig = {
       description:
         "Comprehensive documentation covering installation, theming, and advanced usage patterns.",
     },
+    {
+      title: "LLM Wiki",
+      href: "/wiki",
+      description:
+        "Every component with API, design tokens, docs, examples, source code and change history, also as Markdown for LLMs.",
+    },
 
     // {
     //   title: 'Examples',
@@ -561,6 +567,14 @@ export const sitemapConfig: SitemapConfig = {
           tags: [],
           description:
             "Filters component with multiple filter types, operators, and visual indicators for data filtering.",
+        },
+        {
+          title: "Float",
+          href: "/docs/float",
+          new: true,
+          tags: [],
+          description:
+            "Pins a count badge, status dot or remove button to a corner or edge of its parent, centred so half of it hangs outside.",
         },
         {
           title: "Form",

@@ -1,0 +1,45 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* alert-dialog: styles driven by --c-alert-dialog-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .overlay {
+    background-color: var(--c-alert-dialog-overlay-bg);
+  }
+
+  .media {
+    background-color: var(--c-alert-dialog-media-bg);
+  }
+
+  .description {
+    color: var(--c-alert-dialog-description-fg);
+  }
+
+  @media (hover: hover) {
+    :is(.description > *):is(a):hover {
+      color: var(--c-alert-dialog-description-link-fg-hover);
+    }
+  }
+
+  .content {
+    gap: var(--c-alert-dialog-gap);
+    border-radius: var(--c-alert-dialog-radius);
+    background-color: var(--c-alert-dialog-content-bg);
+    padding: var(--c-alert-dialog-py);
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-color: var(--c-alert-dialog-content-ring);
+  }
+
+  .footer {
+    margin-inline: calc(var(--c-alert-dialog-px) * -1);
+    margin-bottom: calc(var(--c-alert-dialog-py) * -1);
+    border-bottom-right-radius: var(--c-alert-dialog-radius);
+    border-bottom-left-radius: var(--c-alert-dialog-radius);
+    background-color: var(--c-alert-dialog-footer-bg);
+    padding: var(--c-alert-dialog-py);
+  }
+}
+/* tokens-to-module: end */

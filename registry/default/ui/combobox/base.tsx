@@ -24,6 +24,8 @@ import {
   comboboxChipVariants,
   comboboxChipsInputVariants,
 } from "./variants";
+import tokenStyles from "./tokens.module.css";
+import local from "./combobox.module.css";
 
 const Combobox = ComboboxPrimitive.Root;
 
@@ -43,7 +45,7 @@ function ComboboxTrigger({
       {...props}
     >
       {children}
-      <ChevronDownIcon className="text-muted-foreground size-4 pointer-events-none" />
+      <ChevronDownIcon className={`size-4 pointer-events-none ${tokenStyles.root} ${local.chevronDownIcon}`} />
     </ComboboxPrimitive.Trigger>
   );
 }
@@ -87,7 +89,7 @@ function ComboboxInput({
             variant="ghost"
             render={<ComboboxTrigger />}
             data-slot="input-group-button"
-            className="group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent"
+            className={`group-has-data-[slot=combobox-clear]/input-group:hidden ${tokenStyles.root} ${local.inputGroupButton}`}
             disabled={disabled}
           />
         )}

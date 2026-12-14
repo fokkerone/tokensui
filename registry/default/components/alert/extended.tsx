@@ -4,7 +4,7 @@ import {
   AlertDescription,
   AlertIcon,
   AlertTitle,
-} from "@/registry/default/ui/alert/radix";
+} from "@/registry/default/ui/alert/base";
 import { RiAlertFill } from "@remixicon/react";
 
 export default function AlertDemo() {

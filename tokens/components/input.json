@@ -1,5 +1,9 @@
 {
   "input": {
+    "$parts": [
+      "addon",
+      "wrapper"
+    ],
     "height": {
       "sm": {
         "$type": "dimension",
@@ -54,19 +58,172 @@
     "radius": {
       "sm": {
         "$type": "dimension",
-        "$value": "var(--components-radius-sm)",
-        "$description": "calc(var(--radius) - 2px)"
+        "$value": "var(--input-radius, var(--radius-4xl))"
       },
       "md": {
         "$type": "dimension",
-        "$value": "var(--components-radius-sm)",
-        "$description": "calc(var(--radius) - 2px)"
+        "$value": "var(--input-radius, var(--radius-4xl))"
       },
       "lg": {
         "$type": "dimension",
-        "$value": "var(--components-radius-lg)",
-        "$description": "calc(var(--radius) - 2px)"
+        "$value": "var(--input-radius, var(--radius-4xl))"
       }
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--input) 30%, transparent)"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "var(--input)"
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "var(--foreground)"
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "none"
+    },
+    "bg-readonly": {
+      "$type": "color",
+      "$value": "var(--muted)"
+    },
+    "file": {
+      "fg": {
+        "$type": "color",
+        "$value": "var(--foreground)",
+        "$description": "Text colour of the file button"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "var(--input)",
+        "$description": "Divider after the file button"
+      }
+    },
+    "ring": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--ring) 30%, transparent)",
+      "$description": "Focus ring colour"
+    },
+    "ring-width": {
+      "$type": "dimension",
+      "$value": "3px",
+      "$description": "Focus and invalid ring width"
+    },
+    "border-focus": {
+      "$type": "color",
+      "$value": "var(--ring)",
+      "$description": "Border colour on keyboard focus"
+    },
+    "border-invalid": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 60%, transparent)",
+      "$description": "Border colour when aria-invalid",
+      "$extensions": {
+        "mode": {
+          "dark": "var(--destructive)"
+        }
+      }
+    },
+    "ring-invalid": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--destructive) 10%, transparent)",
+      "$description": "Ring colour when aria-invalid",
+      "$extensions": {
+        "mode": {
+          "dark": "color-mix(in oklab, var(--destructive) 20%, transparent)"
+        }
+      }
+    },
+    "opacity-disabled": {
+      "$type": "number",
+      "$value": 0.6,
+      "$description": "Opacity of a disabled input"
+    },
+    "addon": {
+      "bg": {
+        "$type": "color",
+        "$value": "var(--muted)",
+        "$description": "Addon background"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "var(--muted-foreground)"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "var(--border)"
+      },
+      "icon-fg": {
+        "$type": "color",
+        "$value": "color-mix(in oklab, var(--muted-foreground) 90%, transparent)",
+        "$description": "Icon colour inside the addon"
+      },
+      "min-width-sm": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 7)"
+      },
+      "min-width-md": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 9)"
+      },
+      "min-width-lg": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 10)"
+      },
+      "icon-size-sm": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 3.5)"
+      },
+      "icon-size-md": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 4.5)"
+      },
+      "icon-size-lg": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 4.5)"
+      }
+    },
+    "wrapper": {
+      "icon-fg": {
+        "$type": "color",
+        "$value": "var(--muted-foreground)",
+        "$description": "Icon colour inside the wrapper"
+      },
+      "opacity-disabled": {
+        "$type": "number",
+        "$value": 0.5,
+        "$description": "Opacity of a disabled inner input"
+      },
+      "gap-sm": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 1.25)"
+      },
+      "gap-md": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 1.5)"
+      },
+      "gap-lg": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 1.5)"
+      },
+      "icon-size-sm": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 3.5)"
+      },
+      "icon-size-md": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 4)"
+      },
+      "icon-size-lg": {
+        "$type": "dimension",
+        "$value": "calc(var(--spacing) * 4)"
+      }
+    },
+    "placeholder-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
     }
   }
 }

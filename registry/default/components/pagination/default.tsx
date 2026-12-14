@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Button } from "@/registry/default/ui/button/radix";
+import { Button } from "@/registry/default/ui/button/base";
 import {
   Pagination,
   PaginationContent,

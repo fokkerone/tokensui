@@ -8,7 +8,7 @@ import {
   HoverCard as RadixHoverCard,
   HoverCardTrigger as RadixHoverCardTrigger,
   HoverCardContent as RadixHoverCardContent,
-} from "./radix";
+} from "./base";
 
 const meta = {
   title: "UI/Hover Card",

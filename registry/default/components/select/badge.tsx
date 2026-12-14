@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Badge } from "@/registry/default/ui/badge/radix";
+import { Badge } from "@/registry/default/ui/badge/base";
 import {
   Select,
   SelectContent,

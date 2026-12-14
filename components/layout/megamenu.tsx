@@ -36,7 +36,16 @@ export function FullscreenMegaMenu({ onClose }: FullscreenMegaMenuProps) {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3, ease: "easeInOut" }}
     >
-      <Container className="pt-24">
+      <MegaMenuContent onNavigate={handleClose} />
+    </motion.div>
+  );
+}
+
+export function MegaMenuContent({ onNavigate }: { onNavigate?: () => void }) {
+  const handleClose = onNavigate;
+
+  return (
+      <Container className="pt-24 pb-24">
         {/* Header */}
         <motion.div
           className="mb-12"
@@ -45,7 +54,7 @@ export function FullscreenMegaMenu({ onClose }: FullscreenMegaMenuProps) {
           transition={{ delay: 0.1, duration: 0.5 }}
         >
           <span className="font-body text-xs font-medium uppercase tracking-[0.2em] text-white/60">
-            unified Radix & Base UI
+            Base UI
           </span>
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-medium text-white mt-4">
             All Components
@@ -142,6 +151,5 @@ export function FullscreenMegaMenu({ onClose }: FullscreenMegaMenuProps) {
           </motion.div>
         </div>
       </Container>
-    </motion.div>
   );
 }

@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Badge } from "@/registry/default/ui/badge/radix";
-import { Button } from "@/registry/default/ui/button/radix";
-import { Input } from "@/registry/default/ui/input/radix";
+import { Badge } from "@/registry/default/ui/badge/base";
+import { Button } from "@/registry/default/ui/button/base";
+import { Input } from "@/registry/default/ui/input/base";
 import { Separator } from "@/registry/default/ui/separator";
 import { RotateCcw, ShieldCheck, ShoppingCart, Truck } from "lucide-react";
 

@@ -2,8 +2,11 @@
    Source: tokens/components/aspect-ratio.json
    Run: npm run tokens:build */
 
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 @layer component-tokens {
   .root {
-    --aspect-ratio-default: 16 / 9;
+    --c-aspect-ratio-ratio: var(--aspect-ratio-ratio, 16 / 9);
   }
 }

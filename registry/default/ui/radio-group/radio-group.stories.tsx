@@ -6,9 +6,9 @@ import {
 import {
   RadioGroup as RadixRadioGroup,
   RadioGroupItem as RadixRadioGroupItem,
-} from "./radix";
+} from "./base";
 
-import { Label } from "@/registry/default/ui/label/radix";
+import { Label } from "@/registry/default/ui/label/base";
 
 const meta = {
   title: "UI/Radio Group",

@@ -1,0 +1,288 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* alert: styles driven by --c-alert-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .alertAppearanceStroke {
+    color: var(--c-alert-appearance-stroke-fg);
+  }
+
+  .alertSizeLg {
+    gap: var(--c-alert-gap-lg);
+    border-radius: var(--c-alert-radius-lg);
+    padding-inline: var(--c-alert-px-lg);
+    padding-block: var(--c-alert-py-lg);
+    font-size: var(--c-alert-text-lg);
+  }
+
+  .alertSizeLg > [data-slot="alert-icon"] > svg {
+    width: var(--c-alert-icon-size-lg);
+    height: var(--c-alert-icon-size-lg);
+  }
+
+  .alertSizeMd {
+    gap: var(--c-alert-gap-md);
+    border-radius: var(--c-alert-radius-md);
+    padding-inline: var(--c-alert-px-md);
+    padding-block: var(--c-alert-py-md);
+    font-size: var(--c-alert-text-md);
+  }
+
+  .alertSizeMd > [data-slot="alert-icon"] > svg {
+    width: var(--c-alert-icon-size-md);
+    height: var(--c-alert-icon-size-md);
+  }
+
+  .alertSizeSm {
+    gap: var(--c-alert-gap-sm);
+    border-radius: var(--c-alert-radius-sm);
+    padding-inline: var(--c-alert-px-sm);
+    padding-block: var(--c-alert-py-sm);
+    font-size: var(--c-alert-text-sm);
+  }
+
+  .alertSizeSm [data-slot="alert-close"] svg {
+    width: calc(var(--spacing) * 3.5);
+    height: calc(var(--spacing) * 3.5);
+  }
+
+  .alertSizeSm > [data-slot="alert-icon"] > svg {
+    width: var(--c-alert-icon-size-sm);
+    height: var(--c-alert-icon-size-sm);
+  }
+
+  .alertCompound {
+    background-color: var(--c-alert-secondary-solid-bg);
+    color: var(--c-alert-secondary-solid-fg);
+  }
+
+  .alertCompound2 {
+    background-color: var(--c-alert-primary-solid-bg);
+    color: var(--c-alert-primary-solid-fg);
+  }
+
+  .alertCompound3 {
+    background-color: var(--c-alert-destructive-solid-bg);
+    color: var(--c-alert-destructive-solid-fg);
+  }
+
+  .alertCompound4 {
+    background-color: var(--c-alert-success-solid-bg);
+    color: var(--c-alert-success-solid-fg);
+  }
+
+  .alertCompound5 {
+    background-color: var(--c-alert-info-solid-bg);
+    color: var(--c-alert-info-solid-fg);
+  }
+
+  .alertCompound6 {
+    background-color: var(--c-alert-warning-solid-bg);
+    color: var(--c-alert-warning-solid-fg);
+  }
+
+  .alertCompound7, .alertCompound7:is(:global(.dark) *) {
+    background-color: var(--c-alert-mono-solid-bg);
+    color: var(--c-alert-mono-solid-fg);
+  }
+
+  .alertCompound8 {
+    border-style: var(--tw-border-style);
+    border-width: var(--c-alert-border-width);
+    border-color: var(--c-alert-secondary-outline-border);
+    background-color: var(--c-alert-secondary-outline-bg);
+    color: var(--c-alert-secondary-outline-fg);
+  }
+
+  .alertCompound8 [data-slot="alert-close"] {
+    color: var(--c-alert-close-secondary-outline-fg);
+  }
+
+  .alertCompound9 {
+    border-style: var(--tw-border-style);
+    border-width: var(--c-alert-border-width);
+    border-color: var(--c-alert-primary-outline-border);
+    background-color: var(--c-alert-primary-outline-bg);
+    color: var(--c-alert-primary-outline-fg);
+  }
+
+  .alertCompound9 [data-slot="alert-close"] {
+    color: var(--c-alert-close-primary-outline-fg);
+  }
+
+  .alertCompound10 {
+    border-style: var(--tw-border-style);
+    border-width: var(--c-alert-border-width);
+    border-color: var(--c-alert-destructive-outline-border);
+    background-color: var(--c-alert-destructive-outline-bg);
+    color: var(--c-alert-destructive-outline-fg);
+  }
+
+  .alertCompound10 [data-slot="alert-close"] {
+    color: var(--c-alert-close-destructive-outline-fg);
+  }
+
+  .alertCompound11 {
+    border-style: var(--tw-border-style);
+    border-width: var(--c-alert-border-width);
+    border-color: var(--c-alert-success-outline-border);
+    background-color: var(--c-alert-success-outline-bg);
+    color: var(--c-alert-success-outline-fg);
+  }
+
+  .alertCompound11 [data-slot="alert-close"] {
+    color: var(--c-alert-close-success-outline-fg);
+  }
+
+  .alertCompound12 {
+    border-style: var(--tw-border-style);
+    border-width: var(--c-alert-border-width);
+    border-color: var(--c-alert-info-outline-border);
+    background-color: var(--c-alert-info-outline-bg);
+    color: var(--c-alert-info-outline-fg);
+  }
+
+  .alertCompound12 [data-slot="alert-close"] {
+    color: var(--c-alert-close-info-outline-fg);
+  }
+
+  .alertCompound13 {
+    border-style: var(--tw-border-style);
+    border-width: var(--c-alert-border-width);
+    border-color: var(--c-alert-warning-outline-border);
+    background-color: var(--c-alert-warning-outline-bg);
+    color: var(--c-alert-warning-outline-fg);
+  }
+
+  .alertCompound13 [data-slot="alert-close"] {
+    color: var(--c-alert-close-warning-outline-fg);
+  }
+
+  .alertCompound14 {
+    border-style: var(--tw-border-style);
+    border-width: var(--c-alert-border-width);
+    border-color: var(--c-alert-mono-outline-border);
+    background-color: var(--c-alert-mono-outline-bg);
+    color: var(--c-alert-mono-outline-fg);
+  }
+
+  .alertCompound14 [data-slot="alert-close"] {
+    color: var(--c-alert-close-mono-outline-fg);
+  }
+
+  .alertCompound15 {
+    border-style: var(--tw-border-style);
+    border-width: var(--c-alert-border-width);
+    border-color: var(--c-alert-secondary-light-border);
+    background-color: var(--c-alert-secondary-light-bg);
+    color: var(--c-alert-secondary-light-fg);
+  }
+
+  .alertCompound16 {
+    border-style: var(--tw-border-style);
+    border-width: var(--c-alert-border-width);
+    border-color: var(--c-alert-primary-light-border);
+    background-color: var(--c-alert-primary-light-bg);
+    color: var(--c-alert-primary-light-fg);
+  }
+
+  .alertCompound16:is(:global(.dark) *) {
+    border-color: var(--c-alert-primary-light-border);
+    background-color: var(--c-alert-primary-light-bg);
+  }
+
+  .alertCompound16 [data-slot="alert-icon"] {
+    color: var(--c-alert-icon-primary-light-fg);
+  }
+
+  .alertCompound17 {
+    border-style: var(--tw-border-style);
+    border-width: var(--c-alert-border-width);
+    border-color: var(--c-alert-destructive-light-border);
+    background-color: var(--c-alert-destructive-light-bg);
+    color: var(--c-alert-destructive-light-fg);
+  }
+
+  .alertCompound17:is(:global(.dark) *) {
+    border-color: var(--c-alert-destructive-light-border);
+    background-color: var(--c-alert-destructive-light-bg);
+  }
+
+  .alertCompound17 [data-slot="alert-icon"] {
+    color: var(--c-alert-icon-destructive-light-fg);
+  }
+
+  .alertCompound18 {
+    border-style: var(--tw-border-style);
+    border-width: var(--c-alert-border-width);
+    border-color: var(--c-alert-success-light-border);
+    background-color: var(--c-alert-success-light-bg);
+    color: var(--c-alert-success-light-fg);
+  }
+
+  .alertCompound18:is(:global(.dark) *) {
+    border-color: var(--c-alert-success-light-border);
+    background-color: var(--c-alert-success-light-bg);
+  }
+
+  .alertCompound18 [data-slot="alert-icon"] {
+    color: var(--c-alert-icon-success-light-fg);
+  }
+
+  .alertCompound19 {
+    border-style: var(--tw-border-style);
+    border-width: var(--c-alert-border-width);
+    border-color: var(--c-alert-info-light-border);
+    background-color: var(--c-alert-info-light-bg);
+    color: var(--c-alert-info-light-fg);
+  }
+
+  .alertCompound19:is(:global(.dark) *) {
+    border-color: var(--c-alert-info-light-border);
+    background-color: var(--c-alert-info-light-bg);
+  }
+
+  .alertCompound19 [data-slot="alert-icon"] {
+    color: var(--c-alert-icon-info-light-fg);
+  }
+
+  .alertCompound20 {
+    border-style: var(--tw-border-style);
+    border-width: var(--c-alert-border-width);
+    border-color: var(--c-alert-warning-light-border);
+    background-color: var(--c-alert-warning-light-bg);
+    color: var(--c-alert-warning-light-fg);
+  }
+
+  .alertCompound20:is(:global(.dark) *) {
+    border-color: var(--c-alert-warning-light-border);
+    background-color: var(--c-alert-warning-light-bg);
+  }
+
+  .alertCompound20 [data-slot="alert-icon"] {
+    color: var(--c-alert-icon-warning-light-fg);
+  }
+
+  .alertCompound21 [data-slot="alert-icon"] {
+    color: var(--c-alert-icon-mono-primary-fg);
+  }
+
+  .alertCompound22 [data-slot="alert-icon"] {
+    color: var(--c-alert-icon-mono-warning-fg);
+  }
+
+  .alertCompound23 [data-slot="alert-icon"] {
+    color: var(--c-alert-icon-mono-success-fg);
+  }
+
+  .alertCompound24 [data-slot="alert-icon"] {
+    color: var(--c-alert-icon-mono-destructive-fg);
+  }
+
+  .alertCompound25 [data-slot="alert-icon"] {
+    color: var(--c-alert-icon-mono-info-fg);
+  }
+}
+/* tokens-to-module: end */

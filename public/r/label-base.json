@@ -6,6 +6,10 @@
     "tailwind-merge",
     "class-variance-authority"
   ],
+  "registryDependencies": [
+    "@toui/tokens",
+    "@toui/label-variants"
+  ],
   "files": [
     {
       "path": "registry/default/ui/label/base.tsx",
@@ -21,9 +25,21 @@
     },
     {
       "path": "registry/default/ui/label/variants.ts",
-      "content": "import { cva } from \"class-variance-authority\";\n\nconst labelVariants = cva(\n  \"text-sm leading-none text-foreground peer-disabled:cursor-not-allowed peer-disabled:opacity-50\",\n  {\n    variants: {\n      variant: {\n        primary: \"font-medium\",\n        secondary: \"font-normal\",\n      },\n    },\n    defaultVariants: {\n      variant: \"primary\",\n    },\n  },\n);\n\nexport { labelVariants };\n",
+      "content": "import { cva } from \"class-variance-authority\";\nimport styles from \"./tokens.module.css\";\nimport local from \"./label.module.css\";\n\nconst labelVariants = cva(\n  `leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-50 ${styles.root} ${local.label}`,\n  {\n    variants: {\n      variant: {\n        primary: \"font-medium\",\n        secondary: \"font-normal\",\n      },\n    },\n    defaultVariants: {\n      variant: \"primary\",\n    },\n  },\n);\n\nexport { labelVariants };\n",
       "type": "registry:component",
       "target": "components/ui/label/variants.ts"
+    },
+    {
+      "path": "registry/default/ui/label/tokens.module.css",
+      "content": "/* label tokens — AUTO-GENERATED, do not edit\n   Source: tokens/components/label.json\n   Run: npm run tokens:build */\n\n/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */\n@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;\n\n@layer component-tokens {\n  .root {\n    --c-label-text: var(--label-text, var(--components-text-md));\n    --c-label-fg: var(--label-fg, var(--foreground));\n  }\n}\n",
+      "type": "registry:component",
+      "target": "components/ui/label/tokens.module.css"
+    },
+    {
+      "path": "registry/default/ui/label/label.module.css",
+      "content": "/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */\n@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;\n\n/* label: styles driven by --c-label-* tokens. Plain Tailwind classes stay in the components. */\n\n/* tokens-to-module: start (generated, rerun the script instead of editing) */\n@layer components {\n  .label {\n    font-size: var(--c-label-text);\n    color: var(--c-label-fg);\n  }\n}\n/* tokens-to-module: end */\n",
+      "type": "registry:component",
+      "target": "components/ui/label/label.module.css"
     }
   ],
   "type": "registry:ui"

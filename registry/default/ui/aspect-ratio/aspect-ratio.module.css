@@ -1,0 +1,12 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* aspect-ratio: styles driven by --c-aspect-ratio-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .aspectRatio {
+    aspect-ratio: var(--ratio, var(--c-aspect-ratio-ratio));
+  }
+}
+/* tokens-to-module: end */

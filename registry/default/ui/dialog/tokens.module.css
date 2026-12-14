@@ -2,12 +2,19 @@
    Source: tokens/components/dialog.json
    Run: npm run tokens:build */
 
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 @layer component-tokens {
   .root {
-    --dialog-px: var(--components-px-xl);
-    --dialog-py: var(--components-px-xl);
-    --dialog-gap: var(--components-gap-lg);
-    --dialog-radius: var(--components-radius-lg);
-    --dialog-max-width: 32rem;
+    --c-dialog-px: var(--dialog-px, var(--components-px-xl));
+    --c-dialog-py: var(--dialog-py, var(--components-px-xl));
+    --c-dialog-gap: var(--dialog-gap, var(--components-gap-lg));
+    --c-dialog-radius: var(--dialog-radius, var(--components-radius-lg));
+    --c-dialog-max-width: var(--dialog-max-width, 32rem);
+    --c-dialog-description-fg: var(--dialog-description-fg, var(--muted-foreground));
+    --c-dialog-backdrop-bg: var(--dialog-backdrop-bg, color-mix(in oklab, var(--black) 30%, transparent));
+    --c-dialog-popup-bg: var(--dialog-popup-bg, var(--background));
+    --c-dialog-popup-shadow-color: var(--dialog-popup-shadow-color, color-mix(in oklab, var(--black) 5%, transparent));
   }
 }

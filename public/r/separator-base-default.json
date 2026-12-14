@@ -4,7 +4,8 @@
   "dependencies": [
     "clsx",
     "tailwind-merge",
-    "@base-ui/react"
+    "@base-ui/react",
+    "class-variance-authority"
   ],
   "registryDependencies": [
     "@toui/separator-base"
@@ -18,7 +19,7 @@
     },
     {
       "path": "registry/default/ui/separator/base.tsx",
-      "content": "'use client';\n\nimport * as React from 'react';\nimport { cn } from '@/registry/default/lib/utils';\nimport { Separator as SeparatorPrimitive } from '@base-ui/react';\n\nfunction Separator({\n  className,\n  orientation = 'horizontal',\n  ...props\n}: React.ComponentProps<typeof SeparatorPrimitive>) {\n  return (\n    <SeparatorPrimitive\n      data-slot=\"separator\"\n      orientation={orientation}\n      className={cn('shrink-0 bg-border', orientation === 'horizontal' ? 'h-px w-full' : 'h-full w-px', className)}\n      {...props}\n    />\n  );\n}\n\nexport { Separator };\n",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { cn } from '@/registry/default/lib/utils';\nimport { Separator as SeparatorPrimitive } from '@base-ui/react';\nimport { separatorVariants } from './variants';\n\nfunction Separator({\n  className,\n  orientation = 'horizontal',\n  ...props\n}: React.ComponentProps<typeof SeparatorPrimitive>) {\n  return (\n    <SeparatorPrimitive\n      data-slot=\"separator\"\n      orientation={orientation}\n      className={cn(separatorVariants({ orientation, size: null }), className)}\n      {...props}\n    />\n  );\n}\n\nexport { Separator };\n",
       "type": "registry:ui",
       "target": "components/ui/separator/base.tsx"
     },
@@ -27,6 +28,24 @@
       "content": "import { clsx, type ClassValue } from 'clsx';\nimport { twMerge } from 'tailwind-merge';\n\n/**\n * Merges Tailwind class names, resolving any conflicts.\n *\n * @param inputs - An array of class names to merge.\n * @returns A string of merged and optimized class names.\n */\nexport function cn(...inputs: ClassValue[]): string {\n  return twMerge(clsx(inputs));\n}\n",
       "type": "registry:lib",
       "target": ""
+    },
+    {
+      "path": "registry/default/ui/separator/variants.ts",
+      "content": "import { cva } from \"class-variance-authority\";\nimport styles from \"./tokens.module.css\";\nimport local from \"./separator.module.css\";\n\nconst separatorVariants = cva(`shrink-0 ${styles.root}`, {\n  variants: {\n    orientation: {\n      horizontal: `w-full ${local.separatorOrientationHorizontal}`,\n      vertical: `h-full ${local.separatorOrientationVertical}`,\n    },\n\n    size: {\n      md: \"\",\n      lg: \"\",\n      xl: \"\",\n    },\n\n    color: {\n      default: local.separatorColorDefault,\n      muted: local.separatorColorMuted,\n      primary: local.separatorColorPrimary,\n      secondary: local.separatorColorSecondary,\n      success: local.separatorColorSuccess,\n      warning: local.separatorColorWarning,\n      info: local.separatorColorInfo,\n      destructive: local.separatorColorDestructive,\n    },\n  },\n\n  compoundVariants: [\n    {\n      orientation: \"horizontal\",\n      size: \"lg\",\n      className: local.separatorCompound,\n    },\n\n    {\n      orientation: \"horizontal\",\n      size: \"xl\",\n      className: `bg-[repeating-linear-gradient(40deg,var(--background)_0px,var(--background)_2px,transparent_2px,transparent_4px)] fffdark:bg-[linear-gradient(to_bottom_right,var(--background)_1px,transparent_1px),linear-gradient(to_bottom,var(--background)_1px,transparent_1px)] ${local.separatorCompound2}`,\n    },\n  ],\n  defaultVariants: {\n    orientation: \"horizontal\",\n    size: \"xl\",\n    color: \"default\",\n  },\n});\n\nexport { separatorVariants };\n",
+      "type": "registry:component",
+      "target": "components/ui/separator/variants.ts"
+    },
+    {
+      "path": "registry/default/ui/separator/tokens.module.css",
+      "content": "/* separator tokens — AUTO-GENERATED, do not edit\n   Source: tokens/components/separator.json\n   Run: npm run tokens:build */\n\n/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */\n@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;\n\n@layer component-tokens {\n  .root {\n    --c-separator-thickness-md: var(--separator-thickness-md, 1px);\n    --c-separator-thickness-lg: var(--separator-thickness-lg, 0.25rem);\n    --c-separator-thickness-xl: var(--separator-thickness-xl, 0.5rem);\n    --c-separator-color-default-bg: var(--separator-color-default-bg, var(--border));\n    --c-separator-color-muted-bg: var(--separator-color-muted-bg, var(--muted));\n    --c-separator-color-primary-bg: var(--separator-color-primary-bg, var(--primary));\n    --c-separator-color-secondary-bg: var(--separator-color-secondary-bg, var(--secondary));\n    --c-separator-color-success-bg: var(--separator-color-success-bg, var(--success));\n    --c-separator-color-warning-bg: var(--separator-color-warning-bg, var(--warning));\n    --c-separator-color-info-bg: var(--separator-color-info-bg, var(--info));\n    --c-separator-color-destructive-bg: var(--separator-color-destructive-bg, var(--destructive));\n  }\n}\n",
+      "type": "registry:component",
+      "target": "components/ui/separator/tokens.module.css"
+    },
+    {
+      "path": "registry/default/ui/separator/separator.module.css",
+      "content": "/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */\n@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;\n\n/* separator: styles driven by --c-separator-* tokens. Plain Tailwind classes stay in the components. */\n\n/* tokens-to-module: start (generated, rerun the script instead of editing) */\n@layer components {\n  .separatorOrientationHorizontal {\n    height: var(--c-separator-thickness-md);\n  }\n\n  .separatorOrientationVertical {\n    width: var(--c-separator-thickness-md);\n  }\n\n  .separatorColorDefault {\n    background-color: var(--c-separator-color-default-bg);\n  }\n\n  .separatorColorMuted {\n    background-color: var(--c-separator-color-muted-bg);\n  }\n\n  .separatorColorPrimary {\n    background-color: var(--c-separator-color-primary-bg);\n  }\n\n  .separatorColorSecondary {\n    background-color: var(--c-separator-color-secondary-bg);\n  }\n\n  .separatorColorSuccess {\n    background-color: var(--c-separator-color-success-bg);\n  }\n\n  .separatorColorWarning {\n    background-color: var(--c-separator-color-warning-bg);\n  }\n\n  .separatorColorInfo {\n    background-color: var(--c-separator-color-info-bg);\n  }\n\n  .separatorColorDestructive {\n    background-color: var(--c-separator-color-destructive-bg);\n  }\n\n  .separatorCompound {\n    height: var(--c-separator-thickness-lg);\n  }\n\n  .separatorCompound2 {\n    height: var(--c-separator-thickness-xl);\n  }\n}\n/* tokens-to-module: end */\n",
+      "type": "registry:component",
+      "target": "components/ui/separator/separator.module.css"
     }
   ],
   "type": "registry:component"

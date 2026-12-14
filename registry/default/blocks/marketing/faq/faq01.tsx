@@ -3,7 +3,7 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/registry/default/ui/accordion/radix";
+} from "@/registry/default/ui/accordion/base";
 import { Container } from "@/registry/default/components/container/container";
 
 const faq = [
@@ -47,8 +47,7 @@ const FAQ = () => {
         <div className="flex @md:flex-1/2 @5xl:flex-2/3">
           <Accordion
             className="min-w-full"
-            defaultValue="question-0"
-            type="single"
+            defaultValue={["question-0"]}
           >
             {faq.map(({ question, answer }, index) => (
               <AccordionItem key={question} value={`question-${index}`}>

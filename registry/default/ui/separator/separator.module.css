@@ -1,0 +1,56 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* separator: styles driven by --c-separator-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .separatorOrientationHorizontal {
+    height: var(--c-separator-thickness-md);
+  }
+
+  .separatorOrientationVertical {
+    width: var(--c-separator-thickness-md);
+  }
+
+  .separatorColorDefault {
+    background-color: var(--c-separator-color-default-bg);
+  }
+
+  .separatorColorMuted {
+    background-color: var(--c-separator-color-muted-bg);
+  }
+
+  .separatorColorPrimary {
+    background-color: var(--c-separator-color-primary-bg);
+  }
+
+  .separatorColorSecondary {
+    background-color: var(--c-separator-color-secondary-bg);
+  }
+
+  .separatorColorSuccess {
+    background-color: var(--c-separator-color-success-bg);
+  }
+
+  .separatorColorWarning {
+    background-color: var(--c-separator-color-warning-bg);
+  }
+
+  .separatorColorInfo {
+    background-color: var(--c-separator-color-info-bg);
+  }
+
+  .separatorColorDestructive {
+    background-color: var(--c-separator-color-destructive-bg);
+  }
+
+  .separatorCompound {
+    height: var(--c-separator-thickness-lg);
+  }
+
+  .separatorCompound2 {
+    height: var(--c-separator-thickness-xl);
+  }
+}
+/* tokens-to-module: end */

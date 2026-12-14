@@ -12,7 +12,7 @@ import {
   CarouselItem as RadixCarouselItem,
   CarouselNext as RadixCarouselNext,
   CarouselPrevious as RadixCarouselPrevious,
-} from "./radix";
+} from "./base";
 
 const meta = {
   title: "UI/Carousel",

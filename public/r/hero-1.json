@@ -3,6 +3,7 @@
   "name": "hero-1",
   "dependencies": [],
   "registryDependencies": [
+    "@toui/button-base",
     "@toui/badge-base",
     "@toui/input-base",
     "@toui/card-base"

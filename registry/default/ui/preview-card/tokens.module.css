@@ -1,0 +1,16 @@
+/* preview-card tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/preview-card.json
+   Run: npm run tokens:build */
+
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+@layer component-tokens {
+  .root {
+    --c-preview-card-popup-bg: var(--preview-card-popup-bg, var(--popover));
+    --c-preview-card-popup-fg: var(--preview-card-popup-fg, var(--popover-foreground));
+    --c-preview-card-popup-ring: var(--preview-card-popup-ring, var(--border));
+    --c-preview-card-arrow-path-bg: var(--preview-card-arrow-path-bg, var(--popover));
+    --c-preview-card-arrow-path-border: var(--preview-card-arrow-path-border, var(--border));
+  }
+}

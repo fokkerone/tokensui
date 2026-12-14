@@ -19,6 +19,8 @@ import {
 } from "@/registry/default/ui/combobox/base";
 import { Input } from "@/registry/default/ui/input/base";
 import { ScrollArea } from "@/registry/default/ui/scroll-area";
+import tokenStyles from "./tokens.module.css";
+import local from "./phone-input.module.css";
 
 type PhoneInputSize = "sm" | "md" | "lg";
 
@@ -64,7 +66,7 @@ function PhoneInput({
         className={cn(
           "flex",
           props["aria-invalid"] &&
-            "[&_*[data-slot=combobox-trigger]]:border-destructive [&_*[data-slot=combobox-trigger]]:ring-destructive/50",
+            `${tokenStyles.root} ${local.phoneInputDefault}`,
           className,
         )}
         flagComponent={FlagComponent}
@@ -144,7 +146,7 @@ function CountrySelect({
             variant="outline"
             size={variant}
             className={cn(
-              "style-vega:rounded-s-md style-vega:rounded-e-none style-maia:rounded-s-4xl style-maia:rounded-e-none style-nova:rounded-s-lg style-nova:rounded-e-none style-lyra:rounded-s-none style-lyra:rounded-e-none style-mira:rounded-s-md style-mira:rounded-e-none style-vega:shadow-xs style-vega:shadow-black/5 flex gap-1 border-e-0 px-2.5 py-0 leading-none hover:bg-transparent focus:z-10 data-pressed:bg-transparent",
+              `style-vega:rounded-s-md style-vega:rounded-e-none style-maia:rounded-s-4xl style-maia:rounded-e-none style-nova:rounded-s-lg style-nova:rounded-e-none style-lyra:rounded-s-none style-lyra:rounded-e-none style-mira:rounded-s-md style-mira:rounded-e-none style-vega:shadow-xs style-vega:shadow-black/5 flex gap-1 border-e-0 px-2.5 py-0 leading-none focus:z-10 ${tokenStyles.root} ${local.button}`,
               disabled && "opacity-50",
             )}
             disabled={disabled}
@@ -161,7 +163,7 @@ function CountrySelect({
       />
       <ComboboxContent
         className={cn(
-          "w-xs *:data-[slot=input-group]:bg-transparent",
+          `w-xs ${tokenStyles.root} ${local.comboboxContent}`,
           popupClassName,
         )}
       >
@@ -170,7 +172,7 @@ function CountrySelect({
           value={searchValue}
           onChange={(e) => setSearchValue(e.target.value)}
           showTrigger={false}
-          className="border-input focus-visible:border-border rounded-none border-0 px-0 py-2.5 shadow-none ring-0! outline-none! focus-visible:ring-0 focus-visible:ring-offset-0"
+          className={`rounded-none border-0 px-0 py-2.5 shadow-none ring-0! outline-none! focus-visible:ring-0 focus-visible:ring-offset-0 ${tokenStyles.root} ${local.comboboxInput}`}
         />
         <ComboboxSeparator />
         <ComboboxEmpty className="px-4 py-2.5 text-sm">
@@ -192,7 +194,7 @@ function CountrySelect({
                         countryName={item.label}
                       />
                       <span className="flex-1 text-sm">{item.label}</span>
-                      <span className="text-foreground/50 text-sm">
+                      <span className={`text-sm ${tokenStyles.root} ${local.countrySelectSpan}`}>
                         {`+${BasePhoneInput.getCountryCallingCode(item.value)}`}
                       </span>
                     </ComboboxItem>

@@ -14,7 +14,7 @@ import {
   ComboboxEmpty as RadixComboboxEmpty,
   ComboboxList as RadixComboboxList,
   ComboboxItem as RadixComboboxItem,
-} from "./radix";
+} from "./base";
 
 const meta = {
   title: "UI/Combobox",

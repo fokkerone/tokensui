@@ -1,0 +1,32 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* form: styles driven by --c-form-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .fieldLabel.fieldLabel[data-error="true"] {
+    color: var(--c-form-field-label-fg-invalid);
+  }
+
+  .fieldDescription {
+    color: var(--c-form-field-description-fg);
+  }
+
+  .fieldMessage {
+    color: var(--c-form-field-message-fg);
+  }
+
+  .label.label[data-error="true"] {
+    color: var(--c-form-label-fg-invalid);
+  }
+
+  .description {
+    color: var(--c-form-description-fg);
+  }
+
+  .message {
+    color: var(--c-form-message-fg);
+  }
+}
+/* tokens-to-module: end */

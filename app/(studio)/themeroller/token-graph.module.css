@@ -1,0 +1,25 @@
+/* Tokens the selection uses: a soft glow breathing in the tool colour (--pick) */
+.used {
+  box-shadow: 0 0 0 2px var(--pick);
+  animation: glow 1.8s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 2px var(--pick),
+      0 0 0 0 color-mix(in oklab, var(--pick) 45%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 0 0 2px var(--pick),
+      0 0 0 7px color-mix(in oklab, var(--pick) 0%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .used {
+    animation: none;
+  }
+}

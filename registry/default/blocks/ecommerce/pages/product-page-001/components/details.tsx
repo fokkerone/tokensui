@@ -3,19 +3,19 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/registry/default/ui/accordion/radix";
-import { Button } from "@/registry/default/ui/button/radix";
+} from "@/registry/default/ui/accordion/base";
+import { Button } from "@/registry/default/ui/button/base";
 import {
   RadioGroup,
   RadioGroupItem,
-} from "@/registry/default/ui/radio-group/radix";
+} from "@/registry/default/ui/radio-group/base";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/registry/default/ui/select/radix";
+} from "@/registry/default/ui/select/base";
 import {
   ArrowRight,
   Heart,
@@ -157,7 +157,7 @@ const ProductDetails: React.FC = () => {
       </div>
 
       {/* Additional Information */}
-      <Accordion type="single" collapsible className="w-full">
+      <Accordion className="w-full">
         <AccordionItem value="details">
           <AccordionTrigger className="text-xl font-semibold">
             Product Details

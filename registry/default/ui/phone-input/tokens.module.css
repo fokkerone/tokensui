@@ -1,0 +1,19 @@
+/* phone-input tokens — AUTO-GENERATED, do not edit
+   Source: tokens/components/phone-input.json
+   Run: npm run tokens:build */
+
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+@layer component-tokens {
+  .root {
+    --c-phone-input-default-combobox-trigger-border: var(--phone-input-default-combobox-trigger-border, var(--destructive));
+    --c-phone-input-default-combobox-trigger-ring: var(--phone-input-default-combobox-trigger-ring, color-mix(in oklab, var(--destructive) 50%, transparent));
+    --c-phone-input-button-bg-hover: var(--phone-input-button-bg-hover, transparent);
+    --c-phone-input-button-bg-selected: var(--phone-input-button-bg-selected, transparent);
+    --c-phone-input-combobox-content-input-group-bg: var(--phone-input-combobox-content-input-group-bg, transparent);
+    --c-phone-input-combobox-input-border: var(--phone-input-combobox-input-border, var(--input));
+    --c-phone-input-combobox-input-border-focus: var(--phone-input-combobox-input-border-focus, var(--border));
+    --c-phone-input-country-select-span-fg: var(--phone-input-country-select-span-fg, color-mix(in oklab, var(--foreground) 50%, transparent));
+  }
+}

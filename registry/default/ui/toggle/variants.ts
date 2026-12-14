@@ -1,26 +1,19 @@
 import { cva } from 'class-variance-authority'
-import { tokens } from '@/lib/utils'
-import { toggleSizes } from './tokens'
 import styles from './tokens.module.css'
+import local from './toggle.module.css'
 
 const toggleVariants = cva(
-  `cursor-pointer inline-flex items-center justify-center shrink-0 font-medium
-  ring-offset-background transition-colors hover:bg-muted hover:text-muted-foreground
-  focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring
-  focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50
-  data-[state=on]:bg-accent data-pressed:bg-accent
-  data-[state=on]:text-accent-foreground data-pressed:text-accent-foreground
-  [&_svg]:pointer-events-none [&_svg]:shrink-0 ${styles.root}`,
+  `cursor-pointer inline-flex items-center justify-center shrink-0 font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 ${styles.root} ${local.toggle}`,
   {
     variants: {
       variant: {
-        default: 'bg-transparent',
-        outline: 'border border-input bg-transparent hover:bg-accent hover:text-accent-foreground',
+        default: local.toggleDefault,
+        outline: local.toggleOutline,
       },
       size: {
-        sm: tokens(toggleSizes, 'sm'),
-        md: tokens(toggleSizes, 'md'),
-        lg: tokens(toggleSizes, 'lg'),
+        sm: `leading-4 ${local.toggleSizeSm}`,
+        md: `leading-5 ${local.toggleSizeMd}`,
+        lg: `leading-5 ${local.toggleSizeLg}`,
       },
     },
     defaultVariants: {

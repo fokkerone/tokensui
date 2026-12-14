@@ -4,6 +4,7 @@ import { toastManager, useToast } from "@/registry/default/hooks/use-toast";
 import { cn } from "@/registry/default/lib/utils";
 import { Toast } from "@base-ui/react";
 import { cva } from "class-variance-authority";
+import styles from "./tokens.module.css";
 import {
   CircleAlert,
   CircleCheck,
@@ -12,6 +13,7 @@ import {
   TriangleAlert,
   X,
 } from "lucide-react";
+import local from "./toast.module.css";
 
 export type ToastType =
   | "default"
@@ -35,7 +37,7 @@ export type ToastSwipeDirection = "up" | "down" | "left" | "right";
 
 const toastVariants = cva(
   [
-    "absolute z-[calc(1000-var(--toast-index))] m-0 w-[calc(100%_-_2rem)] sm:w-sm",
+    `absolute z-[calc(1000-var(--toast-index))] m-0 ${local.toast}`,
     "bg-clip-padding transition-all [transition-property:opacity,transform] duration-200 ease-out select-none",
     'after:absolute after:start-0 after:h-[calc(var(--gap)+1px)] after:w-full after:content-[""]',
     "[transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)+calc(min(var(--toast-index),10)*-1*var(--gap))))_scale(calc(max(0,1-(var(--toast-index)*0.1))))]",
@@ -50,8 +52,8 @@ const toastVariants = cva(
     "data-[starting-style]:data-[position^=top]:[transform:translateY(-150%)]",
     "data-[ending-style]:data-[position^=top]:[&:not([data-limited]):not([data-swipe-direction])]:[transform:translateY(-150%)]",
 
-    "data-[ending-style]:data-[swipe-direction=right]:[transform:translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--offset-y))]",
-    "data-[expanded]:data-[ending-style]:data-[swipe-direction=right]:[transform:translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--offset-y))]",
+    "data-[ending-style]:data-[swipe-direction=right]:[transform:translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--toast-offset-y))]",
+    "data-[expanded]:data-[ending-style]:data-[swipe-direction=right]:[transform:translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--toast-offset-y))]",
 
     "data-[ending-style]:data-[swipe-direction=down]:[transform:translateY(calc(var(--toast-swipe-movement-y)+150%))]",
     "data-[expanded]:data-[ending-style]:data-[swipe-direction=down]:[transform:translateY(calc(var(--toast-swipe-movement-y)+150%))]",
@@ -77,19 +79,19 @@ const toastVariants = cva(
   },
 );
 
-const toastTypeVariants = cva("rounded-lg", {
+const toastTypeVariants = cva(local.type, {
   variants: {
     type: {
       loading:
-        "bg-popover text-popover-foreground border border-border shadow-lg",
+        `border shadow-lg ${local.typeTypeLoading}`,
       default:
-        "bg-popover text-popover-foreground border border-border shadow-lg",
-      error: "bg-destructive text-destructive-foreground",
+        `border shadow-lg ${local.typeTypeDefault}`,
+      error: local.typeTypeError,
       success:
-        "bg-[var(--color-success,var(--color-green-500))] text-[var(--color-success-foreground,var(--color-white))]",
-      info: "bg-[var(--color-info,var(--color-violet-600))] text-[var(--color-info-foreground,var(--color-white))]",
+        local.typeTypeSuccess,
+      info: local.typeTypeInfo,
       warning:
-        "bg-[var(--color-warning,var(--color-yellow-500))] text-[var(--color-warning-foreground,var(--color-white))]",
+        `${styles.root} ${local.typeTypeWarning}`,
     },
   },
   defaultVariants: {
@@ -249,6 +251,7 @@ function ToastList({
                       data-position={toastPosition}
                       data-type={type}
                       className={cn(
+                        styles.root,
                         toastVariants({
                           position: toastPosition as ToastPosition,
                         }),
@@ -270,12 +273,12 @@ function ToastList({
                       ) : (
                         <div
                           className={cn(
-                            "flex items-center justify-between gap-2 p-4 w-full",
+                            `flex items-center justify-between gap-2 w-full ${local.wrapper}`,
                             toastTypeVariants({ type: type as ToastType }),
                           )}
                           data-slot="toast-wrapper"
                         >
-                          <div className="flex items-center gap-2.5">
+                          <div className={`flex items-center ${local.listDiv}`}>
                             {type && TOAST_ICONS[type] && (
                               <div
                                 className="shrink-0 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
@@ -286,11 +289,11 @@ function ToastList({
                             )}
                             <div className="flex flex-col">
                               <Toast.Title
-                                className="text-sm leading-relaxed font-semibold m-0"
+                                className={`leading-relaxed font-semibold m-0 ${local.title}`}
                                 data-slot="toast-title"
                               />
                               <Toast.Description
-                                className="text-xs leading-normal"
+                                className={`leading-normal ${local.description}`}
                                 data-slot="toast-description"
                               />
                             </div>
@@ -299,7 +302,7 @@ function ToastList({
                           {(toast.data?.close || showCloseButton) && (
                             <Toast.Close
                               className={cn(
-                                "absolute top-2 end-2 [&_svg]:size-3.5 [&_svg]:opacity-60 hover:[&_svg]:opacity-100 cursor-pointer",
+                                `absolute top-2 end-2 [&_svg]:opacity-60 hover:[&_svg]:opacity-100 cursor-pointer ${local.action}`,
                               )}
                               data-slot="toast-action"
                               aria-label="Close"

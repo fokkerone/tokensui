@@ -6,7 +6,7 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
-} from "@/registry/default/ui/tabs/radix";
+} from "@/registry/default/ui/tabs/base";
 import { useConfig } from "@/hooks/use-config";
 import { useUiLibrary } from "@/providers/ui-library-provider";
 import { CliCopyButton } from "@/components/cli-copy-button";
@@ -28,9 +28,7 @@ export default function CliCommands({ name }: { name: string }) {
   const componentName = mounted
     ? uiLibrary === "base" && !name.endsWith("-base")
       ? `${name}-base`
-      : uiLibrary === "radix" && name.endsWith("-base")
-        ? name.replace(/-base$/, "")
-        : name
+      : name
     : name;
 
   const REGISTRY = process.env.NEXT_PUBLIC_SHADCN_REGISTRY_URL || "@toui";

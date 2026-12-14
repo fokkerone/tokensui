@@ -22,7 +22,7 @@ import { forwardRef, useCallback, useImperativeHandle, useRef } from "react";
 import {
   SidebarTrigger,
   useSidebar,
-} from "@/registry/default/ui/sidebar/radix";
+} from "@/registry/default/ui/sidebar/base";
 import { cn } from "@/lib/utils";
 
 export interface BotIconHandle {

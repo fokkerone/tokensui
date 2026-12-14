@@ -6,7 +6,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/registry/default/ui/tooltip/radix";
+} from "@/registry/default/ui/tooltip/base";
 import { Zap } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import { Icons } from "@/components/icons";

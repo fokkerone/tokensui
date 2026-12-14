@@ -5,8 +5,8 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/registry/default/ui/avatar/radix";
-import { Button } from "@/registry/default/ui/button/radix";
+} from "@/registry/default/ui/avatar/base";
+import { Button } from "@/registry/default/ui/button/base";
 import {
   createFilter,
   Filters,

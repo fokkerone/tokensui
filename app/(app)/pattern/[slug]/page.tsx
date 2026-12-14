@@ -57,9 +57,7 @@ export default async function PatternDetailPage({ params }: PageProps) {
 
   // Load examples for all available libraries at build time
   const baseExamples = await loadPatternExamples(comp, "base");
-  const radixExamples = availableLibraries.includes("radix")
-    ? await loadPatternExamples(comp, "radix")
-    : [];
+  const radixExamples: typeof baseExamples = [];
 
   const totalExamples = baseExamples.length + radixExamples.length;
 

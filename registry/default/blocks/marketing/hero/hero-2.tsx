@@ -1,6 +1,6 @@
 import { ArrowUpRightIcon } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/registry/default/ui/button/base";
 import { Badge } from "@/registry/default/ui/badge/base";
 import { Input } from "@/registry/default/ui/input/base";
 import { Card, CardContent } from "@/registry/default/ui/card/base";

@@ -1,18 +1,20 @@
 import { cva } from "class-variance-authority";
+import tokenStyles from "./tokens.module.css";
+import local from "./input-group.module.css";
 
 const inputGroupAddonVariants = cva(
-  "text-muted-foreground h-auto gap-2 py-1.5 text-sm font-medium group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 flex cursor-text items-center justify-center select-none",
+  `h-auto [&>kbd]:rounded-[calc(var(--radius)-5px)] flex cursor-text items-center justify-center select-none ${tokenStyles.root} ${local.addon}`,
   {
     variants: {
       align: {
         "inline-start":
-          "pl-2 has-[>button]:ml-[-0.3rem] has-[>kbd]:ml-[-0.15rem] order-first",
+          `has-[>button]:ml-[-0.3rem] has-[>kbd]:ml-[-0.15rem] order-first ${local.addonAlignInlineStart}`,
         "inline-end":
-          "pr-2 has-[>button]:mr-[-0.3rem] has-[>kbd]:mr-[-0.15rem] order-last",
+          `has-[>button]:mr-[-0.3rem] has-[>kbd]:mr-[-0.15rem] order-last ${local.addonAlignInlineEnd}`,
         "block-start":
-          "px-2.5 pt-2 group-has-[>input]/input-group:pt-2 [.border-b]:pb-2 order-first w-full justify-start",
+          `pt-2 group-has-[>input]/input-group:pt-2 [.border-b]:pb-2 order-first w-full justify-start ${local.addonAlignBlockStart}`,
         "block-end":
-          "px-2.5 pb-2 group-has-[>input]/input-group:pb-2 [.border-t]:pt-2 order-last w-full justify-start",
+          `pb-2 group-has-[>input]/input-group:pb-2 [.border-t]:pt-2 order-last w-full justify-start ${local.addonAlignBlockEnd}`,
       },
     },
     defaultVariants: {
@@ -22,15 +24,15 @@ const inputGroupAddonVariants = cva(
 );
 
 const inputGroupButtonVariants = cva(
-  "gap-2 text-sm shadow-none flex items-center",
+  "shadow-none flex items-center",
   {
     variants: {
       size: {
-        xs: "h-6 gap-1 rounded-[calc(var(--radius)-3px)] px-1.5 [&>svg:not([class*='size-'])]:size-3.5",
+        // Sizes come from the button; values inside an input group are context tokens (input-group.json)
+        xs: "",
         sm: "",
-        "icon-xs":
-          "size-6 rounded-[calc(var(--radius)-3px)] p-0 has-[>svg]:p-0",
-        "icon-sm": "size-8 p-0 has-[>svg]:p-0",
+        "icon-xs": "",
+        "icon-sm": "",
       },
     },
     defaultVariants: {

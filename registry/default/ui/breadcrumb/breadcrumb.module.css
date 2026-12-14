@@ -1,0 +1,32 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* breadcrumb: styles driven by --c-breadcrumb-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .page {
+    color: var(--c-breadcrumb-page-fg);
+  }
+
+  .item, .list {
+    gap: var(--c-breadcrumb-gap);
+  }
+
+  .list {
+    font-size: var(--c-breadcrumb-text);
+    color: var(--c-breadcrumb-list-fg);
+  }
+
+  @media (hover: hover) {
+    .link:hover {
+      color: var(--c-breadcrumb-link-fg-hover);
+    }
+  }
+
+  .separator > svg {
+    width: var(--c-breadcrumb-separator-size);
+    height: var(--c-breadcrumb-separator-size);
+  }
+}
+/* tokens-to-module: end */

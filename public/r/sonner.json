@@ -5,6 +5,9 @@
     "next-themes",
     "sonner"
   ],
+  "registryDependencies": [
+    "@toui/tokens"
+  ],
   "files": [
     {
       "path": "registry/default/ui/sonner.tsx",

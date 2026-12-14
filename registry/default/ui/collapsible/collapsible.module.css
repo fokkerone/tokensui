@@ -1,0 +1,13 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* collapsible: styles driven by --c-collapsible-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .panel {
+    margin-top: var(--c-collapsible-gap);
+    border-radius: var(--c-collapsible-radius);
+  }
+}
+/* tokens-to-module: end */

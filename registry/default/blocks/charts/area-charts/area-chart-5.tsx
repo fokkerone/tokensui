@@ -8,7 +8,7 @@ import {
   CardHeading,
   CardTitle,
   CardToolbar,
-} from "@/registry/default/ui/card/radix";
+} from "@/registry/default/ui/card/base";
 import {
   ChartConfig,
   ChartContainer,
@@ -177,10 +177,9 @@ export default function AreaChart5() {
           </CardHeading>
           <CardToolbar>
             <ToggleGroup
-              type="single"
-              value={selectedPeriod}
+              value={[selectedPeriod]}
               onValueChange={(value) =>
-                value && setSelectedPeriod(value as PeriodKey)
+                value[0] && setSelectedPeriod(value[0] as PeriodKey)
               }
               className="bg-zinc-800 p-1 rounded-full"
             >

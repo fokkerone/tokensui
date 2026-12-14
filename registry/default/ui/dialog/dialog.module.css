@@ -1,0 +1,43 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* dialog: styles driven by --c-dialog-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .description {
+    color: var(--c-dialog-description-fg);
+  }
+
+  .backdrop {
+    background-color: var(--c-dialog-backdrop-bg);
+  }
+
+  .popup {
+    gap: var(--c-dialog-gap);
+    border-radius: var(--c-dialog-radius);
+    background-color: var(--c-dialog-popup-bg);
+    padding-inline: var(--c-dialog-px);
+    padding-block: var(--c-dialog-py);
+    --tw-shadow: 0 10px 15px -3px var(--tw-shadow-color, #0000001a), 0 4px 6px -4px var(--tw-shadow-color, #0000001a);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-shadow-color: var(--c-dialog-popup-shadow-color);
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .popup {
+      --tw-shadow-color: color-mix(in oklab, var(--c-dialog-popup-shadow-color) var(--tw-shadow-alpha), transparent);
+    }
+  }
+
+  .popupDefault {
+    max-width: calc(100% - 2rem);
+  }
+
+  @media (min-width: 40rem) {
+    .popupDefault {
+      max-width: var(--c-dialog-max-width);
+    }
+  }
+}
+/* tokens-to-module: end */

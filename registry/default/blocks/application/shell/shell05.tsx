@@ -2,9 +2,9 @@ import {
   SidebarProvider,
   SidebarTrigger,
   useSidebar,
-} from "@/registry/default/ui/sidebar/radix";
+} from "@/registry/default/ui/sidebar/base";
 
-import SideBarPattern01 from "@/registry/default/components/sidebar-radix/sidebar-pattern01";
+import SideBarPattern01 from "@/registry/default/components/sidebar/sidebar-pattern01";
 
 import {
   ResizableHandle,

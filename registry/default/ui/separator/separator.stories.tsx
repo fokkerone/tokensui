@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Separator as BaseSeparator } from "./base";
-import { Separator as RadixSeparator } from "./radix";
+import { Separator as RadixSeparator } from "./base";
 
 const meta = {
   title: "UI/Separator",

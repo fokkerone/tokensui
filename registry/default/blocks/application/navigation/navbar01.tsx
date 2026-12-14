@@ -1,7 +1,7 @@
 import { CalendarDaysIcon, MailIcon, SearchIcon } from "lucide-react";
 
-import { Button } from "@/registry/default/ui/button/radix";
-import { Input } from "@/registry/default/ui/input/radix";
+import { Button } from "@/registry/default/ui/button/base";
+import { Input } from "@/registry/default/ui/input/base";
 
 import LogoSvg from "@/assets/svg/logo";
 //import NotificationDropdown from "@/components/shadcn-studio/blocks/dropdown-notification";

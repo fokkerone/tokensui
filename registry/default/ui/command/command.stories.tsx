@@ -17,7 +17,7 @@ import {
   CommandGroup as RadixCommandGroup,
   CommandItem as RadixCommandItem,
   CommandSeparator as RadixCommandSeparator,
-} from "./radix";
+} from "./base";
 
 const meta = {
   title: "UI/Command",

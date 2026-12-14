@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Card, CardContent } from "@/registry/default/ui/card/radix";
+import { Card, CardContent } from "@/registry/default/ui/card/base";
 import {
   ChartConfig,
   ChartContainer,

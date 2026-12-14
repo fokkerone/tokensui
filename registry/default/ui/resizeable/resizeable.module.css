@@ -1,0 +1,53 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* resizeable: styles driven by --c-resizeable-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .handle {
+    width: var(--c-resizeable-thickness);
+    background-color: var(--c-resizeable-handle-bg);
+    --tw-ring-offset-color: var(--c-resizeable-handle-ring-offset);
+    position: relative;
+  }
+
+  .handle:after {
+    content: var(--tw-content);
+    content: var(--tw-content);
+    inset-block: calc(var(--spacing) * 0);
+    content: var(--tw-content);
+    content: var(--tw-content);
+    width: var(--c-resizeable-hit-area-thickness);
+    content: var(--tw-content);
+    --tw-translate-x: calc(calc(1 / 2 * 100%) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+    position: absolute;
+    left: 50%;
+  }
+
+  .handle:focus-visible {
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-color: var(--c-resizeable-handle-ring-focus);
+  }
+
+  .handle[aria-orientation="horizontal"] {
+    height: var(--c-resizeable-thickness);
+  }
+
+  .handle[aria-orientation="horizontal"]:after {
+    content: var(--tw-content);
+    left: calc(var(--spacing) * 0);
+    content: var(--tw-content);
+    height: var(--c-resizeable-hit-area-thickness);
+  }
+
+  .grip {
+    height: var(--c-resizeable-handle-length);
+    width: var(--c-resizeable-handle-thickness);
+    border-radius: var(--c-resizeable-handle-radius);
+    background-color: var(--c-resizeable-grip-bg);
+  }
+}
+/* tokens-to-module: end */

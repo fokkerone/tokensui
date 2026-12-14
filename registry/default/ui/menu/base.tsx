@@ -1,9 +1,12 @@
 "use client";
 
 import * as React from "react";
+import { withAsChild, type AsChildProp } from "@/registry/default/lib/as-child";
 import { cn } from "@/registry/default/lib/utils";
 import { Menu as MenuPrimitive } from "@base-ui/react";
 import { Check, ChevronRight, Circle } from "lucide-react";
+import styles from "./tokens.module.css";
+import local from "./menu.module.css";
 
 // Root - Groups all parts of the menu
 function Menu({ ...props }: React.ComponentProps<typeof MenuPrimitive.Root>) {
@@ -13,8 +16,8 @@ function Menu({ ...props }: React.ComponentProps<typeof MenuPrimitive.Root>) {
 // Trigger - A button that opens the menu
 function MenuTrigger({
   ...props
-}: React.ComponentProps<typeof MenuPrimitive.Trigger>) {
-  return <MenuPrimitive.Trigger data-slot="menu-trigger" {...props} />;
+}: React.ComponentProps<typeof MenuPrimitive.Trigger> & AsChildProp) {
+  return <MenuPrimitive.Trigger data-slot="menu-trigger" {...withAsChild(props, { nativeButton: true })} />;
 }
 
 // Portal - A portal element that moves the popup to a different part of the DOM
@@ -67,7 +70,7 @@ function MenuContent({
         anchor={anchor}
       >
         <MenuPopup
-          data-slot="autocomplete-content"
+          data-slot="menu-content"
           className={className}
           {...props}
         >
@@ -87,7 +90,8 @@ function MenuPopup({
       data-slot="menu-popup"
       {...props}
       className={cn(
-        "space-y-0.5 z-50 min-w-[8rem] overflow-hidden rounded-md border border-border bg-popover p-2 text-popover-foreground shadow-md shadow-black/5",
+        styles.root,
+        `z-50 overflow-hidden border ${local.popup}`,
         "origin-[var(--transform-origin)] transition-[transform,scale,opacity] data-[ending-style]:scale-90 data-[ending-style]:opacity-0 data-[starting-style]:scale-90 data-[starting-style]:opacity-0",
         props.className,
       )}
@@ -117,13 +121,12 @@ function MenuItem({
       data-slot="menu-item"
       {...props}
       className={cn(
-        "text-foreground relative flex cursor-default select-none items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-hidden transition-colors data-disabled:pointer-events-none data-disabled:opacity-50",
-        "[&_svg]:pointer-events-none [&_svg:not([role=img]):not([class*=text-])]:opacity-60 [&_svg:not([class*=size-])]:size-4 [&_svg]:shrink-0",
-        "focus:bg-accent focus:text-foreground",
-        "data-[highlighted=true]:bg-accent data-[highlighted=true]:text-accent-foreground",
-        inset && "ps-7",
+        `relative flex cursor-default select-none items-center outline-hidden transition-colors data-disabled:pointer-events-none ${local.item}`,
+        `[&_svg]:pointer-events-none [&_svg]:shrink-0`,
+        inset && local.itemInset,
+        styles.root,
         variant === "destructive" &&
-          "text-destructive hover:text-destructive focus:text-destructive hover:bg-destructive/5 focus:bg-destructive/5 data-[active=true]:bg-destructive/5",
+          local.itemDestructive,
         className,
       )}
     />
@@ -139,7 +142,7 @@ function MenuSeparator({
     <MenuPrimitive.Separator
       data-slot="menu-separator"
       {...props}
-      className={cn("-mx-2 my-1.5 h-px bg-muted", className)}
+      className={cn(`h-px ${local.separator}`, styles.root, className)}
     />
   );
 }
@@ -164,8 +167,9 @@ function MenuGroupLabel({
       data-slot="menu-group-label"
       {...props}
       className={cn(
-        "px-2 py-1.5 text-xs text-muted-foreground font-medium",
-        inset && "ps-7",
+        local.groupLabel,
+        styles.root,
+        inset && local.groupLabelInset,
         className,
       )}
     />
@@ -190,13 +194,13 @@ function MenuRadioItem({
       data-slot="menu-radio-item"
       {...props}
       className={cn(
-        "relative flex cursor-default select-none items-center rounded-md py-1.5 ps-6 pe-2 text-sm outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50",
+        `relative flex cursor-default select-none items-center ps-6 outline-hidden transition-colors data-disabled:pointer-events-none ${local.radioItem}`,
         className,
       )}
     >
       <span className="absolute start-1.5 flex h-3.5 w-3.5 items-center justify-center">
         <MenuPrimitive.RadioItemIndicator>
-          <Circle className="h-1.5 w-1.5 fill-primary stroke-primary" />
+          <Circle className={`h-1.5 w-1.5 ${local.circle}`} />
         </MenuPrimitive.RadioItemIndicator>
       </span>
       {children}
@@ -229,13 +233,13 @@ function MenuCheckboxItem({
       checked={checked}
       {...props}
       className={cn(
-        "relative flex gap-2 cursor-default select-none items-center rounded-md py-1.5 ps-7 pe-2 text-sm outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50",
+        `relative flex cursor-default select-none items-center outline-hidden transition-colors data-disabled:pointer-events-none ${local.checkboxItem}`,
         className,
       )}
     >
-      <span className="absolute start-2 flex h-3.5 w-3.5 items-center text-muted-foreground justify-center">
+      <span className={`absolute start-2 flex h-3.5 w-3.5 items-center justify-center ${local.checkboxItemSpan}`}>
         <MenuPrimitive.CheckboxItemIndicator>
-          <Check className="h-4 w-4 text-primary" />
+          <Check className={local.check} />
         </MenuPrimitive.CheckboxItemIndicator>
       </span>
       {children}
@@ -276,18 +280,16 @@ function MenuSubmenuTrigger({
       data-slot="menu-submenu-trigger"
       {...props}
       className={cn(
-        "flex cursor-default gap-2 select-none items-center rounded-md px-2 py-1.5 text-sm outline-hidden",
-        "focus:bg-accent focus:text-foreground",
-        "[&[data-popup-open]]:bg-accent [&[data-popup-open]]:text-foreground",
-        "[&>svg]:pointer-events-none [&_svg:not([role=img]):not([class*=text-])]:opacity-60 [&>svg:not([class*=size-])]:size-4 [&>svg]:shrink-0",
-        inset && "ps-7",
+        `flex cursor-default select-none items-center outline-hidden ${local.submenuTrigger}`,
+        `[&>svg]:pointer-events-none [&>svg]:shrink-0`,
+        inset && local.submenuTriggerInset,
         className,
       )}
     >
       {children}
       <ChevronRight
         data-slot="menu-submenu-trigger-indicator"
-        className="ms-auto size-3.5! rtl:rotate-180"
+        className={`ms-auto rtl:rotate-180 ${local.submenuTriggerIndicator}`}
       />
     </MenuPrimitive.SubmenuTrigger>
   );
@@ -302,7 +304,11 @@ function MenuShortcut({
     <span
       data-slot="menu-shortcut"
       {...props}
-      className={cn("ms-auto text-xs tracking-widest opacity-60", className)}
+      className={cn(
+        `ms-auto ${local.shortcut}`,
+        styles.root,
+        className,
+      )}
     />
   );
 }

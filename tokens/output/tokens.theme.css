@@ -345,6 +345,21 @@
 }
 
 @theme {
+  /* Radii -> replace Tailwind's default --radius-* so rounded-* follows --radius */
+  --components-radius-xs: var(--radius-sm);
+  --components-radius-sm: var(--radius-sm);
+  --components-radius-md: var(--radius-md);
+  --components-radius-lg: var(--radius-lg);
+  --components-radius-xl: var(--radius-xl);
+  --components-radius-full: 99rem;
+  --radius-xs: 0.225rem;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
   --container-sm: calc(var(--spacing) * 96);
   --container-md: calc(var(--spacing) * 128);
   --container-lg: calc(var(--spacing) * 192);

@@ -1,7 +1,9 @@
 import { cva } from "class-variance-authority";
+import tokenStyles from "./tokens.module.css";
+import local from "./field.module.css";
 
 const fieldVariants = cva(
-  "group/field data-[invalid=true]:text-destructive flex w-full gap-3",
+  `group/field flex w-full gap-3 ${tokenStyles.root} ${local.field2}`,
   {
     variants: {
       orientation: {

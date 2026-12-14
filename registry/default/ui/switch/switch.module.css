@@ -1,0 +1,58 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* switch: styles driven by --c-switch-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .switch:focus-visible {
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-color: var(--c-switch-ring-focus);
+    --tw-ring-offset-width: 2px;
+    --tw-ring-offset-shadow: var(--tw-ring-inset, ) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+    --tw-ring-offset-color: var(--c-switch-ring-offset-focus);
+  }
+
+  :where([data-invalid="true"]) .switch, .switch[aria-invalid="true"] {
+    border-color: var(--c-switch-border-invalid);
+    --tw-ring-color: var(--c-switch-ring-invalid);
+  }
+
+  .switch[data-unchecked] {
+    background-color: var(--c-switch-bg);
+  }
+
+  .switchSizeSm {
+    height: var(--c-switch-height-sm);
+    width: var(--c-switch-width-sm);
+  }
+
+  .switchSizeMd {
+    height: var(--c-switch-height-md);
+    width: var(--c-switch-width-md);
+  }
+
+  .switchSizeLg {
+    height: var(--c-switch-height-lg);
+    width: var(--c-switch-width-lg);
+  }
+
+  .switchSizeXl {
+    height: var(--c-switch-height-xl);
+    width: var(--c-switch-width-xl);
+  }
+
+  .switchPermanentTrue {
+    background-color: var(--c-switch-permanent-true-bg);
+  }
+
+  .switchPermanentFalse[data-checked] {
+    background-color: var(--c-switch-permanent-false-bg-checked);
+  }
+
+  .thumb {
+    background-color: var(--c-switch-thumb-bg);
+  }
+}
+/* tokens-to-module: end */

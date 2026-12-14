@@ -2,14 +2,41 @@
    Source: tokens/components/number-field.json
    Run: npm run tokens:build */
 
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 @layer component-tokens {
   .root {
-    --number-field-height-sm: var(--component-height-sm);
-    --number-field-height-md: var(--component-height-md);
-    --number-field-height-lg: var(--component-height-lg);
-    --number-field-px-sm: var(--component-px-sm);
-    --number-field-px-md: var(--component-px-md);
-    --number-field-px-lg: var(--component-px-lg);
-    --number-field-radius: var(--component-radius-md);
+    --c-number-field-height-sm: var(--number-field-height-sm, var(--components-height-sm));
+    --c-number-field-height-md: var(--number-field-height-md, var(--components-height-md));
+    --c-number-field-height-lg: var(--number-field-height-lg, var(--components-height-lg));
+    --c-number-field-text-sm: var(--number-field-text-sm, var(--components-text-md));
+    --c-number-field-text-md: var(--number-field-text-md, var(--components-text-md));
+    --c-number-field-text-lg: var(--number-field-text-lg, var(--components-text-lg));
+    --c-number-field-icon-size-sm: var(--number-field-icon-size-sm, calc(var(--spacing) * 3));
+    --c-number-field-icon-size-md: var(--number-field-icon-size-md, calc(var(--spacing) * 3.5));
+    --c-number-field-icon-size-lg: var(--number-field-icon-size-lg, calc(var(--spacing) * 4));
+    --c-number-field-radius: var(--number-field-radius, var(--components-radius-md));
+    --c-number-field-border-width: var(--number-field-border-width, 1px);
+    --c-number-field-gap: var(--number-field-gap, var(--components-gap-xs));
+    --c-number-field-input-border: var(--number-field-input-border, var(--input));
+    --c-number-field-input-ring-focus: var(--number-field-input-ring-focus, color-mix(in oklab, var(--ring) 30%, transparent));
+    --c-number-field-input-border-focus: var(--number-field-input-border-focus, var(--ring));
+    --c-number-field-input-border-invalid: var(--number-field-input-border-invalid, color-mix(in oklab, var(--destructive) 60%, transparent));
+    --c-number-field-input-ring-invalid: var(--number-field-input-ring-invalid, color-mix(in oklab, var(--destructive) 10%, transparent));
+    --c-number-field-button-fg: var(--number-field-button-fg, var(--foreground));
+    --c-number-field-button-border: var(--number-field-button-border, var(--input));
+    --c-number-field-button-ring-focus: var(--number-field-button-ring-focus, color-mix(in oklab, var(--ring) 30%, transparent));
+    --c-number-field-button-border-focus: var(--number-field-button-border-focus, var(--ring));
+    --c-number-field-button-bg-hover: var(--number-field-button-bg-hover, var(--muted));
+    --c-number-field-button-ring-offset: var(--number-field-button-ring-offset, var(--background));
+    --c-number-field-group-shadow-color: var(--number-field-group-shadow-color, color-mix(in oklab, var(--black) 5%, transparent));
+    --c-number-field-group-fg: var(--number-field-group-fg, var(--foreground));
+    --c-number-field-label-fg: var(--number-field-label-fg, var(--foreground));
+  }
+
+  :global(.dark) .root {
+    --c-number-field-input-border-invalid: var(--number-field-input-border-invalid, var(--destructive));
+    --c-number-field-input-ring-invalid: var(--number-field-input-ring-invalid, color-mix(in oklab, var(--destructive) 20%, transparent));
   }
 }

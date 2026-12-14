@@ -1,0 +1,22 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* preview-card: styles driven by --c-preview-card-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .popup {
+    background-color: var(--c-preview-card-popup-bg);
+    color: var(--c-preview-card-popup-fg);
+    outline-color: var(--c-preview-card-popup-ring);
+  }
+
+  .arrowPath {
+    fill: var(--c-preview-card-arrow-path-bg);
+  }
+
+  .arrowPath2 {
+    fill: var(--c-preview-card-arrow-path-border);
+  }
+}
+/* tokens-to-module: end */

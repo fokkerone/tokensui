@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Textarea as BaseTextarea } from "./base";
-import { Textarea as RadixTextarea } from "./radix";
+import { Textarea as RadixTextarea } from "./base";
 
 const meta = {
   title: "UI/Textarea",

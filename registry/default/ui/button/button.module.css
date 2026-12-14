@@ -1,0 +1,279 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* Button component-token styles. Only properties driven by --c-button-* tokens
+   live here; layout, transitions, focus and utility behaviour stay Tailwind
+   in variants.ts. Sits in @layer components so Tailwind utilities (and
+   className) still win. */
+
+@layer components {
+  .button {
+    text-transform: var(--c-button-text-transform);
+  }
+
+  /* ── Variants ─────────────────────────────────────────── */
+  .default {
+    background-color: var(--c-button-default-bg);
+    color: var(--c-button-default-fg);
+    border-color: var(--c-button-default-border);
+    box-shadow: var(--c-button-default-shadow);
+  }
+  .default:hover {
+    background-color: var(--c-button-default-bg-hover);
+  }
+  .destructive {
+    background-color: var(--c-button-destructive-bg);
+    color: var(--c-button-destructive-fg);
+    border-color: var(--c-button-destructive-border);
+    box-shadow: var(--c-button-destructive-shadow);
+  }
+  .destructive:hover {
+    background-color: var(--c-button-destructive-bg-hover);
+  }
+  .secondary {
+    background-color: var(--c-button-secondary-bg);
+    color: var(--c-button-secondary-fg);
+    border-color: var(--c-button-secondary-border);
+    box-shadow: var(--c-button-secondary-shadow);
+  }
+  .secondary:hover {
+    background-color: var(--c-button-secondary-bg-hover);
+  }
+  .outline {
+    background-color: var(--c-button-outline-bg);
+    color: var(--c-button-outline-fg);
+    border-color: var(--c-button-outline-border);
+    box-shadow: var(--c-button-outline-shadow);
+  }
+  .outline:hover {
+    background-color: var(--c-button-outline-bg-hover);
+    color: var(--c-button-outline-fg-hover);
+  }
+  .ghost {
+    background-color: var(--c-button-ghost-bg);
+    color: var(--c-button-ghost-fg);
+    border-color: var(--c-button-ghost-border);
+  }
+  .ghost:hover {
+    background-color: var(--c-button-ghost-bg-hover);
+    color: var(--c-button-ghost-fg-hover);
+  }
+  .link {
+    color: var(--c-button-link-fg);
+    border-color: transparent;
+  }
+  .icon {
+    background-color: var(--c-button-icon-bg);
+    color: var(--c-button-icon-fg);
+    border-color: var(--c-button-icon-border);
+  }
+  .icon:hover {
+    background-color: var(--c-button-icon-bg-hover);
+    color: var(--c-button-icon-fg-hover);
+  }
+  .dashed {
+    background-color: var(--c-button-dashed-bg);
+    color: var(--c-button-dashed-fg);
+    border-color: var(--c-button-dashed-border);
+  }
+  .dashed:hover {
+    background-color: var(--c-button-dashed-bg-hover);
+    color: var(--c-button-dashed-fg-hover);
+  }
+  /* ── Sizes ────────────────────────────────────────────── */
+  .xs {
+    height: var(--c-button-height-xs);
+    min-width: var(--c-button-min-width-xs);
+    padding-inline: var(--c-button-px-xs);
+    gap: var(--c-button-gap-xs);
+    border-width: var(--c-button-border-width-xs);
+    border-radius: var(--c-button-radius-xs);
+    font-size: var(--c-button-text-xs);
+    font-weight: var(--c-button-font-weight-xs);
+    letter-spacing: var(--c-button-tracking-xs);
+    line-height: var(--c-button-line-height-xs);
+  }
+  
+  .xs:has([data-icon="inline-end"]) {
+    padding-right: var(--c-button-icon-px-xs);
+  }
+  .xs:has([data-icon="inline-start"]) {
+    padding-left: var(--c-button-icon-px-xs);
+  }
+  .xs svg:not([class*="size-"]) {
+    width: var(--c-button-icon-size-xs);
+    height: var(--c-button-icon-size-xs);
+  }
+  .sm {
+    height: var(--c-button-height-sm);
+    min-width: var(--c-button-min-width-sm);
+    padding-inline: var(--c-button-px-sm);
+    gap: var(--c-button-gap-sm);
+    border-width: var(--c-button-border-width-sm);
+    border-radius: var(--c-button-radius-sm);
+    font-size: var(--c-button-text-sm);
+    font-weight: var(--c-button-font-weight-sm);
+    letter-spacing: var(--c-button-tracking-sm);
+    line-height: var(--c-button-line-height-sm);
+  }
+  .sm:has([data-icon="inline-end"]) {
+    padding-right: var(--c-button-icon-px-sm);
+  }
+  .sm:has([data-icon="inline-start"]) {
+    padding-left: var(--c-button-icon-px-sm);
+  }
+  .sm svg:not([class*="size-"]) {
+    width: var(--c-button-icon-size-sm);
+    height: var(--c-button-icon-size-sm);
+  }
+  .md {
+    height: var(--c-button-height-md);
+    min-width: var(--c-button-min-width-md);
+    padding-inline: var(--c-button-px-md);
+    gap: var(--c-button-gap-md);
+    border-width: var(--c-button-border-width-md);
+    border-radius: var(--c-button-radius-md);
+    font-size: var(--c-button-text-md);
+    font-weight: var(--c-button-font-weight-md);
+    letter-spacing: var(--c-button-tracking-md);
+    line-height: var(--c-button-line-height-md);
+  }
+  .md:has([data-icon="inline-end"]) {
+    padding-right: var(--c-button-icon-px-md);
+  }
+  .md:has([data-icon="inline-start"]) {
+    padding-left: var(--c-button-icon-px-md);
+  }
+  .md svg:not([class*="size-"]) {
+    width: var(--c-button-icon-size-md);
+    height: var(--c-button-icon-size-md);
+  }
+  .lg {
+    height: var(--c-button-height-lg);
+    min-width: var(--c-button-min-width-lg);
+    padding-inline: var(--c-button-px-lg);
+    gap: var(--c-button-gap-lg);
+    border-width: var(--c-button-border-width-lg);
+    border-radius: var(--c-button-radius-lg);
+    font-size: var(--c-button-text-lg);
+    font-weight: var(--c-button-font-weight-lg);
+    letter-spacing: var(--c-button-tracking-lg);
+    line-height: var(--c-button-line-height-lg);
+  }
+  .lg:has([data-icon="inline-end"]) {
+    padding-right: var(--c-button-icon-px-lg);
+  }
+  .lg:has([data-icon="inline-start"]) {
+    padding-left: var(--c-button-icon-px-lg);
+  }
+  .lg svg:not([class*="size-"]) {
+    width: var(--c-button-icon-size-lg);
+    height: var(--c-button-icon-size-lg);
+  }
+  .xl {
+    height: var(--c-button-height-xl);
+    min-width: var(--c-button-min-width-xl);
+    padding-inline: var(--c-button-px-xl);
+    gap: var(--c-button-gap-xl);
+    border-width: var(--c-button-border-width-xl);
+    border-radius: var(--c-button-radius-xl);
+    font-size: var(--c-button-text-xl);
+    font-weight: var(--c-button-font-weight-xl);
+    letter-spacing: var(--c-button-tracking-xl);
+    line-height: var(--c-button-line-height-xl);
+  }
+  .xl:has([data-icon="inline-end"]) {
+    padding-right: var(--c-button-icon-px-xl);
+  }
+  .xl:has([data-icon="inline-start"]) {
+    padding-left: var(--c-button-icon-px-xl);
+  }
+  .xl svg:not([class*="size-"]) {
+    width: var(--c-button-icon-size-xl);
+    height: var(--c-button-icon-size-xl);
+  }
+
+  /* Icon-only sizes (also reachable as size="icon", = md) */
+  .iconXs {
+    width: var(--c-button-icon-only-size-xs);
+    height: var(--c-button-icon-only-size-xs);
+    border-width: var(--c-button-border-width-xs);
+    border-radius: var(--c-button-radius-xs);
+  }
+  .iconXs svg:not([class*="size-"]) {
+    width: var(--c-button-icon-size-xs);
+    height: var(--c-button-icon-size-xs);
+  }
+  .iconSm {
+    width: var(--c-button-icon-only-size-sm);
+    height: var(--c-button-icon-only-size-sm);
+    border-width: var(--c-button-border-width-sm);
+    border-radius: var(--c-button-radius-sm);
+  }
+  .iconSm svg:not([class*="size-"]) {
+    width: var(--c-button-icon-size-sm);
+    height: var(--c-button-icon-size-sm);
+  }
+  .iconMd {
+    width: var(--c-button-icon-only-size-md);
+    height: var(--c-button-icon-only-size-md);
+    border-width: var(--c-button-border-width-md);
+    border-radius: var(--c-button-radius-md);
+  }
+  .iconMd svg:not([class*="size-"]) {
+    width: var(--c-button-icon-size-md);
+    height: var(--c-button-icon-size-md);
+  }
+  .iconLg {
+    width: var(--c-button-icon-only-size-lg);
+    height: var(--c-button-icon-only-size-lg);
+    border-width: var(--c-button-border-width-lg);
+    border-radius: var(--c-button-radius-lg);
+  }
+  .iconLg svg:not([class*="size-"]) {
+    width: var(--c-button-icon-size-lg);
+    height: var(--c-button-icon-size-lg);
+  }
+  .iconXl {
+    width: var(--c-button-icon-only-size-xl);
+    height: var(--c-button-icon-only-size-xl);
+    border-width: var(--c-button-border-width-xl);
+    border-radius: var(--c-button-radius-xl);
+  }
+  .iconXl svg:not([class*="size-"]) {
+    width: var(--c-button-icon-size-xl);
+    height: var(--c-button-icon-size-xl);
+  }
+}
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .button:focus-visible {
+    border-color: var(--c-button-border-focus);
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(var(--c-button-ring-width) + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-color: var(--c-button-ring);
+  }
+
+  .button:disabled {
+    opacity: var(--c-button-opacity-disabled);
+  }
+
+  .button[aria-invalid="true"] {
+    border-color: var(--c-button-border-invalid);
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(var(--c-button-ring-width) + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-color: var(--c-button-ring-invalid);
+  }
+
+  .buttonDestructive:focus-visible {
+    border-color: var(--c-button-destructive-border-focus);
+    --tw-ring-color: var(--c-button-destructive-ring);
+  }
+
+  .buttonDashed {
+    --tw-shadow: var(--c-button-dashed-shadow);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+}
+/* tokens-to-module: end */

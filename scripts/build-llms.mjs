@@ -143,6 +143,12 @@ async function generateLLMsData() {
       }
     }
 
+    content += "## LLM Wiki\n";
+    content +=
+      "- [Component wiki index](https://toui.dev/wiki/llms.txt): One page per component with API, design tokens, docs, examples, full source code and change history\n";
+    content +=
+      "- [Full component wiki](https://toui.dev/wiki/llms-full.txt): All wiki pages in a single file\n\n";
+
     // Write to public/llms.txt
     const outputPath = join(process.cwd(), "public", "llms.txt");
     await writeFile(outputPath, content, "utf-8");

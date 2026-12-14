@@ -9,6 +9,7 @@
     "radix-ui"
   ],
   "registryDependencies": [
+    "@toui/tokens",
     "@toui/dropdown-menu"
   ],
   "files": [

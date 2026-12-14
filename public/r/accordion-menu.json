@@ -6,6 +6,9 @@
     "class-variance-authority",
     "lucide-react"
   ],
+  "registryDependencies": [
+    "@toui/tokens"
+  ],
   "files": [
     {
       "path": "registry/default/ui/accordion-menu.tsx",

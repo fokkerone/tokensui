@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Mail } from "lucide-react";
 import { InputGroup as BaseInputGroup } from "./base";
-import { InputGroup as RadixInputGroup } from "./radix";
+import { InputGroup as RadixInputGroup } from "./base";
 import { Input } from "../input/base";
 
 const meta = {

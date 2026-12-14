@@ -5,7 +5,7 @@ import {
   CardHeader,
   CardHeading,
   CardTitle,
-} from "@/registry/default/ui/card/radix";
+} from "@/registry/default/ui/card/base";
 import { Rating } from "@/registry/default/ui/rating";
 
 export default function RatingStatisticsDemo() {

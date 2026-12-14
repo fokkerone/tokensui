@@ -1,0 +1,48 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* carousel: styles driven by --c-carousel-* tokens. Plain Tailwind classes stay in the components. */
+
+/* tokens-to-module: start (generated, rerun the script instead of editing) */
+@layer components {
+  .contentOrientationHorizontal {
+    margin-left: calc(var(--c-carousel-gap) * -1);
+  }
+
+  .contentOrientationVertical {
+    margin-top: calc(var(--c-carousel-gap) * -1);
+  }
+
+  .itemOrientationHorizontal {
+    padding-left: var(--c-carousel-gap);
+  }
+
+  .itemOrientationVertical {
+    padding-top: var(--c-carousel-gap);
+  }
+
+  .previous {
+    border-radius: var(--c-carousel-nav-radius);
+  }
+
+  .previousOrientationHorizontal {
+    left: calc(var(--c-carousel-nav-offset) * -1);
+  }
+
+  .previousOrientationVertical {
+    top: calc(var(--c-carousel-nav-offset) * -1);
+  }
+
+  .next {
+    border-radius: var(--c-carousel-nav-radius);
+  }
+
+  .nextOrientationHorizontal {
+    right: calc(var(--c-carousel-nav-offset) * -1);
+  }
+
+  .nextOrientationVertical {
+    bottom: calc(var(--c-carousel-nav-offset) * -1);
+  }
+}
+/* tokens-to-module: end */

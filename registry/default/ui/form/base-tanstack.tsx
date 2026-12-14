@@ -8,6 +8,8 @@ import {
   createFormHook as createTanstackFormHook,
 } from "@tanstack/react-form";
 import { cn } from "@/lib/utils";
+import tokenStyles from "./tokens.module.css";
+import local from "./form.module.css";
 
 const { fieldContext, formContext, useFieldContext } = createFormHookContexts();
 
@@ -63,7 +65,7 @@ function FieldLabel({
     <Label
       data-slot="field-label"
       data-error={!isValid}
-      className={cn("data-[error=true]:text-destructive", className)}
+      className={cn(`${tokenStyles.root} ${local.fieldLabel}`, className)}
       htmlFor={formItemId}
       {...props}
     />
@@ -98,7 +100,7 @@ function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="field-description"
       id={formDescriptionId}
-      className={cn("text-muted-foreground text-sm", className)}
+      className={cn(`text-sm ${tokenStyles.root} ${local.fieldDescription}`, className)}
       {...props}
     />
   );
@@ -119,7 +121,7 @@ function FieldMessage({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="field-message"
       id={formMessageId}
-      className={cn("text-destructive text-sm", className)}
+      className={cn(`text-sm ${tokenStyles.root} ${local.fieldMessage}`, className)}
       {...props}
     >
       {body}

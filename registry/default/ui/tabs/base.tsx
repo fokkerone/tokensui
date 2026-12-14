@@ -1,13 +1,16 @@
 "use client";
 
 import * as React from "react";
+import { withAsChild, type AsChildProp } from "@/registry/default/lib/as-child";
 import { cn } from "@/registry/default/lib/utils";
 import { Tabs as BaseTabs } from "@base-ui/react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { tabsListVariants, tabsTriggerVariants } from "./variants";
+import tokenStyles from "./tokens.module.css";
+import local from "./tabs.module.css";
 // Variants for TabsContent
 const tabsContentVariants = cva(
-  "mt-2.5 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+  `mt-2.5 focus-visible:outline-hidden focus-visible:ring-offset-2 ${tokenStyles.root} ${local.content}`,
   {
     variants: {
       variant: {
@@ -64,14 +67,14 @@ function TabsList({
 function TabsTrigger({
   className,
   ...props
-}: React.ComponentProps<typeof BaseTabs.Tab>) {
+}: React.ComponentProps<typeof BaseTabs.Tab> & AsChildProp) {
   const { variant, size } = React.useContext(TabsContext);
 
   return (
     <BaseTabs.Tab
       data-slot="tabs-trigger"
       className={cn(tabsTriggerVariants({ variant, size }), className)}
-      {...props}
+      {...withAsChild(props, { nativeButton: true })}
     />
   );
 }

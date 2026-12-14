@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { TooltipProvider } from "@/registry/default/ui/tooltip/radix";
+import { TooltipProvider } from "@/registry/default/ui/tooltip/base";
 import { Provider as JotaiProvider } from "jotai";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 

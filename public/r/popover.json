@@ -2,10 +2,14 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "popover",
   "dependencies": [],
+  "registryDependencies": [
+    "@toui/tokens",
+    "@toui/popover-base"
+  ],
   "files": [
     {
       "path": "registry/default/ui/popover/index.tsx",
-      "content": "export * from './radix'\n",
+      "content": "export * from './base'\n",
       "type": "registry:ui",
       "target": "components/ui/popover/index.tsx"
     }

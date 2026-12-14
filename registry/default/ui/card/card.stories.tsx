@@ -14,7 +14,7 @@ import {
   CardDescription as RadixCardDescription,
   CardContent as RadixCardContent,
   CardFooter as RadixCardFooter,
-} from "./radix";
+} from "./base";
 
 const meta = {
   title: "UI/Card",

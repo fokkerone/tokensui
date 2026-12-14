@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Button as BaseButton } from "./base";
-import { Button as RadixButton } from "./radix";
 
 import { Activity, Mail, Tag } from "lucide-react";
 
@@ -61,12 +60,11 @@ export const Playground: Story = {
     return (
       <div className="flex flex-wrap items-center gap-0.5">
         <BaseButton {...args} />
-        <RadixButton {...radixArgs} />
 
         <BaseButton {...args} data-icon="inline-end">
           {args.children} <Activity />
         </BaseButton>
-        <RadixButton {...radixArgs} />
+
       </div>
     );
   },
@@ -74,12 +72,7 @@ export const Playground: Story = {
 
 export const Base: Story = {};
 
-export const Radix: Story = {
-  render: (args) => {
-    const { className, style, ...radixArgs } = args;
-    return <RadixButton {...radixArgs} />;
-  },
-};
+
 
 export const AllVariants: Story = {
   render: () => (
@@ -103,13 +96,6 @@ export const AllVariants: Story = {
           Radix UI
         </p>
         <div className="flex flex-wrap items-center gap-3">
-          <RadixButton variant="default">Default</RadixButton>
-          <RadixButton variant="outline">Outline</RadixButton>
-          <RadixButton variant="dashed">Dashed</RadixButton>
-          <RadixButton variant="secondary">Secondary</RadixButton>
-          <RadixButton variant="ghost">Ghost</RadixButton>
-          <RadixButton variant="destructive">Destructive</RadixButton>
-          <RadixButton variant="link">Link</RadixButton>
         </div>
       </div>
     </div>
@@ -146,11 +132,6 @@ export const AllSizes: Story = {
           Radix UI
         </p>
         <div className="flex flex-wrap items-center gap-3">
-          <RadixButton size="xs">Extra Small</RadixButton>
-          <RadixButton size="sm">Small</RadixButton>
-          <RadixButton size="md">Medium</RadixButton>
-          <RadixButton size="lg">Large</RadixButton>
-          <RadixButton size="xl">Extra Large</RadixButton>
         </div>
       </div>
     </div>

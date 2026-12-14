@@ -2,14 +2,37 @@
    Source: tokens/components/checkbox.json
    Run: npm run tokens:build */
 
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 @layer component-tokens {
   .root {
-    --checkbox-size-sm: calc(var(--spacing) * 4);
-    --checkbox-size-md: calc(var(--spacing) * 4.5);
-    --checkbox-size-lg: calc(var(--spacing) * 5);
-    --checkbox-icon-size-sm: calc(var(--spacing) * 3);
-    --checkbox-icon-size-md: calc(var(--spacing) * 3.5);
-    --checkbox-icon-size-lg: calc(var(--spacing) * 4);
-    --checkbox-radius: var(--component-radius-xs);
+    --c-checkbox-size-sm: var(--checkbox-size-sm, calc(var(--spacing) * 4));
+    --c-checkbox-size-md: var(--checkbox-size-md, calc(var(--spacing) * 4.5));
+    --c-checkbox-size-lg: var(--checkbox-size-lg, calc(var(--spacing) * 5));
+    --c-checkbox-icon-size-sm: var(--checkbox-icon-size-sm, calc(var(--spacing) * 3));
+    --c-checkbox-icon-size-md: var(--checkbox-icon-size-md, calc(var(--spacing) * 3.5));
+    --c-checkbox-icon-size-lg: var(--checkbox-icon-size-lg, calc(var(--spacing) * 4));
+    --c-checkbox-radius: var(--checkbox-radius, var(--components-radius-xs));
+    --c-checkbox-border-width: var(--checkbox-border-width, 1px);
+    --c-checkbox-indicator-fg: var(--checkbox-indicator-fg, currentcolor);
+    --c-checkbox-bg: var(--checkbox-bg, var(--background));
+    --c-checkbox-border: var(--checkbox-border, var(--input));
+    --c-checkbox-ring-offset: var(--checkbox-ring-offset, var(--background));
+    --c-checkbox-ring-focus: var(--checkbox-ring-focus, var(--ring));
+    --c-checkbox-border-invalid: var(--checkbox-border-invalid, color-mix(in oklab, var(--destructive) 60%, transparent));
+    --c-checkbox-ring-invalid: var(--checkbox-ring-invalid, color-mix(in oklab, var(--destructive) 10%, transparent));
+    --c-checkbox-invalid-true-border: var(--checkbox-invalid-true-border, color-mix(in oklab, var(--destructive) 60%, transparent));
+    --c-checkbox-invalid-true-ring: var(--checkbox-invalid-true-ring, color-mix(in oklab, var(--destructive) 10%, transparent));
+    --c-checkbox-bg-checked: var(--checkbox-bg-checked, var(--primary));
+    --c-checkbox-border-checked: var(--checkbox-border-checked, var(--primary));
+    --c-checkbox-fg-checked: var(--checkbox-fg-checked, var(--primary-foreground));
+  }
+
+  :global(.dark) .root {
+    --c-checkbox-border-invalid: var(--checkbox-border-invalid, var(--destructive));
+    --c-checkbox-ring-invalid: var(--checkbox-ring-invalid, color-mix(in oklab, var(--destructive) 20%, transparent));
+    --c-checkbox-invalid-true-border: var(--checkbox-invalid-true-border, var(--destructive));
+    --c-checkbox-invalid-true-ring: var(--checkbox-invalid-true-ring, color-mix(in oklab, var(--destructive) 20%, transparent));
   }
 }

@@ -2,6 +2,8 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import tokenStyles from "./tokens.module.css";
+import local from "./progress.module.css";
 
 interface ProgressCircleProps extends React.ComponentProps<"div"> {
   /**
@@ -117,7 +119,7 @@ function ProgressCircle({
           strokeLinecap={trackMode === "complement" ? "round" : undefined}
           strokeDasharray={trackDashArray}
           strokeDashoffset={trackDashOffset}
-          className={cn("text-secondary", trackClassName)}
+          className={cn(`${tokenStyles.root} ${local.circleTrack}`, trackClassName)}
         />
         <circle
           data-slot="progress-circle-indicator"
@@ -131,7 +133,7 @@ function ProgressCircle({
           strokeDashoffset={indicatorDashOffset}
           strokeLinecap="round"
           className={cn(
-            "text-primary transition-all duration-300 ease-in-out",
+            `transition-all duration-300 ease-in-out ${tokenStyles.root} ${local.circleIndicator}`,
             indicatorClassName,
           )}
         />
@@ -228,7 +230,7 @@ const CircularProgress = ({
       >
         {/* Track */}
         <circle
-          className={cn("stroke-primary/25", className)}
+          className={cn(`${tokenStyles.root} ${local.circleCircle}`, className)}
           cx={size / 2}
           cy={size / 2}
           fill="transparent"
@@ -240,7 +242,7 @@ const CircularProgress = ({
         />
         {/* Indicator */}
         <circle
-          className={cn("stroke-primary", progressClassName)}
+          className={cn(`${tokenStyles.root} ${local.circleCircle2}`, progressClassName)}
           cx={size / 2}
           cy={size / 2}
           fill="transparent"

@@ -1,0 +1,147 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* Badge component-token styles. Only properties driven by --c-badge-* tokens
+   live here; layout, appearance (solid/light/outline/ghost) and shape stay
+   Tailwind in variants.ts. Sits in @layer components so utilities win.
+   */
+
+@layer components {
+  .badge {
+    border-width: var(--c-badge-border-width);
+    border-radius: var(--c-badge-radius);
+    font-weight: var(--c-badge-font-weight);
+  }
+
+  /* base: transparent border, focus ring in the badge colour */
+  .badge {
+    border-color: var(--c-badge-border);
+    --tw-ring-offset-color: var(--c-badge-ring-offset);
+  }
+  .badge:focus {
+    --tw-ring-color: var(--badge-bg);
+  }
+  @supports (color: color-mix(in lab, red, red)) {
+    .badge:focus {
+      --tw-ring-color: color-mix(in oklab, var(--badge-bg) 50%, transparent);
+    }
+  }
+
+  /* ── Colour slots: appearance classes consume --badge-bg/-text/-text-light ── */
+  .primary {
+    --badge-bg: var(--c-badge-primary-bg);
+    --badge-text: var(--c-badge-primary-fg);
+    --badge-text-light: var(--c-badge-primary-light-fg);
+  }
+  .secondary {
+    --badge-bg: var(--c-badge-secondary-bg);
+    --badge-text: var(--c-badge-secondary-fg);
+    --badge-text-light: var(--c-badge-secondary-light-fg);
+  }
+  .success {
+    --badge-bg: var(--c-badge-success-bg);
+    --badge-text: var(--c-badge-success-fg);
+    --badge-text-light: var(--c-badge-success-light-fg);
+  }
+  .warning {
+    --badge-bg: var(--c-badge-warning-bg);
+    --badge-text: var(--c-badge-warning-fg);
+    --badge-text-light: var(--c-badge-warning-light-fg);
+  }
+  .info {
+    --badge-bg: var(--c-badge-info-bg);
+    --badge-text: var(--c-badge-info-fg);
+    --badge-text-light: var(--c-badge-info-light-fg);
+  }
+  .destructive {
+    --badge-bg: var(--c-badge-destructive-bg);
+    --badge-text: var(--c-badge-destructive-fg);
+    --badge-text-light: var(--c-badge-destructive-light-fg);
+  }
+
+  /* ── Sizes ──────────────────────────────────────────────── */
+  .sm {
+    height: var(--c-badge-height-sm);
+    padding-inline: var(--c-badge-px-sm);
+    gap: var(--c-badge-gap-sm);
+    font-size: var(--c-badge-text-sm);
+    min-width: var(--c-badge-min-width-sm);
+  }
+  .sm svg {
+    width: var(--c-badge-icon-size-sm);
+    height: var(--c-badge-icon-size-sm);
+  }
+  .md {
+    height: var(--c-badge-height-md);
+    padding-inline: var(--c-badge-px-md);
+    gap: var(--c-badge-gap-md);
+    font-size: var(--c-badge-text-md);
+    min-width: var(--c-badge-min-width-md);
+  }
+  .md svg {
+    width: var(--c-badge-icon-size-md);
+    height: var(--c-badge-icon-size-md);
+  }
+  .md:has([data-icon='inline-start']) {
+    padding-left: var(--c-badge-px-sm);
+  }
+  .md:has([data-icon='inline-end']) {
+    padding-right: var(--c-badge-px-sm);
+  }
+  .lg {
+    height: var(--c-badge-height-lg);
+    padding-inline: var(--c-badge-px-lg);
+    gap: var(--c-badge-gap-lg);
+    font-size: var(--c-badge-text-lg);
+    min-width: var(--c-badge-min-width-lg);
+  }
+  .lg svg {
+    width: var(--c-badge-icon-size-lg);
+    height: var(--c-badge-icon-size-lg);
+  }
+
+  /* ── Appearance: consumes the colour slots (after the slots so it wins like before) ── */
+  /* legacy variant="outline" = secondary slots + outline look */
+  .outline {
+    background-color: var(--c-badge-outline-bg);
+    border-color: var(--badge-bg);
+  }
+  @supports (color: color-mix(in lab, red, red)) {
+    .outline {
+      border-color: color-mix(in oklch, var(--badge-bg) 60%, transparent);
+    }
+  }
+  .appearanceDefault {
+    background-color: var(--badge-bg);
+    color: var(--badge-text);
+  }
+  .appearanceLight {
+    background-color: var(--badge-bg);
+    border-color: var(--badge-bg);
+  }
+  @supports (color: color-mix(in lab, red, red)) {
+    .appearanceLight {
+      background-color: color-mix(in oklch, var(--badge-bg) 20%, transparent);
+      border-color: color-mix(in oklch, var(--badge-bg) 30%, transparent);
+    }
+  }
+  .appearanceOutline {
+    background-color: var(--c-badge-outline-bg);
+    border-color: var(--badge-bg);
+  }
+  @supports (color: color-mix(in lab, red, red)) {
+    .appearanceOutline {
+      border-color: color-mix(in oklch, var(--badge-bg) 60%, transparent);
+    }
+  }
+  .appearanceGhost {
+    background-color: var(--c-badge-ghost-bg);
+    border-color: var(--c-badge-ghost-border);
+  }
+
+  /* ── BadgeButton ── */
+  .buttonDestructive {
+    background-color: var(--c-badge-button-destructive-bg);
+    color: var(--c-badge-button-destructive-fg);
+  }
+}

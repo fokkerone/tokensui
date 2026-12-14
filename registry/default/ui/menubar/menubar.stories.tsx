@@ -14,7 +14,7 @@ import {
   MenubarContent as RadixMenubarContent,
   MenubarItem as RadixMenubarItem,
   MenubarSeparator as RadixMenubarSeparator,
-} from "./radix";
+} from "./base";
 
 const meta = {
   title: "UI/Menubar",

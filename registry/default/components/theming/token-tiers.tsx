@@ -14,13 +14,13 @@ export default function TokenTierDiagram() {
       label: 'Tier 2 — Semantic',
       sublabel: 'tokens/semantic/**',
       color: 'bg-secondary text-secondary-foreground border-border',
-      items: ['--primary', '--background', '--radius', '--component-height-md', '--component-px-md'],
+      items: ['--primary', '--background', '--radius', '--components-height-md', '--components-px-md'],
     },
     {
       label: 'Tier 3 — Component',
       sublabel: 'tokens/components/**',
       color: 'bg-primary/10 text-foreground border-primary/20',
-      items: ['--button-height-md', '--input-height-md', '--badge-px-md', '--badge-radius-md'],
+      items: ['--c-button-height-md', '--c-input-height-md', '--c-badge-px-md', '--badge-radius-md'],
     },
   ]
 

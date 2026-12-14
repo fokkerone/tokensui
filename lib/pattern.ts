@@ -52,9 +52,6 @@ export function getAvailableLibraries(
   component: PatternComponentItem,
 ): UiLibrary[] {
   const libs: UiLibrary[] = ["base"];
-  if (component.cache.radix && component.cache.radix.length > 0) {
-    libs.push("radix");
-  }
   return libs;
 }
 
@@ -80,9 +77,7 @@ export async function loadPatternExamples(
 
   // Determine which cache names to load
   const cacheNames =
-    library === "radix" && component.cache.radix
-      ? component.cache.radix
-      : component.cache.base;
+    component.cache.base;
 
   for (const cacheName of cacheNames) {
     try {

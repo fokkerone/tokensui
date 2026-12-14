@@ -7,22 +7,22 @@
     },
     "gap": {
       "$type": "dimension",
-      "$value": "var(--component-gap-xs)",
+      "$value": "var(--components-gap-xs)",
       "$description": "0.25rem — gap between toggle icon and label (gap-1)"
     },
     "px": {
       "$type": "dimension",
-      "$value": "var(--component-px-xs)",
+      "$value": "var(--components-px-xs)",
       "$description": "0.5rem — label horizontal padding (px-2)"
     },
     "py": {
       "$type": "dimension",
-      "$value": "var(--component-px-2xs)",
+      "$value": "var(--components-px-2xs)",
       "$description": "0.375rem — label vertical padding (py-1.5)"
     },
     "radius": {
       "$type": "dimension",
-      "$value": "var(--component-radius-xs)",
+      "$value": "var(--components-radius-xs)",
       "$description": "Label corner radius (rounded-sm)"
     },
     "item-gap": {
@@ -34,6 +34,58 @@
       "$type": "dimension",
       "$value": "1.75rem",
       "$description": "Left inset for non-folder labels to align under the folder toggle icon (ps-7)"
+    },
+    "minus-icon-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "plus-icon-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "chevron-down-icon-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)"
+    },
+    "item-label-ring-focus": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--ring) 50%, transparent)"
+    },
+    "item-label-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "item-label-bg-hover": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "item-label-bg-selected": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "item-label-fg-selected": {
+      "$type": "color",
+      "$value": "var(--accent-foreground)"
+    },
+    "item-label-drag-target-true-bg": {
+      "$type": "color",
+      "$value": "var(--accent)"
+    },
+    "item-label-search-match-true-bg": {
+      "$type": "color",
+      "$value": "var(--blue-50) !important"
+    },
+    "drag-line-bg": {
+      "$type": "color",
+      "$value": "var(--primary)"
+    },
+    "drag-line-before-bg": {
+      "$type": "color",
+      "$value": "var(--background)"
+    },
+    "drag-line-before-border": {
+      "$type": "color",
+      "$value": "var(--primary)"
     }
   }
 }

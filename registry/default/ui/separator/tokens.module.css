@@ -2,9 +2,21 @@
    Source: tokens/components/separator.json
    Run: npm run tokens:build */
 
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 @layer component-tokens {
   .root {
-    --separator-thickness-md: 1px;
-    --separator-thickness-lg: 0.25rem;
+    --c-separator-thickness-md: var(--separator-thickness-md, 1px);
+    --c-separator-thickness-lg: var(--separator-thickness-lg, 0.25rem);
+    --c-separator-thickness-xl: var(--separator-thickness-xl, 0.5rem);
+    --c-separator-color-default-bg: var(--separator-color-default-bg, var(--border));
+    --c-separator-color-muted-bg: var(--separator-color-muted-bg, var(--muted));
+    --c-separator-color-primary-bg: var(--separator-color-primary-bg, var(--primary));
+    --c-separator-color-secondary-bg: var(--separator-color-secondary-bg, var(--secondary));
+    --c-separator-color-success-bg: var(--separator-color-success-bg, var(--success));
+    --c-separator-color-warning-bg: var(--separator-color-warning-bg, var(--warning));
+    --c-separator-color-info-bg: var(--separator-color-info-bg, var(--info));
+    --c-separator-color-destructive-bg: var(--separator-color-destructive-bg, var(--destructive));
   }
 }

@@ -22,7 +22,7 @@ Tokens are organized in three tiers. Each tier can only reference tokens from th
 | Tier | Source | Output | Purpose |
 |------|--------|--------|---------|
 | **1 — Base** | `tokens/base/**` | `:root` | Raw palette values, brand settings, motion curves |
-| **2 — Semantic** | `tokens/semantic/**` | `:root` + `.dark` + `@theme` | Contextual roles: `--primary`, `--background`, `--radius`, `--component-height-md` |
+| **2 — Semantic** | `tokens/semantic/**` | `:root` + `.dark` + `@theme` | Contextual roles: `--primary`, `--background`, `--radius`, `--components-height-md` |
 | **3 — Component** | `tokens/components/**` | `:root` | Per-component defaults that point to semantic tokens |
 
 ### How it builds
@@ -120,10 +120,10 @@ Beyond colors, Tier 2 defines a scale system for **heights, padding, border radi
 
 | Token | xs | sm | md | lg | xl |
 |---|---|---|---|---|---|
-| `--component-height-*` | 24px | 32px | 36px | 40px | 44px |
-| `--component-px-*` | 8px | 12px | 16px | 20px | 24px |
-| `--component-radius-*` | `--radius-sm` | `--radius-md` | `--radius-lg` | `--radius-xl` | `--radius-2xl` |
-| `--component-gap-*` | 4px | 6px | 8px | 12px | 16px |
+| `--components-height-*` | 24px | 32px | 36px | 40px | 44px |
+| `--components-px-*` | 8px | 12px | 16px | 20px | 24px |
+| `--components-radius-*` | `--radius-sm` | `--radius-md` | `--radius-lg` | `--radius-xl` | `--radius-2xl` |
+| `--components-gap-*` | 4px | 6px | 8px | 12px | 16px |
 
 The radius cascade: overriding just `--radius` propagates through the entire scale:
 
@@ -134,9 +134,9 @@ The radius cascade: overriding just `--radius` propagates through the entire sca
 --radius-lg: var(--radius);
 --radius-xl: calc(var(--radius) + 4px);
 
---component-radius-sm: var(--radius-md);
---component-radius-md: var(--radius-lg);  /* ← used by most components */
---component-radius-lg: var(--radius-xl);
+--components-radius-sm: var(--radius-md);
+--components-radius-md: var(--radius-lg);  /* ← used by most components */
+--components-radius-lg: var(--radius-xl);
 ```
 
 ### Tailwind v4 usage
@@ -145,7 +145,7 @@ These tokens are registered in `@theme` so Tailwind generates utility classes fo
 
 ```tsx
 // Height via component scale
-<div className="h-(--component-height-md)" />
+<div className="h-(--components-height-md)" />
 
 // Or use the custom utility shorthand (defined in globals.css)
 <div className="hc-md" />       // height
@@ -232,7 +232,7 @@ Each theme overrides only the tokens that differ from the `default` theme:
   --ring: oklch(0.645 0.246 16.439);
   --sidebar-primary: oklch(0.645 0.246 16.439);
   --radius: 0.75rem;              /* ← shape personality */
-  --component-height-md: calc(var(--spacing) * 9.5); /* ← slightly taller */
+  --components-height-md: calc(var(--spacing) * 9.5); /* ← slightly taller */
 }
 [data-theme='rose'].dark {
   --primary: oklch(0.708 0.265 16.439);
@@ -309,8 +309,8 @@ Create `tokens/output/themes/my-theme.css`:
   --radius: 0.5rem;
 
   /* Optional: size personality */
-  --component-height-md: calc(var(--spacing) * 10);
-  --component-px-md: calc(var(--spacing) * 5);
+  --components-height-md: calc(var(--spacing) * 10);
+  --components-px-md: calc(var(--spacing) * 5);
 }
 
 [data-theme='my-theme'].dark {
@@ -563,7 +563,7 @@ Every component exposes its tokens as `--{component}-{property}-{size}`. The ful
 | `avatar` | `--avatar-size-{xs–xl}`, `--avatar-radius` |
 | `tabs` | `--tabs-height`, `--tabs-radius` |
 | `select` | `--select-height-{sm–lg}`, `--select-px-{sm–lg}`, `--select-radius` |
-| `toast` | `--toast-radius`, `--toast-padding` |
+| `toast` | `--toast-radius`, `--toast-p` |
 
 All component tokens are defined in `tokens/components/*.json` and resolve through Tier 2 semantic vars — so global theme changes cascade automatically unless you explicitly override at component level.
 
@@ -585,7 +585,7 @@ Tokens are authored in [DTCG](https://design-tokens.github.io/community-group/fo
       }
     }
   },
-  "component-height-md": {
+  "components-height-md": {
     "$type": "dimension",
     "$value": "calc(var(--spacing) * 9)"
   }
@@ -645,16 +645,16 @@ The built-in scale goes from `2xs` to `2xl`. If you need a `3xl` step, add it to
 }
 ```
 
-After rebuild, `--component-height-3xl` and `--component-px-3xl` are available. You can also expose Tailwind shorthand utilities by extending the `@utility` blocks in `styles/globals.css`:
+After rebuild, `--components-height-3xl` and `--components-px-3xl` are available. You can also expose Tailwind shorthand utilities by extending the `@utility` blocks in `styles/globals.css`:
 
 ```css title="styles/globals.css"
 /* The existing pattern — adding 3xl just works automatically */
 @utility hc-* {
-  height: --value(--component-height-*);
+  height: --value(--components-height-*);
 }
 ```
 
-No CSS change needed — Tailwind's `--value(--component-height-*)` pattern already matches any new `--component-height-X` variable.
+No CSS change needed — Tailwind's `--value(--components-height-*)` pattern already matches any new `--components-height-X` variable.
 
 ### 3. Per-component token overrides
 
@@ -697,17 +697,17 @@ Beyond color themes you can add entirely new axes — for example a **density** 
 
 ```css title="tokens/output/themes/density-compact.css"
 [data-density='compact'] {
-  --component-height-md: calc(var(--spacing) * 7);
-  --component-height-lg: calc(var(--spacing) * 8);
-  --component-px-md:     calc(var(--spacing) * 3);
-  --component-gap-md:    calc(var(--spacing) * 1.5);
+  --components-height-md: calc(var(--spacing) * 7);
+  --components-height-lg: calc(var(--spacing) * 8);
+  --components-px-md:     calc(var(--spacing) * 3);
+  --components-gap-md:    calc(var(--spacing) * 1.5);
 }
 
 [data-density='comfortable'] {
-  --component-height-md: calc(var(--spacing) * 11);
-  --component-height-lg: calc(var(--spacing) * 12);
-  --component-px-md:     calc(var(--spacing) * 5);
-  --component-gap-md:    calc(var(--spacing) * 2.5);
+  --components-height-md: calc(var(--spacing) * 11);
+  --components-height-lg: calc(var(--spacing) * 12);
+  --components-px-md:     calc(var(--spacing) * 5);
+  --components-gap-md:    calc(var(--spacing) * 2.5);
 }
 ```
 

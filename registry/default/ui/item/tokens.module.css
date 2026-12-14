@@ -2,14 +2,27 @@
    Source: tokens/components/item.json
    Run: npm run tokens:build */
 
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 @layer component-tokens {
   .root {
-    --item-radius: var(--component-radius-md);
-    --item-px-default: var(--component-px-sm);
-    --item-px-xs: 0.625rem;
-    --item-py-default: 0.625rem;
-    --item-py-xs: var(--component-px-xs);
-    --item-gap-default: 0.625rem;
-    --item-gap-xs: var(--component-gap-md);
+    --c-item-radius: var(--item-radius, var(--components-radius-md));
+    --c-item-px-md: var(--item-px-md, var(--components-px-sm));
+    --c-item-px-xs: var(--item-px-xs, 0.625rem);
+    --c-item-py-md: var(--item-py-md, 0.625rem);
+    --c-item-py-xs: var(--item-py-xs, var(--components-px-xs));
+    --c-item-gap-md: var(--item-gap-md, 0.625rem);
+    --c-item-gap-xs: var(--item-gap-xs, var(--components-gap-md));
+    --c-item-description-fg: var(--item-description-fg, var(--muted-foreground));
+    --c-item-description-link-fg-hover: var(--item-description-link-fg-hover, var(--primary));
+    --c-item-bg-hover: var(--item-bg-hover, var(--muted));
+    --c-item-border-focus: var(--item-border-focus, var(--ring));
+    --c-item-ring-focus: var(--item-ring-focus, color-mix(in oklab, var(--ring) 50%, transparent));
+    --c-item-default-border: var(--item-default-border, transparent);
+    --c-item-outline-border: var(--item-outline-border, var(--border));
+    --c-item-muted-bg: var(--item-muted-bg, color-mix(in oklab, var(--muted) 50%, transparent));
+    --c-item-muted-border: var(--item-muted-border, transparent);
+    --c-item-media-default-bg: var(--item-media-default-bg, transparent);
   }
 }

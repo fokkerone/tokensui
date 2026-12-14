@@ -2,14 +2,21 @@
    Source: tokens/components/alert-dialog.json
    Run: npm run tokens:build */
 
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
 @layer component-tokens {
   .root {
-    --alert-dialog-px: var(--component-px-md);
-    --alert-dialog-py: var(--component-px-md);
-    --alert-dialog-gap: var(--component-gap-xl);
-    --alert-dialog-radius: var(--component-radius-lg);
-    --alert-dialog-radix-py: var(--component-px-xl);
-    --alert-dialog-radix-radius: var(--component-radius-md);
-    --alert-dialog-radix-max-width: 32rem;
+    --c-alert-dialog-px: var(--alert-dialog-px, var(--components-px-md));
+    --c-alert-dialog-py: var(--alert-dialog-py, var(--components-px-md));
+    --c-alert-dialog-gap: var(--alert-dialog-gap, var(--components-gap-xl));
+    --c-alert-dialog-radius: var(--alert-dialog-radius, var(--components-radius-lg));
+    --c-alert-dialog-overlay-bg: var(--alert-dialog-overlay-bg, color-mix(in oklab, var(--black) 10%, transparent));
+    --c-alert-dialog-media-bg: var(--alert-dialog-media-bg, var(--muted));
+    --c-alert-dialog-description-fg: var(--alert-dialog-description-fg, var(--muted-foreground));
+    --c-alert-dialog-description-link-fg-hover: var(--alert-dialog-description-link-fg-hover, var(--foreground));
+    --c-alert-dialog-content-bg: var(--alert-dialog-content-bg, var(--background));
+    --c-alert-dialog-content-ring: var(--alert-dialog-content-ring, color-mix(in oklab, var(--foreground) 10%, transparent));
+    --c-alert-dialog-footer-bg: var(--alert-dialog-footer-bg, color-mix(in oklab, var(--muted) 50%, transparent));
   }
 }
