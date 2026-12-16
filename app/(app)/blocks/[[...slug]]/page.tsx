@@ -78,6 +78,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    alternates: { canonical: pathname.replace(/\/$/, "") },
     openGraph: {
       title,
       description,

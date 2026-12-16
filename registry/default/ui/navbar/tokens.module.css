@@ -14,7 +14,7 @@
     --c-navbar-gap: var(--navbar-gap, calc(var(--spacing) * 2));
     --c-navbar-main-gap: var(--navbar-main-gap, calc(var(--spacing) * 4));
     --c-navbar-bg: var(--navbar-bg, color-mix(in oklab, var(--black) 40%, transparent));
-    --c-navbar-app-logo-inner-fg: var(--navbar-app-logo-inner-fg, var(--primary-foreground));
+    --c-navbar-app-logo-inner-fg: var(--navbar-app-logo-inner-fg, var(--primary));
     --c-navbar-item-active-base-bg: var(--navbar-item-active-base-bg, color-mix(in oklab, var(--neutral-600) 30%, transparent));
     --c-navbar-item-active-base-fg: var(--navbar-item-active-base-fg, var(--primary));
   }

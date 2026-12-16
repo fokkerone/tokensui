@@ -127,6 +127,8 @@
   }
 
   .status {
+    /* an empty inline span ignores width/height, e.g. inside a Float */
+    display: block;
     --tw-ring-color: var(--c-avatar-status-ring);
   }
 

@@ -1,6 +1,12 @@
 {
   "accordion": [
     {
+      "hash": "2d0a01337344f0ae572534d2ca2f3b49125e8a08",
+      "date": "2026-12-16",
+      "author": "Fokker Chartier",
+      "subject": "fix(accordion): full-width trigger so the chevron sits at the end"
+    },
+    {
       "hash": "479957cc60942f7598b82714d393f701cb19277c",
       "date": "2026-12-13",
       "author": "Volker Chartier",
@@ -208,6 +214,12 @@
     }
   ],
   "alert": [
+    {
+      "hash": "a3d92bf87874acdcae99430fdfea0e85c7c19534",
+      "date": "2026-12-16",
+      "author": "Fokker Chartier",
+      "subject": "fix(alert): grid layout like shadcn, reserve space for AlertAction"
+    },
     {
       "hash": "83846ad5ab5828624f0a817cf640ba235aabef72",
       "date": "2026-12-13",
@@ -673,6 +685,12 @@
       "date": "2026-12-14",
       "author": "Volker Chartier",
       "subject": "refactor(tokens): rename component tokens to the naming grammar, checker enforces it"
+    },
+    {
+      "hash": "04b9cca1b5a78c5e3f6bd3268227113b5186615f",
+      "date": "2026-12-14",
+      "author": "Volker Chartier",
+      "subject": "fix(avatar): status dot has a size outside flex parents"
     },
     {
       "hash": "19b4f65b7a5a499420f79b062fcd024260986baf",
@@ -1711,6 +1729,12 @@
   ],
   "carousel": [
     {
+      "hash": "e2ac988efd68d032daa1d5a45a8103d3e939073c",
+      "date": "2026-12-14",
+      "author": "Volker Chartier",
+      "subject": "feat(registry): token foundation item and rebuilt public/r"
+    },
+    {
       "hash": "21ed21d9e973dc7f79f341548000f590828f2b18",
       "date": "2026-12-13",
       "author": "Volker Chartier",
@@ -2196,6 +2220,12 @@
     }
   ],
   "combobox": [
+    {
+      "hash": "e2ac988efd68d032daa1d5a45a8103d3e939073c",
+      "date": "2026-12-14",
+      "author": "Volker Chartier",
+      "subject": "feat(registry): token foundation item and rebuilt public/r"
+    },
     {
       "hash": "e80408f572cfb7d3ce34a0e771217a042cd49877",
       "date": "2026-12-13",
@@ -4653,6 +4683,12 @@
   ],
   "navbar": [
     {
+      "hash": "7bfdf2418c5f80be518f8454ae589a5a50b359aa",
+      "date": "2026-12-16",
+      "author": "Fokker Chartier",
+      "subject": "fix(navbar): logo in primary, example sits inside the preview"
+    },
+    {
       "hash": "9348812e713c045808975d45deaf2576f92a9a58",
       "date": "2026-12-13",
       "author": "Volker Chartier",
@@ -6247,6 +6283,12 @@
       "subject": "refactor(tokens): rename component tokens to the naming grammar, checker enforces it"
     },
     {
+      "hash": "e2ac988efd68d032daa1d5a45a8103d3e939073c",
+      "date": "2026-12-14",
+      "author": "Volker Chartier",
+      "subject": "feat(registry): token foundation item and rebuilt public/r"
+    },
+    {
       "hash": "3cb2025f7c8f08c4a23a6a8fa2d988a0d525302d",
       "date": "2026-12-13",
       "author": "Volker Chartier",
@@ -7171,6 +7213,12 @@
   ],
   "tabs": [
     {
+      "hash": "60567e2ef37676f963a3707da042abdb304e3f1d",
+      "date": "2026-12-16",
+      "author": "Fokker Chartier",
+      "subject": "fix(tabs): text size scales with size (sm/md/lg were one step too small)"
+    },
+    {
       "hash": "3405d4ca70743bc82f407c3a739be0c9b533384f",
       "date": "2026-12-14",
       "author": "Volker Chartier",
@@ -7995,6 +8043,14 @@
       "date": "2025-12-01",
       "author": "Volker Chartier",
       "subject": "first commit"
+    }
+  ],
+  "trace": [
+    {
+      "hash": "10df3171878561c028975a9f5eabbe581ba0ca19",
+      "date": "2026-12-14",
+      "author": "Volker Chartier",
+      "subject": "feat(trace): add Trace component for AI agent steps"
     }
   ],
   "tree": [

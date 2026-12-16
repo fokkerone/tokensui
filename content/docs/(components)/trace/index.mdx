@@ -1,0 +1,210 @@
+---
+title: Trace
+description: Lists what an AI agent did on the way to its answer, one line per step, such as a search, a file read or a command. A line can stay plain text, open onto its output, link to a page or open a dialog.
+component: true
+---
+
+<ExamplePreview path="trace/default" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+  <CliCommands name="trace" />
+</TabsContent>
+
+<TabsContent value="manual">
+<Steps>
+
+<Step>
+Install the following dependencies:
+
+```bash
+npm i @base-ui/react lucide-react
+```
+
+</Step>
+
+<Step>
+Copy and paste the following code into your project’s `components/ui/trace/base.tsx` file.
+
+<ComponentPreview name="trace/base" />
+
+</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { SearchIcon, TerminalIcon } from 'lucide-react'
+import {
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceIcon,
+  TraceLine,
+  TraceOutput,
+  TraceTitle,
+} from '@/components/ui/trace/base'
+```
+
+```tsx
+<Trace>
+  <TraceLine>
+    <TraceIcon>
+      <SearchIcon />
+    </TraceIcon>
+    <TraceTitle>Searched for minimumReleaseAge</TraceTitle>
+  </TraceLine>
+  <TraceCollapsible>
+    <TraceCollapsibleTrigger>
+      <TraceLine>
+        <TraceIcon>
+          <TerminalIcon />
+        </TraceIcon>
+        <TraceTitle>Ran node --version</TraceTitle>
+      </TraceLine>
+    </TraceCollapsibleTrigger>
+    <TraceCollapsibleContent>
+      <TraceOutput>v24.18.0</TraceOutput>
+    </TraceCollapsibleContent>
+  </TraceCollapsible>
+</Trace>
+```
+
+`TraceLine` is the line in every case. To make it do something, put it inside that thing's trigger: `TraceCollapsibleTrigger` for a line that expands, a link, or a dialog's or sheet's trigger. A link or trigger placed directly in `Trace` is laid out as a row with a focus ring.
+
+- Trace tracks no work itself. Set `status` and the title from your data.
+- Write the state into the title (Running, Ran, Failed to run). The red of an error and the shimmer of a running step are only visual.
+- Lines that follow each other belong in one `Trace`. Start a new one where the reply's own text breaks the run.
+- [Tool](/docs/tool) and [Subagent](/docs/subagent) are patterns built from these parts.
+
+## Accessibility
+
+Trace adds no role of its own. A `TraceLine` is a `span`, read as text and skipped by Tab, until you wrap it: inside `TraceCollapsibleTrigger` it becomes a `button` with `aria-expanded`, inside a link or a dialog's trigger it takes that element's role and keys. `TraceIcon` is hidden from screen readers, so `TraceTitle` names the line. `TraceOutput` takes focus, so long output scrolls from the keyboard. The shimmer stops for readers who ask for reduced motion.
+
+| **Key** | **Action** |
+| --- | --- |
+| `Enter` / `Space` | On a line that expands, opens or closes it. On a dialog's or sheet's trigger, opens the overlay. |
+| `Tab` | Moves to the next line that does something, or into an open line's output. Plain lines and closed content are skipped. |
+| `Shift` + `Tab` | Moves back through the same stops. |
+
+## Examples
+
+### Default
+
+A plain line has nothing behind it. Use it for a step with no output worth opening, rather than making every line look clickable.
+
+<ExamplePreview path="trace/default" />
+
+### Status
+
+`running` shimmers the title, `error` turns the line destructive and `pending` fades it. Each title is written in the tense of its state.
+
+<ExamplePreview path="trace/status" />
+
+### Description
+
+`TraceDescription` never shrinks, so on a narrow line the long file path is cut short first. Keep it to a number or a word. The diff stat sets `dir="ltr"`, so it reads +48 −12 on a right-to-left page too.
+
+<ExamplePreview path="trace/description" />
+
+### Open
+
+Every line starts closed unless you set `defaultOpen`. Hold `open` yourself when something outside the line has to open it.
+
+<ExamplePreview path="trace/open" />
+
+### Link
+
+A link directly in `Trace` becomes a row. Say in an `sr-only` span when it opens a new tab.
+
+<ExamplePreview path="trace/link" />
+
+### Dialog
+
+The line goes in the dialog's trigger. The dialog brings its own focus trap, Escape and return of focus. A [Sheet](/docs/sheet) works the same way.
+
+<ExamplePreview path="trace/dialog" />
+
+### Sources
+
+A collapsible line holding a second `Trace` of links, for the pages a reply drew on. Keep the count in the title.
+
+<ExamplePreview path="trace/sources" />
+
+### Steps
+
+A running summary that opens onto the steps behind it. Trace doesn't read the steps, so set the summary's `status` and title yourself.
+
+<ExamplePreview path="trace/steps" />
+
+## Tokens
+
+<ComponentTokens component="trace" />
+
+## API Reference
+
+### Trace
+
+Renders a `div` with `data-slot="trace"`. Takes `render` and `className`.
+
+### TraceLine
+
+Renders a `span` with `data-slot="trace-line"` and `data-status`.
+
+| **Prop** | **Type** | **Default** |
+| --- | --- | --- |
+| `status` <PopoverInfo>The state of the work the line reports. Mirrored in data-status.</PopoverInfo> | ~enum~ <PopoverInfo> "running" \| "error" \| "pending" </PopoverInfo> | <Na/> |
+| `render` <PopoverInfo>Base UI render prop.</PopoverInfo> | ~ReactElement \| function~ | <Na/> |
+| `className` | ~string~ | <Na/> |
+
+### TraceIcon, TraceTitle, TraceDescription
+
+Each renders a `span` (`data-slot="trace-icon"`, `"trace-title"`, `"trace-description"`). `TraceIcon` is `aria-hidden`.
+
+### TraceCollapsible
+
+Base UI `Collapsible.Root` with `data-slot="trace-collapsible"`.
+
+| **Prop** | **Type** | **Default** |
+| --- | --- | --- |
+| `open` <PopoverInfo>Controlled open state.</PopoverInfo> | ~boolean~ | <Na/> |
+| `defaultOpen` <PopoverInfo>Initial open state when uncontrolled.</PopoverInfo> | ~boolean~ | `false` |
+| `onOpenChange` <PopoverInfo>Called with the new open state.</PopoverInfo> | ~function~ | <Na/> |
+| `disabled` | ~boolean~ | `false` |
+
+### TraceCollapsibleTrigger
+
+Base UI `Collapsible.Trigger` with `data-slot="trace-collapsible-trigger"`. Renders a `button` around the line and adds a chevron that turns when the line opens.
+
+### TraceCollapsibleContent
+
+Base UI `Collapsible.Panel` with `data-slot="trace-collapsible-content"`, indented behind a thin rule.
+
+| **Prop** | **Type** | **Default** |
+| --- | --- | --- |
+| `keepMounted` <PopoverInfo>Keeps closed content in the page, so nested lines keep their state.</PopoverInfo> | ~boolean~ | `true` |
+| `disableAnimation` <PopoverInfo>Opens and closes at once, without the height animation.</PopoverInfo> | ~boolean~ | `false` |
+| `hiddenUntilFound` <PopoverInfo>Lets the browser's page search find and open the content.</PopoverInfo> | ~boolean~ | `false` |
+
+### TraceOutput
+
+Renders a focusable `pre` with `data-slot="trace-output"`. Scrolls past the `output-max-height` token.
+
+| **Prop** | **Type** | **Default** |
+| --- | --- | --- |
+| `wrap` <PopoverInfo>Breaks long lines instead of scrolling sideways.</PopoverInfo> | ~boolean~ | `false` |
+| `lineNumbers` <PopoverInfo>Numbers each line. Needs a string child.</PopoverInfo> | ~boolean~ | `false` |

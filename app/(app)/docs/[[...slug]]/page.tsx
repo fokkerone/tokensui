@@ -56,6 +56,9 @@ export async function generateMetadata({
   return {
     title: `Documentation - ${doc.title} - toui.dev`,
     description: doc.description,
+    alternates: {
+      canonical: `/docs/${doc.slugAsParams.replace(/\(.*?\)\//g, "")}`.replace(/\/$/, ""),
+    },
     openGraph: {
       title: doc.title,
       description: doc.description,

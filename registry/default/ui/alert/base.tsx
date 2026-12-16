@@ -45,7 +45,7 @@ function Alert({
           onClick={onClose}
           aria-label="Dismiss"
           data-slot="alert-close"
-          className={cn("group shrink-0 size-4 cursor-pointer")}
+          className={cn("group row-start-1 col-end-[-1] shrink-0 size-4 cursor-pointer")}
         >
           <X className="opacity-60 group-hover:opacity-100 size-4" />
         </button>
@@ -61,7 +61,10 @@ function AlertTitle({
   return (
     <div
       data-slot="alert-title"
-      className={cn("grow tracking-tight", className)}
+      className={cn(
+        "tracking-tight group-has-[>svg,>[data-slot=alert-icon]]/alert:col-start-2",
+        className,
+      )}
       {...props}
     />
   );
@@ -81,7 +84,11 @@ function AlertIcon({ children, className, ...props }: AlertIconProps) {
 
 function AlertToolbar({ children, className, ...props }: AlertIconProps) {
   return (
-    <div data-slot="alert-toolbar" className={cn(className)} {...props}>
+    <div
+      data-slot="alert-toolbar"
+      className={cn("row-start-1 col-end-[-1]", className)}
+      {...props}
+    >
       {children}
     </div>
   );
@@ -94,7 +101,10 @@ function AlertDescription({
   return (
     <div
       data-slot="alert-description"
-      className={cn("text-sm [&_p]:leading-relaxed [&_p]:mb-2", className)}
+      className={cn(
+        "text-sm group-has-[>svg,>[data-slot=alert-icon]]/alert:col-start-2 [&_p]:leading-relaxed [&_p:not(:last-child)]:mb-2",
+        className,
+      )}
       {...props}
     />
   );
@@ -108,7 +118,7 @@ function AlertContent({
     <div
       data-slot="alert-content"
       className={cn(
-        "space-y-2 [&_[data-slot=alert-title]]:font-semibold",
+        "space-y-2 group-has-[>svg,>[data-slot=alert-icon]]/alert:col-start-2 [&_[data-slot=alert-title]]:font-semibold",
         className,
       )}
       {...props}
@@ -120,7 +130,7 @@ function AlertAction({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="alert-action"
-      className={cn("absolute top-2 right-2", className)}
+      className={cn("absolute top-2.5 end-3", className)}
       {...props}
     />
   );

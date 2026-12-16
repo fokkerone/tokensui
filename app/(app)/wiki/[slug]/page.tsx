@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title,
     description,
-    alternates: { types: { 'text/markdown': `/wiki/${entry.slug}.md` } },
+    alternates: { canonical: `/wiki/${entry.slug}`, types: { 'text/markdown': `/wiki/${entry.slug}.md` } },
     openGraph: { title, description, type: 'article' },
   }
 }

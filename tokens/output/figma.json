@@ -5182,7 +5182,7 @@
     },
     "navbar-app-logo-inner-fg": {
       "$type": "color",
-      "$value": "var(--primary-foreground)"
+      "$value": "var(--primary)"
     },
     "navbar-item-active-base-bg": {
       "$type": "color",
@@ -6163,15 +6163,15 @@
     },
     "tabs-text-sm": {
       "$type": "dimension",
-      "$value": "var(--components-text-xs)"
+      "$value": "var(--components-text-sm)"
     },
     "tabs-text-md": {
       "$type": "dimension",
-      "$value": "var(--components-text-sm)"
+      "$value": "var(--components-text-md)"
     },
     "tabs-text-lg": {
       "$type": "dimension",
-      "$value": "var(--components-text-sm)"
+      "$value": "var(--components-text-lg)"
     },
     "tabs-icon-size-xs": {
       "$type": "dimension",
@@ -6815,6 +6815,141 @@
         }
       },
       "$description": "Default variant text color"
+    },
+    "trace-gap": {
+      "$type": "dimension",
+      "$value": "var(--components-gap-xs)",
+      "$description": "Space between the lines of one Trace"
+    },
+    "trace-line-gap": {
+      "$type": "dimension",
+      "$value": "var(--components-gap-md)",
+      "$description": "Space between icon, title, description and chevron"
+    },
+    "trace-line-height": {
+      "$type": "dimension",
+      "$value": "var(--components-height-xs)",
+      "$description": "Minimum height of a line"
+    },
+    "trace-font-size": {
+      "$type": "dimension",
+      "$value": "var(--components-text-md)",
+      "$description": "Text size of a line"
+    },
+    "trace-fg": {
+      "$type": "color",
+      "$value": "var(--muted-foreground)",
+      "$description": "Text and icon colour of a line"
+    },
+    "trace-fg-hover": {
+      "$type": "color",
+      "$value": "var(--foreground)",
+      "$description": "Colour of a line that does something (expands, links, opens) on hover"
+    },
+    "trace-error-fg": {
+      "$type": "color",
+      "$value": "var(--destructive)",
+      "$description": "Colour of a line with status error, and of its chevron"
+    },
+    "trace-pending-opacity": {
+      "$type": "number",
+      "$value": "0.6",
+      "$description": "Opacity of a line with status pending"
+    },
+    "trace-shimmer-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)",
+      "$description": "Highlight that sweeps across the title of a running line"
+    },
+    "trace-shimmer-duration": {
+      "$type": "duration",
+      "$value": "2s",
+      "$description": "One sweep of the shimmer (off with reduced motion)"
+    },
+    "trace-icon-size": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 4)",
+      "$description": "Size of the icon and the chevron"
+    },
+    "trace-description-fg": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--muted-foreground) 75%, transparent)",
+      "$description": "Colour of the description after the title, such as a duration or a diff stat"
+    },
+    "trace-radius": {
+      "$type": "dimension",
+      "$value": "var(--components-radius-sm)",
+      "$description": "Corner radius of a line that takes focus (shapes the focus ring)"
+    },
+    "trace-ring-focus": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--ring) 50%, transparent)",
+      "$description": "Focus ring of a line that does something"
+    },
+    "trace-content-indent": {
+      "$type": "dimension",
+      "$value": "calc(var(--spacing) * 2)",
+      "$description": "Inset of the opened content from the line's start, where the rule sits"
+    },
+    "trace-content-px": {
+      "$type": "dimension",
+      "$value": "var(--components-px-sm)",
+      "$description": "Space between the rule and the opened content"
+    },
+    "trace-content-py": {
+      "$type": "dimension",
+      "$value": "var(--components-gap-xs)",
+      "$description": "Space above and below the opened content"
+    },
+    "trace-content-border": {
+      "$type": "color",
+      "$value": "var(--border)",
+      "$description": "Colour of the rule beside the opened content"
+    },
+    "trace-content-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)",
+      "$description": "Text colour of the opened content, such as a subagent's report"
+    },
+    "trace-output-bg": {
+      "$type": "color",
+      "$value": "var(--muted)",
+      "$description": "Background of TraceOutput, the block that holds a step's output"
+    },
+    "trace-output-fg": {
+      "$type": "color",
+      "$value": "var(--foreground)",
+      "$description": "Text colour of TraceOutput"
+    },
+    "trace-output-border": {
+      "$type": "color",
+      "$value": "var(--border)",
+      "$description": "Border of TraceOutput"
+    },
+    "trace-output-radius": {
+      "$type": "dimension",
+      "$value": "var(--components-radius-md)",
+      "$description": "Corner radius of TraceOutput"
+    },
+    "trace-output-font-size": {
+      "$type": "dimension",
+      "$value": "var(--components-text-sm)",
+      "$description": "Text size of TraceOutput"
+    },
+    "trace-output-px": {
+      "$type": "dimension",
+      "$value": "var(--components-px-sm)",
+      "$description": "Horizontal padding of TraceOutput"
+    },
+    "trace-output-py": {
+      "$type": "dimension",
+      "$value": "var(--components-gap-md)",
+      "$description": "Vertical padding of TraceOutput"
+    },
+    "trace-output-max-height": {
+      "$type": "dimension",
+      "$value": "16rem",
+      "$description": "Height after which TraceOutput scrolls"
     },
     "tree-indent": {
       "$type": "dimension",

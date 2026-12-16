@@ -30,7 +30,7 @@ const accordionItemVariants = cva(styles.root, {
 })
 
 const accordionTriggerVariants = cva(
-  `flex flex-1 items-center justify-between font-medium transition-all [&[data-state=open]>svg]:rotate-180 [&[data-panel-open]>svg]:rotate-180 cursor-pointer ${styles.root} ${local.trigger}`,
+  `flex w-full flex-1 items-center justify-between text-start font-medium transition-all [&[data-state=open]>svg]:rotate-180 [&[data-panel-open]>svg]:rotate-180 cursor-pointer ${styles.root} ${local.trigger}`,
   {
     variants: {
       variant: {
