@@ -286,3 +286,21 @@
   }
 }
 /* tokens-to-module: end */
+
+/* Bare icons (shadcn composition `<Alert><Icon />…`) use the same size tokens as AlertIcon. */
+@layer components {
+  .alertSizeLg > svg {
+    width: var(--c-alert-icon-size-lg);
+    height: var(--c-alert-icon-size-lg);
+  }
+
+  .alertSizeMd > svg {
+    width: var(--c-alert-icon-size-md);
+    height: var(--c-alert-icon-size-md);
+  }
+
+  .alertSizeSm > svg {
+    width: var(--c-alert-icon-size-sm);
+    height: var(--c-alert-icon-size-sm);
+  }
+}

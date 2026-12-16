@@ -3,7 +3,7 @@ import styles from "./tokens.module.css";
 import local from "./alert.module.css";
 
 const alertVariants = cva(
-  `relative flex items-stretch w-full group-[.toaster]:w-(--width) ${styles.root}`,
+  `group/alert relative grid w-full items-start gap-y-0.5 text-start grid-cols-[minmax(0,1fr)] has-[>svg,>[data-slot=alert-icon]]:grid-cols-[auto_minmax(0,1fr)] has-[>[data-slot=alert-close],>[data-slot=alert-toolbar]]:grid-cols-[minmax(0,1fr)_auto] has-[>svg,>[data-slot=alert-icon]]:has-[>[data-slot=alert-close],>[data-slot=alert-toolbar]]:grid-cols-[auto_minmax(0,1fr)_auto] has-[>[data-slot=alert-action]]:pe-18 group-[.toaster]:w-(--width) ${styles.root}`,
   {
     variants: {
       variant: {
