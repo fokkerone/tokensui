@@ -3,6 +3,26 @@ title: Changelog
 description: Latest updates and announcements.
 ---
 
+## v1.1.1 — 16 December, 2026
+
+**SEO**
+
+- fix(seo): cookie banner no longer renders a second `<h1>` or its text into every page's server HTML; it is client-only, marked `data-nosnippet` and `role="dialog"`, and not rendered once a choice was made
+- fix(seo): canonical URLs for docs, pattern, wiki and blocks pages
+
+**Components**
+
+- fix(alert): grid layout like shadcn; icon column, title and description stacked, close and toolbar at the end, `AlertAction` no longer overlaps the text
+- fix(alert): bare `svg` icons use the `--alert-icon-size-*` tokens
+- fix(accordion): full-width trigger, the chevron sits at the end
+- fix(tabs): `--tabs-text-{sm,md,lg}` scale with the size (12/14/16px)
+- fix(navbar): `--navbar-app-logo-inner-fg` defaults to `--primary`
+- docs(navbar): example sits inside the preview, with the Token UI logo and an avatar
+
+**Registry**
+
+- chore(registry): rebuilt `public/r`; the navbar example depends on `@toui/avatar-base`
+
 ## v1.1.0 — 14 December, 2026
 
 **Token UI MCP server**
