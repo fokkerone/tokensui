@@ -5182,7 +5182,7 @@
     },
     "navbar-app-logo-inner-fg": {
       "$type": "color",
-      "$value": "var(--primary-foreground)"
+      "$value": "var(--primary)"
     },
     "navbar-item-active-base-bg": {
       "$type": "color",
@@ -6163,15 +6163,15 @@
     },
     "tabs-text-sm": {
       "$type": "dimension",
-      "$value": "var(--components-text-xs)"
+      "$value": "var(--components-text-sm)"
     },
     "tabs-text-md": {
       "$type": "dimension",
-      "$value": "var(--components-text-sm)"
+      "$value": "var(--components-text-md)"
     },
     "tabs-text-lg": {
       "$type": "dimension",
-      "$value": "var(--components-text-sm)"
+      "$value": "var(--components-text-lg)"
     },
     "tabs-icon-size-xs": {
       "$type": "dimension",
