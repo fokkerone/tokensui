@@ -1,0 +1,100 @@
+---
+title: Subagent
+description: Shows work the agent handed to another agent as one line in its reply, opening onto the calls the subagent made and the short report it brought back.
+component: true
+---
+
+<ExamplePreview path="subagent/default" />
+
+## Installation
+
+Subagent is a pattern built from [Trace](/docs/trace), so the code to copy is the example's. Install Trace:
+
+<CliCommands name="trace" />
+
+## Usage
+
+```tsx
+import { BotIcon, TerminalIcon } from 'lucide-react'
+import {
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from '@/components/ui/trace/base'
+```
+
+```tsx
+<Trace>
+  <TraceCollapsible>
+    <TraceCollapsibleTrigger>
+      <TraceLine>
+        <TraceIcon>
+          <BotIcon />
+        </TraceIcon>
+        <TraceTitle>Ran the research agent</TraceTitle>
+      </TraceLine>
+    </TraceCollapsibleTrigger>
+    <TraceCollapsibleContent className="gap-3">
+      <Trace>
+        <TraceLine>
+          <TraceIcon>
+            <TerminalIcon />
+          </TraceIcon>
+          <TraceTitle>Ran grep -rn cacheKey scripts</TraceTitle>
+        </TraceLine>
+      </Trace>
+      <p>The cache is keyed on the commit SHA.</p>
+    </TraceCollapsibleContent>
+  </TraceCollapsible>
+</Trace>
+```
+
+The outer line is the run. Its content holds a second `Trace` with one line per call, then the subagent's report as plain text.
+
+- Use Subagent when the agent hands a whole job to another agent that makes calls of its own. For a single call the agent makes itself, use [Tool](/docs/tool).
+- While the subagent works, title the run Running, give it a spinner and `status="running"`. Until the first call arrives there is nothing to open, so render a plain line.
+- To fold the run shut once it is done, unless the reader opened or closed it: `open={open ?? running}` with `onOpenChange={setOpen}`.
+- A failed run gets `status="error"` and Failed to run in its title. Keep the calls it made before it failed.
+
+## Accessibility
+
+The run's line is a `button` with `aria-expanded`, so a screen reader hears its title and whether the calls are showing. Each finished call with output is a button too; a call still running is plain text. The spinner, icons and chevron are hidden from screen readers and the shimmer is only visual, so the words Running and Ran tell people where the run stands. Trace adds no live region.
+
+| **Key** | **Action** |
+| --- | --- |
+| `Tab` | Moves to the run's line, then inside an open run to each finished call and any output showing. |
+| `Shift` + `Tab` | Moves to the previous focusable element. |
+| `Enter` / `Space` | On a line, opens or closes what it holds. |
+
+## Examples
+
+### Running
+
+The run in progress, open on the calls so far: one finished, one still running. Add each call as it starts and switch the title to Ran once the subagent reports.
+
+<ExamplePreview path="subagent/running" />
+
+### Details
+
+A finished run with its duration in a `TraceDescription`, which keeps its width when the title truncates. Inside are the model and the tool it could call as [Badges](/docs/badge), the task it was given, its calls and its finding.
+
+<ExamplePreview path="subagent/details" />
+
+## AI SDK
+
+A subagent is a tool whose `execute` is an async generator: it runs the subagent, reads its stream with `readUIMessageStream` and yields the subagent's `UIMessage` each time it grows. Render that tool part as the run's line and `part.output.parts` as the nested `Trace`, mapping each nested tool part as [Tool](/docs/tool#ai-sdk) does.
+
+| **Tool part state** | **`status`** | **Title** |
+| --- | --- | --- |
+| `input-streaming`, `input-available` | `"running"` while the chat streams | Running … |
+| `output-available` with `preliminary: true` | `"running"` while the chat streams | Running … |
+| `output-available` | none | Ran … |
+| `output-error`, or a running state after the chat stops | `"error"` | Failed to run … |
+
+## API Reference
+
+Subagent has no props of its own. The run is a `TraceCollapsible` whose `TraceLine` takes `status` and a `TraceDescription`, and its calls are a nested `Trace`: see [Trace](/docs/trace#api-reference).

@@ -4491,7 +4491,6 @@
       "name": "date-picker-base-date-time",
       "type": "registry:component",
       "dependencies": [
-        "@radix-ui/react-popover",
         "date-fns"
       ],
       "files": [
@@ -7473,6 +7472,50 @@
       ]
     },
     {
+      "name": "subagent-base-default",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/subagent/default.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/trace-base"
+      ]
+    },
+    {
+      "name": "subagent-base-details",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/subagent/details.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/badge-base",
+        "@toui/trace-base"
+      ]
+    },
+    {
+      "name": "subagent-base-running",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/subagent/running.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/spinner-base",
+        "@toui/trace-base"
+      ]
+    },
+    {
       "name": "svg-text-base-default",
       "type": "registry:component",
       "dependencies": [],
@@ -8385,6 +8428,66 @@
       ]
     },
     {
+      "name": "tool-base-approval",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/tool/approval.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/button-base",
+        "@toui/item-base",
+        "@toui/trace-base"
+      ]
+    },
+    {
+      "name": "tool-base-default",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/tool/default.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/button-base",
+        "@toui/trace-base"
+      ]
+    },
+    {
+      "name": "tool-base-sheet",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/tool/sheet.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/sheet-base",
+        "@toui/trace-base"
+      ]
+    },
+    {
+      "name": "tool-base-states",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/tool/states.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/trace-base"
+      ]
+    },
+    {
       "name": "toolbar-base-default",
       "type": "registry:component",
       "dependencies": [],
@@ -8460,6 +8563,120 @@
       "registryDependencies": [
         "@toui/button-base",
         "@toui/tooltip-base"
+      ]
+    },
+    {
+      "name": "trace-base-default",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/trace/default.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/trace-base"
+      ]
+    },
+    {
+      "name": "trace-base-description",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/trace/description.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/trace-base"
+      ]
+    },
+    {
+      "name": "trace-base-dialog",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/trace/dialog.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/dialog-base",
+        "@toui/trace-base"
+      ]
+    },
+    {
+      "name": "trace-base-link",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/trace/link.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/trace-base"
+      ]
+    },
+    {
+      "name": "trace-base-open",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/trace/open.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/button-base",
+        "@toui/trace-base"
+      ]
+    },
+    {
+      "name": "trace-base-sources",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/trace/sources.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/trace-base"
+      ]
+    },
+    {
+      "name": "trace-base-status",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/trace/status.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/trace-base"
+      ]
+    },
+    {
+      "name": "trace-base-steps",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/components/trace/steps.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/trace-base"
       ]
     },
     {
@@ -12345,6 +12562,65 @@
           "path": "registry/default/ui/tooltip/tooltip.module.css",
           "type": "registry:ui",
           "target": "components/ui/tooltip/tooltip.module.css"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/tokens"
+      ]
+    },
+    {
+      "name": "trace-base.test",
+      "type": "registry:ui",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/ui/trace/base.test.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/trace/base.test.tsx"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/tokens",
+        "@toui/trace-base"
+      ]
+    },
+    {
+      "name": "trace-base",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/trace/base.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/trace/base.tsx"
+        }
+      ],
+      "registryDependencies": [
+        "@toui/tokens",
+        "@toui/trace-variants"
+      ]
+    },
+    {
+      "name": "trace-variants",
+      "type": "registry:ui",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/ui/trace/variants.ts",
+          "type": "registry:ui",
+          "target": "components/ui/trace/variants.ts"
+        },
+        {
+          "path": "registry/default/ui/trace/tokens.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/trace/tokens.module.css"
+        },
+        {
+          "path": "registry/default/ui/trace/trace.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/trace/trace.module.css"
         }
       ],
       "registryDependencies": [

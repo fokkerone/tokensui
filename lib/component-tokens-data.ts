@@ -56,6 +56,7 @@ import toggle from '@/tokens/components/toggle.json'
 import toggleGroup from '@/tokens/components/toggle-group.json'
 import toolbar from '@/tokens/components/toolbar.json'
 import tooltip from '@/tokens/components/tooltip.json'
+import trace from '@/tokens/components/trace.json'
 import tree from '@/tokens/components/tree.json'
 
 export const COMPONENT_TOKEN_DATA: Record<string, Record<string, unknown>> = {
@@ -114,5 +115,6 @@ export const COMPONENT_TOKEN_DATA: Record<string, Record<string, unknown>> = {
   'toggle-group': toggleGroup as Record<string, unknown>,
   'toolbar': toolbar as Record<string, unknown>,
   'tooltip': tooltip as Record<string, unknown>,
+  'trace': trace as Record<string, unknown>,
   'tree': tree as Record<string, unknown>,
 }

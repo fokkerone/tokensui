@@ -1,0 +1,105 @@
+---
+title: Tool
+description: Shows each call an agent makes, such as running a command or reading a file, as one line in its reply. The title says whether the call is running, done, failed or denied, and a finished call opens onto its output.
+component: true
+---
+
+<ExamplePreview path="tool/default" />
+
+## Installation
+
+Tool is a pattern built from [Trace](/docs/trace), so the code to copy is the example's. Install Trace:
+
+<CliCommands name="trace" />
+
+## Usage
+
+```tsx
+import { TerminalIcon } from 'lucide-react'
+import {
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceIcon,
+  TraceLine,
+  TraceOutput,
+  TraceTitle,
+} from '@/components/ui/trace/base'
+
+export function ToolCall({ output }: { output: string }) {
+  return (
+    <Trace>
+      <TraceCollapsible>
+        <TraceCollapsibleTrigger>
+          <TraceLine>
+            <TraceIcon>
+              <TerminalIcon />
+            </TraceIcon>
+            <TraceTitle>Ran git status --short</TraceTitle>
+          </TraceLine>
+        </TraceCollapsibleTrigger>
+        <TraceCollapsibleContent>
+          <TraceOutput wrap>{output}</TraceOutput>
+        </TraceCollapsibleContent>
+      </TraceCollapsible>
+    </Trace>
+  )
+}
+```
+
+A finished call is a `TraceCollapsible` that opens on its output. A call still running, or one the reader denied, is a `TraceLine` on its own, since it has no output to open.
+
+- Put the input in the title when it is short: Ran git status --short. When the full arguments matter, add a second `TraceOutput` with the input as JSON above the output.
+- Long output scrolls inside `TraceOutput` past the `output-max-height` token (16rem). For a whole file, open it in a [Sheet](/docs/sheet) instead.
+- A failed call keeps its place with `status="error"`, a title that says so and the error as its output.
+
+## Accessibility
+
+A finished call's line is a `button` with `aria-expanded`, named by its title. Its output can take focus, so a long result scrolls from the keyboard. A running or denied call is plain text and takes no focus. The shimmer and the red are only visual, so the title says the state in words: Running, Ran, Failed to run, Denied.
+
+| **Key** | **Action** |
+| --- | --- |
+| `Tab` | Moves to the next finished call, or into the output of an open one. |
+| `Shift` + `Tab` | Moves to the previous focusable element. |
+| `Enter` / `Space` | On a call's line, opens or closes its output. |
+
+## Examples
+
+### States
+
+The four ways a call can look: ran, failed, denied and running. Trace reads no tool state, so each line's `status` and title are yours to set.
+
+<ExamplePreview path="tool/states" />
+
+### Output in a sheet
+
+A sheet suits long output, because the transcript keeps its place while the reader looks. `lineNumbers` numbers the file. A [Dialog](/docs/dialog) works the same way.
+
+<ExamplePreview path="tool/sheet" />
+
+### Approval
+
+The pending question sits outside `Trace` as an [Item](/docs/item), because it asks something of the reader rather than reporting a step. Once answered, it gives way to the call's own line, Running then Ran, or Denied. Answering removes both buttons, so focus moves on to Reset.
+
+<ExamplePreview path="tool/approval" />
+
+## AI SDK
+
+Render each tool part as a line from its `state`. Trace knows nothing about tool parts, so the mapping is yours:
+
+| **Tool part state** | **`status`** | **Title** |
+| --- | --- | --- |
+| `input-streaming`, `input-available` | `"running"` while the chat streams | Running … |
+| `input-streaming`, `input-available` after the chat stops | `"error"` | Failed to run … |
+| `approval-requested` | none | Not a line: an Item outside `Trace`, with Deny and Approve |
+| `approval-responded` | `"running"` if approved, none if not | Running … or Denied … |
+| `output-available` | none | Ran … |
+| `output-error` | `"error"` | Failed to run … |
+| `output-denied` | none | Denied … |
+
+A tool that runs on the client stays `input-available` after the chat stops until you add its output, so treat it as waiting rather than failed.
+
+## API Reference
+
+Tool has no props of its own. Each call is a [Trace](/docs/trace#api-reference) line or collapsible with its output in a `TraceOutput`. The approval is an [Item](/docs/item) with two [Buttons](/docs/button).

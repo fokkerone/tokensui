@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { ArrowLeftIcon, PaletteIcon, TableIcon } from 'lucide-react'
+import { ArrowLeftIcon, PaletteIcon, PenToolIcon, TableIcon } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { MoonIcon, SunIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -13,6 +13,7 @@ export const TOOLBAR_SLOT_ID = 'studio-toolbar-slot'
 const TABS = [
   { href: '/tokens', label: 'Tokens', icon: TableIcon },
   { href: '/themeroller', label: 'Themeroller', icon: PaletteIcon },
+  { href: '/tokens/penpot', label: 'Penpot', icon: PenToolIcon },
 ] as const
 
 export function StudioNav() {

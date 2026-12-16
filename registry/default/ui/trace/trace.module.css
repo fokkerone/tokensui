@@ -1,0 +1,116 @@
+/* Layer order (same as styles/globals.css): repeated here because the bundler may load this file before globals.css. */
+@layer theme, base, tokens, component-tokens, theme-overrides, components, utilities;
+
+/* Rule 2.4: everything a trace token can override lives here; plain Tailwind stays in variants.ts. */
+@layer components {
+  .trace {
+    gap: var(--c-trace-gap);
+    font-size: var(--c-trace-font-size);
+    color: var(--c-trace-fg);
+  }
+
+  /* a link, a dialog's trigger or a collapsible trigger directly in Trace is laid out as a row */
+  .trace > :is(a, button),
+  .trigger {
+    border-radius: var(--c-trace-radius);
+    color: var(--c-trace-fg);
+    outline: none;
+  }
+  .trigger {
+    gap: calc(var(--c-trace-line-gap) / 2);
+  }
+  .trace > :is(a, button):hover,
+  .trigger:hover {
+    color: var(--c-trace-fg-hover);
+  }
+  .trace > :is(a, button):focus-visible,
+  .trigger:focus-visible {
+    box-shadow: 0 0 0 3px var(--c-trace-ring-focus);
+  }
+
+  .line {
+    gap: var(--c-trace-line-gap);
+    min-height: var(--c-trace-line-height);
+  }
+  .line[data-status='error'],
+  .trigger:has(> .line[data-status='error']),
+  .trace > :is(a, button):has(> .line[data-status='error']) {
+    color: var(--c-trace-error-fg);
+  }
+  .line[data-status='pending'] {
+    opacity: var(--c-trace-pending-opacity);
+  }
+
+  .icon > svg,
+  .chevron {
+    width: var(--c-trace-icon-size);
+    height: var(--c-trace-icon-size);
+  }
+  /* the chevron points along the reading direction and down once open */
+  .trigger:dir(rtl) .chevron {
+    rotate: 180deg;
+  }
+  .trigger[data-panel-open] .chevron {
+    rotate: 90deg;
+  }
+
+  .line[data-status='running'] .title {
+    background-image: linear-gradient(
+      90deg,
+      var(--c-trace-fg) 0%,
+      var(--c-trace-fg) 35%,
+      var(--c-trace-shimmer-fg) 50%,
+      var(--c-trace-fg) 65%,
+      var(--c-trace-fg) 100%
+    );
+    background-size: 250% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: trace-shimmer var(--c-trace-shimmer-duration) linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .line[data-status='running'] .title {
+      animation: none;
+      background-position: 50% 0;
+    }
+  }
+  @keyframes trace-shimmer {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: 0% 0;
+    }
+  }
+
+  .description {
+    color: var(--c-trace-description-fg);
+  }
+
+  .content {
+    margin-inline-start: var(--c-trace-content-indent);
+    padding-inline-start: var(--c-trace-content-px);
+    padding-block: var(--c-trace-content-py);
+    border-inline-start: 1px solid var(--c-trace-content-border);
+    color: var(--c-trace-content-fg);
+  }
+
+  .output {
+    background-color: var(--c-trace-output-bg);
+    color: var(--c-trace-output-fg);
+    border: 1px solid var(--c-trace-output-border);
+    border-radius: var(--c-trace-output-radius);
+    font-size: var(--c-trace-output-font-size);
+    padding-inline: var(--c-trace-output-px);
+    padding-block: var(--c-trace-output-py);
+    max-height: var(--c-trace-output-max-height);
+  }
+  .output:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--c-trace-ring-focus);
+  }
+  .output[data-line-numbers] > span::before {
+    color: var(--c-trace-description-fg);
+  }
+}

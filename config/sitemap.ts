@@ -923,6 +923,35 @@ export const sitemapConfig: SitemapConfig = {
         },
       ],
     },
+    {
+      title: "AI",
+      items: [
+        {
+          title: "Subagent",
+          href: "/docs/subagent",
+          new: true,
+          tags: ["ai"],
+          description:
+            "A subagent's run as one line in a chat reply, opening onto the calls it made and the report it brought back.",
+        },
+        {
+          title: "Tool",
+          href: "/docs/tool",
+          new: true,
+          tags: ["ai"],
+          description:
+            "Each tool call an agent makes as one line: running, ran, failed or denied, opening onto its output.",
+        },
+        {
+          title: "Trace",
+          href: "/docs/trace",
+          new: true,
+          tags: ["ai"],
+          description:
+            "One line per step an AI agent takes, such as a search, a file read or a command, that can open onto its output.",
+        },
+      ],
+    },
   ],
   footerNav: [
     {
