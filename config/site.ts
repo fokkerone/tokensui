@@ -1,5 +1,5 @@
 export const siteConfig = {
-  version: "1.0.28",
+  version: "1.1.1",
   name: "Bunch of shadcn/ui base/ui radix/ui Components, Blocks & Templates",
   url: "https://toui.dev",
   ogImage: "https://toui.dev/og.png",

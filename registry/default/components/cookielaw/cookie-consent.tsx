@@ -20,6 +20,7 @@ export function CookieConsent({
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [hide, setHide] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   const [value, setValue, removeValue] = useLocalStorage("cookie_consent", "");
 
@@ -62,22 +63,30 @@ export function CookieConsent({
 
   useEffect(() => {
     try {
-      setIsOpen(true);
-      if (value === "granted" || value === "denied") {
-        if (!mode) {
-          setIsOpen(false);
-          setTimeout(() => {
-            setHide(true);
-          }, 700);
-        }
+      setMounted(true);
+      if ((value === "granted" || value === "denied") && !mode) {
+        setHide(true);
+        return;
       }
+      setTimeout(() => setIsOpen(true), 50);
     } catch (error) {
       console.error("Error checking cookie consent:", error);
     }
   }, []);
 
+  // Client-only: keeps the banner out of the server HTML, so every page's
+  // indexed content is its own. data-nosnippet keeps it out of search snippets.
+  if (!mounted || hide) return null;
+
+  const rootProps = {
+    role: "dialog",
+    "aria-labelledby": "cookie-consent-title",
+    "data-nosnippet": "",
+  } as const;
+
   return variant === "default" ? (
     <div
+      {...rootProps}
       className={cn(
         "fixed z-200 bottom-0 left-0 right-0 p-4 sm:p-0 sm:left-4 sm:bottom-4 w-full sm:max-w-md duration-700",
         !isOpen
@@ -89,7 +98,7 @@ export function CookieConsent({
       <div className="dark:bg-card bg-neutral-100 min-w-64 md:min-w-95 rounded-xl sm:rounded-[1rem] border border-border shadow-lg">
         <div className="grid gap-2">
           <div className="border-b border-border h-12 sm:h-14 flex items-center justify-between p-3 sm:p-4">
-            <h1 className="text-base sm:text-lg font-medium">We use cookies</h1>
+            <p id="cookie-consent-title" className="text-base sm:text-lg font-medium">We use cookies</p>
             <CookieIcon className="h-4 w-4 sm:h-[1.2rem] sm:w-[1.2rem]" />
           </div>
           <div className="p-3 sm:p-4">
@@ -135,6 +144,7 @@ export function CookieConsent({
     </div>
   ) : variant === "small" ? (
     <div
+      {...rootProps}
       className={cn(
         "fixed z-200 bottom-0 left-0 right-0 p-4   sm:p-0 sm:left-4 sm:bottom-4 w-full sm:max-w-md duration-700",
         !isOpen
@@ -145,7 +155,7 @@ export function CookieConsent({
     >
       <div className="m-0 sm:m-3 dark:bg-card bg-background border border-border rounded-lg shadow-lg">
         <div className="flex items-center justify-between p-3">
-          <h1 className="text-base sm:text-lg font-medium">We use cookies</h1>
+          <p id="cookie-consent-title" className="text-base sm:text-lg font-medium">We use cookies</p>
           <CookieIcon className="h-4 w-4 sm:h-[1.2rem] sm:w-[1.2rem]" />
         </div>
         <div className="p-3 -mt-2">
@@ -168,6 +178,7 @@ export function CookieConsent({
   ) : (
     variant === "minimal" && (
       <div
+        {...rootProps}
         className={cn(
           "fixed z-200 bottom-0 left-0 right-0 p-4 sm:p-0 sm:left-4 sm:bottom-4 w-full sm:max-w-[300px] duration-700",
           !isOpen
@@ -180,7 +191,7 @@ export function CookieConsent({
           <div className="p-3 flex items-center justify-between border-b border-border">
             <div className="flex items-center gap-2">
               <CookieIcon className="h-3 w-3 sm:h-4 sm:w-4" />
-              <span className="text-xs sm:text-sm font-medium">
+              <span id="cookie-consent-title" className="text-xs sm:text-sm font-medium">
                 Cookie Notice
               </span>
             </div>

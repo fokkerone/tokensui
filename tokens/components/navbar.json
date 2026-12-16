@@ -36,7 +36,7 @@
     },
     "app-logo-inner-fg": {
       "$type": "color",
-      "$value": "var(--primary-foreground)"
+      "$value": "var(--primary)"
     },
     "item-active-base-bg": {
       "$type": "color",

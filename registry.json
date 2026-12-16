@@ -6086,7 +6086,8 @@
         }
       ],
       "registryDependencies": [
-        "@toui/navbar-base"
+        "@toui/navbar-base",
+        "@toui/avatar-base"
       ]
     },
     {
