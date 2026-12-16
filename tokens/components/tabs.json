@@ -68,15 +68,15 @@
       },
       "sm": {
         "$type": "dimension",
-        "$value": "var(--components-text-xs)"
+        "$value": "var(--components-text-sm)"
       },
       "md": {
         "$type": "dimension",
-        "$value": "var(--components-text-sm)"
+        "$value": "var(--components-text-md)"
       },
       "lg": {
         "$type": "dimension",
-        "$value": "var(--components-text-sm)"
+        "$value": "var(--components-text-lg)"
       }
     },
     "icon-size": {

@@ -20,9 +20,9 @@
     --c-tabs-gap-md: var(--tabs-gap-md, var(--components-gap-sm));
     --c-tabs-gap-lg: var(--tabs-gap-lg, var(--components-gap-md));
     --c-tabs-text-xs: var(--tabs-text-xs, var(--components-text-xs));
-    --c-tabs-text-sm: var(--tabs-text-sm, var(--components-text-xs));
-    --c-tabs-text-md: var(--tabs-text-md, var(--components-text-sm));
-    --c-tabs-text-lg: var(--tabs-text-lg, var(--components-text-sm));
+    --c-tabs-text-sm: var(--tabs-text-sm, var(--components-text-sm));
+    --c-tabs-text-md: var(--tabs-text-md, var(--components-text-md));
+    --c-tabs-text-lg: var(--tabs-text-lg, var(--components-text-lg));
     --c-tabs-icon-size-xs: var(--tabs-icon-size-xs, 0.875rem);
     --c-tabs-icon-size-sm: var(--tabs-icon-size-sm, 0.875rem);
     --c-tabs-icon-size-md: var(--tabs-icon-size-md, 1rem);
